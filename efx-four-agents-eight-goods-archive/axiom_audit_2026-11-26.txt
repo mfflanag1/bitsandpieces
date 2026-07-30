@@ -1,0 +1,36 @@
+# lake env lean AxiomAudit.lean   (scratch copy of formal/efx48 from tag v1.0.1, commit a07e6c8; prebuilt .lake/build; 'lake build --no-build' reported all 1574 targets up to date)
+EFX48.admitsEFX_4x8_of_standard_published_inputs (four_agent_seven_good : EFX48.FourAgentSevenGoodStandardInput)
+  (three_agent_seven_good : EFX48.ThreeAgentSevenGoodStandardInput)
+  (terminal_cells_unsat : EFX48.EightTerminalCellsUnsat) (weight : EFX48.Weight48)
+  (positive : ∀ (agent : Fin 4) (good : Fin 8), 0 < weight agent good) : EFX48.AdmitsEFX weight
+'EFX48.admitsEFX_4x8_of_standard_published_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+EFX48.admitsEFX_4x8_of_standard_published_inputs_nonnegative
+  (four_agent_seven_good : EFX48.FourAgentSevenGoodStandardInput)
+  (three_agent_seven_good : EFX48.ThreeAgentSevenGoodStandardInput)
+  (terminal_cells_unsat : EFX48.EightTerminalCellsUnsat) (weight : EFX48.Weight48)
+  (nonnegative : ∀ (agent : Fin 4) (good : Fin 8), 0 ≤ weight agent good) : EFX48.AdmitsEFX weight
+'EFX48.admitsEFX_4x8_of_standard_published_inputs_nonnegative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EFX48.favorite211_cell_unsat_of_anchored_contested_favorite (anchored : EFX48.AnchoredContestedFavoriteLemma) :
+  ¬∃ weight, EFX48.FavoriteCellSpec weight EFX48.canonical211
+'EFX48.favorite211_cell_unsat_of_anchored_contested_favorite' depends on axioms: [propext, Classical.choice, Quot.sound]
+EFX48.admitsEFX_of_injective_favorites_of_card_le_twice.{u_1, u_2} {Agent : Type u_1} {Good : Type u_2} [Fintype Agent]
+  [DecidableEq Agent] [Fintype Good] [DecidableEq Good] (weight : Agent → Good → ℝ)
+  (nonnegative : ∀ (observer : Agent) (good : Good), 0 ≤ weight observer good) (favorite : Agent → Good)
+  (favorite_injective : Function.Injective favorite)
+  (favorite_is_maximal : ∀ (observer : Agent) (good : Good), weight observer good ≤ weight observer (favorite observer))
+  (goods_le_twice_agents : Fintype.card Good ≤ 2 * Fintype.card Agent) : EFX48.AdmitsEFX weight
+'EFX48.admitsEFX_of_injective_favorites_of_card_le_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Fresh rebuild from v1.0.1 sources (no prebuilt .lake/build; same pinned Mathlib packages): lake build -> Build completed successfully (1574 jobs), then lake env lean AxiomAudit.lean:
+EFX48.admitsEFX_4x8_of_standard_published_inputs (four_agent_seven_good : EFX48.FourAgentSevenGoodStandardInput)
+'EFX48.admitsEFX_4x8_of_standard_published_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+EFX48.admitsEFX_4x8_of_standard_published_inputs_nonnegative
+'EFX48.admitsEFX_4x8_of_standard_published_inputs_nonnegative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EFX48.favorite211_cell_unsat_of_anchored_contested_favorite (anchored : EFX48.AnchoredContestedFavoriteLemma) :
+'EFX48.favorite211_cell_unsat_of_anchored_contested_favorite' depends on axioms: [propext, Classical.choice, Quot.sound]
+EFX48.admitsEFX_of_injective_favorites_of_card_le_twice.{u_1, u_2} {Agent : Type u_1} {Good : Type u_2} [Fintype Agent]
+'EFX48.admitsEFX_of_injective_favorites_of_card_le_twice' depends on axioms: [propext, Classical.choice, Quot.sound]

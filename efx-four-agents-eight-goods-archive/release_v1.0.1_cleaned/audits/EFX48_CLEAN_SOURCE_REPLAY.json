@@ -1,0 +1,50 @@
+{
+  "elapsed_seconds": 53.703692,
+  "end_to_end_manifest": {
+    "all_hashes_match": true,
+    "entry_count": 73,
+    "manifest_sha256": "d9cb481ac005005c7e618e7336874cdb4decc7eed23e4fc3bb4bc6af769374f4"
+  },
+  "ethos": [],
+  "ethos_rechecked": false,
+  "fresh_project_build_directory": true,
+  "host": {
+    "machine": "arm64",
+    "platform": "macOS-26.3.1-arm64-arm-64bit",
+    "python": "3.10.14"
+  },
+  "lake_manifest_sha256": "0dd79e969ea95b131315425f59d96d19ac0a71de5709b6630209aee035982a67",
+  "lean": {
+    "axiom_audit_seconds": 3.244983,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "build_returncode": 0,
+    "build_seconds": 33.953975,
+    "version": "Lean (version 4.32.1, arm64-apple-darwin24.6.0, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)"
+  },
+  "not_claimed": "this is not a second-machine or cross-operating-system replay",
+  "published_input_audit": {
+    "all_passed": true,
+    "output_sha256": "6339e0da0c6d4289acc85a1a30db091e7c196f7f2e1fceafba470e16f193307f",
+    "paper_count": 2
+  },
+  "published_seconds": 0.271126,
+  "schema": "efx48-clean-source-replay-v1",
+  "scope": "fresh extraction and fresh project build on the original macOS host; pinned dependency checkouts are reused by path",
+  "semantic_audit": {
+    "all_passed": true,
+    "cell_count": 8,
+    "output_sha256": "e345500546d1090b6823b4a2c64e30a40a9acf83a23233d399a02abd8e24577b",
+    "partition_universe_count": 1701
+  },
+  "semantic_seconds": 12.809004,
+  "shared_packages": "<workspace>/additive-efx-counting/formal/efx48/.lake/packages",
+  "source_archive": "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260730-v1.0.1/EFX48_PROOF_SOURCES.zip",
+  "source_archive_excluded_build_directory": true,
+  "source_archive_sha256": "23da625faec1545fafd0bb9a85590732e77dd8f4d557affb8211aac85b9264b9",
+  "source_member_count": 70,
+  "status": "verified_clean_source_replay"
+}

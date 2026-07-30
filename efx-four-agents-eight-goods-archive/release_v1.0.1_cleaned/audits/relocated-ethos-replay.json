@@ -1,0 +1,84 @@
+{
+  "all_correct": true,
+  "cell_count": 8,
+  "correct_count": 8,
+  "elapsed_seconds": 1362.214111999987,
+  "ethos": "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260729/tools/ethos-0.2.3/ethos",
+  "ethos_sha256": "2fdda9736abbcfca24523722a03af632f56807f50484f0535a53f805401e1e13",
+  "records": [
+    {
+      "cell": "favorite-211",
+      "elapsed_seconds": 123.18033062500763,
+      "proof": "proofs/favorite-211.independent.cpc",
+      "proof_bytes": 187294756,
+      "proof_sha256": "1011ca2c7b55d71b0262dfdfd321a513b8a1ba7571c3d87890bd883f3fa2404e",
+      "returncode": 0,
+      "verdict": "correct"
+    },
+    {
+      "cell": "favorite-31",
+      "elapsed_seconds": 424.8472910420096,
+      "proof": "proofs/favorite-31.independent.cpc",
+      "proof_bytes": 459895755,
+      "proof_sha256": "b505c07e7c8a667e148108ecef792badd4ca8cd772aad2063a8a3b24d1942dc1",
+      "returncode": 0,
+      "verdict": "correct"
+    },
+    {
+      "cell": "favorite-22",
+      "elapsed_seconds": 298.3087098329852,
+      "proof": "proofs/favorite-22.independent.cpc",
+      "proof_bytes": 338399584,
+      "proof_sha256": "69ff81b224956595d0b465d11fdab275968608790f3cec3c19495d4fdc75d4bf",
+      "returncode": 0,
+      "verdict": "correct"
+    },
+    {
+      "cell": "top4-second1111",
+      "elapsed_seconds": 6.697089375025826,
+      "proof": "proofs/top4-second1111.independent.cpc",
+      "proof_bytes": 21219763,
+      "proof_sha256": "40972048c9aaaf8fe38376c2ff71a80777e921da8a23bf39889df69517bae211",
+      "returncode": 0,
+      "verdict": "correct"
+    },
+    {
+      "cell": "top4-second4",
+      "elapsed_seconds": 394.85498033300973,
+      "proof": "proofs/top4-second4.independent.cpc",
+      "proof_bytes": 449335209,
+      "proof_sha256": "e9fca8b078d66b9730dc44f7f5f01ec04c79b9ca32584c5da2357e5d142e80c2",
+      "returncode": 0,
+      "verdict": "correct"
+    },
+    {
+      "cell": "top4-second31",
+      "elapsed_seconds": 68.04814429098042,
+      "proof": "proofs/top4-second31.independent.cpc",
+      "proof_bytes": 115319467,
+      "proof_sha256": "ec2dcf9ccb9f89efc99e0cb95ec99a35a0d0998f17112b0334a5d2055991acb0",
+      "returncode": 0,
+      "verdict": "correct"
+    },
+    {
+      "cell": "top4-second22",
+      "elapsed_seconds": 40.27095441700658,
+      "proof": "proofs/top4-second22.independent.cpc",
+      "proof_bytes": 78871464,
+      "proof_sha256": "68ab1d00adce37862312bf3d95d5c91f5c7719ff93555cb16b5802b0129332f8",
+      "returncode": 0,
+      "verdict": "correct"
+    },
+    {
+      "cell": "top4-second211",
+      "elapsed_seconds": 5.287833542010048,
+      "proof": "proofs/top4-second211.independent.cpc",
+      "proof_bytes": 18119469,
+      "proof_sha256": "6ac110705ce9e3d796f0e874bd8950afea135cbede82c6418876ba71eb3097d1",
+      "returncode": 0,
+      "verdict": "correct"
+    }
+  ],
+  "schema": "efx48-relocated-ethos-replay-v1",
+  "scope": "all eight CPC proofs after replacement of host-absolute includes"
+}

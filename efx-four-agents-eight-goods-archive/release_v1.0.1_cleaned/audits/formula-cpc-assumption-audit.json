@@ -1,0 +1,107 @@
+{
+  "all_passed": true,
+  "cell_count": 8,
+  "cells": [
+    {
+      "cell": "favorite-211",
+      "formula": "independent-formulas/favorite-211.independent.smt2",
+      "formula_assertion_count": 68150,
+      "formula_sha256": "22015274b3ff391ef263911b2cf592247d11c800c2151466e9f436ec4d435db2",
+      "ordered_mismatch_count": 0,
+      "passed": true,
+      "permanent_cpc_assumption_count": 68150,
+      "proof": "proofs/favorite-211.independent.cpc",
+      "proof_sha256": "1011ca2c7b55d71b0262dfdfd321a513b8a1ba7571c3d87890bd883f3fa2404e",
+      "term_definition_count": 178074
+    },
+    {
+      "cell": "favorite-31",
+      "formula": "independent-formulas/favorite-31.independent.smt2",
+      "formula_assertion_count": 68157,
+      "formula_sha256": "fc715978ba1f74a68aa7716caf3048921336f3bee3680a3e1d01585539d86a94",
+      "ordered_mismatch_count": 0,
+      "passed": true,
+      "permanent_cpc_assumption_count": 68157,
+      "proof": "proofs/favorite-31.independent.cpc",
+      "proof_sha256": "b505c07e7c8a667e148108ecef792badd4ca8cd772aad2063a8a3b24d1942dc1",
+      "term_definition_count": 254460
+    },
+    {
+      "cell": "favorite-22",
+      "formula": "independent-formulas/favorite-22.independent.smt2",
+      "formula_assertion_count": 68157,
+      "formula_sha256": "5592e19f40939a0b3c59064befe7181e3889f5766d528d28edc83f56885a70a7",
+      "ordered_mismatch_count": 0,
+      "passed": true,
+      "permanent_cpc_assumption_count": 68157,
+      "proof": "proofs/favorite-22.independent.cpc",
+      "proof_sha256": "69ff81b224956595d0b465d11fdab275968608790f3cec3c19495d4fdc75d4bf",
+      "term_definition_count": 221012
+    },
+    {
+      "cell": "top4-second1111",
+      "formula": "independent-formulas/top4-second1111.independent.smt2",
+      "formula_assertion_count": 68176,
+      "formula_sha256": "51d42b8f9b3745cf66f2a31cf3400f3475b9181c965a6b21b2bd2755f06d4c17",
+      "ordered_mismatch_count": 0,
+      "passed": true,
+      "permanent_cpc_assumption_count": 68176,
+      "proof": "proofs/top4-second1111.independent.cpc",
+      "proof_sha256": "40972048c9aaaf8fe38376c2ff71a80777e921da8a23bf39889df69517bae211",
+      "term_definition_count": 62695
+    },
+    {
+      "cell": "top4-second4",
+      "formula": "independent-formulas/top4-second4.independent.smt2",
+      "formula_assertion_count": 68182,
+      "formula_sha256": "30233909689e7064331ec8ce908b3e7a69669254d2b669a8d02bbce940a7f4fc",
+      "ordered_mismatch_count": 0,
+      "passed": true,
+      "permanent_cpc_assumption_count": 68182,
+      "proof": "proofs/top4-second4.independent.cpc",
+      "proof_sha256": "e9fca8b078d66b9730dc44f7f5f01ec04c79b9ca32584c5da2357e5d142e80c2",
+      "term_definition_count": 248586
+    },
+    {
+      "cell": "top4-second31",
+      "formula": "independent-formulas/top4-second31.independent.smt2",
+      "formula_assertion_count": 68180,
+      "formula_sha256": "6acc47e6e356f3b7c333a52427fd8123e30a0d04e7886fe4881fe4c017b7488c",
+      "ordered_mismatch_count": 0,
+      "passed": true,
+      "permanent_cpc_assumption_count": 68180,
+      "proof": "proofs/top4-second31.independent.cpc",
+      "proof_sha256": "ec2dcf9ccb9f89efc99e0cb95ec99a35a0d0998f17112b0334a5d2055991acb0",
+      "term_definition_count": 133227
+    },
+    {
+      "cell": "top4-second22",
+      "formula": "independent-formulas/top4-second22.independent.smt2",
+      "formula_assertion_count": 68180,
+      "formula_sha256": "21faabff365b707726e20a2734eb0e8aa89433d492ee6068df9ea87e2ba1f122",
+      "ordered_mismatch_count": 0,
+      "passed": true,
+      "permanent_cpc_assumption_count": 68180,
+      "proof": "proofs/top4-second22.independent.cpc",
+      "proof_sha256": "68ab1d00adce37862312bf3d95d5c91f5c7719ff93555cb16b5802b0129332f8",
+      "term_definition_count": 110981
+    },
+    {
+      "cell": "top4-second211",
+      "formula": "independent-formulas/top4-second211.independent.smt2",
+      "formula_assertion_count": 68178,
+      "formula_sha256": "a528b4129855d7ffc997a466be7317b2d8c3541485bae3e0e8a0372823975ee5",
+      "ordered_mismatch_count": 0,
+      "passed": true,
+      "permanent_cpc_assumption_count": 68178,
+      "proof": "proofs/top4-second211.independent.cpc",
+      "proof_sha256": "6ac110705ce9e3d796f0e874bd8950afea135cbede82c6418876ba71eb3097d1",
+      "term_definition_count": 58226
+    }
+  ],
+  "formula_assertion_count": 545360,
+  "method": "Independent S-expression parsing and ordered structural hashing after expansion of the CPC @t term DAG",
+  "ordered_mismatch_count": 0,
+  "permanent_cpc_assumption_count": 545360,
+  "schema": "efx48-cpc-formula-assumption-audit-v1"
+}

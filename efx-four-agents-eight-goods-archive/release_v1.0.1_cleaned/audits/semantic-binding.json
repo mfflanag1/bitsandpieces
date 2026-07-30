@@ -1,0 +1,322 @@
+{
+  "all_passed": true,
+  "cell_count": 8,
+  "checker": "<workspace>/additive-efx-counting/tracks/parkability/audit_independent_formula_semantics.py",
+  "checker_sha256": "2f9c19b2a14744320f70a65952d0864dee6540fd43adb73af54e3e029df1514d",
+  "lean_constant_binding": {
+    "all_passed": true,
+    "cell_bindings": {
+      "favorite-211": {
+        "favorites": "canonical211",
+        "lean_spec": "FavoriteCellSpec weight canonical211",
+        "seconds": null
+      },
+      "favorite-22": {
+        "favorites": "canonical22",
+        "lean_spec": "FavoriteStabilizedCellSpec weight canonical22",
+        "seconds": null
+      },
+      "favorite-31": {
+        "favorites": "canonical31",
+        "lean_spec": "FavoriteStabilizedCellSpec weight canonical31",
+        "seconds": null
+      },
+      "top4-second1111": {
+        "favorites": "canonical4",
+        "lean_spec": "PrefixStabilizedCellSpec weight second1111",
+        "seconds": "second1111"
+      },
+      "top4-second211": {
+        "favorites": "canonical4",
+        "lean_spec": "PrefixStabilizedCellSpec weight second211",
+        "seconds": "second211"
+      },
+      "top4-second22": {
+        "favorites": "canonical4",
+        "lean_spec": "PrefixStabilizedCellSpec weight second22",
+        "seconds": "second22"
+      },
+      "top4-second31": {
+        "favorites": "canonical4",
+        "lean_spec": "PrefixStabilizedCellSpec weight second31",
+        "seconds": "second31"
+      },
+      "top4-second4": {
+        "favorites": "canonical4",
+        "lean_spec": "PrefixStabilizedCellSpec weight second4",
+        "seconds": "second4"
+      }
+    },
+    "constants": {
+      "canonical211": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "canonical22": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical31": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "canonical4": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "second1111": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "second211": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "second22": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "second31": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "second4": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "sources": [
+      {
+        "path": "EFX48/FavoritePatterns.lean",
+        "sha256": "b942fdc343514b5fe6268e5ff560f3de16d1886ba781b932c89dc7ac60f1a636"
+      },
+      {
+        "path": "EFX48/CanonicalCoverage.lean",
+        "sha256": "b036652b52cb766002ed370af60cd44dd8aac74c76ea21e6028584d00b8ae15b"
+      }
+    ]
+  },
+  "meaning": "Parser-based, generator-independent binding of every exact SMT assertion to the semantic terminal-cell components formalized in EFX48.TerminalCells",
+  "partition_universe_count": 1701,
+  "records": [
+    {
+      "all_24_matchings_checked_per_partition": true,
+      "assertion_count": 68150,
+      "category_counts": {
+        "domain": 36,
+        "edge_definitions": 27216,
+        "matching_obstructions": 40824,
+        "ranking_and_stabilizer": 28,
+        "residual": 46
+      },
+      "cell": "favorite-211",
+      "command_count": 95401,
+      "formula": "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260730-v1.0.1/independent-formulas/favorite-211.independent.smt2",
+      "formula_sha256": "22015274b3ff391ef263911b2cf592247d11c800c2151466e9f436ec4d435db2",
+      "lean_semantic_spec": "FavoriteCellSpec weight canonical211",
+      "partition_count": 1701,
+      "partition_count_by_shape": {
+        "2222": 105,
+        "3221": 840,
+        "3311": 280,
+        "4211": 420,
+        "5111": 56
+      },
+      "passed": true
+    },
+    {
+      "all_24_matchings_checked_per_partition": true,
+      "assertion_count": 68157,
+      "category_counts": {
+        "domain": 36,
+        "edge_definitions": 27216,
+        "matching_obstructions": 40824,
+        "ranking_and_stabilizer": 35,
+        "residual": 46
+      },
+      "cell": "favorite-31",
+      "command_count": 95408,
+      "formula": "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260730-v1.0.1/independent-formulas/favorite-31.independent.smt2",
+      "formula_sha256": "fc715978ba1f74a68aa7716caf3048921336f3bee3680a3e1d01585539d86a94",
+      "lean_semantic_spec": "FavoriteStabilizedCellSpec weight canonical31",
+      "partition_count": 1701,
+      "partition_count_by_shape": {
+        "2222": 105,
+        "3221": 840,
+        "3311": 280,
+        "4211": 420,
+        "5111": 56
+      },
+      "passed": true
+    },
+    {
+      "all_24_matchings_checked_per_partition": true,
+      "assertion_count": 68157,
+      "category_counts": {
+        "domain": 36,
+        "edge_definitions": 27216,
+        "matching_obstructions": 40824,
+        "ranking_and_stabilizer": 35,
+        "residual": 46
+      },
+      "cell": "favorite-22",
+      "command_count": 95408,
+      "formula": "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260730-v1.0.1/independent-formulas/favorite-22.independent.smt2",
+      "formula_sha256": "5592e19f40939a0b3c59064befe7181e3889f5766d528d28edc83f56885a70a7",
+      "lean_semantic_spec": "FavoriteStabilizedCellSpec weight canonical22",
+      "partition_count": 1701,
+      "partition_count_by_shape": {
+        "2222": 105,
+        "3221": 840,
+        "3311": 280,
+        "4211": 420,
+        "5111": 56
+      },
+      "passed": true
+    },
+    {
+      "all_24_matchings_checked_per_partition": true,
+      "assertion_count": 68176,
+      "category_counts": {
+        "domain": 36,
+        "edge_definitions": 27216,
+        "matching_obstructions": 40824,
+        "ranking_and_stabilizer": 54,
+        "residual": 46
+      },
+      "cell": "top4-second1111",
+      "command_count": 95427,
+      "formula": "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260730-v1.0.1/independent-formulas/top4-second1111.independent.smt2",
+      "formula_sha256": "51d42b8f9b3745cf66f2a31cf3400f3475b9181c965a6b21b2bd2755f06d4c17",
+      "lean_semantic_spec": "PrefixStabilizedCellSpec weight second1111",
+      "partition_count": 1701,
+      "partition_count_by_shape": {
+        "2222": 105,
+        "3221": 840,
+        "3311": 280,
+        "4211": 420,
+        "5111": 56
+      },
+      "passed": true
+    },
+    {
+      "all_24_matchings_checked_per_partition": true,
+      "assertion_count": 68182,
+      "category_counts": {
+        "domain": 36,
+        "edge_definitions": 27216,
+        "matching_obstructions": 40824,
+        "ranking_and_stabilizer": 60,
+        "residual": 46
+      },
+      "cell": "top4-second4",
+      "command_count": 95433,
+      "formula": "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260730-v1.0.1/independent-formulas/top4-second4.independent.smt2",
+      "formula_sha256": "30233909689e7064331ec8ce908b3e7a69669254d2b669a8d02bbce940a7f4fc",
+      "lean_semantic_spec": "PrefixStabilizedCellSpec weight second4",
+      "partition_count": 1701,
+      "partition_count_by_shape": {
+        "2222": 105,
+        "3221": 840,
+        "3311": 280,
+        "4211": 420,
+        "5111": 56
+      },
+      "passed": true
+    },
+    {
+      "all_24_matchings_checked_per_partition": true,
+      "assertion_count": 68180,
+      "category_counts": {
+        "domain": 36,
+        "edge_definitions": 27216,
+        "matching_obstructions": 40824,
+        "ranking_and_stabilizer": 58,
+        "residual": 46
+      },
+      "cell": "top4-second31",
+      "command_count": 95431,
+      "formula": "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260730-v1.0.1/independent-formulas/top4-second31.independent.smt2",
+      "formula_sha256": "6acc47e6e356f3b7c333a52427fd8123e30a0d04e7886fe4881fe4c017b7488c",
+      "lean_semantic_spec": "PrefixStabilizedCellSpec weight second31",
+      "partition_count": 1701,
+      "partition_count_by_shape": {
+        "2222": 105,
+        "3221": 840,
+        "3311": 280,
+        "4211": 420,
+        "5111": 56
+      },
+      "passed": true
+    },
+    {
+      "all_24_matchings_checked_per_partition": true,
+      "assertion_count": 68180,
+      "category_counts": {
+        "domain": 36,
+        "edge_definitions": 27216,
+        "matching_obstructions": 40824,
+        "ranking_and_stabilizer": 58,
+        "residual": 46
+      },
+      "cell": "top4-second22",
+      "command_count": 95431,
+      "formula": "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260730-v1.0.1/independent-formulas/top4-second22.independent.smt2",
+      "formula_sha256": "21faabff365b707726e20a2734eb0e8aa89433d492ee6068df9ea87e2ba1f122",
+      "lean_semantic_spec": "PrefixStabilizedCellSpec weight second22",
+      "partition_count": 1701,
+      "partition_count_by_shape": {
+        "2222": 105,
+        "3221": 840,
+        "3311": 280,
+        "4211": 420,
+        "5111": 56
+      },
+      "passed": true
+    },
+    {
+      "all_24_matchings_checked_per_partition": true,
+      "assertion_count": 68178,
+      "category_counts": {
+        "domain": 36,
+        "edge_definitions": 27216,
+        "matching_obstructions": 40824,
+        "ranking_and_stabilizer": 56,
+        "residual": 46
+      },
+      "cell": "top4-second211",
+      "command_count": 95429,
+      "formula": "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260730-v1.0.1/independent-formulas/top4-second211.independent.smt2",
+      "formula_sha256": "a528b4129855d7ffc997a466be7317b2d8c3541485bae3e0e8a0372823975ee5",
+      "lean_semantic_spec": "PrefixStabilizedCellSpec weight second211",
+      "partition_count": 1701,
+      "partition_count_by_shape": {
+        "2222": 105,
+        "3221": 840,
+        "3311": 280,
+        "4211": 420,
+        "5111": 56
+      },
+      "passed": true
+    }
+  ],
+  "schema": "independent-formula-semantic-binding-v1"
+}

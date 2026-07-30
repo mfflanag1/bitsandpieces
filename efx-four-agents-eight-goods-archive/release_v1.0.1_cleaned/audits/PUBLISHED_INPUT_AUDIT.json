@@ -1,0 +1,101 @@
+{
+  "all_passed": true,
+  "checker": "<workspace>/additive-efx-counting/tracks/parkability/audit_published_inputs.py",
+  "checker_sha256": "fec17a3c531ae1b3594fbd8653b79c7320e6d9dbd279e6beca629df3a34360b1",
+  "lean_sources": [
+    {
+      "path": "EFX48/Definitions.lean",
+      "sha256": "a0c1128873dfcc4dc38219e93b95f273a55517ce3df6ac0e492356fff78a2201"
+    },
+    {
+      "path": "EFX48/UniversalMinimum.lean",
+      "sha256": "bac65e9cc12e6d004d85af096e71d9b062b338bee3c56036a3b5201e3c256e44"
+    },
+    {
+      "path": "EFX48/Peelable.lean",
+      "sha256": "a26e071971a195b7732b0adfd83a87f6bc61b06503cc3bda08e3660b1d7a5f4a"
+    },
+    {
+      "path": "EFX48/PublishedInputs.lean",
+      "sha256": "8cee2d6d0298e997b243e5f788ae5f210fc6665623b68088a5331667877444ec"
+    },
+    {
+      "path": "EFX48/PublishedLifting.lean",
+      "sha256": "0b29de9ef9bbb01d276b7dc1e4b61e78fc95143f29f427a771257798c73703b3"
+    }
+  ],
+  "meaning": "The exact pinned papers contain the complete-EFX theorem statements and definitions used by the Lean standard-input interfaces; the papers remain external trusted mathematics.",
+  "papers": [
+    {
+      "all_fragments_found": true,
+      "expected_sha256": "69d25460d0711e6156d20632292247c51fc50188a799ef5afa407bf983a1dd23",
+      "hash_matches": true,
+      "key": "mahara-n-plus-three",
+      "lean_input": "EFX48.FourAgentSevenGoodStandardInput",
+      "path": "literature/mahara-2107.09901v2.pdf",
+      "required_fragments": [
+        {
+          "found": true,
+          "fragment": "Theorem 3. For general valuations, there exists a complete EFX allocation when m \u2264 n + 3."
+        },
+        {
+          "found": true,
+          "fragment": "X is called EFX if no agent EFX envies another."
+        },
+        {
+          "found": true,
+          "fragment": "X = (X1 , X2 , . . . , Xn ) on M 0 is complete if M 0 = M"
+        }
+      ],
+      "sha256": "69d25460d0711e6156d20632292247c51fc50188a799ef5afa407bf983a1dd23",
+      "source": "https://arxiv.org/pdf/2107.09901v2",
+      "specialization": {
+        "agents": 4,
+        "cardinality_condition": "7 <= 4 + 3",
+        "goods": 7,
+        "valuation_relation": "strictly positive additive valuations are normalized monotone general valuations"
+      },
+      "theorem": "Theorem 3"
+    },
+    {
+      "all_fragments_found": true,
+      "expected_sha256": "a4fc17c93ea60f6b1b2d5e4f7651f0c9c463e27bc805fc1bda1c638494340bd3",
+      "hash_matches": true,
+      "key": "chaudhury-garg-mehlhorn-three-agent",
+      "lean_input": "EFX48.ThreeAgentSevenGoodStandardInput",
+      "path": "literature/chaudhury-garg-mehlhorn-2002.05119v3.pdf",
+      "required_fragments": [
+        {
+          "found": true,
+          "fragment": "Theorem 20. For any instance I = h[3], M, Vi where all vi \u2208 V are additive, an EFX allocation always exists."
+        },
+        {
+          "found": true,
+          "fragment": "We assume that the valuation functions are additive"
+        },
+        {
+          "found": true,
+          "fragment": "an allocation is an EFX allocation if and only if no agent strongly envies another agent."
+        }
+      ],
+      "sha256": "a4fc17c93ea60f6b1b2d5e4f7651f0c9c463e27bc805fc1bda1c638494340bd3",
+      "source": "https://arxiv.org/pdf/2002.05119v3",
+      "specialization": {
+        "agents": 3,
+        "cardinality_condition": "the theorem permits any finite M",
+        "goods": 7,
+        "valuation_relation": "strictly positive real weights are a subclass of the paper's nonnegative additive valuations"
+      },
+      "theorem": "Theorem 20"
+    }
+  ],
+  "schema": "efx48-published-input-audit-v1",
+  "variant_checks": {
+    "additive_three_agent_input": true,
+    "complete_allocation": true,
+    "efx_any_target_good": true,
+    "four_agent_seven_good_is_n_plus_three": true,
+    "paper_theorems_formalized_in_lean": false,
+    "strict_positivity_is_a_valid_restriction": true
+  }
+}

@@ -1,0 +1,6974 @@
+{
+  "active_partition_count": 130,
+  "aggregate": {
+    "completed_witness_count": 34,
+    "full_universe_supported_partition_count": {
+      "histogram": {
+        "1": 8,
+        "2": 5,
+        "3": 5,
+        "4": 2,
+        "5": 6,
+        "6": 3,
+        "7": 3,
+        "8": 1,
+        "11": 1
+      },
+      "max": 11,
+      "mean": 3.7941176470588234,
+      "min": 1
+    },
+    "matching_agent_owns_favorite_counts": {
+      "0:False": 135,
+      "0:True": 101,
+      "1:False": 129,
+      "1:True": 107,
+      "2:False": 134,
+      "2:True": 102,
+      "3:False": 143,
+      "3:True": 93
+    },
+    "obstructed_core_hall_histogram": {
+      "2222:11:1": 189,
+      "2222:15:1": 363,
+      "2222:3:1": 94,
+      "2222:7:1": 26,
+      "3221:10:1": 2,
+      "3221:11:1": 131,
+      "3221:11:2": 73,
+      "3221:12:1": 70,
+      "3221:13:1": 98,
+      "3221:13:2": 141,
+      "3221:14:1": 21,
+      "3221:14:2": 35,
+      "3221:15:1": 565,
+      "3221:15:2": 254,
+      "3221:15:3": 478,
+      "3221:3:1": 13,
+      "3221:5:1": 19,
+      "3221:6:1": 7,
+      "3221:7:1": 15,
+      "3221:7:2": 53,
+      "3221:9:1": 16,
+      "3311:11:1": 4,
+      "3311:11:2": 27,
+      "3311:12:1": 20,
+      "3311:13:1": 18,
+      "3311:13:2": 78,
+      "3311:14:1": 8,
+      "3311:14:2": 4,
+      "3311:15:1": 59,
+      "3311:15:2": 42,
+      "3311:15:3": 375,
+      "3311:5:1": 4,
+      "3311:6:1": 1,
+      "3311:7:1": 8,
+      "3311:7:2": 16,
+      "3311:9:1": 12,
+      "4211:11:1": 37,
+      "4211:11:2": 23,
+      "4211:12:1": 24,
+      "4211:13:1": 9,
+      "4211:13:2": 110,
+      "4211:14:2": 14,
+      "4211:15:1": 116,
+      "4211:15:2": 11,
+      "4211:15:3": 565,
+      "4211:3:1": 1,
+      "4211:5:1": 31,
+      "4211:6:1": 1,
+      "4211:7:1": 4,
+      "4211:7:2": 47,
+      "4211:9:1": 20,
+      "5111:12:1": 3,
+      "5111:13:2": 11,
+      "5111:14:2": 2,
+      "5111:15:3": 10,
+      "5111:5:1": 3,
+      "5111:7:2": 4,
+      "5111:9:1": 1
+    },
+    "removed_partition_graph_degree_pattern_histogram": {
+      "2,2,3,3": 4,
+      "2,2,3,4": 1,
+      "2,2,4,3": 1,
+      "2,3,3,3": 1,
+      "3,2,3,2": 1,
+      "3,3,2,1": 1,
+      "3,3,2,3": 2,
+      "3,3,3,3": 1,
+      "3,4,2,3": 1,
+      "3,4,3,3": 1,
+      "4,3,1,3": 1,
+      "4,3,2,1": 2,
+      "4,3,2,2": 4,
+      "4,3,2,3": 1,
+      "4,3,3,3": 1,
+      "4,4,2,2": 1,
+      "4,4,2,3": 3,
+      "4,4,2,4": 6,
+      "4,4,3,3": 1
+    },
+    "removed_partition_matching_count_by_shape": {
+      "2222:4": 4,
+      "2222:5": 3,
+      "2222:6": 1,
+      "3221:1": 1,
+      "3221:10": 2,
+      "3221:12": 1,
+      "3221:4": 2,
+      "3221:5": 4,
+      "3221:6": 2,
+      "3221:7": 2,
+      "3221:8": 1,
+      "3311:3": 1,
+      "3311:5": 1,
+      "3311:8": 2,
+      "4211:12": 6,
+      "4211:8": 1
+    },
+    "removed_partition_matching_count_histogram": {
+      "1": 1,
+      "3": 1,
+      "4": 6,
+      "5": 8,
+      "6": 3,
+      "7": 2,
+      "8": 4,
+      "10": 2,
+      "12": 7
+    },
+    "removed_partition_universal_feasible_agent_count": {
+      "0": 20,
+      "1": 13,
+      "2": 1,
+      "3": 7
+    }
+  },
+  "checkpoint": "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260729/core-shrinking/favorite-211.shrunk.json",
+  "checkpoint_sha256": "235e3f379442fa54d9c7cd836bc10ef7974625559c32462ecb5a630afc4e5233",
+  "completed_witness_count": 34,
+  "elapsed_seconds_this_run": 243.460266,
+  "host": {
+    "platform": "macOS-26.3.1-arm64-arm-64bit",
+    "python": "3.10.14",
+    "z3": "5.0.0"
+  },
+  "meaning": "exact SAT witnesses obtained by deleting each indispensable partition from the 130-partition UNSAT core",
+  "new_witness_count": 2,
+  "records": [
+    {
+      "full_universe_supported_count_by_shape": {
+        "4211": 1
+      },
+      "full_universe_supported_partition_count": 1,
+      "matching_slacks": [
+        {
+          "minimum": 80,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 90,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 80,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 5,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 80,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 80,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 211,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 80,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 80,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 5,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 211,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 90,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 15,
+        "2222:15:1": 5,
+        "3221:11:1": 13,
+        "3221:13:1": 12,
+        "3221:13:2": 17,
+        "3221:15:1": 11,
+        "3221:5:1": 3,
+        "3221:9:1": 3,
+        "3311:13:2": 14,
+        "3311:15:1": 3,
+        "3311:9:1": 3,
+        "4211:11:1": 2,
+        "4211:12:1": 2,
+        "4211:13:2": 18,
+        "4211:15:1": 6,
+        "4211:9:1": 1,
+        "5111:13:2": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3,
+          4,
+          5
+        ],
+        [
+          2
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "removed_global_partition_index": 1145,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 12,
+        "matchings": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            1,
+            2,
+            3,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            2,
+            1,
+            3,
+            0
+          ],
+          [
+            2,
+            3,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            1,
+            0
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 0,
+      "shape": "4211",
+      "solver_seconds": 118.39993,
+      "values": [
+        [
+          2506,
+          1952,
+          2501,
+          10,
+          10,
+          25,
+          961,
+          1515
+        ],
+        [
+          3894,
+          1687,
+          1907,
+          40,
+          45,
+          85,
+          956,
+          866
+        ],
+        [
+          315,
+          489,
+          482,
+          7,
+          10,
+          7,
+          284,
+          302
+        ],
+        [
+          2466,
+          1932,
+          2496,
+          60,
+          55,
+          30,
+          1570,
+          871
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "2222": 2,
+        "3221": 3
+      },
+      "full_universe_supported_partition_count": 5,
+      "matching_slacks": [
+        {
+          "minimum": 0,
+          "strictly_positive_count": 23,
+          "zero_count": 1
+        },
+        {
+          "minimum": 0,
+          "strictly_positive_count": 23,
+          "zero_count": 1
+        },
+        {
+          "minimum": 66,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1200,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 66,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1200,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 240,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 8447,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 66,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1200,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 66,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 240,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:15:1": 9,
+        "2222:3:1": 7,
+        "2222:7:1": 4,
+        "3221:10:1": 2,
+        "3221:11:1": 1,
+        "3221:14:1": 4,
+        "3221:15:1": 24,
+        "3221:15:2": 10,
+        "3221:15:3": 17,
+        "3311:14:1": 2,
+        "3311:15:1": 4,
+        "3311:15:3": 14,
+        "4211:11:1": 2,
+        "4211:11:2": 1,
+        "4211:13:2": 1,
+        "4211:15:1": 2,
+        "4211:15:3": 24,
+        "5111:15:3": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "removed_global_partition_index": 1152,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 12,
+        "matchings": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            3,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            2,
+            3
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            0,
+            2,
+            1
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 1,
+      "shape": "3221",
+      "solver_seconds": 162.283598,
+      "values": [
+        [
+          1510286,
+          1357760,
+          1358480,
+          151326,
+          76696,
+          151806,
+          944697,
+          564629
+        ],
+        [
+          509740,
+          458898,
+          484399,
+          25261,
+          240,
+          50682,
+          186714,
+          322626
+        ],
+        [
+          33956,
+          33998,
+          33962,
+          6,
+          24,
+          8477,
+          25455,
+          17014
+        ],
+        [
+          679000,
+          688527,
+          721715,
+          75783,
+          42715,
+          85550,
+          280191,
+          484359
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "4211": 1
+      },
+      "full_universe_supported_partition_count": 1,
+      "matching_slacks": [
+        {
+          "minimum": 31305,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 485,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1407,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 28,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 6167,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 6167,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 485,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1407,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 31277,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 28,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 485,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 485,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 13,
+        "2222:15:1": 7,
+        "3221:11:1": 13,
+        "3221:11:2": 7,
+        "3221:13:1": 3,
+        "3221:13:2": 8,
+        "3221:15:1": 12,
+        "3221:15:2": 7,
+        "3221:15:3": 9,
+        "3311:11:2": 2,
+        "3311:13:2": 3,
+        "3311:15:1": 3,
+        "3311:15:2": 1,
+        "3311:15:3": 11,
+        "4211:11:1": 2,
+        "4211:11:2": 1,
+        "4211:13:1": 1,
+        "4211:13:2": 3,
+        "4211:15:1": 2,
+        "4211:15:3": 15,
+        "4211:5:1": 5,
+        "5111:5:1": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3,
+          4,
+          6
+        ],
+        [
+          2
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "removed_global_partition_index": 1160,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 12,
+        "matchings": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            1,
+            2,
+            3,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            2,
+            1,
+            3,
+            0
+          ],
+          [
+            2,
+            3,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            1,
+            0
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 2,
+      "shape": "4211",
+      "solver_seconds": 29.987434,
+      "values": [
+        [
+          75161,
+          43569,
+          75133,
+          168,
+          119,
+          37395,
+          42,
+          37731
+        ],
+        [
+          344465,
+          193541,
+          344437,
+          84,
+          448,
+          43205,
+          140,
+          150952
+        ],
+        [
+          38468,
+          38543,
+          38528,
+          130,
+          75,
+          38293,
+          35,
+          38298
+        ],
+        [
+          76554,
+          39159,
+          76722,
+          175,
+          168,
+          38445,
+          350,
+          37745
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "4211": 1
+      },
+      "full_universe_supported_partition_count": 1,
+      "matching_slacks": [
+        {
+          "minimum": 2064,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 16,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 3496,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 2064,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 2064,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 32,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 16,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 3512,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 32,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 32,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 2064,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 32,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 16,
+        "2222:15:1": 4,
+        "3221:11:1": 10,
+        "3221:11:2": 9,
+        "3221:15:1": 12,
+        "3221:15:2": 10,
+        "3221:15:3": 18,
+        "3311:11:2": 3,
+        "3311:15:1": 3,
+        "3311:15:3": 14,
+        "4211:11:1": 2,
+        "4211:11:2": 1,
+        "4211:15:1": 2,
+        "4211:15:2": 3,
+        "4211:15:3": 20,
+        "4211:7:2": 1,
+        "5111:15:3": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3,
+          4,
+          7
+        ],
+        [
+          2
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "removed_global_partition_index": 1166,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 12,
+        "matchings": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            1,
+            2,
+            3,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            2,
+            1,
+            3,
+            0
+          ],
+          [
+            2,
+            3,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            1,
+            0
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 3,
+      "shape": "4211",
+      "solver_seconds": 43.209836,
+      "values": [
+        [
+          230324,
+          222612,
+          230212,
+          272,
+          240,
+          59373,
+          170743,
+          304
+        ],
+        [
+          115138,
+          111306,
+          115122,
+          168,
+          136,
+          57745,
+          57273,
+          152
+        ],
+        [
+          184039,
+          272969,
+          157447,
+          4400,
+          4432,
+          115554,
+          170775,
+          4464
+        ],
+        [
+          113722,
+          111322,
+          115754,
+          2184,
+          184,
+          57761,
+          55945,
+          168
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "3221": 2
+      },
+      "full_universe_supported_partition_count": 2,
+      "matching_slacks": [
+        {
+          "minimum": 192,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 164,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 174,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 172,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 7,
+        "2222:15:1": 4,
+        "2222:3:1": 9,
+        "3221:11:2": 4,
+        "3221:13:1": 2,
+        "3221:15:1": 21,
+        "3221:15:2": 4,
+        "3221:15:3": 12,
+        "3221:7:1": 3,
+        "3221:7:2": 11,
+        "3221:9:1": 1,
+        "3311:13:1": 2,
+        "3311:15:1": 3,
+        "3311:15:3": 12,
+        "3311:7:1": 1,
+        "3311:7:2": 2,
+        "4211:15:1": 4,
+        "4211:15:3": 17,
+        "4211:7:2": 7,
+        "4211:9:1": 2,
+        "5111:7:2": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "removed_global_partition_index": 1167,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 4,
+        "matchings": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 4,
+      "shape": "3221",
+      "solver_seconds": 38.93726,
+      "values": [
+        [
+          70166,
+          69686,
+          69802,
+          152,
+          288,
+          34651,
+          35495,
+          384
+        ],
+        [
+          35201,
+          34843,
+          34719,
+          184,
+          154,
+          840,
+          34351,
+          20
+        ],
+        [
+          102633,
+          139452,
+          138836,
+          3720,
+          3640,
+          98953,
+          71030,
+          2984
+        ],
+        [
+          35763,
+          34853,
+          45004,
+          870,
+          900,
+          850,
+          11041,
+          11031
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "3311": 1
+      },
+      "full_universe_supported_partition_count": 1,
+      "matching_slacks": [
+        {
+          "minimum": 39,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 34,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 408,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 68,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 34,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 408,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 68,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 9,
+        "2222:15:1": 7,
+        "2222:3:1": 4,
+        "3221:11:1": 6,
+        "3221:12:1": 5,
+        "3221:13:1": 3,
+        "3221:13:2": 8,
+        "3221:14:2": 1,
+        "3221:15:1": 19,
+        "3221:15:2": 7,
+        "3221:15:3": 10,
+        "3311:11:1": 1,
+        "3311:12:1": 2,
+        "3311:13:2": 7,
+        "3311:15:3": 9,
+        "4211:11:1": 3,
+        "4211:13:2": 10,
+        "4211:15:1": 7,
+        "4211:15:3": 10,
+        "5111:12:1": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3,
+          4
+        ],
+        [
+          2
+        ],
+        [
+          5,
+          6,
+          7
+        ]
+      ],
+      "removed_global_partition_index": 1168,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 8,
+        "matchings": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 5,
+      "shape": "3311",
+      "solver_seconds": 14.438487,
+      "values": [
+        [
+          124405,
+          95407,
+          123895,
+          408,
+          170,
+          28964,
+          65627,
+          29168
+        ],
+        [
+          6691,
+          182,
+          6678,
+          13,
+          6,
+          108,
+          34,
+          54
+        ],
+        [
+          95543,
+          123929,
+          123861,
+          102,
+          136,
+          28998,
+          29270,
+          66205
+        ],
+        [
+          55106,
+          123895,
+          137646,
+          13683,
+          102,
+          27536,
+          41355,
+          68721
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "2222": 5
+      },
+      "full_universe_supported_partition_count": 5,
+      "matching_slacks": [
+        {
+          "minimum": 70,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 70,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 49,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 84,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 56,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:15:1": 17,
+        "2222:3:1": 2,
+        "3221:12:1": 5,
+        "3221:13:1": 6,
+        "3221:13:2": 12,
+        "3221:14:1": 2,
+        "3221:14:2": 1,
+        "3221:15:1": 16,
+        "3221:15:2": 10,
+        "3221:15:3": 5,
+        "3221:3:1": 2,
+        "3311:13:1": 1,
+        "3311:13:2": 8,
+        "3311:14:1": 1,
+        "3311:15:2": 4,
+        "3311:15:3": 6,
+        "4211:12:1": 1,
+        "4211:13:2": 7,
+        "4211:15:1": 4,
+        "4211:15:3": 16,
+        "4211:7:2": 2,
+        "5111:13:2": 1
+      },
+      "partition": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "removed_global_partition_index": 1175,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 5,
+        "matchings": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            2,
+            1,
+            3,
+            0
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 6,
+      "shape": "2222",
+      "solver_seconds": 22.774479,
+      "values": [
+        [
+          113274,
+          107636,
+          110413,
+          2833,
+          2945,
+          5666,
+          61659,
+          48838
+        ],
+        [
+          37674,
+          26916,
+          26839,
+          10828,
+          98,
+          10898,
+          49,
+          14
+        ],
+        [
+          16312,
+          32246,
+          32239,
+          42,
+          98,
+          28,
+          16088,
+          16263
+        ],
+        [
+          107720,
+          107692,
+          107776,
+          2833,
+          392,
+          112,
+          61687,
+          65052
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "2222": 2,
+        "3221": 2
+      },
+      "full_universe_supported_partition_count": 4,
+      "matching_slacks": [
+        {
+          "minimum": 8,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 5,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 45,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 19,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 5,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 45,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 19,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:15:1": 13,
+        "2222:3:1": 7,
+        "3221:11:1": 1,
+        "3221:11:2": 1,
+        "3221:12:1": 3,
+        "3221:15:1": 22,
+        "3221:15:2": 10,
+        "3221:15:3": 20,
+        "3221:3:1": 1,
+        "3311:15:1": 4,
+        "3311:15:2": 2,
+        "3311:15:3": 14,
+        "4211:11:1": 2,
+        "4211:12:1": 1,
+        "4211:14:2": 1,
+        "4211:15:1": 2,
+        "4211:15:3": 24,
+        "5111:15:3": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "removed_global_partition_index": 1182,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 7,
+        "matchings": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 7,
+      "shape": "3221",
+      "solver_seconds": 19.924911,
+      "values": [
+        [
+          1918,
+          1767,
+          1873,
+          15,
+          36,
+          71,
+          291,
+          1617
+        ],
+        [
+          1917,
+          1768,
+          1846,
+          14,
+          65,
+          72,
+          290,
+          1616
+        ],
+        [
+          39,
+          14959,
+          14902,
+          96,
+          210,
+          159,
+          5449,
+          9714
+        ],
+        [
+          1720,
+          1873,
+          1874,
+          15,
+          88,
+          70,
+          330,
+          1618
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "2222": 2,
+        "3221": 2
+      },
+      "full_universe_supported_partition_count": 4,
+      "matching_slacks": [
+        {
+          "minimum": 153,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 272,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 272,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 272,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 272,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 153,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 153,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 442,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 255,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 153,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:15:1": 13,
+        "2222:3:1": 7,
+        "3221:12:1": 4,
+        "3221:15:1": 23,
+        "3221:15:2": 10,
+        "3221:15:3": 18,
+        "3221:3:1": 1,
+        "3221:7:2": 2,
+        "3311:12:1": 2,
+        "3311:15:1": 1,
+        "3311:15:2": 3,
+        "3311:15:3": 14,
+        "4211:11:2": 1,
+        "4211:12:1": 1,
+        "4211:15:1": 2,
+        "4211:15:3": 23,
+        "4211:7:1": 2,
+        "4211:7:2": 1,
+        "5111:15:3": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "removed_global_partition_index": 1189,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 10,
+        "matchings": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            3,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            2,
+            3
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            0,
+            2,
+            1
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 8,
+      "shape": "3221",
+      "solver_seconds": 24.766369,
+      "values": [
+        [
+          29169,
+          28897,
+          27141,
+          153,
+          136,
+          306,
+          14882,
+          14270
+        ],
+        [
+          230214,
+          223739,
+          216992,
+          6339,
+          5931,
+          6611,
+          67470,
+          162336
+        ],
+        [
+          20105,
+          27175,
+          27141,
+          6662,
+          136,
+          51,
+          13409,
+          20275
+        ],
+        [
+          53976,
+          54248,
+          54316,
+          6475,
+          238,
+          136,
+          47433,
+          13086
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "2222": 5,
+        "3221": 6
+      },
+      "full_universe_supported_partition_count": 11,
+      "matching_slacks": [
+        {
+          "minimum": 124,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 124,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 8,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 8,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 4,
+        "2222:15:1": 13,
+        "2222:3:1": 2,
+        "3221:12:1": 5,
+        "3221:13:1": 4,
+        "3221:13:2": 10,
+        "3221:14:1": 2,
+        "3221:15:1": 13,
+        "3221:15:2": 10,
+        "3221:15:3": 11,
+        "3221:3:1": 1,
+        "3221:7:2": 3,
+        "3311:12:1": 2,
+        "3311:13:2": 3,
+        "3311:15:2": 4,
+        "3311:15:3": 11,
+        "4211:11:2": 1,
+        "4211:13:2": 6,
+        "4211:15:1": 4,
+        "4211:15:3": 18,
+        "4211:3:1": 1,
+        "5111:13:2": 1
+      },
+      "partition": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "removed_global_partition_index": 1193,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 4,
+        "matchings": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            1,
+            3,
+            0
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 9,
+      "shape": "2222",
+      "solver_seconds": 8.300439,
+      "values": [
+        [
+          339633,
+          339565,
+          339581,
+          48,
+          60,
+          339381,
+          72,
+          228
+        ],
+        [
+          338641,
+          338113,
+          337933,
+          705,
+          357,
+          882,
+          2121,
+          174
+        ],
+        [
+          4812774,
+          6791220,
+          6734660,
+          339821,
+          113280,
+          4416393,
+          56640,
+          3906572
+        ],
+        [
+          6451959,
+          5434336,
+          6791700,
+          339741,
+          80,
+          4416473,
+          677962,
+          3059109
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "3221": 2
+      },
+      "full_universe_supported_partition_count": 2,
+      "matching_slacks": [
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 4,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 4,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 7,
+        "2222:15:1": 8,
+        "2222:3:1": 5,
+        "3221:13:1": 3,
+        "3221:14:2": 4,
+        "3221:15:1": 24,
+        "3221:15:2": 5,
+        "3221:15:3": 8,
+        "3221:7:1": 3,
+        "3221:7:2": 10,
+        "3221:9:1": 1,
+        "3311:13:1": 2,
+        "3311:15:1": 3,
+        "3311:15:3": 9,
+        "3311:7:1": 1,
+        "3311:7:2": 5,
+        "4211:15:1": 4,
+        "4211:15:3": 17,
+        "4211:7:2": 7,
+        "4211:9:1": 2,
+        "5111:7:2": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3,
+          6
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "removed_global_partition_index": 1197,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 6,
+        "matchings": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 10,
+      "shape": "3221",
+      "solver_seconds": 5.676909,
+      "values": [
+        [
+          8414,
+          8298,
+          8318,
+          24,
+          84,
+          4099,
+          100,
+          4311
+        ],
+        [
+          9014,
+          7692,
+          7556,
+          28,
+          244,
+          4695,
+          104,
+          4315
+        ],
+        [
+          2944,
+          4151,
+          4099,
+          126,
+          124,
+          2816,
+          54,
+          2510
+        ],
+        [
+          8350,
+          8287,
+          8356,
+          21,
+          60,
+          6,
+          126,
+          30
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "2222": 5,
+        "3221": 3
+      },
+      "full_universe_supported_partition_count": 8,
+      "matching_slacks": [
+        {
+          "minimum": 320,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 96,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 96,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 11735,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 12279,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 0,
+          "strictly_positive_count": 23,
+          "zero_count": 1
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 1,
+        "2222:15:1": 12,
+        "2222:3:1": 3,
+        "2222:7:1": 3,
+        "3221:12:1": 5,
+        "3221:13:1": 2,
+        "3221:14:1": 1,
+        "3221:15:1": 13,
+        "3221:15:2": 13,
+        "3221:15:3": 23,
+        "3221:3:1": 2,
+        "3311:12:1": 1,
+        "3311:13:1": 1,
+        "3311:15:2": 4,
+        "3311:15:3": 14,
+        "4211:11:2": 1,
+        "4211:12:1": 1,
+        "4211:13:2": 5,
+        "4211:15:1": 4,
+        "4211:15:2": 1,
+        "4211:15:3": 18,
+        "5111:15:3": 1
+      },
+      "partition": [
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "removed_global_partition_index": 1202,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 6,
+        "matchings": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            2,
+            1,
+            0,
+            3
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 11,
+      "shape": "2222",
+      "solver_seconds": 33.339274,
+      "values": [
+        [
+          2307753,
+          2215921,
+          2261581,
+          45916,
+          92344,
+          1485453,
+          775872,
+          91064
+        ],
+        [
+          302047,
+          277809,
+          266106,
+          24558,
+          36037,
+          144500,
+          97016,
+          11415
+        ],
+        [
+          254531,
+          277841,
+          266138,
+          32,
+          11575,
+          144564,
+          181497,
+          23310
+        ],
+        [
+          217374,
+          277777,
+          290088,
+          24590,
+          12311,
+          144532,
+          181465,
+          11351
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "2222": 5
+      },
+      "full_universe_supported_partition_count": 5,
+      "matching_slacks": [
+        {
+          "minimum": 34,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 34,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 68,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 68,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:15:1": 16,
+        "2222:3:1": 3,
+        "3221:11:2": 2,
+        "3221:12:1": 5,
+        "3221:13:1": 2,
+        "3221:13:2": 4,
+        "3221:14:1": 1,
+        "3221:14:2": 6,
+        "3221:15:1": 14,
+        "3221:15:2": 10,
+        "3221:15:3": 13,
+        "3221:3:1": 1,
+        "3221:6:1": 1,
+        "3311:13:1": 1,
+        "3311:14:1": 1,
+        "3311:14:2": 2,
+        "3311:15:2": 4,
+        "3311:15:3": 12,
+        "4211:11:2": 2,
+        "4211:12:1": 6,
+        "4211:14:2": 1,
+        "4211:15:1": 4,
+        "4211:15:3": 17,
+        "5111:12:1": 1
+      },
+      "partition": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "removed_global_partition_index": 1220,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 4,
+        "matchings": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 12,
+      "shape": "2222",
+      "solver_seconds": 8.96782,
+      "values": [
+        [
+          147077,
+          110040,
+          140955,
+          17,
+          6156,
+          37054,
+          62613,
+          6190
+        ],
+        [
+          140020,
+          120005,
+          110006,
+          20049,
+          40013,
+          30031,
+          39945,
+          10033
+        ],
+        [
+          103850,
+          110057,
+          110023,
+          6258,
+          93069,
+          17,
+          80621,
+          6207
+        ],
+        [
+          6684,
+          140955,
+          140972,
+          20066,
+          80553,
+          20100,
+          80604,
+          20168
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "4211": 1
+      },
+      "full_universe_supported_partition_count": 1,
+      "matching_slacks": [
+        {
+          "minimum": 1997,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 47,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1997,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 5,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1997,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1997,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 47,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1997,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1997,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 5,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 47,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 47,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 10,
+        "2222:15:1": 10,
+        "3221:11:1": 13,
+        "3221:11:2": 2,
+        "3221:12:1": 1,
+        "3221:13:2": 3,
+        "3221:14:2": 2,
+        "3221:15:1": 12,
+        "3221:15:2": 11,
+        "3221:15:3": 15,
+        "3311:11:2": 2,
+        "3311:13:2": 3,
+        "3311:15:1": 3,
+        "3311:15:2": 1,
+        "3311:15:3": 11,
+        "4211:11:1": 2,
+        "4211:11:2": 1,
+        "4211:13:1": 1,
+        "4211:13:2": 3,
+        "4211:15:1": 2,
+        "4211:15:3": 15,
+        "4211:5:1": 5,
+        "5111:5:1": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3,
+          5,
+          6
+        ],
+        [
+          2
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "removed_global_partition_index": 1229,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 12,
+        "matchings": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            1,
+            2,
+            3,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            2,
+            1,
+            3,
+            0
+          ],
+          [
+            2,
+            3,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            1,
+            0
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 13,
+      "shape": "4211",
+      "solver_seconds": 25.589792,
+      "values": [
+        [
+          41546,
+          30732,
+          41516,
+          195,
+          26210,
+          60,
+          120,
+          15291
+        ],
+        [
+          15501,
+          10249,
+          15471,
+          75,
+          5342,
+          115,
+          35,
+          5102
+        ],
+        [
+          2073,
+          2089,
+          2087,
+          14,
+          2041,
+          3,
+          6,
+          2065
+        ],
+        [
+          39746,
+          33897,
+          41531,
+          240,
+          16041,
+          390,
+          135,
+          23690
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "2222": 2,
+        "3221": 3
+      },
+      "full_universe_supported_partition_count": 5,
+      "matching_slacks": [
+        {
+          "minimum": 36074113,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 27734218,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 36246863,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 112781367,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 27734218,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 36246863,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 2,
+        "2222:15:1": 16,
+        "2222:3:1": 2,
+        "3221:11:1": 2,
+        "3221:12:1": 5,
+        "3221:15:1": 20,
+        "3221:15:2": 9,
+        "3221:15:3": 21,
+        "3221:3:1": 1,
+        "3311:12:1": 4,
+        "3311:15:2": 2,
+        "3311:15:3": 14,
+        "4211:11:1": 2,
+        "4211:12:1": 1,
+        "4211:13:2": 5,
+        "4211:15:1": 2,
+        "4211:15:2": 2,
+        "4211:15:3": 18,
+        "5111:13:2": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "removed_global_partition_index": 1233,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 6,
+        "matchings": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 14,
+      "shape": "3221",
+      "solver_seconds": 16.136799,
+      "values": [
+        [
+          12758202435,
+          10748731970,
+          11662303533,
+          1092962152,
+          4309594258,
+          120072989,
+          2003596965,
+          7529163114
+        ],
+        [
+          814164959,
+          624503588,
+          701383592,
+          76880004,
+          194565899,
+          36074113,
+          117685895,
+          389131798
+        ],
+        [
+          604350737,
+          624676338,
+          617785971,
+          13953484,
+          489618081,
+          6890367,
+          6890367,
+          590224503
+        ],
+        [
+          172750,
+          797483597,
+          869977323,
+          72493726,
+          489445331,
+          36246863,
+          117685895,
+          570884363
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "4211": 1
+      },
+      "full_universe_supported_partition_count": 1,
+      "matching_slacks": [
+        {
+          "minimum": 1472,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 46,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 26648,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1265,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1472,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 46,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 26625,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1265,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 13,
+        "2222:15:1": 7,
+        "3221:11:1": 11,
+        "3221:11:2": 4,
+        "3221:13:1": 3,
+        "3221:13:2": 12,
+        "3221:15:1": 12,
+        "3221:15:2": 4,
+        "3221:15:3": 11,
+        "3221:7:2": 2,
+        "3311:11:2": 3,
+        "3311:13:2": 7,
+        "3311:15:1": 3,
+        "3311:15:3": 7,
+        "4211:11:1": 2,
+        "4211:11:2": 1,
+        "4211:12:1": 1,
+        "4211:13:1": 2,
+        "4211:13:2": 11,
+        "4211:15:1": 2,
+        "4211:15:3": 9,
+        "4211:5:1": 1,
+        "5111:13:2": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3,
+          5,
+          7
+        ],
+        [
+          2
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "removed_global_partition_index": 1235,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 8,
+        "matchings": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 15,
+      "shape": "4211",
+      "solver_seconds": 12.293489,
+      "values": [
+        [
+          166581,
+          139358,
+          166558,
+          276,
+          83601,
+          184,
+          82819,
+          299
+        ],
+        [
+          639262,
+          250044,
+          639124,
+          897,
+          140623,
+          621,
+          248388,
+          69
+        ],
+        [
+          139059,
+          139335,
+          139243,
+          253,
+          138668,
+          115,
+          82773,
+          230
+        ],
+        [
+          317745,
+          316963,
+          321287,
+          644,
+          154269,
+          736,
+          165592,
+          2116
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "3221": 2
+      },
+      "full_universe_supported_partition_count": 2,
+      "matching_slacks": [
+        {
+          "minimum": 48,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 48,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 0,
+          "strictly_positive_count": 23,
+          "zero_count": 1
+        },
+        {
+          "minimum": 44,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 7,
+        "2222:15:1": 8,
+        "2222:3:1": 5,
+        "3221:13:1": 2,
+        "3221:13:2": 3,
+        "3221:15:1": 22,
+        "3221:15:2": 4,
+        "3221:15:3": 10,
+        "3221:7:1": 3,
+        "3221:7:2": 13,
+        "3221:9:1": 1,
+        "3311:13:1": 1,
+        "3311:15:1": 1,
+        "3311:15:3": 9,
+        "3311:7:1": 3,
+        "3311:7:2": 5,
+        "3311:9:1": 1,
+        "4211:15:1": 4,
+        "4211:15:3": 14,
+        "4211:7:2": 10,
+        "4211:9:1": 2,
+        "5111:7:2": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "removed_global_partition_index": 1236,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 4,
+        "matchings": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 16,
+      "shape": "3221",
+      "solver_seconds": 34.27459,
+      "values": [
+        [
+          1225,
+          1145,
+          1177,
+          28,
+          1053,
+          4,
+          168,
+          56
+        ],
+        [
+          3693,
+          3501,
+          3477,
+          96,
+          1039,
+          72,
+          2642,
+          48
+        ],
+        [
+          1157,
+          1185,
+          1181,
+          28,
+          1105,
+          24,
+          172,
+          4
+        ],
+        [
+          3705,
+          3573,
+          4744,
+          120,
+          1051,
+          84,
+          24,
+          1267
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "3221": 2,
+        "3311": 1
+      },
+      "full_universe_supported_partition_count": 3,
+      "matching_slacks": [
+        {
+          "minimum": 1196,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 598,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1242,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 12,
+        "2222:15:1": 2,
+        "2222:3:1": 3,
+        "2222:7:1": 3,
+        "3221:11:1": 12,
+        "3221:11:2": 7,
+        "3221:12:1": 2,
+        "3221:13:1": 6,
+        "3221:13:2": 9,
+        "3221:15:1": 12,
+        "3221:15:2": 4,
+        "3221:15:3": 1,
+        "3221:5:1": 3,
+        "3221:9:1": 3,
+        "3311:11:2": 6,
+        "3311:13:1": 1,
+        "3311:13:2": 7,
+        "3311:15:1": 2,
+        "3311:15:3": 1,
+        "3311:9:1": 2,
+        "4211:11:1": 2,
+        "4211:11:2": 5,
+        "4211:13:1": 1,
+        "4211:13:2": 8,
+        "4211:15:1": 2,
+        "4211:15:3": 11,
+        "4211:9:1": 1,
+        "5111:13:2": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          2
+        ],
+        [
+          4,
+          6,
+          7
+        ]
+      ],
+      "removed_global_partition_index": 1237,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 3,
+        "matchings": [
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 17,
+      "shape": "3311",
+      "solver_seconds": 12.163058,
+      "values": [
+        [
+          761070,
+          648722,
+          760472,
+          552,
+          55875,
+          111152,
+          481097,
+          224144
+        ],
+        [
+          463080,
+          264742,
+          396975,
+          253,
+          230,
+          65898,
+          132026,
+          198338
+        ],
+        [
+          665972,
+          989735,
+          197901,
+          552,
+          414,
+          197717,
+          594163,
+          396630
+        ],
+        [
+          333009,
+          324384,
+          398953,
+          299,
+          8993,
+          65921,
+          140835,
+          249148
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "2222": 5,
+        "3221": 2
+      },
+      "full_universe_supported_partition_count": 7,
+      "matching_slacks": [
+        {
+          "minimum": 8,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 8,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 72,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 72,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:15:1": 18,
+        "2222:3:1": 1,
+        "3221:11:2": 6,
+        "3221:12:1": 5,
+        "3221:13:1": 11,
+        "3221:13:2": 3,
+        "3221:14:1": 3,
+        "3221:15:1": 13,
+        "3221:15:2": 3,
+        "3221:15:3": 15,
+        "3311:12:1": 2,
+        "3311:13:1": 2,
+        "3311:13:2": 3,
+        "3311:14:1": 1,
+        "3311:15:2": 1,
+        "3311:15:3": 11,
+        "4211:12:1": 1,
+        "4211:13:2": 6,
+        "4211:15:1": 4,
+        "4211:15:3": 17,
+        "4211:5:1": 1,
+        "4211:7:2": 1,
+        "5111:13:2": 1
+      },
+      "partition": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "removed_global_partition_index": 1241,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 4,
+        "matchings": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 18,
+      "shape": "2222",
+      "solver_seconds": 32.449531,
+      "values": [
+        [
+          1406230,
+          1277956,
+          1342163,
+          7280,
+          972292,
+          64347,
+          128414,
+          427078
+        ],
+        [
+          40251,
+          40199,
+          40111,
+          60,
+          39963,
+          48,
+          20,
+          84
+        ],
+        [
+          200735,
+          281421,
+          280749,
+          1456,
+          160028,
+          39307,
+          700,
+          160756
+        ],
+        [
+          281316,
+          319524,
+          319559,
+          1855,
+          243038,
+          38243,
+          1925,
+          200980
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "3221": 3
+      },
+      "full_universe_supported_partition_count": 3,
+      "matching_slacks": [
+        {
+          "minimum": 1,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 17,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 17,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 2429,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 5336,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 5304,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 5336,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 5,
+        "2222:15:1": 12,
+        "2222:3:1": 3,
+        "3221:11:1": 3,
+        "3221:12:1": 3,
+        "3221:15:1": 25,
+        "3221:15:2": 6,
+        "3221:15:3": 21,
+        "3311:12:1": 2,
+        "3311:15:1": 4,
+        "3311:15:3": 14,
+        "4211:11:1": 3,
+        "4211:13:2": 6,
+        "4211:15:1": 2,
+        "4211:15:3": 18,
+        "4211:9:1": 1,
+        "5111:13:2": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3,
+          6
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "removed_global_partition_index": 1245,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 7,
+        "matchings": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 19,
+      "shape": "3221",
+      "solver_seconds": 7.136672,
+      "values": [
+        [
+          515680,
+          446544,
+          478578,
+          31740,
+          355272,
+          37060,
+          2723,
+          157727
+        ],
+        [
+          16057,
+          10709,
+          10721,
+          11,
+          5349,
+          16,
+          2,
+          5357
+        ],
+        [
+          64502,
+          75075,
+          75054,
+          5290,
+          59205,
+          5262,
+          5304,
+          47862
+        ],
+        [
+          66406,
+          74431,
+          79756,
+          5297,
+          42537,
+          15940,
+          5332,
+          47855
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "3221": 3
+      },
+      "full_universe_supported_partition_count": 3,
+      "matching_slacks": [
+        {
+          "minimum": 16,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 16,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 112,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 112,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 68,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 68,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 128,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 360,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:15:1": 11,
+        "2222:3:1": 3,
+        "2222:7:1": 6,
+        "3221:11:1": 1,
+        "3221:11:2": 6,
+        "3221:12:1": 4,
+        "3221:15:1": 26,
+        "3221:15:2": 3,
+        "3221:15:3": 18,
+        "3311:15:1": 6,
+        "3311:15:3": 14,
+        "4211:11:1": 2,
+        "4211:13:2": 6,
+        "4211:15:1": 2,
+        "4211:15:3": 18,
+        "4211:9:1": 2,
+        "5111:13:2": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          5,
+          6
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "removed_global_partition_index": 1249,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 8,
+        "matchings": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            2,
+            3
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 20,
+      "shape": "3221",
+      "solver_seconds": 9.459974,
+      "values": [
+        [
+          31163,
+          30847,
+          30887,
+          272,
+          30251,
+          156,
+          164,
+          796
+        ],
+        [
+          127532,
+          123420,
+          123500,
+          256,
+          90365,
+          160,
+          64,
+          32847
+        ],
+        [
+          61910,
+          62054,
+          61758,
+          136,
+          31087,
+          304,
+          144,
+          31679
+        ],
+        [
+          156491,
+          246808,
+          247064,
+          32879,
+          180762,
+          24495,
+          8640,
+          99149
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "2222": 1,
+        "3221": 4
+      },
+      "full_universe_supported_partition_count": 5,
+      "matching_slacks": [
+        {
+          "minimum": 160,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 203,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 28,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 14,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 203,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 8,
+        "2222:15:1": 10,
+        "2222:3:1": 2,
+        "3221:13:1": 4,
+        "3221:13:2": 4,
+        "3221:15:1": 20,
+        "3221:15:2": 3,
+        "3221:15:3": 22,
+        "3221:7:1": 2,
+        "3221:7:2": 1,
+        "3221:9:1": 2,
+        "3311:13:1": 1,
+        "3311:15:1": 2,
+        "3311:15:3": 14,
+        "3311:7:1": 1,
+        "3311:9:1": 2,
+        "4211:15:1": 4,
+        "4211:15:2": 1,
+        "4211:15:3": 18,
+        "4211:7:2": 5,
+        "4211:9:1": 2,
+        "5111:7:2": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3,
+          7
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "removed_global_partition_index": 1251,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 5,
+        "matchings": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 21,
+      "shape": "3221",
+      "solver_seconds": 6.63621,
+      "values": [
+        [
+          31213,
+          30401,
+          30849,
+          392,
+          13137,
+          756,
+          18048,
+          84
+        ],
+        [
+          9078,
+          8686,
+          8654,
+          104,
+          4635,
+          64,
+          4435,
+          24
+        ],
+        [
+          4729,
+          8548,
+          8520,
+          28,
+          4470,
+          203,
+          4505,
+          217
+        ],
+        [
+          6957,
+          8422,
+          8520,
+          91,
+          259,
+          196,
+          6754,
+          21
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "3221": 2
+      },
+      "full_universe_supported_partition_count": 2,
+      "matching_slacks": [
+        {
+          "minimum": 24,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1724,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 24,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 48,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1724,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:15:1": 9,
+        "2222:3:1": 4,
+        "2222:7:1": 7,
+        "3221:11:1": 3,
+        "3221:11:2": 2,
+        "3221:13:1": 2,
+        "3221:15:1": 20,
+        "3221:15:2": 5,
+        "3221:15:3": 23,
+        "3221:5:1": 2,
+        "3221:7:1": 1,
+        "3311:11:1": 3,
+        "3311:13:1": 1,
+        "3311:15:1": 1,
+        "3311:15:3": 14,
+        "3311:5:1": 1,
+        "4211:11:2": 2,
+        "4211:15:1": 2,
+        "4211:15:3": 22,
+        "4211:5:1": 1,
+        "4211:7:1": 2,
+        "4211:7:2": 1,
+        "5111:15:3": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          5,
+          7
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "removed_global_partition_index": 1252,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 5,
+        "matchings": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            2,
+            3
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 22,
+      "shape": "3221",
+      "solver_seconds": 5.696346,
+      "values": [
+        [
+          61151,
+          58539,
+          58383,
+          2636,
+          12900,
+          36,
+          48227,
+          168
+        ],
+        [
+          40806,
+          39026,
+          38162,
+          1712,
+          20807,
+          16,
+          19991,
+          840
+        ],
+        [
+          20407,
+          40406,
+          40278,
+          20039,
+          20079,
+          32,
+          19999,
+          120
+        ],
+        [
+          17817,
+          19517,
+          19529,
+          856,
+          4296,
+          860,
+          16953,
+          852
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "3221": 6
+      },
+      "full_universe_supported_partition_count": 6,
+      "matching_slacks": [
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 114,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 0,
+          "strictly_positive_count": 23,
+          "zero_count": 1
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:15:1": 20,
+        "3221:11:2": 3,
+        "3221:13:1": 1,
+        "3221:13:2": 5,
+        "3221:14:2": 5,
+        "3221:15:1": 16,
+        "3221:15:2": 14,
+        "3221:15:3": 5,
+        "3221:5:1": 2,
+        "3221:6:1": 3,
+        "3221:7:2": 2,
+        "3221:9:1": 2,
+        "3311:13:2": 3,
+        "3311:15:2": 1,
+        "3311:15:3": 15,
+        "3311:6:1": 1,
+        "4211:13:2": 1,
+        "4211:15:1": 6,
+        "4211:15:3": 19,
+        "4211:9:1": 4,
+        "5111:9:1": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          4,
+          6,
+          7
+        ]
+      ],
+      "removed_global_partition_index": 1253,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 5,
+        "matchings": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            1,
+            0,
+            2,
+            3
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            0,
+            2,
+            1
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 23,
+      "shape": "3221",
+      "solver_seconds": 33.027831,
+      "values": [
+        [
+          7232,
+          7118,
+          7028,
+          150,
+          2684,
+          57,
+          2597,
+          2894
+        ],
+        [
+          9811,
+          9703,
+          9808,
+          147,
+          150,
+          54,
+          48,
+          39
+        ],
+        [
+          9808,
+          9820,
+          9817,
+          240,
+          21,
+          6,
+          12,
+          36
+        ],
+        [
+          9512,
+          14886,
+          15180,
+          294,
+          5362,
+          2231,
+          6993,
+          5062
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "2222": 5,
+        "3221": 2
+      },
+      "full_universe_supported_partition_count": 7,
+      "matching_slacks": [
+        {
+          "minimum": 144,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 108,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 12,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 12,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 12,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:15:1": 16,
+        "2222:3:1": 3,
+        "3221:12:1": 6,
+        "3221:13:1": 2,
+        "3221:13:2": 5,
+        "3221:14:1": 1,
+        "3221:14:2": 4,
+        "3221:15:1": 12,
+        "3221:15:2": 9,
+        "3221:15:3": 18,
+        "3221:3:1": 2,
+        "3311:12:1": 2,
+        "3311:15:2": 4,
+        "3311:15:3": 14,
+        "4211:12:1": 1,
+        "4211:14:2": 5,
+        "4211:15:1": 4,
+        "4211:15:2": 2,
+        "4211:15:3": 18,
+        "5111:14:2": 1
+      },
+      "partition": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "removed_global_partition_index": 1256,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 5,
+        "matchings": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            2,
+            1,
+            0,
+            3
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 24,
+      "shape": "2222",
+      "solver_seconds": 3.275985,
+      "values": [
+        [
+          14535,
+          13901,
+          13925,
+          606,
+          12019,
+          638,
+          642,
+          622
+        ],
+        [
+          28298,
+          28082,
+          27866,
+          424,
+          13513,
+          14769,
+          632,
+          192
+        ],
+        [
+          42123,
+          42135,
+          42003,
+          132,
+          28922,
+          14965,
+          108,
+          276
+        ],
+        [
+          29066,
+          41739,
+          41787,
+          120,
+          28934,
+          28802,
+          156,
+          60
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "4211": 1
+      },
+      "full_universe_supported_partition_count": 1,
+      "matching_slacks": [
+        {
+          "minimum": 27,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 4,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 3441,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 2058,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 2058,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 4,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 3442,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 27,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 350,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 350,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 11,
+        "2222:15:1": 9,
+        "3221:11:1": 10,
+        "3221:11:2": 3,
+        "3221:13:1": 3,
+        "3221:15:1": 12,
+        "3221:15:2": 9,
+        "3221:15:3": 14,
+        "3221:5:1": 4,
+        "3221:7:2": 4,
+        "3311:11:2": 2,
+        "3311:15:1": 3,
+        "3311:15:2": 1,
+        "3311:15:3": 7,
+        "3311:5:1": 3,
+        "3311:7:2": 4,
+        "4211:11:1": 2,
+        "4211:11:2": 1,
+        "4211:13:1": 1,
+        "4211:15:1": 2,
+        "4211:15:3": 9,
+        "4211:5:1": 8,
+        "4211:7:2": 6,
+        "5111:5:1": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3,
+          6,
+          7
+        ],
+        [
+          2
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "removed_global_partition_index": 1259,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 12,
+        "matchings": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            1,
+            2,
+            3,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            2,
+            1,
+            3,
+            0
+          ],
+          [
+            2,
+            3,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            1,
+            0
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 25,
+      "shape": "4211",
+      "solver_seconds": 8.454184,
+      "values": [
+        [
+          34457,
+          20505,
+          34451,
+          132,
+          14972,
+          19473,
+          378,
+          516
+        ],
+        [
+          6924,
+          3471,
+          6923,
+          2,
+          3457,
+          26,
+          4,
+          7
+        ],
+        [
+          20714,
+          20894,
+          20889,
+          100,
+          20714,
+          20689,
+          20,
+          50
+        ],
+        [
+          27516,
+          13674,
+          27688,
+          84,
+          7067,
+          6943,
+          248,
+          36
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "2222": 2,
+        "3221": 3
+      },
+      "full_universe_supported_partition_count": 5,
+      "matching_slacks": [
+        {
+          "minimum": 0,
+          "strictly_positive_count": 23,
+          "zero_count": 1
+        },
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 0,
+          "strictly_positive_count": 23,
+          "zero_count": 1
+        },
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 0,
+          "strictly_positive_count": 23,
+          "zero_count": 1
+        },
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 5,
+        "2222:15:1": 6,
+        "2222:3:1": 6,
+        "2222:7:1": 3,
+        "3221:13:1": 3,
+        "3221:14:2": 5,
+        "3221:15:1": 19,
+        "3221:15:2": 5,
+        "3221:15:3": 22,
+        "3221:7:1": 3,
+        "3221:9:1": 1,
+        "3311:12:1": 1,
+        "3311:13:1": 2,
+        "3311:15:1": 3,
+        "3311:15:3": 14,
+        "4211:15:1": 4,
+        "4211:15:3": 23,
+        "4211:7:2": 1,
+        "4211:9:1": 2,
+        "5111:15:3": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "removed_global_partition_index": 1260,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 10,
+        "matchings": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            3,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            2,
+            3
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            0,
+            2,
+            1
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 26,
+      "shape": "3221",
+      "solver_seconds": 11.063672,
+      "values": [
+        [
+          13185,
+          12816,
+          12891,
+          147,
+          5126,
+          7993,
+          297,
+          225
+        ],
+        [
+          13182,
+          13146,
+          13131,
+          24,
+          8869,
+          4310,
+          6,
+          12
+        ],
+        [
+          8902,
+          13149,
+          12888,
+          27,
+          8872,
+          7996,
+          291,
+          555
+        ],
+        [
+          12998,
+          12901,
+          13095,
+          94,
+          8866,
+          4329,
+          294,
+          103
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "3311": 1
+      },
+      "full_universe_supported_partition_count": 1,
+      "matching_slacks": [
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 23,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 11,
+        "2222:15:1": 9,
+        "3221:11:1": 13,
+        "3221:13:1": 5,
+        "3221:13:2": 4,
+        "3221:15:1": 9,
+        "3221:15:2": 3,
+        "3221:15:3": 25,
+        "3311:11:2": 1,
+        "3311:13:2": 3,
+        "3311:15:1": 2,
+        "3311:15:3": 12,
+        "3311:9:1": 1,
+        "4211:11:1": 2,
+        "4211:13:1": 1,
+        "4211:13:2": 1,
+        "4211:15:1": 4,
+        "4211:15:3": 18,
+        "4211:5:1": 4,
+        "5111:13:2": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3,
+          6
+        ],
+        [
+          2
+        ],
+        [
+          4,
+          5,
+          7
+        ]
+      ],
+      "removed_global_partition_index": 1261,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 8,
+        "matchings": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 27,
+      "shape": "3311",
+      "solver_seconds": 4.724366,
+      "values": [
+        [
+          2497,
+          2295,
+          2489,
+          113,
+          2080,
+          317,
+          10,
+          91
+        ],
+        [
+          2496,
+          2440,
+          2491,
+          11,
+          2402,
+          46,
+          2,
+          4
+        ],
+        [
+          12,
+          9830,
+          9824,
+          81,
+          6243,
+          3644,
+          15,
+          27
+        ],
+        [
+          2461,
+          2439,
+          2490,
+          28,
+          2380,
+          80,
+          6,
+          8
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "3221": 2
+      },
+      "full_universe_supported_partition_count": 2,
+      "matching_slacks": [
+        {
+          "minimum": 8,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 15,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 6,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 10,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 4,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 13,
+        "2222:15:1": 7,
+        "3221:11:1": 6,
+        "3221:11:2": 13,
+        "3221:15:1": 18,
+        "3221:15:2": 11,
+        "3221:15:3": 9,
+        "3221:7:2": 1,
+        "3311:11:2": 7,
+        "3311:15:1": 1,
+        "3311:15:2": 2,
+        "3311:15:3": 8,
+        "3311:7:1": 2,
+        "4211:11:1": 2,
+        "4211:11:2": 5,
+        "4211:12:1": 1,
+        "4211:15:1": 3,
+        "4211:15:3": 16,
+        "4211:7:2": 3,
+        "5111:15:3": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          5,
+          7
+        ]
+      ],
+      "removed_global_partition_index": 1265,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 5,
+        "matchings": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 28,
+      "shape": "3221",
+      "solver_seconds": 14.039298,
+      "values": [
+        [
+          5727,
+          5665,
+          5712,
+          53,
+          17,
+          2806,
+          15,
+          2893
+        ],
+        [
+          5725,
+          5674,
+          5715,
+          49,
+          4,
+          2804,
+          13,
+          2904
+        ],
+        [
+          160177,
+          182936,
+          45788,
+          22867,
+          513,
+          90901,
+          459,
+          114335
+        ],
+        [
+          84740,
+          141675,
+          166669,
+          1275,
+          12497,
+          79229,
+          5561,
+          80554
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "3221": 2,
+        "3311": 1
+      },
+      "full_universe_supported_partition_count": 3,
+      "matching_slacks": [
+        {
+          "minimum": 4,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 4,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 5,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 8,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 11,
+        "2222:15:1": 9,
+        "3221:11:1": 9,
+        "3221:13:1": 8,
+        "3221:13:2": 22,
+        "3221:15:1": 13,
+        "3221:5:1": 5,
+        "3221:9:1": 2,
+        "3311:13:1": 1,
+        "3311:13:2": 14,
+        "3311:15:1": 2,
+        "3311:9:1": 2,
+        "4211:11:1": 2,
+        "4211:13:1": 2,
+        "4211:13:2": 12,
+        "4211:15:1": 2,
+        "4211:15:3": 6,
+        "4211:5:1": 5,
+        "4211:9:1": 1,
+        "5111:13:2": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3,
+          7
+        ],
+        [
+          2
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "removed_global_partition_index": 1267,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 5,
+        "matchings": [
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 29,
+      "shape": "3311",
+      "solver_seconds": 13.367106,
+      "values": [
+        [
+          670,
+          644,
+          669,
+          15,
+          610,
+          56,
+          6,
+          12
+        ],
+        [
+          4331,
+          1794,
+          2725,
+          16,
+          1606,
+          224,
+          16,
+          16
+        ],
+        [
+          2621,
+          2641,
+          2621,
+          56,
+          2505,
+          224,
+          20,
+          40
+        ],
+        [
+          2621,
+          2645,
+          2721,
+          12,
+          100,
+          2589,
+          20,
+          20
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "2222": 3,
+        "3221": 3
+      },
+      "full_universe_supported_partition_count": 6,
+      "matching_slacks": [
+        {
+          "minimum": 8565,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 3,
+        "2222:15:1": 10,
+        "2222:3:1": 7,
+        "3221:11:1": 1,
+        "3221:12:1": 3,
+        "3221:13:1": 3,
+        "3221:13:2": 2,
+        "3221:14:1": 3,
+        "3221:15:1": 16,
+        "3221:15:2": 6,
+        "3221:15:3": 23,
+        "3221:6:1": 1,
+        "3311:13:1": 1,
+        "3311:14:1": 2,
+        "3311:15:1": 2,
+        "3311:15:3": 14,
+        "3311:9:1": 1,
+        "4211:13:2": 1,
+        "4211:14:2": 1,
+        "4211:15:1": 4,
+        "4211:15:3": 22,
+        "4211:5:1": 1,
+        "4211:6:1": 1,
+        "5111:15:3": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "removed_global_partition_index": 1268,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 1,
+        "matchings": [
+          [
+            2,
+            0,
+            1,
+            3
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 30,
+      "shape": "3221",
+      "solver_seconds": 22.531283,
+      "values": [
+        [
+          32407680,
+          25696568,
+          30448390,
+          1404452,
+          1672515,
+          19272231,
+          12847894,
+          3346590
+        ],
+        [
+          1080282,
+          1037847,
+          1037769,
+          182,
+          42487,
+          42903,
+          995022,
+          52
+        ],
+        [
+          128635,
+          154362,
+          145789,
+          25727,
+          8581,
+          85754,
+          85770,
+          17158
+        ],
+        [
+          1037613,
+          1003379,
+          1037743,
+          17104,
+          51494,
+          917599,
+          154456,
+          17156
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "3221": 2,
+        "4211": 1
+      },
+      "full_universe_supported_partition_count": 3,
+      "matching_slacks": [
+        {
+          "minimum": 12,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 8,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 10,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 0,
+          "strictly_positive_count": 23,
+          "zero_count": 1
+        },
+        {
+          "minimum": 1,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 1,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 0,
+          "strictly_positive_count": 23,
+          "zero_count": 1
+        },
+        {
+          "minimum": 0,
+          "strictly_positive_count": 23,
+          "zero_count": 1
+        },
+        {
+          "minimum": 3,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 0,
+          "strictly_positive_count": 23,
+          "zero_count": 1
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:11:1": 6,
+        "2222:15:1": 14,
+        "3221:11:1": 3,
+        "3221:11:2": 4,
+        "3221:13:2": 5,
+        "3221:15:1": 14,
+        "3221:15:2": 19,
+        "3221:15:3": 14,
+        "3311:11:2": 1,
+        "3311:15:3": 19,
+        "4211:11:1": 3,
+        "4211:15:1": 6,
+        "4211:15:3": 20,
+        "5111:15:3": 1
+      },
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "removed_global_partition_index": 1269,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 12,
+        "matchings": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            1,
+            2,
+            3,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            2,
+            1,
+            3,
+            0
+          ],
+          [
+            2,
+            3,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            1,
+            0
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 31,
+      "shape": "4211",
+      "solver_seconds": 220.299582,
+      "values": [
+        [
+          1409,
+          1357,
+          1385,
+          55,
+          26,
+          1084,
+          109,
+          191
+        ],
+        [
+          2809,
+          2729,
+          2807,
+          82,
+          6,
+          168,
+          2471,
+          160
+        ],
+        [
+          66,
+          5498,
+          5426,
+          144,
+          75,
+          651,
+          429,
+          4559
+        ],
+        [
+          2771,
+          2761,
+          2809,
+          112,
+          8,
+          2325,
+          284,
+          162
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "2222": 5,
+        "3221": 2
+      },
+      "full_universe_supported_partition_count": 7,
+      "matching_slacks": [
+        {
+          "minimum": 14,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 14,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 6,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 6,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 14,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:15:1": 16,
+        "2222:3:1": 3,
+        "3221:12:1": 6,
+        "3221:13:1": 5,
+        "3221:13:2": 5,
+        "3221:14:1": 2,
+        "3221:14:2": 3,
+        "3221:15:1": 14,
+        "3221:15:2": 6,
+        "3221:15:3": 14,
+        "3221:7:2": 4,
+        "3311:13:1": 1,
+        "3311:13:2": 3,
+        "3311:14:1": 1,
+        "3311:15:2": 4,
+        "3311:15:3": 11,
+        "4211:12:1": 6,
+        "4211:15:1": 4,
+        "4211:15:3": 18,
+        "4211:7:2": 2,
+        "5111:12:1": 1
+      },
+      "partition": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "removed_global_partition_index": 1304,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 5,
+        "matchings": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            1,
+            0,
+            2,
+            3
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 32,
+      "shape": "2222",
+      "solver_seconds": 179.13564,
+      "values": [
+        [
+          14879,
+          14853,
+          14871,
+          22,
+          6,
+          14777,
+          40,
+          32
+        ],
+        [
+          15935,
+          15579,
+          14873,
+          352,
+          1060,
+          10265,
+          352,
+          1064
+        ],
+        [
+          7355,
+          7415,
+          7398,
+          41,
+          41,
+          7298,
+          175,
+          17
+        ],
+        [
+          7354,
+          7416,
+          7418,
+          64,
+          2,
+          193,
+          7292,
+          1
+        ]
+      ]
+    },
+    {
+      "full_universe_supported_count_by_shape": {
+        "2222": 5,
+        "3221": 1
+      },
+      "full_universe_supported_partition_count": 6,
+      "matching_slacks": [
+        {
+          "minimum": 24,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 24,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 8,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        },
+        {
+          "minimum": 8,
+          "strictly_positive_count": 24,
+          "zero_count": 0
+        }
+      ],
+      "obstructed_core_hall_histogram": {
+        "2222:15:1": 16,
+        "2222:3:1": 3,
+        "3221:12:1": 3,
+        "3221:13:1": 3,
+        "3221:14:1": 2,
+        "3221:14:2": 4,
+        "3221:15:1": 16,
+        "3221:15:2": 14,
+        "3221:15:3": 13,
+        "3221:3:1": 2,
+        "3221:6:1": 2,
+        "3311:12:1": 2,
+        "3311:14:2": 2,
+        "3311:15:2": 4,
+        "3311:15:3": 12,
+        "4211:12:1": 1,
+        "4211:14:2": 6,
+        "4211:15:1": 4,
+        "4211:15:2": 2,
+        "4211:15:3": 17,
+        "5111:14:2": 1
+      },
+      "partition": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "removed_global_partition_index": 1313,
+      "removed_partition": {
+        "graph": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "hall_witnesses": [],
+        "matching_count": 4,
+        "matchings": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ]
+        ]
+      },
+      "removed_partition_supported_in_full_universe": true,
+      "removed_position": 33,
+      "shape": "2222",
+      "solver_seconds": 63.803103,
+      "values": [
+        [
+          8111,
+          7951,
+          8075,
+          44,
+          32,
+          164,
+          84,
+          7467
+        ],
+        [
+          23937,
+          23877,
+          23817,
+          12,
+          84,
+          132,
+          16262,
+          7663
+        ],
+        [
+          15578,
+          23841,
+          23829,
+          552,
+          576,
+          144,
+          16274,
+          14990
+        ],
+        [
+          22161,
+          23829,
+          23841,
+          540,
+          24,
+          504,
+          9907,
+          14978
+        ]
+      ]
+    }
+  ],
+  "schema": "partition-core-deletion-witnesses-v1",
+  "status": "ACTIVE"
+}

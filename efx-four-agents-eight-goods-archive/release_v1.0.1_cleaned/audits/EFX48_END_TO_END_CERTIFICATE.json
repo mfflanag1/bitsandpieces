@@ -1,0 +1,62 @@
+{
+  "claim": "Every nonnegative additive valuation instance with four agents and eight goods admits a complete EFX allocation.",
+  "deduction_chain": [
+    "Mahara Theorem 3 supplies complete EFX for four agents and seven goods.",
+    "Chaudhury-Garg-Mehlhorn Theorem 20 supplies complete EFX for three additive agents and seven goods.",
+    "Lean reduces any nonnegative counterexample to a positive one by uniform perturbation.",
+    "Lean lifts the published inputs and reduces any positive 4x8 counterexample to one of eight terminal cells.",
+    "The semantic audit binds each exact SMT formula to its Lean terminal-cell specification.",
+    "cvc5 CPC proofs checked by Ethos establish all eight terminal formulas unsatisfiable."
+  ],
+  "direct_allocation_crosscheck": {
+    "all_eight_unsat": true,
+    "cvc5_replay_unsat_count": 2,
+    "onto_allocation_count_per_cell": 40824,
+    "pool_universe_exact": true,
+    "summary": "direct-allocation-crosscheck/DIRECT_ALLOCATION_CROSSCHECK.json",
+    "summary_sha256": "14668b4c45badc3ffa91f7596f083d7b5a28cbc43a5a741b3050a2986c49715b",
+    "z3_unsat_count": 6
+  },
+  "formal_theorem": "EFX48.admitsEFX_4x8_of_standard_published_inputs_nonnegative",
+  "lean": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "build_log": "EFX48_LEAN_BUILD.log",
+    "build_log_sha256": "cd3df01f43c1050d2ca66ea4fea1b90cb5fe94175f0f24248781d192b729b2e8",
+    "build_returncode": 0,
+    "entrypoint_import_count": 25,
+    "forbidden_declaration_count": 0,
+    "native_decide_axiom_dependency": false,
+    "source_archive": "EFX48_PROOF_SOURCES.zip",
+    "source_archive_sha256": "23da625faec1545fafd0bb9a85590732e77dd8f4d557affb8211aac85b9264b9",
+    "source_file_count": 30,
+    "version": "Lean (version 4.32.1, arm64-apple-darwin24.6.0, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)"
+  },
+  "manifest": "EFX48_END_TO_END_MANIFEST.sha256",
+  "manifest_entry_count": 73,
+  "published_inputs": {
+    "audit": "literature/PUBLISHED_INPUT_AUDIT.json",
+    "audit_sha256": "d6bc7ba0922193939028f628861423b4a221dc9fa3c3d891e52ca2c05f1a6862",
+    "exact_variants_match": true,
+    "formalized_from_paper_proofs": false
+  },
+  "remaining_trust_boundary": [
+    "the published mathematical proofs in the two pinned papers",
+    "the Lean kernel, pinned toolchain, and mathlib",
+    "the Ethos CPC checker implementation",
+    "the parser-based semantic binding between SMT syntax and the Lean terminal specifications"
+  ],
+  "schema": "efx48-end-to-end-hybrid-proof-v2",
+  "status": "verified_hybrid_proof_package",
+  "summary": "EFX48_END_TO_END_CERTIFICATE.json",
+  "terminal_certificates": {
+    "all_eight_ethos_checked": true,
+    "manifest": "EIGHT_CELL_CPC_MANIFEST.sha256",
+    "semantic_binding_all_passed": true,
+    "summary": "EIGHT_CELL_CPC_CERTIFICATES.json",
+    "summary_sha256": "47031ee4ba25aac14eec0e49be6c19a1dcea351fc33b890f2fbb1bb4d37d1143"
+  }
+}

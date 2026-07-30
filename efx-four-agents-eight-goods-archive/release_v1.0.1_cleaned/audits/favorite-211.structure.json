@@ -1,0 +1,59 @@
+{
+  "active_count_by_shape": {
+    "2222": 20,
+    "3221": 59,
+    "3311": 20,
+    "4211": 30,
+    "5111": 1
+  },
+  "active_outside_two_piece_description_count": 0,
+  "active_partition_count": 130,
+  "all_active_favorite_goods_separate": true,
+  "anchored_pair_boundary": {
+    "active_family_count": 20,
+    "active_is_subset_of_universe_family": true,
+    "universe_family_count": 60
+  },
+  "checkpoint": "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260729/core-shrinking/favorite-211.shrunk.json",
+  "checkpoint_check_count": 298,
+  "checkpoint_sha256": "235e3f379442fa54d9c7cd836bc10ef7974625559c32462ecb5a630afc4e5233",
+  "checkpoint_status": "SHRUNK_CORE_UNSAT",
+  "favorite_pattern": [
+    0,
+    0,
+    1,
+    2
+  ],
+  "m": 8,
+  "meaning": "exact descriptive and partition-deletion-minimality audit of a verified UNSAT core; not a minimum-cardinality certificate",
+  "n": 4,
+  "partition_deletion_minimality": {
+    "active_survivor_count": 130,
+    "all_survivors_individually_indispensable": true,
+    "meaning": "a SAT deletion test on an earlier active superset remains SAT after later constraint deletion",
+    "missing_global_partition_indices": [],
+    "sat_single_deletion_covered_count": 130
+  },
+  "partition_universe_count": 1701,
+  "removed_count_by_shape": {
+    "2222": 31,
+    "3221": 39
+  },
+  "schema": "partition-core-structure-audit-v1",
+  "singleton_zero_anchor": {
+    "active_family_count": 110,
+    "all_universe_family_present": false,
+    "universe_family_count": 131
+  },
+  "source": "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/goal-20260729-favorite-cells/partition-favorite-211-core2-result.json",
+  "source_count_by_shape": {
+    "2222": 51,
+    "3221": 98,
+    "3311": 20,
+    "4211": 30,
+    "5111": 1
+  },
+  "source_partition_count": 200,
+  "source_sha256": "7ee82523bf38bdfae529873cb2600f509f07e6d5e7a3d5e0147c5cb3e223506d",
+  "two_piece_description_exact": true
+}

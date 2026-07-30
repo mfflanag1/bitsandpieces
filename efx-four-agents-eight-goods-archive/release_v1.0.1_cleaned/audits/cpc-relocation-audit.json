@@ -1,0 +1,73 @@
+{
+  "all_bodies_identical": true,
+  "cell_count": 8,
+  "changed_line_count_per_proof": 2,
+  "method": "SHA-256 of every byte after the first two lines, with exact validation of the two replacement include commands",
+  "records": [
+    {
+      "body_byte_identical": true,
+      "cell": "favorite-211",
+      "changed_line_count": 2,
+      "original_proof_sha256": "8c3bdc5022fc96ce49a7aa244e10c2f4571beafb51c4a6cd785eb7e62d2e1407",
+      "proof_body_sha256": "5c16ac19736bdf1971852aaa78f6d274a3942ee6fe3c29c10a37c76df3a76891",
+      "relocated_proof_sha256": "1011ca2c7b55d71b0262dfdfd321a513b8a1ba7571c3d87890bd883f3fa2404e"
+    },
+    {
+      "body_byte_identical": true,
+      "cell": "favorite-31",
+      "changed_line_count": 2,
+      "original_proof_sha256": "3f7015402bca5e826371adcb8c145896cf9c981ec663cd2fa065b7469741c1d4",
+      "proof_body_sha256": "14200bda152b2452ff894428ccae3d11810b5cfbd9226cb1b53556950cb4bbec",
+      "relocated_proof_sha256": "b505c07e7c8a667e148108ecef792badd4ca8cd772aad2063a8a3b24d1942dc1"
+    },
+    {
+      "body_byte_identical": true,
+      "cell": "favorite-22",
+      "changed_line_count": 2,
+      "original_proof_sha256": "5eaa671d15f710c344fff0cb9772fa4f367a167e2ee9f69a87f108181a127055",
+      "proof_body_sha256": "0ebc4eb3023b2300890bda24442aebe4701613849843a290aed6779cdc520f91",
+      "relocated_proof_sha256": "69ff81b224956595d0b465d11fdab275968608790f3cec3c19495d4fdc75d4bf"
+    },
+    {
+      "body_byte_identical": true,
+      "cell": "top4-second1111",
+      "changed_line_count": 2,
+      "original_proof_sha256": "c8aa4fb57374967810acbd00d751ccb805eeb1360c8b56ee4d7418228a09a428",
+      "proof_body_sha256": "1879489f4894de0e9776ebc8ae7b5a9ecbac25b68d771d8c8d3c37d9cdf8f0cd",
+      "relocated_proof_sha256": "40972048c9aaaf8fe38376c2ff71a80777e921da8a23bf39889df69517bae211"
+    },
+    {
+      "body_byte_identical": true,
+      "cell": "top4-second4",
+      "changed_line_count": 2,
+      "original_proof_sha256": "c467388c07a98870b9c39f5e7a3b80f22eb97973fb312930bd957cdd1c26f0f1",
+      "proof_body_sha256": "579920571f9dc74f5ae72167afbd6ac557786938e42e854ad1418dec3b7b4e23",
+      "relocated_proof_sha256": "e9fca8b078d66b9730dc44f7f5f01ec04c79b9ca32584c5da2357e5d142e80c2"
+    },
+    {
+      "body_byte_identical": true,
+      "cell": "top4-second31",
+      "changed_line_count": 2,
+      "original_proof_sha256": "1e9fde20d877f7e81fc9bdcfec98c35df8854e5b8bf1be8e615639faef05bff8",
+      "proof_body_sha256": "0e61a56382b9520fc41a406dfe856b0a67fdb0e34e00cd87e4e468d4d421933f",
+      "relocated_proof_sha256": "ec2dcf9ccb9f89efc99e0cb95ec99a35a0d0998f17112b0334a5d2055991acb0"
+    },
+    {
+      "body_byte_identical": true,
+      "cell": "top4-second22",
+      "changed_line_count": 2,
+      "original_proof_sha256": "af34dcb7b8637f5a907d4f052c5bf3cd88ab2f0ba2d3fd22dd2024e35d03e2cc",
+      "proof_body_sha256": "d3a0eed63aeaf59916ff9b443dca4ffb67f3439d7bade8971b1bd69ec9cf5c5f",
+      "relocated_proof_sha256": "68ab1d00adce37862312bf3d95d5c91f5c7719ff93555cb16b5802b0129332f8"
+    },
+    {
+      "body_byte_identical": true,
+      "cell": "top4-second211",
+      "changed_line_count": 2,
+      "original_proof_sha256": "1f451439a12d4af598d3871ac6fa7f708c867226291a3d0a2af040a8f9c3159d",
+      "proof_body_sha256": "4a5999214bb07067aa3062e8ff6c9a8a750c997e6e01feb36b05d491f7dc1a5c",
+      "relocated_proof_sha256": "6ac110705ce9e3d796f0e874bd8950afea135cbede82c6418876ba71eb3097d1"
+    }
+  ],
+  "schema": "efx48-cpc-relocation-audit-v1"
+}

@@ -1,0 +1,157 @@
+{
+  "all_completed_unsat": true,
+  "all_requested_completed": true,
+  "allocation_count_per_cell": 40824,
+  "completed_cell_count": 8,
+  "pool": "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260729/direct-allocation-crosscheck/complete-onto-allocations.json",
+  "pool_count_by_labeled_shape": {
+    "2222": 2520,
+    "3221": 20160,
+    "3311": 6720,
+    "4211": 10080,
+    "5111": 1344
+  },
+  "pool_sha256": "5f4a64a3e7201f658e94c48470e94f10ab561056be51431ec9e11424868bbbf8",
+  "pool_universe_exact": true,
+  "records": [
+    {
+      "auxiliary_artifacts": [],
+      "base_result_status": "UNSAT_CANDIDATE",
+      "cell": "favorite-211",
+      "formula": "favorite-211.direct.smt2",
+      "formula_sha256": "c236a9eba83caf664ae0dee66fc8c5a6c3b220d927db95f5bc9967da6bd25efb",
+      "result": "favorite-211.direct.json",
+      "result_sha256": "16bf63b77053095e7382a1f44d8c9f1a73b5ff8f0cfa92448bd20183cbc82874",
+      "solver_status": "unsat",
+      "solver_wall_seconds": 1672.983379,
+      "status": "UNSAT_CANDIDATE"
+    },
+    {
+      "auxiliary_artifacts": [
+        {
+          "path": "favorite-31.direct.cvc5.smt2",
+          "role": "cvc5_normalized_formula",
+          "sha256": "b6dbec0242f807083ad3f696682ccbe69a07c03317aafd0e7ffe7bbf1d81b7ec"
+        },
+        {
+          "path": "favorite-31.direct.cvc5-normalization.json",
+          "role": "cvc5_normalization_record",
+          "sha256": "5fe677cf66b6ad0b9ed3a13e622ad1685e08e778a99bee7077a5f1c1cdb607dd"
+        },
+        {
+          "path": "favorite-31.direct.cvc5.json",
+          "role": "cvc5_replay_record",
+          "sha256": "7a23340bbaec5317fceb2f0ed1527a5c1bc81f2deabe34635d3cc6704510ea9e"
+        }
+      ],
+      "base_result_status": "MASTER_UNKNOWN",
+      "cell": "favorite-31",
+      "formula": "favorite-31.direct.smt2",
+      "formula_sha256": "482e3c2b17b4594ed90154e7043f07b51408d62c067bb7b65f99056c99b9c455",
+      "result": "favorite-31.direct.json",
+      "result_sha256": "7626fa9c919663295497f90e71d477017bf0ed35825fd08c04f6dd4adc640b1a",
+      "solver_status": "unsat",
+      "solver_wall_seconds": 1311.751868,
+      "status": "UNSAT_CVC5_REPLAY"
+    },
+    {
+      "auxiliary_artifacts": [],
+      "base_result_status": "UNSAT_CANDIDATE",
+      "cell": "favorite-22",
+      "formula": "favorite-22.direct.smt2",
+      "formula_sha256": "8ca7a2b840f8e2cf844bccefb255733e2a39d3cbb971f2c601c54204b81a096d",
+      "result": "favorite-22.direct.json",
+      "result_sha256": "423757faad0c1cd68e14aa90f971767806b0b21c2aea0c5915af50b0cc8065a3",
+      "solver_status": "unsat",
+      "solver_wall_seconds": 4246.025745,
+      "status": "UNSAT_CANDIDATE"
+    },
+    {
+      "auxiliary_artifacts": [],
+      "base_result_status": "UNSAT_CANDIDATE",
+      "cell": "top4-second1111",
+      "formula": "top4-second1111.direct.smt2",
+      "formula_sha256": "3a67237b65c9edb48a6d8d9498c71ec3569ec4fc412a54a9db41a2fc4c78f1dd",
+      "result": "top4-second1111.direct.json",
+      "result_sha256": "c14176ed7c6ee911f61fcb8526f6cb4cde2a4f7dc0b06debd8ecc98b6dd20c92",
+      "solver_status": "unsat",
+      "solver_wall_seconds": 39.21382,
+      "status": "UNSAT_CANDIDATE"
+    },
+    {
+      "auxiliary_artifacts": [
+        {
+          "path": "top4-second4.direct.cvc5.smt2",
+          "role": "cvc5_normalized_formula",
+          "sha256": "d1b2e7dcfd992d3a52502cd02a2a4edeb30b09be896a3c29944ab97bac4f2309"
+        },
+        {
+          "path": "top4-second4.direct.cvc5-normalization.json",
+          "role": "cvc5_normalization_record",
+          "sha256": "9151e9a1ccd9a621a5a72fba93f1790f5b981e60445c87f6d60d07123a938e6d"
+        },
+        {
+          "path": "top4-second4.direct.cvc5.json",
+          "role": "cvc5_replay_record",
+          "sha256": "6f13633d73ed63624d9191c542b6609f458abf87649633148a072e10ea657384"
+        }
+      ],
+      "base_result_status": "MASTER_UNKNOWN",
+      "cell": "top4-second4",
+      "formula": "top4-second4.direct.smt2",
+      "formula_sha256": "bea707a2844626a3e6c69a3044a4e47366a32689d2dd56233d39b4bfedeb2059",
+      "result": "top4-second4.direct.json",
+      "result_sha256": "b1f190f73a0649610c7fcb305cb55bc927a48fb8bd1abbba8f40b9bcc5ba8adf",
+      "solver_status": "unsat",
+      "solver_wall_seconds": 3218.499485,
+      "status": "UNSAT_CVC5_REPLAY"
+    },
+    {
+      "auxiliary_artifacts": [],
+      "base_result_status": "UNSAT_CANDIDATE",
+      "cell": "top4-second31",
+      "formula": "top4-second31.direct.smt2",
+      "formula_sha256": "904d43c8180d9c79d09cf334f10228aab9bd99ea1026d581b8cb91e335d3b810",
+      "result": "top4-second31.direct.json",
+      "result_sha256": "207328b016de96cce86cc8644566af0d0db673bfb45e516854fcbdf6ac6a13cb",
+      "solver_status": "unsat",
+      "solver_wall_seconds": 1119.484058,
+      "status": "UNSAT_CANDIDATE"
+    },
+    {
+      "auxiliary_artifacts": [],
+      "base_result_status": "UNSAT_CANDIDATE",
+      "cell": "top4-second22",
+      "formula": "top4-second22.direct.smt2",
+      "formula_sha256": "c4aeb9228ea4b90210e41d82c5267e4ff705dec667f73dad97ebf5a488686dea",
+      "result": "top4-second22.direct.json",
+      "result_sha256": "4207fdf1d8f1fa3a0b4cdcfd0c94cd2ee907dae177c0b4fbb380c51059a9d546",
+      "solver_status": "unsat",
+      "solver_wall_seconds": 261.461327,
+      "status": "UNSAT_CANDIDATE"
+    },
+    {
+      "auxiliary_artifacts": [],
+      "base_result_status": "UNSAT_CANDIDATE",
+      "cell": "top4-second211",
+      "formula": "top4-second211.direct.smt2",
+      "formula_sha256": "913eecadd8fd82756bc3d08e9b488eb24eaa46970bfda4fcb0f103ed1d2eb2b8",
+      "result": "top4-second211.direct.json",
+      "result_sha256": "d3fb16c6761a7916dd488da1acfea41b689ea0397934525715b65089c05a3481",
+      "solver_status": "unsat",
+      "solver_wall_seconds": 37.381106,
+      "status": "UNSAT_CANDIDATE"
+    }
+  ],
+  "requested_cells": [
+    "favorite-211",
+    "favorite-22",
+    "favorite-31",
+    "top4-second1111",
+    "top4-second211",
+    "top4-second22",
+    "top4-second31",
+    "top4-second4"
+  ],
+  "schema": "direct-all-eight-cells-crosscheck-v1"
+}

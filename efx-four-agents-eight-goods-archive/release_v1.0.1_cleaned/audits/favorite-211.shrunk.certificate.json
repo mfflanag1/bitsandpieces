@@ -1,0 +1,53 @@
+{
+  "check": {
+    "command": [
+      "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260729/tools/ethos-0.2.3/ethos",
+      "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260729/core-shrinking/favorite-211.shrunk.cpc"
+    ],
+    "elapsed_seconds": 150.521453,
+    "returncode": 0,
+    "status": "correct",
+    "stderr": "",
+    "stdout": "correct",
+    "time_limit_seconds": 3600.0,
+    "timed_out": false
+  },
+  "cpc_signature": "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260729/tools/cvc5-1.3.3-source/proofs/eo/cpc/Cpc.eo",
+  "cpc_signature_sha256": "26ad2f290cf2d23032d190fef31e571d012d913815198bbd32367b6b7862e9a8",
+  "cvc5": "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260729/tools/cvc5-1.3.3/cvc5-macOS-arm64-static/bin/cvc5",
+  "cvc5_sha256": "fae4cef47a4e82e3b37f8928b5cb275c8a86d138a33e49d54a9933a157b57f74",
+  "ethos": "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260729/tools/ethos-0.2.3/ethos",
+  "ethos_sha256": "2fdda9736abbcfca24523722a03af632f56807f50484f0535a53f805401e1e13",
+  "expert_signature": "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260729/tools/cvc5-1.3.3-source/proofs/eo/cpc/expert/CpcExpert.eo",
+  "expert_signature_sha256": "d3ec837a41b3901df8e54b566cbfb4d527ae1e3cd109010e866697c76ae532b9",
+  "formula": "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260729/core-shrinking/favorite-211.shrunk.cvc5.smt2",
+  "formula_sha256": "823a43e29c93f08cbbd95539f9f7752cd7aaa22c9dbfd36f1c98b663df5cec58",
+  "host": {
+    "machine": "arm64",
+    "platform": "macOS-26.3.1-arm64-arm-64bit",
+    "python": "3.10.14"
+  },
+  "proof": "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260729/core-shrinking/favorite-211.shrunk.cpc",
+  "proof_bytes": 220777714,
+  "proof_sha256": "13aa60b6f0fbdf264c368bf7a2021f9d6d8845cae4d7eec69bb59b96b0996eca",
+  "proof_step_lines": 2032963,
+  "schema": "cvc5-cpc-ethos-certificate-v1",
+  "solve": {
+    "command": [
+      "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260729/tools/cvc5-1.3.3/cvc5-macOS-arm64-static/bin/cvc5",
+      "--lang=smt2",
+      "--tlimit=7200000",
+      "--safe-mode=safe",
+      "--dump-proofs",
+      "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260729/core-shrinking/favorite-211.shrunk.cvc5.smt2"
+    ],
+    "elapsed_seconds": 314.401868,
+    "returncode": 0,
+    "stderr": "",
+    "time_limit_seconds": 7200.0,
+    "timed_out": false,
+    "transform_error": null
+  },
+  "started_at_utc": "2026-07-30T06:17:20.616914+00:00",
+  "verified": true
+}

@@ -1,0 +1,99 @@
+{
+  "elapsed_seconds": 1096.846483,
+  "end_to_end_manifest": {
+    "all_hashes_match": true,
+    "entry_count": 73,
+    "manifest_sha256": "78a538dd1d3453f2c0603366499da2691c0ce091e2d58803eb87e528d31a196d"
+  },
+  "ethos": [
+    {
+      "cell": "favorite-211",
+      "proof_sha256": "8c3bdc5022fc96ce49a7aa244e10c2f4571beafb51c4a6cd785eb7e62d2e1407",
+      "seconds": 93.356207,
+      "verdict": "correct"
+    },
+    {
+      "cell": "favorite-31",
+      "proof_sha256": "3f7015402bca5e826371adcb8c145896cf9c981ec663cd2fa065b7469741c1d4",
+      "seconds": 327.102769,
+      "verdict": "correct"
+    },
+    {
+      "cell": "favorite-22",
+      "proof_sha256": "5eaa671d15f710c344fff0cb9772fa4f367a167e2ee9f69a87f108181a127055",
+      "seconds": 232.925666,
+      "verdict": "correct"
+    },
+    {
+      "cell": "top4-second1111",
+      "proof_sha256": "c8aa4fb57374967810acbd00d751ccb805eeb1360c8b56ee4d7418228a09a428",
+      "seconds": 5.307118,
+      "verdict": "correct"
+    },
+    {
+      "cell": "top4-second4",
+      "proof_sha256": "c467388c07a98870b9c39f5e7a3b80f22eb97973fb312930bd957cdd1c26f0f1",
+      "seconds": 303.480816,
+      "verdict": "correct"
+    },
+    {
+      "cell": "top4-second31",
+      "proof_sha256": "1e9fde20d877f7e81fc9bdcfec98c35df8854e5b8bf1be8e615639faef05bff8",
+      "seconds": 53.826787,
+      "verdict": "correct"
+    },
+    {
+      "cell": "top4-second22",
+      "proof_sha256": "af34dcb7b8637f5a907d4f052c5bf3cd88ab2f0ba2d3fd22dd2024e35d03e2cc",
+      "seconds": 32.279947,
+      "verdict": "correct"
+    },
+    {
+      "cell": "top4-second211",
+      "proof_sha256": "1f451439a12d4af598d3871ac6fa7f708c867226291a3d0a2af040a8f9c3159d",
+      "seconds": 4.274382,
+      "verdict": "correct"
+    }
+  ],
+  "ethos_rechecked": true,
+  "fresh_project_build_directory": true,
+  "host": {
+    "machine": "arm64",
+    "platform": "macOS-26.3.1-arm64-arm-64bit",
+    "python": "3.10.14"
+  },
+  "lake_manifest_sha256": "0dd79e969ea95b131315425f59d96d19ac0a71de5709b6630209aee035982a67",
+  "lean": {
+    "axiom_audit_seconds": 3.661585,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "build_returncode": 0,
+    "build_seconds": 27.186286,
+    "version": "Lean (version 4.32.1, arm64-apple-darwin24.6.0, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)"
+  },
+  "not_claimed": "this is not a second-machine or cross-operating-system replay",
+  "published_input_audit": {
+    "all_passed": true,
+    "output_sha256": "2f97917537c30368434aef79fa3d3e49790a0e7bb8653173d887d4e98cae3d32",
+    "paper_count": 2
+  },
+  "published_seconds": 0.218988,
+  "schema": "efx48-clean-source-replay-v1",
+  "scope": "fresh extraction and fresh project build on the original macOS host; pinned dependency checkouts are reused by path",
+  "semantic_audit": {
+    "all_passed": true,
+    "cell_count": 8,
+    "output_sha256": "d54cca81b2e35791fbd3c820a1c34c99f29caae5ad05b4b50a276421c18dc996",
+    "partition_universe_count": 1701
+  },
+  "semantic_seconds": 9.575724,
+  "shared_packages": "<workspace>/additive-efx-counting/formal/efx48/.lake/packages",
+  "source_archive": "<workspace>/experimental-runs/additive-efx-counting-runs/parkability/certification-20260729/EFX48_PROOF_SOURCES.zip",
+  "source_archive_excluded_build_directory": true,
+  "source_archive_sha256": "7a411887b3ff8001f146c97f97fc157fcddddd953694b04e56c1e3570a912562",
+  "source_member_count": 66,
+  "status": "verified_clean_source_replay"
+}
