@@ -1,0 +1,9 @@
+recorded geng -u -c 12 12:22 count: 744,863,676
+n12_checked: 1280 files; unexpected []; missing []
+n12_checked (labels ['arithmetic_fallback']): classes=256 graphs=744,863,676 hits=0 fallbacks=0 maxS=1 total MATCH; problems: []
+non-empty ck_*.log files: 9; lines in them that are not progress checkpoints: 0
+earlier order-12 result directories present: ['n12c']
+final lines of drive12.log (first complete run, pre-hardening build):
+    FINAL n=12: graphs=744863676 expected=744863676 MATCH=True
+      hits(s>=2 or Phi>=5)=0  overflow-fallbacks=0  maxS=1  maxPhi=4
+PASS

@@ -1,0 +1,9 @@
+ n   m-range   max log2 H   stored <= 2^(log2 H + 2(n-1))   intermediate <= 2^
+10   10..18         14.07        32.07                         65.15   < 100 (old test) and < 127 (int128)
+11   11..20         15.65        35.65                         72.30   < 100 (old test) and < 127 (int128)
+12   12..22         17.23        39.23                         79.46   < 100 (old test) and < 127 (int128)
+13   13..24         18.73        42.73                         86.46   < 100 (old test) and < 127 (int128)
+17   17..18         15.11        47.11                         95.23   < 100 (old test) and < 127 (int128)
+18   18..18         15.27        49.27                         99.53   < 100 (old test) and < 127 (int128)
+
+checked-arithmetic build: every stored entry and every intermediate is tested against 2^60 before use.

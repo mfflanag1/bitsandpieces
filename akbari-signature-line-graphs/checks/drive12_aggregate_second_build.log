@@ -1,0 +1,5 @@
+driver: 256/256 classes already done; 0 to do; 5 workers
+
+FINAL n=12: graphs=744863676 expected=744863676 MATCH=True
+  hits(s>=2 or Phi>=5)=0  arithmetic-fallbacks=0  maxS=1  maxPhi=4
+PASS - exhaustive band has no hits and every coverage/artifact gate matches

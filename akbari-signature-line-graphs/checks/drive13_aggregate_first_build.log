@@ -1,0 +1,20 @@
+driver n=13: 5079/5079 shards already done; 0 to do; 5 workers, nice 19
+
+=== n=13 FINAL ===
+  m=13:         13,999 graphs  hits=0  overflow=0  maxS=1   checksum MATCH
+  m=14:         93,569 graphs  hits=0  overflow=0  maxS=1   checksum MATCH
+  m=15:        489,387 graphs  hits=0  overflow=0  maxS=1   checksum MATCH
+  m=16:      2,179,949 graphs  hits=0  overflow=0  maxS=1   checksum MATCH
+  m=17:      8,610,789 graphs  hits=0  overflow=0  maxS=1   checksum MATCH
+  m=18:     30,809,058 graphs  hits=0  overflow=0  maxS=1   checksum MATCH
+  m=19:    101,093,020 graphs  hits=0  overflow=0  maxS=1   checksum MATCH
+  m=20:    306,619,793 graphs  hits=0  overflow=0  maxS=0   checksum MATCH
+  m=21:    864,317,147 graphs  hits=0  overflow=0  maxS=1   checksum MATCH
+  m=22:  2,273,437,235 graphs  hits=0  overflow=0  maxS=0   checksum MATCH
+  m=23:  5,597,433,239 graphs  hits=0  overflow=0  maxS=-1   checksum MATCH
+  m=24: 12,932,769,342 graphs  hits=0  overflow=0  maxS=-1   checksum MATCH
+
+  TOTAL 22,117,866,527 graphs   hits=0   arithmetic_fallback=0   maxS=1   maxPhi=4
+  argmax Phi: L??CE@AK@_@_j? m=15 s=1 z=2
+
+PASS - exhaustive band has no hits and every coverage/artifact gate matches

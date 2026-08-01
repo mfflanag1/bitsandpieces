@@ -1,0 +1,58 @@
+date: 2026-11-26T18:37:08Z
+geng: Nauty&Traces version 2.9301 (32 bits)
+cc: Apple clang version 17.0.0 (clang-1700.3.19.1)
+sha256 H source: fa5a213a44205b643fb82971ca3c447e2b578e8a13148213fe7794ae3ff1e3b5
+sha256 P binary: 198c428bed04a9aaa73928961e1857eb59a6ad6d3745a5080a08ba570dcd3513
+H self-test: PASS - checked arithmetic guards
+geng -u -c 1: 1 connected graphs
+[H] n1_all: n=1 graphs=1 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=0 maxPhi=-1 best=@ m=0 s=0 z=0 | hitfile_lines=0 fallbackfile_lines=0
+[P] n1_all: n=1 graphs=1 hits(s>=2 or phi>=5)=0 overflow=0 maxS=0 maxPhi=-1 best=@ m=0 s=0 z=0 | hitfile_lines=0 fallbackfile_lines=0
+geng -u -c 2: 1 connected graphs
+[H] n2_all: n=2 graphs=1 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=0 maxPhi=2 best=A_ m=1 s=0 z=1 | hitfile_lines=0 fallbackfile_lines=0
+[P] n2_all: n=2 graphs=1 hits(s>=2 or phi>=5)=0 overflow=0 maxS=0 maxPhi=2 best=A_ m=1 s=0 z=1 | hitfile_lines=0 fallbackfile_lines=0
+geng -u -c 3: 2 connected graphs
+[H] n3_all: n=3 graphs=2 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=0 maxPhi=-3 best=BW m=2 s=0 z=0 | hitfile_lines=0 fallbackfile_lines=0
+[P] n3_all: n=3 graphs=2 hits(s>=2 or phi>=5)=0 overflow=0 maxS=0 maxPhi=-3 best=BW m=2 s=0 z=0 | hitfile_lines=0 fallbackfile_lines=0
+geng -u -c 4: 6 connected graphs
+[H] n4_all: n=4 graphs=6 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=0 maxPhi=4 best=C] m=4 s=0 z=2 | hitfile_lines=0 fallbackfile_lines=0
+[P] n4_all: n=4 graphs=6 hits(s>=2 or phi>=5)=0 overflow=0 maxS=0 maxPhi=4 best=C] m=4 s=0 z=2 | hitfile_lines=0 fallbackfile_lines=0
+geng -u -c 5: 21 connected graphs
+[H] n5_all: n=5 graphs=21 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=4 best=DUW m=5 s=1 z=0 | hitfile_lines=0 fallbackfile_lines=0
+[P] n5_all: n=5 graphs=21 hits(s>=2 or phi>=5)=0 overflow=0 maxS=1 maxPhi=4 best=DUW m=5 s=1 z=0 | hitfile_lines=0 fallbackfile_lines=0
+geng -u -c 6: 112 connected graphs
+[H] n6_all: n=6 graphs=112 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=3 best=EFz_ m=9 s=1 z=0 | hitfile_lines=0 fallbackfile_lines=0
+[P] n6_all: n=6 graphs=112 hits(s>=2 or phi>=5)=0 overflow=0 maxS=1 maxPhi=3 best=EFz_ m=9 s=1 z=0 | hitfile_lines=0 fallbackfile_lines=0
+geng -u -c 7: 853 connected graphs
+[H] n7_all: n=7 graphs=853 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=2 best=FCQb_ m=7 s=1 z=0 | hitfile_lines=0 fallbackfile_lines=0
+[P] n7_all: n=7 graphs=853 hits(s>=2 or phi>=5)=0 overflow=0 maxS=1 maxPhi=2 best=FCQb_ m=7 s=1 z=0 | hitfile_lines=0 fallbackfile_lines=0
+geng -u -c 8: 11117 connected graphs
+[H] n8_all: n=8 graphs=11117 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=4 best=G?r@d_ m=9 s=0 z=3 | hitfile_lines=0 fallbackfile_lines=0
+[P] n8_all: n=8 graphs=11117 hits(s>=2 or phi>=5)=0 overflow=0 maxS=1 maxPhi=4 best=G?r@d_ m=9 s=0 z=3 | hitfile_lines=0 fallbackfile_lines=0
+geng -u -c 9: 261080 connected graphs
+[H] n9_all: n=9 graphs=261080 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=4 best=H?`bC`W m=10 s=1 z=1 | hitfile_lines=0 fallbackfile_lines=0
+[P] n9_all: n=9 graphs=261080 hits(s>=2 or phi>=5)=0 overflow=0 maxS=1 maxPhi=4 best=H?`bC`W m=10 s=1 z=1 | hitfile_lines=0 fallbackfile_lines=0
+geng -u -c 10: 11716571 connected graphs
+[H] n10_all: n=10 graphs=11716571 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=3 best=I?BE@owm? m=14 s=1 z=1 | hitfile_lines=0 fallbackfile_lines=0
+geng -u -c 10 10:18: 1335628 graphs in band
+[H] n10_band: n=10 graphs=1335628 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=3 best=I?BE@owm? m=14 s=1 z=1 | hitfile_lines=0 fallbackfile_lines=0
+[P] n10_band: n=10 graphs=1335628 hits(s>=2 or phi>=5)=0 overflow=0 maxS=1 maxPhi=3 best=I?BE@owm? m=14 s=1 z=1 | hitfile_lines=0 fallbackfile_lines=0
+geng -u -c 11 11:20: 28908704 graphs in band
+[H] n11_band class 0/8: n=11 graphs=3915768 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=2 best=J?AA@_oaBW? m=12 s=1 z=1 | hitfile_lines=0 fallbackfile_lines=0
+[H] n11_band class 1/8: n=11 graphs=3423653 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=-2 best=J?AEB`oB`g? m=15 s=1 z=0 | hitfile_lines=0 fallbackfile_lines=0
+[H] n11_band class 2/8: n=11 graphs=3225474 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=2 best=J??F?z_FF_? m=16 s=1 z=1 | hitfile_lines=0 fallbackfile_lines=0
+[H] n11_band class 3/8: n=11 graphs=3364104 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=-2 best=J?AEMGwMDo? m=17 s=1 z=0 | hitfile_lines=0 fallbackfile_lines=0
+[H] n11_band class 4/8: n=11 graphs=5006057 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=-2 best=J?AA@qoRDo? m=15 s=1 z=0 | hitfile_lines=0 fallbackfile_lines=0
+[H] n11_band class 5/8: n=11 graphs=5132186 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=-2 best=J??E@owpDo? m=15 s=1 z=0 | hitfile_lines=0 fallbackfile_lines=0
+[H] n11_band class 6/8: n=11 graphs=1918791 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=2 best=J?AEAGoKDO? m=12 s=1 z=1 | hitfile_lines=0 fallbackfile_lines=0
+[H] n11_band class 7/8: n=11 graphs=2922671 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=2 best=J?AAD?WU@K? m=12 s=1 z=1 | hitfile_lines=0 fallbackfile_lines=0
+[H] n11_band total graphs over 8 classes: 28908704 (independent count 28908704) MATCH
+[P] n11_band class 0/8: n=11 graphs=3915768 hits(s>=2 or phi>=5)=0 overflow=0 maxS=1 maxPhi=2 best=J?AA@_oaBW? m=12 s=1 z=1 | hitfile_lines=0 fallbackfile_lines=0
+[P] n11_band class 1/8: n=11 graphs=3423653 hits(s>=2 or phi>=5)=0 overflow=0 maxS=1 maxPhi=-2 best=J?AEB`oB`g? m=15 s=1 z=0 | hitfile_lines=0 fallbackfile_lines=0
+[P] n11_band class 2/8: n=11 graphs=3225474 hits(s>=2 or phi>=5)=0 overflow=0 maxS=1 maxPhi=2 best=J??F?z_FF_? m=16 s=1 z=1 | hitfile_lines=0 fallbackfile_lines=0
+[P] n11_band class 3/8: n=11 graphs=3364104 hits(s>=2 or phi>=5)=0 overflow=0 maxS=1 maxPhi=-2 best=J?AEMGwMDo? m=17 s=1 z=0 | hitfile_lines=0 fallbackfile_lines=0
+[P] n11_band class 4/8: n=11 graphs=5006057 hits(s>=2 or phi>=5)=0 overflow=0 maxS=1 maxPhi=-2 best=J?AA@qoRDo? m=15 s=1 z=0 | hitfile_lines=0 fallbackfile_lines=0
+[P] n11_band class 5/8: n=11 graphs=5132186 hits(s>=2 or phi>=5)=0 overflow=0 maxS=1 maxPhi=-2 best=J??E@owpDo? m=15 s=1 z=0 | hitfile_lines=0 fallbackfile_lines=0
+[P] n11_band class 6/8: n=11 graphs=1918791 hits(s>=2 or phi>=5)=0 overflow=0 maxS=1 maxPhi=2 best=J?AEAGoKDO? m=12 s=1 z=1 | hitfile_lines=0 fallbackfile_lines=0
+[P] n11_band class 7/8: n=11 graphs=2922671 hits(s>=2 or phi>=5)=0 overflow=0 maxS=1 maxPhi=2 best=J?AAD?WU@K? m=12 s=1 z=1 | hitfile_lines=0 fallbackfile_lines=0
+[P] n11_band total graphs over 8 classes: 28908704 (independent count 28908704) MATCH
+done: 2026-11-26T18:38:55Z

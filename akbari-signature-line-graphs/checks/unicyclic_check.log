@@ -1,0 +1,22 @@
+n= 3: unicyclic graphs=     1  max s=-1  graphs with s=1:    0 (by L mod 4: {})  L=3 mod 4: 1 graphs, 0 attain 0
+n= 4: unicyclic graphs=     2  max s= 0  graphs with s=1:    0 (by L mod 4: {})  L=3 mod 4: 1 graphs, 0 attain 0
+n= 5: unicyclic graphs=     5  max s= 1  graphs with s=1:    1 (by L mod 4: {1: 1})  L=3 mod 4: 3 graphs, 0 attain 0
+n= 6: unicyclic graphs=    13  max s= 0  graphs with s=1:    0 (by L mod 4: {})  L=3 mod 4: 7 graphs, 1 attain 0
+n= 7: unicyclic graphs=    33  max s= 1  graphs with s=1:    1 (by L mod 4: {1: 1})  L=3 mod 4: 19 graphs, 0 attain 0
+n= 8: unicyclic graphs=    89  max s= 0  graphs with s=1:    0 (by L mod 4: {})  L=3 mod 4: 45 graphs, 2 attain 0
+n= 9: unicyclic graphs=   240  max s= 1  graphs with s=1:    6 (by L mod 4: {1: 6})  L=3 mod 4: 122 graphs, 0 attain 0
+n=10: unicyclic graphs=   657  max s= 0  graphs with s=1:    0 (by L mod 4: {})  L=3 mod 4: 313 graphs, 12 attain 0
+n=11: unicyclic graphs=  1806  max s= 1  graphs with s=1:   19 (by L mod 4: {1: 19})  L=3 mod 4: 846 graphs, 0 attain 0
+n=12: unicyclic graphs=  5026  max s= 0  graphs with s=1:    0 (by L mod 4: {})  L=3 mod 4: 2259 graphs, 56 attain 0
+n=13: unicyclic graphs= 13999  max s= 1  graphs with s=1:   92 (by L mod 4: {1: 92})  L=3 mod 4: 6158 graphs, 0 attain 0
+
+total unicyclic graphs of order <= 13: 21,871; pendant-tree pivots checked: 182,048
+L mod 4 :  0: 6,799 graphs, max s = 0  1: 3,438 graphs, max s = 1  2: 1,860 graphs, max s = 0  3: 9,774 graphs, max s = 0
+cycle values alpha_i over n <= 12: 31,773 values from 7,872 graphs, of which 17,557 are zero
+violations: decomposition 0, L1 0, L2 0, theorem 0
+witness C4: s(L(G)) = 0
+witness C5: s(L(G)) = 1
+witness C6: s(L(G)) = 0
+witness net: s(L(G)) = 0
+bare cycle C3: s = -1; bare cycle C7: s = -1; bare cycle C11: s = -1; bare cycle C15: s = -1; bare cycle C19: s = -1; 
+PASS

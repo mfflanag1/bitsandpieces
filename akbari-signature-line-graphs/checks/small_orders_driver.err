@@ -1,0 +1,4 @@
+CHECKPOINT graphs=10000000 maxS=1 maxPhi=3
+real 107.45
+user 349.51
+sys 2.03

@@ -1,0 +1,13 @@
+n=12 m=12 geng-u=5026 | n=12 graphs=5026 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=0 maxPhi=-4 best=K??CA?_C?W^_ m=12 s=0 z=2
+n=12 m=13 geng-u=28908 | n=12 graphs=28908 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=0 best=K??CA?oK?W\_ m=13 s=0 z=3
+n=13 m=13 geng-u=13999 | n=13 graphs=13999 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=-4 best=L??CA?_C?OO_^_ m=13 s=1 z=0
+n=13 m=14 geng-u=93569 | n=13 graphs=93569 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=0 best=L??CA?_c?WP_[_ m=14 s=1 z=1
+n=14 m=14 geng-u=39260 | n=14 graphs=39260 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=0 maxPhi=-6 best=M???C@?G?_@?@_~_? m=14 s=0 z=2
+n=14 m=15 geng-u=300748 | n=14 graphs=300748 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=-2 best=M???C@?G?oB?@_|_? m=15 s=0 z=3
+n=15 m=15 geng-u=110381 | n=15 graphs=110381 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=-6 best=N???C@?G?_@?@?__Nw? m=15 s=1 z=0
+n=15 m=16 geng-u=959374 | n=15 graphs=959374 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=-2 best=N???C@?G?_P?@_`_NG? m=16 s=1 z=1
+n=16 m=16 geng-u=311465 | n=16 graphs=311465 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=0 maxPhi=-8 best=O????A?O@?A?A?@??WF}? m=16 s=0 z=2
+n=16 m=17 geng-u=3042808 | n=16 graphs=3042808 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=-4 best=O????A?O@?A?B?B??WFu? m=17 s=0 z=3
+n=17 m=17 geng-u=880840 | n=17 graphs=880840 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=-8 best=P????A?O@?A?A?@??OCA?^w? m=17 s=1 z=0
+n=17 m=18 geng-u=9597679 | n=17 graphs=9597679 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=1 maxPhi=-4 best=P????A?O@?A?A?`??WCE?^G? m=18 s=1 z=1
+n=18 m=18 geng-u=2497405 | n=18 graphs=2497405 hits(s>=2 or phi>=5)=0 arithmetic_fallback=0 maxS=0 maxPhi=-10 best=Q??????_A?C?C?A??_?C??WB~_? m=18 s=0 z=2

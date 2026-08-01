@@ -1,0 +1,39 @@
+sample: 35 shards
+m=13 r=   0/1    graphs=   13,999 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 14 bits  zero-diagonal events: max 4 per graph, 256 graphs  ok
+m=14 r=   0/1    graphs=   93,569 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 15 bits  zero-diagonal events: max 4 per graph, 2,404 graphs  ok
+m=15 r=   0/1    graphs=  489,387 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 15 bits  zero-diagonal events: max 5 per graph, 15,531 graphs  ok
+m=16 r=   0/4    graphs=  552,954 maxS= 0 P==stored bytes: True  H==stored numbers: True  largest intermediate: 16 bits  zero-diagonal events: max 4 per graph, 19,137 graphs  ok
+m=16 r=   1/4    graphs=  352,615 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 17 bits  zero-diagonal events: max 5 per graph, 10,909 graphs  ok
+m=16 r=   2/4    graphs=  630,886 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 17 bits  zero-diagonal events: max 4 per graph, 20,565 graphs  ok
+m=16 r=   3/4    graphs=  643,494 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 17 bits  zero-diagonal events: max 4 per graph, 17,868 graphs  ok
+m=17 r=   0/16   graphs=  370,343 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 17 bits  zero-diagonal events: max 5 per graph, 7,542 graphs  ok
+m=17 r=   1/16   graphs=  669,080 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 17 bits  zero-diagonal events: max 5 per graph, 23,033 graphs  ok
+m=17 r=   2/16   graphs=  515,399 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 18 bits  zero-diagonal events: max 5 per graph, 15,194 graphs  ok
+m=17 r=   3/16   graphs=  372,625 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 17 bits  zero-diagonal events: max 5 per graph, 12,083 graphs  ok
+m=17 r=   4/16   graphs=  158,178 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 15 bits  zero-diagonal events: max 4 per graph, 3,579 graphs  ok
+m=17 r=   5/16   graphs=  723,070 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 16 bits  zero-diagonal events: max 4 per graph, 15,530 graphs  ok
+m=17 r=   6/16   graphs=1,074,623 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 18 bits  zero-diagonal events: max 4 per graph, 27,060 graphs  ok
+m=17 r=   7/16   graphs=1,103,269 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 17 bits  zero-diagonal events: max 5 per graph, 26,134 graphs  ok
+m=17 r=   8/16   graphs=   81,951 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 15 bits  zero-diagonal events: max 4 per graph, 3,525 graphs  ok
+m=17 r=   9/16   graphs=  267,264 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 17 bits  zero-diagonal events: max 5 per graph, 8,747 graphs  ok
+m=17 r=  10/16   graphs=  278,267 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 17 bits  zero-diagonal events: max 4 per graph, 9,458 graphs  ok
+m=17 r=  11/16   graphs=  670,494 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 16 bits  zero-diagonal events: max 5 per graph, 18,226 graphs  ok
+m=17 r=  12/16   graphs=  674,409 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 16 bits  zero-diagonal events: max 4 per graph, 26,133 graphs  ok
+m=17 r=  13/16   graphs=  438,278 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 16 bits  zero-diagonal events: max 5 per graph, 16,612 graphs  ok
+m=17 r=  14/16   graphs=  461,071 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 18 bits  zero-diagonal events: max 4 per graph, 7,794 graphs  ok
+m=17 r=  15/16   graphs=  752,468 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 18 bits  zero-diagonal events: max 5 per graph, 21,594 graphs  ok
+m=18 r=   0/64   graphs=  104,145 maxS= 0 P==stored bytes: True  H==stored numbers: True  largest intermediate: 16 bits  zero-diagonal events: max 3 per graph, 1,930 graphs  ok
+m=19 r=   0/128  graphs=  325,605 maxS= 1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 16 bits  zero-diagonal events: max 5 per graph, 9,116 graphs  ok
+m=20 r=   0/256  graphs=  575,728 maxS= 0 P==stored bytes: True  H==stored numbers: True  largest intermediate: 18 bits  zero-diagonal events: max 4 per graph, 6,033 graphs  ok
+m=21 r=   0/512  graphs=  796,086 maxS=-1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 17 bits  zero-diagonal events: max 4 per graph, 9,506 graphs  ok
+m=22 r=   0/1024 graphs=1,729,568 maxS=-1 P==stored bytes: True  H==stored numbers: True  largest intermediate: 18 bits  zero-diagonal events: max 4 per graph, 41,622 graphs  ok
+m=23 r=   0/1024 graphs=1,640,383 maxS=-2 P==stored bytes: True  H==stored numbers: True  largest intermediate: 22 bits  zero-diagonal events: max 3 per graph, 4,937 graphs  ok
+m=24 r=  57/2048 graphs=1,836,191 maxS=-2 P==stored bytes: True  H==stored numbers: True  largest intermediate: 23 bits  zero-diagonal events: max 3 per graph, 7,268 graphs  ok
+m=24 r=  59/2048 graphs=1,120,123 maxS=-2 P==stored bytes: True  H==stored numbers: True  largest intermediate: 23 bits  zero-diagonal events: max 3 per graph, 6,028 graphs  ok
+m=24 r=  60/2048 graphs=2,219,984 maxS=-2 P==stored bytes: True  H==stored numbers: True  largest intermediate: 22 bits  zero-diagonal events: max 3 per graph, 10,849 graphs  ok
+m=24 r=  61/2048 graphs=1,237,688 maxS=-2 P==stored bytes: True  H==stored numbers: True  largest intermediate: 24 bits  zero-diagonal events: max 3 per graph, 3,621 graphs  ok
+m=24 r=  62/2048 graphs=1,139,846 maxS=-2 P==stored bytes: True  H==stored numbers: True  largest intermediate: 23 bits  zero-diagonal events: max 3 per graph, 5,130 graphs  ok
+m=24 r=  64/2048 graphs=2,273,259 maxS=-2 P==stored bytes: True  H==stored numbers: True  largest intermediate: 23 bits  zero-diagonal events: max 3 per graph, 10,375 graphs  ok
+
+sampled graphs: 26,386,299; largest intermediate over the sample: 24 bits (pre-hardening test fires above 2^100, 128-bit overflow above 2^127); largest number of zero-diagonal events in one graph: 5
+PASS

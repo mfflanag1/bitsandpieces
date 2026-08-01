@@ -1,0 +1,731 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\In}{In}
+\newcommand{\LG}{L(G)}
+\newcommand{\np}{n_{+}}
+\newcommand{\nm}{n_{-}}
+\newcommand{\nz}{n_{0}}
+
+\title{Signature of line graphs: the minimum order of a counterexample\\ and the unicyclic case}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The signature $s(H)$ of a graph $H$ is the number of positive minus the number of negative
+adjacency eigenvalues. Akbari, Elphick, Kumar, Pragada and Tang (2026) conjectured that
+$s(\LG)\le 1$ for the line graph $\LG$ of every connected graph $G$. Paone (2026) and Francis
+and Uptain (2026) independently refuted this with the same $14$-vertex graph and showed that
+$s(\LG)$ is unbounded; both left the minimum order of a counterexample open. The refutation is
+theirs. This paper adds two results. First, the minimum order is exactly $14$: every connected
+graph of order at most $13$ with $n\le m\le 2n-2$, the only range in which the conjecture was
+open, was evaluated in exact integer arithmetic, and none has $s(\LG)\ge 2$. At order $13$
+this range contains $22{,}117{,}866{,}527$ graphs.
+An independent second program confirmed this for all of order $12$ and, in a faster
+screening mode, for all of order $13$.
+Second, a connected unicyclic graph whose cycle has
+length $L$ satisfies $s(\LG)\le 1$ if $L\equiv 1\pmod 4$ and $s(\LG)\le 0$ otherwise, and each
+bound is attained. The proof eliminates the pendant trees from $Q(G)-2I$, with $Q(G)$ the
+signless Laplacian, and uses Descartes' rule of signs. As consequences, the bound
+$2s(\LG)\le c(G)+1$ conjectured by Paone and Paone (2026), with $c(G)$ the cyclomatic number,
+holds for all connected graphs of order at most $13$, and for bipartite $G$ with $c(G)\le 1$
+the stronger bound $2s(\LG)\le c(G)$ holds.
+\end{abstract}
+
+\noindent\textbf{Keywords:} line graph; signature; inertia; signless Laplacian; unicyclic graph;
+exhaustive enumeration
+
+\noindent\textbf{MSC 2020:} 05C50, 15A18
+
+\section{Introduction}\label{sec:intro}
+
+All graphs are finite and simple. For a real symmetric matrix $X$ let $\np(X)$, $\nz(X)$,
+$\nm(X)$ be the numbers of positive, zero and negative eigenvalues with multiplicity; the
+triple $\In(X)=(\np,\nz,\nm)$ is the inertia of $X$ and $s(X)=\np(X)-\nm(X)$ its signature. For
+a graph $H$ these are understood for the adjacency matrix $A(H)$. The line graph of $G$ is
+$\LG$. A graph $G$ has order $n$ and size $m$, and if $G$ is connected then $c(G)=m-n+1$ is its
+cyclomatic number.
+
+Akbari, Elphick, Kumar, Pragada and Tang \cite[Conjecture~4.12]{AEKPT2026} conjectured that
+\begin{equation}\label{eq:conj}
+  s(\LG)\le 1\qquad\text{for every connected graph } G .
+\end{equation}
+They proved \eqref{eq:conj} for trees and for $m\ge 2n-1$, found no counterexample among
+graphs of order at most $9$, and observed that $C_5\cup C_5$ makes connectivity necessary.
+(Another conjecture of the same paper was refuted by Chen and Li \cite{ChenLi2026}; it does not
+concern line graphs.)
+
+\paragraph{The refutation.} Conjecture \eqref{eq:conj} is false, and this is not a result of
+the present paper. Paone \cite{Paone2026a} deposited, on 22 July 2026, a connected graph
+$G^{\star}$ with $14$ vertices and $16$ edges, two $5$-cycles joined by bridges to adjacent
+vertices of a $4$-cycle, for which $\In(L(G^{\star}))=(9,0,7)$. Francis and Uptain
+\cite{FrancisUptain2026} found the same graph independently, gave a second example on $48$
+vertices, and proved that chains of $k$ copies of $G^{\star}$ have signature $k+1$; they record
+\cite[Remark~10]{FrancisUptain2026} that Paone's deposit is the earliest public record of
+$G^{\star}$ known to them. Paone \cite{Paone2026b} proved unboundedness independently, on
+connected planar subcubic cactus graphs $F_k$ with $9k+5$ vertices and $s(L(F_k))=k+1$.
+
+\paragraph{Bounds in terms of the cyclomatic number.} Paone and Paone \cite{PaonePaone2026a}
+constructed, for every $c\ge 1$, connected graphs with $c(G)=c$ and
+$s(\LG)=\lfloor (c+1)/2\rfloor$, and conjectured \cite[Conjecture~5.4]{PaonePaone2026a} that
+\begin{equation}\label{eq:pp}
+  2\,s(\LG)\le c(G)+1\qquad\text{for every connected graph } G ;
+\end{equation}
+they report an exact check of \eqref{eq:pp} for all connected graphs of order at most $8$.
+In the revised version of 30 July 2026 \cite[Proposition~5.2]{PaonePaone2026a} they also
+prove $s(\LG)\le c(G)$ for every connected graph. A second paper computes $\In(\LG)$ for roses
+and generalized theta graphs \cite{PaonePaone2026b}, and a third builds an infinite family of
+planar cacti with equality in \eqref{eq:pp} \cite{PaonePaone2026c}. None of this is claimed
+here; in particular the bound \eqref{eq:pp} and its sharpness are theirs.
+
+\paragraph{What was left open.} Francis and Uptain searched all connected subcubic graphs on
+at most $14$ vertices, found no counterexample on at most $13$ vertices and one isomorphism
+class on $14$, and state that this does not determine the minimum order over all connected
+graphs, which they pose as an open problem \cite[Remark~8]{FrancisUptain2026}. Paone proves
+that $G^{\star}$ is the smallest counterexample within the class of chains of three cycles and
+notes that orders $10$ to $13$ had not been excluded by a search of all graphs
+\cite[Corollary~9.3 and Section~11]{Paone2026b}.
+
+\paragraph{Results of this paper.}
+
+\begin{theorem}\label{thm:min}
+Every connected graph $G$ of order at most $13$ satisfies $s(\LG)\le 1$. Consequently the
+minimum order of a connected graph with $s(\LG)\ge 2$ is exactly $14$.
+\end{theorem}
+
+The proof is a computation. Outside the range $n\le m\le 2n-2$ the inequality
+\eqref{eq:conj} was proved in \cite{AEKPT2026}; inside it we evaluated $s(\LG)$ in exact integer
+arithmetic for every connected graph of order at most $13$. At order $13$ there are
+$22{,}117{,}866{,}527$ such graphs. Section~\ref{sec:min} states what was enumerated, with
+which programs, how coverage and arithmetic were controlled, and which checks were not made.
+
+\begin{theorem}\label{thm:mod4}
+Let $G$ be a connected unicyclic graph whose cycle has length $L$. Then
+\[
+  s(\LG)\le 1\quad\text{if } L\equiv 1 \pmod 4,\qquad\qquad s(\LG)\le 0\quad\text{otherwise.}
+\]
+For each residue of $L$ modulo $4$ the bound is attained.
+\end{theorem}
+
+For the cycle itself $s(L(C_L))=s(C_L)$ equals $0,1,0,-1$ for $L\equiv 0,1,2,3\pmod 4$. So
+Theorem~\ref{thm:mod4} says that pendant trees never raise the signature of a cycle with
+$L\not\equiv 3$, and raise it by at most one when $L\equiv 3\pmod 4$. The bound $s(\LG)\le 1$
+for unicyclic graphs is the case $c(G)=1$ of $s(\LG)\le c(G)$ \cite{PaonePaone2026a}; the
+content of the theorem is the bound $0$ for $L\not\equiv 1$. Remark~\ref{rem:lit} compares it
+with the bound of Wang and Fan \cite{WangFan2014} for line graphs and with work on Laplacian
+eigenvalues of unicyclic graphs.
+
+The proof, in Section~\ref{sec:uni}, eliminates the pendant trees from $Q(G)-2I$, where $Q(G)$
+is the signless Laplacian. The elimination and a parity property of its pivots are due to
+Paone and Paone \cite{PaonePaone2026a} (Lemma~\ref{lem:odd} and
+equation~\eqref{eq:split} below). The new steps are an inequality between the sign pattern of
+the pivots in a pendant subtree and the size of its top pivot (Lemma~\ref{lem:branch}), and
+the analysis of the remaining matrix, a cycle with a diagonal perturbation, by Descartes'
+rule of signs (Lemma~\ref{lem:cycle}).
+
+Section~\ref{sec:cyc} records the consequences for \eqref{eq:pp}: it holds for all connected
+graphs of order at most $13$, and for bipartite graphs with $c(G)\le 1$ it can be improved to
+$2s(\LG)\le c(G)$, which we state as a conjecture for all connected bipartite graphs.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Reduction to the signless Laplacian}
+
+Let $B$ be the $n\times m$ vertex--edge incidence matrix of $G$, so that $BB^{\top}=Q(G)=D(G)+A(G)$
+is the signless Laplacian and $B^{\top}B=2I_m+A(\LG)$. Write
+\[
+  M(G)=Q(G)-2I_n .
+\]
+
+\begin{lemma}\label{lem:red}
+For every graph $G$,
+$\In(\LG)=\bigl(\np(M(G)),\ \nz(M(G)),\ \nm(M(G))+m-n\bigr)$. Hence
+\begin{equation}\label{eq:red}
+  s(\LG)=2\,\np(M(G))+\nz(M(G))-m=s(M(G))+n-m .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The matrices $BB^{\top}$ and $B^{\top}B$ have the same nonzero eigenvalues with the same
+multiplicities. If $Q(G)$ has $b$ zero eigenvalues, then $B^{\top}B$ has $m-n+b$ of them. The
+eigenvalues of $A(\LG)=B^{\top}B-2I$ are therefore the numbers $q-2$ for the positive
+eigenvalues $q$ of $Q(G)$, together with $-2$ repeated $m-n+b$ times, while $M(G)$ has the
+same numbers $q-2$ together with $-2$ repeated $b$ times.
+\end{proof}
+
+Lemma~\ref{lem:red} is classical; it is used in \cite[Section~4.4]{AEKPT2026} and stated in
+\cite[Lemma~3]{FrancisUptain2026} and \cite[Lemma~2.2]{PaonePaone2026a}. For a tree it reads
+$s(L(T))=s(M(T))+1$, and for a unicyclic graph $s(\LG)=s(M(G))$.
+
+\begin{corollary}[{\cite[Section~4.4]{AEKPT2026}}]\label{cor:band}
+$s(\LG)\le 2n-m$ for every graph $G$. In particular \eqref{eq:conj} holds when $m\ge 2n-1$.
+\end{corollary}
+
+\begin{proof}
+$2\np(M)+\nz(M)\le 2n$ in \eqref{eq:red}.
+\end{proof}
+
+\subsection{Trees}
+
+\begin{theorem}[Guo \cite{Guo2007}]\label{thm:guo}
+Let $T$ be a tree on $n$ vertices with Laplacian eigenvalues
+$\lambda_1\ge\dots\ge\lambda_n=0$. Then $\lambda_k\le\lceil n/k\rceil$ for $1\le k\le n$, and
+equality can hold only if $k<n$ and $k$ divides $n$.
+\end{theorem}
+
+\begin{proposition}\label{prop:tree}
+$s(L(T))\le 0$ for every tree $T$, with equality for every path.
+\end{proposition}
+
+\begin{proof}
+For $n\le 2$ the line graph has at most one vertex and $s(L(T))=0$. Let $n\ge 3$. A tree is
+bipartite, so $Q(T)$ is similar to the Laplacian of $T$ by a diagonal matrix with entries
+$\pm 1$, and $\np(M(T))$, $\nm(M(T))$ count the $\lambda_i$ above and below $2$. Put
+$h=\lceil n/2\rceil$. Theorem~\ref{thm:guo} with $k=h$ gives $\lambda_h\le\lceil n/h\rceil=2$, so
+$\np(M(T))\le h-1$. With $k=\lfloor n/2\rfloor+1$ we have $n/2<k<n$, hence
+$\lceil n/k\rceil=2$ and $k\nmid n$, so $\lambda_k<2$ and $\nm(M(T))\ge n-k+1=h$. By
+\eqref{eq:red}, $s(L(T))=\np(M(T))-\nm(M(T))+1\le 0$. Finally $L(P_n)=P_{n-1}$ is bipartite, so
+its spectrum is symmetric about $0$ and $s(L(P_n))=0$.
+\end{proof}
+
+\begin{remark}\label{rem:tree}
+Proposition~\ref{prop:tree} is not new, and we include the short derivation above from
+Guo's theorem only because Section~\ref{sec:min} uses it. Paone and Paone
+\cite[Proposition~5.2]{PaonePaone2026a} prove it from published results on the Laplacian
+eigenvalues of trees, and deduce $s(\LG)\le c(G)$ by
+interlacing along a spanning tree. In \cite[Section~4.4]{AEKPT2026} the conjecture is derived
+for trees from the statement that a tree of order $n$ has at least $\lceil n/2\rceil$
+Laplacian eigenvalues in $[0,2)$, and the bound is recorded as $s(L(T))\le -1$; that inequality
+fails for every path, and the correct bound is $0$. Earlier, Ma, Wong and Zhu
+\cite{MaWongZhu2013} bounded the positive and the negative inertia index of $L(T)$ in terms of
+the number of internal edges of $T$ (for instance $\lceil(\varepsilon+1)/2\rceil\le\np(L(T))
+\le\varepsilon+1$, with $\varepsilon$ the number of internal edges); these bounds do not by
+themselves give Proposition~\ref{prop:tree}.
+\end{remark}
+
+\section{The minimum order of a counterexample}\label{sec:min}
+
+By Proposition~\ref{prop:tree} and Corollary~\ref{cor:band}, a connected graph with
+$s(\LG)\ge 2$ satisfies
+\begin{equation}\label{eq:band}
+  n\le m\le 2n-2 .
+\end{equation}
+Theorem~\ref{thm:min} therefore follows from the next statement together with the
+graph $G^{\star}$ of \cite{Paone2026a,FrancisUptain2026}, for which $s(L(G^{\star}))=2$.
+
+\begin{proposition}[computer-assisted]\label{prop:comp}
+For $n\le 13$, every connected graph of order $n$ satisfying \eqref{eq:band} has
+$s(\LG)\le 1$.
+\end{proposition}
+
+The rest of this section describes the computation behind Proposition~\ref{prop:comp}.
+
+\subsection{Evaluation of one graph}
+
+For a graph $G$ the program forms the integer matrix $M=M(G)$ and computes its inertia
+$(\np(M),\nz(M),\nm(M))$ by symmetric elimination, which is exact by Sylvester's law of
+inertia; $s(\LG)$ then follows from \eqref{eq:red}. No floating-point number is used. In detail,
+the main program (written in C, with $128$-bit signed integers) works as follows. At each step
+it selects a nonzero diagonal entry of the remaining block and moves it to the pivot position
+by a symmetric permutation. If the diagonal of the remaining block is zero but some entry
+$C_{ij}$ is not, it first adds row and column $j$ to row and column $i$, a congruence that
+makes $C_{ii}=2C_{ij}\ne 0$. If the remaining block is zero, the remaining eigenvalues are
+zero. With pivot $c$ the block is updated by
+\begin{equation}\label{eq:update}
+  C_{ij}\leftarrow c\,C_{ij}-C_{ik}C_{kj},
+\end{equation}
+which is $c$ times the Schur complement, so the block stays integral; the sign of the scale
+factor is tracked, and the sign of each true pivot is the product of the tracked sign and the
+sign of $c$. After each step the block is divided by the greatest common divisor of its
+entries.
+
+\subsection{Enumeration and coverage}
+
+Graphs were generated by \texttt{geng} from the \texttt{nauty} package
+\cite{McKayPiperno2014}, which produces one graph from each isomorphism class of connected
+graphs with given $n$ and given range of $m$ (\texttt{geng -c}), and can split the output into
+residue classes (\texttt{res/mod}). The work was divided into \emph{shards}: at order $12$ the
+$256$ residue classes of the range $12\le m\le 22$, and at order $13$ the pairs
+$(m,r)$ of an edge count and a residue class, with $1,1,1,4,16,64,128,256,512,1024,1024,2048$
+classes for $m=13,\dots,24$, in all $5{,}079$ shards. For each shard the program writes the
+number of graphs read, the largest value of $s(\LG)$, and every graph with $s(\LG)\ge 2$ to a
+separate file. The count of graphs read is increased once for each graph, before it is
+evaluated, and every graph read is either evaluated or written to the fallback file described
+in Section~\ref{sec:runs}.
+
+A shard is accepted only if its process ends normally and prints its summary line. Coverage
+is then tested by counting. For each $m$ the numbers of graphs read in the shards are added
+and compared with the number of graphs reported by a separate counting run of
+\texttt{geng -u}; a shard that was interrupted, lost or repeated changes the sum. All totals
+in Tables~\ref{tab:orders} and \ref{tab:n13} passed this test. They also agree with the
+numbers of connected graphs with $n$ nodes and $m$ edges tabulated in
+\cite{OEISA054924}, which were not produced by our runs.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{rrrrl}
+\toprule
+order $n$ & edges $m$ & connected graphs & $\max s(\LG)$ & evaluated by\\
+\midrule
+$1$--$9$ & all & $273{,}193$ & $1$ & C (both builds), F, I\textsuperscript{a}\\
+$10$ & $10$--$18$ & $1{,}335{,}628$ & $1$ & P, C (both builds), F, I\\
+$11$ & $11$--$20$ & $28{,}908{,}704$ & $1$ & P, C (both builds), F, I\\
+$12$ & $12$--$22$ & $744{,}863{,}676$ & $1$ & C (both builds), I\\
+$13$ & $13$--$24$ & $22{,}117{,}866{,}527$ & $1$ & C (first build; second build on $43\%$);\\
+ & & & & I (screening mode)\\
+\bottomrule
+\end{tabular}
+\caption{The exhaustive evaluations. P, C, F and I are the programs of Section~\ref{sec:runs}.
+\textsuperscript{a}Program I omitted the one-vertex graph, whose line graph is empty.}
+\label{tab:orders}
+\end{table}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{rrrrl@{\qquad}rrrrl}
+\toprule
+$m$ & graphs & shards & $\max s$ & 2nd & $m$ & graphs & shards & $\max s$ & 2nd\\
+\midrule
+$13$ & $13{,}999$ & $1$ & $1$ & all & $19$ & $101{,}093{,}020$ & $128$ & $1$ & all\\
+$14$ & $93{,}569$ & $1$ & $1$ & all & $20$ & $306{,}619{,}793$ & $256$ & $0$ & all\\
+$15$ & $489{,}387$ & $1$ & $1$ & all & $21$ & $864{,}317{,}147$ & $512$ & $1$ & all\\
+$16$ & $2{,}179{,}949$ & $4$ & $1$ & all & $22$ & $2{,}273{,}437{,}235$ & $1024$ & $0$ & all\\
+$17$ & $8{,}610{,}789$ & $16$ & $1$ & all & $23$ & $5{,}597{,}433{,}239$ & $1024$ & $-1$ & all\\
+$18$ & $30{,}809{,}058$ & $64$ & $1$ & all & $24$ & $12{,}932{,}769{,}342$ & $2048$ & $-1$ & $54$ shards\\
+\bottomrule
+\end{tabular}
+\caption{Order $13$ by number of edges: graphs evaluated, shards, largest $s(\LG)$ found, and
+the part re-evaluated with the second build of the C program.}
+\label{tab:n13}
+\end{table}
+
+\subsection{The runs}\label{sec:runs}
+
+Four programs were used.
+\begin{itemize}[leftmargin=2em,itemsep=2pt,topsep=3pt]
+\item[P] A Python program that computes the leading principal minors of $M$ by fraction-free
+  (Bareiss) elimination in unbounded integers, counts their sign changes, and switches to
+  elimination over the rationals when a minor vanishes.
+\item[C] The C program described above, in two builds that differ only in how arithmetic
+  overflow is detected. The first build tests $|x|>2^{100}$ after each update
+  \eqref{eq:update}. The second build uses the compiler's overflow-checked operations and
+  also requires every operand and every result to be at most $2^{60}$ in absolute value. In
+  both builds a graph that fails the test is written to a fallback file and the run is not
+  accepted until that file is empty.
+\item[F] A program that computes the eigenvalues of $M$ in floating point (LAPACK), accepts
+  the resulting inertia when no eigenvalue lies within $10^{-7}$ of zero, and otherwise
+  recomputes the inertia by elimination over the rationals (at order $11$, to save time, only
+  when the floating-point counts leave $s(\LG)\ge 1$ possible). It shares no code with P or C.
+\item[I] A program written later, separately from P, C and F, which does not use
+  Lemma~\ref{lem:red}. For each graph it forms the adjacency matrix of $\LG$ from the edge list
+  and computes its eigenvalues in floating point (LAPACK); with $p$, $q$ and $k$ the numbers of
+  eigenvalues above $10^{-6}$, below $-10^{-6}$ and in between, $s(\LG)$ lies in
+  $[p-q-k,\,p-q+k]$. It also computes the integer characteristic polynomial of $A(\LG)$ (with
+  the FLINT library) and reads off the inertia exactly by Descartes' rule of signs, which is exact
+  because all roots are real. In its exact mode it does this for every graph and checks that
+  the exact counts lie within the floating-point bounds; in its screening mode it does this only
+  when $p-q+k\ge 2$.
+\end{itemize}
+Orders $10$ and $11$ were first evaluated with P. Orders $12$ and $13$ were evaluated with the
+first build of C; the order-$13$ run took about $19$ hours with five to six processes on one
+machine, on 31 July and 1 August 2026. The second build then repeated all of order $12$
+and, at order $13$, all shards with $m\le 23$ and $54$ of the $2{,}048$ shards with $m=24$,
+which is $3{,}085$ shards containing $9{,}550{,}586{,}163$ graphs. Every repeated shard
+reproduced the count and the maximum of the first run. Finally, all connected graphs of order
+at most $9$ and the ranges \eqref{eq:band} at orders $10$ and $11$ were evaluated again with
+both builds of C and with F. In every run the largest value of $s(\LG)$ was $1$, no graph was
+listed with $s(\LG)\ge 2$, and no graph was sent to a fallback file.
+
+Program I was run last. In exact mode it evaluated $G^{\star}$ (giving $s=2$), all connected
+graphs of order at most $9$, the ranges \eqref{eq:band} at orders $10$ and $11$, and all of
+order $12$, split into the same $256$ residue classes as the order-$12$ run of C. In every
+residue class at order $12$ it read the same number of graphs as C and found the same largest
+value of $s(\LG)$; no graph had $s(\LG)\ge 2$. At order $13$ it was run in screening mode on
+every shard of Table~\ref{tab:n13}, $5{,}079$ shards with $22{,}117{,}866{,}527$ graphs. Each
+shard gave the same number of graphs as the first run of C, no graph had $s(\LG)\ge 2$, and in
+no shard did program I determine a value of $s(\LG)$ above the maximum recorded by C;
+$25{,}714$ graphs needed the exact computation. For $2{,}936{,}060{,}128$ graphs ($13.3\%$)
+the floating-point bounds showed $s(\LG)\le 1$ without determining $s(\LG)$, so for these
+graphs program I confirms only $s(\LG)\le 1$, not the value; the maxima recorded by C are
+therefore confirmed by program I as upper bounds only where they equal $1$. Program I
+determined the value $s(\LG)=1$ for $799$ graphs of order $13$.
+At order $12$ program I also found $179$ graphs with $s(\LG)=1$.
+
+\subsection{Checks, and what was not checked}\label{sec:limits}
+
+\emph{Arithmetic.} The first build of C tests for overflow only after a product has been
+formed, so in principle a wrapped product could pass. At the orders considered this cannot
+happen, by the following bound.
+
+\begin{remark}\label{rem:bound}
+Let $G$ be connected of order $n$ with degrees $d_v$. By Hadamard's inequality every minor of
+$M(G)$ is at most $h(G)=\prod_v (d_v^2-3d_v+4)^{1/2}$ in absolute value, since row $v$ of $M(G)$
+has squared norm $(d_v-2)^2+d_v\ge 2$, so the product of the row norms over any set of rows
+is at most $h(G)$. The stored block is an integer matrix with coprime
+entries proportional to a Schur complement of a matrix $M'$, obtained from $M(G)$ by a
+symmetric permutation and at most $n-1$ congruences $X\mapsto EXE^{\top}$ with
+$E=I+e_ie_j^{\top}$. The corresponding Bareiss matrix has minors of $M'$ as entries, so the
+entries of the stored block are bounded by minors of $M'$; and by the Cauchy--Binet formula
+each minor of $EXE^{\top}$ is a signed sum of at most four minors of $X$. Hence every stored
+entry is at most $4^{n-1}h(G)$ and every value of \eqref{eq:update} at most
+$2\cdot 16^{n-1}h(G)^2$. Maximising $h$ over all degree sequences with $\sum_v d_v\le 4n-4$
+gives a bound below $2^{80}$ for $n=12$ and below $2^{87}$ for $n=13$. No $128$-bit overflow
+is therefore possible in either build, and the test of the first build cannot be passed by a
+wrapped value. In practice the numbers are much smaller: in the repeated shards the second
+build never met a value above $2^{60}$, and in a sample of $35$ shards of order $13$
+($26{,}386{,}299$ graphs) the largest value of \eqref{eq:update} had $24$ bits.
+\end{remark}
+
+\emph{Programs.} On all $12{,}112$ connected graphs of orders $2$ to $8$ both builds of C
+return, graph by graph, the same $m$, $\nz(M)$ and $s(\LG)$ as elimination over the rationals
+applied separately to $M(G)$ and to $A(\LG)$. Both builds report $s(L(G^{\star}))=2$. The
+inertia $(9,0,7)$ of $L(G^{\star})$ was confirmed from the characteristic polynomial of
+$A(L(G^{\star}))$ with exact real-root counts, and by floating-point eigenvalues. The
+executable of the first build that produced the order-$13$ results is preserved; run again
+on the $35$ sampled shards it reproduced the stored result lines exactly.
+
+\emph{Limits.} Three limits remain. (i) Apart from $54$ of them, the shards with $m=24$ at order
+$13$ were evaluated in exact integer arithmetic only by the first build of C (program I
+screened them; see (ii)). They contain
+$12{,}567{,}280{,}364$ graphs, among which the largest signature found is $-1$. For them the
+exactness of the arithmetic rests on Remark~\ref{rem:bound}. (ii) At order $12$ two
+independently written programs, C and I, were run on every graph. At order $13$ program I
+was also run on every graph, but in screening mode: it confirms $s(\LG)\le 1$ for every graph,
+which is what Proposition~\ref{prop:comp} needs, while for $13.3\%$ of the graphs it does not
+determine $s(\LG)$, and it relies on floating-point eigenvalues to do so. The exact maxima in
+Table~\ref{tab:n13} depend on the elimination routine of C alone. (iii) The completeness of
+\texttt{geng} is assumed; only its counts were compared with independent tables.
+
+
+\section{Unicyclic graphs}\label{sec:uni}
+
+Throughout this section $G$ is a connected unicyclic graph with cycle
+$C=v_1v_2\cdots v_L$, $L\ge 3$. Deleting the edges of $C$ leaves trees $T_1,\dots,T_L$ with
+$v_i\in T_i$; we root $T_i$ at $v_i$. For a vertex $v\notin C$ its \emph{children} are its
+neighbours farther from $C$, so that $d(v)=1+\#\{\text{children of }v\}$, and $B_v$ denotes the
+set consisting of $v$ and its descendants. The children of $v_i$ are its neighbours outside
+$C$, and their number is $k_i=d(v_i)-2$. Put $\beta(L)=s(C_L)$, so that
+$\beta(L)=0,1,0,-1$ for $L\equiv 0,1,2,3\pmod 4$, because the eigenvalues of $C_L$ are
+$2\cos(2\pi j/L)$, $0\le j<L$. By \eqref{eq:red}, $s(\LG)=s(M(G))$.
+
+\subsection{Elimination of the pendant trees}
+
+Define a rational number $a(v)$ for every $v\notin C$, starting from the leaves, by
+\begin{equation}\label{eq:pivot}
+  a(v)=d(v)-2-\sum_{c}\frac{1}{a(c)} ,
+\end{equation}
+the sum being over the children $c$ of $v$. A leaf has $a(v)=-1$. The definition requires
+$a(c)\ne 0$, which the next lemma provides.
+
+\begin{lemma}[{\cite[Lemma~3.5]{PaonePaone2026a}}]\label{lem:odd}
+For every $v\notin C$ the number $a(v)$ is a quotient of two odd integers. In particular
+$a(v)\ne 0$.
+\end{lemma}
+
+\begin{proof}
+Induction from the leaves. Let $v$ have $j\ge 0$ children $c$ with $a(c)=p_c/q_c$, $p_c$ and
+$q_c$ odd. Then $a(v)=\bigl((j-1)P-\sum_c q_c\prod_{c'\ne c}p_{c'}\bigr)/P$ with
+$P=\prod_c p_c$ odd, and the numerator is congruent to $(j-1)-j$, hence odd. Cancelling
+common factors keeps numerator and denominator odd.
+\end{proof}
+
+In \cite{PaonePaone2026a} the lemma is stated for the reciprocal $1/a(v)$, called there the
+response of the rooted tree $B_v$. The numbers $a(v)$ are the pivots of the symmetric
+elimination of $M(G)$ in which the vertices outside $C$ are removed leaves first: when $v$ is
+removed, all its children have been removed and each has subtracted $1/a(c)$ from the
+diagonal entry $d(v)-2$, and removing $v$ changes only the diagonal entry of its parent. This
+is the method by which Jacobs and Trevisan \cite{JacobsTrevisan2011} locate eigenvalues of
+trees. After all vertices outside $C$ are removed, the matrix that remains on $v_1,\dots,v_L$ is
+\begin{equation}\label{eq:N}
+  N=A(C_L)+\operatorname{diag}(\alpha_1,\dots,\alpha_L),\qquad
+  \alpha_i=k_i-\sum_{c}\frac{1}{a(c)},
+\end{equation}
+the sum being over the children $c$ of $v_i$. By Sylvester's law of inertia,
+\begin{equation}\label{eq:split}
+  s(\LG)=s(M(G))=d_T+s(N),\qquad d_T=\#\{v\notin C: a(v)>0\}-\#\{v\notin C: a(v)<0\}.
+\end{equation}
+This is the case of a cycle of the reduction of a graph to its $2$-core in
+\cite[Proposition~3.6]{PaonePaone2026a}.
+
+\subsection{An invariant of the pivots}
+
+For $v\notin C$ let $N_v$ and $P_v$ be the numbers of $u\in B_v$ with $a(u)<0$ and with
+$a(u)>0$. Define, for real $a\ne 0$,
+\begin{equation}\label{eq:sigma}
+  \sigma(a)=\begin{cases}
+     1 & \text{if } a\le -1,\\
+     2 & \text{if } -1<a<0,\\
+     0 & \text{if } 0<a\le 1,\\
+     1 & \text{if } a>1.
+  \end{cases}
+\end{equation}
+
+\begin{lemma}\label{lem:branch}
+$N_v-P_v\ge\sigma(a(v))$ for every $v\notin C$.
+\end{lemma}
+
+\begin{proof}
+Let $v$ have children $c_1,\dots,c_j$, and put $t_i=-1/a(c_i)$ and $\sigma_i=\sigma(a(c_i))$, so
+that $a(v)=(j-1)+\sum_i t_i$ by \eqref{eq:pivot}. From \eqref{eq:sigma}: $\sigma_i=0$ exactly
+when $t_i\le -1$, and $\sigma_i\le 1$ implies $t_i\le 1$. We claim
+\begin{enumerate}[label=\textup{(\roman*)},nosep,leftmargin=2.4em]
+\item if $\sum_i\sigma_i=0$ then $a(v)\le -1$;
+\item if $\sum_i\sigma_i\le 1$ then $a(v)\le 1$.
+\end{enumerate}
+For (i), all $t_i\le -1$, so $a(v)\le (j-1)-j$; this includes the leaf case $j=0$. For (ii), at
+most one child has $\sigma_i=1$, and then $a(v)\le (j-1)+1-(j-1)$.
+
+Now use induction on $|B_v|$. By the inductive hypothesis $N_{c_i}-P_{c_i}\ge\sigma_i$, so
+\[
+  N_v-P_v\ \ge\ \sum_i\sigma_i+[a(v)<0]-[a(v)>0] ,
+\]
+where $[\,\cdot\,]$ is $1$ if the statement holds and $0$ otherwise. If $a(v)\le -1$ the right
+side is at least $1$. If $-1<a(v)<0$ then $\sum_i\sigma_i\ge 1$ by (i), and the right side is at
+least $2$. If $0<a(v)\le 1$ then again $\sum_i\sigma_i\ge 1$, and the right side is at least
+$0$. If $a(v)>1$ then $\sum_i\sigma_i\ge 2$ by (ii), and the right side is at least $1$. In
+each case the bound is $\sigma(a(v))$.
+\end{proof}
+
+Let $D_+$ be the number of indices $i$ with $\alpha_i>0$.
+
+\begin{lemma}\label{lem:trees}
+$D_+\le -d_T$.
+\end{lemma}
+
+\begin{proof}
+Let $d_i$ be the contribution of $T_i-v_i$ to $d_T$, so that $d_T=\sum_i d_i$ and
+$d_i=\sum_c (P_c-N_c)$ over the children $c$ of $v_i$. By Lemma~\ref{lem:branch},
+$d_i\le -\sum_c\sigma(a(c))\le 0$. If $\alpha_i>0$, then some child of $v_i$ has
+$\sigma(a(c))\ge 1$: otherwise every child has $0<a(c)\le 1$, and \eqref{eq:N} gives
+$\alpha_i\le k_i-k_i=0$. Hence $d_i\le -1$ whenever $\alpha_i>0$.
+\end{proof}
+
+\subsection{The perturbed cycle}
+
+\begin{lemma}\label{lem:cycle}
+$s(N)\le\beta(L)+D_+ +[\,L\equiv 3\!\!\pmod 4\,]$.
+\end{lemma}
+
+\begin{proof}
+Let $\alpha_i^+=\max(\alpha_i,0)$ and $N_+=A(C_L)+\operatorname{diag}(\alpha^+)$. Then
+$N_+-N$ is positive semidefinite, so $\np(N)\le\np(N_+)$, $\nm(N)\ge\nm(N_+)$ and
+$s(N)\le s(N_+)$. Let $S_0=\{i:\alpha_i>0\}$, so $|S_0|=D_+$. If $S_0=\emptyset$ then
+$s(N_+)=\beta(L)$. Assume $S_0\ne\emptyset$ and set
+\[
+  N(t)=A(C_L)+t\operatorname{diag}(\alpha^+),\qquad p(t)=\det N(t),\qquad 0\le t\le 1 .
+\]
+The eigenvalues $\mu_1(t)\ge\dots\ge\mu_L(t)$ of $N(t)$ are continuous and nondecreasing in
+$t$. Let $k$ be the number of indices $j$ with $\mu_j(0)<0\le\mu_j(1)$. Sorting the indices by
+the signs of $\mu_j(0)$ and $\mu_j(1)$ gives
+$s(N(1))-s(N(0))=2k+\nz(N(0))-\nz(N(1))$, and therefore
+\begin{equation}\label{eq:2k}
+  s(N_+)-\beta(L)\ \le\ 2k+\nz(A(C_L)),
+\end{equation}
+where $\nz(A(C_L))=2$ if $4\mid L$ and $0$ otherwise.
+
+Expanding the determinant along the diagonal,
+\begin{equation}\label{eq:p}
+  p(t)=\sum_{S\subseteq S_0}t^{|S|}\Bigl(\prod_{i\in S}\alpha_i\Bigr)\det A(C_L-S).
+\end{equation}
+For $S=\emptyset$ the term is $\det A(C_L)$, which is $2$ for odd $L$, $-4$ for
+$L\equiv 2$ and $0$ for $L\equiv 0\pmod 4$. For $S\ne\emptyset$ the graph $C_L-S$ is a
+disjoint union of $|S|$ paths, some possibly empty, with $L-|S|$ vertices in all. Since
+$\det A(P_r)$ is $0$ for odd $r$ and $(-1)^{r/2}$ for even $r$, the term of $S$ is nonzero only
+if all these paths have even order, and then its sign is $(-1)^{(L-|S|)/2}$. Hence, for
+$d\ge 1$, the coefficient of $t^d$ in $p$ vanishes unless $d\equiv L\pmod 2$ and $d\le D_+$,
+and otherwise has the form $(-1)^{(L-d)/2}e_d$ with $e_d\ge 0$: there is no cancellation
+within a degree, and the signs alternate along the degrees $d\equiv L\pmod 2$.
+
+\emph{Case $p\not\equiv 0$.} Each of the $k$ indices $j$ above has $\mu_j(t_j)=0$ for some
+$t_j\in(0,1]$. For $t_0>0$, the multiplicity of $t_0$ as a root of $p$ is at least
+$\nz(N(t_0))$: in an orthonormal basis that begins with a basis of $\ker N(t_0)$, the first
+$\nz(N(t_0))$ columns of $N(t)=N(t_0)+(t-t_0)\operatorname{diag}(\alpha^+)$ are divisible by
+$t-t_0$. Since $\nz(N(t_0))$ is the number of $j$ with $\mu_j(t_0)=0$, the polynomial $p$ has
+at least $k$ positive roots with multiplicity, and by Descartes' rule of signs $k$ is at most
+the number $V$ of sign changes in the sequence of nonzero coefficients of $p$. We count them
+from the description above.
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=3pt]
+\item $L\equiv 1$: the constant term is positive and the coefficients in degrees
+  $1,3,5,\dots$ have signs $+,-,+,\dots$. Charge each sign change to the later of the two
+  nonzero coefficients that it separates. The coefficients of degrees $0$ and $1$ have the
+  same sign, so every charged coefficient has odd degree $d$ with $3\le d\le D_+$, and
+  $V\le\lfloor (D_+-1)/2\rfloor$. Hence $2k\le D_+-1\le D_+$.
+\item $L\equiv 3$: the constant term is positive and the signs in degrees $1,3,5,\dots$ are
+  $-,+,-,\dots$; so $V$ is at most the number of odd $d\le D_+$, and
+  $2k\le 2\lceil D_+/2\rceil\le D_++1$.
+\item $L\equiv 2$: the constant term is negative and the signs in degrees $2,4,\dots$ are
+  $+,-,\dots$; so $V\le\lfloor D_+/2\rfloor$ and $2k\le D_+$.
+\item $L\equiv 0$: the constant term is zero and at most $\lfloor D_+/2\rfloor$ coefficients
+  are nonzero, with alternating signs; so $V\le\lfloor D_+/2\rfloor-1$ and $2k\le D_+-2$.
+\end{itemize}
+With \eqref{eq:2k} this gives $s(N_+)-\beta(L)\le D_++[L\equiv 3\pmod 4]$ in all four cases.
+
+\emph{Case $p\equiv 0$.} The constant term vanishes, so $4\mid L$ and $\beta(L)=0$. The
+coefficient of $t^2$ in \eqref{eq:p} is $-\sum\alpha_i\alpha_j$ over the pairs $i<j$ in $S_0$
+with $j-i$ odd, because the two paths of $C_L-\{v_i,v_j\}$ have $j-i-1$ and $L-(j-i)-1$
+vertices. As it vanishes, all indices in $S_0$ have the same parity. Let $X$ be the set of
+the $h=L/2$ vertices $v_i$ with $i$ of that parity, and $Y$ the set of the others; $C_L$ is
+bipartite with parts $X$ and $Y$, and
+\[
+  N_+=\begin{pmatrix} D & R\\ R^{\top} & 0\end{pmatrix},
+\]
+with $D$ a diagonal matrix indexed by $X$ and $R$ the $h\times h$ biadjacency matrix of
+$C_L$. Let $r$ be the rank of $R$. Choosing invertible $U,W$ with
+$URW=\bigl(\begin{smallmatrix}I_r&0\\0&0\end{smallmatrix}\bigr)$ and applying the congruence
+$U\oplus W^{\top}$, then clearing with the two identity blocks the rows and columns of
+$UDU^{\top}$ that meet them, shows that $N_+$ is congruent to
+$\bigl(\begin{smallmatrix}0&I_r\\I_r&0\end{smallmatrix}\bigr)\oplus D'\oplus 0$ with $D'$ of
+order $h-r$. Thus $s(N_+)\le h-r$. Finally $R$ is, after a suitable ordering, $I+Z$ with $Z$
+the cyclic shift of order $h$; its eigenvalues are $1+\omega^{j}$ with $\omega=e^{2\pi i/h}$,
+and exactly one of them is zero because $h$ is even. So $r=h-1$ and
+$s(N_+)\le 1\le D_+=\beta(L)+D_+$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mod4}]
+By \eqref{eq:split} and Lemmas~\ref{lem:trees} and \ref{lem:cycle},
+\[
+  s(\LG)=d_T+s(N)\le -D_+ +\beta(L)+D_+ +[L\equiv 3\!\!\pmod 4]=\beta(L)+[L\equiv 3\!\!\pmod 4],
+\]
+which is $0,1,0,0$ for $L\equiv 0,1,2,3\pmod 4$. The bounds are attained by $C_4$, $C_5$,
+$C_6$ and, for $L\equiv 3$, by the triangle with one pendant edge at each vertex, whose line
+graph has inertia $(3,0,3)$.
+\end{proof}
+
+\begin{remark}[Exhaustive check]\label{rem:check}
+There are $21{,}871$ connected unicyclic graphs of order at most $13$. Sorted by
+$L \bmod 4 = 0,1,2,3$ they number $6{,}799$, $3{,}438$, $1{,}860$ and $9{,}774$, and the largest
+value of $s(\LG)$ in the four classes is $0,1,0,0$. For each of these graphs the identity
+\eqref{eq:split} and Lemmas~\ref{lem:odd}--\ref{lem:cycle} were also verified individually in
+exact rational arithmetic. For $L\equiv 3\pmod 4$ the cycles themselves have
+$s(L(C_L))=-1$, so the bound $0$ is reached only in the presence of pendant trees; it is
+reached by $1$, $2$, $12$ and $56$ graphs of orders $6$, $8$, $10$ and $12$, and by no graph
+of odd order up to $13$. We do not know whether it is reached at some odd order. Since
+$s(\LG)\equiv n+\nz(M(G))\pmod 2$ for unicyclic $G$, such a graph must have $2$ as an eigenvalue
+of $Q(G)$.
+\end{remark}
+
+\begin{remark}[Related bounds]\label{rem:lit}
+(a) As recalled in \cite[Section~1]{FrancisUptain2026}, Wang and Fan \cite{WangFan2014}
+proved that every line graph satisfies $s(\LG)\le c_5(\LG)$, where $c_5(H)$ is the number of
+cycles of $H$ of length $\equiv 1\pmod 4$, a bound conjectured for all graphs by Ma, Yang and
+Li \cite{MaYangLi2013}. That bound counts cycles of $\LG$, not of $G$, and a pendant edge at a
+vertex of the cycle of $G$ creates new cycles in $\LG$; Theorem~\ref{thm:mod4} is stated in
+terms of $G$ alone.
+
+(b) If $L$ is even, then $G$ is bipartite, $Q(G)$ and the Laplacian of $G$ have the same
+spectrum, and $s(\LG)=\np(M(G))-\nm(M(G))$. Theorem~\ref{thm:mod4} then says that a unicyclic
+graph with an even cycle has at most as many Laplacian eigenvalues above $2$ as below $2$,
+the eigenvalue $0$ included. We compared this with two recent papers on the Laplacian
+eigenvalue distribution of unicyclic graphs. Moon and Park \cite{MoonPark2025} bound the
+number of Laplacian eigenvalues in $[0,1)$ in terms of the diameter and the girth; this does
+not bear on the eigenvalues on either side of $2$. Barik and Jena \cite{BarikJena2026} relate
+the Laplacian eigenvalue distribution of unicyclic graphs $U$ of order $n$ to the domination
+number $\gamma(U)$; among their results, as stated in their abstract and introduction, is the
+upper bound $m_U[0,2)\le n-\gamma(U)$ on the number of Laplacian eigenvalues in $[0,2)$, with
+the case of equality. For even $L$, Theorem~\ref{thm:mod4} is instead a lower bound on this
+number: at least half of the Laplacian eigenvalues different from $2$ lie in $[0,2)$. For odd
+$L$ the theorem concerns the signless Laplacian and has no such reformulation.
+
+(c) Paone \cite[Corollary~7.4]{Paone2026b} shows that subdividing an edge four times does
+not change the signature of the line graph, which explains why only $L\bmod 4$ can matter,
+and Paone and Paone \cite{PaonePaone2026b} determine $\In(\LG)$ for roses and generalized
+theta graphs, classes without pendant trees whose only unicyclic members are the cycles.
+They note \cite[Remark~9.2]{PaonePaone2026b} that their results say nothing once trees are
+attached; Theorem~\ref{thm:mod4} treats that situation when there is one cycle.
+
+(d) For a unicyclic graph of depth one, a cycle with pendant edges attached at its vertices,
+Li, Fan and Su \cite{LiFanSu2012} determined the nullity of $\LG$. Theorem~\ref{thm:mod4}
+concerns the signature instead, and allows pendant trees of any depth.
+\end{remark}
+
+\section{The cyclomatic conjecture}\label{sec:cyc}
+
+\begin{corollary}\label{cor:pp}
+The inequality \eqref{eq:pp} of Paone and Paone holds for every connected graph of order at
+most $13$.
+\end{corollary}
+
+\begin{proof}
+For a tree, $2s(L(T))\le 0<c(T)+1$ by Proposition~\ref{prop:tree}. Otherwise $c(G)\ge 1$ and
+$2s(\LG)\le 2\le c(G)+1$ by Theorem~\ref{thm:min}.
+\end{proof}
+
+In \cite{PaonePaone2026a} the inequality \eqref{eq:pp} (their Conjecture~5.4) is reported
+checked exactly through order $8$. Its first open case is $c(G)=2$, where it asks for $s(\LG)\le 1$. This holds for all
+connected bicyclic graphs of order at most $17$: those of order at most $13$ by
+Theorem~\ref{thm:min}, and the $13{,}900{,}609$ such graphs of orders $14$ to $17$ were
+evaluated with the second build of the C program of Section~\ref{sec:min}; the largest
+signature is $1$ at each order.
+
+For trees, \eqref{eq:pp} and Proposition~\ref{prop:tree} give the same integer bound
+$s(L(T))\le 0$. For bipartite unicyclic graphs, Theorem~\ref{thm:mod4} gives $s(\LG)\le 0$,
+one less than the bound $s(\LG)\le 1$ given by \eqref{eq:pp}. This suggests the following
+bound, which says more than \eqref{eq:pp} only when $c(G)$ is odd.
+
+\begin{conjecture}\label{conj:bip}
+$2\,s(\LG)\le c(G)$ for every connected bipartite graph $G$.
+\end{conjecture}
+
+\begin{proposition}\label{prop:bip}
+Conjecture~\ref{conj:bip} holds for every connected bipartite graph with $c(G)\le 1$, and for
+every connected bipartite graph of order at most $13$.
+\end{proposition}
+
+\begin{proof}
+If $c(G)=0$ this is Proposition~\ref{prop:tree}; if $c(G)=1$ the cycle of $G$ is even and
+Theorem~\ref{thm:mod4} gives $s(\LG)\le 0$. If $G$ has order at most $13$ and $c(G)\ge 2$, then
+$2s(\LG)\le 2\le c(G)$ by Theorem~\ref{thm:min}.
+\end{proof}
+
+Some comments on the status of Conjecture~\ref{conj:bip}. Bipartiteness alone does not force
+$s(\LG)\le 0$: the graph $K_{3,3}$ has $s(L(K_{3,3}))=1$ and $c(K_{3,3})=4$. Equality holds for
+every path. For $c(G)=2$ the conjecture coincides with \eqref{eq:pp}. The first case in which
+it says more than \eqref{eq:pp} and is not covered by Proposition~\ref{prop:bip} is
+$c(G)=3$, where it excludes bipartite graphs with $s(\LG)=2$; such a graph would have at
+least $14$ vertices. Within the chains of three cycles classified by Paone
+\cite[Theorem~9.2]{Paone2026b}, signature $2$ occurs only when the two end cycles are odd,
+which is consistent with the conjecture. Beyond this we have no evidence in either
+direction, and the minimum order of a connected graph with $s(\LG)=3$ is also open; the graph
+$F_2$ of \cite{Paone2026b} has $23$ vertices.
+
+\section*{AI use}
+
+Prepared with AI assistance (Claude Code, Anthropic; Codex, OpenAI); not independently refereed.
+
+\section*{Data availability}
+
+The source code of the programs of Section~\ref{sec:min}, the result files of all shards of
+the order-$12$ and order-$13$ runs with their SHA-256 checksums, the logs of the other runs,
+and the scripts for the checks of Sections~\ref{sec:limits} and~\ref{sec:uni} are provided as
+supplementary material (a ZIP archive, with a list of SHA-256 checksums of all files).
+
+\section*{Declaration of competing interest}
+
+The author declares no known competing financial interests or personal relationships that
+could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+
+This research did not receive any specific grant from funding agencies in the public,
+commercial, or not-for-profit sectors.
+
+\bibliographystyle{plainurl}
+\bibliography{manuscript}
+
+\end{document}

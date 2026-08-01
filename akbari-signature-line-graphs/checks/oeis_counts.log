@@ -1,0 +1,38 @@
+source: https://oeis.org/A054924/b054924.txt  sha256 0cbdf5fc9e9eb4e417a21285e2f5f3fd777b7f69d28e5c7646d5d69d1b299846
+row  1 sum          1  expected          1  ok
+row  2 sum          1  expected          1  ok
+row  3 sum          2  expected          2  ok
+row  4 sum          6  expected          6  ok
+row  5 sum         21  expected         21  ok
+row  6 sum        112  expected        112  ok
+row  7 sum        853  expected        853  ok
+row  8 sum      11117  expected      11117  ok
+row  9 sum     261080  expected     261080  ok
+row 10 sum   11716571  expected   11716571  ok
+
+order 13, per edge count: OEIS A054924 vs recorded geng -u -c 13 m:m
+  m=13: OEIS         13,999  geng         13,999  MATCH
+  m=14: OEIS         93,569  geng         93,569  MATCH
+  m=15: OEIS        489,387  geng        489,387  MATCH
+  m=16: OEIS      2,179,949  geng      2,179,949  MATCH
+  m=17: OEIS      8,610,789  geng      8,610,789  MATCH
+  m=18: OEIS     30,809,058  geng     30,809,058  MATCH
+  m=19: OEIS    101,093,020  geng    101,093,020  MATCH
+  m=20: OEIS    306,619,793  geng    306,619,793  MATCH
+  m=21: OEIS    864,317,147  geng    864,317,147  MATCH
+  m=22: OEIS  2,273,437,235  geng  2,273,437,235  MATCH
+  m=23: OEIS  5,597,433,239  geng  5,597,433,239  MATCH
+  m=24: OEIS 12,932,769,342  geng 12,932,769,342  MATCH
+  band total (OEIS): 22,117,866,527
+order 10 band 10..18: OEIS 1,335,628  manuscript 1,335,628  MATCH
+order 11 band 11..20: OEIS 28,908,704  manuscript 28,908,704  MATCH
+order 12 band 12..22: OEIS 744,863,676  manuscript 744,863,676  MATCH
+unicyclic n=12: 5,026   bicyclic n=12: 28,908
+unicyclic n=13: 13,999   bicyclic n=13: 93,569
+unicyclic n=14: 39,260   bicyclic n=14: 300,748
+unicyclic n=15: 110,381   bicyclic n=15: 959,374
+unicyclic n=16: 311,465   bicyclic n=16: 3,042,808
+unicyclic n=17: 880,840   bicyclic n=17: 9,597,679
+unicyclic n=18: 2,497,405   bicyclic n=18: 30,134,509
+
+PASS

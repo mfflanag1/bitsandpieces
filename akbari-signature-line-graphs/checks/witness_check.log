@@ -1,0 +1,7 @@
+1. n=14 m=16 connected=True degrees=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3] cycle rank=3 bipartite=False max degree=3
+2. numpy eigvalsh of A(L(G)): n+=9 n0=0 n-=7; smallest |eigenvalue| = 0.227134; eigenvalues: -2.0000 -2.0000 -1.8458 -1.6180 -1.6180 -1.3914 -1.2312 0.2271 0.2718 0.6180 0.6180 1.0000 1.2845 2.0000 2.5206 3.1642
+3. exact characteristic polynomial equals the published factorisation: True; det A(L(G)) = -16; exact real roots (with multiplicity): 9 positive, 0 zero, 7 negative; factorisation: (x - 2)*(x - 1)*(x + 2)**2*(x**2 + x - 1)**2*(x**3 - 2*x**2 - 4*x + 1)*(x**5 - x**4 - 6*x**3 + 3*x**2 + 7*x - 2)
+4. rational elimination: In(A(L(G))) = (9, 0, 7); In(Q(G)-2I) = (9, 0, 5); a=9 z=0; s = 2a+z-m = 2; s direct = 2; det(Q-2I) = -4
+5. isomorphic to Paone's edge list: True; to Paone's graph6 string (n=14, m=16): True
+   2 s = 4 = c + 1 = 4;  9 s + 4 z - n = 4
+PASS

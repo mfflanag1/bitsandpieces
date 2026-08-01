@@ -1,0 +1,3 @@
+second build (compiled by build.sh): 12,112 graphs of order 2..8 compared, mismatches 0
+first build (preserved executable): 12,112 graphs of order 2..8 compared, mismatches 0
+PASS

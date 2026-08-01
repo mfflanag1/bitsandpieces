@@ -1,0 +1,48 @@
+== original run: enumeration/n13
+expected files 20316, present 20316, missing 0, unexpected 0
+
+  m   shards          graphs  hits  fallback  maxS   recorded geng -u   fresh geng -u (9 Nov)
+ 13       1          13,999     0         0     1          13,999 MATCH   
+ 14       1          93,569     0         0     1          93,569 MATCH   
+ 15       1         489,387     0         0     1         489,387 MATCH   
+ 16       4       2,179,949     0         0     1       2,179,949 MATCH   
+ 17      16       8,610,789     0         0     1       8,610,789 MATCH   
+ 18      64      30,809,058     0         0     1      30,809,058 MATCH   
+ 19     128     101,093,020     0         0     1     101,093,020 MATCH   
+ 20     256     306,619,793     0         0     0     306,619,793 MATCH   
+ 21     512     864,317,147     0         0     1     864,317,147 MATCH   
+ 22    1024   2,273,437,235     0         0     0   2,273,437,235 MATCH   
+ 23    1024   5,597,433,239     0         0    -1   5,597,433,239 MATCH   
+ 24    2048  12,932,769,342     0         0    -1  12,932,769,342 MATCH   
+
+  TOTAL shards=5079 graphs=22,117,866,527 hits=0 fallback=0 maxS=1 maxPhi=4 (first argmax: L??CE@AK@_@_j? m=15 s=1 z=2)
+  result-line label(s) used by the original run: ['overflow']
+
+== partial replay with the checked-arithmetic build: enumeration/n13_checked
+  completed shards (done sentinel present and well formed): 3085 of 5079; malformed: 0
+
+  m   replayed shards   of    graphs replayed   reproduces original shard results
+ 13                1     1            13,999   1/1   complete
+ 14                1     1            93,569   1/1   complete
+ 15                1     1           489,387   1/1   complete
+ 16                4     4         2,179,949   4/4   complete
+ 17               16    16         8,610,789   16/16   complete
+ 18               64    64        30,809,058   64/64   complete
+ 19              128   128       101,093,020   128/128   complete
+ 20              256   256       306,619,793   256/256   complete
+ 21              512   512       864,317,147   512/512   complete
+ 22             1024  1024     2,273,437,235   1024/1024   complete
+ 23             1024  1024     5,597,433,239   1024/1024   complete
+ 24               54  2048       365,488,978   54/54   INCOMPLETE
+
+  replay total: 3085 shards, 9,550,586,163 graphs = 43.18% of the band; shards whose result differs from the original: 0
+  replay labels: ['arithmetic_fallback']; fallbacks in replay: 0; hits in replay: 0
+  graphs evaluated only by the pre-hardening build: 12,567,280,364
+
+  manifest output/manifest_n13.sha256: 20316 files; sha256 of the manifest lines = ad451176469ff83a4e2f2ac2583eb446783d3871923bffc5cc351622c6aa9a2c
+
+  manifest output/manifest_n13_checked.sha256: 12355 files; sha256 of the manifest lines = 8b1ba2c6263d925321af28c71b9cedebfb9d4534d8459f8d114f10045a5f3ad9
+
+  manifest output/manifest_n12_checked.sha256: 1280 files; sha256 of the manifest lines = 0c21d70b5b7e798a2114a62cdd7aab1688edced71436da3d8c0d481d7f62f714
+
+PASS - original run: complete shard set, sentinels identical to logs, empty hit and fallback files, per-m totals equal to the recorded independent counts
