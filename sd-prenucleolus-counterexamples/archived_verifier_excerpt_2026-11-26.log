@@ -1,0 +1,63 @@
+# Excerpt of the archived manuscript verifier (supplement/verify_paper.py), run 26 Nov 2026
+# on a scratch copy of the supplement; standard library only; full run: ALL CHECKS PASSED (0 failures, about 21 s).
+# Only the three theorems used in this folder are shown (manuscript numbering 5.1, 5.4, 6.1).
+# Theorem 5.3 (the SD-prekernel segment, dropped from this folder) also passed; its lines are omitted.
+Theorem 5.1 (SD not coalitionally monotonic on exact games)
+  ok     bump relation: v' = v + e_{1,3,4}
+  ok     v: exactness witnesses cover all 14 proper coalitions
+  ok     v: all witnesses are core points attaining their coalition's worth
+  ok     v': exactness witnesses cover all 14 proper coalitions
+  ok     v': all witnesses are core points attaining their coalition's worth
+  ok     both superadditive
+  ok     neither convex
+  ok     v: stated point lies in the core
+  ok     v: SD satisfaction table recomputed from scratch
+  ok     v: threshold list complete (5 levels)
+  ok     v: every stored level set equals the recomputed one
+  ok     v: every level set balanced by supplied strictly positive weights
+  ok     v': stated point lies in the core
+  ok     v': SD satisfaction table recomputed from scratch
+  ok     v': threshold list complete (5 levels)
+  ok     v': every stored level set equals the recomputed one
+  ok     v': every level set balanced by supplied strictly positive weights
+  ok     SD points in cores
+  ok     player 1 (in bumped coalition) drops 53/12 -> 35/8
+Theorem 5.4 (SD not population monotonic on convex games)
+  ok     full game convex
+  ok     full game: stated point lies in the core
+  ok     full game: SD satisfaction table recomputed from scratch
+  ok     full game: threshold list complete (2 levels)
+  ok     full game: every stored level set equals the recomputed one
+  ok     full game: every level set balanced by supplied strictly positive weights
+  ok     subgame {2,3}: stated point lies in the core
+  ok     subgame {2,3}: SD satisfaction table recomputed from scratch
+  ok     subgame {2,3}: threshold list complete (1 levels)
+  ok     subgame {2,3}: every stored level set equals the recomputed one
+  ok     subgame {2,3}: every level set balanced by supplied strictly positive weights
+  ok     subgame is the restriction of v to {2,3}
+  ok     drop: player 3 has 1/2 in subgame, 1/3 in full game
+Theorem 6.1 (nucleolus & SD not pairwise monotonic on permutation games)
+  ok     matrices differ only at K_{43}: 1 -> 2
+  ok     stored game tables equal the matrix-generated games
+  ok     K (nucleolus): excess table recomputed from scratch
+  ok     K (nucleolus): threshold list complete (8 levels)
+  ok     K (nucleolus): every stored level set equals the recomputed one
+  ok     K (nucleolus): every level set balanced by supplied strictly positive weights
+  ok     K' (nucleolus): excess table recomputed from scratch
+  ok     K' (nucleolus): threshold list complete (7 levels)
+  ok     K' (nucleolus): every stored level set equals the recomputed one
+  ok     K' (nucleolus): every level set balanced by supplied strictly positive weights
+  ok     nucleoli in cores
+  ok     nucleolus: player 3 drops 1/2 -> 1/3
+  ok     K (SD): stated point lies in the core
+  ok     K (SD): SD satisfaction table recomputed from scratch
+  ok     K (SD): threshold list complete (4 levels)
+  ok     K (SD): every stored level set equals the recomputed one
+  ok     K (SD): every level set balanced by supplied strictly positive weights
+  ok     K' (SD): stated point lies in the core
+  ok     K' (SD): SD satisfaction table recomputed from scratch
+  ok     K' (SD): threshold list complete (5 levels)
+  ok     K' (SD): every stored level set equals the recomputed one
+  ok     K' (SD): every level set balanced by supplied strictly positive weights
+  ok     SD points in cores
+  ok     SD: player 3 drops 1/2 -> 1/4
