@@ -1,0 +1,165 @@
+{
+ "frontier_n4": [
+  {
+   "bdd": 1,
+   "max_dtsize": 1,
+   "ratio": 1.0,
+   "f": 255
+  },
+  {
+   "bdd": 2,
+   "max_dtsize": 2,
+   "ratio": 1.0,
+   "f": 15
+  },
+  {
+   "bdd": 3,
+   "max_dtsize": 3,
+   "ratio": 1.0,
+   "f": 3
+  },
+  {
+   "bdd": 4,
+   "max_dtsize": 6,
+   "ratio": 1.5,
+   "f": 855
+  },
+  {
+   "bdd": 5,
+   "max_dtsize": 7,
+   "ratio": 1.4,
+   "f": 287
+  },
+  {
+   "bdd": 6,
+   "max_dtsize": 11,
+   "ratio": 1.8333,
+   "f": 6120
+  },
+  {
+   "bdd": 7,
+   "max_dtsize": 15,
+   "ratio": 2.1429,
+   "f": 27030
+  },
+  {
+   "bdd": 8,
+   "max_dtsize": 14,
+   "ratio": 1.75,
+   "f": 5737
+  }
+ ],
+ "parity_targets": {
+  "4": 2.142857142857143,
+  "5": 3.4444444444444446,
+  "6": 5.7272727272727275
+ },
+ "n5_near_parity_top": [
+  {
+   "ratio_screen": 3.0,
+   "dtsize": 27,
+   "bdd_screen": 9,
+   "S": [
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "ratio_screen": 3.0,
+   "dtsize": 27,
+   "bdd_screen": 9,
+   "S": [
+    26,
+    27,
+    30,
+    31
+   ]
+  },
+  {
+   "ratio_screen": 3.0,
+   "dtsize": 27,
+   "bdd_screen": 9,
+   "S": [
+    24,
+    25,
+    28,
+    29
+   ]
+  },
+  {
+   "ratio_screen": 3.0,
+   "dtsize": 27,
+   "bdd_screen": 9,
+   "S": [
+    24,
+    25,
+    26,
+    27
+   ]
+  },
+  {
+   "ratio_screen": 3.0,
+   "dtsize": 27,
+   "bdd_screen": 9,
+   "S": [
+    20,
+    21,
+    22,
+    23
+   ]
+  }
+ ],
+ "n5_near_parity_hits": [],
+ "n5_hillclimb_best": 2.5,
+ "n5_hillclimb_beats": [],
+ "n6_near_parity_top": [
+  {
+   "ratio_lb": 4.6923,
+   "dtsize": 61,
+   "bdd_ub": 13,
+   "S": [
+    62,
+    63
+   ]
+  },
+  {
+   "ratio_lb": 4.6923,
+   "dtsize": 61,
+   "bdd_ub": 13,
+   "S": [
+    61,
+    63
+   ]
+  },
+  {
+   "ratio_lb": 4.6923,
+   "dtsize": 61,
+   "bdd_ub": 13,
+   "S": [
+    60,
+    62
+   ]
+  },
+  {
+   "ratio_lb": 4.6923,
+   "dtsize": 61,
+   "bdd_ub": 13,
+   "S": [
+    60,
+    61
+   ]
+  },
+  {
+   "ratio_lb": 4.6923,
+   "dtsize": 61,
+   "bdd_ub": 13,
+   "S": [
+    59,
+    63
+   ]
+  }
+ ],
+ "n6_near_parity_hits": []
+}

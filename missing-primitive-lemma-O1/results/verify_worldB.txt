@@ -1,0 +1,29 @@
+PASS  dtsize_v2(parity3): got=7 want=7
+PASS  dtsize_v1(parity3): got=7 want=7
+PASS  robdd_v2(parity3,nat): got=5 want=5
+PASS  robdd_v1(parity3,nat): got=5 want=5
+PASS  dtsize_v2(AND3): got=3 want=3
+PASS  robdd_v2(AND3,nat): got=3 want=3
+PASS  dtsize_v2(parity5): got=31 want=31
+PASS  dtsize_v1(parity5): got=31 want=31
+PASS  robdd_v2(parity5,nat): got=9 want=9
+PASS  robdd_v1(parity5,nat): got=9 want=9
+PASS  dtsize_v2(AND5): got=5 want=5
+PASS  robdd_v2(AND5,nat): got=5 want=5
+PASS  dtsize_v2(parity8): got=255 want=255
+PASS  dtsize_v1(parity8): got=255 want=255
+PASS  robdd_v2(parity8,nat): got=15 want=15
+PASS  robdd_v1(parity8,nat): got=15 want=15
+PASS  dtsize_v2(AND8): got=8 want=8
+PASS  robdd_v2(AND8,nat): got=8 want=8
+PASS  n=3 exhaustive v1==v2 (256 fns x sizes/orders): got=0 want=0
+PASS  random n=8,10 v1==v2 (20 fns): got=0 want=0
+PASS  dtsize zoo tribes4x3 v1==v2: got=84 want=84
+PASS  robdd zoo tribes4x3 v1==v2 (nat): got=12 want=12
+PASS  dtsize zoo ip12 v1==v2: got=728 want=728
+PASS  robdd zoo ip12 v1==v2 (nat): got=157 want=157
+PASS  dtsize zoo parity12 v1==v2: got=4095 want=4095
+PASS  robdd zoo parity12 v1==v2 (nat): got=23 want=23
+PASS  stored zoo dtsize reproduces (4 fns, independent impl): got=[] want=[]
+
+ALL CHECKS PASSED

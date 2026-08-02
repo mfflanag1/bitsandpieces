@@ -1,0 +1,127 @@
+== DT/BDD verification implementations (worldB anchors) ==
+ALL CHECKS PASSED
+== n=4 base facts F1-F4 (Theorem D) ==
+ALL CHECKS PASSED
+{'maxdt_per_bddstar': {'1': 1, '2': 2, '3': 3, '4': 6, '5': 7, '6': 11, '7': 15, '8': 14}, 'max_dt_b7_nonaffine': 13, 'min_cut_mid_sizes': 6}
+== two-defect table, all orders (Theorem E, case B*=10) ==
+ALL CHECKS PASSED
+{
+ "m=4": {
+  "d=1": {
+   "dtsize": 13,
+   "bdd_star": 7,
+   "ratio": 1.857
+  },
+  "d=2": {
+   "dtsize": 12,
+   "bdd_star": 7,
+   "ratio": 1.714
+  },
+  "d=3": {
+   "dtsize": 13,
+   "bdd_star": 8,
+   "ratio": 1.625
+  },
+  "d=4": {
+   "dtsize": 13,
+   "bdd_star": 8,
+   "ratio": 1.625
+  }
+ },
+ "m=5": {
+  "d=1": {
+   "dtsize": 29,
+   "bdd_star": 10,
+   "ratio": 2.9
+  },
+  "d=2": {
+   "dtsize": 28,
+   "bdd_star": 10,
+   "ratio": 2.8
+  },
+  "d=3": {
+   "dtsize": 29,
+   "bdd_star": 12,
+   "ratio": 2.417
+  },
+  "d=4": {
+   "dtsize": 29,
+   "bdd_star": 12,
+   "ratio": 2.417
+  },
+  "d=5": {
+   "dtsize": 29,
+   "bdd_star": 12,
+   "ratio": 2.417
+  }
+ }
+}
+== m=5 caps by shape-free pair enumeration (Theorem E, cases B*=6..9) ==
+building v2 DTs table (all 65536, dtsize_v2)...
+building node sets + tying to robdd_v2...
+cap5(5): direct pairs 736, essential-max 8, inessential-max 7 -> 8 (claimed 8)
+cap5(6): direct pairs 112, essential-max 13, inessential-max 11 -> 13 (claimed 13)
+cap5(7): direct pairs 688, essential-max 15, inessential-max 15 -> 15 (claimed 15)
+cap5(8): direct pairs 20, essential-max 23, inessential-max 15 -> 23 (claimed 23)
+ALL CHECKS PASSED
+== discovery-grade cap enumerations (frontier5, cap5_exact) ==
+computing 4-var DTsize table...
+computing 4-var node sets...
+cap5(7): |bucket DTs=11, natsize<=6| = 16
+cap5(7): pairs with union<=6: 0; max DTs found: <=22 (no qualifying pair)
+cap5(8) buckets: |15|=2 |>=10|=802 |13|=16 |12|=64
+cap5(8): qualifying pairs: 0; max DTs found: <=25 (no qualifying pair)
+{
+ "Bstar6": "CLOSED (cap5(5)<=13: 1+26=27 < 35)",
+ "Bstar7": "CLOSED (cap5(6)<=15: 1+30=31 < 41)",
+ "Bstar8": "CLOSED (1+2*cap5(7)=45 vs 46)",
+ "Bstar9": "CLOSED (1+2*cap5(8)=51 vs 52)",
+ "Bstar10": "CLOSED (previous round: union-forcing + 1-defect + 2-defect rigidity)"
+}
+tables...
+staircase: DTsize=23 natsize=8 (predict 23, 8)
+cap5(8): union-passing pairs with sum>=23: 0; max found beyond 23: none
+cap5(7): union-passing pairs with sum>=15: 136; max found beyond 15: none
+{
+ "formula_cap5_7": "CONFIRMED: cap5(7) = 15",
+ "formula_cap5_8": "CONFIRMED: cap5(8) = 23"
+}
+== checksums of stored outputs ==
+addendum.json: OK
+cap5_exact.json: OK
+classify23.json: OK
+counterexample4.json: OK
+frontier5.json: OK
+kernel5_base.json: OK
+o1_search.json: OK
+two_defect.json: OK
+worldB.json: OK
+== independent re-implementation (standard library only) ==
+n=1: max glue = 1.000000 (parity value 1.000000); 2 maximizer(s): ['0x1', '0x2']
+      note: at n=1 parity is a maximizer but is the unique one
+n=2: max glue = 1.000000 (parity value 1.000000); 14 maximizer(s): ['0x1', '0x2', '0x3', '0x4', '0x5', '0x6', '0x7', '0x8']
+      note: at n=2 parity is a maximizer but is NOT the unique one
+n=3: max glue = 1.400000 (parity value 1.400000); 2 maximizer(s): ['0x69', '0x96']
+PASS O1 at n=3: max glue = (2^n-1)/(2n-1), attained only by +-parity
+n=4: max glue = 2.142857 (parity value 2.142857); 2 maximizer(s): ['0x6996', '0x9669']
+PASS O1 at n=4: max glue = (2^n-1)/(2n-1), attained only by +-parity
+PASS F1: BDD*<=4 => DTsize<=6; BDD*=5 => <=7; BDD*=6 => <=11  [max DTsize by BDD*: {1: 1, 2: 2, 3: 3, 4: 6, 5: 7, 6: 11, 7: 15, 8: 14}]
+PASS F2: DTsize=15 only for +-parity_4
+PASS F3: DTsize=14 => BDD*=8
+PASS bonus: max DTsize of non-affine functions with BDD*=7 is 13  [13]
+PASS F4: every S in {0,1}^4 with 2<=|S|<=14 has edge cut >= 6  [6]
+two-defect parity_5 (distance -> {(DTsize, BDD*)}): {1: [(29, 10)], 2: [(28, 10)], 3: [(29, 12)], 4: [(29, 12)], 5: [(29, 12)]}
+PASS two-defect table at m=5 = (29,10),(28,10),(29,12),(29,12),(29,12) for d=1..5
+PASS one-defect parity_5: DTsize 30, BDD* 11 (Prop. B: 2^5-2, 3*5-4)
+PASS parity_5 has OBDD size 9 in every order
+cap5(5) = 8   (160 pairs above the running bound examined)
+cap5(6) = 13   (23 pairs above the running bound examined)
+cap5(7) = 15   (136 pairs above the running bound examined)
+cap5(8) = 23   (1 pairs above the running bound examined)
+PASS cap5(5..8) = 8, 13, 15, 23  [{5: 8, 6: 13, 7: 15, 8: 23}]
+PASS Theorem E crude cases: 1+2*cap5(c) below the thresholds 35,41,46,52 at B*=6..9
+ALL CHECKS PASSED
+ALL O1 VERIFICATIONS COMPLETE
+real 352.51
+user 241.96
+sys 1.39

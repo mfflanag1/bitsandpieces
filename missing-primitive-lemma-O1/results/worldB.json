@@ -1,0 +1,248 @@
+{
+ "zoo": {
+  "parity12": {
+   "n": 12,
+   "density": 0.5,
+   "dtsize": 4095,
+   "dtdepth": 12,
+   "bdd": 23,
+   "glue": 178.04,
+   "anf_deg": 1
+  },
+  "majority12": {
+   "n": 12,
+   "density": 0.38720703125,
+   "dtsize": 1715,
+   "dtdepth": 12,
+   "bdd": 42,
+   "glue": 40.83,
+   "anf_deg": 8
+  },
+  "mod3_12": {
+   "n": 12,
+   "density": 0.33349609375,
+   "dtsize": 3413,
+   "dtdepth": 12,
+   "bdd": 32,
+   "glue": 106.66,
+   "anf_deg": 11
+  },
+  "tribes4x3": {
+   "n": 12,
+   "density": 0.176025390625,
+   "dtsize": 84,
+   "dtdepth": 12,
+   "bdd": 12,
+   "glue": 7.0,
+   "anf_deg": 12
+  },
+  "ip12": {
+   "n": 12,
+   "density": 0.4921875,
+   "dtsize": 728,
+   "dtdepth": 12,
+   "bdd": 22,
+   "glue": 33.09,
+   "anf_deg": 2
+  },
+  "mult12": {
+   "n": 12,
+   "density": 0.4921875,
+   "dtsize": 896,
+   "dtdepth": 12,
+   "bdd": 167,
+   "glue": 5.37,
+   "anf_deg": 7
+  },
+  "mux11": {
+   "n": 11,
+   "density": 0.5,
+   "dtsize": 15,
+   "dtdepth": 4,
+   "bdd": 15,
+   "glue": 1.0,
+   "anf_deg": 4
+  },
+  "clique3_k5": {
+   "n": 10,
+   "density": 0.62109375,
+   "dtsize": 91,
+   "dtdepth": 10,
+   "bdd": 60,
+   "glue": 1.52,
+   "anf_deg": 9
+  },
+  "random12_a": {
+   "n": 12,
+   "density": 0.500732421875,
+   "dtsize": 1690,
+   "dtdepth": 12,
+   "bdd": 727,
+   "glue": 2.32,
+   "anf_deg": 12
+  },
+  "random12_b": {
+   "n": 12,
+   "density": 0.49560546875,
+   "dtsize": 1653,
+   "dtdepth": 12,
+   "bdd": 728,
+   "glue": 2.27,
+   "anf_deg": 11
+  },
+  "prf12_a": {
+   "n": 12,
+   "density": 0.501953125,
+   "dtsize": 1680,
+   "dtdepth": 12,
+   "bdd": 723,
+   "glue": 2.32,
+   "anf_deg": 11
+  },
+  "prf12_b": {
+   "n": 12,
+   "density": 0.51611328125,
+   "dtsize": 1666,
+   "dtdepth": 12,
+   "bdd": 715,
+   "glue": 2.33,
+   "anf_deg": 11
+  }
+ },
+ "random_vs_prf": {
+  "random": {
+   "dtsize": {
+    "mean": 1666.625,
+    "std": 12.33832950605551
+   },
+   "dtdepth": {
+    "mean": 12.0,
+    "std": 0.0
+   },
+   "bdd": {
+    "mean": 726.375,
+    "std": 3.3888604279314896
+   },
+   "glue": {
+    "mean": 2.295,
+    "std": 0.024494897427831813
+   },
+   "anf_deg": {
+    "mean": 11.75,
+    "std": 0.4330127018922193
+   }
+  },
+  "prf": {
+   "dtsize": {
+    "mean": 1671.75,
+    "std": 14.60950033368698
+   },
+   "dtdepth": {
+    "mean": 12.0,
+    "std": 0.0
+   },
+   "bdd": {
+    "mean": 725.0,
+    "std": 2.23606797749979
+   },
+   "glue": {
+    "mean": 2.3049999999999997,
+    "std": 0.018027756377319994
+   },
+   "anf_deg": {
+    "mean": 11.375,
+    "std": 0.4841229182759271
+   }
+  }
+ },
+ "restrictions": {
+  "parity12": {
+   "0.75": {
+    "glue_mean": 37.22,
+    "glue_max": 97.48,
+    "dtdepth_mean": 8.8
+   },
+   "0.5": {
+    "glue_mean": 9.37,
+    "glue_max": 30.06,
+    "dtdepth_mean": 6.17
+   }
+  },
+  "tribes4x3": {
+   "0.75": {
+    "glue_mean": 2.14,
+    "glue_max": 5.73,
+    "dtdepth_mean": 6.23
+   },
+   "0.5": {
+    "glue_mean": 0.85,
+    "glue_max": 3.25,
+    "dtdepth_mean": 2.57
+   }
+  },
+  "ip12": {
+   "0.75": {
+    "glue_mean": 6.57,
+    "glue_max": 33.09,
+    "dtdepth_mean": 7.87
+   },
+   "0.5": {
+    "glue_mean": 2.83,
+    "glue_max": 14.26,
+    "dtdepth_mean": 4.87
+   }
+  },
+  "mult12": {
+   "0.75": {
+    "glue_mean": 2.81,
+    "glue_max": 5.43,
+    "dtdepth_mean": 8.67
+   },
+   "0.5": {
+    "glue_mean": 1.51,
+    "glue_max": 2.58,
+    "dtdepth_mean": 5.47
+   }
+  },
+  "random12": {
+   "0.75": {
+    "glue_mean": 1.65,
+    "glue_max": 2.09,
+    "dtdepth_mean": 8.47
+   },
+   "0.5": {
+    "glue_mean": 1.34,
+    "glue_max": 1.82,
+    "dtdepth_mean": 6.13
+   }
+  },
+  "prf12": {
+   "0.75": {
+    "glue_mean": 1.74,
+    "glue_max": 2.08,
+    "dtdepth_mean": 9.17
+   },
+   "0.5": {
+    "glue_mean": 1.35,
+    "glue_max": 1.74,
+    "dtdepth_mean": 6.37
+   }
+  }
+ },
+ "counterexample": {
+  "hybrid": {
+   "glue_f": 4.07,
+   "glue_z1_parity": 17.0,
+   "glue_z0_random": 1.68,
+   "increase": true
+  },
+  "n3_exhaustive_max_increase": {
+   "delta": 0.0,
+   "f": 1,
+   "var": 0,
+   "bit": 0,
+   "glue_before": 1.0,
+   "glue_after": 1.0
+  }
+ }
+}

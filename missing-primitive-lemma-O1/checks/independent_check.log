@@ -1,0 +1,27 @@
+n=1: max glue = 1.000000 (parity value 1.000000); 2 maximizer(s): ['0x1', '0x2']
+      note: at n=1 parity is a maximizer but is the unique one
+n=2: max glue = 1.000000 (parity value 1.000000); 14 maximizer(s): ['0x1', '0x2', '0x3', '0x4', '0x5', '0x6', '0x7', '0x8']
+      note: at n=2 parity is a maximizer but is NOT the unique one
+n=3: max glue = 1.400000 (parity value 1.400000); 2 maximizer(s): ['0x69', '0x96']
+PASS O1 at n=3: max glue = (2^n-1)/(2n-1), attained only by +-parity
+n=4: max glue = 2.142857 (parity value 2.142857); 2 maximizer(s): ['0x6996', '0x9669']
+PASS O1 at n=4: max glue = (2^n-1)/(2n-1), attained only by +-parity
+PASS F1: BDD*<=4 => DTsize<=6; BDD*=5 => <=7; BDD*=6 => <=11  [max DTsize by BDD*: {1: 1, 2: 2, 3: 3, 4: 6, 5: 7, 6: 11, 7: 15, 8: 14}]
+PASS F2: DTsize=15 only for +-parity_4
+PASS F3: DTsize=14 => BDD*=8
+PASS bonus: max DTsize of non-affine functions with BDD*=7 is 13  [13]
+PASS F4: every S in {0,1}^4 with 2<=|S|<=14 has edge cut >= 6  [6]
+two-defect parity_5 (distance -> {(DTsize, BDD*)}): {1: [(29, 10)], 2: [(28, 10)], 3: [(29, 12)], 4: [(29, 12)], 5: [(29, 12)]}
+PASS two-defect table at m=5 = (29,10),(28,10),(29,12),(29,12),(29,12) for d=1..5
+PASS one-defect parity_5: DTsize 30, BDD* 11 (Prop. B: 2^5-2, 3*5-4)
+PASS parity_5 has OBDD size 9 in every order
+cap5(5) = 8   (160 pairs above the running bound examined)
+cap5(6) = 13   (23 pairs above the running bound examined)
+cap5(7) = 15   (136 pairs above the running bound examined)
+cap5(8) = 23   (1 pairs above the running bound examined)
+PASS cap5(5..8) = 8, 13, 15, 23  [{5: 8, 6: 13, 7: 15, 8: 23}]
+PASS Theorem E crude cases: 1+2*cap5(c) below the thresholds 35,41,46,52 at B*=6..9
+ALL CHECKS PASSED
+real 38.95
+user 33.00
+sys 0.15

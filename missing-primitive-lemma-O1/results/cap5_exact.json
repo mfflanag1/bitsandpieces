@@ -1,0 +1,23 @@
+{
+ "staircase": {
+  "dtsize": 23,
+  "natsize": 8,
+  "tt": 2526439830
+ },
+ "cap5_8": {
+  "pairs": 0,
+  "value": 23,
+  "beat_witness": null,
+  "exact": true
+ },
+ "cap5_7": {
+  "pairs": 136,
+  "value": 15,
+  "beat_witness": null,
+  "exact": true
+ },
+ "verdict": {
+  "formula_cap5_7": "CONFIRMED: cap5(7) = 15",
+  "formula_cap5_8": "CONFIRMED: cap5(8) = 23"
+ }
+}

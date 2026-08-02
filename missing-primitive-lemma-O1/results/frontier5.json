@@ -1,0 +1,22 @@
+{
+ "cap5_7": {
+  "bucket": 16,
+  "pairs_checked": 0,
+  "max_dts_found": null,
+  "cap": 22,
+  "note": "cap5(7) <= 22 iff no pair beats 22; baseline 22 not necessarily achieved"
+ },
+ "cap5_8": {
+  "pairs_checked": 0,
+  "max_dts_found": null,
+  "cap_statement": "cap5(8) <= 25",
+  "witness": null
+ },
+ "kernel6_verdict": {
+  "Bstar6": "CLOSED (cap5(5)<=13: 1+26=27 < 35)",
+  "Bstar7": "CLOSED (cap5(6)<=15: 1+30=31 < 41)",
+  "Bstar8": "CLOSED (1+2*cap5(7)=45 vs 46)",
+  "Bstar9": "CLOSED (1+2*cap5(8)=51 vs 52)",
+  "Bstar10": "CLOSED (previous round: union-forcing + 1-defect + 2-defect rigidity)"
+ }
+}

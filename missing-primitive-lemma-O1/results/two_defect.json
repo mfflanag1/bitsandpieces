@@ -1,0 +1,51 @@
+{
+ "m=4": {
+  "d=1": {
+   "dtsize": 13,
+   "bdd_star": 7,
+   "ratio": 1.857
+  },
+  "d=2": {
+   "dtsize": 12,
+   "bdd_star": 7,
+   "ratio": 1.714
+  },
+  "d=3": {
+   "dtsize": 13,
+   "bdd_star": 8,
+   "ratio": 1.625
+  },
+  "d=4": {
+   "dtsize": 13,
+   "bdd_star": 8,
+   "ratio": 1.625
+  }
+ },
+ "m=5": {
+  "d=1": {
+   "dtsize": 29,
+   "bdd_star": 10,
+   "ratio": 2.9
+  },
+  "d=2": {
+   "dtsize": 28,
+   "bdd_star": 10,
+   "ratio": 2.8
+  },
+  "d=3": {
+   "dtsize": 29,
+   "bdd_star": 12,
+   "ratio": 2.417
+  },
+  "d=4": {
+   "dtsize": 29,
+   "bdd_star": 12,
+   "ratio": 2.417
+  },
+  "d=5": {
+   "dtsize": 29,
+   "bdd_star": 12,
+   "ratio": 2.417
+  }
+ }
+}

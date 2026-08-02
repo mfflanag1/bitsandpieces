@@ -1,0 +1,8 @@
+PASS  F1a: BDD*<=4 => DTsize<=6
+PASS  F1b: BDD*=5 => DTsize<=7
+PASS  F1c: BDD*=6 => DTsize<=11
+PASS  F2: DTsize=15 only for the 2 full-affine functions
+PASS  F3: DTsize=14 => BDD*=8 (no exceptions)
+PASS  F4: min cut over 2<=|S|<=14 is >= 6
+{"maxdt_per_bddstar": {"1": 1, "2": 2, "3": 3, "4": 6, "5": 7, "6": 11, "7": 15, "8": 14}, "max_dt_b7_nonaffine": 13, "min_cut_mid_sizes": 6}
+ALL CHECKS PASSED

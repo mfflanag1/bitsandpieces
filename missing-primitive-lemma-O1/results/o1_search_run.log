@@ -1,0 +1,17 @@
+n=4 exact Pareto frontier (BDD* -> max DTsize):
+  {'bdd': 1, 'max_dtsize': 1, 'ratio': 1.0, 'f': 255}
+  {'bdd': 2, 'max_dtsize': 2, 'ratio': 1.0, 'f': 15}
+  {'bdd': 3, 'max_dtsize': 3, 'ratio': 1.0, 'f': 3}
+  {'bdd': 4, 'max_dtsize': 6, 'ratio': 1.5, 'f': 855}
+  {'bdd': 5, 'max_dtsize': 7, 'ratio': 1.4, 'f': 287}
+  {'bdd': 6, 'max_dtsize': 11, 'ratio': 1.8333, 'f': 6120}
+  {'bdd': 7, 'max_dtsize': 15, 'ratio': 2.1429, 'f': 27030}
+  {'bdd': 8, 'max_dtsize': 14, 'ratio': 1.75, 'f': 5737}
+n=5 near-parity scan |S|<=4 ...
+  top screened ratios: [(3.0, 27, 9), (3.0, 27, 9), (3.0, 27, 9), (3.0, 27, 9), (3.0, 27, 9)]
+  exact-confirmed candidates >0.9*target: []
+n=5 hill climb ...
+  best ratio found: 2.5 beats: []
+n=6 near-parity scan |S|<=3 (24 sampled orders; ratio is a lower bound) ...
+  top: [(4.692, 61, 13), (4.692, 61, 13), (4.692, 61, 13), (4.692, 61, 13), (4.692, 61, 13)]
+  candidates: []

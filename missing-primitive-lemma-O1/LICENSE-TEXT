@@ -1,0 +1,7 @@
+Text, notes and computed outputs in this folder (note.md, README.md, results/,
+checks/*.log) are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0).
+Copyright (c) 2026 Maxwell Flanagan.
+Licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Code (Python and shell scripts) is licensed under the MIT License; see LICENSE.

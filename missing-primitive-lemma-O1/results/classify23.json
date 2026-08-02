@@ -1,0 +1,15 @@
+{
+ "n_pairs": 36,
+ "n_functions": 12,
+ "n_classes": 2,
+ "class_reps": {
+  "0x1ee1e11e": {
+   "size": 4,
+   "identified": "lift(St_3)"
+  },
+  "0x17e8e817": {
+   "size": 8,
+   "identified": "lift(MAJ3^x)"
+  }
+ }
+}

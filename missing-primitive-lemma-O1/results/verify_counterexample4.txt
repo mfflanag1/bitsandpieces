@@ -1,0 +1,8 @@
+PASS  n=3: zero increasing restrictions (all 256, v2 impls)
+PASS  n=4 max glue == 15/7
+PASS  n=4 max glue attained by parity NPN class (0x6996)
+PASS  f=0x179A, x3=0: glue 0.875 -> 1.25 (exact)
+PASS  NPN classes with an increasing restriction == 66
+PASS  some increasing restriction exists at n=4
+offender function instances: 43552; offender NPN classes: 66
+ALL CHECKS PASSED

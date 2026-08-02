@@ -1,0 +1,13 @@
+PASS  m=4 d=1: dts 13/13 bdd* 7/7
+PASS  m=4 d=2: dts 12/12 bdd* 7/7
+PASS  m=4 d=3: dts 13/13 bdd* 8/8
+PASS  m=4 d=4: dts 13/13 bdd* 8/8
+PASS  m=5 d=1: dts 29/29 bdd* 10/10
+PASS  m=5 d=2: dts 28/28 bdd* 10/10
+PASS  m=5 d=3: dts 29/29 bdd* 12/12
+PASS  m=5 d=4: dts 29/29 bdd* 12/12
+PASS  m=5 d=5: dts 29/29 bdd* 12/12
+PASS  kernel(6) load-bearing fact: all m=5 two-defect BDD* >= 10
+PASS  Prop B anchor m=4: BDD*=8 == 8
+PASS  Prop B anchor m=5: BDD*=11 == 11
+ALL CHECKS PASSED

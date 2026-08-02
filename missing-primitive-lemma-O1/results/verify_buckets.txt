@@ -1,0 +1,10 @@
+PASS  node-set sizes == robdd_v2 natural order (all 65536)
+PASS  cap5(5) == 8 (direct, no shape lists; 736 threshold pairs)
+PASS  cap5(6) == 13 (direct, no shape lists; 112 threshold pairs)
+PASS  cap5(7) == 15 (direct, no shape lists; 688 threshold pairs)
+PASS  cap5(8) == 23 (direct, no shape lists; 20 threshold pairs)
+PASS  DTs=23 set closed under top-flip
+PASS  DTs=23 complete count == 16
+PASS  DTs=23 NPN class count == 2
+PASS  stored class reps agree
+ALL CHECKS PASSED

@@ -1,0 +1,45 @@
+{
+ "n_classes": 222,
+ "n_increase_instances": 110,
+ "strongest": [
+  {
+   "f": 6042,
+   "var": 3,
+   "bit": 0,
+   "glue_before": 0.875,
+   "glue_after": 1.25
+  },
+  {
+   "f": 6042,
+   "var": 3,
+   "bit": 1,
+   "glue_before": 0.875,
+   "glue_after": 1.25
+  },
+  {
+   "f": 1713,
+   "var": 1,
+   "bit": 0,
+   "glue_before": 1.0,
+   "glue_after": 1.25
+  },
+  {
+   "f": 1714,
+   "var": 3,
+   "bit": 0,
+   "glue_before": 1.0,
+   "glue_after": 1.25
+  },
+  {
+   "f": 1969,
+   "var": 2,
+   "bit": 0,
+   "glue_before": 1.0,
+   "glue_after": 1.25
+  }
+ ],
+ "max_glue4": {
+  "glue": 2.143,
+  "f": 27030
+ }
+}
