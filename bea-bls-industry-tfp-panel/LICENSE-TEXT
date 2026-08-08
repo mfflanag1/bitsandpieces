@@ -1,0 +1,13 @@
+The source data are U.S. Bureau of Economic Analysis / Bureau of Labor
+Statistics statistics, which BEA states are in the public domain ("Unless
+stated otherwise, the information posted on this web site is in the public
+domain and may be used or reproduced without specific permission";
+https://www.bea.gov/help/faq/147). Source: U.S. Bureau of Economic Analysis.
+
+The derived panel, checks and documentation in this folder (panel/, checks/,
+README.md, DATA_DICTIONARY.md) are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
+Copyright (c) 2026 Maxwell Flanagan.
+Licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Code (Python scripts and modules) is licensed under the MIT License; see LICENSE.
