@@ -1,0 +1,7 @@
+=== exhaustive simple DAGs n=7 ===
+  ... 600000/2097152 masks, tau>=3 so far 35582, cex 0
+  ... 1000000/2097152 masks, tau>=3 so far 97740, cex 0
+  ... 1400000/2097152 masks, tau>=3 so far 156102, cex 0
+  ... 1600000/2097152 masks, tau>=3 so far 214536, cex 0
+  ... 1800000/2097152 masks, tau>=3 so far 281473, cex 0
+RESULT {'n': 7, 'masks': 2097152, 'tau_ge3': 383530, 'cex': 0}

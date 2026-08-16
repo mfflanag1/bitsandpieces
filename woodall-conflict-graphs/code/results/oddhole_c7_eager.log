@@ -1,0 +1,4 @@
+=== induced C_7 (eager tau + eager inducedness=True) ===
+  N= 7: UNSAT   clauses=  186738  time=    0.9s
+  N= 8: UNSAT   clauses=  421660  time=   27.5s
+  N= 9: UNSAT   clauses=  953997  time=  917.4s

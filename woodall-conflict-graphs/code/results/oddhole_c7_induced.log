@@ -1,0 +1,3 @@
+--- C_7: FULL induced decision ---
+  N= 9: UNSAT    rounds=  86 (45.5s)
+  N=10: TIMEOUT  rounds= 125 (201.4s)

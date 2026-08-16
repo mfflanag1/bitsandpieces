@@ -1,0 +1,5 @@
+n<= 7: conflict graphs checked 286025
+  triangles total: 563385
+  realized as a SINGLE tight cut: 563385
+  NOT a single tight cut (spread): 0
+  max clique omega over all: 3

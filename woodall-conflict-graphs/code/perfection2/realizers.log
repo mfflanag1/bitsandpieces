@@ -1,0 +1,8 @@
+m=6 N=6: SAT tau=3 inducedC6=True arcs=9 (5s)
+m=6 N=7: SAT tau=3 inducedC6=True arcs=11 (1s)
+m=6 N=8: SAT tau=3 inducedC6=True arcs=11 (3s)
+m=8 N=8: SAT tau=3 inducedC8=True arcs=12 (18s)
+m=8 N=9: SAT tau=3 inducedC8=True arcs=13 (187s)
+m=4 N=4: SAT tau=3 inducedC4=True arcs=5 (0s)
+m=4 N=5: SAT tau=3 inducedC4=True arcs=7 (0s)
+saved 7 realizers

@@ -1,0 +1,4 @@
+valid tau=3 instances: 766
+RESULT identical=766 differ=0 (of 766 valid)
+corrected-builder #bases over valid: min=180 max=427; non-uniform min=180
+CONCLUSION: old and fixed builders agree as matroids on all valid tau=3

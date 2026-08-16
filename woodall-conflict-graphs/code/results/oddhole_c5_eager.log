@@ -1,0 +1,7 @@
+=== induced C_5 (eager tau + eager inducedness=True) ===
+  N= 5: UNSAT   clauses=   14419  time=    0.0s
+  N= 6: UNSAT   clauses=   32458  time=    0.1s
+  N= 7: UNSAT   clauses=   73047  time=    0.8s
+  N= 8: UNSAT   clauses=  165210  time=   10.0s
+  N= 9: UNSAT   clauses=  375091  time=  141.6s
+  N=10: UNSAT   clauses=  852642  time= 1896.3s

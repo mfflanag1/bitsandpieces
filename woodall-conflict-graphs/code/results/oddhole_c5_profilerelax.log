@@ -1,0 +1,5 @@
+C_5 profile-relaxation N=5: UNSAT (rounds=1, 0s)
+C_5 profile-relaxation N=6: UNSAT (rounds=1, 0s)
+C_5 profile-relaxation N=7: UNSAT (rounds=67, 1s)
+C_5 profile-relaxation N=8: UNSAT (rounds=66, 3s)
+C_5 profile-relaxation N=9: TIMEOUT (rounds=3643, 240s)

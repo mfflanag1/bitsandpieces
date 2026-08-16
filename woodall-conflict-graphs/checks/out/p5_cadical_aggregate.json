@@ -1,0 +1,20 @@
+{
+  "feasible_partition_indices": [],
+  "gen_order": "mod",
+  "m": 5,
+  "missing_partition_count": 0,
+  "missing_partition_indices": [],
+  "missing_shards": [],
+  "partition_count": 12,
+  "partition_digest": "1e984cb88d28766637f7f1c62fb462173fb59460c6d703c4ee879339a4331599",
+  "schema": "P_m-modular-sweep-v1",
+  "solver": "cd",
+  "source_sha256": {
+    "pm_enum.py": "e9a9e219dcb6568db08ea31f3756fb00672b729e0aaa78eb2aac4934fcde6522",
+    "pm_sat.py": "3cef596e4390873e64ea90fd91773ade015f82bfdbf0e840aad0f63d4c3682a8",
+    "run_modular_sweep.py": "3f3301dd9151a869cbaf88483b6c839260ff8e5462f0e746208a165e0942d0e7"
+  },
+  "terminal_results": 12,
+  "unresolved_budget_records": [],
+  "verdict": "INFEASIBLE"
+}

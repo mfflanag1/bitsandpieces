@@ -1,0 +1,7 @@
+m=7: 93 D_m-inequivalent g-partitions
+  [1/93] t=1s
+  [21/93] t=24s
+  [41/93] t=46s
+  [61/93] t=96s
+  [81/93] t=171s
+P_7: INFEASIBLE (93 partitions, 242s)

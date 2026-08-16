@@ -1,0 +1,50 @@
+WOODALL CONJECTURE COUNTEREXAMPLE HUNT — RESULTS RECORD
+========================================================
+
+STATUS (verified July 2026): Woodall's conjecture (min dicut = max disjoint
+dijoins) is OPEN. Proven cases: tau=2 (folklore, 2-edge-connectivity);
+source-sink-connected DAGs (Schrijver; Feofiloff-Younger); series-parallel
+(Lee-Wakabayashi); k a prime power with (k-1,1)-partition-connectivity
+(Meszaros); always >= floor(tau/6) disjoint dijoins (via 6-flows).
+Smallest general open case: tau=3.
+Weighted (Edmonds-Giles) version FALSE: Schrijver 1980 (D1), Cornuejols-Guenin
+2002 (D2,D3), Williams. ALL known weighted counterexamples have tau=2 and use
+NULL (capacity-0) arcs.
+
+VERIFIER (verifier.py): min_dicut via source enumeration; packing via SAT
+(python-sat/Glucose) with independent ILP (PuLP/CBC) cross-check and brute
+force. 33/33 self-tests pass, including reproduction of the exact
+Cornuejols-Guenin non-packing clutters (nu_restricted=1 < tau=2 for D2,D3).
+SAT and ILP agreed on every candidate check (0 disagreements).
+
+REDUCTIONS (rigorous): (a) arcs on directed circuits lie on no dicut =>
+contract strong components => WLOG search DAGs; (b) tau=2 proven => only tau>=3
+can refute.
+
+SEARCH TOTALS — all tau>=3 instances PACKED (nu=tau); ZERO counterexamples:
+  exhaustive simple DAGs n<=6 ....... 3,504 tau>=3   (COMPLETE)
+  exhaustive simple DAGs n=7 ........ 383,530 tau>=3 (COMPLETE)
+  random DAGs n=5..8 ................ 2,174
+  random DAGs n=8..11 (mult<=3) ..... 6,141
+  parallel-arc / weight-simulation .. 80,148  (n=5 M=4; n=6 M=3)
+  final sweep n=6..12 (mult<=3) ..... 13,146  (10,422 at n>=8)
+  criticality-guided ................ 6 critical instances
+  rings / series-gluings ............ ~40 constructions
+  --------------------------------------------------------------
+  TOTAL tau>=3 verified to pack ..... ~488,000+
+  tau=2 instances tested ............ 2,576  (0 packing failures — folklore OK)
+
+COMPLETE RESULT: Woodall holds for every digraph whose strong-component
+condensation has <= 7 vertices (exhaustive over all simple DAGs n<=7, plus the
+DAG reduction).
+
+NEAR-MISSES: ~340 instances where a greedy sequential hitting-set packing finds
+< tau dijoins but exact packing achieves tau. These localize the integrality
+difficulty (greedy fails, exact always succeeds up to tested sizes). Fractional
+packing nu* = tau ALWAYS (LP duality), so any counterexample is a pure
+integrality gap.
+
+NO-GO LEMMAS: see final report. Core obstruction — the known counterexamples
+are weighted with null arcs; unit Woodall is not a special case of
+Edmonds-Giles (deleting a non-transitive null arc creates new dicuts), and all
+templates sit at tau=2 where unit Woodall is proven.

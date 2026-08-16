@@ -1,0 +1,30 @@
+
+=== C_5 N=7: chorded structure-only models ===
+  sample arcs=[(0, 1), (0, 2), (0, 3), (1, 6), (2, 4), (3, 5), (4, 6), (5, 6)]
+  hole arcs e_i=[(4, 6), (1, 6), (0, 3), (2, 4), (5, 6)]
+  chords (i,k,dist): [(0, 2, 2), (1, 3, 2), (1, 4, 2)]
+  chord-distance histogram over 12 models: {2: 21}
+
+=== C_5 N=8: chorded structure-only models ===
+  sample arcs=[(0, 1), (0, 3), (0, 5), (1, 2), (2, 7), (3, 4), (4, 7), (5, 6), (6, 7)]
+  hole arcs e_i=[(0, 3), (0, 5), (4, 7), (1, 2), (5, 6)]
+  chords (i,k,dist): [(0, 3, 2), (1, 3, 2), (2, 4, 2)]
+  chord-distance histogram over 12 models: {2: 25}
+
+=== C_7 N=9: chorded structure-only models ===
+  sample arcs=[(0, 1), (0, 3), (0, 6), (1, 2), (2, 5), (3, 4), (4, 8), (5, 8), (6, 7), (7, 8)]
+  hole arcs e_i=[(5, 8), (0, 6), (2, 5), (0, 3), (7, 8), (1, 2), (3, 4)]
+  chords (i,k,dist): [(0, 3, 3), (0, 4, 3), (1, 3, 2), (1, 5, 3), (1, 6, 2), (2, 4, 2), (2, 6, 3), (3, 5, 2), (4, 6, 2)]
+  chord-distance histogram over 12 models: {2: 35, 3: 53}
+
+=== C_7 N=10: chorded structure-only models ===
+  sample arcs=[(0, 1), (0, 2), (0, 4), (1, 4), (2, 9), (3, 4), (3, 5), (3, 6), (5, 8), (6, 7), (7, 9), (8, 9)]
+  hole arcs e_i=[(3, 6), (2, 9), (1, 4), (3, 4), (5, 8), (6, 7), (8, 9)]
+  chords (i,k,dist): [(0, 3, 3), (0, 4, 3), (1, 4, 3), (1, 5, 3), (1, 6, 2), (3, 5, 2), (3, 6, 3)]
+  chord-distance histogram over 12 models: {3: 49, 2: 31}
+
+=== C_9 N=11: chorded structure-only models ===
+  sample arcs=[(0, 1), (0, 3), (0, 5), (1, 6), (2, 3), (2, 4), (2, 5), (3, 5), (3, 8), (4, 10), (6, 7), (7, 10), (8, 9), (9, 10)]
+  hole arcs e_i=[(3, 8), (7, 10), (9, 10), (1, 6), (8, 9), (6, 7), (0, 5), (2, 5), (2, 4)]
+  chords (i,k,dist): [(0, 3, 3), (0, 5, 4), (1, 4, 3), (1, 6, 4), (2, 5, 3), (2, 8, 3), (3, 6, 3), (4, 8, 4)]
+  chord-distance histogram over 12 models: {3: 68, 4: 46, 2: 24}

@@ -1,0 +1,2 @@
+tau=2 tested 2576, packing failures 0
+tau>=3 tested 13146 (n>=8: 10422), counterexamples 0

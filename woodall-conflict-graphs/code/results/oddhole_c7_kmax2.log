@@ -1,0 +1,7 @@
+  C_7 N= 7 (kmax=2): UNSAT    rounds=   0 (0.2s)
+  C_7 N= 8 (kmax=2): UNSAT    rounds=   0 (3.8s)
+  C_7 N= 9 (kmax=2): UNSAT    rounds=  88 (136.8s)
+  C_7 N=10 (kmax=2): TIMEOUT  rounds=  77 (157.5s)
+  C_7 N=11 (kmax=2): TIMEOUT  rounds=  84 (158.9s)
+  C_7 N=12 (kmax=2): SAT      rounds=  59 (148.2s)
+  C_7 N=13 (kmax=2): SAT      rounds=  65 (80.7s)

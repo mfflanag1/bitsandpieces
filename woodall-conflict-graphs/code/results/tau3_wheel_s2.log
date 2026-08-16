@@ -1,0 +1,6 @@
+  ...10000 trials  {'tested': 868, 'chrom_ge4': 0, 'max_omega': 3, 'max_cutdeg': 4}
+  ...20000 trials  {'tested': 1761, 'chrom_ge4': 0, 'max_omega': 3, 'max_cutdeg': 8}
+  ...30000 trials  {'tested': 2601, 'chrom_ge4': 0, 'max_omega': 3, 'max_cutdeg': 8}
+
+seed 2: {'tested': 3488, 'chrom_ge4': 0, 'max_omega': 3, 'max_cutdeg': 8}
+chi>=4 hits: 0  confirmed counterexamples: 0

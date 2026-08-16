@@ -1,0 +1,40 @@
+{
+  "step0": {
+    "m1build_bug": "general/rank4/m1build.py under-constrains M1: when a source-subset S covers ALL sinks it reaches (maximal-T dicut empty), it DROPS the constraint, missing the genuine drop-one-covered-sink dicut (req=cov-|S|). Yields spurious bases.",
+    "fix": "m1build_fixed.py: has_out -> req=1+cov-|S|; elif cov>=1 -> req=cov-|S|; else skip.",
+    "build_validation": [
+      "brute all-dicut reference: 1895 small instances, 0 mismatch",
+      "dual count-matroid (M1* sparsity |R cap aU|<=|aU|-1-disc): 120 full-scale 12-active instances, 0 mismatch",
+      "hand examples pass"
+    ],
+    "tau": "compute_tau corrected (min dicut over nonempty dicuts); is_tau3 fast filter validated vs compute_tau (600, 0 mismatch); is_weakly_connected added (disconnected => size-0 dicut => tau=0, excluded)."
+  },
+  "catalog": {
+    "scope": "random overlap-biased sink-hypergraph generator; s3 in 0..3; tau=3 & weakly-connected & rank-4-on-12 filtered.",
+    "collect_distinct_rho4": 185,
+    "collect_instances": 1878,
+    "probe_hard_region_instances": 6421,
+    "probe_distinct": 356,
+    "sbo_extend_additional_distinct": 225,
+    "nbases_range": [
+      135,
+      495
+    ],
+    "ALL_SBO": true,
+    "ALL_dodge": true,
+    "M(K4)_minor_count": 0,
+    "binary_GF2_count": 0,
+    "GF3_count": 0,
+    "connected_of_185": 177
+  },
+  "gf2_counterexamples": {
+    "distinct_12of15": 2,
+    "both_fail_dodge": true,
+    "both_have_MK4_minor": true,
+    "both_non_SBO": true
+  },
+  "separating_invariant": "SBO (strongly base orderable). Non-dodgeable examples (binary GF(2) 12-of-15; Berczi-Schwarcz rank-4 J) are NON-SBO; sampled realizable M1 are SBO; SBO=>every pair-union SBO=>dodge. M(K4)-minor is the BINARY-case witness of non-SBO (binary: SBO<=>Ex(M(K4))), but not necessary in general.",
+  "hunt_for_nonSBO": "aggressive rho=3 tau=3 hunt (7306 tested, up to 24 three-circuits) + rho=3 sample (400) + rho=4 (all): ZERO M(K4)/non-SBO found.",
+  "OPEN_CAVEAT": "Whether ALL realizable tau=3 M1 are SBO is NOT proven. Random generation may miss non-SBO realizable M1. ACZ Section 7 exhibits an M(K4) realizable M1, but M1~=M(K4) requires tau*disc=6 with rank=disc=3 => tau=2, so that example may be OUTSIDE the tau=3 setting. Unresolved without the ACZ D27 instance.",
+  "representability": "none binary(185/185 exact via no-U24), none ternary(185/185 exact); at least one GF(5)-representable (nbases=135); most GF4/GF5 inconclusive within budget. Consistent with large-field-only (gammoid-like) representability."
+}

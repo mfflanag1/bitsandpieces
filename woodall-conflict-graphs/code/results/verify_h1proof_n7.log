@@ -1,0 +1,6 @@
+n<= 7: realizer-triples checked=756601
+  (1) w-linearity violations:            0
+  (2) pairwise-meet-tight violations:    0
+  (3) triple-meet nonempty&tight viol.:  0
+  (4) median identity violations:        0
+  (5) delta+(median)=={a,b,c} viol.:     0

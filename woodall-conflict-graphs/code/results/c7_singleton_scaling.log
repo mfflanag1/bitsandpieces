@@ -1,0 +1,15 @@
+singleton(source out-deg>=3)+cosingleton(sink in-deg>=3) ONLY, tau=3, C-bar-7
+N= 8: UNSAT  (0.1s)
+N= 9: UNSAT  (0.2s)
+N=10: UNSAT  (0.5s)
+N=11: UNSAT  (1.5s)
+N=12: UNSAT  (3.1s)
+N=13: UNSAT  (5.9s)
+N=14: UNSAT  (11.2s)
+N=15: UNSAT  (23.6s)
+N=16: UNSAT  (50.2s)
+N=17: UNSAT  (102.5s)
+N=18: UNSAT  (208.6s)
+N=19: UNSAT  (430.6s)
+N=20: SAT  (5.0s)
+  *** became SAT -- obstruction is NOT purely source/sink at this N

@@ -1,0 +1,13 @@
+[validate] tau split over the 900 most-degenerate candidates: {'tau2': 131, 'tau3_valid': 766, 'tau0_disconnected': 3}
+[validate] OLD-builder #bases (pkl, slicing only): ALL 900 min=84 max=427
+[0/766] oldnb=180 {} (0s)
+[100/766] oldnb=285 {'nonuniform': 100, 'global_sbo': 100} (108s)
+[200/766] oldnb=339 {'nonuniform': 200, 'global_sbo': 200} (277s)
+[300/766] oldnb=365 {'nonuniform': 300, 'global_sbo': 300} (542s)
+[400/766] oldnb=385 {'nonuniform': 400, 'global_sbo': 400} (852s)
+[500/766] oldnb=392 {'nonuniform': 500, 'global_sbo': 500} (1142s)
+[600/766] oldnb=412 {'nonuniform': 600, 'global_sbo': 600} (1397s)
+[700/766] oldnb=422 {'nonuniform': 700, 'global_sbo': 700} (1654s)
+FINAL {'nonuniform': 766, 'global_sbo': 766} (1814s)
+CORRECTED-builder #bases over 766 valid tau=3: min=180 max=427; non-uniform count=766, non-uniform min=180
+NO failures: all 766 VALID tau=3 M1 satisfy Q8.1 (global SBO or dodge).

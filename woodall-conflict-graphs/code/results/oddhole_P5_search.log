@@ -1,0 +1,7 @@
+=== P_5 feasibility search (3000 restarts) ===
+  [r0] best min-dicut=1 chords=7
+  [r2] best min-dicut=1 chords=5
+  [r4] best min-dicut=1 chords=3
+  [r5] best min-dicut=1 chords=2
+  [r13] best min-dicut=1 chords=0
+  [r63] best min-dicut=3 chords=8

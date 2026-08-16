@@ -1,0 +1,16 @@
+[1/12] INFEASIBLE build=0.007s solve=0.015s
+[2/12] INFEASIBLE build=0.016s solve=0.019s
+[3/12] INFEASIBLE build=0.008s solve=0.025s
+[4/12] INFEASIBLE build=0.008s solve=0.085s
+[5/12] INFEASIBLE build=0.012s solve=0.016s
+[6/12] INFEASIBLE build=0.009s solve=0.021s
+[7/12] INFEASIBLE build=0.013s solve=0.032s
+[8/12] INFEASIBLE build=0.009s solve=0.036s
+[9/12] INFEASIBLE build=0.009s solve=0.064s
+[10/12] INFEASIBLE build=0.012s solve=0.022s
+[11/12] INFEASIBLE build=0.009s solve=0.045s
+[12/12] INFEASIBLE build=0.017s solve=0.041s
+{"assigned_partitions": 12, "completed_terminal_results": 12, "elapsed_seconds_this_invocation": 0.5552620887756348, "record": "shard-summary", "remaining_partitions": 0}
+real 0.71
+user 0.46
+sys 0.04

@@ -1,0 +1,37 @@
+[1/37] INFEASIBLE build=0.025s solve=0.043s
+[2/37] INFEASIBLE build=0.031s solve=0.051s
+[3/37] INFEASIBLE build=0.038s solve=0.052s
+[4/37] INFEASIBLE build=0.033s solve=0.060s
+[5/37] INFEASIBLE build=0.032s solve=0.053s
+[6/37] INFEASIBLE build=0.033s solve=0.061s
+[7/37] INFEASIBLE build=0.040s solve=0.055s
+[8/37] INFEASIBLE build=0.034s solve=0.069s
+[9/37] INFEASIBLE build=0.033s solve=0.062s
+[10/37] INFEASIBLE build=0.043s solve=0.086s
+[11/37] INFEASIBLE build=0.034s solve=0.052s
+[12/37] INFEASIBLE build=0.034s solve=0.060s
+[13/37] INFEASIBLE build=0.041s solve=0.050s
+[14/37] INFEASIBLE build=0.034s solve=0.068s
+[15/37] INFEASIBLE build=0.034s solve=0.065s
+[16/37] INFEASIBLE build=0.043s solve=0.061s
+[17/37] INFEASIBLE build=0.037s solve=0.076s
+[18/37] INFEASIBLE build=0.034s solve=0.085s
+[19/37] INFEASIBLE build=0.045s solve=0.103s
+[20/37] INFEASIBLE build=0.035s solve=0.070s
+[21/37] INFEASIBLE build=0.045s solve=0.071s
+[22/37] INFEASIBLE build=0.036s solve=0.080s
+[23/37] INFEASIBLE build=0.035s solve=0.112s
+[24/37] INFEASIBLE build=0.044s solve=0.105s
+[25/37] INFEASIBLE build=0.040s solve=0.158s
+[26/37] INFEASIBLE build=0.047s solve=0.055s
+[27/37] INFEASIBLE build=0.037s solve=0.063s
+[28/37] INFEASIBLE build=0.037s solve=0.078s
+[29/37] INFEASIBLE build=0.047s solve=0.078s
+[30/37] INFEASIBLE build=0.037s solve=0.064s
+[31/37] INFEASIBLE build=0.037s solve=0.082s
+[32/37] INFEASIBLE build=0.046s solve=0.078s
+[33/37] INFEASIBLE build=0.039s solve=0.093s
+[34/37] FEASIBLE build=0.045s solve=0.073s
+real 3.85
+user 3.74
+sys 0.10

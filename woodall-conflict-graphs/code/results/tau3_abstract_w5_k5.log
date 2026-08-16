@@ -1,0 +1,2 @@
+=== decide [RESIDUAL W5 (auxiliary-arc)] arcs=['H', 'r0', 'r1', 'r2', 'r3', 'r4', 'g0', 'g1', 'g2', 'g3', 'g4', 'y0', 'y1', 'y2', 'y3', 'y4'] rim=['r0', 'r1', 'r2', 'r3', 'r4'] tau=3 ===
+  UNSAT over all posets k<=5 (406 lattices tested); any verified SAT: False

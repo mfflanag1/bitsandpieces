@@ -1,0 +1,20 @@
+# EXHAUSTIVE: max over all 16^7 window-drop placements of min_dicut(H)
+# (scratch_exhaust2.py, 16 slices by P_0 option)
+slice fix0=0: scanned=16777216 connected=348 MAXmin_dicut=1 time=552s
+slice fix0=1: scanned=16777216 connected=129 MAXmin_dicut=1 time=545s
+slice fix0=2: scanned=16777216 connected=58 MAXmin_dicut=1 time=546s
+slice fix0=3: scanned=16777216 connected=58 MAXmin_dicut=1 time=548s
+slice fix0=4: scanned=16777216 connected=129 MAXmin_dicut=1 time=546s
+slice fix0=5: scanned=16777216 connected=25 MAXmin_dicut=1 time=551s
+slice fix0=6: scanned=16777216 connected=7 MAXmin_dicut=1 time=549s
+slice fix0=7: scanned=16777216 connected=10 MAXmin_dicut=1 time=548s
+slice fix0=8: scanned=16777216 connected=10 MAXmin_dicut=1 time=548s
+slice fix0=9: scanned=16777216 connected=7 MAXmin_dicut=1 time=550s
+slice fix0=10: scanned=16777216 connected=25 MAXmin_dicut=1 time=546s
+slice fix0=11: scanned=16777216 connected=129 MAXmin_dicut=1 time=550s
+slice fix0=12: scanned=16777216 connected=58 MAXmin_dicut=1 time=551s
+slice fix0=13: scanned=16777216 connected=58 MAXmin_dicut=1 time=547s
+slice fix0=14: scanned=16777216 connected=129 MAXmin_dicut=1 time=551s
+slice fix0=15: scanned=16777216 connected=348 MAXmin_dicut=1 time=548s
+TOTAL scanned = 268435456 = 16^7
+OVERALL MAX min_dicut(H) = 1

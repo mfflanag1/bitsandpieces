@@ -1,0 +1,3 @@
+RESULT {'n': 3, 'masks': 8, 'tau_ge3': 0, 'cex': 0}
+RESULT {'n': 4, 'masks': 64, 'tau_ge3': 2, 'cex': 0}
+RESULT {'n': 5, 'masks': 1024, 'tau_ge3': 58, 'cex': 0}

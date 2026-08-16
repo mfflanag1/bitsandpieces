@@ -1,0 +1,21 @@
+
+=== C_7 (eager_tau=True, kmax=None) ===
+  N= 7: UNSAT    rounds=   0 lazy=    0 time=    0.1s
+  N= 8: UNSAT    rounds=   0 lazy=    0 time=    1.5s
+    round 0: 30 chord-viol lazy=5575 t=0s
+    round 1: 12 chord-viol lazy=7154 t=0s
+    round 2: 24 chord-viol lazy=11185 t=0s
+    round 3: 10 chord-viol lazy=12829 t=0s
+    round 4: 10 chord-viol lazy=14700 t=0s
+    round 20: 10 chord-viol lazy=40699 t=1s
+    round 40: 3 chord-viol lazy=64331 t=6s
+    round 60: 3 chord-viol lazy=90833 t=22s
+    round 80: 1 chord-viol lazy=98193 t=43s
+  N= 9: UNSAT    rounds=  86 lazy=99460 time=   45.2s
+    round 0: 21 chord-viol lazy=3812 t=0s
+    round 1: 12 chord-viol lazy=5987 t=0s
+    round 2: 26 chord-viol lazy=11376 t=0s
+    round 3: 11 chord-viol lazy=13878 t=0s
+    round 4: 33 chord-viol lazy=20727 t=0s
+    round 20: 12 chord-viol lazy=62070 t=1s
+    round 40: 12 chord-viol lazy=104437 t=9s

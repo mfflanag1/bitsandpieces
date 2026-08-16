@@ -1,0 +1,5 @@
+  [1/37] partitions done, exact-checked models so far = 0, t=11.6s
+  [26/37] partitions done, exact-checked models so far = 12, t=324.7s
+P_6 FEASIBLE  partition ['0b1001', '0b10010', '0b100100'] tau=3 V=6
+   e0:101011->001010 e1:101011->101000 e2:101110->101000 e3:101110->100010 e4:111010->100010 e5:111010->001010 g:101011->100010 g:111010->101000 g:101110->001010
+elapsed 405.8s

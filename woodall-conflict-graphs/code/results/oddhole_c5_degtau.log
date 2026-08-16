@@ -1,0 +1,7 @@
+  C_5 N= 5 (kmax=0): UNSAT    rounds=   0 (0.0s)
+  C_5 N= 6 (kmax=0): UNSAT    rounds=   0 (0.0s)
+  C_5 N= 7 (kmax=0): SAT      rounds=   3 (0.0s)
+  C_5 N= 8 (kmax=0): SAT      rounds=   6 (0.0s)
+  C_5 N= 9 (kmax=0): SAT      rounds=   5 (0.0s)
+  C_5 N=10 (kmax=0): SAT      rounds=   6 (0.0s)
+  C_5 N=11 (kmax=0): SAT      rounds=   3 (0.0s)

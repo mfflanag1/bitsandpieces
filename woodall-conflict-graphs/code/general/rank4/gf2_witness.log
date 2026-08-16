@@ -1,0 +1,4 @@
+Deterministic GF(2) counterexample to the rank-4 analogue of ACZ Lemma 6.7.
+Columns (GF(2)^4): [(0, 0, 0, 1), (0, 0, 1, 0), (0, 1, 0, 1), (0, 1, 1, 1), (1, 0, 1, 1), (0, 1, 0, 0), (0, 1, 1, 0), (1, 0, 0, 0), (1, 0, 0, 1), (1, 1, 0, 1), (0, 0, 1, 1), (1, 1, 1, 1)]
+rank=4, elements=12, bases=304, three-base partitions=1296
+partitions with an SBO pair-union = 0  (0 => lemma fails on every partition)

@@ -1,0 +1,15 @@
+### exhaustive characterisation of P_6-feasible configurations
+  [1/37] feasible so far=0 t=1s
+  [21/37] feasible so far=0 t=35s
+
+feasible configurations found: 30  (exhaustive: True)
+
+STAR-H (hole arcs only): holds for 30/30; fails for 0
+  centres that are NOT proper colour classes of C_6: 0
+  distinct centres: [('0b10101', 15), ('0b101010', 15)]
+  FAILS: (9, 18, 4, 32) e0:101011->001010 e1:101011->101000 e2:101110->101000 e3:101110->100010 e4:111010->100010 e5:111010->001010 g:101011->100010 g:111010->101000 g:001110->001010 g:101110->001110
+  FAILS: (9, 18, 4, 32) e0:110101->010100 e1:010111->010100 e2:010111->010001 e3:011101->010001 e4:011101->000101 e5:110101->000101 g:011101->010100 g:010111->000101 g:110101->110001 g:110001->010001
+
+STAR (all arcs): holds for 8/30; fails for 22
+  centres that are NOT proper colour classes of C_6: 0
+  distinct centres: [('0b10101', 4), ('0b101010', 4)]

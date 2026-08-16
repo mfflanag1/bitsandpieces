@@ -1,0 +1,2376 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdftitle={The conflict graph of minimum dicuts: structure and a perfection conjecture},
+  pdfsubject={Woodall's conjecture, dicut conflict graphs, perfection}}
+\setlength{\emergencystretch}{3em}
+
+% ---------------------------------------------------------------------------
+% Theorem environments
+% ---------------------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+% Computationally-verified statement environment (kept visually distinct from proven theorems)
+\theoremstyle{definition}
+\newtheorem{observation}[theorem]{Observation}
+
+% ---------------------------------------------------------------------------
+% Macros
+% ---------------------------------------------------------------------------
+\newcommand{\dcut}[1]{\delta^{+}\!\left(#1\right)}
+\newcommand{\dout}{\delta^{+}}
+\newcommand{\dsin}{\delta^{-}}
+\newcommand{\tail}{\operatorname{tail}}
+\newcommand{\head}{\operatorname{head}}
+\newcommand{\outdeg}{\operatorname{outdeg}}
+\newcommand{\indeg}{\operatorname{indeg}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Cbar}{\overline{C}}
+\newcommand{\eqdef}{\vcentcolon=}
+\newcommand{\join}{\vee}
+\newcommand{\meet}{\wedge}
+\DeclareMathOperator{\co}{co}
+
+\title{The conflict graph of minimum dicuts:\\
+structure and a perfection conjecture}
+\author{Maxwell Flanagan}
+\date{July 25, 2026 (status of the $P_9$ replay updated November 26, 2026)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Woodall's conjecture (1978) asserts that in every digraph the minimum size $\tau$
+of a directed cut equals the maximum number $\nu$ of pairwise arc-disjoint dijoins.
+For a digraph with $\tau=3$ we study its \emph{minimum-dicut conflict graph} $G$: the
+vertices are the arcs lying in a size-$3$ (equivalently, minimum) dicut, adjacent when
+they share such a dicut, so each minimum dicut is a triangle. Our starting point is a
+theorem of Gollin, Heuer and Stavropoulos \cite{GHS2022}: every digraph with a finite
+dicut has $\tau$ pairwise disjoint sets each meeting every minimum dicut. For $\tau=3$
+this properly $3$-colours $G$, at once giving---for \emph{every} $\tau=3$ digraph, with
+no acyclicity or purity hypothesis---that $G$ has clique number $\le 3$ and contains no
+$K_4$, no odd wheel, and no induced odd antihole of length $\ge 7$, and that Woodall's
+conjecture holds on the \emph{size-$3$-pure} class (where minimum and inclusion-minimal
+dicuts coincide). We record this reduction and, as a second and independent route to
+the size-$3$-pure case, an Abdi--Cornu\'ejols--Zlatin argument \cite{ACZ2023} that the
+parameter $\rho(3,D)$ vanishes there.
+
+What $3$-colourability leaves open---and what \cite{GHS2022} does not address---is
+whether $G$ is \emph{perfect}, i.e.\ whether $\chi=\omega$ on every induced subgraph;
+equivalently, by the Strong Perfect Graph Theorem and the antihole bound above, whether
+$G$ contains an induced odd hole. This is the paper's central question
+(Conjecture~\ref{conj:perfect}). Toward it we contribute: (i) a lattice/modularity
+description of how minimum dicuts of a $\tau=3$ digraph fit together---the cut function
+is linear, hence modular, on the down-set lattice---refining the corner-closure of
+\cite{GHS2022}, and a \emph{Triangle Lemma}, not implied by $3$-colourability, that
+every conflict triangle is realized by a \emph{single} minimum dicut (median-of-down-sets
+construction); (ii) a \emph{profile reduction} that yields, for ``no induced odd hole
+$C_m$ at $\tau=3$, for all $N$'', a single finite \emph{sufficient} obstruction $P_m$
+(infeasibility of $P_m$ implies no such hole; the converse is not claimed), together with
+a sound and complete procedure that decides $P_m$ by exhausting its own placement space,
+and a self-contained, computer-assisted exclusion of
+the antihole $\Cbar_7$ (for every $N$) that reproves the antihole bound without the
+hypergraph machinery of \cite{GHS2022}; and (iii) an exhaustive census of all simple DAGs
+on at most seven vertices: $\nu=\tau$ in all $387{,}034$ with $\tau\ge3$, and every one of
+the $286{,}025$ conflict graphs (the $\tau=3$ instances) is perfect, with a classification
+showing that among the standard hereditary classes we tested, none proper to ``perfect''
+contains them all. Deciding $P_5,P_7,P_9$ shows all three infeasible, so no $\tau=3$
+conflict graph contains an induced $C_5,C_7$, or $C_9$, for any number of
+vertices---closing the three shortest odd holes, and with them the smallest odd antihole
+$\Cbar_5\cong C_5$. The $P_9$ decision uses $1{,}350$ dihedral-orbit representatives of
+all $21{,}147$ partitions and a separate exhaustive certificate that the quotient
+preserves the full profile instance; unlike $P_5,P_7$, it has no symmetry-off rerun.
+Whether $P_m$ is infeasible for every odd $m$---which would prove the
+perfection conjecture---remains open for odd $m\ge11$; we reduce it to a single structural
+hypothesis about the profiles, verified exhaustively at $m=6$.
+\end{abstract}
+
+\tableofcontents
+
+% ===========================================================================
+\section{Introduction}
+% ===========================================================================
+
+\subsection{The conjecture}
+
+Let $D=(V,A)$ be a finite digraph. For $\emptyset\ne S\subsetneq V$, the arc set
+$\dcut{S}=\{(u,v)\in A: u\in S,\ v\notin S\}$ is a \emph{directed cut} (a
+\emph{dicut}) when $\dsin(S)=\emptyset$, i.e.\ when no arc enters $S$; equivalently
+$S$ is closed under in-neighbours (a \emph{down-set} in the reachability order).
+A \emph{dijoin} is an arc set that meets every dicut---equivalently, a set whose
+contraction makes $D$ strongly connected. Write $\tau(D)$ for the minimum number
+of arcs in a dicut and $\nu(D)$ for the maximum number of pairwise arc-disjoint
+dijoins. Trivially $\nu\le\tau$: any dijoin uses at least one arc of a minimum
+dicut, and disjoint dijoins use distinct such arcs.
+
+\begin{conjecture}[Woodall \cite{Woodall1978}]\label{conj:woodall}
+For every digraph, $\nu(D)=\tau(D)$.
+\end{conjecture}
+
+Conjecture~\ref{conj:woodall} is the ``primal'' companion of the
+Lucchesi--Younger theorem \cite{LucchesiYounger1978}, which establishes the
+\emph{dual} min--max relation---the minimum size of a dijoin equals the maximum
+number of disjoint dicuts---and which, unlike Woodall's conjecture, is a theorem.
+
+\subsection{What is known}
+
+The weighted generalisation of Conjecture~\ref{conj:woodall}, conjectured by
+Edmonds and Giles \cite{EdmondsGiles1977} (asking that for arbitrary nonnegative
+integer arc capacities the maximum weighted dijoin packing equal the minimum
+weighted dicut), is \emph{false}. Schrijver \cite{Schrijver1980} gave the first
+counterexample, and Cornu\'ejols and Guenin \cite{CornuejolsGuenin2002} found two
+further minimal ones by computer search; beyond these, infinite families are known
+(Younger's extension of Schrijver's example, and further classes of Williams that a
+minimality notion reduces to the earlier ones), as surveyed by Cornu\'ejols, Liu and
+Ravi \cite{CornuejolsLiuRavi2026}, who prove Edmonds--Giles for underlying
+\emph{chordal} graphs and observe that every known counterexample contains a chordless
+cycle of length $\ge 6$. A structural feature of the known \emph{minimal}
+counterexamples is decisive for the present paper (\S\ref{sec:nullarcs}): Schrijver's
+$D_1$ and the Cornu\'ejols--Guenin $D_2,D_3$ each have minimum dicut $\tau=2$ and use
+arcs of \emph{capacity zero}.
+
+On the positive side, Conjecture~\ref{conj:woodall} holds for $\tau\le 2$
+(folklore, via $2$-arc-connectivity); for source--sink connected digraphs
+(Feofiloff and Younger \cite{FeofiloffYounger1987}); for series-parallel digraphs
+(Lee and Wakabayashi \cite{LeeWakabayashi2001}); and when $\tau=k$ is a prime
+power and the underlying undirected graph is $(k-1,1)$-partition-connected
+(M\'esz\'aros \cite{Meszaros2015}, via Olson's theorem). At least
+$\lfloor\tau/6\rfloor$ disjoint dijoins always exist, via nowhere-zero flow
+methods \cite{CornuejolsLiuRavi2025}. Two recent results drive the present paper.
+First, Gollin, Heuer and Stavropoulos \cite{GHS2022} proved that in every digraph with
+a finite dicut, the minimum dicut size $\tau$ equals the maximum number of pairwise
+disjoint $B_{\min}$-\emph{dijoins}---edge sets meeting every \emph{minimum} dicut (their
+Theorem~4); the mechanism is that the class of minimum dicuts is \emph{corner-closed}
+(closed under the crossing meet and join of shores). Second, and independently, Abdi,
+Cornu\'ejols and Zlatin \cite{ACZ2023} attach to a weighted digraph the parameter
+\[
+   \rho(\tau,D,w)=\frac1\tau\sum_{v\in V}\bigl(w(\dout(v))-w(\dsin(v))\bmod\tau\bigr),
+   \qquad \rho(\tau,D):=\rho(\tau,D,\mathbf 1),
+\]
+where $n\bmod\tau\in\{0,\dots,\tau-1\}$, and prove (their Theorem~3.11) that if every
+dicut has weight at least $\tau$ and $\rho(\tau,D,w)\le 1$, then $(D,w)$ has an
+equitable $w$-weighted packing of $\tau$ dijoins. As we explain in \S\ref{sec:ghs},
+\cite{GHS2022} already settles the structural facts about $\tau=3$ that motivate this
+paper; our contribution is what lies beyond it. The smallest \emph{general} open case
+of Woodall's conjecture is $\tau=3$: the first value of $\tau$ for which neither the
+small-$\tau$ arguments nor the special-structure theorems apply.
+
+\subsection{Contributions}
+
+The structural facts about the minimum-dicut conflict graph $G$ of a $\tau=3$ digraph
+that once looked like our main results are, we now recognise, consequences of
+\cite{GHS2022}. We state this honestly up front (\S\ref{sec:ghs}) and organise the
+paper around what survives: the perfection question and the machinery aimed at it.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item \textbf{The GHS starting point (\S\ref{sec:ghs}).} From \cite{GHS2022}
+(Theorem~4) the arcs in minimum dicuts of any $\tau=3$ digraph are properly
+$3$-coloured by three disjoint minimum-dicut transversals, so $G$ is
+$3$-colourable (Corollary~\ref{cor:ghs3col}). Consequently, for \emph{every} $\tau=3$
+digraph and with no purity or acyclicity hypothesis, $G$ has $\omega\le 3$ and no
+induced $K_4$, odd wheel, or odd antihole of length $\ge 7$
+(Corollary~\ref{cor:ghs-cor}); and on the size-$3$-pure class, where minimum and
+inclusion-minimal dicuts coincide, this is exactly Woodall's conjecture
+(Corollary~\ref{cor:ghs-woodall}). We record, as a second and independent route to the
+size-$3$-pure case, that $\rho(3,D)=0$ there
+(Proposition~\ref{prop:decomp}, Corollary~\ref{cor:acz}, via \cite{ACZ2023}).
+
+\item \textbf{The perfection conjecture (\S\ref{sec:perfection}), the paper's central
+question.} We conjecture that $G$ is \emph{perfect}
+(Conjecture~\ref{conj:perfect}). This is strictly stronger than $3$-colourability and
+is \emph{not} settled by \cite{GHS2022} or \cite{ACZ2023}: their colouring does restrict
+to every induced subgraph, giving $\chi\le3$ throughout, but that does not force
+$\chi=\omega$ on subgraphs, i.e.\ does not exclude induced odd holes. By the Strong
+Perfect Graph Theorem and the GHS antihole bound, perfection is equivalent to $G$
+having no induced odd hole (Theorem~\ref{thm:conditional}).
+
+\item \textbf{A profile reduction for odd holes (\S\ref{sec:oddholeprofile}).} The
+obstruction that $3$-colourability leaves is the induced odd hole, which \cite{GHS2022}
+does not address (we prove why its transversal colouring cannot, Remark~\ref{rem:ghs-neg}).
+A cut-exactness identity (Lemma~\ref{lem:count}) keeps the profile-changing arcs of a
+$C_m$-realizing digraph finite, so for each odd $m$ a single finite condition $P_m$ is a
+\emph{sufficient} obstruction to ``induced $C_m$ at $\tau=3$, for all $N$''---$P_m$
+infeasibility implies no such hole, though not conversely
+(Lemmas~\ref{lem:oddreduction}, \ref{lem:count}). $P_m$ is a finite, $N$-independent
+object, and we decide it by exhausting its placement space with a procedure that is sound
+and complete (\S\ref{sec:pmdecide}). $P_5,P_7,P_9$ come out \emph{infeasible}, which
+excludes an induced $C_5,C_7$, or $C_9$---hence also the antihole
+$\Cbar_5\cong C_5$---at every $N$ (Theorem~\ref{thm:c5c7c9}). Whether $P_m$ is infeasible
+for every odd $m\ge5$---which would prove Conjecture~\ref{conj:perfect}---is
+Conjecture~\ref{conj:oddm}, now open only for odd $m\ge11$; Lemma~\ref{lem:parity} reduces
+it to a structural hypothesis (S) on the hole-arc profiles, which we verify over all $30$
+feasible configurations at $m=6$. An earlier route through a
+\emph{profile-relaxation} at $N=2m+1$ is superseded and its soundness settled both ways
+by machine check (Remark~\ref{rem:relaxation}).
+
+\item \textbf{Lattice machinery and the Triangle Lemma (\S\S\ref{sec:structure},
+\ref{sec:refine}).} We describe how the minimum dicuts fit together through the
+linearity $w(X)=\sum_{v\in X}\beta_v$ of the cut function on the down-set lattice
+(Lemma~\ref{lem:linear}), which refines the corner-closure of \cite{GHS2022} to a
+modular identity, and prove a \emph{Triangle Lemma} not implied by $3$-colourability:
+every conflict triangle is realized by a \emph{single} minimum dicut
+(Theorem~\ref{thm:triangle}, a median-of-down-sets construction). The same lattice
+identities give a self-contained re-derivation of the $\omega\le3$ and no-long-antihole
+bounds (\S\ref{sec:refine}) independent of the hypergraph machinery of \cite{GHS2022}.
+
+\item \textbf{A computer-assisted antihole template (\S\ref{sec:antihole}).} As the
+template for (3) we give a self-contained exclusion of the last antihole $\Cbar_7$: a
+hand-proved reduction sends the cut of any profile-defined down-set to a fixed digraph
+on $\le 14$ vertices whose minimum cut, verified over all $16^7$ configurations, never
+exceeds $1$ (Theorem~\ref{thm:c7}). Its \emph{conclusion} is subsumed by
+Corollary~\ref{cor:ghs-cor}; we keep it because the reduction is exactly what powers
+the not-subsumed odd-hole reduction (3), and because it is a second proof of the
+antihole bound by different means.
+
+\item \textbf{Census and classification (\S\ref{sec:census}).} An exhaustive census of
+all simple DAGs on $\le 7$ vertices finds $\nu=\tau$ in all $387{,}034$ with $\tau\ge 3$,
+and every one of the $286{,}025$ conflict graphs (the $\tau=3$ instances) perfect, with
+$0$ induced odd holes; a classification shows that among the standard hereditary classes
+we tested, none proper to ``perfect'' contains all $124$ distinct conflict graphs. This
+is the evidence for Conjecture~\ref{conj:perfect}.
+
+\item \textbf{The general $\tau=3$ frontier (\S\ref{sec:general}).} Beyond the
+size-$3$-pure class, reading \cite{ACZ2023} (P2--P4) at $\tau=3$ places the open case of
+unit-weight Woodall exactly at $\rho(3,D)\ge4$ (Proposition~\ref{prop:frontier}); this
+layer first occurs at $n=7$, so the census already clears it at minimum size. By
+$3$-colourability the obstruction in any counterexample lives entirely in the
+size-$\ge4$ minimal dicuts (Remark~\ref{rem:localization}). We also exhibit a
+$\tau=3$ digraph, with three disjoint dijoins, in which some GHS transversal triples do
+not extend to cover the large dicuts (Proposition~\ref{prop:couple}): the transversal
+choice is coupled, so a two-stage ``choose then extend'' proof cannot work. Finally, on
+the matroid formulation of the same $\rho=4$ case---the Abdi--Cornu\'ejols--Zlatin
+Question~8.1 (\S\ref{sec:q81})---we give the first partial answers: the pure-matroid
+rank-$4$ analogue of their key lemma is false (Proposition~\ref{prop:rank4false}), while
+the decomposable case reduces to their rank-$3$ result (Proposition~\ref{prop:decompM1}),
+localizing the open case to connected non-SBO $M_1$.
+\end{enumerate}
+
+\label{sec:intro-status}
+Throughout we separate the epistemic statuses, and the reader should hold them
+apart. \textbf{Proven} results appear as numbered theorems, lemmas, corollaries and
+propositions with complete proofs. \textbf{Computationally verified} facts appear as
+numbered observations, each annotated with the exact enumeration range and the code that
+established it; no computational observation is used as a lemma inside a proof.
+\textbf{Computer-assisted} results combine a hand argument with a finite machine
+verification and are marked as such, each pinned to a fixed certificate: the $\Cbar_7$
+exclusion (Theorem~\ref{thm:c7}, via Lemma~\ref{lem:reduction} and
+Observation~\ref{obs:finite}, discussed in Remark~\ref{rem:nocert}); and, on the matroid
+side, the pure-matroid rank-$4$ refutation (Proposition~\ref{prop:rank4false}) and the
+coupling witness (Proposition~\ref{prop:couple}), each exhibiting an explicit finite
+object whose defining property is verified exhaustively---these two are propositions
+whose ``proof'' is that finite check, not a hand argument; and the exclusion of the odd
+holes $C_5,C_7$ and $C_9$ for all $N$ (Theorem~\ref{thm:c5c7c9}, via
+Lemma~\ref{lem:oddreduction} and Observation~\ref{obs:pmdecide}), where the hand argument
+reduces an all-$N$ statement to a finite placement space and the machine exhausts it.
+\textbf{Conjectures} are labelled as such. The remaining computation---the census
+(\S\ref{sec:census}) and the empirical matroid sweeps of \S\ref{sec:q81}---appears as
+observations. On the odd-hole side (\S\ref{sec:oddholeprofile}), $m=5,7,9$ are
+settled for all $N$ and every odd length from $11$ onward remains conjectural
+(Conjecture~\ref{conj:oddm}); a claim about $C_5$ made in an earlier version, resting on
+a decider we now show unsound for the step it was used for, was withdrawn, and
+Theorem~\ref{thm:c5c7c9} reinstates the conclusion by an independent route
+(Remark~\ref{rem:c5history}).
+
+% ===========================================================================
+\section{Preliminaries and the reduction theorem}\label{sec:reduction}
+% ===========================================================================
+
+\subsection{Reduction to acyclic digraphs}
+
+An arc lying on a directed circuit lies on no dicut: if $(u,v)$ is on a circuit
+then $u$ is reachable from $v$, so any down-set containing $u$ contains $v$, and
+$(u,v)$ is never a descending arc. Contracting each strong component therefore
+preserves the family of dicuts (as arc sets) and hence both $\tau$ and $\nu$; the
+condensation is acyclic. We may thus assume $D$ is a DAG, and dicuts and
+dicircuits are arc-disjoint. All statements below are about the condensation.
+
+\begin{definition}
+A DAG $D$ with $\tau(D)=3$ is \emph{size-$3$-pure} if every inclusion-minimal
+dicut has size exactly $3$.
+\end{definition}
+
+\subsection{Packing as a partial colouring}
+
+A dijoin meets every dicut iff it meets every inclusion-\emph{minimal} dicut.
+Hence a family of three arc-disjoint dijoins is exactly a partial $3$-colouring of
+the arcs---each arc receives at most one of three colours---such that every
+minimal dicut contains all three colours. For a minimal dicut of size exactly $3$
+this forces its three arcs to be \emph{rainbow}: a bijection onto the colour set.
+
+\begin{definition}\label{def:conflict}
+Let $D$ have $\tau(D)=3$. The \emph{minimum-dicut} (equivalently \emph{size-$3$})
+\emph{conflict graph} $G=G(D)$ has vertex set the arcs that occur in some size-$3$
+dicut, with two arcs adjacent iff they co-occur in one. When $\tau=3$ a dicut has size
+$3$ iff it is a minimum dicut, and any size-$3$ dicut is automatically
+inclusion-minimal; each is a triangle of $G$. (We use
+``minimum-dicut conflict graph'' when emphasising the $\tau=3$-wide viewpoint of
+\S\ref{sec:ghs} and ``size-$3$'' when working inside the lattice.)
+\end{definition}
+
+The next observation is the ``partial-colouring'' viewpoint of \cite{GHS2022}
+(their Remark~5.1: disjoint dijoins are a colouring in which every size-$\tau$ dicut
+is colourful), specialised to $\tau=3$ and the size-$3$-pure class, where colourful
+$=$ rainbow.
+
+\begin{theorem}[Reduction Theorem]\label{thm:reduction}
+Let $D$ be a size-$3$-pure DAG. Then three arc-disjoint dijoins exist if and only
+if $G(D)$ is properly $3$-colourable.
+\end{theorem}
+
+\begin{proof}
+$(\Leftarrow)$ Given a proper $3$-colouring of $G$, extend it to a partial
+$3$-colouring of $A(D)$ by leaving every arc outside $V(G)$ uncoloured. Each
+size-$3$ minimal dicut is a triangle of $G$; a proper colouring makes its three
+edges bichromatic, hence its three vertices receive three distinct colours, so the
+dicut is rainbow and in particular colourful. As $D$ is size-$3$-pure, every
+minimal dicut has size $3$, so \emph{every} minimal dicut is colourful; each
+colour class is then a dijoin, and the three classes are disjoint.
+
+$(\Rightarrow)$ Given three disjoint dijoins, colour each arc by the (unique)
+dijoin containing it, if any. Every size-$3$ minimal dicut, being met by all three
+disjoint dijoins in only three arcs, is rainbow; so the two endpoints of every
+edge of $G$ (which lie in a common size-$3$ dicut) receive distinct colours. This
+is a proper $3$-colouring of $G$.
+\end{proof}
+
+\begin{corollary}\label{cor:chi4}
+If the conflict graph $G(D)$ of a DAG $D$ with $\tau(D)=3$ satisfies $\chi(G)\ge
+4$, then $D$ has no three disjoint dijoins, so $\nu(D)<\tau(D)$ and $D$ is a
+counterexample to Conjecture~\ref{conj:woodall}. This direction needs no
+size-$3$-purity: any $3$-dijoin packing restricted to $V(G)$ is a proper
+$3$-colouring, because each size-$3$ minimal dicut has three arcs requiring three
+colours.
+\end{corollary}
+
+Corollary~\ref{cor:chi4} frames the conflict graph as the right object: a
+size-$3$-pure counterexample to Woodall would be a realizable $G$ with $\chi\ge4$. As
+\S\ref{sec:ghs} recalls, no such $G$ exists---$G$ is always $3$-colourable, by
+\cite{GHS2022}---so the question is not whether $\chi\ge4$ can occur (it cannot) but
+the finer structure of these graphs, and in particular whether they are perfect.
+
+\subsection{Why the weighted counterexamples do not transfer}\label{sec:nullarcs}
+
+It is worth recording why $46$ years of weighted counterexamples say nothing about
+$\tau=3$. The unit conjecture is Edmonds--Giles restricted to strictly positive
+capacities. The minimal weighted counterexamples we build on---Schrijver's $D_1$
+\cite{Schrijver1980} and the Cornu\'ejols--Guenin $D_2,D_3$
+\cite{CornuejolsGuenin2002}---have $\tau=2$ and use at least one capacity-zero
+arc (further infinite families are known \cite{CornuejolsLiuRavi2026}, all sharing a
+chordless cycle of length $\ge 6$). One cannot simply delete a null arc to obtain a
+unit counterexample: deleting
+an arc that is not a ``transitive shortcut'' creates \emph{new} dicuts (a set $S$
+that was not a down-set because a null arc entered it may become one), so the
+deletion changes $\tau$ and $\nu$ in an uncontrolled way. Concretely, the null
+arcs in these templates carry the packing obstruction while contributing nothing
+to any cut's cardinality; removing them collapses the very structure that made
+$\nu<\tau$. Combined with the fact that these templates sit at $\tau=2$---where
+the unit conjecture is a theorem---this is why they do not transfer to the unit
+setting, and why a unit counterexample, if one exists, must be a genuinely new object
+at $\tau\ge 3$.
+
+% ===========================================================================
+\section{The Gollin--Heuer--Stavropoulos starting point}\label{sec:ghs}
+% ===========================================================================
+
+Everything the conflict graph ``knows'' about $3$-colourability is settled by
+\cite{GHS2022}, and we begin by saying so. Recall their Theorem~4: in every digraph
+$D$ with a finite dicut, the minimum dicut size $\tau$ equals the maximum number of
+pairwise disjoint $B_{\min}$-dijoins, where a $B_{\min}$-dijoin is an edge set meeting
+every \emph{minimum} dicut and disjoint means edge-disjoint. (Their engine is that the
+class $B_{\min}$ of minimum dicuts is \emph{corner-closed}---closed under the crossing
+meet and join of shores, Lemma~5.3---driving an inductive packing, Theorem~5.2; we
+return to this closure in \S\ref{sec:structure}, where the down-set lattice makes it a
+modular identity.)
+
+\begin{corollary}[$3$-colourability of the conflict graph]\label{cor:ghs3col}
+For every digraph $D$ with $\tau(D)=3$, the minimum-dicut conflict graph $G(D)$ is
+properly $3$-colourable.
+\end{corollary}
+
+\begin{proof}
+By \cite{GHS2022} there are three pairwise edge-disjoint $B_{\min}$-dijoins
+$F_1,F_2,F_3$, each meeting every minimum (size-$3$) dicut. Fix a minimum dicut $C$: it
+has exactly three arcs, and the three disjoint $F_i$ each contain at least one of them,
+so each $F_i$ contains \emph{exactly} one arc of $C$ and every arc of $C$ lies in
+exactly one $F_i$. Hence every vertex of $G$ (an arc in some minimum dicut) lies in a
+unique $F_i$; colour it $i$. Each $C$ is then rainbow, so two arcs sharing a minimum
+dicut---adjacent in $G$---receive distinct colours. This is a proper $3$-colouring.
+\end{proof}
+
+Since a $3$-colourable graph has no subgraph of chromatic number $>3$, and
+$\chi(K_4)=4$, $\chi(W_{2k+1})=4$, and---because $\Cbar_{2k+1}$ has independence
+number $2$, so $\chi(\Cbar_{2k+1})=k+1$---the odd antiholes of length $2k+1\ge 7$
+have $\chi(\Cbar_{2k+1})=k+1\ge 4$ (for $k\ge 3$), Corollary~\ref{cor:ghs3col}
+immediately yields the following, with no purity or acyclicity hypothesis.
+
+\begin{corollary}\label{cor:ghs-cor}
+For every digraph with $\tau=3$, the minimum-dicut conflict graph has clique number
+$\le 3$ and contains no induced $K_4$, no induced odd wheel, and no induced odd
+antihole of length $\ge 7$.
+\end{corollary}
+
+\begin{corollary}[Size-$3$-pure Woodall, via \cite{GHS2022}]\label{cor:ghs-woodall}
+Every size-$3$-pure digraph has three arc-disjoint dijoins; hence Woodall's conjecture
+holds on the size-$3$-pure class.
+\end{corollary}
+
+\begin{proof}
+In the size-$3$-pure class every inclusion-minimal dicut has size $3$, so the minimum
+dicuts \emph{are} the inclusion-minimal dicuts and a $B_{\min}$-dijoin is a dijoin. The
+three disjoint $B_{\min}$-dijoins of \cite{GHS2022} are then three disjoint dijoins,
+giving $\nu=\tau=3$.
+\end{proof}
+
+Corollary~\ref{cor:ghs-woodall} predates the $\rho$-based argument of \cite{ACZ2023}
+(2022 vs.\ 2023); \S\ref{sec:acz} records the latter as a second, independent route to
+the same conclusion, via a divisibility property special to the size-$3$-pure class.
+
+What Corollary~\ref{cor:ghs3col} does \emph{not} give is that $G$ is perfect: it bounds
+$\chi(G)$ and $\omega(G)$ for the graph itself, but perfection asks $\chi=\omega$ on
+every induced subgraph, and an induced subgraph of $G$ need not be a conflict graph. A
+$3$-colourable graph can contain an induced odd hole $C_5$ ($\chi=3>2=\omega$); so
+perfection is a genuinely stronger, and open, statement. It is the subject of
+\S\ref{sec:perfection}, and everything after this section is aimed at it: the lattice
+refinement and Triangle Lemma (\S\S\ref{sec:structure}, \ref{sec:refine}), the profile
+reduction (\S\S\ref{sec:antihole}, \ref{sec:oddholeprofile}), and the census
+(\S\ref{sec:census}).
+
+% ===========================================================================
+\section{Structural theory: modularity of dicuts}\label{sec:structure}
+% ===========================================================================
+
+Fix a DAG $D$. Let $L$ be the family of down-sets of $D$ (sets closed under
+in-neighbours), ordered by inclusion. $L$ is a distributive lattice under
+$\cap,\cup$ (intersections and unions of down-sets are down-sets), with bottom
+$\emptyset$ and top $V$; its join-irreducibles are the principal down-sets
+$D(v)$ (the in-closure of $v$), one per vertex, so $|{\rm join\text{-}irr}(L)|=|V|$.
+
+\subsection{Linearity of the cut function}
+
+\begin{lemma}[Linearity]\label{lem:linear}
+For every down-set $X\in L$,
+\[
+   w(X)\ \eqdef\ |\dcut{X}|\ =\ \sum_{v\in X}\beta_v,
+   \qquad \beta_v=\outdeg(v)-\indeg(v).
+\]
+Consequently $w$ is \emph{modular} on $L$: $w(X)+w(Y)=w(X\cap Y)+w(X\cup Y)$ for
+all $X,Y\in L$. The two trivial elements have $w(\emptyset)=w(V)=0$ (their arc sets
+$\dcut{\emptyset}=\dcut{V}=\emptyset$ are not dicuts); the bound $w(X)\ge\tau$ holds for
+\emph{nontrivial} $X$ only, and we invoke it only there.
+\end{lemma}
+
+\begin{proof}
+Since $X$ is a down-set, no arc enters $X$; for every arc $(u,v)$ we have
+$v\in X\Rightarrow u\in X$, hence
+$\mathbf 1[u\in X,\,v\notin X]=\mathbf 1[u\in X]-\mathbf 1[v\in X]$.
+Summing over arcs,
+\[
+   w(X)=\sum_{(u,v)\in A}\bigl(\mathbf 1[u\in X]-\mathbf 1[v\in X]\bigr)
+       =\sum_{v\in V}\bigl(\outdeg(v)-\indeg(v)\bigr)\mathbf 1[v\in X]
+       =\sum_{v\in X}\beta_v .
+\]
+A set function of the form $X\mapsto\sum_{v\in X}\beta_v$ satisfies
+$w(X)+w(Y)=w(X\cap Y)+w(X\cup Y)$ identically, because
+$\mathbf 1[v\in X]+\mathbf 1[v\in Y]=\mathbf 1[v\in X\cap Y]+\mathbf 1[v\in X\cup
+Y]$ pointwise.
+\end{proof}
+
+Modularity is strictly stronger than the submodularity of cut functions in general
+digraphs; it holds here because, on down-sets, there are \emph{no} arcs running
+between $X\setminus Y$ and $Y\setminus X$ in either direction (such an arc would
+enter $X$ or $Y$). We call this the \emph{Modularity Lemma}; equivalently, as
+multisets of arcs, $\dcut{X}\uplus\dcut{Y}=\dcut{X\cap Y}\uplus\dcut{X\cup Y}$.
+
+We also record a basic fact used to pass from an equality of \emph{cuts} to an
+equality of \emph{down-sets}. Say $D$ is \emph{weakly connected} if no nontrivial
+down-set has empty dicut; equivalently $\tau(D)>0$ (a nontrivial down-set with
+$\dcut{\cdot}=\emptyset$ would be a $\tau=0$ witness, and conversely such a witness is
+a down-set whose complement receives no arc). Every DAG with $\tau=3$ is weakly
+connected.
+
+\begin{lemma}[Injectivity of the cut map]\label{lem:inj}
+If $\tau(D)>0$ then $X\mapsto\dcut{X}$ is injective on \emph{nontrivial} down-sets:
+distinct nontrivial down-sets have distinct dicuts. (The two trivial down-sets are not
+separated, since $\dcut{\emptyset}=\dcut{V}=\emptyset$; all downstream uses apply the
+lemma to nontrivial down-sets.)
+\end{lemma}
+
+\begin{proof}
+It suffices to treat comparable down-sets $X\subsetneq Y$ with $\dcut{X}=\dcut{Y}$;
+the general case reduces to it, since $\dcut{X}=\dcut{Y}$ forces, by the multiset
+identity, $\dcut{X\cap Y}=\dcut{X\cup Y}=\dcut{X}$ (each arc that leaves both $X$ and
+$Y$ leaves both $X\cap Y$ and $X\cup Y$, and an arc leaving neither leaves neither),
+and $X\cap Y\subseteq X\cup Y$ is comparable. So assume $X\subsetneq Y$,
+$\dcut{X}=\dcut{Y}=:C$, and put $Z=Y\setminus X\ne\emptyset$. First, $Z$ is a
+down-set: for $z\in Z$ an in-neighbour $u$ lies in $Y$ (a down-set); if $u\in X$ then
+the arc $(u,z)$ leaves $X$ (as $z\notin X$) but not $Y$ (as $z\in Y$), so
+$(u,z)\in\dcut{X}\setminus\dcut{Y}$, contradicting $\dcut{X}=\dcut{Y}$; hence
+$u\in Y\setminus X=Z$. Second, $\dcut{Z}=\emptyset$: an arc leaving $Z$ has tail in
+$Z\subseteq Y$ and head outside $Z$; the head is not in $X$ (no arc leaves $X$ into
+$Z$, just shown, and no arc enters the down-set $X$ from $Z$), so it lies in
+$V\setminus Y$, making the arc leave $Y$ from a $Z$-tail---an arc of
+$\dcut{Y}\setminus\dcut{X}$, again impossible. Thus $Z$ is a nontrivial down-set with
+empty dicut, contradicting $\tau(D)>0$. Hence $X=Y$.
+\end{proof}
+
+\subsection{Arcs as lattice intervals}
+
+\begin{lemma}[Interval representation]\label{lem:interval}
+For an arc $e=(u,v)$, the set of down-sets whose dicut contains $e$ is the lattice
+interval
+\[
+   I_e=\{X\in L: u\in X,\ v\notin X\}=[\,D(u),\ V\setminus U(v)\,],
+\]
+where $D(u)$ is the in-closure of $u$ (smallest down-set containing $u$) and
+$U(v)$ the out-closure of $v$; $I_e$ is order-convex in $L$. Hence
+$w(X)=\sum_{e}\mathbf 1[X\in I_e]$ is a sum of interval indicators.
+\end{lemma}
+
+\begin{proof}
+$e\in\dcut{X}$ iff $u\in X$ and $v\notin X$. The down-sets containing $u$ are
+exactly those $\supseteq D(u)$; the down-sets excluding $v$ are exactly those
+$\subseteq V\setminus U(v)$ (if $X$ excludes $v$ it excludes all of $U(v)$, else
+some arc would enter $X$). The interval is order-convex by definition.
+\end{proof}
+
+Call a down-set $X$ \emph{tight} if $w(X)=\tau=3$; the tight down-sets index the
+size-$3$ dicuts, and each tight set gives a triangle of the conflict graph. The
+conflict graph is the intersection graph of the sets $J_e=I_e\cap\{\text{tight
+down-sets}\}$ over the ground set of tight down-sets.
+
+\subsection{Crossing and closure}
+
+\begin{lemma}[Consecutive-Cross Lemma]\label{lem:cross}
+If two distinct tight dicuts $\dcut{A}$ and $\dcut{B}$ share an arc $e=(u,v)$, then
+$A$ and $B$ cross nontrivially: $A\cap B\ne\emptyset$ and $A\cup B\ne V$.
+\end{lemma}
+
+\begin{proof}
+$e\in\dcut{A}$ gives $u\in A,\ v\notin A$; $e\in\dcut{B}$ gives $u\in B,\ v\notin
+B$. Thus $u\in A\cap B$ (nonempty) and $v\notin A\cup B$ (proper).
+\end{proof}
+
+\begin{corollary}[Closure Corollary]\label{cor:closure}
+If $\dcut{A},\dcut{B}$ are tight (size $3$) and share an arc, then $A\cap B$ and
+$A\cup B$ are nontrivial down-sets and both $\dcut{A\cap B},\dcut{A\cup B}$ are
+tight. Thus the size-$3$ dicut family is closed under crossing meet and join.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:cross} the meet and join are nontrivial. By modularity
+(Lemma~\ref{lem:linear}), $w(A\cap B)+w(A\cup B)=w(A)+w(B)=6$; each term is
+$\ge\tau=3$, so both equal $3$.
+\end{proof}
+
+Corollary~\ref{cor:closure} is the realizability skeleton, but note that the closure is
+\emph{conditional}: it applies only to \emph{crossing} pairs (those sharing an arc, so
+that Lemma~\ref{lem:cross} makes the meet and join nontrivial). Two tight down-sets that
+share no arc may have a trivial meet or join, or a meet/join whose cut exceeds $3$; the
+tight down-sets are therefore \emph{not} a sublattice of $L$ in general. This is exactly
+the corner-closure of \cite{GHS2022} for the minimum-dicut class, here refined by the
+modular identity $w(A)+w(B)=w(A\cap B)+w(A\cup B)$. Two consequences of the modular
+decomposition are used repeatedly.
+
+\begin{lemma}[Two-arc collapse]\label{lem:collapse}
+If tight $\dcut{A},\dcut{B}$ share exactly two arcs $x,y$, then $\dcut{A\cap
+B}=\dcut{A}$ or $\dcut{B}$; equivalently $A,B$ are comparable in cut order.
+\end{lemma}
+
+\begin{proof}
+By Corollary~\ref{cor:closure} the meet-cut $\dcut{A\cap B}$ has size $3$. As a
+multiset identity, $\dcut{A}\uplus\dcut{B}=\dcut{A\cap B}\uplus\dcut{A\cup B}$; the
+left side contains $x,y$ with multiplicity $2$, so both $x,y$ lie in the two
+size-$3$ cuts on the right. The meet-cut therefore contains $x,y$ plus exactly one
+further arc, which must be the remaining arc of $\dcut{A}$ or of $\dcut{B}$; either
+way $\dcut{A\cap B}\in\{\dcut{A},\dcut{B}\}$. Since $A\cap B\subseteq A$ and
+$A\cap B\subseteq B$ are comparable containments and $\tau(D)=3>0$, injectivity
+(Lemma~\ref{lem:inj}) upgrades the cut equality to a set equality: $A\cap B=A$
+(so $A\subseteq B$) or $A\cap B=B$ (so $B\subseteq A$). Hence $A,B$ are comparable.
+\end{proof}
+
+\begin{lemma}[One-arc split]\label{lem:split}
+If tight $\dcut{A},\dcut{B}$ share exactly one arc $e$, then $\dcut{A\cap
+B},\dcut{A\cup B}$ both contain $e$ and repartition the other four arcs of
+$\dcut{A}\cup\dcut{B}$ into two $e$-pairs. The possible outcomes are: \emph{(i)}
+the two original cuts (so $A,B$ comparable); or \emph{(ii)} two \emph{new} tight
+cuts, each pairing $e$ with one arc from each original cut (``mixing'').
+\end{lemma}
+
+\begin{proof}
+Both meet- and join-cut are tight (Corollary~\ref{cor:closure}) and, by the
+multiset identity, each contains $e$ (which occurs with multiplicity $2$ on the
+left). The remaining four arcs are partitioned into the two size-$3$ cuts; the two
+$e$-pairs are either the original pairing or a mixed one, giving (i) or (ii).
+\end{proof}
+
+% ===========================================================================
+\section{A second route to the size-\texorpdfstring{$3$}{3}-pure case:
+\texorpdfstring{$\rho=0$}{rho=0}}\label{sec:acz}
+% ===========================================================================
+
+Corollary~\ref{cor:ghs-woodall} already settles Woodall's conjecture on the
+size-$3$-pure class, via \cite{GHS2022}. We record here a second, independent proof
+through the parameter $\rho$ of Abdi, Cornu\'ejols and Zlatin \cite{ACZ2023}: in the
+size-$3$-pure class $\rho(3,D)=0$, so their Theorem~3.11 applies. The mechanism is a
+divisibility fact special to this class; we include it because it is short and gives a
+different reason for the same conclusion.
+
+\begin{lemma}[Nested split]\label{lem:nested}
+Let $Y\subsetneq X$ be down-sets with $\dcut{Y}\subseteq\dcut{X}$. Then $X\setminus
+Y$ is a down-set, there are no arcs between $Y$ and $X\setminus Y$ in either
+direction, and $\dcut{X}=\dcut{Y}\ \sqcup\ \dcut{X\setminus Y}$ (a disjoint union).
+In particular $w(X)=w(Y)+w(X\setminus Y)$.
+\end{lemma}
+
+\begin{proof}
+No arc runs from $Y$ to $X\setminus Y$: such an arc would leave $Y$ (head outside
+$Y$) but not $X$ (head in $X$), contradicting $\dcut{Y}\subseteq\dcut{X}$. No arc
+runs from $X\setminus Y$ to $Y$: its head would lie in the down-set $Y$, forcing its
+tail into $Y$. Hence $X\setminus Y$ is closed under in-neighbours (an in-neighbour of
+$z\in X\setminus Y$ lies in $X$, and not in $Y$ by the first point), i.e.\ a
+down-set. An arc leaving $X$ leaves exactly one of $Y,X\setminus Y$ (its tail lies in
+one of them and its head outside $X$), and conversely; so $\dcut{X}$ is the disjoint
+union $\dcut{Y}\sqcup\dcut{X\setminus Y}$.
+\end{proof}
+
+\begin{proposition}[Divisibility of dicuts]\label{prop:decomp}
+In a size-$3$-pure DAG every dicut has size $\equiv 0\pmod 3$.
+\end{proposition}
+
+\begin{proof}
+Suppose not, and choose a down-set $X$ with $w(X)\not\equiv 0\pmod 3$ and $w(X)$
+minimum. Since $\tau=3$ we have $w(X)\ge 3$, and $w(X)=3$ would give
+$w(X)\equiv0$; so $w(X)\ge 4$, whence $\dcut{X}$ is not inclusion-minimal (minimal
+dicuts have size $3$). Thus $\dcut{X}$ properly contains a minimal dicut
+$\dcut{Y}\subsetneq\dcut{X}$ with $|\dcut{Y}|=3$. We derive a contradiction in three
+cases.
+
+\emph{Case $Y\subsetneq X$.} By the Nested Split (Lemma~\ref{lem:nested}),
+$w(X\setminus Y)=w(X)-3\not\equiv 0\pmod 3$ and $X\setminus Y$ is a down-set with
+$w(X\setminus Y)<w(X)$, contradicting the minimality of $X$.
+
+\emph{Case $X\subsetneq Y$.} Pass to the reverse digraph $D^{\mathrm{rev}}$. The map
+$W\mapsto V\setminus W$ is a bijection from down-sets of $D$ to down-sets of
+$D^{\mathrm{rev}}$ that preserves dicut sizes, size-$3$-purity, and $\tau$, and turns
+$\subseteq$ into $\supseteq$; under it the present case becomes
+$V\setminus Y\subsetneq V\setminus X$ with $\delta^+_{D^{\mathrm{rev}}}(V\setminus
+Y)\subseteq\delta^+_{D^{\mathrm{rev}}}(V\setminus X)$. As $V\setminus X$ realizes the same
+offending size $w(X)$ and the minimum offending size is common to $D$ and
+$D^{\mathrm{rev}}$, this is the previous case in $D^{\mathrm{rev}}$, again a
+contradiction.
+
+\emph{Case $X,Y$ incomparable.} Every arc of $\dcut{Y}$ leaves both $X$ and $Y$, so
+lies in both $\dcut{X\cap Y}$ and $\dcut{X\cup Y}$; every arc of
+$\dcut{X}\setminus\dcut{Y}$ leaves $X$ but not $Y$, hence leaves exactly one of $X\cap
+Y,\ X\cup Y$. Writing $s$ for the number of the latter arcs that leave $X\cap Y$,
+$w(X\cap Y)=3+s$ and $w(X\cup Y)=w(X)-s$, with $0\le s\le w(X)-3$; both $X\cap Y$ and
+$X\cup Y$ are nontrivial (they contain the tails, resp.\ exclude the heads, of the
+arcs of $\dcut{Y}$). If $s=0$ then $\dcut{X\cup Y}=\dcut{X}$, and injectivity
+(Lemma~\ref{lem:inj}) forces $X\cup Y=X$, i.e.\ $Y\subseteq X$, contrary to
+incomparability; if $s=w(X)-3$ then likewise $\dcut{X\cap Y}=\dcut{X}$ forces
+$X\cap Y=X$, i.e.\ $X\subseteq Y$. So $0<s<w(X)-3$, and both $w(X\cap Y),w(X\cup Y)$
+lie strictly below $w(X)$. By minimality both are $\equiv0\pmod3$, so by modularity
+$w(X)+3=w(X\cap Y)+w(X\cup Y)\equiv 0$, giving $w(X)\equiv0\pmod3$---a contradiction.
+
+In every case we reach a contradiction, so no offending down-set exists. (The stronger
+statement that every dicut is a \emph{disjoint union} of size-$3$ minimal dicuts holds
+empirically over the whole $n\le7$ census, Observation~\ref{obs:acz}, but we do not use
+it and do not prove it here.)
+\end{proof}
+
+Applying the linearity of $w$ (Lemma~\ref{lem:linear}) along a maximal chain of
+down-sets now pins every vertex imbalance.
+
+\begin{corollary}[Vanishing of $\rho$]\label{cor:rho0}
+In a size-$3$-pure DAG, $\beta_v=\outdeg(v)-\indeg(v)\equiv 0\pmod 3$ for every
+vertex $v$, and hence $\rho(3,D)=0$.
+\end{corollary}
+
+\begin{proof}
+Order $V=\{v_1,\dots,v_n\}$ topologically, so each prefix $X_k=\{v_1,\dots,v_k\}$ is a
+down-set. By Proposition~\ref{prop:decomp}, $w(X_k)\equiv0\pmod3$ for every $k$ (with
+$w(X_0)=w(X_n)=0$), and by linearity
+$\beta_{v_k}=w(X_k)-w(X_{k-1})\equiv0\pmod3$. Thus each $m_v:=\beta_v\bmod 3=0$, so
+$\rho(3,D)=\tfrac13\sum_v m_v=0$.
+\end{proof}
+
+\begin{corollary}[Size-$3$-pure Woodall, second proof]\label{cor:acz}
+Every size-$3$-pure DAG has three pairwise arc-disjoint dijoins (re-proving
+Corollary~\ref{cor:ghs-woodall} by a different route).
+\end{corollary}
+
+\begin{proof}
+Let $D$ be size-$3$-pure. Every dicut has size $\ge\tau=3$, and $\tau=3\ge2$, and
+$\rho(3,D)=0\le 1$ by Corollary~\ref{cor:rho0}. Hence the hypotheses of the
+Abdi--Cornu\'ejols--Zlatin Theorem~3.11 \cite{ACZ2023} are met, and $D$ has an
+equitable (unweighted) packing of $\tau=3$ dijoins---three pairwise arc-disjoint
+dijoins.
+\end{proof}
+
+\begin{observation}[Empirical confirmation]\label{obs:acz}
+Over all $791$ size-$3$-pure DAGs on $n\le 7$ vertices ($1,6,56,728$ for
+$n=4,5,6,7$), every dicut is a disjoint union of size-$3$ minimal dicuts, every
+vertex imbalance is $\equiv0\pmod3$, and $\rho(3,D)=0$
+(\texttt{scratch\_acz\_fast.py}); and, consistently with
+Corollary~\ref{cor:acz}, the packer finds three arc-disjoint dijoins in every one of
+them, part of the wider census of Observation~\ref{obs:census}.
+\end{observation}
+
+\begin{remark}\label{rem:acz-scope}
+Corollaries~\ref{cor:ghs-woodall} and~\ref{cor:acz} settle Woodall for the
+size-$3$-pure class but say nothing about digraphs with $\tau=3$ that are \emph{not}
+size-$3$-pure (where inclusion-minimal dicuts of size $>3$ coexist with size-$3$
+ones): there a $B_{\min}$-dijoin need not be a dijoin, $\rho(3,D)$ need not vanish, and
+Woodall at $\tau=3$ remains open---precisely on the layer $\rho(3,D)\ge4$
+(\S\ref{sec:general}). Neither does the size-$3$-pure case imply the conflict
+graph is \emph{perfect}: it concerns the packing, and $3$-colourability of $G$
+(Corollary~\ref{cor:ghs3col}) constrains $G$ itself, whereas perfection is a statement
+about all induced subgraphs of $G$. The perfection question of
+\S\ref{sec:perfection} is what we claim as new, together with the machinery aimed at
+it.
+\end{remark}
+
+% ===========================================================================
+\section{Lattice proofs and the Triangle Lemma}\label{sec:refine}
+% ===========================================================================
+
+The clique bound $\omega\le3$, the absence of $K_4$, and the absence of the odd wheel
+and long odd antihole all follow from Corollary~\ref{cor:ghs3col}
+($3$-colourability). This section gives two things that go beyond a citation. First,
+self-contained lattice proofs of the $K_4$ and odd-wheel obstructions and the clique
+bound, using only the linearity of $w$ (Lemma~\ref{lem:linear}) and a contiguity count
+on chains---an independent derivation that does not invoke the balanced-hypergraph
+machinery of \cite{GHS2022}, and that exposes the mechanism (chain contiguity) rather
+than only the conclusion. Second, and not a consequence of $3$-colourability, the
+\emph{Triangle Lemma}: every conflict triangle is realized by a \emph{single} minimum
+dicut. The Triangle Lemma is what later lets a putative odd hole be handled through
+per-triangle cuts (\S\ref{sec:oddholeprofile}).
+
+\subsection{The $K_4$ pattern}
+
+The sharpest $\chi\ge 4$ witness is a $K_4$: four arcs $a,b,c,d$ whose four
+$3$-subsets are all size-$3$ dicuts. Such a pattern forbids three disjoint
+dijoins (rainbow on $\{a,b,c\}$ and $\{a,b,d\}$ forces $c,d$ the same colour,
+killing rainbow on $\{a,c,d\}$). The four triples are trivially realizable as an
+in-star (four arcs into a common head)---but there $\tau=1$, the triples are
+non-minimal, and Woodall's conjecture holds. The question is realizing them at
+$\tau=3$.
+
+\begin{theorem}\label{thm:k4}
+The $K_4$ pattern is unrealizable at $\tau=3$: no DAG with $\tau=3$ has four arcs
+whose four $3$-subsets are all (size-$3$) dicuts.
+\end{theorem}
+
+\begin{proof}
+Suppose down-sets $S_a,S_b,S_c,S_d$ satisfy $\dcut{S_w}=\{a,b,c,d\}\setminus\{w\}$.
+Any two of the four cuts share exactly two arcs. By Lemma~\ref{lem:collapse}, every
+pair $S_i,S_j$ is comparable in cut order. Pairwise comparability of four distinct
+tight cuts yields a chain $S_1\subset S_2\subset S_3\subset S_4$ (in cut order).
+
+Along a chain, arc membership is monotone: $e\in\dcut{S_i}$ iff $\tail(e)\in S_i$
+(monotone increasing along the chain) and $\head(e)\notin S_i$ (monotone
+decreasing), so each arc belongs to the dicuts of a \emph{contiguous} run of the
+chain. In the $K_4$ pattern each arc is \emph{absent} from exactly one of the four
+triples, i.e.\ present in exactly three of the four; for a length-$4$ chain,
+contiguity of the present-set (three of four consecutive positions) forces the one
+absent position to be an \emph{endpoint} of the chain. There are only two endpoints
+but four arcs, each with a distinct absent triple---impossible.
+\end{proof}
+
+\subsection{The hub-centred odd wheel}
+
+The odd wheel $W_m$ ($m$ odd)---a hub adjacent to an induced $m$-cycle---is the
+$\chi=4$ obstruction that is not a $K_4$. Its natural realization is
+\emph{hub-centred}: a hub arc $H$ and rim arcs $r_0,\dots,r_{m-1}$ (indices mod
+$m$), with every ``pie slice'' $\{H,r_i,r_{i+1}\}$ a size-$3$ dicut and no ``hub
+chord'' $\{H,r_i,r_j\}$ for non-consecutive $i,j$.
+
+\begin{theorem}\label{thm:hubwheel}
+For every odd $m\ge 3$, the hub-centred odd wheel is unrealizable at $\tau=3$.
+\end{theorem}
+
+\begin{proof}
+Let $T_i$ be a down-set with $\dcut{T_i}=C_i\eqdef\{H,r_i,r_{i+1}\}$. Every $C_i$
+contains $H$, so all $T_i$ contain $\tail(H)$ (meets nonempty) and exclude
+$\head(H)$ (joins proper). Consider two slices $T_a,T_b$; their cuts share $H$ and
+possibly one rim arc.
+
+If they share exactly two arcs, Lemma~\ref{lem:collapse} makes them comparable. If
+they share exactly $H$, then their rim pairs $\{r_a,r_{a+1}\}$ and $\{r_b,r_{b+1}\}$
+are disjoint, and Lemma~\ref{lem:split} gives two outcomes: the two originals
+(comparable), or a \emph{mixed} pair. In the mixed case the two new cuts are
+$\{H,r_a,r_b\},\{H,r_{a+1},r_{b+1}\}$ or else
+$\{H,r_a,r_{b+1}\},\{H,r_{a+1},r_b\}$, i.e.\ $H$ paired with one of the two
+cross-pairings of the four rim arcs. We claim at least one cut of whichever pairing
+occurs is a \emph{hub chord} $\{H,r_i,r_j\}$ with $i,j$ non-consecutive, which is
+excluded by hypothesis---so the mixed case cannot occur. Indeed, suppose to the
+contrary that both pairs of the realized pairing are consecutive (rim-cycle edges).
+For the pairing $\{r_a,r_b\},\{r_{a+1},r_{b+1}\}$ this needs $|a-b|\equiv1$ and
+$|a-b|\equiv1\pmod m$, forcing $b\in\{a-1,a+1\}$ and hence
+$\{r_a,r_{a+1}\}\cap\{r_b,r_{b+1}\}\ne\emptyset$, contradicting disjointness. For the
+pairing $\{r_a,r_{b+1}\},\{r_{a+1},r_b\}$ it needs $a-b\equiv 2$ and $a-b\equiv-2$
+simultaneously, i.e.\ $4\equiv0\pmod m$, impossible for odd $m\ge3$. Either way one
+cut is a forbidden hub chord. Hence every pair $T_a,T_b$ is comparable, and the $T_i$
+form a chain.
+
+Along the chain each arc's cut-membership is contiguous. Rim arc $r_i$ lies in
+exactly $C_{i-1},C_i$, i.e.\ in the cuts of exactly $T_{i-1},T_i$; contiguity
+forces $T_{i-1},T_i$ to be \emph{adjacent} in the chain order, for every $i$
+cyclically. But a linear order in which every cyclically-consecutive pair is
+adjacent is impossible for $m\ge 3$: the wrap-around pair $T_{m-1},T_0$ would have
+to be adjacent while sitting at opposite ends of the chain.
+\end{proof}
+
+Theorems~\ref{thm:k4} and~\ref{thm:hubwheel} eliminate the two natural
+$4$-chromatic witnesses at every size. What they do \emph{not} cover is an induced
+odd wheel or odd hole whose rim edges are realized by dicuts \emph{not} through the
+hub, i.e.\ using auxiliary third arcs; that residual is the subject of
+\S\ref{sec:perfection}.
+
+\subsection{The Triangle Lemma}
+
+The next theorem is the structural heart of the clique bound: every triangle of
+the conflict graph, a priori only three pairwise-conflicting arcs realized by up
+to three \emph{different} dicuts, is in fact realized by a \emph{single} dicut. It
+is proved by an explicit median (majority) construction, and it uses linearity in
+an essential way.
+
+\begin{theorem}[Triangle Lemma]\label{thm:triangle}
+Let $D$ be a DAG with $\tau=3$. If three arcs $a,b,c$ pairwise conflict---each pair
+lying in a common tight cut---then $\{a,b,c\}$ is itself a tight cut $\dcut{m}$ for
+some down-set $m$.
+\end{theorem}
+
+\begin{proof}
+Choose tight down-sets with $a,b\in\dcut{A}$; $a,c\in\dcut{B}$; $b,c\in\dcut{K}$.
+Set
+\[
+   m\ \eqdef\ (A\cap B)\cup(B\cap K)\cup(A\cap K)\ =\ (A\cup B)\cap(B\cup
+   K)\cap(A\cup K),
+\]
+the median of $A,B,K$ in $L$ (the two forms agree by distributivity); $m$ is a
+down-set.
+
+\emph{Step 1: $\{a,b,c\}\subseteq\dcut{m}$.} Arc $a$ lies in cuts $\dcut{A}$ and
+$\dcut{B}$, so by Lemma~\ref{lem:interval} $A,B\in I_a=[l_a,r_a]$, i.e.\ $l_a\subseteq
+A,B\subseteq r_a$. Then $m\supseteq A\cap B\supseteq l_a$ and $m\subseteq A\cup
+B\subseteq r_a$, so $m\in I_a$ and $a\in\dcut{m}$. Symmetrically $b\in\dcut{m}$ (via
+$A,K$) and $c\in\dcut{m}$ (via $B,K$). In particular $m$ is nontrivial.
+
+\emph{Step 2: pairwise meets and joins are tight.} $A,B$ share $a$, so by
+Corollary~\ref{cor:closure} $w(A\cap B)=w(A\cup B)=3$; likewise for $(B,K)$ sharing
+$c$ and $(A,K)$ sharing $b$. Thus $w(A\cap B)=w(B\cap K)=w(A\cap K)=3$.
+
+\emph{Step 3: the median identity.} For bits,
+$\mathrm{majority}(x,y,z)=xy+yz+xz-2xyz$, and
+$\mathbf 1[v\in m]=\mathrm{majority}(\mathbf 1[v\in A],\mathbf 1[v\in B],\mathbf
+1[v\in K])$. Linearity of $w$ (Lemma~\ref{lem:linear}) applied termwise gives
+\[
+   w(m)=w(A\cap B)+w(B\cap K)+w(A\cap K)-2\,w(A\cap B\cap K)=9-2\,w(A\cap B\cap K),
+\]
+and, using the dual (join) form of the median,
+$w(m)=9-2\,w(A\cup B\cup K)$. Hence $w(A\cap B\cap K)=w(A\cup B\cup K)=:t$.
+
+\emph{Step 4: $t=3$.} Suppose $t=0$. Then $A\cap B\cap K=\emptyset$ and $A\cup
+B\cup K=V$. But $a$ lies in $\dcut{A}$ and $\dcut{B}$, so $\head(a)\notin A\cup B$;
+with $A\cup B\cup K=V$ this forces $\head(a)\in K$. As $K$ is a down-set and
+$\tail(a)$ is an in-neighbour of $\head(a)\in K$, we get $\tail(a)\in K$; and
+$\tail(a)\in A\cap B$ (Step 1 setup), so $\tail(a)\in A\cap B\cap K$, contradicting
+$A\cap B\cap K=\emptyset$. Hence $t\ne 0$, so $t\ge\tau=3$ (a nontrivial down-set).
+Then $w(m)=9-2t\le 3$, while Step 1 gives $w(m)\ge\tau=3$; therefore $w(m)=3$ and
+$t=3$.
+
+\emph{Step 5: conclusion.} $w(m)=3$ and $\{a,b,c\}\subseteq\dcut{m}$ force
+$\dcut{m}=\{a,b,c\}$.
+\end{proof}
+
+\subsection{The clique bound and its corollaries}
+
+\begin{theorem}\label{thm:omega}
+The size-$3$ conflict graph of any DAG with $\tau=3$ has clique number
+$\omega\le 3$.
+\end{theorem}
+
+\begin{proof}
+If four arcs $a,b,c,d$ pairwise conflicted, then by the Triangle
+Lemma~\ref{thm:triangle} each of the four triples $\{a,b,c\},\{a,b,d\},\{a,c,d\},
+\{b,c,d\}$ is a size-$3$ dicut---exactly the $K_4$ pattern, which is unrealizable at
+$\tau=3$ by Theorem~\ref{thm:k4}.
+\end{proof}
+
+\begin{corollary}\label{cor:antihole}
+The size-$3$ conflict graph of any DAG with $\tau=3$ contains no induced $K_4$ and
+no induced odd antihole $\Cbar_{2k+1}$ with $k\ge 4$ (which have $\omega=k\ge 4$).
+The odd antiholes the clique bound leaves open are $\Cbar_5\cong C_5$ (an odd hole,
+$\omega=2$, deferred to \S\ref{sec:oddholeprofile}) and $\Cbar_7$ ($\omega=3$), the
+latter excluded in \S\ref{sec:antihole} (Theorem~\ref{thm:c7}).
+\end{corollary}
+
+Corollary~\ref{cor:antihole} narrows the length-$\ge7$ antihole side to the single
+graph $\Cbar_7$, which \S\ref{sec:antihole} then rules out for all $N$; combined with
+the perfection census of \S\ref{sec:perfection}, the only obstruction to perfection
+that survives all the proven theorems is the induced odd hole (and
+\S\ref{sec:oddholeprofile} then removes the lengths $5$ and $7$). We also
+record a lemma pinning the incidence structure inside a hole, used both for
+$\Cbar_7$ (\S\ref{sec:profile}) and to scope the odd-hole residual.
+
+\begin{lemma}[Arc-Separation Lemma]\label{lem:sep}
+Let $e_0,\dots,e_{m-1}$ be the arcs of an induced hole in $G(D)$, with tight
+down-sets $T_j$ realizing $\dcut{T_j}=\{e_j,e_{j+1},g_j\}$ (indices mod $m$).
+Then $T_j$ separates hole-arc $e_i$ (i.e.\ $e_i\in\dcut{T_j}$) if and only if
+$i\in\{j,j+1\}$; here $g_j$ is a non-hole ``auxiliary'' arc, since a third
+hole-arc in $\dcut{T_j}$ would be adjacent to both $e_j,e_{j+1}$, contradicting
+inducedness.
+\end{lemma}
+
+\begin{proof}
+By Definition~\ref{def:conflict} and inducedness, $\dcut{T_j}$ contains exactly the
+two hole-arcs $e_j,e_{j+1}$ that are mutually adjacent through $T_j$, plus a third
+arc $g_j$ that is not a hole-arc (a hole-arc $g_j=e_\ell$ would make $e_\ell$
+adjacent to both $e_j$ and $e_{j+1}$, impossible in an induced hole unless $\ell\in
+\{j,j+1\}$). For $i\notin\{j,j+1\}$, $e_i\notin\dcut{T_j}$, and since $T_j$ is a
+down-set this means $\tail(e_i)\in T_j\Leftrightarrow\head(e_i)\in T_j$: $T_j$ does
+not split $e_i$.
+\end{proof}
+
+% ===========================================================================
+\section{A self-contained antihole exclusion (the profile template)}\label{sec:antihole}
+% ===========================================================================
+
+The conclusion of this section---no $\tau=3$ conflict graph has an induced
+$\Cbar_7$---is subsumed by Corollary~\ref{cor:ghs-cor} ($3$-colourability rules out
+$\Cbar_7$, which has $\chi=4$). We include it for two reasons. It is a
+\emph{self-contained} proof of the antihole bound that avoids the balanced-hypergraph
+machinery of \cite{GHS2022}, resting only on the lattice structure of
+\S\ref{sec:structure}; and its \emph{method}---a profile reduction to a fixed finite
+digraph---is exactly what \S\ref{sec:oddholeprofile} adapts to odd holes, where the
+question is genuinely open and \cite{GHS2022} gives nothing. A reader interested only in
+the perfection question may treat this section as the worked template for
+\S\ref{sec:oddholeprofile}. The argument is \emph{computer-assisted}: a hand-proved
+reduction collapses the size-independent question to a finite one, settled by an
+exhaustive verification (cross-checked by an independent solver); we are explicit about
+this division of labour and about why the finite part resists a closed form
+(Remark~\ref{rem:nocert}).
+
+\subsection{The profile model for $\Cbar_7$}\label{sec:profile}
+
+We first record the relevant combinatorics of the fixed graph $\Cbar_7$, a finite
+check. $\Cbar_7$ (vertices $0,\dots,6$, adjacent iff difference mod $7$ lies in
+$\{2,3,4,5\}$) has exactly seven triangles,
+\[
+   (024)\ (025)\ (035)\ (135)\ (136)\ (146)\ (246),
+\]
+listed here in an order in which \emph{consecutive} triangles (cyclically) share
+exactly two vertices---e.g.\ $(024)\cap(025)=\{0,2\}$ and, wrapping around,
+$(246)\cap(024)=\{2,4\}$; under the relation ``share an edge'' the seven triangles
+thus form a single $7$-cycle, and one checks directly that each vertex of $\Cbar_7$
+lies in exactly three \emph{consecutive} triangles of this cycle (for instance vertex
+$0$ in positions $\{0,1,2\}$ and vertex $2$ in the wrap-around run $\{6,0,1\}$). Index the triangles by
+$j\in\Z_7$ in the cyclic order above, and label each vertex of $\Cbar_7$ (a
+prospective hole-arc) by the set of triangle-indices containing it; this set is a
+cyclic run of three consecutive indices, i.e.\ a \emph{window}
+$W_s=\{s,s+1,s+2\}$, and the labelling $s\mapsto$ (its window) is a bijection from
+the seven hole-arcs to the seven windows of $\Z_7$. Concretely, hole-arc $s$ lies in
+triangle $j$ iff $j\in W_s$, and triangle $j$ consists of the three hole-arcs
+$\{s:j\in W_s\}=\{j,\,j-1,\,j-2\}$.
+
+Now suppose a $\tau=3$ DAG $D$ has an induced $\Cbar_7$ in its conflict graph, with
+hole-arcs labelled $0,\dots,6$ by the bijection above. By the Triangle
+Lemma~\ref{thm:triangle} each of the seven triangles is realized by a single tight
+cut; write $\dcut{S_j}$ for the tight cut realizing triangle $j$, so
+$\dcut{S_j}=\{\text{hole-arc }s:j\in W_s\}$ (three arcs), and the seven cuts are
+distinct because their arc-sets---the seven distinct triangles---are distinct.
+Assign each vertex $v$ its \emph{profile} $\pi(v)=\{j\in\Z_7:v\in S_j\}$. Each $S_j$
+is a down-set, so along every arc $(u,w)$ we have $w\in S_j\Rightarrow u\in S_j$,
+whence $\pi(w)\subseteq\pi(u)$; and $j$ lies in the \emph{cross-vector}
+$\pi(u)\setminus\pi(w)$ iff $(u,w)\in\dcut{S_j}$. For a hole-arc $s$ this says
+$s\in\dcut{S_j}\Leftrightarrow j\in W_s$, so its cross-vector is exactly $W_s$. Every
+other arc lies in \emph{no} $\dcut{S_j}$---the seven cuts contain only the seven
+hole-arcs---so its cross-vector is empty, i.e.\ $\pi(u)=\pi(w)$; call it
+\emph{auxiliary}. Thus $D$ yields a \emph{profile realization}: a DAG (parallel arcs
+permitted; the reduction and Theorem~\ref{thm:c7} need no simplicity, unlike the
+census and the \texttt{c7\_exact} encoder)
+carrying profiles $\pi(v)\subseteq\Z_7$, non-increasing along arcs, in which each
+window $W_s$ is the cross-vector of exactly one arc (running $P_s\to Q_s$ with
+$W_s\subseteq P_s$ and $Q_s=P_s\setminus W_s$), every other arc preserves the
+profile, and each $S_j=\{v:j\in\pi(v)\}$ is nontrivial (it realizes a nonempty
+dicut). This is the completeness direction we need, proved above; the
+sound-and-complete encoder \texttt{c7\_exact.py} of \S\ref{sec:methods} formalises
+the full equivalence and is validated by its controls. The remaining content---the
+whole difficulty---is $\tau(D)=3$.
+
+\subsection{Reduction to a finite profile digraph}\label{sec:reductionH}
+
+The observation the earlier degree-balance route missed is that auxiliary arcs are
+invisible to \emph{profile-defined} cuts. Call a family $\mathcal U\subseteq
+2^{\Z_7}$ of profiles \emph{up-closed} if $P\in\mathcal U$ and $P\subseteq P'$ imply
+$P'\in\mathcal U$. For up-closed $\mathcal U$, the set
+$X_{\mathcal U}=\{v:\pi(v)\in\mathcal U\}$ is a down-set of $D$ (if the head of an
+arc has profile in $\mathcal U$, so does the tail, which has a larger profile), and
+an auxiliary arc---equal endpoint profiles---is either wholly inside or wholly
+outside $X_{\mathcal U}$, so it never leaves it. Only the seven hole-arcs can, and
+each has a fixed profile-pair $(P_s,Q_s)$. The cut of every profile-defined
+down-set is thus governed by a finite, $N$-free object.
+
+\begin{definition}\label{def:H}
+Given a profile realization, let $R=\{P_s:s\in\Z_7\}\cup\{Q_s:s\in\Z_7\}\subseteq
+2^{\Z_7}$ be the profiles at the ends of the seven hole-arcs, and let $H$ be the
+digraph on vertex set $R$ with the seven arcs $P_s\to Q_s$. Since
+$|Q_s|=|P_s|-3<|P_s|$, $H$ is acyclic with at most $14$ vertices and exactly $7$
+arcs; it depends only on the seven tail profiles $P_s\supseteq W_s$---a finite
+datum, independent of $N$. A down-set of $H$ is a set $B\subseteq R$ with
+$Q_s\in B\Rightarrow P_s\in B$ for all $s$; its cut is
+$|\dcut{B}_H|=\#\{s:P_s\in B,\ Q_s\notin B\}$.
+\end{definition}
+
+\begin{lemma}[Reduction Lemma]\label{lem:reduction}
+For any DAG $D$ realizing the $\Cbar_7$ profile structure, on any number of
+vertices, $\tau(D)\le\tau(H)$, where $\tau(H)$ is the minimum cut over nontrivial
+down-sets of $H$.
+\end{lemma}
+
+\begin{proof}
+Let $B$ be a nontrivial down-set of $H$ attaining $\tau(H)$, and put
+$X=\{v\in V(D):\pi(v)\in B\}$.
+
+\emph{$X$ is a down-set of $D$.} Suppose an arc $(u,w)$ enters $X$: $\pi(w)\in B$,
+$\pi(u)\notin B$. If it is auxiliary then $\pi(u)=\pi(w)\in B$, contradiction. If it
+is hole-arc $t$ then $\pi(u)=P_t$, $\pi(w)=Q_t$, so $Q_t\in B$ and $P_t\notin B$,
+i.e.\ the arc $P_t\to Q_t$ enters $B$ in $H$---contradicting that $B$ is a down-set
+of $H$. So no arc enters $X$.
+
+\emph{$|\dcut{X}_D|=|\dcut{B}_H|$.} An auxiliary arc never leaves $X$ (equal
+profiles). A hole-arc $t$ leaves $X$ iff $P_t\in B$ and $Q_t\notin B$, i.e.\ iff it
+leaves $B$ in $H$. So the leaving arcs of $X$ are in bijection with $\dcut{B}_H$.
+
+\emph{$X$ is nontrivial.} $B\ne\emptyset$ contains a realized profile, so some
+vertex lies in $X$; $B\ne R$ omits a realized profile, so some vertex lies outside.
+
+Thus $X$ is a nontrivial down-set of $D$ with $|\dcut{X}_D|=\tau(H)$, giving
+$\tau(D)\le\tau(H)$.
+\end{proof}
+
+\subsection{The finite verification and the theorem}\label{sec:finite}
+
+Each tail profile is $P_s=W_s\cup F_s$ with $F_s\subseteq\Z_7\setminus W_s$ (four
+free coordinates, $16$ choices), so there are $16^7=268{,}435{,}456$ possible
+configurations of the seven window-drops. The whole size-independent question now
+rests on a single finite quantity.
+
+\begin{observation}[Finite ceiling]\label{obs:finite}
+Over all $16^7$ configurations of the tail profiles, $\tau(H)\le 1$; the maximum of
+$\tau(H)$ is exactly $1$. This was verified exhaustively (\texttt{scratch\_exhaust2.py},
+$16$ slices totalling $268{,}435{,}456$ configurations, every slice maximum $1$;
+\texttt{results/c7\_exhaust\_full.log}), and cross-checked by a min-closure integer
+program recomputing $\tau(H)$ over the $500$ weakly connected configurations recorded
+in \texttt{results/c7\_connected\_dump.txt} ($0$ mismatches, max $\tau(H)=1$;
+\texttt{scratch\_crosscheck.py})---the connected configurations being the only ones
+that can have $\tau(H)\ge1$. The
+Reduction Lemma~\ref{lem:reduction} itself was machine-checked on $360$ genuine
+profile-DAGs from the exact encoder ($N=8,\dots,16$): in every case $X$ is a valid
+down-set with $|\dcut{X}_D|=\tau(H)$ and $\tau(D)\le\tau(H)$, $0$ violations
+(\texttt{scratch\_lemma\_check.py}).
+\end{observation}
+
+\begin{theorem}\label{thm:c7}
+For every $N$, no DAG on $N$ vertices with $\tau=3$ has a size-$3$ min-cut
+conflict graph containing an induced $\Cbar_7$. Thus $\Cbar_7$ is
+unrealizable at $\tau=3$.
+\end{theorem}
+
+\begin{proof}
+If such a DAG existed it would yield a profile realization (\S\ref{sec:profile}):
+this uses the Triangle Lemma~\ref{thm:triangle} to realize each of the seven
+$\Cbar_7$-triangles by a single tight cut, which is where the hypothesis $\tau=3$
+enters (the Triangle Lemma's median argument pins $t=\tau$ to $3$). Then
+$\tau(D)\le\tau(H)\le 1$ by the Reduction Lemma~\ref{lem:reduction} and the
+finite ceiling (Observation~\ref{obs:finite}), contradicting $\tau(D)=3$.
+\end{proof}
+
+\begin{theorem}[No long odd antihole; cf.\ Corollary~\ref{cor:ghs-cor}]\label{thm:noantihole}
+The minimum-dicut conflict graph of any digraph with $\tau=3$ contains no induced
+odd antihole of length $\ge 7$.
+\end{theorem}
+
+\begin{proof}
+This is part of Corollary~\ref{cor:ghs-cor}. The self-contained proof: by
+$\omega\le 3$ (Theorem~\ref{thm:omega}), every odd antihole $\Cbar_{2k+1}$ with
+$k\ge 4$ (length $\ge 9$) has clique number $k\ge 4$ and is excluded
+(Corollary~\ref{cor:antihole}); the length-$7$ antihole $\Cbar_7$ is excluded by
+Theorem~\ref{thm:c7}. (The length-$5$ antihole is $\Cbar_5\cong C_5$, an odd hole,
+addressed in \S\ref{sec:oddholeprofile}.)
+\end{proof}
+
+Theorem~\ref{thm:noantihole} settles the antihole side of perfection; only odd holes
+remain (\S\ref{sec:perfection}). As independent
+confirmation, the exact encoder \texttt{c7\_exact.py} returns $\Cbar_7$ UNSAT at
+$\tau=3$ at each $N=8,9,\dots,14$ (each a complete search over simple digraphs on
+\emph{exactly} $N$ vertices; $0.1$s at $N=8$ to $417$s at
+$N=14$), and an arbitrary-interval relaxation (\texttt{tau3\_abstract.py}) finds the
+$\Cbar_7$ triangle family UNSAT over all distributive lattices with at most six
+join-irreducibles---both consistent with, and subsumed by, Theorem~\ref{thm:c7}.
+
+\begin{remark}[Why the proof is computer-assisted, and the failed shortcut]
+\label{rem:nocert}
+The finite ceiling (Observation~\ref{obs:finite}) is an exhaustive case check, not a
+closed-form identity, and this appears to be essential. A general digraph with seven
+arcs can have $\tau=2$ (e.g.\ an oriented $K_{2,2}$), so $\tau(H)\le 1$ genuinely
+uses the cyclic window structure. We ruled out the natural closed-form certificates:
+the window principal up-set $\uparrow\!W_s$ gives cut
+$1+\#\{t\in\{s\pm1,s\pm2\}:W_s\subseteq P_t\}$, which can be forced $\ge 2$; the full
+family of $128$ principal up-sets is also insufficient (its minimum can reach $3$);
+and even the self-dual pair of window up-sets reaches $3$. The witnessing down-set is
+therefore a genuinely non-principal element of the lattice, which is why earlier
+hand arguments stalled---and why the finite verification, made possible by the
+Reduction Lemma, is what closes the case. A closed-form certificate for
+$\tau(H)\le 1$ would de-computerise the proof; we leave that as a (finite,
+self-contained) open problem.
+
+This also explains the death of the earlier ``degree-balance'' route. Enforcing
+$\tau\ge 3$ only through source out-degrees and sink in-degrees (the singleton and
+co-singleton down-sets) is UNSAT for $8\le N\le 19$ but becomes \textbf{SAT at
+$N=20$}: a concrete $20$-vertex profile DAG meets all source/sink degree bounds yet
+has true $\tau=1$, witnessed by an \emph{interior} down-set with a single leaving
+arc (\texttt{c7\_singleton\_scaling.log}, \texttt{scratch\_repro.py}). The boundary
+degrees never obstruct $\Cbar_7$; the obstruction lives on interior down-sets, which
+is exactly what the profile digraph $H$ captures.
+\end{remark}
+
+% ===========================================================================
+\section{The profile reduction for odd holes}\label{sec:oddholeprofile}
+% ===========================================================================
+
+With the antihole side closed, the last obstruction to perfection is an induced
+\emph{odd hole} $C_5,C_7,\dots$; a bare odd hole is $3$-chromatic and harmless in
+isolation, but its exclusion is the remaining hypothesis of
+Theorem~\ref{thm:conditional}.
+
+\begin{remark}[Why the GHS transversal colouring cannot close odd holes]\label{rem:ghs-neg}
+It is worth explaining why the lever of \S\ref{sec:ghs} stops here. The three disjoint
+$B_{\min}$-dijoins of \cite{GHS2022} rainbow-colour every minimum dicut; restricted to a
+hypothetical induced $C_m$, cut $\{e_i,e_{i+1},g_i\}$ rainbow forces only
+$c(e_i)\ne c(e_{i+1})$, i.e.\ a proper $3$-colouring of the cycle, with $c(g_i)$ the
+third colour. For \emph{odd} $m$ this system is satisfiable ($\chi(C_m)=3$), so it yields
+no contradiction. The clean reason: such a colouring exists for a bare induced $C_m$ in
+\emph{any} graph, so it is a \emph{consequence} of a realization, never an
+\emph{obstruction} to one. Even strengthening by corner-closure does not help---whether a
+forced meet $\dcut{S_j\cap S_k}$ carries two non-adjacent hole-arcs (a chord) depends on
+profile-membership facts a colouring does not pin, and the $g_i$ may all be private
+(singleton blocks). The odd-hole obstruction is genuinely arc-level---the no-chord /
+interior-cut-closure condition, i.e.\ $P_m$ infeasibility---which is exactly what the
+profile reduction below attacks.
+\end{remark}
+
+A priori the profile reduction of \S\ref{sec:antihole}
+looked as though it would \emph{not} transfer to odd holes: unlike $\Cbar_7$, where
+every arc of a designated cut is a hole-arc with a pinned cross-vector, an odd hole's
+designated cut $\dcut{S_j}=\{e_j,e_{j+1},g_j\}$ has a \emph{free} third arc $g_j$
+(never a hole-arc, since in an induced $C_m$ two adjacent hole-arcs have no common
+neighbour), which might let profile-preserving arcs vary and so break the ``auxiliary
+arcs never cross a profile-defined cut'' mechanism. A cut-exactness count shows it
+does not. The reduction transfers verbatim, giving for each fixed $m$ a single finite
+\emph{sufficient} obstruction $P_m$---$P_m$ infeasibility implies ``no induced $C_m$ at
+$\tau=3$, for all $N$'', though the converse is not claimed. $P_m$ is decidable by
+exhausting its own placement space (\S\ref{sec:pmdecide}), and doing so disposes of
+$m=5,7,9$ (Theorem~\ref{thm:c5c7c9}), leaving the uniform $\forall$-odd-$m$
+statement for odd $m\ge11$ (Conjecture~\ref{conj:oddm}) as the residual.
+
+\subsection{The counting fact and the odd-hole reduction}
+
+Work in the profile model, exactly as in \S\ref{sec:profile} but with alphabet
+$\Z_m$. Suppose $D$ is a $\tau=3$ DAG with an induced $C_m$ on hole-arcs
+$e_0,\dots,e_{m-1}$; by the Triangle Lemma~\ref{thm:triangle} the $m$ designated
+triangles are tight cuts $\dcut{S_0},\dots,\dcut{S_{m-1}}$, and each vertex gets a
+profile $\pi(v)=\{j:v\in S_j\}\subseteq\Z_m$ non-increasing along arcs, with arc
+$(u,w)$ crossing $S_j$ iff $j\in\pi(u)\setminus\pi(w)$. By the Arc-Separation
+Lemma~\ref{lem:sep} each hole-arc $e_i$ has cross-vector exactly $\{i-1,i\}$.
+
+\begin{proposition}[Hole incidence is a $2m$-cycle]\label{prop:2mcycle}
+The incidence between the $m$ designated cuts and the $m$ hole-arcs---$e_i\in
+\dcut{S_{i-1}},\dcut{S_i}$ and $\dcut{S_j}\supseteq\{e_j,e_{j+1}\}$---is exactly a
+$2m$-cycle, hence bipartite, and the $m$ designated cuts induce \emph{exactly} $C_m$
+on the hole-arcs. Consequently every chord (two non-consecutive hole-arcs sharing a
+size-$3$ cut) comes from a \emph{non-designated} size-$3$ cut.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:sep}, $e_i\in\dcut{S_j}$ iff $j\in\{i-1,i\}$; so in the bipartite
+incidence graph on $\{S_j\}$ and $\{e_i\}$ every vertex has degree $2$, and the
+cyclic adjacencies close into a single $2m$-cycle (the subdivision of $C_m$), even
+hence bipartite. Two hole-arcs $e_i,e_k$ share a designated cut iff
+$\{i,k\}\subseteq\{j,j+1\}$ for some $j$, i.e.\ iff $k=i\pm1$; so the designated cuts
+induce exactly $C_m$, and any further adjacency uses a non-designated cut.
+\end{proof}
+
+\begin{lemma}[Counting fact]\label{lem:count}
+At most $2m$ arcs of $D$ are profile-changing: the $m$ hole-arcs, plus at most $m$
+non-hole ``$g$-arcs'' whose cross-vectors partition $\Z_m$. Every other arc is
+\emph{auxiliary} ($\pi(u)=\pi(w)$).
+\end{lemma}
+
+\begin{proof}
+Summing cut-exactness over the designated cuts,
+$\sum_{j\in\Z_m}|\dcut{S_j}|=3m$, while
+$\sum_{j}|\dcut{S_j}|=\sum_{\text{arcs }a}|\mathrm{cv}(a)|$ (arc $a$ is counted once
+for each $j\in\mathrm{cv}(a)$). The $m$ hole-arcs contribute
+$\sum_i|\{i-1,i\}|=2m$, so the non-hole arcs contribute total cross-weight exactly
+$m$. For each $j$ the third arc of $\dcut{S_j}$ is a single non-hole arc crossing
+$S_j$, so each coordinate $j$ lies in the cross-vector of exactly one non-hole arc:
+the non-hole cross-vectors partition $\Z_m$, involve at most $m$ distinct arcs, and
+all remaining arcs have empty cross-vector.
+\end{proof}
+
+\begin{definition}\label{def:Hm}
+Let $H_m$ be the digraph on the profiles at the endpoints of the (at most $2m$)
+profile-changing arcs, with those arcs; $H_m$ is acyclic (profile size strictly
+drops along each), has at most $4m$ vertices and at most $2m$ arcs, and depends only
+on a finite datum---the hole-arc profiles and the $g$-arc placement---not on $N$.
+\end{definition}
+
+\begin{lemma}[Odd-hole Reduction Lemma]\label{lem:oddreduction}
+For any $\tau=3$ DAG $D$ realizing an induced $C_m$, on any number of vertices,
+$\tau(D)\le\tau(H_m)$. Moreover every profile-defined chord of $D$ corresponds to a
+down-set of $H_m$ whose cut has size $3$ and contains two non-adjacent hole-arcs.
+\end{lemma}
+
+\begin{proof}
+Identical to Lemma~\ref{lem:reduction}: for a down-set $B$ of $H_m$,
+$X_B=\{v:\pi(v)\in B\}$ is a down-set of $D$; auxiliary arcs (Lemma~\ref{lem:count})
+have equal endpoint profiles and never leave $X_B$, so $|\dcut{X_B}_D|=|\dcut{B}_{H_m}|$,
+and the second clause is immediate. The a-priori worry---that free $g_j$ would let
+auxiliaries cross a profile-defined cut---does not occur precisely because
+Lemma~\ref{lem:count} keeps the profile-changing arcs finite and pins the
+auxiliaries to constant profile.
+\end{proof}
+
+\subsection{The finite condition $P_m$ and its decidability}
+
+Since $\tau(D)=3$ forces $\tau(H_m)\ge 3$ (Lemma~\ref{lem:oddreduction}) and
+inducedness forbids profile-defined chords, a realization requires the following
+finite condition to be feasible.
+
+\begin{definition}\label{def:Pm}
+$P_m$: there is a placement of the $g$-arcs (partitioning $\Z_m$) and hole-arc tail
+profiles such that \textbf{(A)} $\tau(H_m)\ge 3$ and \textbf{(B)} no down-set of
+$H_m$ has cut exactly $3$ carrying two non-adjacent hole-arcs.
+\end{definition}
+
+Thus \emph{$P_m$ infeasible $\Rightarrow$ no induced $C_m$ at $\tau=3$, for all $N$.}
+Feasibility is a finite, $N$-independent question. The datum is a partition of $\Z_m$
+into $g$-blocks together with one tail profile $T_a\subseteq\Z_m$ for each of the
+$m+r\le 2m$ profile-changing arcs (the head being $T_a\setminus\mathrm{cv}(a)$); $H_m$,
+its down-set lattice, $\tau(H_m)$ and the chord condition are all determined by that
+datum alone. So $P_m$ can be decided by exhausting its own placement space, which is
+what \S\ref{sec:pmdecide} does. An earlier route went instead through an auxiliary
+\emph{profile-relaxation} at a bounded $N$; it is superseded, and we record why, because
+the reason is a soundness point worth stating precisely.
+
+\begin{remark}[The superseded profile-relaxation route]\label{rem:relaxation}
+Call the \emph{profile-relaxation} at $N$ the system ``satisfy the base clauses of the
+odd-hole encoder, and have every \emph{profile-defined} down-set $X_B$ of cut $\ge3$ and
+chord-free''. It is monotone in $N$---adjoin a duplicate-profile vertex fed by one
+auxiliary arc, and every profile-defined down-set contains both or neither of the twins,
+so all profile-defined cuts are unchanged---and a counting argument bounds any feasible
+$P_m$ configuration by a relaxation model on at most $2m+1$ vertices. So $P_m$
+infeasibility would follow from the relaxation being unsatisfiable at $N=2m+1$. What was
+missing was a \emph{sound} decider for that relaxation, and the natural CEGAR
+(\texttt{scratch\_profile\_relax.py}) is not one. It learns, for a concrete vertex set
+$X$ that is profile-defined and deficient in the current model, the \emph{unconditional}
+clause ``$X$ is not a down-set, or $\ge3$ arcs leave $X$''. Two facts about that clause
+are both true, and conflating them is what produced, and then over-corrected, an earlier
+$\forall N$ claim.
+\begin{enumerate}[label=(\roman*),leftmargin=1.6em]
+\item \textbf{It is valid for genuine realizations.} The clause is indexed by a concrete
+$X$ and is a formula in the arc and hole-label variables only; no profile variable occurs
+in it, and profile-definedness governs only \emph{which} $X$ the separation oracle picks.
+So every $\tau=3$ digraph realizing an induced $C_m$ satisfies it, and the CEGAR's UNSAT
+at $N$ is a sound exclusion \emph{at that $N$}. Machine-checked (\S\ref{sec:methods}):
+both clause schemas, evaluated at \emph{every} one of the $2^N$ vertex subsets against
+seven independently verified genuine realizers, give $19{,}546$ instances and $0$
+violations; and the encoded CNF, reified and cardinality auxiliaries included, is
+satisfiable with each realizer's true assignment pinned.
+\item \textbf{It is strictly stronger than the relaxation's own constraint,} which is
+conditional: ``\emph{if} $X$ is profile-defined and a down-set, then $\ge3$ arcs leave
+$X$''. So CEGAR-UNSAT is unsatisfiability of a strictly stronger system, which does not
+give unsatisfiability of the relaxation---the step the $2m+1$ bound needs. Machine-checked
+constructively: padding the genuine $C_8$ realizer on $8$ vertices up to $9$ exactly as
+the monotonicity argument prescribes yields, for each of the $8$ choices of duplicated
+vertex, a \emph{legitimate} relaxation model (minimum profile-defined cut $3$, no
+profile-defined chord) in which $X_0=V\setminus\{v'\}$ is a down-set with a \emph{single}
+leaving arc; and in $8$ cases out of $8$ the actual CEGAR run at $N=9$ does learn the
+clause for that exact $X_0$. Its clause set therefore demonstrably excludes eight
+legitimate relaxation models. ($3$ of $6$ for $C_6$ padded from $6$ to $7$.)
+\end{enumerate}
+No $\forall N$ conclusion is drawn from that decider anywhere in this paper: the results
+of \S\ref{sec:pmdecide} decide $P_m$ directly and use neither the relaxation, nor its
+monotonicity, nor the $2m+1$ bound. (A separate, earlier bug---identifying hole-arcs by
+cross-vector \emph{shape} $\{i-1,i\}$, which a $g$-arc may share---was fixed by
+selector-based identification and is unrelated to the above.)
+\end{remark}
+
+\subsection{Deciding $P_m$ exhaustively}\label{sec:pmdecide}
+
+\paragraph{Static necessary conditions over a fixed universe.} For a nonempty
+$S\subseteq\Z_m$ put $B_S=\{P\in R:S\subseteq P\}$. Heads never gain coordinates, so
+$B_S$ is a down-set of $H_m$, with
+\[
+   \dcut{B_S}_{H_m}=\{a:\ S\subseteq T_a,\ \mathrm{cv}(a)\cap S\ne\emptyset\},
+\]
+and it is nontrivial as soon as some tail contains $S$ (it is proper because
+$\head(e_j)$ omits $j$ for any $j\in S$). More generally, for \emph{any} up-closed family
+$\mathcal U\subseteq 2^{\Z_m}$ the set $B_{\mathcal U}=\{P\in R:P\in\mathcal U\}$ is a
+down-set of $H_m$, again because each head is a subset of its tail; taking
+$\mathcal U=\mathrm{up}(\{j\})\cup\mathrm{up}(\{k\})$ recovers the joins $B_j\cup B_k$ of
+Lemma~\ref{lem:Hmodular}. Each such $\mathcal U$ contributes two conditions that hold in
+every feasible configuration, whenever $B_{\mathcal U}$ is nontrivial:
+\[
+ \textbf{(N1)}\ \ |\dcut{B_{\mathcal U}}|\ge3,\qquad
+ \textbf{(N2)}\ \ |\dcut{B_{\mathcal U}}|\ge4\ \text{ if that cut carries two
+ non-adjacent hole-arcs.}
+\]
+The point is that $\mathcal U$ ranges over a \emph{fixed} universe---families of subsets
+of $\Z_m$, determined before any search begins---and not over vertex sets of some model.
+So (N1)--(N2) are static clauses in the tail bits, and their conjunction is a relaxation
+of $P_m$ in the safe direction: unsatisfiable $\Rightarrow$ $P_m$ infeasible. This is
+exactly the property Remark~\ref{rem:relaxation}(ii) found missing before.
+
+\paragraph{The decision procedure.} \texttt{perfection2/pm\_sat.py} enumerates the
+$g$-block partitions of $\Z_m$ up to the dihedral group $D_m$---a symmetry of the entire
+structure, since the rotation $j\mapsto j+t$ carries the window $\{i-1,i\}$ to
+$\{i-1+t,i+t\}$ and so merely relabels $e_i$ as $e_{i+t}$, while the reflection
+$j\mapsto-j$ relabels $e_i$ as $e_{1-i}$, both preserving hole-adjacency---and for each
+partition solves the static CNF built from (N1)--(N2) over $\mathcal U=\mathrm{up}(S)$
+for every $S\subseteq\Z_m$ together with the pairwise joins $B_j\cup B_k$. Every
+satisfying model is then passed to an \emph{exact} checker, which builds $H_m$,
+enumerates \emph{all} of its down-sets, computes $\tau(H_m)$ and tests every size-$3$ cut
+for a chord. A model that survives is a certified feasible configuration; one that fails
+is removed by a further clause indexed over the same fixed universe. The procedure is
+therefore sound \emph{and} complete for $P_m$.
+
+\begin{observation}[$P_m$ decided]\label{obs:pmdecide}
+$P_3$, $P_4$, $P_6$ and $P_8$ are \textbf{feasible}, each certified by an explicit
+configuration that the exact checker confirms. $P_5$, $P_7$ and $P_9$ are
+\textbf{infeasible}: over every $g$-block partition of $\Z_5$ and of $\Z_7$ the static
+system is already unsatisfiable, with no model reaching the exact checker; for $P_9$
+the same holds over all $1{,}350$ $D_9$-orbit representatives of the $21{,}147$
+partitions. The latter verdict depends on the separately certified quotient described
+below. It was obtained twice: by the original run (\texttt{p9\_mod.log}) and by a
+complete replay under the provenance-recording driver
+\texttt{perfection2/run\_modular\_sweep.py} (\texttt{perfection2/p9\_checked/}, four
+shards, finished August 16, 2026), in which every one of the $1{,}350$ representatives
+is recorded as unsatisfiable with no model reaching the exact checker and the recorded
+source hashes equal those of the shipped \texttt{pm\_enum.py}, \texttt{pm\_sat.py} and
+\texttt{run\_modular\_sweep.py}. (\texttt{perfection2/PROGRESS.md},
+\texttt{perfection2/P9\_STATUS.md}, and the logs they cite.)
+\end{observation}
+
+\paragraph{Controls.} Observation~\ref{obs:pmdecide} carries all of
+Theorem~\ref{thm:c5c7c9}, so we state its controls in full.
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em]
+\item \emph{The static conditions do not over-constrain.} The $P_m$ configurations that
+\emph{genuine} realizers actually realize---recovered from the $C_4$ ($N=4,5$), $C_6$
+($N=6,7$) and $C_8$ ($N=8$) realizers produced by the full encoder---were pinned into the
+static CNF as unit clauses. Every one is satisfiable, at each generator setting we ran.
+A feasible configuration is therefore demonstrably not rejected.
+\item \emph{Positive verdicts.} $P_3,P_4,P_6,P_8$ return feasible with explicit
+witnesses, each independently confirmed by the exact checker; for $P_8$ the witness is
+the configuration of the genuine $C_8$ realizer itself.
+\item \emph{The unsatisfiability is caused by condition (B).} With the chord condition
+switched off, the static systems for $m=5$ and $m=7$ both become \emph{satisfiable}; the
+$m=5$ witness, re-checked with (B) restored, fails precisely on a chord at $\tau=3$. The
+CNF is thus not vacuously unsatisfiable.
+\item \emph{Two solvers.} $P_5$ and $P_7$ were re-decided under CaDiCaL~1.5.3 in place of
+Glucose~3, with identical verdicts.
+\item \emph{Symmetry reduction off.} $P_5$ was re-decided over all $52$ partitions of
+$\Z_5$, and $P_7$ over all $877$ partitions of $\Z_7$, with the $D_m$ class reduction
+disabled. Both infeasible. No corresponding all-$21{,}147$ run exists for $P_9$.
+\item \emph{The $P_9$ quotient.} \texttt{perfection2/dedup\_sound.py} exhausts all
+$21{,}147$ partitions and proves that the canonical fibres are exactly the $D_9$ orbits,
+partition the full set, and contain exactly one of the $1{,}350$ selected representatives.
+It separately exhausts the finite profile identities showing equivariance of tails,
+heads, hole windows, and cyclic chord adjacency under every dihedral map. Thus each
+orbit member builds an isomorphic profile digraph with corresponding down-sets, equal
+cut sizes and the same condition-(B) verdict. Equal SAT variable or clause counts alone
+would not establish this. The certificate is \texttt{dedup\_sound\_final.log}.
+\item \emph{An independent implementation.} \texttt{perfection2/pm\_brute.c} is a C brute
+force sharing no code with the above---no SAT solver, no learned clauses---which walks the
+entire placement space and applies the exact test to every survivor. It reproduces the
+Python enumerator's leaf and survivor counts exactly for $m=3$ ($288/249$) and $m=4$
+($242{,}536/65{,}534$); for $m=5$ it visits all $2{,}352{,}161{,}439$ placements across
+all $52$ partitions, of which $96{,}838{,}829$ pass the necessary conditions, and finds
+$0$ feasible configurations.
+\end{enumerate}
+
+\begin{theorem}[No induced $C_5$, $C_7$ or $C_9$, for all $N$]\label{thm:c5c7c9}
+No conflict graph of a digraph with $\tau=3$ contains an induced $C_5$, and none contains
+an induced $C_7$ or $C_9$---for any number of vertices. In particular the smallest odd antihole,
+$\Cbar_5\cong C_5$, is excluded.
+\end{theorem}
+
+\begin{proof}
+By the Odd-hole Reduction Lemma~\ref{lem:oddreduction}, a $\tau=3$ digraph whose size-$3$
+conflict graph contains an induced $C_m$---on any number of vertices---yields a feasible
+$P_m$ configuration. By Observation~\ref{obs:pmdecide}, $P_5,P_7,P_9$ are infeasible.
+\end{proof}
+
+This is a \emph{computer-assisted} theorem in the sense of \S\ref{sec:intro-status}: the
+hand part is the chain Triangle Lemma~\ref{thm:triangle} $\to$ Arc-Separation
+Lemma~\ref{lem:sep} $\to$ Counting Fact~\ref{lem:count} $\to$ Odd-hole Reduction
+Lemma~\ref{lem:oddreduction}, which turns a statement about all $N$ into a finite
+question; the machine part is the exhaustion of that finite question. For $P_5,P_7$
+the cited controls include runs over every partition with symmetry reduction disabled.
+For $P_9$ the exhaustion is instead over $1{,}350$ dihedral-orbit representatives, so
+the $C_9$ conclusion additionally inherits the orbit-fibre and structural-equivariance
+certificate in \texttt{dedup\_sound\_final.log}; there is no all-$21{,}147$ run. None
+of the three conclusions depends on the profile-relaxation apparatus of
+Remark~\ref{rem:relaxation}.
+
+\subsection{Small-$N$ evidence from the full encoder}
+
+Independently of $P_m$, the full encoder decides induced $C_m$ directly at each fixed
+$N$. Its verdicts corroborate the $C_5,C_7$ part of
+Theorem~\ref{thm:c5c7c9} from a different direction---a different tool, a different
+search space---and supply the even/odd contrast.
+
+\begin{observation}[Exact odd/even split at small $N$]\label{obs:oddholeprofile}
+Running the full induced-$C_m$ encoder \texttt{oddhole\_exact.py} with all constraints,
+under two agreeing decision procedures (lazy CEGAR and eager single-solve), returns:
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{$C_4$ (even):} SAT at $N=4$ (a census unique).
+\item \textbf{$C_6$ (even):} SAT at $N=6,\dots,11$; one realizer is the oriented
+$K_{3,3}$, whose conflict graph is the rook's graph $L(K_{3,3})$ (nine vertices),
+which \emph{contains} an induced $C_6$.
+\item \textbf{$C_5$ (odd):} UNSAT for $N\le 10$.
+\item \textbf{$C_7$ (odd):} UNSAT for $N\le 9$.
+\end{itemize}
+All four verdicts are the full sound-and-complete encoder's, over \emph{simple}
+digraphs on \emph{exactly} $N$ vertices; the even holes are recovered as their known
+realizers (positive controls) and the odd holes are absent throughout the searched
+range, past the exhaustive ($n\le 7$) census bound. (\texttt{oddhole\_c5\_eager.log},
+\texttt{oddhole\_c7\_induced.log}, \texttt{oddhole\_c6\_eager.log}.)
+
+All four verdicts are from the sound full encoder, over a search space (digraphs on $N$
+vertices) disjoint from the one Theorem~\ref{thm:c5c7c9} exhausts ($P_m$ placements), so
+the agreement on $C_5$ and $C_7$ is genuine corroboration rather than a restatement.
+\end{observation}
+
+\subsection{Where the three shortest odd lengths stand}\label{sec:c5closed}
+
+Theorem~\ref{thm:c5c7c9} settles $C_5,C_7,C_9$ for every $N$, and
+Observation~\ref{obs:oddholeprofile} independently confirms the first two absences throughout the
+full encoder's reach ($N\le10$ and $N\le9$ respectively, past the exhaustive $n\le7$
+census bound). Two remarks on the history and on the shape of the obstruction.
+
+\begin{remark}[On the withdrawn claim]\label{rem:c5history}
+An earlier version of this paper claimed $C_5$ excluded for all $N$ on the strength of
+the profile-relaxation decider's UNSAT at $N=11$; that claim was withdrawn, correctly, for
+the reason set out in Remark~\ref{rem:relaxation}(ii). Theorem~\ref{thm:c5c7c9} reinstates
+the conclusion by a different route, which decides $P_5$ itself and touches none of the
+withdrawn apparatus. The $N=11$ computation retains exactly the force
+Remark~\ref{rem:relaxation}(i) gives it---a sound exclusion at $N=11$, one value past the
+full encoder's $N\le10$---and no more; it is not used in the proof of
+Theorem~\ref{thm:c5c7c9}.
+\end{remark}
+
+\begin{remark}[The obstruction sits in the modularity-forced sublattice]\label{rem:modloc}
+For $m=5$ and $m=7$ the static system of \S\ref{sec:pmdecide} is already unsatisfiable
+using only the coordinate down-sets $B_S$ and the \emph{pairwise joins} $B_j\cup B_k$ of
+Lemma~\ref{lem:Hmodular}---no model reaches the exact checker. So for these two lengths
+the sufficient condition floated after Lemma~\ref{lem:Hmodular} is confirmed: whenever
+$\tau(H_m)\ge3$, the family of size-$3$ cuts that modularity alone forces already
+contains one carrying two non-adjacent hole-arcs. The obstruction is where the
+modularity theory predicted it would be.
+\end{remark}
+
+\subsection{The even/odd split and the remaining open object}\label{sec:frontier}
+
+Proposition~\ref{prop:2mcycle} makes the cut/hole incidence bipartite, and this is
+the apparent root of the parity. For even $m$ there is a line-graph-of-bipartite
+realizer: the oriented $K_{3,3}$, whose conflict graph is the rook's graph
+$L(K_{3,3})$ (nine vertices, containing an induced $C_6$), realizes an even hole $C_6$
+as a genuine $\tau=3$ digraph; the full encoder confirms $C_4$ at $N=4$ and $C_6$ at
+$N=6,\dots,11$ (Observation~\ref{obs:oddholeprofile}). For odd $m$ there is no bipartite
+realizer ($C_m$ odd is the line graph of a non-bipartite cycle), and pushing $\tau(H_m)$
+to $3$ manufactures a profile-defined chord---provably so for $m=5,7,9$
+(Theorem~\ref{thm:c5c7c9}), conjecturally beyond. Modularity makes the mechanism precise:
+condition (A) alone already forces a whole sublattice of size-$3$ cuts.
+
+\begin{lemma}[Modular closure in $H_m$]\label{lem:Hmodular}
+For a coordinate $j\in\Z_m$ let $B_j=\{P\in R: j\in P\}$; this is a down-set of
+$H_m$ whose cut is the designated triangle $C_j=\{e_j,e_{j+1},g_j\}$, so
+$w(B_j)=3$. The cut function $w$ is modular on the down-set lattice of $H_m$
+(Lemma~\ref{lem:linear} applied to $H_m$). Hence, if $\tau(H_m)\ge 3$, then for all
+$j,k$ with $B_j\cap B_k$ and $B_j\cup B_k$ nontrivial,
+$w(B_j\cap B_k)=w(B_j\cup B_k)=3$: the designated size-$3$ cuts of $H_m$ are closed
+under nontrivial meet and join.
+\end{lemma}
+
+\begin{proof}
+By modularity $w(B_j\cap B_k)+w(B_j\cup B_k)=w(B_j)+w(B_k)=6$, and each term is
+$\ge\tau(H_m)\ge 3$; so both equal $3$.
+\end{proof}
+
+With $m=5,7,9$ settled, the whole odd-hole family rests on a single uniform
+statement, which Lemma~\ref{lem:Hmodular} lets us state sharply.
+
+\begin{conjecture}[$\forall$-odd-$m$ infeasibility]\label{conj:oddm}
+For every odd $m\ge 5$, the finite condition $P_m$ is infeasible. (Proved for $m=5,7,9$:
+Observation~\ref{obs:pmdecide}. Open for odd $m\ge11$.)
+\end{conjecture}
+
+Each fixed odd $m$ is now \emph{decidable outright} by the procedure of
+\S\ref{sec:pmdecide}, so the conjecture is no longer blocked on a decider---only on
+compute, which grows with the Bell number before dihedral reduction. What a uniform proof
+needs is an argument covering all $m$ at once, and the
+even realizers show exactly what such an argument must exploit.
+
+\paragraph{The parity mechanism.} Recovering the $P_m$ configurations that the genuine
+even realizers realize exposes a rigid pattern. For $C_6$ and $C_8$ there is a set
+$E\subseteq\Z_m$---one class of the proper $2$-colouring of the cycle by parity---such
+that $R=\{E\cup\{o\}:o\notin E\}\cup\{E\setminus\{e\}:e\in E\}$, each hole-arc runs
+$E\cup\{o\}\to E\setminus\{e\}$ with $\mathrm{cv}=\{o,e\}$, and the $g$-blocks form a
+perfect matching between $E$ and its complement; $H_m$ is a $3$-regular bipartite DAG.
+The construction consumes a proper $2$-colouring of $C_m$, which exists exactly when $m$
+is even. That observation can be made into a lemma.
+
+\begin{lemma}[Parity]\label{lem:parity}
+Suppose a $P_m$ configuration satisfies
+\begin{quote}
+\textup{\textbf{(S)}} there is a set $E\subseteq\Z_m$ such that every endpoint profile of
+a \emph{hole}-arc is within Hamming distance $1$ of $E$.
+\end{quote}
+Then $m$ is even.
+\end{lemma}
+
+\begin{proof}
+Fix $i$. Since $\{i-1,i\}\subseteq T_i$ and $\head(e_i)=T_i\setminus\{i-1,i\}$, we have
+$|T_i|-|\head(e_i)|=2$, while (S) puts both sizes in $\{|E|-1,|E|,|E|+1\}$. Hence
+$|T_i|=|E|+1$ and $|\head(e_i)|=|E|-1$, and with distance $\le1$ this forces
+$T_i=E\cup\{x\}$ for some $x\notin E$ and $\head(e_i)=E\setminus\{y\}$ for some $y\in E$.
+Now $\head(e_i)=(E\cup\{x\})\setminus\{i-1,i\}\subseteq E$ and $x\notin E$, so
+$x\in\{i-1,i\}$; removing $\{i-1,i\}$ from $E\cup\{x\}$ then leaves $E$ minus the other
+element of $\{i-1,i\}$, so that other element is $y\in E$. Thus exactly one of $i-1,i$
+lies in $E$, for every $i$: the pair $(E,\Z_m\setminus E)$ is a proper $2$-colouring of
+the cycle $C_m$, which exists iff $m$ is even.
+\end{proof}
+
+So Conjecture~\ref{conj:oddm} would follow from (S) holding in every feasible
+configuration. It does not hold in every one:
+
+\begin{observation}[Status of (S)]\label{obs:star}
+Enumerating \emph{every} feasible $P_m$ configuration: for $m=6$ there are exactly $30$,
+and (S) holds in all $30$, the centre $E$ being in each case one of the two parity
+classes $\{0,2,4\}$, $\{1,3,5\}$ and never anything else. For $m=4$, however, (S) fails
+in $172$ of the $192$ feasible configurations. (\texttt{perfection2/parity.py}.)
+\end{observation}
+
+So (S) is \emph{not} a consequence of (A) and (B) for all $m$, and any proof of it must
+use $m\ge5$: at $m=4$ condition (B) is nearly vacuous, since only two pairs of hole-arcs
+are non-adjacent, against nine at $m=6$. This is the sharpened target the paper leaves
+open---in place of ``prove $P_m$ infeasible for all odd $m$'', the more tractable
+``prove (S) for $m\ge5$'', which with Lemma~\ref{lem:parity} yields
+Conjecture~\ref{conj:oddm} and hence, via Theorem~\ref{thm:conditional}, the Perfection
+Conjecture~\ref{conj:perfect}. A \emph{sufficient} condition of a different shape,
+confirmed for $m=5,7$ by Remark~\ref{rem:modloc}, is that whenever $\tau(H_m)\ge3$ the
+modularity-forced family of size-$3$ cuts already contains one carrying two non-adjacent
+hole-arcs. The relation to odd holes is \emph{one-directional} throughout: by the
+Odd-hole Reduction Lemma~\ref{lem:oddreduction}, a real induced $C_m$ at any $N$ forces
+$P_m$ feasible, so
+\[
+   P_m \text{ infeasible for every odd } m\ge5 \ \Longrightarrow\ \text{no $\tau=3$
+   conflict graph has an induced odd hole,}
+\]
+the converse not being claimed ($P_m$ feasibility yields a profile configuration, not
+necessarily a genuine realizer).
+
+% ===========================================================================
+\section{The perfection conjecture}\label{sec:perfection}
+% ===========================================================================
+
+\subsection{Statement}
+
+Woodall's conjecture for the size-$3$-pure class is already settled
+(Corollary~\ref{cor:ghs-woodall}), and the conflict graph is $3$-colourable for every
+$\tau=3$ digraph (Corollary~\ref{cor:ghs3col}); so what follows is needed for neither.
+The perfection question is a structural question about the conflict graph itself,
+strictly stronger than that $3$-colourability, and---as far as we know---new.
+
+\begin{conjecture}[Perfection Conjecture]\label{conj:perfect}
+The minimum-dicut conflict graph of every digraph with $\tau=3$ is perfect.
+\end{conjecture}
+
+Corollary~\ref{cor:ghs3col} gives $\chi(G)=\omega(G)=3$ for the graph $G$ itself, but
+perfection asks for $\chi=\omega$ on every induced subgraph. With
+Theorem~\ref{thm:noantihole} (no odd antihole of length $\ge7$) proven, the obstruction
+to perfection left standing is the induced odd hole; and with Theorem~\ref{thm:c5c7c9}
+(no induced $C_5,C_7,C_9$, at any $N$) it is the induced odd hole of length at
+least eleven---the length-$5$ antihole $\Cbar_5\cong C_5$ having gone with $C_5$.
+
+\begin{theorem}[Perfection $\Leftrightarrow$ no odd hole]\label{thm:conditional}
+No $\tau=3$ conflict graph contains an induced odd hole if and only if every $\tau=3$
+conflict graph is perfect.
+\end{theorem}
+
+\begin{proof}
+($\Leftarrow$) A perfect graph contains no induced odd hole. ($\Rightarrow$) A
+$\tau=3$ conflict graph has no $K_4$ (Theorem~\ref{thm:omega}) and no induced odd
+antihole of length $\ge 7$ (Theorem~\ref{thm:noantihole}); the length-$5$ antihole
+$\Cbar_5\cong C_5$ is an odd hole, excluded under the hypothesis, which also excludes all
+longer odd holes. So the graph has no odd hole and no odd antihole, and by the Strong
+Perfect Graph Theorem \cite{CRST2006} it is perfect.
+\end{proof}
+
+With Theorem~\ref{thm:c5c7c9} the hypothesis may be weakened: since $C_5,C_7,C_9$ are
+excluded outright, perfection of every $\tau=3$ conflict graph is equivalent to the
+absence of an induced odd hole of length at least eleven.
+
+The unconditional package---the modularity theory, the $K_4$ and hub-wheel no-gos, the
+Triangle Lemma, $\omega\le 3$, and the no-long-odd-antihole
+Theorem~\ref{thm:noantihole}---together with Theorem~\ref{thm:c5c7c9} leaves perfection
+equivalent to a single statement: no $\tau=3$ conflict graph contains an induced odd hole
+$C_{11},C_{13},\dots$.
+\S\ref{sec:oddholeprofile} gives, for each fixed odd $m$, a finite \emph{sufficient}
+condition $P_m$ whose infeasibility implies no such hole, and a sound and complete
+procedure that decides it. Running that procedure settles the three shortest odd holes for
+every $N$ (Theorem~\ref{thm:c5c7c9}: no induced $C_5,C_7,C_9$), so what remains
+is the uniform $\forall$-odd-$m$ statement for odd $m\ge11$
+(Conjecture~\ref{conj:oddm}), which Lemma~\ref{lem:parity} reduces to the structural
+hypothesis (S). We stress that this open problem concerns perfection of the conflict graph as
+such; Woodall's conjecture for the size-$3$-pure class does not depend on it
+(Corollary~\ref{cor:ghs-woodall}).
+
+\subsection{Census evidence to seven vertices}\label{sec:census}
+
+We enumerated every simple DAG on at most seven vertices in topological labelling.
+
+\begin{observation}[Exhaustive $n\le 7$]\label{obs:census}
+Over all $387{,}034$ simple DAGs on $n\le 7$ vertices with $\tau\ge 3$
+($2,58,3444,383530$ for $n=4,5,6,7$), of which $286{,}025$ have $\tau=3$ and hence a
+nonempty size-$3$ conflict graph. Claims (a)--(c) concern these $286{,}025$ $\tau=3$
+cases---(a)'s equivalence further restricted to the $791$ size-$3$-pure ones among
+them, its $\chi\ge4$ check ranging over the $286{,}025$ conflict graphs---while only the
+packing claim (d) ranges over all $387{,}034$ with $\tau\ge3$:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item the Reduction Theorem's equivalence was exercised on the $791$ size-$3$-pure
+instances among these (the class to which the ``if'' direction applies): in every one
+the SAT packer finds three disjoint dijoins \emph{and} the conflict graph is
+$3$-colourable, matching Theorem~\ref{thm:reduction} with $0$ violations. (For the
+non-pure instances only the counterexample direction of
+Corollary~\ref{cor:chi4} is meaningful, and no conflict graph with $\chi\ge4$ was
+found.)
+\item every one of the $286{,}025$ conflict graphs has $\omega\le 3$; across the
+$563{,}385$ conflict triangles arising, every one is realized by a single tight cut
+($0$ triangles spread across distinct cuts), the computational shadow of the Triangle
+Lemma~\ref{thm:triangle};
+\item among the $147{,}978$ of these conflict graphs with at least five vertices there
+are $0$ induced odd holes and $0$ induced odd antiholes; by the Strong Perfect Graph
+Theorem every one of the $286{,}025$ conflict graphs is therefore perfect, giving
+$\chi=\omega\le 3$ directly;
+\item no packing failure occurs: $\nu=\tau$ in every instance. The census packing was
+decided by the SAT (Glucose) packer, with the ILP (CBC) packer invoked as an
+independent cross-check on every \emph{failure}; since there were $0$ failures the ILP
+ran only on the verifier's self-tests (including the Cornu\'ejols--Guenin non-packing
+clutters, where both solvers agree), so no census instance produced a SAT/ILP
+disagreement.
+\end{enumerate}
+Verified by \texttt{tau3\_theory.py} (reduction sweep), \texttt{recon\_omega.py}
+and \texttt{verify\_h1proof.py} (triangle/$\omega$; the five ingredients of the
+Triangle Lemma proof checked with $0$ violations over $756{,}601$ realizer
+triples), \texttt{residual\_census.py} and \texttt{independent\_perfect.py} (odd
+hole / antihole census by two independent implementations).
+\end{observation}
+
+Beyond the exhaustive census, targeted and random search (simple and
+multigraph/capacitated DAGs, to $n=13$) found $\nu=\tau$ in every instance and no
+conflict graph with $\chi\ge 4$, and reproduced the Cornu\'ejols--Guenin non-packing
+clutters as a positive control on the verifier. We deliberately state no combined
+instance count: these runs overlap the census and one another, and (unlike the
+$n\le7$ census) they tested only \emph{packing} and $\chi\le3$, not perfection or the
+presence of induced odd holes. The odd-hole and perfection evidence is exactly the
+exhaustive $n\le7$ census (Observation~\ref{obs:census}) together with the encoder
+runs of Observation~\ref{obs:oddholeprofile}.
+
+\begin{observation}[Classification of the census]\label{obs:class}
+The conflict graphs with at least four vertices, deduplicated up to isomorphism,
+number $124$ distinct graphs (at most $12$ vertices), carrying $161{,}149$ DAG
+instances. Testing each against the standard hereditary classes gives
+Table~\ref{tab:class}. Among the standard hereditary classes we tested, ``perfect''
+is the only one containing all $124$: each of the tested proper subclasses omits at
+least one of the $124$, and each such omission is realized by a genuine conflict
+graph. (This is a statement about the tested classes and the census range, not a
+proof that no smaller natural class captures every $\tau=3$ conflict graph.)
+\end{observation}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrr}
+\toprule
+class & \#unique & \#weighted \\
+\midrule
+perfect                 & 124 & 161{,}149 \\
+perfectly orderable     & 122 & 161{,}121 \\
+weakly chordal          & 120 & 161{,}085 \\
+comparability           & 115 & 160{,}123 \\
+co-comparability        & 101 & 159{,}431 \\
+chordal                 &  56 & 152{,}981 \\
+interval                &  53 & 152{,}341 \\
+claw-free               &  35 & 148{,}119 \\
+line graph of bipartite &  19 & 110{,}126 \\
+\bottomrule
+\end{tabular}
+\caption{Membership of the $124$ distinct conflict graphs ($\ge 4$ vertices,
+$n\le 7$) in standard perfect subclasses, unweighted and weighted by census
+multiplicity. All $124$ are perfect; each proper subclass omits at least one.
+(\texttt{census\_classify.py}, \texttt{graphclass.py}, cross-checked by
+\texttt{independent\_perfect.py} and \texttt{perforder\_cached.py}.)}
+\label{tab:class}
+\end{table}
+
+The witnesses to each failure are instructive. The oriented complete bipartite DAG
+$K_{3,3}$ (arcs $\{0,1,2\}\to\{3,4,5\}$, all six size-$3$ cuts tight) has conflict
+graph the $3\times 3$ rook's graph $L(K_{3,3})$, which contains an induced $C_6$
+(an \emph{even} hole) and $\Cbar_6$; this is not chordal and not weakly chordal.
+$L(K_{3,3})$ is also the textbook smallest perfect but not perfectly orderable
+graph, and is one of exactly two non-perfectly-orderable uniques (the other a
+related $10$-vertex graph). Of the $124$, $89$ contain an induced claw $K_{1,3}$,
+so the line-graph and claw-free classes both fail. The consequence for proof
+strategy is that no single nice subclass captures all conflict graphs: a proof of
+Conjecture~\ref{conj:perfect} must establish ``no odd hole and no odd antihole''
+directly, rather than through a hereditary-class shortcut. The antihole half is now
+a theorem (\S\ref{sec:antihole}); for the odd-hole half we have, per length, only a
+finite \emph{sufficient} obstruction $P_m$ (\S\ref{sec:oddholeprofile}, whose
+infeasibility would exclude the hole) but it remains open. In particular,
+an earlier ``weakly chordal'' intuition is \emph{false}---even holes occur---which is
+why the census was re-run to check even holes as well.
+
+% ===========================================================================
+\section{The general \texorpdfstring{$\tau=3$}{tau=3} case: the \texorpdfstring{$\rho\ge4$}{rho>=4} frontier and a coupling obstruction}\label{sec:general}
+% ===========================================================================
+
+The results of \S\ref{sec:ghs} settle Woodall's conjecture on the size-$3$-pure class,
+but leave it open for $\tau=3$ digraphs that are not size-$3$-pure---those with an
+inclusion-minimal dicut of size $\ge4$. This short section locates that open case
+precisely and records a structural obstruction to the most natural line of attack.
+
+\subsection{The frontier is $\rho\ge4$}
+
+Reading the four principal results of \cite{ACZ2023} at $\tau=3$, $w=\mathbf 1$: P2
+($\rho\le1$) and P3 ($\rho=2$) give a packing of three dijoins, and P4 ($\rho=3$,
+$\tau=3$, $w=\mathbf1$) gives a partition into three dijoins. So unit-weight Woodall at
+$\tau=3$ can only fail when $\rho(3,D)\ge4$.
+
+\begin{proposition}[Frontier]\label{prop:frontier}
+A minimum counterexample to Woodall's conjecture at $\tau=3$ (unit weights) has
+$\rho(3,D)\ge 4$, and is therefore not size-$3$-pure.
+\end{proposition}
+
+\begin{proof}
+By \cite{ACZ2023} (P2--P4), a $\tau=3$ unit-weight digraph with $\rho(3,D)\le 3$ has
+three disjoint dijoins. Hence a counterexample has $\rho(3,D)\ge4$. Size-$3$-purity
+forces $\rho(3,D)=0$ (Corollary~\ref{cor:rho0}), so a counterexample is not
+size-$3$-pure.
+\end{proof}
+
+This sharpens Remark~\ref{rem:acz-scope} (``$\rho$ need not vanish'') to the exact open
+layer $\rho\ge4$. That layer first appears late:
+
+\begin{observation}[The first open layer is cleared at its minimum size]\label{obs:rho4}
+Among simple $\tau=3$ DAGs, $\max\rho(3,D)$ is $1,2,3,4$ at $n=4,5,6,7$ (exhaustive up to
+relabelling, one representative per fixed topological order, \texttt{general/rho\_maxima.py},
+log \texttt{results/rho\_maxima.log}; the bound $\rho\le4$ at $n=7$ is also forced by
+$\sum_v(\beta_v\bmod 3)\equiv\sum_v\beta_v=0\pmod 3$ and $\le 2n$); the value
+$\rho(3,D)=4$ first occurs at $n=7$. Hence the exhaustive census of all simple DAGs on
+$n\le 7$ (Observation~\ref{obs:census}) already tests every $\rho=4$ instance at its
+smallest vertex count, and finds no packing failure. Beyond it, random and
+multigraph-biased search over the $\rho\in\{4,5,6\}$ layers found no failure:
+\texttt{general/search.py} reaches $\rho$ up to $6$ with $0$ packing failures (log
+\texttt{general/search\_out.log}), and \texttt{general/aug.py} packing-tests $43$ instances
+at $\rho\ge4$ ($39$ at $\rho=4$, $3$ at $\rho=5$, $1$ at $\rho=6$) with $0$ failures (log
+\texttt{general/aug\_out.log}). (Its separate augmentation-hypothesis screen over $1182$
+mixed-size $\tau=3$ instances is not a packing test: the hypothesis held in $0$ cases, so
+the packing check it guards never fired.)
+\end{observation}
+
+\subsection{Obstruction localization}
+
+\begin{remark}[The size-$3$ structure is never the obstruction]\label{rem:localization}
+For \emph{every} $\tau=3$ digraph the minimum-dicut conflict graph is $3$-colourable
+(Corollary~\ref{cor:ghs3col}). In the packing-as-polychromatic-colouring picture
+(below), a proper colouring of that conflict graph already makes every \emph{minimum}
+(size-$3$) dicut colourful. So in any $\tau=3$ counterexample the failure lives
+\emph{entirely} in the size-$\ge4$ minimal dicuts that cannot simultaneously be made
+polychromatic---the size-$3$ layer is never the obstruction. A minimum counterexample
+thus has $\tau=3$, $\nu=2$, a minimal dicut of size $\ge4$, and $\rho(3,D)\ge4$.
+\end{remark}
+
+\subsection{The two-stage approach fails: transversal choice is coupled}
+
+Three disjoint dijoins exist iff the arcs admit a partial $3$-colouring making
+\emph{every} minimal dicut polychromatic (see every colour); this is the
+mixed-size form of the partial-colouring viewpoint of \cite{GHS2022} (Remark~5.1), and
+we claim no novelty for it---it is the correct lens, not a new theorem. We verified it
+against the SAT/ILP packer on $637$ $\tau=3$ instances ($628$ of mixed size, with
+minimal-dicut sizes up to the low $20$s), $0$ disagreements (\texttt{general/search.py}).
+
+Because \cite{GHS2022} hands us a proper $3$-colouring of the size-$3$ dicuts for free
+(a ``transversal triple''), it is tempting to attack the general case in two stages:
+first fix such a colouring, then extend it over the free arcs to make the large minimal
+dicuts polychromatic. This cannot work: the choice of transversal triple is
+\emph{coupled} to the large dicuts.
+
+\begin{proposition}[Coupling]\label{prop:couple}
+There is a $\tau=3$ digraph with three disjoint dijoins in which some proper
+$3$-colourings of the size-$3$ conflict graph do \emph{not} extend to a polychromatic
+colouring of the size-$\ge4$ minimal dicuts. Hence ``fix a GHS transversal triple, then
+cover the large dicuts'' is not a valid two-stage strategy; the two choices must be made
+together.
+\end{proposition}
+
+\begin{proof}[Computer-assisted witness]
+Take the $9$-vertex digraph (a multigraph) with arcs
+\[
+   (0,1),(0,2),(0,3),(1,3)^2,(1,4)^2,(1,7)^2,(2,5),(2,8),(3,8),(4,6)^2,(5,6),(5,7),(5,8),
+\]
+where $(\cdot)^2$ is a parallel pair; $\tau=3$, and it has three disjoint dijoins. Its
+$16$ inclusion-minimal dicuts split into $5$ of size $3$ (on $14$ ``core'' arcs) and
+$11$ of size $\ge4$ (sizes $4,5,6,6,6,7,7,8,8,9,9$), leaving $3$ free arcs shared among
+the large dicuts. Enumerating all proper $3$-colourings of the size-$3$ conflict graph
+(rainbow on each size-$3$ dicut) and testing, for each, whether the $3$ free arcs can be
+coloured to make every large dicut polychromatic: of the $2592$ proper colourings, $576$
+do \emph{not} extend (equivalently, $96$ of the $432$ colour-permutation classes), while
+three disjoint dijoins exist. Machine-checked in
+\texttt{general/verify\_couple\_witness.py}.
+\end{proof}
+
+The correct object for the open $\rho\ge4$ region is therefore the coupled polychromatic
+$3$-colouring of the \emph{full} minimal-dicut hypergraph, not a size-$3$ colouring
+extended afterwards.
+
+\subsection{Abdi--Cornu\'ejols--Zlatin's Question 8.1 at $\rho=4$: partial answers}\label{sec:q81}
+
+For the sink-regular $(3,4)$-bipartite digraphs that carry the $\rho=4$ layer,
+\cite{ACZ2023} reduce Woodall to a matroid question. To such a digraph they attach a
+matroid $M_1(D,\mathbf1)$ on its $12$ active vertices, of rank $\rho(3,D)$; three dijoins
+follow (their Theorem~6.5) once the active vertices partition into $3$ bases
+$Q_1,Q_2,Q_3$ with $M_1|(Q_1\cup Q_2)$ \emph{strongly base orderable} (SBO). (At unit
+weight a basis of $M_1$ is admissible---their Remark~5.7---so a partition into
+$M_1$-bases is the requisite partition into admissible sets that Theorem~6.5 consumes.)
+Whether such a partition exists is their \textbf{Question~8.1} (for $\tau=3$). It is affirmative for
+$\rho(3,D)\le3$: for $\rho\le2$ the matroid $M_1$ has rank $\le2$ and is SBO outright
+(their Corollary~5.16), and for $\rho=3$ it follows from their Theorem~6.8, via the
+rank-$3$ Lemma~6.7 that any $9$-element matroid partitioned into three bases can be
+re-partitioned so some pair-union $\not\cong M(K_4)$, hence (Brualdi's Lemma~6.6, $M(K_4)$
+the unique non-SBO matroid on $\le6$ elements) SBO. It is \emph{open} for $\rho=4$, where
+$M_1$ has rank $4$ on $12$ elements. We record two partial answers (a refutation and a
+reduction) and an empirical observation; they concern the matroid side and are independent
+of the conflict-graph results above.
+
+\begin{proposition}[The pure-matroid rank-$4$ lemma is false]\label{prop:rank4false}
+The rank-$4$ analogue of Lemma~6.7---``every rank-$4$ matroid on $12$ elements that
+partitions into three bases can be re-partitioned so some pair-union is SBO''---is false.
+An explicit counterexample is the $\mathrm{GF}(2)$-representable matroid on the $12$
+columns
+\[
+   0001,\,0010,\,0101,\,0111,\,1011,\,0100,\,0110,\,1000,\,1001,\,1101,\,0011,\,1111
+   \ \in\ \mathrm{GF}(2)^4 :
+\]
+it has rank $4$, $304$ bases, and $1296$ partitions into three bases, and for
+\emph{every} one of them all three pair-unions $M|(Q_i\cup Q_j)$ are non-SBO. Consequently
+any proof of Question~8.1 at $\rho=4$ must use the digraph structure of $M_1$, not matroid
+theory alone.
+\end{proposition}
+
+This is a computer-assisted refutation (\texttt{general/rank4/repr\_matroid.py}, with the
+explicit certificate in \texttt{general/rank4/gf2\_witness.log}; the SBO tester is
+validated against a full-bijection reference and on $M(K_4)$, uniform, and transversal
+matroids). Dense $\mathrm{GF}(2)$-representable rank-$4$ matroids on $12$ elements are
+counterexamples in bulk---of $2{,}000$ random $3$-base-partitionable such matroids,
+\emph{all} $2{,}000$ fail the lemma ($0$ satisfy it;
+\texttt{general/rank4/repr\_matroid.py}, log \texttt{results/gf2\_lemma\_search.log})---but
+the single matrix above suffices.
+
+\begin{proposition}[Decomposable $M_1$ reduces to rank $3$]\label{prop:decompM1}
+If $M_1(D,\mathbf1)=N\oplus F$ with $N$ of rank $3$ on $9$ elements and $F$ of rank $1$,
+then $D$ satisfies Question~8.1 (for $\tau=3$).
+\end{proposition}
+
+\begin{proof}
+A base of $N\oplus F$ is $N_i\cup\{f_i\}$ with $N_i$ a base of $N$ and $f_i$ a base of the
+rank-$1$ $F$; a partition of the ground set into three bases $Q_i=N_i\cup\{f_i\}$ restricts
+to a partition of $N$ into $N_1,N_2,N_3$ and of $F$ into $f_1,f_2,f_3$. For any $i,j$,
+$M_1|(Q_i\cup Q_j)=N|(N_i\cup N_j)\ \oplus\ F|\{f_i,f_j\}$. The second summand has rank
+$1$, hence is SBO (any matroid of rank $\le2$ is SBO); and SBO is preserved by direct sums
+(a base-ordering bijection splits across the summands). So $M_1|(Q_i\cup Q_j)$ is SBO iff
+$N|(N_i\cup N_j)$ is. By Lemma~6.7 applied to $N$ we may re-choose $N_1,N_2,N_3$ so that
+$N|(N_1\cup N_2)\not\cong M(K_4)$, hence SBO (Lemma~6.6); taking $Q_i=N_i\cup\{f_i\}$ for
+this re-partition gives $M_1|(Q_1\cup Q_2)$ SBO.
+\end{proof}
+
+Proposition~\ref{prop:decompM1} covers \emph{every} decomposable case, not only the
+$3{+}1$ split it names. First, if a decomposable $M_1$ is itself SBO the dodge is
+immediate---every pair-union $M_1|(Q_i\cup Q_j)$ is a restriction of an SBO matroid,
+hence SBO by Brualdi's Lemma~5.10---so only the \emph{non}-SBO decomposable case needs
+the proposition. And that case is exactly the $3{+}1$ split: in a rank-$4$ matroid
+partitioned into three bases, each component $C$ is itself partitioned into three bases
+by the restrictions, so $|E_C|=3\,r_C$; a component of rank $\le2$ is SBO
+(Corollary~5.16), and SBO is preserved by direct sums, so a non-SBO decomposable matroid
+has a non-SBO component of rank $\ge3$. With total rank $4$ the only possibility is one
+rank-$3$ component and one rank-$1$ component---exactly the hypothesis of
+Proposition~\ref{prop:decompM1}. Hence any decomposable $M_1$ satisfies the dodge (the
+SBO ones trivially, the non-SBO ones by the proposition), and \emph{the open case of
+Question~8.1 at $\rho=4$ is the connected (indecomposable) non-SBO $M_1$.} (We caution that a naive attempt to
+\emph{realize} a non-SBO decomposable $M_1$ by a disjoint union of digraphs fails: a
+disjoint union has an empty dicut, so its minimum dicut is $0$ and it is not a valid
+sink-regular instance; whether a non-SBO decomposable $M_1$ is realizable at all we leave
+open.)
+
+\begin{observation}[No realizable non-SBO $M_1$ found, within reach]\label{obs:q81}
+Random sink-regular $(3,4)$-bipartite $\rho=4$ digraphs give $M_1=U(4,12)$ (uniform, hence
+SBO), which is why unstructured search is uninformative here. Structured generators do
+produce non-uniform $M_1$. We took the $900$ most degenerate harvested candidates and
+validated each by computing its exact minimum dicut (\texttt{run\_informative.py},
+function \texttt{min\_dicut\_tau}): only $766$ are genuine $\tau=3$ instances; of the rest,
+$131$ are connected with $\tau=2$ and $3$ are disconnected ($\tau=0$). The generator emits
+these too, and the builder still forms an $M_1$ from them, but they are not $\tau=3$ ACZ
+instances and are discarded. $M_1$ is built with the corrected constructor
+\texttt{m1build\_fixed} (see \S\ref{sec:methods}); on the valid subset the corrected and
+the earlier builders in fact produce \emph{identical} matroids (base sets agree on all
+$766$, \texttt{general/rank4/compare\_builders.py}, log
+\texttt{results/builder\_compare.log}). The reason: the dropped constraint is
+matroid-changing (i.e.\ produces a spurious base) only for a \emph{proper nonempty}
+source-subset $S$ that reaches only sinks it fully covers, and such an $S$ makes
+$S\cup\{\text{covered sinks}\}$ a nontrivial down-set with an empty dicut---a $\tau=0$
+witness. (The all-sources subset also reaches only covered sinks, but yields the trivial
+$U=V$ and hence only a vacuous constraint, harmless even in valid instances.) So the only
+matroid-changing omissions fall on the discarded $\tau=0$ instances.
+Restricted to the valid subset the non-uniform $M_1$ run from $180$ up to $427$ bases (the
+smaller counts, down to $84$, arise only from the discarded invalid candidates). All $766$
+valid instances are globally SBO---no realizable non-SBO $M_1$ was observed
+(\texttt{general/rank4/structured.py}, \texttt{general/rank4/run\_informative.py}, log
+\texttt{results/q81\_validated\_sweep.log}).
+\emph{Reach caveat:}
+the $M_1$-builder enumerates dicut source-subsets and so caps near $15$ sources; instances
+with more sources are unexplored, so the negative search does not exclude larger non-SBO
+$M_1$. It is consistent with, but does not prove, that realizable $M_1$ always satisfy the
+dodge.
+\end{observation}
+
+\begin{remark}\label{rem:q81-gammoid}
+The natural hope ``realizable $M_1$ are gammoids/transversal, hence SBO''---gammoids, and
+in particular transversal matroids, being strongly base orderable
+\cite{IngletonPiff1973, Oxley2011}---is false already
+at rank $3$: Abdi--Cornu\'ejols--Zlatin's $27$-vertex witness $D_{27}$ (12 sources, 15
+sinks) is a $\tau=3$, $\rho=3$ digraph whose $M_1(D_{27},\mathbf1)$ (rank $3$ on $9$ active
+vertices) has an $M(K_4)$ restriction, and $M(K_4)$ is not base-orderable (the smallest
+such matroid \cite{Oxley2011}), so that $M_1$ is neither a gammoid nor transversal nor SBO.
+Thus \emph{connected non-SBO realizable $M_1$ already exist at $\rho=3$}, where
+Question~8.1 is nonetheless settled (via the rank-$3$ dodge, their Theorem~6.8); it is
+precisely at $\rho=4$ that whether a connected non-SBO realizable $M_1$ exists is open
+(Observation~\ref{obs:q81} found none within reach). Any theorem forcing SBO from
+structural properties of $M_1$ at $\rho=4$ would thus have to be genuinely
+rank-$4$-specific.
+\end{remark}
+
+% ===========================================================================
+\section{Computational methodology}\label{sec:methods}
+% ===========================================================================
+
+All computations are reproducible from the code in the repository; we summarize the
+load-bearing tools and their validation.
+
+\paragraph{Exact packing verifier (\texttt{verifier.py}).} Minimum dicut is
+computed by enumerating down-sets (subsets closed under in-neighbours) and taking
+the smallest $|\dcut{S}|$. A packing of $k$ disjoint dijoins is decided \emph{twice
+independently}: as a SAT instance (python-sat / Glucose, one Boolean per
+arc--colour with rainbow/covering clauses per minimal dicut) and as an integer
+program (PuLP / CBC), with a brute-force fallback for the smallest cases. In the
+census the SAT packer is primary and the ILP is invoked as an independent check
+whenever the SAT packer reports a failure; as there were none, the two were run
+together on the self-tests, where they agree. The verifier
+passes $33/33$ self-tests, including exact reproduction of the
+Cornu\'ejols--Guenin weighted non-packing clutters $D_2,D_3$
+($\nu_{\text{restricted}}=1<\tau=2$), a positive control that the packing model
+detects real failures.
+
+\paragraph{Reduction and census tooling (\texttt{tau3\_theory.py},
+\texttt{census\_classify.py}, \texttt{graphclass.py}).} Minimal dicuts, the
+conflict graph, $3$-colourability (backtracking), and the $K_4$-pattern detector,
+each cross-checked against the SAT packer. Perfect-subclass membership uses
+Golumbic's $\Gamma$-forcing for comparability, Gilmore--Hoffman for interval
+graphs, an induced-cycle walk for holes/antiholes and the Strong Perfect Graph
+Theorem, and exhaustive-order backtracking for perfect orderability; the odd
+hole/antihole census is re-run by a second independent implementation
+(\texttt{independent\_perfect.py}) on the cached uniques
+(\texttt{results/uniques\_n7.tsv}).
+
+\paragraph{Exact synthesis encoder (\texttt{c7\_exact.py}).} For a target cut
+family over hole-arc labels and a vertex bound $N$, the encoder searches for a DAG
+realizing the pattern exactly. Vertices carry profile bits $p[v][j]$; arcs carry a
+one-of selector for their cross-vector $\pi(\tail)\setminus\pi(\head)\in\{\emptyset\}
+\cup\{\text{window incidence vectors}\}$; base clauses force monotone profiles on
+arcs, each nonzero incidence vector realized exactly once, and each $S_j$
+nontrivial. A provably-WLOG symmetry break orders vertices by profile-as-integer
+descending (valid because every arc drops the profile). The constraint $\tau=3$ is
+enforced exactly, either lazily (solve, build the DAG, run \texttt{min\_dicut}; on
+a down-set $X$ with $|\dcut{X}|<3$ add the sound permanent clause ``some arc enters
+$X$'' $\lor$ ``$\ge 3$ arcs leave $X$''; resolve) or eagerly (add that clause for
+all $2^N-2$ nontrivial $X$ up front). In any DAG realizing the pattern each arc's
+cross-vector is forced, so the restriction is lossless and every added clause is a
+true necessary condition: \textbf{SAT at $N$ $\Rightarrow$ a genuine $\tau=3$ pattern
+DAG on exactly $N$ vertices; UNSAT at $N$ $\Rightarrow$ no such DAG on exactly $N$
+vertices} (so UNSAT at each $N\le N_0$ excludes all sizes up to $N_0$). The
+encoder is validated by controls: the oriented $K_{3,3}$ family is recovered as SAT
+at $N=6$ (a realizable, $3$-colourable conflict graph---not a counterexample); the
+$K_4$ pattern is UNSAT at $N=4,\dots,7$ and the hub-$W_5$ is UNSAT at $N=6,\dots,9$,
+reproducing Theorems~\ref{thm:k4} and~\ref{thm:hubwheel}. During development the
+negative controls also caught a soundness bug (an early encoder allowed an arc's
+region to contain $\bot$ or $\top$, returning a spurious SAT on the $K_4$ pattern);
+adding ``region $\subseteq$ nontrivial elements'' fixed it and restored agreement
+with the proven no-gos.
+
+\paragraph{Finite verification for Theorem~\ref{thm:c7} (\texttt{scratch\_*.py}).}
+The no-odd-antihole proof's computational half has three independently checkable
+parts. \texttt{scratch\_exhaust2.py} enumerates all $16^7=268{,}435{,}456$ tail
+configurations of the profile digraph $H$ and computes $\tau(H)$ over its down-sets,
+in $16$ slices, confirming the maximum is $1$
+(\texttt{results/c7\_exhaust\_full.log}); a weak-connectivity prefilter disposes of
+the configurations that already have a cut-$0$ down-set, leaving only the $7$--$348$
+weakly connected ones per $16^6$ slice for the exact minimisation.
+\texttt{scratch\_crosscheck.py} recomputes $\tau(H)$ as an independent min-closure
+integer program (PuLP/CBC) over the $500$ weakly connected configurations recorded in
+\texttt{results/c7\_connected\_dump.txt} ($0$ mismatches, max $\tau(H)=1$)---these
+being the only configurations that can have $\tau(H)\ge1$, the rest disposed of by the
+prefilter. \texttt{scratch\_lemma\_check.py} machine-checks the Reduction
+Lemma~\ref{lem:reduction} on genuine profile-DAGs from the exact encoder
+($N=8,\dots,16$): the pullback $X$ is a valid down-set with
+$|\dcut{X}_D|=\tau(H)$ and $\tau(D)\le\tau(H)$ in every case. Finally
+\texttt{scratch\_repro.py} exhibits the $N=20$ profile DAG that satisfies all
+source/sink degree bounds yet has true $\tau=1$ (an interior down-set with one
+leaving arc), the witness that the boundary degree-balance route cannot certify
+$\Cbar_7$ (Remark~\ref{rem:nocert}). The hand-proved Reduction
+Lemma~\ref{lem:reduction} is what reduces the size-independent statement to this
+finite, $N$-free computation.
+
+\paragraph{Odd-hole encoder (\texttt{oddhole\_exact.py}).} The full encoder decides
+induced $C_m$ with all constraints. Because an odd hole is sparse (the third arc
+$g_j$ of each designated cut is never a hole-arc), it fixes \emph{only} the
+hole-arcs' cross-vectors, via the Arc-Separation Lemma~\ref{lem:sep}, and leaves each
+$g_j$ free---hard-coding it would be a restriction and could yield a false no-go, so
+this is what preserves completeness. Inducedness and $\tau=3$ are enforced eagerly or
+by lazy CEGAR, the two procedures agreeing on every verdict; it is validated by
+recovering the even-hole realizers ($C_4$ as a census unique, $C_6$ inside the
+oriented $K_{3,3}$ whose conflict graph is $L(K_{3,3})$), and it supplies the sound
+small-$N$ verdicts of Observation~\ref{obs:oddholeprofile}: over \emph{simple}
+digraphs on \emph{exactly} $N$ vertices, $C_5$ is UNSAT for $N\le 10$ and $C_7$ for
+$N\le 9$.
+
+\paragraph{The $P_m$ decider (\texttt{perfection2/pm\_sat.py},
+\texttt{perfection2/pm\_enum.py}, \texttt{perfection2/pm\_brute.c}).} This is what
+Theorem~\ref{thm:c5c7c9} rests on. \texttt{pm\_sat.py} builds, per $g$-block partition, a
+static CNF over the tail bits from conditions (N1)--(N2) of \S\ref{sec:pmdecide},
+indexed by up-closed families $\mathcal U\subseteq2^{\Z_m}$ drawn from a universe fixed
+before the search; every model is then checked exactly, by constructing $H_m$ and
+enumerating all its down-sets. No clause is ever keyed to a vertex set of a model---the
+defect diagnosed in Remark~\ref{rem:relaxation}---so unsatisfiability is a sound proof of
+$P_m$ infeasibility, and since (N1)--(N2) are necessary and the exact checker is
+complete, the decision is complete too. \texttt{pm\_enum.py} is a solver-free Python
+brute force and \texttt{pm\_brute.c} an independent C brute force; their overlapping
+small-$m$ counts and verdicts agree with \texttt{pm\_sat.py}. This is not a second
+implementation of the $P_9$ run.
+The controls are listed in \S\ref{sec:pmdecide} and their logs are in
+\texttt{perfection2/}; the load-bearing ones are that genuine $C_4/C_6/C_8$
+configurations are accepted by the static CNF, that switching off condition (B) turns
+$m=5,7$ satisfiable, that CaDiCaL reproduces Glucose's $P_5,P_7$ verdicts, that the
+$D_m$ class reduction can be switched off for $P_5,P_7$ without changing them, and that
+the C brute force finds $0$ feasible configurations among all $2{,}352{,}161{,}439$
+placements at $m=5$. The $P_9$ verdict instead rests on the $1{,}350$ representative run
+and \texttt{dedup\_sound.py}'s exhaustive orbit-fibre and structural-equivariance
+certificate over all $21{,}147$ partitions; there is no symmetry-off $P_9$ run.
+
+\paragraph{Profile-relaxation decider (\texttt{scratch\_profile\_relax.py}): sound at a
+fixed $N$, unsound for the $\forall N$ transfer.} This CEGAR is not used for any claim in
+the paper; we describe it because an earlier draft did use it, and because the exact
+sense in which it is and is not sound was settled by machine check
+(\texttt{perfection2/check\_schema.py}, \texttt{perfection2/strictness\_witness.py}) and
+is worth recording. It enforces $\tau\ge3$ and inducedness only through profile-defined
+down-sets, learning for a violating profile-defined $X$ the \emph{unconditional} clause
+``$X$ is not a down-set, or $\ge3$ arcs leave $X$'' (and the analogous chord clause).
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{Sound at $N$.} Both clause schemas are formulas in the arc and hole-label
+variables at a concrete $X$; no profile variable occurs, profile-definedness governing
+only which $X$ the oracle selects. \texttt{check\_schema.py} evaluates them at
+\emph{every} one of the $2^N$ vertex subsets against seven independently verified genuine
+realizers ($C_4$ at $N=4,5$; $C_6$ at $N=6,7,8$; $C_8$ at $N=8,9$): $19{,}546$ instances,
+$0$ violations. It also pins each realizer's primary assignment (\texttt{arc}, \texttt{p},
+\texttt{he}, \texttt{cross}) as units, adds the base clauses \emph{plus} the eager
+$\tau$ and inducedness families---every clause the CEGAR could ever learn, at once---and
+finds the CNF satisfiable in all seven cases, auxiliaries included. So CEGAR-UNSAT at $N$
+soundly excludes a genuine realizer on $N$ vertices.
+\item \emph{Unsound for the transfer.} The learned clause is strictly stronger than the
+profile-relaxation's conditional constraint, so its UNSAT is UNSAT of a stronger system.
+\texttt{strictness\_witness.py} makes this concrete: padding the genuine $C_8$ realizer
+from $8$ to $9$ vertices as the monotonicity argument prescribes gives, for all $8$
+choices of duplicated vertex, a legitimate relaxation model whose $X_0=V\setminus\{v'\}$
+is a down-set with one leaving arc, and the real CEGAR run at $N=9$ learns the clause for
+that exact $X_0$ in $8$ cases out of $8$ ($3$ of $6$ for $C_6$ padded $6\to7$). Its
+clause set demonstrably excludes legitimate relaxation models.
+\end{itemize}
+(A separate, earlier bug---identifying hole-arcs by cross-vector \emph{shape}
+$\{i-1,i\}$, which a $g$-arc may share, producing spurious chords---was fixed by
+selector-based identification, verified by the $C_8$ control that the shape-based version
+wrongly reported UNSAT. Re-running the fixed tool, $C_4$, $C_6$ and $C_8$ are SAT
+throughout the ranges we swept, so no monotonicity violation survives the fix; the
+pre-fix logs in \texttt{results/} are a development record only.)
+
+\paragraph{Matroid tooling for Question~8.1.} The scripts are
+\texttt{breakthrough/m1build\_fixed.py} and \texttt{general/rank4/matroid.py}. For a
+sink-regular $(3,4)$-bipartite
+digraph, $M_1(D,\mathbf 1)$ is built by \texttt{m1build\_fixed.build\_M1}, which imposes,
+for every source-subset $S$, the dicut constraint $|Q\cap S|\ge 1+\mathrm{disc}(U)$ from
+the maximal down-set $U=S\cup\{\text{sinks covered by }S\}$. A superseded builder
+(\texttt{general/rank4/m1build.py}) dropped this constraint whenever every sink $S$ reaches is fully
+covered---missing the genuine drop-one-covered-sink dicut (of size $3$, giving
+$|Q\cap S|\ge\mathrm{cov}(S)-|S|$) and thereby reporting \emph{spurious} bases. The
+corrected builder is validated against an independent all-dicut brute-force reference on
+random bipartite instances ($0$ mismatches, \texttt{breakthrough/verify\_step0.py}) and on
+hand examples. The distinction is immaterial on the
+valid $\tau=3$ sweep of Observation~\ref{obs:q81}: the omission is matroid-changing only
+for a \emph{proper nonempty} source-subset reaching only sinks it fully covers---which is a
+$\tau=0$ witness (the all-sources subset also has the property but yields the trivial $U=V$
+and a vacuous constraint, harmless in valid instances)---so the two builders agree on all
+$766$ valid instances (base sets identical). The corrected builder is nonetheless the one
+used, and the sweep is now $\tau$-validated
+(\texttt{general/rank4/run\_informative.py}, \texttt{min\_dicut\_tau}).
+Strong base
+orderability is tested by \texttt{matroid.is\_sbo}, validated against a full-bijection
+reference and on $M(K_4)$ (non-SBO), uniform, and transversal matroids.
+
+\paragraph{Reproducibility.} The result logs cited in
+Observations~\ref{obs:census}--\ref{obs:oddholeprofile} are in \texttt{results/}:
+the exhaustive $n=7$ sweep, the perfection census
+(\texttt{residual\_census.log}: $0$ odd holes, $0$ odd antiholes, $0$ instances
+with $\chi\ge 4$ over $147{,}978$ conflict graphs), the Triangle-Lemma ingredient
+check (\texttt{verify\_h1proof\_n7.log}: $0$ violations over $756{,}601$ realizer
+triples), the $\Cbar_7$ eager sweep (\texttt{c7\_final\_hunt.log}), the exhaustive
+profile-digraph verification (\texttt{c7\_exhaust\_full.log}: max $\tau(H)=1$ over
+$16^7$ configurations), the degree-condition scaling
+(\texttt{c7\_singleton\_scaling.log}: UNSAT to $N=19$, SAT at $N=20$), and the full
+odd-hole sweeps (\texttt{oddhole\_c5\_eager.log},
+\texttt{oddhole\_c7\_induced.log}, \texttt{oddhole\_c6\_eager.log}), and the $N=11$
+exclusion of $C_5$ (\texttt{c5\_close\_run.log} Glucose3;
+\texttt{c5\_reverify\_cadical.log} CaDiCaL; \texttt{c5\_symbreak\_check.log}
+symmetry-off control), whose status is as Remark~\ref{rem:c5history} describes. The
+$P_m$ decision of \S\ref{sec:pmdecide} and its controls are in \texttt{perfection2/},
+summarised in \texttt{perfection2/PROGRESS.md}: the per-partition verdicts
+(\texttt{p5\_perpart.log}, \texttt{p7\_mod.log}, \texttt{p6\_mod.log}), the runs with the
+$D_m$ class reduction disabled (\texttt{p5\_nodedup.log} over all $52$ partitions,
+\texttt{p7\_nodedup.log} over all $877$), the second-solver cross-run
+(\texttt{cadical\_check.log}), the independent C brute force
+(\texttt{pm\_brute5.log}), the encoder control on genuine configurations
+(\texttt{validate.log}), and the parity enumeration (\texttt{parity6.log}). The $P_9$
+representative run is \texttt{p9\_mod.log}, replayed in full with per-representative
+records and source hashes in \texttt{p9\_checked/shard-\{0,1,2,3\}.jsonl} (checked by
+\texttt{run\_modular\_sweep.py aggregate}); its dependency statement and quotient
+certificate are \texttt{P9\_STATUS.md} and \texttt{dedup\_sound\_final.log}. The two
+soundness machine-checks of Remark~\ref{rem:relaxation} are
+\texttt{perfection2/check\_schema.py} and
+\texttt{perfection2/strictness\_witness.py}. Logs from superseded prototypes---in
+particular the pre-fix, shape-based profile-relaxation runs---are retained in
+\texttt{results/} only as a development record and carry no claim.
+
+\paragraph{Solver versions and environment.} The computations use Python~3.10 with
+\texttt{python-sat}~1.9 (Glucose backend) for SAT, \texttt{PuLP}~3.3 with the bundled
+CBC for integer programming, and \texttt{networkx}~3.4 for graph-class tests; the
+exhaustive enumerations and the $16^7$ profile-digraph sweep use only the standard
+library. Reported wall-clock figures are single-core on a commodity laptop. The results
+are combinatorial verdicts (SAT/UNSAT, min-cut values, isomorphism-class membership) and
+do not depend on solver versions; the exact versions are listed in \texttt{ENVIRONMENT.txt}
+in the repository.
+
+% ===========================================================================
+\section{Concluding remarks}
+% ===========================================================================
+
+The structural facts about the minimum-dicut conflict graph of a $\tau=3$ digraph---that
+it is $3$-colourable, has $\omega\le3$, and omits $K_4$, the odd wheels, and the long
+odd antiholes, and that Woodall's conjecture holds on the size-$3$-pure class---are all
+consequences of the Gollin--Heuer--Stavropoulos theorem \cite{GHS2022}, as we set out in
+\S\ref{sec:ghs}; the parameter $\rho$ of \cite{ACZ2023} gives a second route to the
+size-$3$-pure case. We have tried to state this plainly: those are not our theorems.
+
+What we contribute sits on top of that reduction. The conflict graph is $3$-colourable,
+but is it \emph{perfect}? Perfection is strictly stronger---it constrains every induced
+subgraph, whereas an induced subgraph of a conflict graph need not itself be one---and it
+is settled by neither \cite{GHS2022} nor \cite{ACZ2023}. By the Strong Perfect Graph
+Theorem and the antihole bound, perfection is equivalent to the absence of an induced odd
+hole (Theorem~\ref{thm:conditional}), and odd holes are exactly what a colouring
+argument cannot see. Toward this we offer: a lattice/modularity refinement of the
+corner-closure of \cite{GHS2022} and a Triangle Lemma---every conflict triangle is a
+single minimum dicut---that a colouring does not give; a profile reduction giving a single
+finite \emph{sufficient} obstruction $P_m$ for ``no induced $C_m$ at $\tau=3$, for all
+$N$'' (its infeasibility implies the exclusion; the converse is not claimed), a sound and
+complete procedure that decides $P_m$, and the antihole $\Cbar_7$ excluded in full (for
+all $N$) as the template; and an exhaustive census to seven vertices ($387{,}034$ DAGs
+with $\tau\ge3$; the $286{,}025$ with $\tau=3$ carry the conflict graphs) in which
+$\nu=\tau$ always, every conflict graph is perfect, and no induced odd hole occurs.
+
+Running that procedure settles the three shortest odd holes outright: $P_5,P_7,P_9$ are
+infeasible, so no $\tau=3$ conflict graph contains an induced $C_5,C_7$, or $C_9$ at any
+$N$, and with $\Cbar_5\cong C_5$ the smallest odd antihole goes too. What remains is odd
+$m\ge11$. Each such length is now decidable rather than blocked---the obstacle is compute,
+not method---but a \emph{uniform} argument is still missing, and the paper isolates where
+it should come from. The even realizers all carry a proper $2$-colouring of $\Z_m$ in
+their profiles, and the Parity Lemma shows that a single structural hypothesis (S) on the
+hole-arc profiles forces $m$ even; (S) holds in all $30$ feasible configurations at $m=6$
+and fails at the degenerate $m=4$, so a proof of it for $m\ge5$ would close the whole
+family. That is the analogue, for odd holes, of the closed-form certificate the $\Cbar_7$
+argument still lacks, and it is where the remaining difficulty concentrates.
+
+Away from the conflict graph, the general $\tau=3$ case of Woodall (\S\ref{sec:general})
+is open exactly on the layer $\rho(3,D)\ge4$, and its matroid formulation is
+Abdi--Cornu\'ejols--Zlatin's Question~8.1 at $\rho=4$. We have shown that the rank-$4$
+analogue of their key lemma fails as pure matroid theory, that the decomposable case
+reduces to their rank-$3$ result, and that the residual is the connected non-SBO
+matroid $M_1$---the same coupling between minimum dicuts and the rest that the conflict
+graph sees, now on the matroid side.
+
+\section*{Acknowledgments}
+
+Prepared with AI assistance (Anthropic Claude: Claude Fable 5, Claude Opus 5, Claude Opus 5.5; OpenAI Codex: gpt-5.6-sol) under the author's direction; not independently refereed. The
+structural results this paper builds on are not ours and are attributed in the text: the
+$3$-colourability and size-$3$-pure packing facts to Gollin, Heuer and Stavropoulos
+(\S\ref{sec:ghs}, \cite{GHS2022}), and the $\rho$-parameter route and Question~8.1 to
+Abdi, Cornu\'ejols and Zlatin (\S\S\ref{sec:acz},~\ref{sec:q81}, \cite{ACZ2023}). All
+computational claims are reproducible from the code and logs cited in
+\S\ref{sec:methods}.
+
+% ===========================================================================
+\begin{thebibliography}{99}
+% ===========================================================================
+
+\bibitem{GHS2022}
+J.~P.~Gollin, K.~Heuer, and K.~Stavropoulos,
+\emph{Disjoint dijoins for classes of dicuts in finite and infinite digraphs},
+Combinatorial Theory \textbf{2} (2022), no.~3, \#16.
+\texttt{doi:10.5070/C62359180}. arXiv:2109.03518. Their Theorem~4: in every digraph
+with a finite dicut, the minimum dicut size $\tau$ equals the maximum number of
+pairwise disjoint $B_{\min}$-dijoins (edge sets meeting every \emph{minimum} dicut);
+the enabling notion is that the class $B_{\min}$ of minimum dicuts is
+\emph{corner-closed} (Lemma~5.3, Theorem~5.2).
+
+\bibitem{ACZ2023}
+A.~Abdi, G.~Cornu\'ejols, and M.~Zlatin,
+\emph{On packing dijoins in digraphs and weighted digraphs},
+SIAM Journal on Discrete Mathematics \textbf{37} (2023), no.~4, 2417--2461.
+arXiv:2202.00392. \textbf{All theorem, lemma, remark, and question numbers we cite
+(e.g.\ Theorem~3.11, Remark~5.7, Corollary~5.16, Theorem~6.5, Lemma~6.6, Lemma~6.7,
+Theorem~6.8, Question~8.1) follow the arXiv version~2202.00392, which we read; the
+published SIAM version renumbers.} Introduces the parameter
+$\rho(\tau,D,w)=\frac1\tau\sum_{v}\bigl(w(\dout(v))-w(\dsin(v))\bmod\tau\bigr)$
+and proves, for digraphs where every dicut has weight $\ge\tau$: (P2, Theorem~3.11)
+$\rho\le 1$ yields an equitable $w$-weighted packing of $\tau$ dijoins; (P3)
+$\rho=2$ yields a packing of $\tau$ dijoins; (P4) $\rho=3$, $\tau=3$, $w=\mathbf 1$
+yields a partition into three dijoins. P3 does not extend to $\rho\ge3$ for general
+$w$, and P4 is stated for unit weights.
+
+\bibitem{CornuejolsLiuRavi2025}
+G.~Cornu\'ejols, S.~Liu, and R.~Ravi,
+\emph{Approximately packing dijoins via nowhere-zero flows},
+Combinatorica \textbf{45} (2025), no.~3, article~32. An extended abstract
+appeared in \emph{Integer Programming and Combinatorial Optimization (IPCO
+2024)}, Lecture Notes in Computer Science \textbf{14679}, Springer, 2024.
+Establishes at least $\lfloor\tau/6\rfloor$ disjoint dijoins via nowhere-zero
+$6$-flows.
+
+\bibitem{CornuejolsLiuRavi2026}
+G.~Cornu\'ejols, S.~Liu, and R.~Ravi,
+\emph{A min--max relation on dicuts and dijoins in weighted chordal digraphs},
+Journal of Graph Theory (2026), \texttt{doi:10.1002/jgt.70076} (published online
+2~June 2026). arXiv:2501.10918. Proves the Edmonds--Giles conjecture for digraphs
+whose underlying undirected graph is chordal; its introduction surveys the known
+weighted counterexamples (Schrijver; Cornu\'ejols--Guenin; Younger's infinite family;
+Williams' further infinite classes, reduced by a minimality notion to earlier ones)
+and observes that every known counterexample contains a chordless cycle of length
+$\ge 6$.
+
+\bibitem{CRST2006}
+M.~Chudnovsky, N.~Robertson, P.~Seymour, and R.~Thomas,
+\emph{The strong perfect graph theorem},
+Annals of Mathematics \textbf{164} (2006), 51--229.
+
+\bibitem{CornuejolsGuenin2002}
+G.~Cornu\'ejols and B.~Guenin,
+\emph{A note on dijoins},
+Discrete Mathematics \textbf{243} (2002), 213--216.
+
+\bibitem{EdmondsGiles1977}
+J.~Edmonds and R.~Giles,
+\emph{A min-max relation for submodular functions on graphs},
+Annals of Discrete Mathematics \textbf{1} (1977), 185--204.
+
+\bibitem{FeofiloffYounger1987}
+P.~Feofiloff and D.~H.~Younger,
+\emph{Directed cut transversal packing for source-sink connected graphs},
+Combinatorica \textbf{7} (1987), 255--263.
+
+\bibitem{LeeWakabayashi2001}
+O.~Lee and Y.~Wakabayashi,
+\emph{A note on a min-max conjecture of Woodall},
+Journal of Graph Theory \textbf{38} (2001), 36--41.
+
+\bibitem{LucchesiYounger1978}
+C.~L.~Lucchesi and D.~H.~Younger,
+\emph{A minimax theorem for directed graphs},
+Journal of the London Mathematical Society (2) \textbf{17} (1978), 369--374.
+
+\bibitem{Meszaros2015}
+A.~M\'esz\'aros,
+\emph{A note on disjoint dijoins},
+EGRES Quick-Proof no.~2015-05, Egerv\'ary Research Group, Budapest, 2015.
+
+\bibitem{Schrijver1980}
+A.~Schrijver,
+\emph{A counterexample to a conjecture of Edmonds and Giles},
+Discrete Mathematics \textbf{32} (1980), 213--214.
+
+\bibitem{Woodall1978}
+D.~R.~Woodall,
+\emph{Menger and K\"onig systems},
+in \emph{Theory and Applications of Graphs}, Lecture Notes in Mathematics
+\textbf{642}, Springer, 1978, pp.~620--635.
+
+\bibitem{IngletonPiff1973}
+A.~W.~Ingleton and M.~J.~Piff,
+\emph{Gammoids and transversal matroids},
+Journal of Combinatorial Theory, Series B \textbf{15} (1973), 51--68.
+Gammoids (a class containing the transversal matroids and closed under minors and
+duality) are strongly base orderable.
+
+\bibitem{Oxley2011}
+J.~Oxley,
+\emph{Matroid Theory}, 2nd ed.,
+Oxford Graduate Texts in Mathematics \textbf{21}, Oxford University Press, 2011.
+Standard reference for strong base orderability: transversal matroids and gammoids are
+strongly base orderable, the property is preserved under restriction (minors), and
+$M(K_4)$ is the smallest matroid that is not base orderable.
+
+\end{thebibliography}
+
+\end{document}

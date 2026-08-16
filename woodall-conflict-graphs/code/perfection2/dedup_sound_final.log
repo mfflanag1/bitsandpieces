@@ -1,0 +1,6 @@
+certificate-header: {"argv":["woodall/perfection2/dedup_sound.py"],"platform":"macOS-26.3.1-arm64-arm-64bit","python":"3.10.14 | packaged by conda-forge | (main, Mar 20 2024, 12:51:49) [Clang 16.0.6 ]","python_optimize":1,"source_sha256":{"dedup_sound.py":"02e17b47ccee18ae41f760d9a4653c8e3c7bd71af65c2a267aa1fefdf32af9b0","pm_enum.py":"e9a9e219dcb6568db08ea31f3756fb00672b729e0aaa78eb2aac4934fcde6522","pm_sat.py":"3cef596e4390873e64ea90fd91773ade015f82bfdbf0e840aad0f63d4c3682a8"}}
+m=7: Bell=877, D_m orbits=93, canonical fibres exact, one representative per orbit
+m=7: profile/head identities, hole windows, and chord adjacency are D_m-equivariant
+m=9: Bell=21147, D_m orbits=1350, canonical fibres exact, one representative per orbit
+m=9: profile/head identities, hole windows, and chord adjacency are D_m-equivariant
+D_7/D_9 quotient certification: PASS

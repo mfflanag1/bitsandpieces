@@ -1,0 +1,11 @@
+m=7: 877 partitions (NO symmetry reduction)
+  [1/877] t=3s
+  [101/877] t=533s
+  [201/877] t=851s
+  [301/877] t=1019s
+  [401/877] t=1244s
+  [501/877] t=1502s
+  [601/877] t=1745s
+  [701/877] t=2321s
+  [801/877] t=2869s
+P_7 FULL (no dedup): INFEASIBLE (877 partitions, 3162s)

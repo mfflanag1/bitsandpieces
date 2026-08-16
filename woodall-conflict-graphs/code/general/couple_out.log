@@ -1,0 +1,6 @@
+  COUPLED example n=9 m=17 large-sizes=[4, 5, 6, 6, 6, 7, 7, 8, 8, 9, 9] arcs=[(0, 1), (0, 2), (0, 3), (1, 3), (1, 3), (1, 4), (1, 4), (1, 7), (1, 7), (2, 5), (2, 8), (3, 8), (4, 6), (4, 6), (5, 6), (5, 7), (5, 8)]
+[couple] mixed instances with large dicuts=590
+  some sampled core-coloring FAILS to extend (coupling): 1
+  all sampled core-colorings extend (decoupled): 589
+  (both can hold if only some samples fail; 3 dijoins still exist in all)
+  (6.1s)

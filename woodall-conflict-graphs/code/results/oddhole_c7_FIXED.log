@@ -1,0 +1,4 @@
+C7 N=7: ('UNSAT', 1)
+C7 N=8: ('UNSAT', 1)
+C7 N=9: ('UNSAT', 97)
+C7 N=10: ('TIMEOUT', 108)

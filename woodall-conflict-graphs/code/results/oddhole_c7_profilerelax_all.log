@@ -1,0 +1,18 @@
+# C7 profile-relaxation (profile-defined tau+inducedness only), UNSAT => induced C7 unrealizable
+C_7 profile-relaxation N=7: UNSAT (rounds=1, 0s)
+C_7 profile-relaxation N=8: UNSAT (rounds=1, 12s)
+C_7 profile-relaxation N=9: UNSAT (rounds=97, 153s)
+C_7 profile-relaxation N=10: UNSAT (rounds=38, 57s)
+C_7 profile-relaxation N=11: UNSAT (rounds=32, 52s)
+C_7 profile-relaxation N=12: UNSAT (rounds=27, 42s)
+C_7 profile-relaxation N=13: UNSAT (rounds=26, 33s)
+C_7 profile-relaxation N=14: UNSAT (rounds=51, 148s)
+C_7 profile-relaxation N=15: UNSAT (rounds=15, 8s)
+C_7 profile-relaxation N=16: UNSAT (rounds=41, 67s)
+C_7 profile-relaxation N=17: UNSAT (rounds=27, 28s)
+C_7 profile-relaxation N=18: UNSAT (rounds=38, 67s)
+C_7 profile-relaxation N=19: UNSAT (rounds=32, 64s)
+C_7 profile-relaxation N=20: TIMEOUT (rounds=44, 241s)
+C_7 profile-relaxation N=21: UNSAT (rounds=42, 155s)
+C_7 profile-relaxation N=22: UNSAT (rounds=29, 186s)
+# N=20 timeout resolved UNSAT by monotonicity from N=22; 3m+1=22 => P_7 infeasible => C7 unrealizable for ALL N

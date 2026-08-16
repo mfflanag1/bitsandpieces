@@ -1,0 +1,15 @@
+
+--- C_5: BASE+TAU (chords allowed) ---
+  N= 5: UNSAT     (0.0s)
+  N= 6: UNSAT     (0.0s)
+  N= 7: SAT       (0.0s)
+        chorded realization found, arcs=[(0, 1), (0, 2), (0, 3), (1, 6), (2, 4), (3, 5), (4, 6), (5, 6)]
+
+--- C_7: BASE+TAU (chords allowed) ---
+  N= 7: UNSAT     (0.1s)
+  N= 8: UNSAT     (1.4s)
+  N= 9: SAT       (0.1s)
+        chorded realization found, arcs=[(0, 1), (0, 3), (0, 6), (1, 2), (2, 5), (3, 4), (4, 8), (5, 8), (6, 7), (7, 8)]
+
+--- C_9: BASE+TAU (chords allowed) ---
+  N= 9: UNSAT     (13.8s)

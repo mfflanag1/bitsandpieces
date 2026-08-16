@@ -1,0 +1,4 @@
+C_7 profile-relaxation N=13: UNSAT (rounds=26, 33s)
+C_7 profile-relaxation N=14: UNSAT (rounds=51, 148s)
+C_7 profile-relaxation N=15: UNSAT (rounds=15, 8s)
+C_7 profile-relaxation N=16: UNSAT (rounds=41, 67s)

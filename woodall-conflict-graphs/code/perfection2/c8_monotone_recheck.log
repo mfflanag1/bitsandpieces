@@ -1,0 +1,5 @@
+C_8 profile-relaxation N=8: SAT (rounds=32, 4s)
+C_8 profile-relaxation N=9: SAT (rounds=33, 3s)
+C_8 profile-relaxation N=10: SAT (rounds=59, 51s)
+C_8 profile-relaxation N=11: TIMEOUT (rounds=103, 240s)
+C_8 profile-relaxation N=12: SAT (rounds=75, 73s)

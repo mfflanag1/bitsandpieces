@@ -1,0 +1,4 @@
+P_5: INFEASIBLE  (partitions=52 leaves=2352161439 lattice-survivors=96838829 feasible=0)
+real 1238.27
+user 858.01
+sys 3.71

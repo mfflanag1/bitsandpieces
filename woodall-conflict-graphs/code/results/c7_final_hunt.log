@@ -1,0 +1,8 @@
+C-bar-7 EAGER+symbreak exact hunt: m=7 r=7
+N=8: UNSAT t=0.1s nclauses=16136
+N=9: UNSAT t=0.4s nclauses=35249
+N=10: UNSAT t=1.4s nclauses=80104
+N=11: UNSAT t=5.4s nclauses=185517
+N=12: UNSAT t=17.8s nclauses=431872
+N=13: UNSAT t=70.3s nclauses=1002977
+N=14: UNSAT t=417.3s nclauses=2315600

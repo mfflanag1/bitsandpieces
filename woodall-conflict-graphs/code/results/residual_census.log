@@ -1,0 +1,4 @@
+n<=7 tau=3 conflict graphs (>=5 verts): 147978
+  with an induced ODD HOLE (harmless, chi=3): 0
+  with an induced ODD ANTIHOLE: 0
+  with chi>=4 (would break packing): 0

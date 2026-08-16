@@ -1,0 +1,5 @@
+
+=== m=7: Bell=877 -> 93 canonical forms ===
+  idempotent: YES
+  constant on D_m orbits: YES
+  orbits partition the set: True

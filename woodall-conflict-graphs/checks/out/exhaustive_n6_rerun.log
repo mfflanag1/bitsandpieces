@@ -1,0 +1,5 @@
+=== exhaustive simple DAGs n=6 ===
+RESULT {'n': 6, 'masks': 32768, 'tau_ge3': 3444, 'cex': 0}
+real 2.04
+user 1.98
+sys 0.05

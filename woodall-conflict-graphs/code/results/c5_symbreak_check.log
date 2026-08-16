@@ -1,0 +1,2 @@
+C5 N=7 symbreak=OFF: UNSAT (rounds=199, 78s)
+C5 N=8 symbreak=OFF: TIMEOUT (rounds=390, 401s)

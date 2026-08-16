@@ -1,0 +1,13 @@
+# Environment for the Woodall / conflict-graph computations
+# Python:
+Python 3.10.14
+# Packages (pip freeze, relevant subset):
+networkx==3.4.2
+numpy==2.2.6
+PuLP==3.3.2
+python-sat==1.9.dev7
+# Solver backends:
+# python-sat 1.9.dev7
+# PuLP 3.3.2
+# CBC bundled with PuLP (pulp.PULP_CBC_CMD)
+# networkx 3.4.2

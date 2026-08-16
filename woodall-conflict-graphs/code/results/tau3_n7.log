@@ -1,0 +1,3 @@
+=== tau3 theory sweep, simple DAGs n=7 ===
+stats: {'tau3': 383530, 'all_size3': 728, 'chrom_gt3': 0, 'packfail': 0, 'reduction_violations': 0, 'k4': 0}
+no packing failures, no K4 patterns, no reduction violations.

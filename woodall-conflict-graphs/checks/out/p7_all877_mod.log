@@ -1,0 +1,13 @@
+[100/877] {'INFEASIBLE': 100} t=119s
+[200/877] {'INFEASIBLE': 200} t=278s
+[300/877] {'INFEASIBLE': 300} t=446s
+[400/877] {'INFEASIBLE': 400} t=567s
+[500/877] {'INFEASIBLE': 500} t=709s
+[600/877] {'INFEASIBLE': 600} t=838s
+[700/877] {'INFEASIBLE': 700} t=936s
+[800/877] {'INFEASIBLE': 800} t=1024s
+P7 all 877 partitions, gen_order=mod, no symmetry reduction: {'INFEASIBLE': 877}, models reaching exact checker: 0, 1091s
+real 1091.30
+user 635.01
+sys 16.02
+exit=0

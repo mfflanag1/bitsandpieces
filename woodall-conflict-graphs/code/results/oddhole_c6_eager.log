@@ -1,0 +1,13 @@
+=== induced C_6 (eager tau + eager inducedness=True) ===
+  N= 6: SAT     clauses=   54946  time=    0.1s
+      induced_C_m=True tau=3 full_chrom_le3=True arcs=[(0, 3), (0, 4), (0, 5), (1, 3), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5)]
+  N= 7: SAT     clauses=  123729  time=    0.2s
+      induced_C_m=True tau=3 full_chrom_le3=True arcs=[(0, 4), (0, 5), (0, 6), (1, 3), (1, 5), (1, 6), (2, 3), (2, 4), (2, 5), (3, 4), (3, 6)]
+  N= 8: SAT     clauses=  279501  time=    1.2s
+      induced_C_m=True tau=3 full_chrom_le3=True arcs=[(0, 1), (0, 6), (0, 7), (1, 2), (2, 5), (3, 5), (3, 6), (3, 7), (4, 5), (4, 6), (4, 7)]
+  N= 9: SAT     clauses=  633062  time=   12.6s
+      induced_C_m=True tau=3 full_chrom_le3=True arcs=[(0, 3), (0, 5), (0, 8), (1, 3), (1, 4), (1, 7), (2, 3), (2, 4), (2, 8), (3, 4), (3, 7), (3, 8), (5, 6), (6, 7)]
+  N=10: SAT     clauses= 1434812  time=   47.1s
+      induced_C_m=True tau=3 full_chrom_le3=True arcs=[(0, 4), (0, 7), (0, 9), (1, 2), (1, 5), (1, 8), (2, 4), (3, 4), (3, 5), (3, 9), (5, 6), (5, 7), (6, 7), (8, 9)]
+  N=11: SAT     clauses= 3247951  time=  131.4s
+      induced_C_m=True tau=3 full_chrom_le3=True arcs=[(0, 1), (0, 2), (0, 10), (1, 6), (2, 8), (3, 6), (3, 7), (3, 9), (4, 5), (4, 6), (4, 10), (5, 8), (7, 8), (9, 10)]

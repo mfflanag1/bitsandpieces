@@ -1,0 +1,3 @@
+m=7 STRUCTURAL: 877 instances over 93 orbits -> ALL IDENTICAL within orbit
+m=9: 21147 partitions (Bell) -> 1350 canonical forms
+m=9 idempotent: YES; constant on orbits: YES; sums to Bell: True

@@ -1,0 +1,3 @@
+C_7 profile-relaxation N=20: TIMEOUT (rounds=44, 241s)
+C_7 profile-relaxation N=21: UNSAT (rounds=42, 155s)
+C_7 profile-relaxation N=22: UNSAT (rounds=29, 186s)

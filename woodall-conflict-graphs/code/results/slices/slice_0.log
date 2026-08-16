@@ -1,0 +1,2 @@
+[max=1] Ps=[[0, 1, 2], [1, 2, 3], [2, 3, 4], [3, 4, 5], [4, 5, 6], [0, 5, 6], [0, 1, 6]]
+slice fix0=0: scanned=16777216 connected=348 MAXmin_dicut=1 time=552s

@@ -1,0 +1,13 @@
+m=5 partitions: 12
+  0: blocks=['0b11111'] nclauses=243231 build=1.0s solve=1.7s -> INFEASIBLE {'models': 0, 'learned': 0}
+  1: blocks=['0b1111', '0b10000'] nclauses=259743 build=2.1s solve=2.1s -> INFEASIBLE {'models': 0, 'learned': 0}
+  2: blocks=['0b111', '0b11000'] nclauses=259617 build=1.5s solve=1.9s -> INFEASIBLE {'models': 0, 'learned': 0}
+  3: blocks=['0b111', '0b1000', '0b10000'] nclauses=276277 build=2.0s solve=3.5s -> INFEASIBLE {'models': 0, 'learned': 0}
+  4: blocks=['0b1011', '0b10100'] nclauses=259617 build=1.8s solve=2.3s -> INFEASIBLE {'models': 0, 'learned': 0}
+  5: blocks=['0b1011', '0b100', '0b10000'] nclauses=276277 build=1.8s solve=3.0s -> INFEASIBLE {'models': 0, 'learned': 0}
+  6: blocks=['0b11', '0b1100', '0b10000'] nclauses=276195 build=2.2s solve=4.3s -> INFEASIBLE {'models': 0, 'learned': 0}
+  7: blocks=['0b11', '0b10100', '0b1000'] nclauses=276195 build=2.1s solve=3.4s -> INFEASIBLE {'models': 0, 'learned': 0}
+  8: blocks=['0b11', '0b100', '0b1000', '0b10000'] nclauses=292855 build=2.3s solve=1.9s -> INFEASIBLE {'models': 0, 'learned': 0}
+  9: blocks=['0b101', '0b1010', '0b10000'] nclauses=276195 build=0.8s solve=1.4s -> INFEASIBLE {'models': 0, 'learned': 0}
+  10: blocks=['0b101', '0b10', '0b1000', '0b10000'] nclauses=292855 build=0.9s solve=1.7s -> INFEASIBLE {'models': 0, 'learned': 0}
+  11: blocks=['0b1', '0b10', '0b100', '0b1000', '0b10000'] nclauses=309515 build=0.8s solve=2.0s -> INFEASIBLE {'models': 0, 'learned': 0}

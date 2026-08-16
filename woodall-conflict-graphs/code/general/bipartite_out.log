@@ -1,0 +1,6 @@
+  ok: nsrc=13 sinks=17 #mindicuts=1114 #large=1113 maxsize=23
+  ok: nsrc=14 sinks=18 #mindicuts=1170 #large=1168 maxsize=23
+  ok: nsrc=14 sinks=18 #mindicuts=1912 #large=1910 maxsize=24
+[bipartite] tau distribution={3: 977, 4: 523}  tau!=3 rejects=523
+[bipartite] rho=4 (3,4)-bipartite tested=977  Woodall fails=0
+ALL OK=True  (283.5s)

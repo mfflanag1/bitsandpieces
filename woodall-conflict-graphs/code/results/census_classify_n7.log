@@ -1,0 +1,27 @@
+=== census n=4..7, conflict graphs with >= 4 verts ===
+DAGs with tau=3 and a nonempty conflict graph: 286025
+unique conflict graphs (up to iso): 124
+max conflict-graph vertices: 12
+
+class               #unique    #weighted
+chordal                  56       152981
+comparability           115       160123
+cocomparability         101       159431
+interval                 53       152341
+weakly_chordal          120       161085
+has_C4                   67         8162
+perfect                 124       161149
+TOTAL                   124       161149
+
+NOT perfect: 0 unique
+NOT weakly-chordal: 4 unique
+neither comparability NOR co-comparability: 9 unique
+   n=9 m=18 chordal=False interval=False wchordal=False C4=True mult=1 edges=[(0, 1), (0, 2), (0, 3), (0, 6), (1, 2), (1, 4), (1, 7), (2, 5), (2, 8), (3, 4), (3, 5), (3, 6), (4, 5), (4, 7), (5, 8), (6, 7), (6, 8), (7, 8)]
+   n=9 m=12 chordal=True interval=False wchordal=True C4=False mult=340 edges=[(1, 4), (1, 7), (2, 5), (2, 8), (3, 6), (3, 9), (4, 7), (5, 8), (6, 9), (7, 8), (7, 9), (8, 9)]
+   n=10 m=14 chordal=True interval=False wchordal=True C4=False mult=192 edges=[(1, 2), (1, 5), (2, 5), (2, 10), (3, 6), (3, 8), (4, 7), (4, 9), (5, 6), (5, 7), (5, 10), (6, 7), (6, 8), (7, 9)]
+   n=10 m=22 chordal=False interval=False wchordal=False C4=True mult=27 edges=[(0, 1), (0, 2), (0, 3), (0, 6), (0, 9), (1, 2), (1, 4), (1, 7), (2, 5), (2, 8), (3, 4), (3, 5), (3, 6), (3, 9), (4, 5), (4, 7), (5, 8), (6, 7), (6, 8), (7, 8), (7, 9), (8, 9)]
+   n=10 m=16 chordal=False interval=False wchordal=True C4=True mult=54 edges=[(1, 4), (1, 7), (1, 10), (2, 5), (2, 8), (3, 6), (3, 9), (4, 7), (4, 10), (5, 8), (6, 9), (7, 8), (7, 9), (8, 9), (8, 10), (9, 10)]
+   n=10 m=15 chordal=False interval=False wchordal=True C4=True mult=214 edges=[(1, 4), (1, 10), (2, 5), (2, 8), (3, 6), (3, 9), (4, 5), (4, 6), (4, 10), (5, 6), (5, 8), (6, 9), (7, 8), (7, 9), (8, 9)]
+   n=11 m=17 chordal=False interval=False wchordal=True C4=True mult=60 edges=[(0, 1), (0, 2), (1, 2), (1, 5), (1, 8), (2, 6), (2, 9), (3, 4), (3, 7), (4, 7), (4, 10), (5, 8), (6, 9), (7, 8), (7, 9), (7, 10), (8, 9)]
+   n=11 m=18 chordal=False interval=False wchordal=False C4=True mult=30 edges=[(0, 1), (0, 2), (0, 7), (0, 9), (1, 2), (1, 4), (1, 10), (2, 5), (2, 8), (3, 4), (3, 5), (4, 5), (4, 10), (5, 8), (6, 7), (6, 8), (7, 8), (7, 9)]
+   n=11 m=15 chordal=True interval=False wchordal=True C4=False mult=108 edges=[(0, 1), (0, 2), (0, 6), (0, 9), (1, 2), (1, 7), (1, 10), (2, 5), (2, 8), (3, 4), (3, 5), (4, 5), (5, 8), (6, 9), (7, 10)]

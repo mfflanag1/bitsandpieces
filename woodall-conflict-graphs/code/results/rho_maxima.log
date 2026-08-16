@@ -1,0 +1,4 @@
+n=4: max_rho=1  (over 2 tau=3 labelled DAGs)  witness_mask=63
+n=5: max_rho=2  (over 50 tau=3 labelled DAGs)  witness_mask=735
+n=6: max_rho=3  (over 2706 tau=3 labelled DAGs)  witness_mask=7647
+n=7: max_rho=4  (over 283267 tau=3 labelled DAGs)  witness_mask=131070

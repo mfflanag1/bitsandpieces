@@ -1,0 +1,6 @@
+C-bar-7 exact hunt: m=7 r=7
+    round 0: tau=1 |X|=1 lazy=1204 t=0s
+    round 1: tau=1 |X|=6 lazy=2507 t=0s
+N=8: UNSAT rounds=2 lazy=2507 t=7.4s
+    round 0: tau=0 |X|=1 lazy=3430 t=0s
+    round 1: tau=1 |X|=7 lazy=5458 t=0s
