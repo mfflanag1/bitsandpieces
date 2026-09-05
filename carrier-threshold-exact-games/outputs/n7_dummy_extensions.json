@@ -1,0 +1,48 @@
+{
+  "status": "null-player extension identities verified",
+  "theorem": "the exact carrier inequality fails for every n>=7",
+  "finite_regression": [
+    {
+      "n": 7,
+      "new_null_players": 0,
+      "gamma_S_at_leximin": "3/4",
+      "eta_S_at_leximin": "0",
+      "exact": true
+    },
+    {
+      "n": 8,
+      "new_null_players": 1,
+      "gamma_S_at_leximin": "3/4",
+      "eta_S_at_leximin": "0",
+      "exact": true
+    },
+    {
+      "n": 9,
+      "new_null_players": 2,
+      "gamma_S_at_leximin": "3/4",
+      "eta_S_at_leximin": "0",
+      "exact": true
+    },
+    {
+      "n": 10,
+      "new_null_players": 3,
+      "gamma_S_at_leximin": "3/4",
+      "eta_S_at_leximin": "0",
+      "exact": true
+    },
+    {
+      "n": 11,
+      "new_null_players": 4,
+      "gamma_S_at_leximin": "3/4",
+      "eta_S_at_leximin": "0",
+      "exact": true
+    },
+    {
+      "n": 12,
+      "new_null_players": 5,
+      "gamma_S_at_leximin": "3/4",
+      "eta_S_at_leximin": "0",
+      "exact": true
+    }
+  ]
+}

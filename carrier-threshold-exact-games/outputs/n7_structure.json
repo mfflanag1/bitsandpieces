@@ -1,0 +1,93 @@
+{
+  "status": "solver-free structural classification verified",
+  "balanced_zero_face": [
+    [
+      1,
+      2,
+      3,
+      4
+    ],
+    [
+      1,
+      2,
+      5
+    ],
+    [
+      1,
+      2,
+      3,
+      6
+    ],
+    [
+      1,
+      3,
+      4,
+      5,
+      6
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      4,
+      5,
+      7
+    ],
+    [
+      3,
+      4,
+      6,
+      7
+    ],
+    [
+      5,
+      6,
+      7
+    ]
+  ],
+  "balanced_degree": 4,
+  "incidence_rank": 5,
+  "core_dimension": 2,
+  "core": "conv{0,a,b}",
+  "minimum_lower_envelope_generator_count": 3,
+  "exact_bump_capacity_at_S_123": 0,
+  "capacity_blocking_face": [
+    1,
+    3,
+    5
+  ],
+  "certificate_intrinsic_blocking_faces": [
+    [
+      1,
+      3,
+      4,
+      5,
+      6
+    ],
+    [
+      4,
+      5,
+      7
+    ],
+    [
+      5,
+      6,
+      7
+    ]
+  ],
+  "blocking_inequality": "x(135) >= 2*x(123) for every core point",
+  "indispensable_generator_coalitions": {
+    "a": [
+      1
+    ],
+    "b": [
+      2
+    ],
+    "zero": [
+      1,
+      2,
+      3
+    ]
+  }
+}
