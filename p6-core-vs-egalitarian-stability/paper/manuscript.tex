@@ -1,0 +1,563 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[round]{natbib}
+\usepackage{xcolor}
+\definecolor{linknavy}{RGB}{25,55,120}
+\usepackage[colorlinks=true,linkcolor=linknavy,citecolor=linknavy,urlcolor=linknavy,
+pdftitle={Core stability does not imply egalitarian stability: a sharp six-player counterexample},
+]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\core}{\operatorname{Core}}
+\newcommand{\upc}{\operatorname{UC}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\hg}{\widehat\gamma}
+
+\title{Core stability does not imply egalitarian stability:\\
+a sharp six-player counterexample}
+
+\author{}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Dietzenbacher (2021) left open whether all exact games and all games with a
+stable core are egalitarian stable, that is, whether the procedural
+egalitarian solution selects from the core of every such game. An example in
+Mauri Masdeu (2017) already answers the question for exact games. We answer
+it for stable cores. Any game with a nonempty core that is not large has an
+additive translate that is not egalitarian stable, and we give an explicit
+six-player counterexample, which is exact, monotone and superadditive, with a
+complete proof. Six players is the minimum, by known results.
+\end{abstract}
+
+\noindent\textbf{Keywords:} transferable utility game; core; stable set; large
+core; procedural egalitarian solution; exact game.
+
+\noindent\textbf{JEL classification:} C71.
+
+\section{Introduction}\label{sec:intro}
+
+The procedural egalitarian solution of \citet{DBH2017} assigns an efficient
+allocation to every transferable-utility game, using an iterative procedure of
+equal division within coalitions. On convex games it coincides with the
+constrained egalitarian solution of \citet{DuttaRay1989}. A game is
+\emph{egalitarian stable} if the grand coalition is admissible when the
+procedure ends, and this is the case if and only if the solution is a core
+allocation \citep[p.~184]{DBH2017}. \citet{Dietzenbacher2021}, who calls
+these games PES stable, as do \citet{DietzenbacherDogan2025}, shows that they
+form the maximal closed domain on which aggregate monotonicity and egalitarian
+core selection are compatible \citep[Theorem~3.2]{Dietzenbacher2021}, and that
+every game with a large core is one of them
+\citep[Theorem~3.5]{Dietzenbacher2021}. We keep the name egalitarian stable
+of \citet{DBH2017}.
+
+In its closing section, \citet[Section~4]{Dietzenbacher2021} recalls that exact games
+with at most four players and games with a stable core with at most five
+players have large cores \citep{Biswas1999,EstevezFernandez2012}, so that
+these games are egalitarian stable, and leaves open whether all exact games
+and all games with a stable core, with an arbitrary number of players, are
+egalitarian stable.
+
+The answer is negative in both cases. For exact games it is contained in an
+example of \citet[Example~5]{MauriMasdeu2017}: for a five-player exact game
+taken from \citet{Biswas1999}, the first step of the procedure studied there
+fixes all players at a vector outside the core, and so does the first round of
+the egalitarian procedure. We recall the computation in
+Section~\ref{sec:exact} and claim nothing for this half of the question.
+
+This note answers the half concerning stable cores.
+Section~\ref{sec:existence} shows that every game with a nonempty core that is
+not large has an additive translate that is not egalitarian stable
+(Proposition~\ref{prop:existence}). Additive translations preserve stability
+of the core, and six-player games with a stable core that is not large are
+known (\citealp{vanGellekom1999}, as recalled by
+\citealp{EstevezFernandez2012}), so a counterexample exists.
+Section~\ref{sec:witness} gives an explicit one. Let
+\[
+ A=(1,1,0,1,3,0),\qquad B=(2,0,1,0,1,2),\qquad v(S)=\min\{A(S),B(S)\}.
+\]
+This six-player game is exact, monotone and superadditive. Its core is the
+segment between $A$ and $B$ and is stable, while its egalitarian claims
+$\left(\tfrac32,\tfrac12,1,\tfrac12,\tfrac32,\tfrac32\right)$ sum to
+$\tfrac{13}{2}>6=v(N)$ (Theorem~\ref{thm:main}). Six is the smallest number of
+players for which this can happen, by the two results recalled above
+(Corollary~\ref{cor:sharp}).
+
+The ingredients are known or elementary. The game $v$ is an additive
+translate of a game recorded by
+\citet[Example~4.3]{ShellshearSudholter2009}, who state that it is exact and
+has a stable core, so the stability of the core of $v$ is known and is proved
+here only to keep the note self-contained. What the note adds is the negative
+answer: Proposition~\ref{prop:existence}, which we have not found stated in
+the literature, and the explicit game with its egalitarian claims. Section~\ref{sec:translations} shows that egalitarian
+stability is not preserved by additive translations among exact games with a
+stable core, and gives the claims of the translates of that game by
+$(t,0,0,0,t,0)$ for all $t\ge0$.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Games and cores}
+
+Let $N=\{1,\dots,n\}$. A game is a function $v\colon2^N\to\R$ with
+$v(\emptyset)=0$. For $x\in\R^N$ and $S\subseteq N$ write
+$x(S)=\sum_{i\in S}x_i$. The upper core $\upc(v)$ is the set of all
+$x\in\R^N$ with $x(S)\ge v(S)$ for all $S\subseteq N$, and the core is
+$\core(v)=\{x\in\upc(v):x(N)=v(N)\}$. An imputation is a vector $x$ with
+$x(N)=v(N)$ and $x_i\ge v(\{i\})$ for all $i$; the set of imputations is
+$I(v)$. For $x,y\in I(v)$, $x$
+\emph{dominates} $y$ via a nonempty coalition $S$ if $x_i>y_i$ for all
+$i\in S$ and $x(S)\le v(S)$. The game has a \emph{stable core} if
+$\core(v)\ne\emptyset$ and every imputation outside the core is dominated by a
+core allocation; the core is then a stable set in the sense of
+\citet{vNM1944}. The game is \emph{exact} \citep{Schmeidler1972} if for every
+$S\subseteq N$ there is $x\in\core(v)$ with $x(S)=v(S)$. The core is
+\emph{large} \citep{Sharkey1982} if for every $y\in\upc(v)$ there is
+$x\in\core(v)$ with $x\le y$. A game with a large core has a stable core
+\citep{Sharkey1982}. The game is \emph{monotone} if $v(S)\le v(T)$ whenever
+$S\subseteq T$, and \emph{superadditive} if $v(S\cup T)\ge v(S)+v(T)$ for
+disjoint $S$ and $T$.
+
+\subsection{The egalitarian procedure}\label{sec:procedure}
+
+We recall the procedure of \citet{DBH2017}, following the presentation in
+\citet{Dietzenbacher2021}. Let $P^0=\emptyset$. In round $k\ge1$, claims
+$\gamma_i$ have been fixed for the players $i\in P^{k-1}$. For each nonempty
+$S\subseteq N$ and $i\in S$ put
+\[
+ \chi_i^k(S)=
+ \begin{cases}
+  \gamma_i, & i\in S\cap P^{k-1},\\[3pt]
+  \dfrac{v(S)-\sum_{j\in S\cap P^{k-1}}\gamma_j}{|S\setminus P^{k-1}|},
+   & i\in S\setminus P^{k-1},
+ \end{cases}
+ \qquad
+ m_i^k=\max_{T\ni i}\chi_i^k(T).
+\]
+The admissible collection of round $k$ is
+\[
+ \cA^k=\Bigl\{S\ne\emptyset:\ \sum_{i\in S}\chi_i^k(S)=v(S)\ \text{and}\
+ \chi_i^k(S)=m_i^k\ \text{for all }i\in S\Bigr\}.
+\]
+Let $P^k=\bigcup_{S\in\cA^k}S$, and let $\gamma_i=m_i^k$ for the players
+$i\in P^k\setminus P^{k-1}$ fixed in round $k$.
+\citet[Lemma~3.2]{DBH2017} show that $\cA^{k-1}\subseteq\cA^k$ and that $P^k=N$ after at most $n$ rounds; the
+procedure ends in the first round $\bar k$ with $P^{\bar k}=N$. The vector
+$\hg=(\gamma_i)_{i\in N}$ is the vector of \emph{egalitarian claims}, and
+$\widehat{\cA}=\cA^{\bar k}$ is the collection of egalitarian admissible
+coalitions. The game $v$ is \emph{egalitarian stable} if
+$N\in\widehat{\cA}$. We do not need the definition of the solution itself.
+
+\begin{lemma}\label{lem:oversum}
+If $\hg(N)>v(N)$, then $v$ is not egalitarian stable.
+\end{lemma}
+
+\begin{proof}
+Suppose $N\in\cA^{\bar k}$. Then $\chi_i^{\bar k}(N)=m_i^{\bar k}$ for every
+$i$ and $\sum_{i\in N}\chi_i^{\bar k}(N)=v(N)$. A player fixed before round
+$\bar k$ has $\chi_i^{\bar k}(N)=\gamma_i$ by definition, and a player fixed
+in round $\bar k$ has $\gamma_i=m_i^{\bar k}=\chi_i^{\bar k}(N)$. Hence
+$\hg(N)=v(N)$.
+\end{proof}
+
+Lemma~\ref{lem:oversum} is also a consequence of the identity
+$\widehat{\cA}=\{S\ne\emptyset:\hg(S)=v(S)\}$ noted by
+\citet[Section~4]{DBH2017}, who also note that $\hg\in\upc(v)$.
+
+\subsection{The exact-game half of the question}\label{sec:exact}
+
+\citet[Example~5, pp.~40--41]{MauriMasdeu2017} considers the five-player exact
+game, attributed there to \citet{Biswas1999},
+\[
+ u(S)=\min\{a(S),b(S)\},\qquad a=(1,-1,-1,0,0),\qquad b=(0,1,0,-1,-1).
+\]
+Here $u(N)=-1$. The thesis computes that the maximum of $u(S)/|S|$ is $0$
+and is attained exactly by $\{1\}$, $\{1,2\}$, $\{1,3\}$, $\{1,2,4\}$ and
+$\{1,2,5\}$, which cover $N$, and that the procedure studied there returns
+the zero vector, which is not in the core. In the notation of
+Section~\ref{sec:procedure} these five coalitions form $\cA^1$, so the
+egalitarian procedure ends after one round with $\hg=0$ and
+$\hg(N)=0>-1=u(N)$. By Lemma~\ref{lem:oversum}, the exact game $u$ is not
+egalitarian stable. By the results recalled in the closing section of
+\citet{Dietzenbacher2021}, exact games with at most four players have large
+cores and are egalitarian stable, so five players is the minimum for this
+half of the question.
+
+\section{Existence from known ingredients}\label{sec:existence}
+
+For $c\in\R^N$ and a game $w$, let $w+c$ denote the game
+$S\mapsto w(S)+c(S)$.
+
+\begin{lemma}\label{lem:additive}
+Let $v=w+c$. Then $I(v)=I(w)+c$ and $\core(v)=\core(w)+c$. Moreover, $v$ is
+exact if and only if $w$ is exact, and $v$ has a stable core if and only if
+$w$ has a stable core.
+\end{lemma}
+
+\begin{proof}
+For $x\in\R^N$ and $S\subseteq N$, $(x+c)(S)\ge v(S)$ if and only if
+$x(S)\ge w(S)$, and the same holds with equalities. This gives the two
+translations and the equivalence of exactness. Next, $x+c$ dominates $y+c$
+via $S$ in $v$ if and only if $x$ dominates $y$ via $S$ in $w$, because $c$
+cancels in the strict inequalities and in $x(S)\le w(S)$. Hence external
+stability of the core is preserved.
+\end{proof}
+
+\begin{proposition}\label{prop:existence}
+Let $w$ be a game with a nonempty core that is not large. Then there is
+$c\in\R^N$ such that $q=w+c$ is monotone, has $q(N)>0$, and is not egalitarian
+stable. If $w$ has a stable core, is exact, or is superadditive, then $q$ has
+the same property.
+\end{proposition}
+
+\begin{proof}
+Since the core of $w$ is not large, there is $y\in\upc(w)$ such that no core
+allocation $x$ satisfies $x\le y$. The set
+$K=\{a\in\upc(w):a\le y\}$ contains $y$ and is compact, because
+$w(\{i\})\le a_i\le y_i$ for $a\in K$. Let $a$ minimize $a(N)$ over $K$. Then
+$a(N)\ge w(N)$, and equality would make $a$ a core allocation below $y$; so
+$\delta=a(N)-w(N)>0$. Call a coalition $S$ \emph{tight} if $a(S)=w(S)$.
+Every player $i$ belongs to a tight coalition: otherwise the finitely many
+inequalities $a(S)\ge w(S)$ with $S\ni i$ are all strict, and $a_i$ can be
+lowered slightly within $K$, contradicting the choice of $a$.
+
+Choose a real number
+\[
+ L>\max\Bigl\{0,\ \frac{\delta}{n},\
+ \max_{i\in N,\ S\subseteq N\setminus\{i\}}
+ \bigl[a_i-w(S\cup\{i\})+w(S)\bigr]\Bigr\},
+\]
+and let $c_i=L-a_i$, so that $q(S)=w(S)-a(S)+L|S|$. Then
+$q(N)=nL-\delta>0$, and $q(S\cup\{i\})-q(S)=w(S\cup\{i\})-w(S)-a_i+L>0$ for
+$i\notin S$, so $q$ is monotone. In the first round of the procedure for $q$,
+\[
+ \chi_i^1(S)=\frac{q(S)}{|S|}=L-\frac{a(S)-w(S)}{|S|}\le L,
+\]
+with equality if and only if $S$ is tight. Since the tight coalitions cover
+$N$, we get $m_i^1=L$ for every $i$, $\cA^1$ is the collection of tight
+coalitions, and $P^1=N$. The procedure ends after one round with
+$\hg=(L,\dots,L)$, and $\hg(N)=nL>nL-\delta=q(N)$. By
+Lemma~\ref{lem:oversum}, $q$ is not egalitarian stable. Stable cores and
+exactness are preserved by Lemma~\ref{lem:additive}, and superadditivity
+because $c(S\cup T)=c(S)+c(T)$ for disjoint $S$ and $T$.
+\end{proof}
+
+Six-player games with a stable core that is not large are known:
+\citet{EstevezFernandez2012} recalls one from \citet{vanGellekom1999}.
+Proposition~\ref{prop:existence} turns it into a monotone six-player game
+with a stable core that is not egalitarian stable, so the existence of a
+counterexample needs only this known game and the first round of the
+procedure. The proof above is close to two remarks of
+\citet{Dietzenbacher2021}: the vector of egalitarian claims lies in the upper
+core and every player belongs to a coalition that is tight at it, and in a
+game with a large core every vector with these two properties is a core
+allocation.
+
+\section{An explicit six-player game}\label{sec:witness}
+
+\subsection{The game and its core}
+
+\begin{lemma}\label{lem:generator}
+Let $Q\subset\R^N$ be a nonempty finite set of vectors with common sum $\tau$,
+and let $v(S)=\min_{q\in Q}q(S)$. Then $v(N)=\tau$, $Q\subseteq\core(v)$, and
+$v$ is exact. If all vectors in $Q$ are nonnegative, then $v$ is monotone and
+superadditive.
+\end{lemma}
+
+\begin{proof}
+Each $q\in Q$ satisfies $q(N)=\tau=v(N)$ and $q(S)\ge v(S)$, so
+$q\in\core(v)$, and a vector attaining the minimum for $S$ satisfies
+$q(S)=v(S)$; this is exactness. If the vectors are nonnegative, each $q(S)$
+is nondecreasing in $S$, hence so is $v$, and for disjoint $S$ and $T$ every
+$q\in Q$ satisfies $q(S\cup T)=q(S)+q(T)\ge v(S)+v(T)$, so
+$v(S\cup T)\ge v(S)+v(T)$.
+\end{proof}
+
+Let $N=\{1,\dots,6\}$ and
+\[
+ U=(0,1,0,1,2,0),\qquad V=(1,0,1,0,0,2),\qquad w(S)=\min\{U(S),V(S)\}.
+\]
+In the player order $(5,2,4,6,1,3)$ the vectors $U$ and $V$ read
+$(2,1,1,0,0,0)$ and $(0,0,0,2,1,1)$, so $w$ is, up to this relabelling, the
+game of \citet[Example~4.3]{ShellshearSudholter2009}. They state that it is
+exact, that its core is the segment between the two generating vectors, and
+that its core is stable. Let $c=(1,0,0,0,1,0)$ and $v=w+c$, so that
+\begin{equation}\label{eq:game}
+ v(S)=\min\{A(S),B(S)\},\qquad A=U+c=(1,1,0,1,3,0),\qquad
+ B=V+c=(2,0,1,0,1,2).
+\end{equation}
+Both $A$ and $B$ are nonnegative and sum to $6$. By
+Lemma~\ref{lem:generator}, $v$ is exact, monotone and superadditive, and
+$A,B\in\core(v)$. For $0\le t\le1$ put
+\begin{equation}\label{eq:xt}
+ x_t=(1-t)A+tB=(1+t,\,1-t,\,t,\,1-t,\,3-2t,\,2t).
+\end{equation}
+
+\begin{proposition}\label{prop:core}
+$\core(v)=\{x_t:0\le t\le1\}$.
+\end{proposition}
+
+\begin{proof}
+The core is convex and contains $A$ and $B$, so it contains every $x_t$.
+Conversely, let $y\in\core(v)$. The worths $v(\{1,2\})=2$, $v(\{3,4\})=1$
+and $v(\{5,6\})=3$ sum to $v(N)=6$, so
+$y_1+y_2=2$, $y_3+y_4=1$ and $y_5+y_6=3$. The singleton worths are
+$v(\{1\})=v(\{5\})=1$ and $v(\{i\})=0$ for $i=2,3,4,6$. Hence
+\[
+ y=(1+t,\,1-t,\,s,\,1-s,\,3-r,\,r)\qquad
+ \text{with } t,s\in[0,1],\ r\in[0,2].
+\]
+Since $v(\{2,3\})=1$ and $v(\{1,4\})=2$, the core inequalities
+$1-t+s\ge1$ and $2+t-s\ge2$ give $s=t$. Since $v(\{1,3,5\})=4$ and
+$v(\{2,4,6\})=2$, the inequalities $4+2t-r\ge4$ and $2-2t+r\ge2$ give
+$r=2t$. Thus $y=x_t$.
+\end{proof}
+
+\subsection{The egalitarian claims}
+
+All quantities of the procedure are determined by \eqref{eq:game}.
+Table~\ref{tab:trace} lists the two rounds; a digit string denotes a
+coalition. In round~1 the maxima $m_i^1$ of the equal shares $v(S)/|S|$ are
+$\tfrac32,\tfrac54,\tfrac43,\tfrac54,\tfrac32,\tfrac32$ for $i=1,\dots,6$.
+Only $\{1,5\}$ and $\{5,6\}$, both of worth $3$, give each of their members
+that member's maximum, so players $1$, $5$ and $6$ are fixed at
+$\tfrac32$. In round~2, players $2$, $3$ and $4$ obtain their maxima
+$\tfrac12$, $1$ and $\tfrac12$ in the coalitions $\{1,2\}$, $\{1,3,5\}$ and
+$\{1,4\}$, respectively, which are admissible.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{The egalitarian procedure for the game $v$ of \eqref{eq:game}.}
+\label{tab:trace}
+\begin{tabular}{@{}c l l l@{}}
+\toprule
+round $k$ & admissible collection $\cA^k$ & newly fixed players & their claims\\
+\midrule
+1 & $15,\ 56$ & $1,\ 5,\ 6$ & $\tfrac32,\ \tfrac32,\ \tfrac32$\\[2pt]
+2 & $12,\ 14,\ 15,\ 56,\ 135,\ 1256,\ 1456$ & $2,\ 3,\ 4$
+  & $\tfrac12,\ 1,\ \tfrac12$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+The procedure ends after two rounds with
+\begin{equation}\label{eq:claims}
+ \hg=\left(\tfrac32,\tfrac12,1,\tfrac12,\tfrac32,\tfrac32\right),
+ \qquad \hg(N)=\tfrac{13}{2}>6=v(N),
+\end{equation}
+and $N\notin\cA^2$. By Lemma~\ref{lem:oversum}, $v$ is not egalitarian stable.
+The claims vector also shows directly that the core of $v$ is not large: it
+lies in $\upc(v)$ \citep[Section~4]{DBH2017}, while $x_t\le\hg$ would require
+$1+t\le\frac32$ and $3-2t\le\frac32$, that is, $t\le\frac12$ and
+$t\ge\frac34$.
+
+\subsection{Stability of the core and the number of players}
+
+By Lemma~\ref{lem:additive} and the cited statement about $w$, the core of
+$v$ is stable. The following direct proof uses five pairs and two triples.
+For each pair $P$ below, $x_t(P)=v(P)$ for all $t$, and as $t$ runs through
+$[0,1]$ the restriction $x_t|_P$ runs through all vectors $z\in\R^P$ with
+$z(P)=v(P)$ and $z_i\ge v(\{i\})$ for $i\in P$.
+\begin{center}
+\small
+\begin{tabular}{@{}l c c c c c@{}}
+\toprule
+pair $P$ & $\{1,2\}$ & $\{3,4\}$ & $\{5,6\}$ & $\{2,3\}$ & $\{1,4\}$\\
+\midrule
+$v(P)$ & $2$ & $1$ & $3$ & $1$ & $2$\\
+$x_t|_P$ & $(1+t,1-t)$ & $(t,1-t)$ & $(3-2t,2t)$ & $(1-t,t)$ & $(1+t,1-t)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{lem:pair}
+Let $P$ be one of the five pairs in the table. If $y\in I(v)$ and
+$y(P)<v(P)$, then some $x_t$ dominates $y$ via $P$.
+\end{lemma}
+
+\begin{proof}
+Write $P=\{i,j\}$ and $\varepsilon=v(P)-y(P)>0$. The vector
+$z=(y_i+\varepsilon/2,\ y_j+\varepsilon/2)$ satisfies $z(P)=v(P)$ and
+$z_i>y_i\ge v(\{i\})$, $z_j>y_j\ge v(\{j\})$. Hence $z=x_t|_P$ for some
+$t\in[0,1]$. Both members of $P$ gain strictly and $x_t(P)=v(P)$, so $x_t$
+dominates $y$ via $P$.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+The game $v$ of \eqref{eq:game} is an exact, monotone and superadditive
+six-player game with a stable core that is not egalitarian stable.
+\end{theorem}
+
+\begin{proof}
+Exactness, monotonicity and superadditivity were noted after
+\eqref{eq:game}, and $v$ is not egalitarian stable by \eqref{eq:claims}. The
+core is nonempty. It remains to show that every imputation that is not
+dominated by a core allocation lies in the core.
+
+Let $y$ be such an imputation. By Lemma~\ref{lem:pair},
+\[
+ y_1+y_2\ge2,\quad y_3+y_4\ge1,\quad y_5+y_6\ge3,\qquad
+ y_2+y_3\ge1,\quad y_1+y_4\ge2.
+\]
+Since $y(N)=6$, the first three inequalities are equalities. As in the proof
+of Proposition~\ref{prop:core}, individual rationality and the last two
+inequalities give
+\[
+ y=(1+t,\,1-t,\,t,\,1-t,\,3-r,\,r)\qquad\text{with } t\in[0,1],\ r\in[0,2].
+\]
+Suppose $r>2t$, and choose $\rho$ with $t<\rho<r/2$; then $\rho\in[0,1]$ and
+\[
+ x_\rho|_{\{1,3,5\}}=(1+\rho,\ \rho,\ 3-2\rho)>(1+t,\ t,\ 3-r)
+ =y|_{\{1,3,5\}}
+\]
+coordinatewise. Since $x_\rho(\{1,3,5\})=4=v(\{1,3,5\})$, $x_\rho$ dominates
+$y$ via $\{1,3,5\}$, a contradiction. Suppose $r<2t$, and choose $\rho$ with
+$r/2<\rho<t$. Then
+\[
+ x_\rho|_{\{2,4,6\}}=(1-\rho,\ 1-\rho,\ 2\rho)>(1-t,\ 1-t,\ r)
+ =y|_{\{2,4,6\}}
+\]
+and $x_\rho(\{2,4,6\})=2=v(\{2,4,6\})$, again a contradiction. Hence $r=2t$
+and $y=x_t\in\core(v)$.
+\end{proof}
+
+\begin{corollary}\label{cor:sharp}
+Six is the smallest number of players for which a game can have a stable core
+without being egalitarian stable.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:main} gives a six-player game. For games with at most five
+players, the core is stable if and only if it is large
+\citep{EstevezFernandez2012}, and every game with a large core is egalitarian
+stable \citep[Theorem~3.5]{Dietzenbacher2021}. The closing section of
+\citet{Dietzenbacher2021} draws this conclusion for at most five players.
+\end{proof}
+
+\section{Additive translations}\label{sec:translations}
+
+\citet[p.~185]{DBH2017} note that the procedural egalitarian solution is not
+relative invariant with respect to strategic equivalence, but that it is
+relative invariant to adding a fixed amount of worth per member to each coalition.
+Indeed, for constant $c=(\alpha,\dots,\alpha)$ every $\chi_i^k(S)$ and $m_i^k$
+shifts by $\alpha$, so the admissible collections do not change and $w+c$ is
+egalitarian stable if and only if $w$ is. For general $c$ this fails.
+
+\begin{corollary}\label{cor:noninvariance}
+Egalitarian stability is not preserved by the translations $w\mapsto w+c$,
+$c\in\R^N$, even among exact games with a stable core.
+\end{corollary}
+
+\begin{proof}
+For the game $w$ of Section~\ref{sec:witness}, round~1 fixes players $5$ and
+$6$ at $1$ through $\{5,6\}$, and round~2 fixes the other players at
+$\tfrac12$ and admits the grand coalition. So $w$ is egalitarian stable, with
+claims
+$\left(\tfrac12,\tfrac12,\tfrac12,\tfrac12,1,1\right)=\tfrac12(U+V)$. Its
+translate $v=w+c$ is not, by Theorem~\ref{thm:main}.
+\end{proof}
+
+Corollary~\ref{cor:noninvariance} also follows at once from
+Theorem~\ref{thm:main} by a general observation. If $g$ is any game and
+$x\in\core(g)$, then $g-x$ has nonpositive worths and grand worth zero, so the
+grand coalition is admissible in round~1 and $g-x$ is egalitarian stable.
+Taking $g=v$ and $x=x_t$, the game $v-x_t$ is exact, has a stable core
+(Lemma~\ref{lem:additive}) and is egalitarian stable, while its translate $v$
+is not. The pair $w$, $v$ used in the proof above has the additional feature
+that both games are monotone and superadditive. The game $v$ is not an
+isolated point on the ray from $w$ through $v$.
+
+\begin{proposition}\label{prop:ray}
+For $t\ge0$ let $c(t)=(t,0,0,0,t,0)$ and $v_t=w+c(t)$. Every $v_t$ is exact,
+monotone and superadditive and has a stable core. Its egalitarian claims are
+\[
+\hg(t)=
+\begin{cases}
+ \left(\frac12+\frac34t,\ \frac12+\frac14t,\ \frac12+\frac34t,\
+  \frac12+\frac14t,\ 1+\frac12t,\ 1+\frac12t\right),
+   &0\le t\le\frac23,\\[3pt]
+ \left(\frac32t,\ 1-\frac12t,\ 1,\ 1-\frac12t,\ 1+\frac12t,\
+  1+\frac12t\right),
+   &\frac23\le t\le1,\\[3pt]
+ \left(t+\frac12,\ \frac12,\ 1,\ \frac12,\ t+\frac12,\ \frac32\right),
+   &t\ge1.
+\end{cases}
+\]
+Consequently $v_t$ is egalitarian stable if and only if $t=0$.
+\end{proposition}
+
+\begin{proof}
+The game $v_t$ is the minimum of the nonnegative vectors $U+c(t)$ and
+$V+c(t)$, both of sum $4+2t$, so it is exact, monotone and superadditive by
+Lemma~\ref{lem:generator}. Its core is stable by Lemma~\ref{lem:additive} and
+Theorem~\ref{thm:main}, since $v_t=v+c(t)-c$.
+
+For the claims, every $\chi_i^k(S)$ is an affine function of $t$ as long as
+the groups of players fixed in the successive rounds do not change. On the
+open intervals $(0,\frac23)$, $(\frac23,1)$ and $(1,\infty)$ these groups are
+$56\mid13\mid24$, $56\mid1\mid234$ and $15\mid36\mid24$, respectively, and
+the displayed vectors are the resulting claims. Checking this amounts to
+finitely many comparisons of affine functions on each interval and direct
+evaluation at $t=0$, $\frac23$ and $1$; we carried out these comparisons in
+exact rational arithmetic (Section~\ref{sec:verification}). Since
+$v_t(N)=4+2t$, the difference $\hg(t)(N)-v_t(N)$ equals $t$, $1-\frac12t$ and
+$\frac12$ on the three ranges, which is positive for $t>0$.
+Lemma~\ref{lem:oversum} and Corollary~\ref{cor:noninvariance} complete the
+proof.
+\end{proof}
+
+\section{Computational verification}\label{sec:verification}
+
+Propositions~\ref{prop:existence} and~\ref{prop:core},
+Theorem~\ref{thm:main} and Corollary~\ref{cor:sharp} are proved in the text
+(Theorem~\ref{thm:main} from the computed values in Table~\ref{tab:trace} and
+\eqref{eq:claims}, which the text gives in enough detail to check by hand),
+and the lower bound in Corollary~\ref{cor:sharp} rests on the cited theorems,
+not on computation. The numerical statements (coalition worths,
+Table~\ref{tab:trace}, \eqref{eq:claims}, the claims of $w$, and
+Proposition~\ref{prop:ray}) were computed in exact rational arithmetic by a
+Python program (five modules with one entry point, using only the standard
+library), provided with its output as supplementary material. It evaluates the procedure
+of Section~\ref{sec:procedure} on complete coalition tables and reproduces
+Examples~2 and~3 of \citet{Dietzenbacher2021} and the computation recalled in
+Section~\ref{sec:exact}. For Proposition~\ref{prop:ray} it checks the affine
+comparisons on $37$ parameter intervals that cover $t\ge0$ and evaluates the
+procedure at every interval endpoint; the proof of that proposition relies on
+this computation. The program also checks by exact enumeration that the core
+of $v$ is stable; the proof of Theorem~\ref{thm:main} does not use this.
+
+\medskip
+\noindent\textbf{Declaration of competing interest.} Declarations of
+interest: none.
+
+\smallskip
+\noindent\textbf{Funding.} This research did not receive any specific grant
+from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\smallskip
+\noindent\textbf{Data availability.} The verification code and its output are
+provided as supplementary material. No other data were used.
+
+\section*{AI use}
+Prepared with AI assistance (Claude Code, Anthropic; Codex, OpenAI); not independently refereed.
+
+\setlength{\bibsep}{3pt plus 1pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
