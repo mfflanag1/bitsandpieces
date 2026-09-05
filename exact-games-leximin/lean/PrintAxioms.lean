@@ -1,0 +1,33 @@
+import ResultsWave1
+
+#print axioms ExactGames.envelope_mem_core
+#print axioms ExactGames.envelope_exact
+#print axioms ExactGames.envelope_zeroNormalized
+#print axioms ExactGames.crossing_budget
+#print axioms ExactGames.rigidity
+#print axioms ExactGames.prop_pq1
+#print axioms ExactGames.theta_lt_of_drop
+#print axioms ExactGames.staged
+#print axioms ExactGames.IsLmin.unique
+#print axioms ExactGames.ex27_lmin
+#print axioms ExactGames.ex27_H
+#print axioms ExactGames.realized_3_2
+#print axioms ExactGames.realized_4_1
+#print axioms ExactGames.realized_2_4
+#print axioms ExactGames.realized_3_3
+#print axioms ExactGames.split_2_2
+#print axioms ExactGames.split_1_3
+#print axioms ExactGames.split_3_1
+#print axioms ExactGames.exA5_exact
+#print axioms ExactGames.exA5_lmin
+#print axioms ExactGames.exA5b_exact
+#print axioms ExactGames.exA5b_lmin
+#print axioms ExactGames.exA5_facts
+#print axioms ExactGames.exA5_cuts
+#print axioms ExactGames.ex27_not_EP
+#print axioms ExactGames.fam1m4_not_EP
+#print axioms ExactGames.not_exactPartition_of_slack
+#print axioms ExactGames.core_bump_subset
+#print axioms ExactGames.lemma_reduce_i
+#print axioms ExactGames.prop_loss
+#print axioms ExactGames.prop_push

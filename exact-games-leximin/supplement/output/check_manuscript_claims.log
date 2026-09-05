@@ -1,0 +1,289 @@
+Proposition (one richer player)
+  [OK ] F1 m=4: every coordinate vanishes in a row (zero-normalized)
+  [OK ] F1 m=4: Lmin = ['1', '1', '1', '1', '2'] (claimed [1, 1, 1, 1, 2])
+  [OK ] F1 m=4: slack of H = 2
+  [OK ] F1 m=4: H is the richer side of a cut
+  [OK ] F1 m=4: indecomposable
+  [OK ] F1 m=4: v(3r)=v(4r)=m-1
+  [OK ] F1 m=4: v(14)=v(24)=v(34)=1
+  [OK ] F1 m=5: every coordinate vanishes in a row (zero-normalized)
+  [OK ] F1 m=5: Lmin = ['1', '1', '1', '1', '1', '3'] (claimed [1, 1, 1, 1, 1, 3])
+  [OK ] F1 m=5: slack of H = 3
+  [OK ] F1 m=5: H is the richer side of a cut
+  [OK ] F1 m=5: indecomposable
+  [OK ] F1 m=5: v(3r)=v(4r)=m-1
+  [OK ] F1 m=5: v(14)=v(24)=v(34)=1
+  [OK ] F1 m=5: v(45)=min(m-4,2)
+  [OK ] F1 m=6: every coordinate vanishes in a row (zero-normalized)
+  [OK ] F1 m=6: Lmin = ['1', '1', '1', '1', '1', '1', '4'] (claimed [1, 1, 1, 1, 1, 1, 4])
+  [OK ] F1 m=6: slack of H = 4
+  [OK ] F1 m=6: H is the richer side of a cut
+  [OK ] F1 m=6: indecomposable
+  [OK ] F1 m=6: v(3r)=v(4r)=m-1
+  [OK ] F1 m=6: v(14)=v(24)=v(34)=1
+  [OK ] F1 m=6: v(45)=min(m-4,2)
+  [OK ] F1 m=6: v(345r)=7<8=v(3456r)
+  [OK ] F1 m=7: every coordinate vanishes in a row (zero-normalized)
+  [OK ] F1 m=7: Lmin = ['1', '1', '1', '1', '1', '1', '1', '5'] (claimed [1, 1, 1, 1, 1, 1, 1, 5])
+  [OK ] F1 m=7: slack of H = 5
+  [OK ] F1 m=7: H is the richer side of a cut
+  [OK ] F1 m=7: indecomposable
+  [OK ] F1 m=7: v(3r)=v(4r)=m-1
+  [OK ] F1 m=7: v(14)=v(24)=v(34)=1
+  [OK ] F1 m=7: v(45)=min(m-4,2)
+  [OK ] F1 m=7: v(45j)=3
+  [OK ] F1 m=8: every coordinate vanishes in a row (zero-normalized)
+  [OK ] F1 m=8: Lmin = ['1', '1', '1', '1', '1', '1', '1', '1', '6'] (claimed [1, 1, 1, 1, 1, 1, 1, 1, 6])
+  [OK ] F1 m=8: slack of H = 6
+  [OK ] F1 m=8: H is the richer side of a cut
+  [OK ] F1 m=8: indecomposable
+  [OK ] F1 m=8: v(3r)=v(4r)=m-1
+  [OK ] F1 m=8: v(14)=v(24)=v(34)=1
+  [OK ] F1 m=8: v(45)=min(m-4,2)
+  [OK ] F1 m=8: v(45j)=3
+Proposition (two or more poorer, four or more richer)
+  [OK ] F2 m=2 h=4: every coordinate vanishes in a row (zero-normalized)
+  [OK ] F2 m=2 h=4: Lmin = ['2', '2', '4', '4', '4', '4'] (claimed [2, 2, 4, 4, 4, 4])
+  [OK ] F2 m=2 h=4: slack of H = 4
+  [OK ] F2 m=2 h=4: H is the richer side of a cut
+  [OK ] F2 m=2 h=4: indecomposable
+  [OK ] F2 m=2 h=4: max_g g_p2 = D
+  [OK ] F2: v(H-a)=v(H-b)=2D(h-1)
+  [OK ] F2: v(p1 a b K-k)=D(2h-1)
+  [OK ] F2: v(H)=2D(h-1)
+  [OK ] F2: pair worths of p1
+  [OK ] F2 m=3 h=4: every coordinate vanishes in a row (zero-normalized)
+  [OK ] F2 m=3 h=4: Lmin = ['2', '2', '2', '4', '4', '4', '4'] (claimed [2, 2, 2, 4, 4, 4, 4])
+  [OK ] F2 m=3 h=4: slack of H = 4
+  [OK ] F2 m=3 h=4: H is the richer side of a cut
+  [OK ] F2 m=3 h=4: indecomposable
+  [OK ] F2 m=3 h=4: max_g g_p2 = D
+  [OK ] F2: v(H-a)=v(H-b)=2D(h-1)
+  [OK ] F2: v(p1 a b K-k)=D(2h-1)
+  [OK ] F2: v(H)=2D(h-1)
+  [OK ] F2: pair worths of p1
+  [OK ] F2 m=2 h=5: every coordinate vanishes in a row (zero-normalized)
+  [OK ] F2 m=2 h=5: Lmin = ['6', '6', '12', '12', '12', '12', '12'] (claimed [6, 6, 12, 12, 12, 12, 12])
+  [OK ] F2 m=2 h=5: slack of H = 12
+  [OK ] F2 m=2 h=5: H is the richer side of a cut
+  [OK ] F2 m=2 h=5: indecomposable
+  [OK ] F2 m=2 h=5: max_g g_p2 = D
+  [OK ] F2: v(H-a)=v(H-b)=2D(h-1)
+  [OK ] F2: v(p1 a b K-k)=D(2h-1)
+  [OK ] F2: v(H)=2D(h-1)
+  [OK ] F2: pair worths of p1
+  [OK ] F2 m=4 h=4: every coordinate vanishes in a row (zero-normalized)
+  [OK ] F2 m=4 h=4: Lmin = ['2', '2', '2', '2', '4', '4', '4', '4'] (claimed [2, 2, 2, 2, 4, 4, 4, 4])
+  [OK ] F2 m=4 h=4: slack of H = 4
+  [OK ] F2 m=4 h=4: H is the richer side of a cut
+  [OK ] F2 m=4 h=4: indecomposable
+  [OK ] F2 m=4 h=4: max_g g_p2 = D
+  [OK ] F2: v(H-a)=v(H-b)=2D(h-1)
+  [OK ] F2: v(p1 a b K-k)=D(2h-1)
+  [OK ] F2: v(H)=2D(h-1)
+  [OK ] F2: pair worths of p1
+  [OK ] F2 m=2 h=6: every coordinate vanishes in a row (zero-normalized)
+  [OK ] F2 m=2 h=6: Lmin = ['12', '12', '24', '24', '24', '24', '24', '24'] (claimed [12, 12, 24, 24, 24, 24, 24, 24])
+  [OK ] F2 m=2 h=6: slack of H = 24
+  [OK ] F2 m=2 h=6: H is the richer side of a cut
+  [OK ] F2 m=2 h=6: indecomposable
+  [OK ] F2 m=2 h=6: max_g g_p2 = D
+  [OK ] F2: v(H-a)=v(H-b)=2D(h-1)
+  [OK ] F2: v(p1 a b K-k)=D(2h-1)
+  [OK ] F2: v(H)=2D(h-1)
+  [OK ] F2: pair worths of p1
+  [OK ] F2 m=3 h=5: every coordinate vanishes in a row (zero-normalized)
+  [OK ] F2 m=3 h=5: Lmin = ['6', '6', '6', '12', '12', '12', '12', '12'] (claimed [6, 6, 6, 12, 12, 12, 12, 12])
+  [OK ] F2 m=3 h=5: slack of H = 12
+  [OK ] F2 m=3 h=5: H is the richer side of a cut
+  [OK ] F2 m=3 h=5: indecomposable
+  [OK ] F2 m=3 h=5: max_g g_p2 = D
+  [OK ] F2: v(H-a)=v(H-b)=2D(h-1)
+  [OK ] F2: v(p1 a b K-k)=D(2h-1)
+  [OK ] F2: v(H)=2D(h-1)
+  [OK ] F2: pair worths of p1
+Proposition (three or more poorer, two or more richer)
+  [OK ] F3 m=3 h=2: every coordinate vanishes in a row (zero-normalized)
+  [OK ] F3 m=3 h=2: Lmin = ['1', '1', '2', '3', '3'] (claimed [1, 1, 2, 3, 3])
+  [OK ] F3 m=3 h=2: slack of H = 1
+  [OK ] F3 m=3 h=2: H is the richer side of a cut
+  [OK ] F3 m=3 h=2: indecomposable
+  [OK ] F3: max g_j = 1 on Q
+  [OK ] F3: v(H+p3), v(H+p1), v(H)
+  [OK ] F3 Q empty: pair worths
+  [OK ] F3 Q empty: v(p1p3rh)=4<5
+  [OK ] F3 m=3 h=3: every coordinate vanishes in a row (zero-normalized)
+  [OK ] F3 m=3 h=3: Lmin = ['1', '1', '2', '3', '3', '3'] (claimed [1, 1, 2, 3, 3, 3])
+  [OK ] F3 m=3 h=3: slack of H = 1
+  [OK ] F3 m=3 h=3: H is the richer side of a cut
+  [OK ] F3 m=3 h=3: indecomposable
+  [OK ] F3: max g_j = 1 on Q
+  [OK ] F3: v(H+p3), v(H+p1), v(H)
+  [OK ] F3 Q empty: pair worths
+  [OK ] F3 Q empty: v(p1p3rh)=4<5
+  [OK ] F3 m=3 h=4: every coordinate vanishes in a row (zero-normalized)
+  [OK ] F3 m=3 h=4: Lmin = ['1', '1', '2', '3', '3', '3', '3'] (claimed [1, 1, 2, 3, 3, 3, 3])
+  [OK ] F3 m=3 h=4: slack of H = 1
+  [OK ] F3 m=3 h=4: H is the richer side of a cut
+  [OK ] F3 m=3 h=4: indecomposable
+  [OK ] F3: max g_j = 1 on Q
+  [OK ] F3: v(H+p3), v(H+p1), v(H)
+  [OK ] F3 Q empty: pair worths
+  [OK ] F3 Q empty: v(p1p3rh)=4<5
+  [OK ] F3 m=4 h=2: every coordinate vanishes in a row (zero-normalized)
+  [OK ] F3 m=4 h=2: Lmin = ['1', '1', '2', '1', '3', '3'] (claimed [1, 1, 2, 1, 3, 3])
+  [OK ] F3 m=4 h=2: slack of H = 1
+  [OK ] F3 m=4 h=2: H is the richer side of a cut
+  [OK ] F3 m=4 h=2: indecomposable
+  [OK ] F3: max g_j = 1 on Q
+  [OK ] F3: v(H+p3), v(H+p1), v(H)
+  [OK ] F3: a member of Q has positive pair worth with all
+  [OK ] F3 m=4 h=3: every coordinate vanishes in a row (zero-normalized)
+  [OK ] F3 m=4 h=3: Lmin = ['1', '1', '2', '1', '3', '3', '3'] (claimed [1, 1, 2, 1, 3, 3, 3])
+  [OK ] F3 m=4 h=3: slack of H = 1
+  [OK ] F3 m=4 h=3: H is the richer side of a cut
+  [OK ] F3 m=4 h=3: indecomposable
+  [OK ] F3: max g_j = 1 on Q
+  [OK ] F3: v(H+p3), v(H+p1), v(H)
+  [OK ] F3: a member of Q has positive pair worth with all
+  [OK ] F3 m=4 h=4: every coordinate vanishes in a row (zero-normalized)
+  [OK ] F3 m=4 h=4: Lmin = ['1', '1', '2', '1', '3', '3', '3', '3'] (claimed [1, 1, 2, 1, 3, 3, 3, 3])
+  [OK ] F3 m=4 h=4: slack of H = 1
+  [OK ] F3 m=4 h=4: H is the richer side of a cut
+  [OK ] F3 m=4 h=4: indecomposable
+  [OK ] F3: max g_j = 1 on Q
+  [OK ] F3: v(H+p3), v(H+p1), v(H)
+  [OK ] F3: a member of Q has positive pair worth with all
+  [OK ] F3 m=5 h=2: every coordinate vanishes in a row (zero-normalized)
+  [OK ] F3 m=5 h=2: Lmin = ['1', '1', '2', '1', '1', '3', '3'] (claimed [1, 1, 2, 1, 1, 3, 3])
+  [OK ] F3 m=5 h=2: slack of H = 1
+  [OK ] F3 m=5 h=2: H is the richer side of a cut
+  [OK ] F3 m=5 h=2: indecomposable
+  [OK ] F3: max g_j = 1 on Q
+  [OK ] F3: v(H+p3), v(H+p1), v(H)
+  [OK ] F3: a member of Q has positive pair worth with all
+  [OK ] F3 m=5 h=3: every coordinate vanishes in a row (zero-normalized)
+  [OK ] F3 m=5 h=3: Lmin = ['1', '1', '2', '1', '1', '3', '3', '3'] (claimed [1, 1, 2, 1, 1, 3, 3, 3])
+  [OK ] F3 m=5 h=3: slack of H = 1
+  [OK ] F3 m=5 h=3: H is the richer side of a cut
+  [OK ] F3 m=5 h=3: indecomposable
+  [OK ] F3: max g_j = 1 on Q
+  [OK ] F3: v(H+p3), v(H+p1), v(H)
+  [OK ] F3: a member of Q has positive pair worth with all
+  [OK ] F3 m=5 h=4: every coordinate vanishes in a row (zero-normalized)
+  [OK ] F3 m=5 h=4: Lmin = ['1', '1', '2', '1', '1', '3', '3', '3', '3'] (claimed [1, 1, 2, 1, 1, 3, 3, 3, 3])
+  [OK ] F3 m=5 h=4: slack of H = 1
+  [OK ] F3 m=5 h=4: H is the richer side of a cut
+  [OK ] F3 m=5 h=4: indecomposable
+  [OK ] F3: max g_j = 1 on Q
+  [OK ] F3: v(H+p3), v(H+p1), v(H)
+  [OK ] F3: a member of Q has positive pair worth with all
+Family A / Family B
+  [OK ] FamA p=2 q=2: every coordinate vanishes in a row (zero-normalized)
+  [OK ] FamA p=2 q=2: Lmin = ['1', '1', '1', '1', '2', '2'] (claimed [1, 1, 1, 1, 2, 2])
+  [OK ] FamA p=2 q=2: slack of H = 4
+  [OK ] FamA p=2 q=2: H is the richer side of a cut
+  [OK ] FamA: P+f and Q+g tight
+  [OK ] FamA: max(A_y1 + A_xi) = 2
+  [OK ] FamA: v(P+g)=p+2, v(fg)=0
+  [OK ] FamA p=2 q=3: every coordinate vanishes in a row (zero-normalized)
+  [OK ] FamA p=2 q=3: Lmin = ['1', '1', '1', '1', '1', '2', '2'] (claimed [1, 1, 1, 1, 1, 2, 2])
+  [OK ] FamA p=2 q=3: slack of H = 4
+  [OK ] FamA p=2 q=3: H is the richer side of a cut
+  [OK ] FamA: P+f and Q+g tight
+  [OK ] FamA: max(A_y1 + A_xi) = 2
+  [OK ] FamA: v(P+g)=p+2, v(fg)=0
+  [OK ] FamA p=2 q=4: every coordinate vanishes in a row (zero-normalized)
+  [OK ] FamA p=2 q=4: Lmin = ['1', '1', '1', '1', '1', '1', '2', '2'] (claimed [1, 1, 1, 1, 1, 1, 2, 2])
+  [OK ] FamA p=2 q=4: slack of H = 4
+  [OK ] FamA p=2 q=4: H is the richer side of a cut
+  [OK ] FamA: P+f and Q+g tight
+  [OK ] FamA: max(A_y1 + A_xi) = 2
+  [OK ] FamA: v(P+g)=p+2, v(fg)=0
+  [OK ] FamA p=3 q=2: every coordinate vanishes in a row (zero-normalized)
+  [OK ] FamA p=3 q=2: Lmin = ['1', '1', '1', '1', '1', '2', '2'] (claimed [1, 1, 1, 1, 1, 2, 2])
+  [OK ] FamA p=3 q=2: slack of H = 4
+  [OK ] FamA p=3 q=2: H is the richer side of a cut
+  [OK ] FamA: P+f and Q+g tight
+  [OK ] FamA: max(A_y1 + A_xi) = 2
+  [OK ] FamA: v(P+g)=p+2, v(fg)=0
+  [OK ] FamA p=3 q=3: every coordinate vanishes in a row (zero-normalized)
+  [OK ] FamA p=3 q=3: Lmin = ['1', '1', '1', '1', '1', '1', '2', '2'] (claimed [1, 1, 1, 1, 1, 1, 2, 2])
+  [OK ] FamA p=3 q=3: slack of H = 4
+  [OK ] FamA p=3 q=3: H is the richer side of a cut
+  [OK ] FamA: P+f and Q+g tight
+  [OK ] FamA: max(A_y1 + A_xi) = 2
+  [OK ] FamA: v(P+g)=p+2, v(fg)=0
+  [OK ] FamA p=3 q=4: every coordinate vanishes in a row (zero-normalized)
+  [OK ] FamA p=3 q=4: Lmin = ['1', '1', '1', '1', '1', '1', '1', '2', '2'] (claimed [1, 1, 1, 1, 1, 1, 1, 2, 2])
+  [OK ] FamA p=3 q=4: slack of H = 4
+  [OK ] FamA p=3 q=4: H is the richer side of a cut
+  [OK ] FamA: P+f and Q+g tight
+  [OK ] FamA: max(A_y1 + A_xi) = 2
+  [OK ] FamA: v(P+g)=p+2, v(fg)=0
+  [OK ] FamA p=4 q=2: every coordinate vanishes in a row (zero-normalized)
+  [OK ] FamA p=4 q=2: Lmin = ['1', '1', '1', '1', '1', '1', '2', '2'] (claimed [1, 1, 1, 1, 1, 1, 2, 2])
+  [OK ] FamA p=4 q=2: slack of H = 4
+  [OK ] FamA p=4 q=2: H is the richer side of a cut
+  [OK ] FamA: P+f and Q+g tight
+  [OK ] FamA: max(A_y1 + A_xi) = 2
+  [OK ] FamA: v(P+g)=p+2, v(fg)=0
+  [OK ] FamA p=4 q=3: every coordinate vanishes in a row (zero-normalized)
+  [OK ] FamA p=4 q=3: Lmin = ['1', '1', '1', '1', '1', '1', '1', '2', '2'] (claimed [1, 1, 1, 1, 1, 1, 1, 2, 2])
+  [OK ] FamA p=4 q=3: slack of H = 4
+  [OK ] FamA p=4 q=3: H is the richer side of a cut
+  [OK ] FamA: P+f and Q+g tight
+  [OK ] FamA: max(A_y1 + A_xi) = 2
+  [OK ] FamA: v(P+g)=p+2, v(fg)=0
+  [OK ] FamB q=3: every coordinate vanishes in a row (zero-normalized)
+  [OK ] FamB q=3: Lmin = ['1', '1', '1', '1', '2', '2'] (claimed [1, 1, 1, 1, 2, 2])
+  [OK ] FamB q=3: slack of H = 1
+  [OK ] FamB q=3: H is the richer side of a cut
+  [OK ] FamB: {a,f} and Q+g tight
+  [OK ] FamB: max B(Q-y1) = q-1
+  [OK ] FamB: max B_a+B(Q-y2) = q
+  [OK ] FamB: v(fg)=q
+  [OK ] FamB q=4: every coordinate vanishes in a row (zero-normalized)
+  [OK ] FamB q=4: Lmin = ['1', '1', '1', '1', '1', '3', '3'] (claimed [1, 1, 1, 1, 1, 3, 3])
+  [OK ] FamB q=4: slack of H = 2
+  [OK ] FamB q=4: H is the richer side of a cut
+  [OK ] FamB: {a,f} and Q+g tight
+  [OK ] FamB: max B(Q-y1) = q-1
+  [OK ] FamB: max B_a+B(Q-y2) = q
+  [OK ] FamB: v(fg)=q
+  [OK ] FamB q=5: every coordinate vanishes in a row (zero-normalized)
+  [OK ] FamB q=5: Lmin = ['1', '1', '1', '1', '1', '1', '4', '4'] (claimed [1, 1, 1, 1, 1, 1, 4, 4])
+  [OK ] FamB q=5: slack of H = 3
+  [OK ] FamB q=5: H is the richer side of a cut
+  [OK ] FamB: {a,f} and Q+g tight
+  [OK ] FamB: max B(Q-y1) = q-1
+  [OK ] FamB: max B_a+B(Q-y2) = q
+  [OK ] FamB: v(fg)=q
+  [OK ] FamB q=6: every coordinate vanishes in a row (zero-normalized)
+  [OK ] FamB q=6: Lmin = ['1', '1', '1', '1', '1', '1', '1', '5', '5'] (claimed [1, 1, 1, 1, 1, 1, 1, 5, 5])
+  [OK ] FamB q=6: slack of H = 4
+  [OK ] FamB q=6: H is the richer side of a cut
+  [OK ] FamB: {a,f} and Q+g tight
+  [OK ] FamB: max B(Q-y1) = q-1
+  [OK ] FamB: max B_a+B(Q-y2) = q
+  [OK ] FamB: v(fg)=q
+Examples
+  [OK ] Ex five: every coordinate vanishes in a row (zero-normalized)
+  [OK ] Ex five: Lmin = ['1', '1', '2', '3', '3'] (claimed [1, 1, 2, 3, 3])
+  [OK ] Ex five: slack of H = 1
+  [OK ] Ex five: H is the richer side of a cut
+  [OK ] Ex five: indecomposable
+  [OK ] Ex five: v({4,5}) = 5
+  [OK ] Ex mono: base game exact (LP at all 30 proper coalitions)
+  [OK ] Ex mono: Lmin(v) = ['121', '121', '121', '146', '151']
+  [OK ] Ex mono: s({4,5})=121, s({5})=151
+  [OK ] Ex mono: s_phi(S)=5 for S=1345
+  [OK ] Ex mono: bumped game exact
+  [OK ] Ex mono: Lmin(v') = ['136', '106', '136', '141', '141']
+  [OK ] Ex mono: W = [4, 5]
+  [OK ] Ex mono: s({4}) = 146
+
+FAILURES: 0
+real 18.13
+user 12.77
+sys 0.08

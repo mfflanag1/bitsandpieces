@@ -1,0 +1,1455 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage[round]{natbib}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{
+ pdftitle={When does the leximin core allocation pay every richer group its worth? A classification by group sizes for zero-normalized exact games},
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\core}{C}
+\newcommand{\Lmin}{\operatorname{Lmin}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\mmin}{m_{\min}}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{https://doi.org/#1}}
+
+\title{When does the leximin core allocation pay every richer group its
+worth?\\ A classification by group sizes for zero-normalized exact games}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At each cut of the leximin core allocation into poorer and richer players,
+the richer group receives at least its worth.  If it receives exactly its
+worth at every cut, the allocation has the exact partition property of
+Llerena and Mauri (2017), and by their theorem it is the egalitarian
+solution of Dutta and Ray and Lorenz-dominates every other core allocation.
+We determine when this property can fail in exact games whose singleton
+coalitions have worth zero.  Whether it can fail at a cut is determined by
+the numbers $m$ of poorer and $h$ of richer players at the cut: some such game has a cut at
+which the richer group receives more than its worth if and only if $m\ge4$
+when $h=1$, $m\ge3$ when $h\in\{2,3\}$, and $m\ge2$ when $h\ge4$.  Hence
+the property holds in every such game with at most four players and can
+fail with five.  With two richer players who together are paid more than
+their joint worth, each can form, with a block of $p$, respectively $q$, poorer players, a coalition
+paid exactly its worth, the blocks dividing the poorer group, if and only if
+$p,q\ge1$ and $p+q\ge4$.  The impossibility results rest on a dual
+description of leximin optimality by coalitions paid exactly their worth;
+the possibility results are explicit families of games.  An appendix relates
+the excess payment at a cut to coalitional monotonicity.
+\end{abstract}
+
+\noindent\textbf{Keywords:} cooperative game; exact game; core; leximin;
+egalitarian solution; exact partition game.
+
+\section{Introduction}
+
+Egalitarian solutions for transferable-utility games select, among the
+allocations that no coalition can improve upon, one that is as equal as
+possible.  On convex games the selection is unambiguous: the egalitarian
+solution of \citet{DuttaRay1989} lies in the core and Lorenz-dominates every
+other core allocation \citep[as recalled in][Section~3]{LlerenaMauri2017}.
+Outside the convex class, Lorenz domination need not single out one core
+allocation, and \citet{ArinInarra2001} and \citet{ArinKuipersVermeulen2003}
+proposed single-valued selections obtained by applying the Rawlsian
+criterion to the core \citep[as recalled in][Section~1]{LlerenaMauri2017}.
+The one studied here is the leximin core allocation of \citet{ArinInarra2001}:
+it maximizes the smallest payoff over the core, then the second smallest,
+and so on.
+
+\citet{LlerenaMauri2017} showed that convexity can be replaced by a condition
+on a single core allocation.  Cut the player set between two consecutive
+payoff levels of a core allocation into the players below the cut and the
+players above it.  Core membership guarantees that the richer group receives
+at least its worth.  If at every cut it receives exactly its worth, the
+allocation is the Dutta--Ray egalitarian solution and Lorenz-dominates every
+other core allocation \citep[Theorem~1]{LlerenaMauri2017}; the games that
+have such an allocation are their \emph{exact partition games}.  Such an
+allocation is necessarily the leximin core allocation (Lemma~\ref{lem:ep}),
+so whether a game is an exact partition game is a question about its leximin
+core allocation: is every richer group paid exactly its worth?
+
+This paper answers that question for exact games \citep{Schmeidler1972}, the
+games in which the worth of every coalition is attained at some core
+allocation, under the normalization that every singleton coalition has
+worth zero.  Convex games are exact \citep{CsokaHeringsKoczy2011}.  The
+answer, Theorem~\ref{thm:phase}, is stated in terms of two numbers: the
+number $m$ of players below the cut and the number $h$ above it.  A richer group can be
+paid strictly more than its worth exactly when $m\ge4$ for $h=1$, $m\ge3$
+for $h=2,3$, and $m\ge2$ for $h\ge4$, and every admissible pair is realized
+by an integer-valued game that does not split into two independent games.
+Every pair with $m+h\le4$ is excluded, so in every such game with at most
+four players the leximin core allocation is the Dutta--Ray solution and
+Lorenz-dominates the rest of the core; with five players this fails
+(Corollary~\ref{cor:fourfive}).  A second result, Theorem~\ref{thm:split},
+refines the case of two richer players.  There each richer player can be
+paid exactly the worth of a coalition it forms with its own block of poorer
+players, the two blocks dividing the poorer group, while the two richer
+players together are paid more than their joint worth.  This happens exactly
+when the blocks have sizes $p,q\ge1$ with $p+q\ge4$.  Figure~\ref{fig:diagram}
+shows both results in one diagram.
+
+Two published results are close to the four-player statement without
+containing it.  \citet{BiswasEtAl1999} prove that every exact game with three
+or four players has a large core, and \citet{Dietzenbacher2021} proves that
+on the class of games in which the procedural egalitarian solution selects
+from the core, a class that contains the games with a large core, the
+solution that lexicographically minimizes the maximal payoffs over the core
+is characterized by aggregate monotonicity and egalitarian core selection and
+is coalitionally monotonic.  Neither statement concerns the payment of
+richer groups at the leximin core allocation.  Nor does
+Corollary~\ref{cor:fourfive} follow from the large-core property, under which
+every $y$ with $y(S)\ge v(S)$ for all $S$ lies above some core allocation: the
+five-player games of Example~\ref{ex:five} and of
+Proposition~\ref{prop:family1} with $m=4$ have large cores, a fact we checked
+by computation (Section~\ref{sec:conclusion}), but are not exact partition
+games.
+
+\paragraph{What is known and what is new.}
+The exact partition condition and its consequences for the Dutta--Ray
+solution and for Lorenz domination are due to \citet{LlerenaMauri2017}; their
+Remark~3 compares their theorem with an earlier proposition of
+S\'anchez-Soriano, Br\^anzei, Llorca and Tijs obtained under a positivity
+condition, and the thesis of \citet{MauriMasdeu2017} contains the exact
+partition results together with further results on the lexmin and lexmax
+solutions.  That no transfer from a richer to a poorer player is possible
+inside the core at the leximin core allocation is the egalitarian core
+property of \citet{ArinInarra2001}; it is equivalent to the existence, for
+each such pair, of a coalition containing the richer and omitting the poorer
+player that is paid exactly its worth.  Exact games are characterized by
+exact balancedness inequalities \citep{CsokaHeringsKoczy2011,
+LohmannBormHerings2012}, and the facets of the cone of exact games by
+indecomposable minimal semi-balanced systems of coalitions
+\citep{StudenyKratochvil2022}.  The identification of the vertices of the
+polytope of balancing weights with the minimal balanced collections is
+standard \citep[see, e.g.,][Section~4.2]{LaplaceMermoudGrabischSudholter2023},
+and a lower envelope of allocations with a common total is an exact game
+directly from the definition (Lemma~\ref{lem:envelope}).
+
+What we add is the following.  First, at a cut of the leximin core
+allocation, optimality yields a cover of the richer group by
+coalitions paid exactly their worth that loads every richer player equally
+and every poorer player strictly less (Lemma~\ref{lem:cover}).  Second, when
+the richer group is overpaid, projecting such a cover to the richer group and
+decomposing it into minimal balanced collections gives a family of
+inequalities on the payoff changes of the poorer players
+(Theorem~\ref{thm:transport}), one member of which already certifies the
+overpayment (Proposition~\ref{prop:packet}); as a consequence an overpaid
+richer group stays overpaid after the addition of some single poorer player
+(Corollary~\ref{cor:certificate}).  Third, these inequalities exclude every
+pair $(m,h)$ below the staircase of Theorem~\ref{thm:phase}, and three
+explicit families of games realize every pair on or above it.  Fourth, for
+two richer players the same tools give Theorem~\ref{thm:split}.  The proofs
+enumerate neither games nor payoff patterns.
+
+The normalization is a restriction of the domain, not a convention.  The
+leximin criterion compares payoffs, not payoffs net of individual worths, so
+adding an additive game $a$ to $v$ need not shift the leximin core
+allocation by $a$.  The proofs use $v(\{i\})=0$ through the nonnegativity of core
+allocations and through the fact that a player with positive payoff is not
+paid exactly the worth of its singleton coalition.  We make no claim for
+exact games outside this domain.
+
+\paragraph{Organization.}
+Section~\ref{sec:prelim} gives all definitions and states the two main
+theorems.  Section~\ref{sec:tools} collects three tools.
+Section~\ref{sec:cover} develops the cover description of leximin
+optimality, Section~\ref{sec:lower} proves the remaining lower bounds,
+Section~\ref{sec:families} gives the realizing families and proves
+Theorem~\ref{thm:phase}, and Section~\ref{sec:split} proves
+Theorem~\ref{thm:split}.  Section~\ref{sec:conclusion} states the limits of
+the results.  Appendix~\ref{sec:mono} relates overpayment at a cut to
+coalitional monotonicity.
+
+\section{Definitions and main results}\label{sec:prelim}
+
+\subsection{Games, the core and exactness}
+
+Let $N$ be a finite set of players with $n=|N|\ge2$.  A \emph{game} is a
+function $v$ on the subsets of $N$ with $v(\emptyset)=0$.  A \emph{coalition}
+is a nonempty subset of $N$; it is \emph{proper} if it differs from $N$.  For
+$x\in\R^N$ and $S\subseteq N$ write $x(S)=\sum_{i\in S}x_i$; $\one_S\in\R^N$ is
+the indicator vector of $S$ and $e_i=\one_{\{i\}}$.  The \emph{core} is
+\[
+ \core(v)=\{x\in\R^N:\ x(N)=v(N),\ x(S)\ge v(S)\text{ for every }S\subseteq N\},
+\]
+and $v$ is \emph{balanced} if $\core(v)\ne\emptyset$.  For $x\in\core(v)$ the
+\emph{slack} of a coalition $S$ is $s_x(S)=x(S)-v(S)\ge0$, and $S$ is
+\emph{$x$-tight} if $s_x(S)=0$, that is, if $x$ pays $S$ exactly its worth.
+The game is \emph{exact} if for every coalition $S$ some $x\in\core(v)$ has
+$x(S)=v(S)$, and \emph{zero-normalized} if $v(\{i\})=0$ for every $i\in N$.
+In a zero-normalized game every core allocation is nonnegative, so a player
+with positive payoff is not a tight singleton.  A game is
+\emph{decomposable} if $N$ can be partitioned into two nonempty sets
+$N_1,N_2$ with $v(S)=v(S\cap N_1)+v(S\cap N_2)$ for all $S$, and
+\emph{indecomposable} otherwise.
+
+\subsection{The leximin core allocation, cuts and exact partition}
+
+For $x\in\R^N$ let $\theta(x)\in\R^n$ list the coordinates of $x$ in
+nondecreasing order.  For a balanced game $v$, the \emph{leximin core
+allocation} $\Lmin(v)$ is the unique $x\in\core(v)$ for which $\theta(x)$ is
+lexicographically maximal; this is the leximin stable allocation of
+\citet{ArinInarra2001}.  The \emph{strata} of an allocation $x$ are its level
+sets, written $B_1\prec\dots\prec B_k$ from poorest to richest, with levels
+$\mu_1<\dots<\mu_k$.  A \emph{cut} of $x$ is a pair $(L,H)$ of nonempty sets
+partitioning $N$ with $x_i<x_j$ for all $i\in L$ and $j\in H$; thus
+$L=B_1\cup\dots\cup B_j$ and $H=B_{j+1}\cup\dots\cup B_k$ for some
+$1\le j<k$, and $L$ may contain several payoff levels.  Its \emph{size} is
+$(m,h)=(|L|,|H|)$.  For $x\in\core(v)$ the cut is \emph{tight} if $H$ is
+$x$-tight and \emph{slack} if $x(H)>v(H)$.
+
+\begin{definition}\label{def:ep}
+A core allocation $x$ has the \emph{exact partition property} if every cut of
+$x$ is tight.  A game is an \emph{exact partition game}
+\citep{LlerenaMauri2017} if some core allocation has this property.
+\end{definition}
+
+For vectors with equal totals, $y$ \emph{Lorenz-dominates} $x$ if for every
+$k$ the sum of the $k$ largest coordinates of $y$ is at most that of $x$, with
+at least one strict inequality.
+
+\begin{theorem}[\citealp{LlerenaMauri2017}, Theorem~1]\label{thm:LM}
+Let $v$ be a balanced game and let $x\in\core(v)$ have the exact partition
+property.  Then $x$ is the egalitarian solution of Dutta and Ray for $v$, and
+$x$ Lorenz-dominates every other core allocation.
+\end{theorem}
+
+\begin{lemma}\label{lem:ep}
+Let $v$ be a balanced game.  If $x\in\core(v)$ has the exact partition
+property, then $x=\Lmin(v)$.  Consequently $v$ is an exact partition game if
+and only if every cut of $\Lmin(v)$ is tight.
+\end{lemma}
+
+\begin{proof}
+Let $y\in\core(v)$, $y\ne x$.  By Theorem~\ref{thm:LM}, for every $k$ the sum
+of the $k$ largest coordinates of $x$ is at most that of $y$, with one
+inequality strict.  Since $x(N)=y(N)$, for every $k$ the sum of the $k$
+smallest coordinates of $x$ is at least that of $y$, with one inequality
+strict; in particular $\theta(x)\ne\theta(y)$.  Let $k$ be the first index
+with $\theta_k(x)\ne\theta_k(y)$.  The sums of the first $k-1$ entries agree,
+so $\theta_k(x)>\theta_k(y)$.  Hence $\theta(x)$ is lexicographically larger
+than $\theta(y)$ for every other core allocation $y$, that is, $x=\Lmin(v)$.
+The second assertion follows.
+\end{proof}
+
+\subsection{Tight splits}
+
+Let $(L,H)$ be a slack cut of $\Lmin(v)$ with two richer players,
+$H=\{f,g\}$.  A \emph{tight split of type $(p,q)$} is a pair of
+$\Lmin(v)$-tight coalitions
+\[
+ S_1=P\cup\{f\},\qquad S_2=Q\cup\{g\},\qquad
+ P\mathbin{\dot\cup}Q=L,\quad |P|=p,\ |Q|=q .
+\]
+At a tight split each richer player is paid, together with its own block of
+poorer players, exactly the worth of that coalition; the two coalitions
+partition the player set, every core allocation pays each of them exactly its
+worth (Lemma~\ref{lem:rigid}), and nevertheless the two richer players
+together receive more than $v(H)$.
+
+\paragraph{Standing assumption.}
+From here on, unless stated otherwise, $v$ is a zero-normalized exact game on
+$N$ and $\phi=\Lmin(v)$.
+
+\subsection{Main results}
+
+\begin{theorem}[size classification]\label{thm:phase}
+Let $m,h\ge1$ be integers.  There is a zero-normalized exact game whose
+leximin core allocation has a slack cut of size $(m,h)$ if and only if
+\begin{equation}\label{eq:staircase}
+ m\ge \mmin(h),\qquad
+ \mmin(h)=
+ \begin{cases}
+ 4,&h=1,\\
+ 3,&h=2\text{ or }3,\\
+ 2,&h\ge4.
+ \end{cases}
+\end{equation}
+For every such pair the game can be chosen integer-valued and indecomposable.
+\end{theorem}
+
+Equivalently, at a cut of size $(m,h)$ with $m<\mmin(h)$ the richer group is
+paid exactly $v(H)$ in every zero-normalized exact game, and no other pair of
+sizes has this property.  In a zero-normalized game a single richest player
+with positive payoff is never tight, so the column $h=1$ says that the
+leximin core allocation of a zero-normalized exact game has a unique richest
+player only if at least four players are strictly poorer.
+
+\begin{theorem}[two richer players]\label{thm:split}
+There is a zero-normalized exact game whose leximin core allocation has a
+slack cut with two richer players and a tight split of type $(p,q)$ if and
+only if
+\[
+ p\ge1,\qquad q\ge1,\qquad p+q\ge4 .
+\]
+\end{theorem}
+
+By Theorem~\ref{thm:phase} a slack cut with two richer players needs $m\ge3$
+poorer players.  Theorem~\ref{thm:split} adds that with $m=3$ no tight split is
+possible, and that from $m=4$ on every division of the poorer players into two
+nonempty blocks occurs.  Figure~\ref{fig:diagram} displays both theorems, and
+Table~\ref{tab:regions} records where each region is proved.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=0.62cm]
+ \foreach \h/\mm in {1/4,2/3,3/3,4/2,5/2,6/2}{
+  \foreach \m in {1,...,6}{
+   \ifnum\m<\mm
+     \draw[thick] (\h,\m) circle (3.2pt);
+   \else
+     \ifnum\h=2
+       \ifnum\m>3
+         \node[diamond,fill=black,inner sep=2.1pt] at (\h,\m) {};
+       \else
+         \fill (\h,\m) circle (3.2pt);
+       \fi
+     \else
+       \fill (\h,\m) circle (3.2pt);
+     \fi
+   \fi
+  }
+ }
+ \foreach \h in {1,...,6} \node[font=\small] at (\h,0.1) {$\h$};
+ \foreach \m in {1,...,6} \node[font=\small] at (0.35,\m) {$\m$};
+ \node[font=\small] at (7,0.1) {$\cdots$};
+ \node[font=\small] at (0.35,7) {$\vdots$};
+ \foreach \m in {2,...,6} \node[font=\small] at (7,\m) {$\cdots$};
+ \node[font=\small] at (7,1) {$\cdots$};
+ \foreach \h in {1,...,6} \node[font=\small] at (\h,7) {$\vdots$};
+ \node[font=\small] at (3.5,-0.9) {number $h$ of richer players};
+ \node[font=\small,rotate=90] at (-0.35,3.5) {number $m$ of poorer players};
+ \begin{scope}[shift={(8.2,5.6)}]
+  \draw[thick] (0,0) circle (3.2pt); \node[font=\small,anchor=west] at (0.2,0) {every cut of this size is tight};
+  \fill (0,-1.3) circle (3.2pt); \node[font=\small,anchor=west] at (0.2,-1.3) {a slack cut of this size exists};
+  \node[diamond,fill=black,inner sep=2.1pt] at (0,-2.6) {}; \node[font=\small,anchor=west,align=left] at (0.2,-2.95) {a slack cut exists, with a tight split\\ of every type $(p,m-p)$, $1\le p\le m-1$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Cuts of the leximin core allocation of zero-normalized exact games,
+by size $(m,h)$ (Theorem~\ref{thm:phase}).  In the column $h=2$ the diagram
+also records Theorem~\ref{thm:split}: at $m=3$ a slack cut exists but admits
+no tight split; from $m=4$ on, tight splits of every type occur.  The pattern
+continues to all larger $m$ and $h$.}
+\label{fig:diagram}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+Region & Statement & Proved in\\
+\midrule
+$m=1$, all $h$ & every cut is tight & Corollary~\ref{cor:m1}\\
+$h=1$, $m\in\{2,3\}$ & every cut is tight & Proposition~\ref{prop:h1}\\
+$m=2$, $h\in\{2,3\}$ & every cut is tight & Proposition~\ref{prop:m2}\\
+$h=1$, $m\ge4$ & a slack cut exists & Proposition~\ref{prop:family1}\\
+$m\ge2$, $h\ge4$ & a slack cut exists & Proposition~\ref{prop:family2}\\
+$m\ge3$, $h\ge2$ & a slack cut exists & Proposition~\ref{prop:family3}\\
+$h=2$, type $(p,q)$ with $p+q\le3$ or $pq=0$ & no tight split &
+  Propositions~\ref{prop:pq1} and~\ref{prop:g1}\\
+$h=2$, type $(p,q)$ with $p,q\ge1$, $p+q\ge4$ & a tight split exists &
+  Propositions~\ref{prop:famA} and~\ref{prop:famB}\\
+\bottomrule
+\end{tabular}
+\caption{The regions and boundaries of Figure~\ref{fig:diagram} and the
+statements that establish them.}
+\label{tab:regions}
+\end{table}
+
+Every pair $(m,h)$ with $m+h\le4$ lies in the tight region, and the pairs
+$(3,2)$ and $(4,1)$ do not.
+
+\begin{corollary}[four and five players]\label{cor:fourfive}
+In every zero-normalized exact game with at most four players, every cut of
+the leximin core allocation is tight; hence every such game is an exact
+partition game, and its leximin core allocation is the egalitarian solution
+of Dutta and Ray and Lorenz-dominates every other core allocation.  There
+are zero-normalized exact games with five players that are not exact
+partition games.
+\end{corollary}
+
+\begin{example}\label{ex:five}
+Let $N=\{1,\dots,5\}$ and let $v(S)$ be the smallest of the four numbers
+$g(S)$, where $g$ ranges over the allocations
+\[
+ (2,0,3,5,0),\qquad(0,2,1,4,3),\qquad(0,0,0,0,10),\qquad(1,1,2,3,3).
+\]
+This game is exact and zero-normalized, and $\Lmin(v)=(1,1,2,3,3)$
+(Proposition~\ref{prop:family3} with $m=3$, $h=2$).  The two richest players
+receive $6$ together, but $v(\{4,5\})=5$.
+\end{example}
+
+\section{Three tools}\label{sec:tools}
+
+The first tool produces exact games.  It is used for every example in this
+paper.
+
+\begin{lemma}[lower envelope]\label{lem:envelope}
+Let $G$ be a finite set of nonnegative vectors in $\R^N$ with a common total,
+and define $v(S)=\min_{g\in G}g(S)$ for $S\subseteq N$.  Then $v$ is an exact
+game and $G\subseteq\core(v)$.  If the vectors in $G$ are integral, $v$ is
+integer-valued.  If every coordinate vanishes in some member of $G$, then $v$
+is zero-normalized.
+\end{lemma}
+
+\begin{proof}
+By definition $g(S)\ge v(S)$ for all $g\in G$ and all $S$, and $g(N)=v(N)$, so
+$G\subseteq\core(v)$.  Every coalition attains its worth at a member of $G$,
+so $v$ is exact.  The remaining assertions are immediate.
+\end{proof}
+
+For such a game and a proper coalition $S$ we shall use the identity
+$v(N\setminus S)=v(N)-\max_{g\in G}g(S)$, so that every core allocation $x$
+satisfies $x(S)\le\max_{g\in G}g(S)$.
+
+The second tool is an uncrossing inequality for tight coalitions.
+
+\begin{lemma}[crossing budget]\label{lem:cross}
+Let $x\in\core(v)$ and let $S_1,S_2$ be $x$-tight coalitions.  Then
+\[
+ s_x(S_1\cap S_2)\ \le\ x\bigl(N\setminus(S_1\cup S_2)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $C=S_1\cap S_2$, $U=S_1\cup S_2$ and $R=N\setminus U$.  If $C=\emptyset$
+the claim reads $0\le x(R)$.  Otherwise exactness supplies $z\in\core(v)$ with
+$z(C)=v(C)$.  Then
+\[
+ x(S_1)+x(S_2)=v(S_1)+v(S_2)\le z(S_1)+z(S_2)=z(U)+z(C)=v(N)-z(R)+v(C),
+\]
+while $x(S_1)+x(S_2)=x(U)+x(C)=v(N)-x(R)+x(C)$.  Hence
+$s_x(C)\le x(R)-z(R)\le x(R)$, the last step because $z\ge0$.
+\end{proof}
+
+The third tool reduces the verification of a proposed leximin core allocation
+to one linear check per stratum.  It holds for every balanced game.
+
+\begin{lemma}[stage-by-stage verification]\label{lem:staged}
+Let $w$ be a balanced game and let $\psi\in\core(w)$ have strata
+$B_1\prec\dots\prec B_k$ with levels $\mu_1<\dots<\mu_k$.  Suppose that for
+every $t\in\{1,\dots,k\}$, every $x\in\core(w)$ with
+\[
+ x_i=\psi_i\ \ (i\in B_1\cup\dots\cup B_{t-1}),\qquad
+ x_i\ge\mu_t\ \ (i\in B_t\cup\dots\cup B_k)
+\]
+satisfies $x_i=\mu_t$ for all $i\in B_t$.  Then $\psi=\Lmin(w)$.
+\end{lemma}
+
+\begin{proof}
+Let $y=\Lmin(w)$, so that $\theta(y)$ is lexicographically at least
+$\theta(\psi)$.  We show by induction on $t$ that $y=\psi$ on
+$B_1\cup\dots\cup B_t$.  Assume $y=\psi$ on $A=B_1\cup\dots\cup B_{t-1}$ and
+put $a=|A|$.  Because $A$ consists of the $a$ poorest players under $\psi$,
+the entries $\theta_1(\psi),\dots,\theta_a(\psi)$ are the numbers $\psi_i=y_i$,
+$i\in A$, in nondecreasing order, and therefore
+$\theta_j(y)\le\theta_j(\psi)$ for $j\le a$.  These inequalities are
+equalities: if $j\le a$ were the first index with
+$\theta_j(y)\ne\theta_j(\psi)$, then $\theta_j(y)<\theta_j(\psi)$ and
+$\theta(y)$ would be lexicographically smaller than $\theta(\psi)$.  If some
+$c\notin A$ had $y_c<\mu_t$, then $y$ would have $a+1$ coordinates smaller
+than $\mu_t$, so $\theta_{a+1}(y)<\mu_t=\theta_{a+1}(\psi)$; as $\theta(y)$
+and $\theta(\psi)$ agree in their first $a$ entries, $\theta(y)$ would be
+lexicographically smaller than $\theta(\psi)$.  Hence $y_i\ge\mu_t$ for all
+$i\notin A$, and the hypothesis at stage $t$ gives $y_i=\mu_t=\psi_i$ on $B_t$.
+\end{proof}
+
+\section{Leximin optimality as a cover by tight coalitions}\label{sec:cover}
+
+The \emph{tangent cone} of the core at $\phi$ is
+\[
+ \mathcal D=\{d\in\R^N:\ d(N)=0,\ d(T)\ge0\text{ for every proper }
+ \phi\text{-tight coalition }T\}.
+\]
+Since the core is a polytope, $\phi+td\in\core(v)$ for every $d\in\mathcal D$
+and all sufficiently small $t>0$, and conversely $z-\phi\in\mathcal D$ for
+every $z\in\core(v)$.
+
+\begin{lemma}[no improving direction below a cut]\label{lem:noimprove}
+Let $(L,H)$ be a cut of $\phi$.  If $d\in\mathcal D$ and $d_i\ge0$ for every
+$i\in L$, then $d_i=0$ for every $i\in L$.
+\end{lemma}
+
+\begin{proof}
+Suppose not, and let $B$ be the poorest stratum of $\phi$ on which $d$ does
+not vanish identically; $B\subseteq L$, and $d\ge0$ on $B$.  Let $\mu$ be the
+level of $B$, let $a$ be the number of players in strata poorer than $B$, and
+let $b_0<|B|$ be the number of $i\in B$ with $d_i=0$.  For small $t>0$ the
+allocation $x=\phi+td$ lies in the core, agrees with $\phi$ on the strata
+poorer than $B$, has $x_i\ge\mu$ on $B$ with equality for exactly $b_0$
+players, and has $x_i>\mu$ at every player of a richer stratum.  Thus
+$\theta(x)$ agrees with $\theta(\phi)$ in its first $a+b_0$ entries and is
+larger in entry $a+b_0+1$, contradicting $\phi=\Lmin(v)$.
+\end{proof}
+
+\begin{lemma}[strict cover]\label{lem:cover}
+Let $(L,H)$ be a cut of $\phi$.  There are weights $\lambda_T\ge0$ on the
+proper $\phi$-tight coalitions $T$ that meet $H$ such that the load
+$\sum_T\lambda_T\one_T$ equals $1$ at every player of $H$ and is strictly
+smaller than $1$ at every player of $L$.
+\end{lemma}
+
+\begin{proof}
+Let $K\subseteq\R^L$ be the image of $\mathcal D$ under the coordinate
+projection.  It is a polyhedral cone, and Lemma~\ref{lem:noimprove} says
+$K\cap\R_+^L=\{0\}$.  We need a \emph{strictly} positive vector in the polar
+cone $K^\circ=\{w\in\R^L:\langle w,y\rangle\le0\text{ for all }y\in K\}$;
+ordinary separation only gives a nonzero $w\ge0$, which may vanish on some
+coordinates.  Polarity turns intersections into closed sums, so
+\[
+ \R^L=\{0\}^\circ=(K\cap\R_+^L)^\circ
+  =\operatorname{cl}\bigl(K^\circ+(\R_+^L)^\circ\bigr)
+  =\operatorname{cl}\bigl(K^\circ+\R_-^L\bigr).
+\]
+A sum of two polyhedral cones is polyhedral, hence closed, so
+$K^\circ+\R_-^L=\R^L$.  Write $\one_L=w+p$ with $w\in K^\circ$ and $p\le0$.
+Then $w\ge\one_L$, so $w_i>0$ for every $i\in L$, and
+$\sum_{i\in L}w_id_i\le0$ for all $d\in\mathcal D$.
+
+Extend $w$ by zero on $H$.  Then $w$ lies in the polar of $\mathcal D$ in
+$\R^N$, which by Farkas' lemma is generated by $\pm\one_N$ and the vectors
+$-\one_T$, $T$ proper and $\phi$-tight.  Hence
+\[
+ w=\mu\one_N-\sum_T\lambda'_T\one_T,\qquad\lambda'_T\ge0 .
+\]
+The load $\sum_T\lambda'_T\one_T$ equals $\mu$ on $H$ and $\mu-w_i<\mu$ at
+$i\in L$.  Loads are nonnegative and $w_i>0$, so $\mu>0$.  Deleting the
+coalitions disjoint from $H$ leaves the load on $H$ unchanged and does not
+increase it on $L$.  Dividing by $\mu$ gives the weights $\lambda$.
+\end{proof}
+
+We call weights as in Lemma~\ref{lem:cover} a \emph{cover at the cut}, and
+write $c_i<1$ for its load at $i\in L$.  The \emph{trace} of a coalition $T$
+is $T\cap H$.  Summing the weights of a cover by trace gives a point of the
+exact-cover polytope
+\begin{equation}\label{eq:PH}
+ \mathcal P_H=\Bigl\{\beta\in\R_+^{2^H\setminus\{\emptyset\}}:\
+   \sum_{\emptyset\ne R\subseteq H}\beta_R\one_R=\one_H\Bigr\}.
+\end{equation}
+The vertices of $\mathcal P_H$ are the weight vectors of the minimal balanced
+collections on $H$ \citep{LaplaceMermoudGrabischSudholter2023}.  We use two
+elementary properties of a vertex $\beta$.  First, the indicator vectors
+$\one_R$ with $\beta_R>0$ are linearly independent, since otherwise $\beta$
+could be perturbed in both directions inside $\mathcal P_H$; in particular
+$\beta$ has at most $|H|$ positive entries.  Second, if $\beta_H>0$ then
+$\beta$ is the unit vector at $H$: otherwise $\beta_H<1$ and $\beta$ would be
+a proper convex combination of that unit vector and another point of
+$\mathcal P_H$.
+
+Let $\lambda$ be a cover at the cut.  A \emph{lifted packet} of $\lambda$ is a
+vertex $\beta$ of $\mathcal P_H$ together with a choice, for each trace $R$
+with $\beta_R>0$, of one coalition $\sigma(R)$ with $\lambda_{\sigma(R)}>0$ and
+trace $R$.  It defines the weights $\beta_R$ on the coalitions $\sigma(R)$; its
+\emph{poor-load vector} $r\in\R_+^L$ records the load of these weights at each
+$i\in L$, and its load at every player of $H$ is $1$.
+
+\begin{theorem}[transport]\label{thm:transport}
+Let $(L,H)$ be a slack cut of $\phi$ with $s=s_\phi(H)>0$, and let $\lambda$ be
+a cover at the cut.  There are $z\in\core(v)$, with displacement
+$\Delta=z-\phi$, and a finite family of lifted packets of $\lambda$ with
+poor-load vectors $r^q$ and weights $\theta_q>0$, $\sum_q\theta_q=1$, such that
+\begin{align}
+ &\Delta(H)=-s,\qquad\Delta(L)=s,\label{eq:3a}\\
+ &\min_{i\in L}\Delta_i<0<\max_{i\in L}\Delta_i,\label{eq:3b}\\
+ &-s+\sum_{i\in L}r_i^q\Delta_i\ge0\qquad\text{for every }q,\label{eq:3c}\\
+ &\sum_q\theta_qr_i^q=c_i<1\qquad\text{for every }i\in L.\label{eq:3d}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Exactness supplies $z\in\core(v)$ with $z(H)=v(H)$, which gives
+\eqref{eq:3a}.  Every $T$ in the support of $\lambda$ is $\phi$-tight, so
+$\Delta(T)=z(T)-v(T)\ge0$, and therefore
+\begin{equation}\label{eq:4}
+ 0\le\sum_T\lambda_T\Delta(T)=\Delta(H)+\sum_{i\in L}c_i\Delta_i
+   =-s+\sum_{i\in L}c_i\Delta_i .
+\end{equation}
+If every $\Delta_i$, $i\in L$, were nonnegative, then, because $c_i<1$ and
+$\Delta(L)=s>0$, the right side of \eqref{eq:4} would be strictly smaller than
+$-s+\Delta(L)=0$.  So some $\Delta_i$ is negative, and since $\Delta(L)>0$
+some is positive.  This is \eqref{eq:3b}.
+
+Let $\beta_R=\sum_{T\cap H=R}\lambda_T$, so that $\beta\in\mathcal P_H$, and
+write $\beta=\sum_p\theta_p\beta^p$ as a convex combination of vertices with
+$\theta_p>0$; since $\beta^p_R=0$ whenever $\beta_R=0$ (all entries are
+nonnegative and $\theta_p>0$), the support of each $\beta^p$ is contained in
+that of $\beta$.
+For each $p$ and each choice $\sigma$ of one supported coalition $\sigma(R)$
+of trace $R$ for every $R$ in the support of $\beta^p$, the pair
+$(\beta^p,\sigma)$ is a lifted packet; give it the weight
+$\theta_p\prod_R\lambda_{\sigma(R)}/\beta_R$.  These weights are positive and
+sum to $1$; index the packets by $q$.
+
+Fix a packet $q=(\beta^p,\sigma)$.  Each $\sigma(R)$ is $\phi$-tight, so
+$\sum_R\beta^p_R\Delta(\sigma(R))\ge0$.  The load of the packet is $1$ at each
+player of $H$ and $r_i^q$ at $i\in L$, so the sum equals
+$\Delta(H)+\sum_{i\in L}r_i^q\Delta_i$, which is \eqref{eq:3c}.  Finally, for
+$i\in L$, averaging over the choices $\sigma$ gives
+\[
+ \sum_q\theta_qr_i^q
+ =\sum_p\theta_p\sum_R\beta^p_R\cdot
+   \frac{1}{\beta_R}\sum_{T\cap H=R,\ T\ni i}\lambda_T
+ =\sum_R\ \sum_{T\cap H=R,\ T\ni i}\lambda_T
+ =\sum_{T\ni i}\lambda_T=c_i ,
+\]
+which is \eqref{eq:3d}.
+\end{proof}
+
+\begin{corollary}\label{cor:m1}
+A slack cut of $\phi$ has at least two players in $L$.
+\end{corollary}
+
+\begin{proof}
+Inequality \eqref{eq:3b} requires a positive and a negative displacement on
+$L$.
+\end{proof}
+
+The family of packets in Theorem~\ref{thm:transport} always contains one
+packet that certifies the slack by itself.
+
+\begin{proposition}[one packet suffices]\label{prop:packet}
+Let $(L,H)$ be a slack cut of $\phi$ and $\lambda$ a cover at the cut.  Some
+lifted packet of $\lambda$, with weights $\beta_R$ on coalitions $\sigma(R)$
+and poor-load vector $r$, has the following properties.  Put
+\[
+ b=\max_{i\in L}r_i,\qquad u_i=b-r_i\ \ (i\in L),\qquad
+ \delta=1+\sum_{i\in L}u_i-b .
+\]
+Then $\delta>0$,
+\begin{equation}\label{eq:P}
+ \sum_R\beta_R\one_{\sigma(R)}
+ +\sum_{i\in L}u_i\one_{H\cup\{i\}}-\delta\one_H=b\one_N ,
+\end{equation}
+and
+\begin{equation}\label{eq:PB}
+ \delta\,s_\phi(H)\le\sum_{i\in L}u_i\,s_\phi(H\cup\{i\}) .
+\end{equation}
+The identity \eqref{eq:P} involves at most $|H|$ coalitions $\sigma(R)$ and at
+most $|L|-1$ coalitions $H\cup\{i\}$ with $u_i>0$.  Either the packet consists
+of a single coalition containing $H$, or all its traces are proper subsets of
+$H$.
+\end{proposition}
+
+\begin{proof}
+For $a\in\R_+^L$ put $F(a)=1+(|L|-1)\max_ia_i-\sum_ia_i$.  The function $F$ is
+convex, and for the loads $c$ of the cover
+$F(c)\ge1-\max_ic_i>0$.  By \eqref{eq:3d}, $c=\sum_q\theta_qr^q$, so Jensen's
+inequality gives $\sum_q\theta_qF(r^q)\ge F(c)>0$, and some packet has
+$F(r)>0$.  For that packet $\delta=1+(|L|-1)b-\sum_ir_i=F(r)>0$.  In
+\eqref{eq:P} the load at $i\in L$ is $r_i+u_i=b$, and the load at a player of
+$H$ is $1+\sum_iu_i-\delta=b$.
+
+Take $z\in\core(v)$ with $z(H)=v(H)$ and $\Delta=z-\phi$.  Then
+$\Delta(\sigma(R))\ge0$ because $\sigma(R)$ is $\phi$-tight,
+$\Delta(H\cup\{i\})\ge-s_\phi(H\cup\{i\})$ because $z\in\core(v)$, and
+$\Delta(H)=-s_\phi(H)$.  Pairing \eqref{eq:P} with $\Delta$ and using
+$\Delta(N)=0$,
+\[
+ 0=\sum_R\beta_R\Delta(\sigma(R))
+   +\sum_iu_i\Delta(H\cup\{i\})-\delta\Delta(H)
+ \ge-\sum_iu_i\,s_\phi(H\cup\{i\})+\delta\,s_\phi(H),
+\]
+which is \eqref{eq:PB}.  The counts follow from the two properties of vertices
+recorded after \eqref{eq:PH}: a vertex has at most $|H|$ positive entries, and
+$u_i=0$ at a player attaining the maximum $b$; and a vertex with $\beta_H>0$
+is the unit vector at $H$.
+\end{proof}
+
+\begin{corollary}[slack propagation]\label{cor:certificate}
+Let $(L,H)$ be a slack cut of $\phi$.  With the notation of
+Proposition~\ref{prop:packet},
+\[
+ s_\phi(H)\le\frac1\delta\sum_{i\in L}u_i\,s_\phi(H\cup\{i\}),
+\]
+and consequently $s_\phi(H\cup\{i\})>0$ for at least one $i\in L$.
+\end{corollary}
+
+\begin{proof}
+Divide \eqref{eq:PB} by $\delta>0$.  The left side is positive and every
+$u_i$ is nonnegative, so some product $u_i\,s_\phi(H\cup\{i\})$ is positive.
+\end{proof}
+
+Thus a richer group that is paid more than its worth remains so after the
+addition of some single poorer player.  The enlarged coalition is in general
+not the richer side of a cut, so the statement does not iterate.  Two
+calibrations are in order.  The identity \eqref{eq:P} exhibits a semi-balanced
+system of coalitions with exceptional set $H$ in the sense of
+\citet{StudenyKratochvil2022}, and \eqref{eq:PB} is the corresponding
+inequality for exact games; what Proposition~\ref{prop:packet} adds is that at
+a slack cut of the leximin core allocation such a system can be chosen with
+its positive part built from one minimal balanced collection on $H$ and
+coalitions of the form $H\cup\{i\}$.  The bound on the number of coalitions is
+the standard bound on the support of a basic solution.
+
+\section{The two remaining lower bounds}\label{sec:lower}
+
+\subsection{One richer player}
+
+Let $(L,\{r\})$ be a cut of $\phi$, and write $\gamma=\phi_r$.  Since
+$\gamma>\phi_i\ge0$ for $i\in L$, the singleton $\{r\}$ is not $\phi$-tight, so
+the cut is slack.  Let $\lambda$ be a cover at the cut.  Every coalition in
+its support contains $r$, and for each $i\in L$ the supported coalitions that
+omit $i$ have total weight $1-c_i>0$.  Hence for every $i\in L$ there is a
+$\phi$-tight coalition
+\begin{equation}\label{eq:protector}
+ T_i=\{r\}\cup Q_i,\qquad\emptyset\ne Q_i\subseteq L\setminus\{i\},
+\end{equation}
+where $Q_i\ne\emptyset$ because $\{r\}$ is not tight.  The existence of such
+coalitions is the egalitarian core property of \citet{ArinInarra2001}; we have
+derived it from Lemma~\ref{lem:cover} to keep the argument self-contained.
+
+\begin{lemma}[sacrifice budget]\label{lem:sacrifice}
+Let $T_i=\{r\}\cup Q_i$, $i\in I$, be $\phi$-tight coalitions with
+$Q_i\subseteq L$, and let $\lambda_i\ge0$ be weights with
+\[
+ c_j:=\sum_{i:\,j\in Q_i}\lambda_i\le1\quad(j\in L),\qquad
+ \Lambda:=\sum_{i\in I}\lambda_i .
+\]
+Then
+\begin{equation}\label{eq:6}
+ \gamma(\Lambda-1)\le\sum_{j\in L}(1-c_j)\phi_j .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Exactness and zero-normalization give $z\in\core(v)$ with $z_r=0$.  For each
+$i$, $z(T_i)\ge v(T_i)=\phi(T_i)$, that is, $z(Q_i)\ge\gamma+\phi(Q_i)$.
+Multiplying by $\lambda_i$ and summing,
+$\sum_{j\in L}c_jz_j\ge\Lambda\gamma+\sum_{j\in L}c_j\phi_j$.  On the other
+hand $0\le c_j\le1$ and $z_j\ge0$ give
+$\sum_{j\in L}c_jz_j\le z(L)=v(N)=\gamma+\phi(L)$.  Combining the two
+inequalities yields \eqref{eq:6}.
+\end{proof}
+
+\begin{proposition}\label{prop:h1}
+If $(L,\{r\})$ is a cut of $\phi$, then $|L|\ge4$.
+\end{proposition}
+
+\begin{proof}
+Let $m=|L|$ and take coalitions $T_i$ as in \eqref{eq:protector}.  If $m=1$,
+no nonempty $Q_i\subseteq L\setminus\{i\}$ exists.  If $m=2$, each $Q_i$ is
+the other singleton; weights $\lambda_1=\lambda_2=1$ give $c\equiv1$ and
+$\Lambda=2$, so \eqref{eq:6} reads $\gamma\le0$, which is false.
+
+Let $m=3$.  Suppose first that some $Q_i$ is a singleton $\{j\}$.  Give
+weight $1$ to $T_i$ and $T_j$.  The sets $Q_i=\{j\}$ and
+$Q_j\subseteq L\setminus\{j\}$ are disjoint, so $c_k\in\{0,1\}$, and since
+$Q_j\ne\emptyset$ at most one player $k$ of $L$ has $c_k=0$.  With
+$\Lambda=2$, \eqref{eq:6} gives $\gamma\le0$ or $\gamma\le\phi_k<\gamma$, both
+false.  Otherwise $Q_i=L\setminus\{i\}$ for all three $i$.  Give weight
+$\tfrac12$ to each $T_i$; then $c\equiv1$ and $\Lambda=\tfrac32$, so
+\eqref{eq:6} gives $\gamma/2\le0$, again false.
+\end{proof}
+
+\subsection{Two poorer players}
+
+\begin{lemma}[overload]\label{lem:overload}
+Let $x\in\core(v)$ and $d\in H\subsetneq N$.  Suppose nonnegative weights on
+proper $x$-tight coalitions have load $2$ at $d$, load $1$ on
+$H\setminus\{d\}$, and loads $0\le c_i\le1$ at the players $i\notin H$.  Then
+\begin{equation}\label{eq:7}
+ x_d\le\sum_{i\notin H}(1-c_i)x_i .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take $z\in\core(v)$ with $z_d=0$ and put $\Delta=z-x$.  Each weighted
+coalition $T$ is $x$-tight, so $\Delta(T)\ge0$; summing with the weights,
+$0\le\Delta(H)+\Delta_d+\sum_{i\notin H}c_i\Delta_i$.  Since
+$\Delta(H)=-\sum_{i\notin H}\Delta_i$ and $\Delta_d=-x_d$, this gives
+$x_d\le\sum_{i\notin H}(1-c_i)(-\Delta_i)\le\sum_{i\notin H}(1-c_i)x_i$, the
+last step because $-\Delta_i=x_i-z_i\le x_i$.
+\end{proof}
+
+Now let $(L,H)$ be a slack cut of $\phi$ with $L=\{a,b\}$, and apply
+Theorem~\ref{thm:transport}.  By \eqref{eq:3a} and \eqref{eq:3b} we may label
+the two poorer players so that $\Delta_a<0<\Delta_b$, with
+$\Delta_a+\Delta_b=s$.  By \eqref{eq:3d} some packet of the family has
+$r_b<1$.
+
+\begin{lemma}\label{lem:rankthree}
+Every packet of the family with $r_b<1$ has a trace $R$ with
+$3\le|R|\le|H|-1$.
+\end{lemma}
+
+\begin{proof}
+Fix such a packet, with vertex $\beta$.  Suppose first that $H$ is one of its
+traces.  Then the packet is a single $\phi$-tight coalition $T\supseteq H$
+with weight $1$; $T$ is proper and $T\ne H$ because $H$ is slack, so
+$r\in\{(1,0),(0,1)\}$ in the coordinates $(r_a,r_b)$.  As $r_b<1$, $r=(1,0)$,
+and \eqref{eq:3c} reads $-s+\Delta_a\ge0$, which is false.  Hence all traces
+are proper subsets of $H$.
+
+Suppose now that every trace has at most two elements.  Regard the traces as
+the edges and loops of a graph on $H$.  In each connected component the
+positive traces are linearly independent, so their number is at most the
+number of vertices.  If a vertex $j$ lies in exactly one trace $R$, the
+equation at $j$ forces $\beta_R=1$, and then the equation at the other
+endpoint of $R$, if any, excludes every other trace there; so $R$ is a
+component by itself, with weight $1$.  In every other component each vertex
+lies in at least two traces; counting incidences, a component with $k$
+vertices, $e$ two-element traces and $\ell$ singleton traces has
+$2e+\ell\ge2k$ and $e+\ell\le k$, whence $\ell=0$, $e=k$, and every vertex
+lies in exactly two traces.  The traces are distinct subsets of $H$, so the
+component is a simple connected graph in which every vertex has degree $2$,
+that is, a cycle, with at least three vertices.  An even cycle has linearly dependent edge vectors, so the cycle is
+odd, and the unique solution of its equations is weight $\tfrac12$ on every
+edge.  Thus all weights are $1$ or $\tfrac12$, and $r_a,r_b$ are multiples of
+$\tfrac12$.
+
+If $r_b=0$, then \eqref{eq:3c} reads $-s+r_a\Delta_a\ge0$, which is false
+because $r_a\ge0>\Delta_a$.  So $r_b=\tfrac12$.  Substituting
+$\Delta_b=s-\Delta_a$ in \eqref{eq:3c} gives
+$-\tfrac s2+(r_a-\tfrac12)\Delta_a\ge0$, which forces $r_a<\tfrac12$, that is,
+$r_a=0$.  Hence exactly one coalition of the packet contains $b$, it has
+weight $\tfrac12$ and its trace is an edge $R_1$ of an odd cycle, and no
+coalition of the packet contains $a$.
+
+Let $R_1,\dots,R_{2k+1}$ be the edges of that cycle in cyclic order.  Give
+weight $1$ to the coalitions $\sigma(R_1),\sigma(R_3),\dots,\sigma(R_{2k+1})$,
+weight $0$ to the other coalitions of the cycle, and keep the weights of all
+other components.  The edges $R_1$ and $R_{2k+1}$ share a vertex $d$, and the
+selected edges cover every other vertex of the cycle exactly once.  The new
+weights therefore have load $2$ at $d$, load $1$ on $H\setminus\{d\}$, load
+$1$ at $b$ and load $0$ at $a$.  Lemma~\ref{lem:overload} with $x=\phi$ gives
+$\phi_d\le\phi_a$, contradicting the cut.  So some trace has at least three
+elements, and it is a proper subset of $H$ by the first paragraph.
+\end{proof}
+
+\begin{proposition}\label{prop:m2}
+A slack cut of $\phi$ with $|L|=2$ has $|H|\ge4$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:rankthree}, $H$ has a proper subset with at least three
+elements.
+\end{proof}
+
+\section{Realizing families and the proof of
+Theorem~\ref{thm:phase}}\label{sec:families}
+
+Each game in this section is a lower envelope in the sense of
+Lemma~\ref{lem:envelope}, so exactness needs no separate argument, and its
+leximin core allocation is identified with Lemma~\ref{lem:staged}.  To prove
+indecomposability we use that, in a zero-normalized game, two players $i,j$
+with $v(\{i,j\})>0$ lie in the same part of every decomposition, and so does a
+player $j$ together with a coalition $T$ contained in one part whenever
+$v(T\cup\{j\})>v(T)$.
+
+\begin{proposition}[one richer player]\label{prop:family1}
+For every $m\ge4$ there is an integer-valued, indecomposable, zero-normalized
+exact game on $N=\{1,\dots,m\}\cup\{r\}$ with
+\[
+ \Lmin(v)=\one_{\{1,\dots,m\}}+(m-2)e_r .
+\]
+Its leximin core allocation has the cut $(\{1,\dots,m\},\{r\})$, which is
+slack.
+\end{proposition}
+
+\begin{proof}
+Let $v$ be the lower envelope of
+\begin{align*}
+ g^1&=(m-1)(e_4+e_r), & g^3&=e_1+e_2+e_3+(m-4)e_5+(m-1)e_r,\\
+ g^2&=(m-1)(e_3+e_4), & g^4&=\one_{\{1,\dots,m\}}+(m-2)e_r=:\phi,
+\end{align*}
+where the term $(m-4)e_5$ is absent when $m=4$.  The four vectors are
+nonnegative and integral with total $2m-2$, and every coordinate vanishes in
+one of them, so Lemma~\ref{lem:envelope} applies.
+
+\emph{Leximin.}  Evaluating the four vectors gives
+$v(\{3,r\})=v(\{4,r\})=m-1$.  Let $x\in\core(v)$ with $x\ge\one_N$ and put
+$y=x-\one_N\ge0$, so that $y(N)=m-3$, $y_3+y_r\ge m-3$ and $y_4+y_r\ge m-3$.
+The first inequality and $y(N)=m-3$ give $y_i=0$ for $i\notin\{3,r\}$; then
+the second gives $y_r\ge m-3$, so $y_r=m-3$ and $y_3=0$.  Hence $x=\phi$.
+This verifies the hypothesis of Lemma~\ref{lem:staged} at both strata of
+$\phi$, so $\phi=\Lmin(v)$.  The level of $r$ is $m-2>1$, and
+$v(\{r\})=0$.
+
+\emph{Indecomposability.}  One checks $v(\{1,4\})=v(\{2,4\})=v(\{3,4\})=1$ and
+$v(\{3,r\})=v(\{4,r\})=m-1$, and $v(\{4,5\})=\min(m-4,2)>0$ when $m\ge5$.
+These pair worths place $1,2,3,4$ and $r$ in one part, and also $5$ when
+$m\ge5$; this covers every player when $m\in\{4,5\}$.  If $m=6$, the
+coalition $T=\{3,4,5,r\}$ has $v(T)=7<8=v(T\cup\{6\})$.  If $m\ge7$, then
+$v(\{4,5\})=2<3=v(\{4,5,j\})$ for every $j\ge6$.  So every player lies in the
+same part.
+\end{proof}
+
+\begin{proposition}[two or more poorer players, four or more richer]
+\label{prop:family2}
+For every $m\ge2$ and $h\ge4$ there is an integer-valued, indecomposable,
+zero-normalized exact game with a set $P$ of $m$ players and a set $H$ of $h$
+players such that, with $D=(h-2)(h-3)$,
+\[
+ \Lmin(v)=D\one_P+2D\one_H,\qquad v(H)=2D(h-1)<2Dh .
+\]
+\end{proposition}
+
+\begin{proof}
+Put $\rho=h-2\ge2$, so $D=\rho(\rho-1)$, and write
+$P=\{p_1,p_2\}\mathbin{\dot\cup}Q$ and $H=\{a,b\}\mathbin{\dot\cup}K$ with
+$|K|=\rho$.  Let $v$ be the lower envelope of
+\begin{align*}
+ u&=De_{p_2}+D\one_Q+3D(e_a+e_b)+(2\rho-1)(\rho-1)\one_K,\\
+ z&=4De_{p_1}+D\one_Q+2(\rho^2-1)\one_K,\\
+ w^k&=De_{p_1}+D\one_Q+3D(e_a+e_b)
+       +\rho(2\rho-1)\one_{K\setminus\{k\}}\qquad(k\in K),\\
+ \phi&=D\one_P+2D\one_H,\\
+ q^j&=\phi+D(e_{p_1}-e_j)\qquad(j\in Q).
+\end{align*}
+All are nonnegative and integral with total $D(m+2h)$, and every coordinate
+vanishes in one of them ($p_1$ in $u$; $p_2$, $a$, $b$ in $z$; $k$ in $w^k$;
+$j$ in $q^j$), so Lemma~\ref{lem:envelope} applies.  Direct evaluation of the
+rows gives
+\begin{align*}
+ \max_gg_{p_2}&=D,\\
+ v(H\setminus\{a\})=v(H\setminus\{b\})&=2D(h-1),\\
+ v(\{p_1,a,b\}\cup(K\setminus\{k\}))&=D(2h-1)\qquad(k\in K),\\
+ v(H)&=2D(h-1),
+\end{align*}
+the last attained at $z$.  For the third line the value of the row $\phi$ is $D(2h-1)$; the values of
+the rows $u$, $z$ and $w^{k'}$, $k'\ne k$, are larger by $\rho-1$, by
+$(\rho-1)(\rho-2)\ge0$ and by $\rho(\rho-2)\ge0$ respectively, and those of
+$w^k$ and $q^j$ are larger by $3D$ and by $D$.
+
+\emph{Leximin.}  Let $x\in\core(v)$ with $x\ge D\one_N$.  The first line gives
+$x_{p_2}\le D$, so $x_{p_2}=D$.  Put $y=x-D\one_N\ge0$, $E=y(Q)$ and
+$t=y(K)$; then $y_{p_2}=0$ and $y(N)=hD$.  The second line gives
+\begin{equation}\label{eq:9}
+ y_a+t\ge(h-1)D,\qquad y_b+t\ge(h-1)D,
+\end{equation}
+and the third gives $y_{p_1}+y_a+y_b+t-y_k\ge(h-1)D$ for every $k\in K$.
+Summing the latter over $k$ and substituting
+$y_{p_1}+y_a+y_b+t=hD-E$ yields $t+\rho E\le\rho D$.  Adding the two
+inequalities \eqref{eq:9} and using $y(N)=hD$ gives
+$y_{p_1}+E\le t-\rho D\le-\rho E$.  As $y\ge0$, this forces $y_{p_1}=E=0$, so
+$x=D$ on $P$.  If moreover $x\ge2D$ on $H$, then $x(H)=2Dh$ forces $x=2D$ on
+$H$.  Lemma~\ref{lem:staged} gives $\phi=\Lmin(v)$.
+
+\emph{Indecomposability.}  The player $p_1$ has positive pair worth with every
+other player: $v(\{p_1,i\})=D$ for $i\in\{p_2\}\cup Q\cup K$ and
+$v(\{p_1,a\})=v(\{p_1,b\})=3D$.
+\end{proof}
+
+\begin{proposition}[three or more poorer players, two or more richer]
+\label{prop:family3}
+For every $m\ge3$ and $h\ge2$ there is an integer-valued, indecomposable,
+zero-normalized exact game with player set
+$\{p_1,p_2,p_3\}\mathbin{\dot\cup}Q\mathbin{\dot\cup}H$, $|Q|=m-3$, $|H|=h$,
+such that
+\[
+ \Lmin(v)=\one_{\{p_1,p_2\}\cup Q}+2e_{p_3}+3\one_H,\qquad
+ v(H)=3h-1<3h .
+\]
+The cut below $H$ has size $(m,h)$, and its poorer side has two payoff levels.
+\end{proposition}
+
+\begin{proof}
+Write $H=\{r_1,\dots,r_h\}$ and let $v$ be the lower envelope of
+\begin{align*}
+ \mathsf a&=2e_{p_1}+3e_{p_3}+\one_Q+5e_{r_1}
+       +3\one_{H\setminus\{r_1,r_h\}},\\
+ \mathsf b&=2e_{p_2}+e_{p_3}+\one_Q+4e_{r_1}
+       +3\one_{H\setminus\{r_1\}},\\
+ \mathsf c&=\one_Q+(3h+4)e_{r_h},\\
+ \phi&=e_{p_1}+e_{p_2}+2e_{p_3}+\one_Q+3\one_H,\\
+ q^j&=\phi+e_{p_1}-e_j\qquad(j\in Q).
+\end{align*}
+All are nonnegative and integral with total $m+3h+1$, and every coordinate
+vanishes in one of them, so Lemma~\ref{lem:envelope} applies.  Direct
+evaluation gives
+\[
+ \max_gg_j=1\ (j\in Q),\qquad v(H\cup\{p_3\})=3h+2,\qquad
+ v(H\cup\{p_1\})=3h+1,\qquad v(H)=3h-1,
+\]
+the last attained at $\mathsf a$.
+
+\emph{Leximin.}  The strata of $\phi$ are $\{p_1,p_2\}\cup Q$, $\{p_3\}$ and
+$H$, at levels $1,2,3$.  Let $x\in\core(v)$.  If $x\ge\one_N$, then $x_j=1$
+for $j\in Q$, and $x(H\cup\{p_3\})\ge3h+2$ together with $x(N)=m+3h+1$ gives
+$x_{p_1}+x_{p_2}\le2$, so $x_{p_1}=x_{p_2}=1$.  If in addition $x=1$ on
+$\{p_1,p_2\}\cup Q$, then $x(H\cup\{p_1\})\ge3h+1$ gives $x(H)\ge3h$, and
+$x(H)+x_{p_3}=3h+2$ gives $x_{p_3}\le2$.  If finally $x_{p_3}=2$ and $x\ge3$
+on $H$, then $x(H)=3h$ forces $x=3$ on $H$.  Lemma~\ref{lem:staged} gives
+$\phi=\Lmin(v)$.
+
+\emph{Indecomposability.}  If $Q\ne\emptyset$, a player $j\in Q$ has
+$v(\{j,i\})\ge1$ for every other player $i$.  If $Q=\emptyset$, then
+$v(\{p_1,r_h\})=2$, $v(\{p_3,r_h\})=3$ and $v(\{r_i,r_h\})\ge3$ for $i<h$
+place all players except $p_2$ in one part, and
+$v(\{p_1,p_3,r_h\})=4<5=v(\{p_1,p_2,p_3,r_h\})$ adds $p_2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:phase}]
+Corollary~\ref{cor:m1} excludes $m=1$ for every $h$.
+Proposition~\ref{prop:h1} excludes $m\le3$ when $h=1$, and
+Proposition~\ref{prop:m2} excludes $h\le3$ when $m=2$.  These are exactly the
+pairs with $m<\mmin(h)$.  Conversely, Proposition~\ref{prop:family1} realizes
+$(m,1)$ for $m\ge4$, Proposition~\ref{prop:family2} realizes $(m,h)$ for
+$m\ge2$ and $h\ge4$, and Proposition~\ref{prop:family3} realizes $(m,h)$ for
+$m\ge3$ and $h\ge2$; together these are all pairs with $m\ge\mmin(h)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:fourfive}]
+If $n\le4$, every cut has $m+h\le4$, and every such pair has $m<\mmin(h)$; so
+every cut of $\Lmin(v)$ is tight and $v$ is an exact partition game, and
+Theorem~\ref{thm:LM} applies to $\Lmin(v)$.  The
+five-player games of Proposition~\ref{prop:family3} with $(m,h)=(3,2)$ and of
+Proposition~\ref{prop:family1} with $m=4$ have a slack cut at their leximin
+core allocation, so by Lemma~\ref{lem:ep} they are not exact partition games.
+\end{proof}
+
+The first slack cuts thus arise in two ways.  With one richer player, a
+fourth poorer player is needed before the singleton budget \eqref{eq:6} can be
+met.  With two poorer players, the projected cover must contain a trace of at
+least three richer players that is not all of $H$, which first fits at size
+$(2,4)$, on six players.
+
+\section{Two richer players: tight splits}\label{sec:split}
+
+Throughout this section $(L,H)$ is a slack cut of $\phi$ with $H=\{f,g\}$, and
+$(S_1,S_2)$ is a tight split of type $(p,q)$, with $S_1=P\cup\{f\}$ and
+$S_2=Q\cup\{g\}$.
+
+\begin{proposition}\label{prop:pq1}
+$p\ge1$ and $q\ge1$.
+\end{proposition}
+
+\begin{proof}
+If $q=0$ then $S_2=\{g\}$ is $\phi$-tight, so $\phi_g=0$, contradicting
+$\phi_g>\phi_i\ge0$ for $i\in L$.  The case $p=0$ is symmetric.
+\end{proof}
+
+\subsection{The core at a tight split}
+
+\begin{lemma}[rigidity]\label{lem:rigid}
+Every $x\in\core(v)$ satisfies $x(S_1)=v(S_1)$ and $x(S_2)=v(S_2)$, and
+$v(S_1)+v(S_2)=v(N)$.
+\end{lemma}
+
+\begin{proof}
+Tightness at $\phi$ gives $v(S_1)+v(S_2)=\phi(S_1)+\phi(S_2)=v(N)$.  For
+$x\in\core(v)$, $x(S_1)\ge v(S_1)$ and $x(S_2)\ge v(S_2)$, while
+$x(S_1)+x(S_2)=v(N)$; so both inequalities are equalities.
+\end{proof}
+
+By Lemma~\ref{lem:rigid} a core allocation $x$ is determined by the vector
+$u\in\R^L$, $u_i=x_i-\phi_i$: writing $u(A)=\sum_{i\in A}u_i$,
+\[
+ x_f=\phi_f-u(P),\qquad x_g=\phi_g-u(Q).
+\]
+For a coalition $T$ define $\nu^T\in\R^L$ by
+\[
+ \nu^T_i=[\,i\in T\,]-[\,f\in T\,]\ \ (i\in P),\qquad
+ \nu^T_i=[\,i\in T\,]-[\,g\in T\,]\ \ (i\in Q),
+\]
+where $[\cdot]$ is $1$ if the statement holds and $0$ otherwise.  Then
+\begin{equation}\label{eq:normal}
+ x(T)-\phi(T)=\sum_{i\in T\cap L}u_i-[f\in T]\,u(P)-[g\in T]\,u(Q)
+ =\langle\nu^T,u\rangle .
+\end{equation}
+Let $\mathcal D_L=\{d\in\R^L:\langle\nu^T,d\rangle\ge0$ for every proper
+$\phi$-tight coalition $T\}$.  By \eqref{eq:normal}, $z_L-\phi_L\in\mathcal D_L$
+for every $z\in\core(v)$, and a vector $d\in\R^L$ lies in $\mathcal D_L$ if
+and only if its extension by $d_f=-d(P)$, $d_g=-d(Q)$ lies in the tangent cone
+$\mathcal D$ of Section~\ref{sec:cover}.
+
+\begin{lemma}\label{lem:improve}
+\begin{enumerate}[nosep,label=(\roman*)]
+\item If $d\in\mathcal D_L$ and $d\ge0$, then $d=0$.
+\item For every nonempty $A\subseteq L$ there is a proper $\phi$-tight
+      coalition $T$ with
+      \begin{equation}\label{eq:istar}
+       |T\cap A|<[f\in T]\,|P\cap A|+[g\in T]\,|Q\cap A| .
+      \end{equation}
+\item There is $d^f\in\mathcal D_L$ with $d^f(P)=\phi_f>0$.
+\item If $T$ is $\phi$-tight, $H\subseteq T$ and $T\cap P=\emptyset$, then
+      $|Q\setminus T|\ge2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) is Lemma~\ref{lem:noimprove} applied to the extension of $d$.  For (ii),
+$\one_A\notin\mathcal D_L$ by (i), so $\langle\nu^T,\one_A\rangle<0$ for some
+proper $\phi$-tight $T$, which is \eqref{eq:istar}.  For (iii), take
+$z\in\core(v)$ with $z_f=0$ and put $d^f=z_L-\phi_L\in\mathcal D_L$;
+Lemma~\ref{lem:rigid} gives $z(P)=v(S_1)=\phi(P)+\phi_f$.  For (iv), apply
+Lemma~\ref{lem:cross} to $S_1$ and $T$: here $S_1\cap T=\{f\}$ and
+$N\setminus(S_1\cup T)=Q\setminus T$, so
+$\phi_f=s_\phi(\{f\})\le\phi(Q\setminus T)$.  Since $\phi_f>0$ and
+$\phi_i<\phi_f$ for every $i\in L$, the set $Q\setminus T$ has at least two
+elements.
+\end{proof}
+
+\subsection{Necessity}
+
+\begin{proposition}\label{prop:g1}
+If $p=1$ then $q\ge3$, and if $q=1$ then $p\ge3$.
+\end{proposition}
+
+\begin{proof}
+By symmetry it suffices to treat $p=1$.  Write $P=\{a\}$ and suppose
+$q\le2$.  Recall that $\{f\}$ and $\{g\}$ are not $\phi$-tight, and neither is
+$H$.
+
+\emph{Step 1.}  Lemma~\ref{lem:improve}(ii) with $A=\{a\}$ gives a
+$\phi$-tight $T$ with $f\in T$ and $a\notin T$.  If $g\in T$, then
+Lemma~\ref{lem:improve}(iv) gives $|Q\setminus T|\ge2$, hence $q=2$ and
+$T=H$, which is not tight.  So $g\notin T$, and $T=R\cup\{f\}$ with
+$\emptyset\ne R\subseteq Q$.
+
+\emph{Step 2.}  Let $d=d^f$ be as in Lemma~\ref{lem:improve}(iii); since
+$P=\{a\}$, $d_a=\phi_f>0$.  For the coalition $T$ of Step~1, $\nu^T_a=-1$ and
+$\nu^T_j=[j\in R]$ for $j\in Q$, so $\langle\nu^T,d\rangle\ge0$ reads
+$\sum_{j\in R}d_j\ge d_a>0$.  Hence $d_b>0$ for some $b\in R$.
+
+\emph{Case $q=1$.}  Then $d>0$ on $L=\{a,b\}$, contradicting
+Lemma~\ref{lem:improve}(i).
+
+\emph{Case $q=2$.}  Write $Q=\{b,c\}$ with $d_b>0$.  If $d_c\ge0$ we
+contradict Lemma~\ref{lem:improve}(i) again, so $d_c<0$.  Apply
+Lemma~\ref{lem:improve}(ii) with $A=\{a,b\}$: there is a proper $\phi$-tight
+$T'$ with $|T'\cap\{a,b\}|<[f\in T']+[g\in T']$.  We distinguish the four
+possibilities for $T'\cap H$.
+\begin{itemize}[nosep]
+\item $T'\cap H=\emptyset$: the right side is $0$, impossible.
+\item $T'\cap H=\{f\}$: then $a,b\notin T'$, so $T'\subseteq\{c,f\}$, and
+      $T'=\{c,f\}$ because $\{f\}$ is not tight.  Here
+      $\nu^{T'}=(-1,0,1)$ in the coordinates $(a,b,c)$, and
+      $\langle\nu^{T'},d\rangle\ge0$ gives $d_c\ge d_a>0$, a contradiction.
+\item $T'\cap H=\{g\}$: then $a,b\notin T'$ and $T'=\{c,g\}$.  Here
+      $\nu^{T'}=(0,-1,0)$, and $\langle\nu^{T'},d\rangle\ge0$ gives $d_b\le0$,
+      a contradiction.
+\item $T'\supseteq H$: then $T'$ omits $a$ or $b$.  If $a\notin T'$,
+      Lemma~\ref{lem:improve}(iv) gives $T'\cap Q=\emptyset$, so $T'=H$, which
+      is not tight.  If $a\in T'$ and $b\notin T'$, then $\nu^{T'}_a=0$,
+      $\nu^{T'}_b=-1$ and $\nu^{T'}_c=[c\in T']-1$.  When $c\in T'$ this gives
+      $d_b\le0$, a contradiction.  When $c\notin T'$, $T'=\{a,f,g\}$;
+      Lemma~\ref{lem:cross} applied to $T'$ and $S_2$, with
+      $T'\cap S_2=\{g\}$ and $T'\cup S_2=N$, gives $\phi_g\le0$, a
+      contradiction.
+\end{itemize}
+Every case is contradictory, so $q\ge3$.
+\end{proof}
+
+\subsection{Sufficiency}
+
+\begin{proposition}[both blocks of size at least two]\label{prop:famA}
+For all $p,q\ge2$ there is an integer-valued zero-normalized exact game on
+$N=P\mathbin{\dot\cup}Q\mathbin{\dot\cup}\{f,g\}$, $|P|=p$, $|Q|=q$, with
+$\Lmin(v)=\one_{P\cup Q}+2\one_{\{f,g\}}$ and $v(\{f,g\})=0$, in which
+$P\cup\{f\}$ and $Q\cup\{g\}$ are tight at $\Lmin(v)$.
+\end{proposition}
+
+\begin{proof}
+Order the coordinates as $x_1,\dots,x_p\mid y_1,\dots,y_q\mid f,g$ and put
+\[
+ \Pi=(2,2,1^{p-2}),\qquad\Sigma=(0,2,1^{q-2}),\qquad
+ \Sigma'=(0,4,1^{q-2}),
+\]
+with coordinate sums $p+2$, $q$ and $q+2$.  Let $v$ be the lower envelope of
+\[
+\begin{array}{lll}
+ A_0=(\one^p\mid\one^q\mid2,2)=:\phi, &
+ A_1=(\Pi\mid\Sigma\mid0,2), &
+ A_2=(\Pi\mid\Sigma'\mid0,0),
+\end{array}
+\]
+together with, for each $i\le p$, the vector $A_3^i$ that equals $A_0$ except
+that its $P$-part has $0$ at $x_i$ and $2$ at one other coordinate and its
+$Q$-part is $\Sigma$, and, for each $2\le j\le q$, the vector
+$A_4^j=(\Pi\mid 0\text{ at }y_1\text{ and }y_j,\ 1\text{ elsewhere}\mid0,4)$.
+All are nonnegative and integral with total $p+q+4$, and every coordinate
+vanishes in one of them ($x_i$ in $A_3^i$, $y_1$ in $A_1$, $y_j$ in $A_4^j$,
+$f$ in $A_1$, $g$ in $A_2$).  So Lemma~\ref{lem:envelope} applies.
+
+Every row $A$ satisfies $A(P)+A_f=p+2$ and $A(Q)+A_g=q+2$.  Hence
+$v(P\cup\{f\})=p+2=\phi(P\cup\{f\})$ and
+$v(Q\cup\{g\})=q+2=\phi(Q\cup\{g\})$, and every $x\in\core(v)$ has
+$x(P)+x_f=p+2$ and $x(Q)+x_g=q+2$.  Two further facts hold.  First,
+$A_{y_1}+A_{x_i}\le2$ in every row and every $i$ (the row $A_0$ gives $2$, and
+every other row has $A_{y_1}=0$ and $A_{x_i}\le2$), so every core allocation
+has $x_{y_1}+x_{x_i}\le2$.  Second, $A_g\ge A_f$ in every row, with equality
+in $A_0$, so $v(P\cup\{g\})=p+2$ and every core allocation has
+$x_g\ge x_f$.
+
+Let $x\in\core(v)$ with $x\ge\one_N$.  The first fact gives $x_{y_1}=1$ and
+$x=1$ on $P$; then $x_f=2$, so $x_g\ge2$ and $x(Q)=q+2-x_g\le q$, which with
+$x\ge1$ on $Q$ gives $x=1$ on $Q$ and $x_g=2$.  Thus $x=\phi$, and
+Lemma~\ref{lem:staged} gives $\phi=\Lmin(v)$.  Finally
+$v(\{f,g\})=0$, attained at $A_2$.
+\end{proof}
+
+\begin{proposition}[one block a singleton]\label{prop:famB}
+For every $q\ge3$ there is an integer-valued zero-normalized exact game on
+$N=\{a\}\mathbin{\dot\cup}Q\mathbin{\dot\cup}\{f,g\}$, $|Q|=q$, with
+$\Lmin(v)=\one_{\{a\}\cup Q}+(q-1)\one_{\{f,g\}}$ and $v(\{f,g\})=q<2q-2$, in
+which $\{a,f\}$ and $Q\cup\{g\}$ are tight at $\Lmin(v)$.
+\end{proposition}
+
+\begin{proof}
+Order the coordinates as $a\mid y_1,\dots,y_q\mid f,g$, and let $v$ be the
+lower envelope of
+\[
+\begin{array}{ll}
+ B_0=(1\mid\one^q\mid q-1,\ q-1)=:\phi, &
+ B_1=(0\mid q,\ q-1,\ 0^{q-2}\mid q,\ 0),\\
+ B_2=(q\mid0,\ q-1,\ 0^{q-2}\mid0,\ q), &
+ B_3=(1\mid1,\ 0,\ 1^{q-2}\mid q-1,\ q).
+\end{array}
+\]
+All are nonnegative and integral with total $3q-1$, and every coordinate
+vanishes in one of them, so Lemma~\ref{lem:envelope} applies.  Every row $B$
+satisfies $B_a+B_f=q$ and $B(Q)+B_g=2q-1$; hence $\{a,f\}$ and $Q\cup\{g\}$
+are tight at $\phi$, and every $x\in\core(v)$ has $x_a+x_f=q$ and
+$x(Q)+x_g=2q-1$.  Moreover
+$\max_BB(Q\setminus\{y_1\})=q-1$ (the four rows give $q-1,q-1,q-1,q-2$) and
+$\max_B\bigl(B_a+B(Q\setminus\{y_2\})\bigr)=q$ (all four rows give $q$), so
+every core allocation has
+\[
+ x(Q\setminus\{y_1\})\le q-1,\qquad x_a+x(Q\setminus\{y_2\})\le q .
+\]
+Let $x\in\core(v)$ with $x\ge\one_N$.  The first bound is a sum of $q-1$
+terms, each at least $1$, so $x_{y_j}=1$ for $j\ge2$; the second is a sum of
+$q$ such terms, so $x_a=1$ and $x_{y_1}=1$.  Then $x_f=q-1$ and $x_g=q-1$.
+Thus $x=\phi$, and Lemma~\ref{lem:staged} gives $\phi=\Lmin(v)$; its levels
+are $1<q-1$.  Finally $v(\{f,g\})=\min\{2q-2,\,q,\,q,\,2q-1\}=q$, and
+$q<2q-2$ exactly because $q\ge3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:split}]
+Necessity: $p,q\ge1$ by Proposition~\ref{prop:pq1}; if $p=1$ or $q=1$ then
+$p+q\ge4$ by Proposition~\ref{prop:g1}; and if $p,q\ge2$ then $p+q\ge4$
+trivially.  Sufficiency: for $p,q\ge2$ use Proposition~\ref{prop:famA}; for
+$p=1$, $q\ge3$ use Proposition~\ref{prop:famB}; for $q=1$, $p\ge3$ use
+Proposition~\ref{prop:famB} with the roles of the two blocks exchanged.  In
+each case $(P\cup Q,\{f,g\})$ is a slack cut of $\Lmin(v)$ and the two
+displayed coalitions form a tight split of type $(p,q)$.
+\end{proof}
+
+The inequality $|Q\setminus T|\ge2$ of Lemma~\ref{lem:improve}(iv) drives both
+directions.  It excludes the small types in Proposition~\ref{prop:g1}, and it
+is visible in the constructions: in Proposition~\ref{prop:famB} the tight
+coalition $\{y_2\}\cup H$ omits $a$ and leaves $q-1\ge2$ players of $Q$
+outside, and for $q=2$ the same four rows define an exact game whose leximin
+core allocation is constant, so that no cut exists.
+
+\section{Scope and limits}\label{sec:conclusion}
+
+Theorem~\ref{thm:phase} classifies the sizes of cuts at which the richer
+group can be paid more than its worth; it does not characterize the games in
+which this happens.  Proposition~\ref{prop:packet} reduces every slack cut to
+one minimal balanced collection on the richer group together with a budget on
+the poorer side, but different collections occur, and we do not classify
+them.  All statements are for zero-normalized exact games; whether an
+exact game with at most four players whose singleton coalitions do not all
+have worth zero can fail the exact partition property is not addressed
+here.
+
+Theorem~\ref{thm:split} concerns two richer players and two blocks.  For
+three or more richer players the analogous configuration has more blocks;
+Lemma~\ref{lem:rigid} extends to it, but neither the necessity argument nor
+the constructions have been examined there.  The families of
+Sections~\ref{sec:families} and~\ref{sec:split} are constructions, not normal
+forms, and no minimality of the number of generating allocations is claimed.
+
+Appendix~\ref{sec:mono} bounds the losses in a monotonicity failure by slack
+and shows by example that failures occur with five players when both games
+are exact.  It does not determine which members of the bumped coalition can
+lose, and it does not address whether a member of the bumped coalition can
+lose when the leximin core allocation has the exact partition property.
+
+\paragraph{Computational checks.}
+No proof in Sections~\ref{sec:prelim}--\ref{sec:split} depends on a
+computation.  As a check on the arithmetic, programs in exact rational
+arithmetic recompute the lower envelopes and the load-bearing worths of the
+families of Section~\ref{sec:families} on grids of small parameters
+(Proposition~\ref{prop:family1} up to twelve players,
+Proposition~\ref{prop:family2} for $m\le5$ and $h\le10$,
+Proposition~\ref{prop:family3} for $m,h\le6$) and recompute the leximin core
+allocation by staged linear programming for the smallest members; a further
+program does the same for all eighteen games of
+Propositions~\ref{prop:famA} and~\ref{prop:famB} with at most nine players.
+A separate program, written independently of these, recomputes by exact
+linear programming every displayed worth, leximin core allocation, slack and
+tight coalition of Sections~\ref{sec:prelim}, \ref{sec:families}
+and~\ref{sec:split} for games with at most ten players, and tests
+indecomposability by exhaustive search for games with at most nine players.
+Two statements do depend on computation.  In Example~\ref{ex:mono},
+exactness of the two five-player games and the two leximin core allocations
+were obtained by exact linear programming.  The statement in the
+introduction that the games of Example~\ref{ex:five} and of
+Proposition~\ref{prop:family1} with $m=4$ have large cores was obtained by
+enumerating, in exact rational arithmetic, the vertices of
+$\{y:y(S)\ge v(S)\text{ for all }S\}$ (16 and 15 vertices) and checking for
+each vertex $y$, by exact linear arithmetic, that some core allocation $x$
+satisfies $x\le y$; this suffices because that set is the sum of the convex
+hull of its vertices and $\R^N_+$.  The programs are provided as
+supplementary material with this article, together with their output and
+instructions for running them.
+
+
+
+\appendix
+
+\section{Slack and coalitional monotonicity}\label{sec:mono}
+
+A core selection is coalitionally monotonic if raising the worth of one
+coalition never lowers the payoff of any of its members.
+\citet{HousmanClark1998}, extending \citet{Young1985}, show that no core
+allocation method is coalitionally monotonic on all games with four or more
+players.  On the other hand, the core allocation that lexicographically
+minimizes the maximal payoffs is coalitionally monotonic on a domain that
+contains the games with a large core \citep{Dietzenbacher2021}.  This
+appendix records how the slack studied above bounds the failures of the
+leximin core allocation when both games are exact.  It is not used in the
+proofs of Theorems~\ref{thm:phase} and~\ref{thm:split}.
+
+\begin{definition}\label{def:bump}
+Let $S$ be a proper coalition with $|S|\ge2$ and let $\alpha>0$.  The
+\emph{bump} $v^{S,\alpha}$ agrees with $v$ except that
+$v^{S,\alpha}(S)=v(S)+\alpha$.  Assume $v'=v^{S,\alpha}$ is balanced, and write
+$\phi'=\Lmin(v')$ and $W=\{i\in S:\phi'_i<\phi_i\}$.  The bump is a
+\emph{monotonicity failure} if $W\ne\emptyset$, and it is \emph{exact} if
+$v'$ is an exact game.
+\end{definition}
+
+Note that $\core(v')\subseteq\core(v)$ and that $v'$ is again zero-normalized.
+
+\begin{lemma}\label{lem:reduce}
+\begin{enumerate}[nosep,label=(\roman*)]
+\item If $\alpha\le s_\phi(S)$, then $\phi'=\phi$.
+\item If $\alpha>s_\phi(S)$, then $\phi'-\phi$ lies in the tangent cone
+      $\mathcal D$ of Section~\ref{sec:cover},
+      $\phi'(S)-\phi(S)\ge\alpha-s_\phi(S)>0$, some player outside $S$ has
+      $\phi'_j<\phi_j$, and $W\ne S$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Here $\phi(S)\ge v(S)+\alpha$, so $\phi\in\core(v')\subseteq\core(v)$;
+being leximin-maximal on the larger set, $\phi$ is leximin-maximal on the
+smaller.  (ii) $\phi'\in\core(v)$ gives $\phi'-\phi\in\mathcal D$, and
+$\phi'(S)\ge v(S)+\alpha=\phi(S)+\alpha-s_\phi(S)$.  Since
+$\phi'(N)=\phi(N)$, the complement of $S$ loses in total, and not every member
+of $S$ can lose.
+\end{proof}
+
+\begin{proposition}[losses are bounded by slack]\label{prop:loss}
+For every coalition $T\ne S$,
+\[
+ \phi(T)-\phi'(T)\le s_\phi(T),
+\]
+with equality if and only if $T$ is $\phi'$-tight in $v'$.  In particular a
+$\phi$-tight coalition $T\ne S$ has $\phi'(T)\ge\phi(T)$, and at a
+monotonicity failure $s_\phi(W)>0$ and
+$\sum_{i\in W}(\phi_i-\phi'_i)\le s_\phi(W)$.
+\end{proposition}
+
+\begin{proof}
+$\phi'(T)\ge v'(T)=v(T)=\phi(T)-s_\phi(T)$.  The last assertion uses
+$W\ne S$ from Lemma~\ref{lem:reduce}.
+\end{proof}
+
+Hence, when $\phi$ has the exact partition property, the richer side $H$ of
+every cut satisfies $\phi'(H)\ge\phi(H)$: for $H\ne S$ this is
+Proposition~\ref{prop:loss}, and for $H=S$ it is Lemma~\ref{lem:reduce}.  By
+Corollary~\ref{cor:fourfive} this holds in every zero-normalized exact game
+with at most four players.  A bump after which the richer side of some cut
+receives less in total therefore requires a slack cut, and so at least five
+players.
+
+\begin{proposition}\label{prop:push}
+Suppose that for every coalition $T\supsetneq S$ the worth $v'(T)$ is
+attained on $\core(v')$; this holds in particular when the bump is exact.
+Then
+\[
+ v(T)\ge v(S)+\alpha+v(T\setminus S)\qquad\text{for every }T\supsetneq S .
+\]
+Consequently $\alpha\le\min_{j\notin S}\bigl(v(S\cup\{j\})-v(S)\bigr)$, and
+$s_\phi(A)\ge\alpha-s_\phi(S)$ for every nonempty $A\subseteq N\setminus S$;
+in particular $\phi_j\ge\alpha-s_\phi(S)$ for every $j\notin S$.
+\end{proposition}
+
+\begin{proof}
+Take $z\in\core(v')$ with $z(T)=v'(T)=v(T)$.  Then
+$v(T)=z(S)+z(T\setminus S)\ge v(S)+\alpha+v(T\setminus S)$.  The first
+consequence is the case $T=S\cup\{j\}$ with $v(\{j\})=0$.  For the second, take
+$T=S\cup A$: $\phi(S)+\phi(A)\ge v(S\cup A)\ge v(S)+\alpha+v(A)$.
+\end{proof}
+
+By Lemma~\ref{lem:reduce}(i) and Proposition~\ref{prop:push}, a monotonicity
+failure under an exact bump of $S$ requires
+$s_\phi(S)<\alpha\le\min_{j\notin S}(v(S\cup\{j\})-v(S))$, and then every
+player outside $S$ has payoff at least $\alpha-s_\phi(S)>0$ at $\phi$.
+
+\begin{example}[a five-player failure]\label{ex:mono}
+Let $N=\{1,\dots,5\}$, $v(N)=660$, let all singletons have worth $0$, and let
+\[
+\begin{array}{llll}
+ v_{12}=106, & v_{13}=v_{123}=136, & v_{14}=v_{124}=161, & v_{34}=v_{234}=176,\\
+ v_{134}=v_{1234}=297, & v_{15}=v_{125}=242, & v_{35}=v_{235}=242, & v_{135}=393,\\
+ v_{1235}=484, & v_{45}=v_{245}=176, & v_{145}=v_{1245}=418, & v_{345}=v_{2345}=418,\\
+ v_{1345}=534, &&&
+\end{array}
+\]
+with all other proper coalitions having worth $0$; here $v_{12}$ stands for
+$v(\{1,2\})$, and so on.  The following facts were established by exact
+rational linear programming (see the statement on computational checks in
+Section~\ref{sec:conclusion}).  The game is exact, and
+$\phi=\Lmin(v)=(121,121,121,146,151)$.  Both cuts of $\phi$ are slack:
+$s_\phi(\{4,5\})=121$ and $s_\phi(\{5\})=151$; their sizes $(3,2)$ and $(4,1)$
+are the two five-player sizes admitted by Theorem~\ref{thm:phase}.  Let
+$S=\{1,3,4,5\}$, for which $s_\phi(S)=5$, and $\alpha=20$.  The bump
+$v'=v^{S,\alpha}$ is exact, and
+\[
+ \Lmin(v')=(136,106,136,141,141),\qquad W=\{4,5\}.
+\]
+Players $4$ and $5$ belong to the coalition whose worth was raised, and both
+lose.  Their losses, $5$ and $10$, respect the bound of
+Proposition~\ref{prop:loss}: $s_\phi(\{4\})=146$, $s_\phi(\{5\})=151$ and
+$s_\phi(\{4,5\})=121$.
+\end{example}
+
+
+\section*{Funding}
+
+This research did not receive any specific grant from funding agencies in the
+public, commercial, or not-for-profit sectors.
+
+\section*{Declaration of competing interest}
+
+The author declares no competing interests.
+
+\section*{Data availability}
+
+No data were used.  The programs mentioned under ``Computational checks''
+in Section~\ref{sec:conclusion} are provided as supplementary material with
+this article, under the MIT License.
+
+\section*{AI use}
+
+Prepared with AI assistance (Claude Code, Anthropic; Codex, OpenAI); not independently refereed.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

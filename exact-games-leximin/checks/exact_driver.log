@@ -1,0 +1,19 @@
+### unique_richest_family 2026-11-26T18:34:45Z
+exit 0
+### two_poorer_rich_family 2026-11-26T18:35:53Z
+exit 0
+### three_poorer_boundary_family 2026-11-26T18:36:17Z
+exit 0
+### families_closed 2026-11-26T18:37:11Z
+exit 0
+### monotonicity_example 2026-11-26T18:37:18Z
+exit 0
+### check_manuscript_claims 2026-11-26T18:37:18Z
+exit 0
+### check_large_core 2026-11-26T18:37:27Z
+exit 0
+overall: PASS
+real 203.19
+user 201.43
+sys 0.71
+rc=0

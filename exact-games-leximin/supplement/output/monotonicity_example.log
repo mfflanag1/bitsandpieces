@@ -1,0 +1,11 @@
+v : exact at all 30 proper coalitions
+v': exact at all 30 proper coalitions
+Lmin(v)  = ['121', '121', '121', '146', '151']
+Lmin(v') = ['136', '106', '136', '141', '141']
+s_phi({4,5}) = 121, s_phi({5}) = 151
+W = {4, 5}, all strict losers = {2, 4, 5}
+
+VERDICT: counterexample GENUINE — C-C left inclusion FALSE; right holds; repair holds on the witness
+real 0.44
+user 0.39
+sys 0.01

@@ -1,0 +1,779 @@
+{
+  "status": "dimension-free unique-richest obstruction family verified",
+  "theorem": "for every n=m+1>=5, a four-generator singleton-normalized exact game has distinct closed-form Lmin and Lmax allocations and richest-singleton slack m-2",
+  "proof_type": "parametric generator, incidence, and Lmax convex-combination identities in every reported dimension; independent exact staged Lmin and Lmax replays through the stated bounds",
+  "max_players_checked": 12,
+  "exact_lmin_replayed_through": 7,
+  "exact_lmax_replayed_through": 6,
+  "cases": [
+    {
+      "player_count": 5,
+      "poorer_player_count": 4,
+      "generators": [
+        [
+          0,
+          0,
+          0,
+          3,
+          3
+        ],
+        [
+          0,
+          0,
+          3,
+          3,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          3
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          2
+        ]
+      ],
+      "lmin_formula": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "exact_lmin_replayed": true,
+      "exact_lmin_replay": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "2"
+      ],
+      "lmax_formula": [
+        "3/4",
+        "3/4",
+        "3/2",
+        "3/2",
+        "3/2"
+      ],
+      "lmax_convex_combination": {
+        "g4_weight": "3/4",
+        "g2_weight": "1/4"
+      },
+      "exact_lmax_replayed": true,
+      "exact_lmax_replay": [
+        "3/4",
+        "3/4",
+        "3/2",
+        "3/2",
+        "3/2"
+      ],
+      "lmin_lmax_distinct": true,
+      "richest_singleton_slack": "2",
+      "positive_singleton_budget": "2",
+      "weighted_slack_total": "0",
+      "player_coverage": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "player_count": 6,
+      "poorer_player_count": 5,
+      "generators": [
+        [
+          0,
+          0,
+          0,
+          4,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          4,
+          4,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          1,
+          4
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          3
+        ]
+      ],
+      "lmin_formula": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        3
+      ],
+      "exact_lmin_replayed": true,
+      "exact_lmin_replay": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "3"
+      ],
+      "lmax_formula": [
+        "2/3",
+        "2/3",
+        "2",
+        "2",
+        "2/3",
+        "2"
+      ],
+      "lmax_convex_combination": {
+        "g4_weight": "2/3",
+        "g2_weight": "1/3"
+      },
+      "exact_lmax_replayed": true,
+      "exact_lmax_replay": [
+        "2/3",
+        "2/3",
+        "2",
+        "2",
+        "2/3",
+        "2"
+      ],
+      "lmin_lmax_distinct": true,
+      "richest_singleton_slack": "3",
+      "positive_singleton_budget": "3",
+      "weighted_slack_total": "0",
+      "player_coverage": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "player_count": 7,
+      "poorer_player_count": 6,
+      "generators": [
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          5,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          2,
+          0,
+          5
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          4
+        ]
+      ],
+      "lmin_formula": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      "exact_lmin_replayed": true,
+      "exact_lmin_replay": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "4"
+      ],
+      "lmax_formula": [
+        "5/8",
+        "5/8",
+        "5/2",
+        "5/2",
+        "5/8",
+        "5/8",
+        "5/2"
+      ],
+      "lmax_convex_combination": {
+        "g4_weight": "5/8",
+        "g2_weight": "3/8"
+      },
+      "exact_lmax_replayed": false,
+      "exact_lmax_replay": null,
+      "lmin_lmax_distinct": true,
+      "richest_singleton_slack": "4",
+      "positive_singleton_budget": "4",
+      "weighted_slack_total": "0",
+      "player_coverage": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "player_count": 8,
+      "poorer_player_count": 7,
+      "generators": [
+        [
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          6,
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          3,
+          0,
+          0,
+          6
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          5
+        ]
+      ],
+      "lmin_formula": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5
+      ],
+      "exact_lmin_replayed": false,
+      "exact_lmin_replay": null,
+      "lmax_formula": [
+        "3/5",
+        "3/5",
+        "3",
+        "3",
+        "3/5",
+        "3/5",
+        "3/5",
+        "3"
+      ],
+      "lmax_convex_combination": {
+        "g4_weight": "3/5",
+        "g2_weight": "2/5"
+      },
+      "exact_lmax_replayed": false,
+      "exact_lmax_replay": null,
+      "lmin_lmax_distinct": true,
+      "richest_singleton_slack": "5",
+      "positive_singleton_budget": "5",
+      "weighted_slack_total": "0",
+      "player_coverage": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "player_count": 9,
+      "poorer_player_count": 8,
+      "generators": [
+        [
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          7,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          6
+        ]
+      ],
+      "lmin_formula": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        6
+      ],
+      "exact_lmin_replayed": false,
+      "exact_lmin_replay": null,
+      "lmax_formula": [
+        "7/12",
+        "7/12",
+        "7/2",
+        "7/2",
+        "7/12",
+        "7/12",
+        "7/12",
+        "7/12",
+        "7/2"
+      ],
+      "lmax_convex_combination": {
+        "g4_weight": "7/12",
+        "g2_weight": "5/12"
+      },
+      "exact_lmax_replayed": false,
+      "exact_lmax_replay": null,
+      "lmin_lmax_distinct": true,
+      "richest_singleton_slack": "6",
+      "positive_singleton_budget": "6",
+      "weighted_slack_total": "0",
+      "player_coverage": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "player_count": 10,
+      "poorer_player_count": 9,
+      "generators": [
+        [
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8
+        ],
+        [
+          0,
+          0,
+          8,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          8
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          7
+        ]
+      ],
+      "lmin_formula": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        7
+      ],
+      "exact_lmin_replayed": false,
+      "exact_lmin_replay": null,
+      "lmax_formula": [
+        "4/7",
+        "4/7",
+        "4",
+        "4",
+        "4/7",
+        "4/7",
+        "4/7",
+        "4/7",
+        "4/7",
+        "4"
+      ],
+      "lmax_convex_combination": {
+        "g4_weight": "4/7",
+        "g2_weight": "3/7"
+      },
+      "exact_lmax_replayed": false,
+      "exact_lmax_replay": null,
+      "lmin_lmax_distinct": true,
+      "richest_singleton_slack": "7",
+      "positive_singleton_budget": "7",
+      "weighted_slack_total": "0",
+      "player_coverage": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "player_count": 11,
+      "poorer_player_count": 10,
+      "generators": [
+        [
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9
+        ],
+        [
+          0,
+          0,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          8
+        ]
+      ],
+      "lmin_formula": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        8
+      ],
+      "exact_lmin_replayed": false,
+      "exact_lmin_replay": null,
+      "lmax_formula": [
+        "9/16",
+        "9/16",
+        "9/2",
+        "9/2",
+        "9/16",
+        "9/16",
+        "9/16",
+        "9/16",
+        "9/16",
+        "9/16",
+        "9/2"
+      ],
+      "lmax_convex_combination": {
+        "g4_weight": "9/16",
+        "g2_weight": "7/16"
+      },
+      "exact_lmax_replayed": false,
+      "exact_lmax_replay": null,
+      "lmin_lmax_distinct": true,
+      "richest_singleton_slack": "8",
+      "positive_singleton_budget": "8",
+      "weighted_slack_total": "0",
+      "player_coverage": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "player_count": 12,
+      "poorer_player_count": 11,
+      "generators": [
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          0,
+          0,
+          10,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          9
+        ]
+      ],
+      "lmin_formula": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        9
+      ],
+      "exact_lmin_replayed": false,
+      "exact_lmin_replay": null,
+      "lmax_formula": [
+        "5/9",
+        "5/9",
+        "5",
+        "5",
+        "5/9",
+        "5/9",
+        "5/9",
+        "5/9",
+        "5/9",
+        "5/9",
+        "5/9",
+        "5"
+      ],
+      "lmax_convex_combination": {
+        "g4_weight": "5/9",
+        "g2_weight": "4/9"
+      },
+      "exact_lmax_replayed": false,
+      "exact_lmax_replay": null,
+      "lmin_lmax_distinct": true,
+      "richest_singleton_slack": "9",
+      "positive_singleton_budget": "9",
+      "weighted_slack_total": "0",
+      "player_coverage": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}
+real 121.81
+user 110.57
+sys 0.66
