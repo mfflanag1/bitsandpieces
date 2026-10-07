@@ -1,0 +1,133 @@
+{
+ "status": "PASS",
+ "core_points_checked": {
+  "U": 4095,
+  "V": 4095,
+  "Y": 4095
+ },
+ "maxima": {
+  "x_P": {
+   "max_over_core": "1",
+   "attained_by": [
+    "U",
+    "V"
+   ],
+   "dual_support": 1
+  },
+  "x_A": {
+   "max_over_core": "6",
+   "attained_by": [
+    "U"
+   ],
+   "dual_support": 9
+  },
+  "x_G": {
+   "max_over_core": "23",
+   "attained_by": [
+    "U",
+    "V"
+   ],
+   "dual_support": 10
+  },
+  "x_M": {
+   "max_over_core": "31",
+   "attained_by": [
+    "U",
+    "V"
+   ],
+   "dual_support": 10
+  },
+  "x_B": {
+   "max_over_core": "38",
+   "attained_by": [
+    "V"
+   ],
+   "dual_support": 11
+  },
+  "x_A+x_B": {
+   "max_over_core": "43",
+   "attained_by": [
+    "U",
+    "V"
+   ],
+   "dual_support": 10
+  },
+  "sources": {
+   "max_over_core": "98",
+   "attained_by": [
+    "U",
+    "V"
+   ],
+   "dual_support": 10
+  },
+  "x_Q": {
+   "max_over_core": "6",
+   "attained_by": [
+    "Y"
+   ],
+   "dual_support": 1
+  },
+  "x_R": {
+   "max_over_core": "10",
+   "attained_by": [
+    "Y"
+   ],
+   "dual_support": 1
+  },
+  "x_D": {
+   "max_over_core": "16",
+   "attained_by": [
+    "Y"
+   ],
+   "dual_support": 1
+  },
+  "x_E": {
+   "max_over_core": "22",
+   "attained_by": [
+    "Y"
+   ],
+   "dual_support": 1
+  },
+  "x_F": {
+   "max_over_core": "24",
+   "attained_by": [
+    "Y"
+   ],
+   "dual_support": 1
+  },
+  "x_L": {
+   "max_over_core": "56",
+   "attained_by": [
+    "Y"
+   ],
+   "dual_support": 1
+  },
+  "x_N": {
+   "max_over_core": "62",
+   "attained_by": [
+    "Y"
+   ],
+   "dual_support": 1
+  }
+ },
+ "ideal_vector_H": [
+  1,
+  6,
+  23,
+  31,
+  38,
+  6,
+  10,
+  16,
+  22,
+  24,
+  56,
+  62
+ ],
+ "source_ideal_sum": 99,
+ "max_source_total_over_core": 98,
+ "protected_subsidy_one_third": "0 (U >= H/3, U in core)",
+ "negative_controls_rejected": 1,
+ "certificate_sha256": "3365259835853c67a024080292ce85fdf90e7c1a430f018dd672261a133048f0",
+ "script_sha256": "3eb157f120f1ec08f95808ddea990690dd7276d12165b3915a5c924a339343d5"
+}

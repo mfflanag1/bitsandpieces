@@ -1,0 +1,1 @@
+{"status": "PASS", "exhaustive_supports_sizes_1_to_3": 187, "retained_frontier_supports": 34, "symbolic_full_team_checks": 112057, "exact_original_core_row_checks": 116673, "negative_controls": 1, "scope": "symbolic implication and exact witness calibration; conventional all-size equivalence proved separately"}

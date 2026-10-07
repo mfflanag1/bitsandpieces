@@ -1,0 +1,678 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Side-optimal cores in flow games, and further results on protecting core maxima},pdfauthor={Maxwell Flanagan}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\core}{\mathcal C}
+\newcommand{\pack}{\mathcal P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\st}[1]{\textup{[\textsc{#1}]}}
+\setlength{\parskip}{2pt}
+\title{Side-optimal cores in flow games,\\and further results on protecting core maxima}
+\author{Maxwell Flanagan}
+\date{26 November 2026 \\[2pt] \small Research note; not refereed}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a two-hop arc-player flow game $s\to u\to t$ with five source owners and
+seven sink owners (equivalently, an unrestricted transportation game with all
+unit returns equal to one), the source owners' core maxima are
+$(1,6,23,31,38)$ and sum to $99$, but every core allocation pays the sources at
+most $98$. So the core has no point that is optimal for the source side. This
+gives a negative answer to the side-optimal core question for transportation
+games recorded in the literature, as far as we have checked. The finite
+statement is certified in Lean~4 with integer dual certificates. The note
+also records results that were cut from the author's paper on protecting core
+maxima~\cite{F}: a sharp bound $(T-1)/3$ for protecting one third of every
+core maximum in unit-capacity flows whose paths have at most three arcs; a
+one-sided quota extension; an embedding of transportation games into flow
+games that keeps endpoint owners; a strict subsidy bound
+$2(K-2)T/[K(K-1)]$ for $K$-sector assignment markets; and three structural
+facts about the three-sector protected subsidy.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Fix a TU game $(N,v)$ with nonempty core $\core$ and write
+$H_i=\max_{x\in\core}x_i$ for player $i$'s \emph{core maximum}. In the
+Shapley--Shubik assignment game~\cite{ShapleyShubik1971}, one core point gives every buyer $H_i$ at
+the same time, and another does the same for every seller. For the
+\emph{transportation} (many-to-many, multi-unit) game it has been stated as an
+open problem whether such a side-optimal core point exists:
+N\'u\~nez's 2013 lecture slides~\cite{Nunez2013}, the survey of N\'u\~nez and
+Rafels~\cite{NunezRafels2015}, Robles and N\'u\~nez~\cite{RoblesNunez2016}
+and Robles' thesis~\cite{Robles2017}.
+Theorem~\ref{thm:endpoint} gives a twelve-owner example with no source-optimal
+core point. Its game is the transportation game with all returns equal to one,
+so it answers that question in the negative, as far as we have checked
+(Remark~\ref{rem:history}).
+
+The other sections collect results that were proved while writing~\cite{F}
+but are not in it. That paper studies multi-sided assignment markets in
+which only complete teams produce. Its Section~6 proves that the external
+subsidy needed to pay every player one third of their core maximum is below
+$T/3$ in every three-sector market, with supremum $1/3$. Here we treat the same protection question in short flow games
+(Sections~\ref{sec:unit}--\ref{sec:embed}); $K\ge3$ sectors, with an upper
+bound that is sharp at $K=3$ and of unknown sharpness for $K\ge4$
+(Section~\ref{sec:K}); and a sparse description of the core, a family whose
+core maxima need linearly many core points, a perturbation family, and a
+finite market whose optimal subsidy duals all contain cycles
+(Section~\ref{sec:anc}).
+Each result is labelled \st{proved} (complete proof given here) or
+\st{checked} (finite statement certified by an exact program). The programs
+and the Lean file are in this folder (Section~\ref{sec:methods}).
+We write $x$ for allocations; \cite{F} writes $p$.
+
+\section{Flow games}\label{sec:flow}
+Let $G$ be a finite directed acyclic network with source $s$ and sink $t$.
+Each arc $e$ has a capacity $c_e\ge0$ and its own owner; parallel arcs are
+allowed. The worth $v(A)$ of a set $A$ of arcs is the maximum $s$--$t$ flow
+using only arcs of $A$, and $T=v(N)>0$. The core $\core$ is
+$\{x\in\R^N:x(N)=T,\ x(A)\ge v(A)\ \forall A\subseteq N\}$, and
+$H_e=\max_{x\in\core}x_e$. For a minimum cut $C$, paying each arc of $C$ its
+capacity and every other arc zero is a core allocation (the \emph{cut
+allocation}), since any flow of a coalition crosses $C$ within the
+coalition's arcs~\cite{KalaiZemel1982}. So $\core\neq\emptyset$; it is
+compact, and the maxima $H_e$ are attained. Define
+\[
+ s_{1/3}(G)=\min\{y(N)-T:\ y\ge H/3,\ y(A)\ge v(A)\ \forall A\subseteq N\}.
+\]
+
+\begin{lemma}[Deletion and unit ideals; classical]\label{lem:ideals}
+For every maximum flow $f$ of the grand coalition and every arc $e$,
+$H_e\le T-v(N\setminus\{e\})\le f_e$. If all capacities are one, then
+$H_e\in\{0,1\}$, and $H_e=1$ exactly when $e$ lies in some minimum cut.
+\end{lemma}
+\begin{proof}
+The first inequality is the core constraint of $N\setminus\{e\}$ with
+efficiency; the second holds because deleting the paths of a path
+decomposition of $f$ that use $e$ leaves a flow of value $T-f_e$. With unit
+capacities the deletion marginal is $0$ or $1$. If it is $1$, a minimum cut
+after deleting $e$ has capacity $T-1$, so it plus $e$ is a minimum cut of $G$,
+and its cut allocation pays $e$ one. Conversely, membership in a minimum cut
+gives that payment. If the marginal is zero, so is $H_e$.
+\end{proof}
+
+\section{A flow game with no source-optimal core point}\label{sec:endpoint}
+\begin{theorem}[Twelve-owner example; \st{proved}, Lean-certified]\label{thm:endpoint}
+In the network $s\to u\to t$, let the five source arcs $P,A,G,M,B$ (from $s$
+to $u$) have capacities $(2,12,46,62,75)$ and the seven sink arcs
+$Q,R,D,E,F,L,N$ (from $u$ to $t$) capacities $(6,10,16,22,24,56,62)$, each
+arc with its own owner. Then $T=196$ and
+\[
+ H_{\rm sources}=(1,6,23,31,38),\qquad
+ H_{\rm sinks}=(6,10,16,22,24,56,62).
+\]
+Every core allocation pays the sources at most $98<99=\sum_{\rm sources}H_i$,
+and $98$ is attained; already $\max_{x\in\core}(x_A+x_B)=43<44=H_A+H_B$.
+Hence no core allocation gives every source its core maximum. On the other
+hand all sink maxima are attained together, and $s_{1/3}(G)=0$.
+\end{theorem}
+
+\begin{proof}
+\emph{Worths.} A coalition with source arcs $S$ and sink arcs $R$ has worth
+$v(S\cup R)=\min\{c(S),c(R)\}$: every unit of flow passes through $u$, so the
+flow is at most both sums, and scaling the capacities on each side by the
+same factor gives a flow of value $\min\{c(S),c(R)\}$. The source capacities
+sum to $197$ and the sink capacities to $196$, so $T=196$.
+
+\emph{Core points.} Put $a=(1,6,23,31,37)$ on the sources and
+$b=(3,5,8,11,12,28,31)$ on the sinks; then $a(\text{sources})=b(\text{sinks})=98$,
+the source capacities are $2a$ except that $B$ has one extra unit, and the sink
+capacities are $2b$. Let
+\[
+ U=(a;b),\qquad V=U+\one_B-\one_A=(1,5,23,31,38;b),\qquad
+ Y=(0,0,0,0,0;\,c_{\rm sinks}).
+\]
+$Y$ is the cut allocation of the cut formed by all sink arcs. For $U$ and a
+coalition $(S,R)$ put $d=a(S)-b(R)\in\mathbb Z$. If $d\ge0$ then
+$U(S\cup R)=a(S)+b(R)\ge2b(R)\ge v$. If $d\le-1$ then
+$U(S\cup R)\ge2a(S)+1\ge c(S)\ge v$. For $V$, which moves one unit from $A$ to $B$, the
+slack is $d+\one_{B\in S}-\one_{A\in S}\ge0$ against $c(R)$ if $d\ge1$, and
+$-d-\one_{A\in S}\ge0$ against $c(S)$ if $d\le-1$; if $d=0$ it is
+$\one_{B\in S}-\one_{A\in S}$, negative only when $A\in S$ and $B\notin S$.
+That case is impossible: then $S\cup(\text{sinks}\setminus R)$ would be a set
+of baseline weight $98$ (weights $a$ on sources, $b$ on sinks) containing $A$
+but not $B$. The ten remaining weights $(1,3,5,8,11,12,23,28,31,31)$ would
+then contain a subset of weight $92$; its complement would have weight
+$153-92=61$. A short case check, or enumeration of the $2^{10}$ subsets, shows
+that no subset has weight $61$. Hence $U,V,Y\in\core$.
+
+\emph{Upper bounds.} For each bound we give nonnegative integer multipliers
+$\lambda_K$ on coalition constraints and an integer $\mu$ with
+$\one_Z(i)+\sum_{K\ni i}\lambda_K=\mu$ for every player $i$, where $Z$ is the
+set being bounded. For $x\in\core$,
+\[
+ x(Z)=\mu\,x(N)-\sum_K\lambda_K\,x(K)\le 196\mu-\sum_K\lambda_K v(K).
+\]
+Table~\ref{tab:cert} lists the multipliers. Every entry can be checked by
+hand: for instance, in the last column every player lies in coalitions whose
+multipliers, plus one for a source, add up to $\mu=99$, and
+$196\cdot99-\sum_K\lambda_Kv(K)=98$. The table proves $x_P\le1$, $x_A\le6$,
+$x_G\le23$, $x_M\le31$, $x_B\le38$, $x_A+x_B\le43$ and
+$x(\text{sources})\le98$. For a sink $j$ the coalition $N\setminus\{j\}$ has
+worth $196-c_j$, so $x_j\le c_j$.
+
+\emph{Attainment.} $U$ attains the bounds for $P,A,G,M$, for $x_A+x_B$ and
+for the source total; $V$ attains $x_B=38$; $Y$ attains every sink bound.
+Finally $U\ge H/3$ coordinatewise and $U\in\core$, so $s_{1/3}(G)=0$.
+\end{proof}
+
+\begin{table}[t]\centering\small
+\caption{Dual certificates for Theorem~\ref{thm:endpoint}. Rows are
+coalitions $K$ with worth $v(K)$; columns give $\lambda_K$ (blank $=0$) for the
+bounded quantity, followed by $\mu$ and the resulting bound.}\label{tab:cert}
+\begin{tabular}{lr|rrrrrrr}
+\toprule
+$K$ & $v(K)$ & $x_P$ & $x_A$ & $x_G$ & $x_M$ & $x_B$ & $x_A{+}x_B$ & sources\\
+\midrule
+$MN$ & 62 &  & 3 & 9 & 12 & 15 & 18 & 39 \\
+$GEF$ & 46 &  & 1 & 1 & 2 & 3 & 3 & 6 \\
+$GQDF$ & 46 &  & 1 & 5 & 7 & 8 & 10 & 22 \\
+$MDEF$ & 62 &  &  & 2 & 2 & 2 & 3 & 7 \\
+$PGRDE$ & 48 &  & 1 & 2 & 3 & 4 & 4 & 9 \\
+$PBQDL$ & 77 &  & 1 &  &  &  &  &  \\
+$PAMQDL$ & 76 &  &  &  &  & 1 &  &  \\
+$PABRFL$ & 89 &  & 2 & 9 & 12 & 14 & 17 & 38 \\
+$PABQEN$ & 89 &  & 1 & 6 & 8 & 9 & 11 & 25 \\
+$AGBDLN$ & 133 &  &  & 2 & 3 & 3 & 4 & 9 \\
+$PGMQRDEL$ & 110 &  & 1 & 6 & 8 & 9 & 12 & 26 \\
+$N\setminus\{P\}$ & 195 & 1 & 2 & 6 & 8 & 10 & 11 & 26 \\
+\midrule
+$\mu$ & & 1 & 6 & 23 & 31 & 37 & 44 & 99\\
+bound & & 1 & 6 & 23 & 31 & 38 & 43 & 98\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[History and scope]\label{rem:history}
+(i) In the transportation game~\cite{SanchezSoriano2001} with firm
+capacities $r_i$, worker capacities $q_j$ and unit returns $a_{ij}$, a
+coalition's worth is $\max\sum a_{ij}z_{ij}$ over shipments $z\ge0$ within
+its members' capacities. With every $a_{ij}=1$ this is $\min\{r(S),q(R)\}$,
+the game of Theorem~\ref{thm:endpoint}. N\'u\~nez~\cite[PDF p.~40]{Nunez2013}
+calls the existence of a core element optimal for each side of this market
+(``Model 2'') an open problem; so do~\cite[p.~24]{NunezRafels2015},
+\cite[p.~2]{RoblesNunez2016} and \cite[PDF p.~24]{Robles2017}. With one
+side of unit capacity, side-optimal points exist (many-to-one case;
+\cite[PDF p.~41]{Nunez2013}, \cite{AtayNunezSolymosi2026}). We are not aware of an earlier example of
+the failure in the general case, as far as we have checked; the README lists
+what was and was not read.
+(ii) The weights $a,b$ are adapted from Isbell's pair of minimal integer
+representations of a weighted majority game~\cite[p.~27]{Isbell1959}.
+Integer non-uniqueness alone does not give the theorem, which is a statement
+about the real core.
+(iii) The example does not touch the different multiple-partners model in
+which each pair trades at most one unit (\cite[Model~1]{Nunez2013},
+\cite{PerezCastrilloSotomayor2019}); it is not a transportation game.
+(iv) The original derivation (campaign record of 3--4 October 2026; not included) reaches the same upper
+bounds by solving the tight equalities of the eight weight-$55$ subsets of
+the ten remaining weights; Table~\ref{tab:cert} is an equivalent and shorter
+certificate, found by linear programming and checked exactly.
+\end{remark}
+
+\section{Short unit-capacity flows}\label{sec:unit}
+\begin{theorem}[\st{proved}]\label{thm:unit}
+If all capacities are one and every $s$--$t$ path has at most three arcs, then
+$s_{1/3}(G)\le(T-1)/3$. For every integer $T\ge1$ equality holds in a network
+whose paths all have three arcs, so $\sup s_{1/3}(G)/T=1/3$ in this class.
+\end{theorem}
+\begin{proof}[Proof of the upper bound]
+Cut capacity is submodular in the source-side vertex set, so the
+intersection $U_-$ and union $U_+$ of all minimum-cut source sides are again
+minimum-cut source sides; let $C_-,C_+$ be their cuts. A source arc $(s,w)$
+with $H=1$ lies in some minimum cut (Lemma~\ref{lem:ideals}), so $w$ is
+missing from some source side, hence from $U_-$: $C_-$ contains every
+positive-ideal source arc. Likewise $C_+$ contains every positive-ideal sink
+arc. Let $B$ be the positive-ideal arcs in neither cut; they are internal.
+Fix an integral maximum flow, decomposed into $T$ arc-disjoint paths.
+By Lemma~\ref{lem:ideals} every arc of $B$ carries flow, and each path has at
+most one internal arc, so $r=|B|\le T$. If $r=0$, the average of the two cut
+allocations is a core point paying every positive-ideal arc at least $1/3$.
+If $r>0$, take $e\in B$ and a minimum cut $C_e\ni e$, average the three cut
+allocations of $C_-,C_+,C_e$, and raise the at most $r-1$ remaining
+positive-ideal arcs by at most $1/3$ each. Raising coordinates preserves all
+coalition inequalities.
+\end{proof}
+
+\begin{proposition}[Sharp chain; \st{proved}]\label{prop:chain}
+For $n\ge1$ take vertices $s,L_1,\dots,L_n,R_1,\dots,R_n,t$ and unit arcs
+$a_i=sL_i$, $b_i=L_iR_i$, $c_i=R_it$ $(1\le i\le n)$ and
+$d_i=L_iR_{i+1}$ $(1\le i<n)$. Then $T=n$, the $3n$ arcs $a_i,b_i,c_i$ have
+core maximum one, every $d_i$ has core maximum zero, and $s_{1/3}(G)=(n-1)/3$.
+\end{proposition}
+\begin{proof}
+The paths $a_ib_ic_i$ give flow $n$, matching the source cut, and avoid every
+$d_i$, so $H_{d_i}=0$. The source and sink cuts attain the ideals of the
+$a_i$ and $c_i$. The set $\{s,L_i,\dots,L_n,R_{i+1},\dots,R_n\}$ has boundary
+$\{a_j:j<i\}\cup\{b_i\}\cup\{c_j:j>i\}$, a minimum cut; so $H_{b_i}=1$. The
+$n-1$ cross paths $a_id_ic_{i+1}$ are arc-disjoint, their union has worth
+$n-1$, and $n+2$ positive-ideal arcs lie outside it, so any feasible $y$ has
+total at least $n-1+(n+2)/3$, i.e.\ subsidy at least $(n-1)/3$. Conversely,
+pay $1/3$ to every $a_i,b_i,c_i$, another $1/3$ to $a_i$ for $i<n$, and $0$ to
+every $d_i$: each diagonal and cross path receives at least one, and every
+coalition's integral maximum flow splits into such arc-disjoint paths. The
+total is $n+(n-1)/3$.
+\end{proof}
+
+\section{Prerequisite transfers and one-sided quotas}\label{sec:quota}
+\begin{lemma}[\st{proved}]\label{lem:transfer}
+Let $v$ be a nonnegative monotone game with a nonempty nonnegative core, and
+let $a\ne e$ satisfy $v(A)=v(A\setminus\{e\})$ whenever $a\notin A$. Moving all
+of $e$'s payoff to $a$ maps core points to core points.
+\end{lemma}
+\begin{proof}
+Only coalitions containing $e$ but not $a$ lose; for them the new payment is
+$x(A\setminus\{e\})\ge v(A\setminus\{e\})=v(A)$.
+\end{proof}
+In a pure three-layer network $s\to L\to R\to t$ let $M$ be the middle arcs
+and $D$ the endpoint arcs, and let $w(Q)=v(Q\cup M)$ for $Q\subseteq D$. Then
+\begin{equation}\label{eq:face}
+ \core\cap\{x_M=0\}=\{(z,0_M):z\in\core(w)\},
+\end{equation}
+by testing coalitions $Q\cup M$ in one direction and using
+$v(A)\le w(A\cap D)$ in the other. If every vertex of $R$ has a single sink
+arc, each middle arc into that vertex needs that sink arc on every productive
+path, so Lemma~\ref{lem:transfer} moves middle payments sinkward without
+lowering any endpoint payoff. Hence the source projection of $\core$ equals
+that of the face~\eqref{eq:face}, and endpoint core maxima are unchanged.
+
+\begin{theorem}[One-sided quotas; \st{proved}]\label{thm:quota}
+Fix a rational $q>0$. Consider a pure three-layer network with source
+capacities $qr_i$ ($r_i\in\mathbb Z_{\ge0}$; several source arcs may enter the
+same $L$ vertex), exactly one sink arc of capacity $q$ out of each $R$ vertex,
+and each middle capacity either $0$ or at least $q$ (parallel middle arcs
+allowed). Then all source core maxima are attained at one core point, and
+all sink core maxima at another. If $m$ middle arcs have positive core
+maximum, then $s_{1/3}(G)\le\frac q3\max\{0,m-1\}\le(T-q)/3$, and the last
+bound is attained for every positive integer $T/q$.
+\end{theorem}
+\begin{proof}
+Scale to $q=1$. Capping positive middle capacities at one changes no worth,
+since each $R$ vertex passes at most one unit; arcs of capacity zero get zero.
+With all middle arcs present, treat each source arc as a firm with quota $r_i$
+and each sink arc as a unit worker, with value $a_{ij}=1$ if a positive middle
+arc joins their endpoints and $0$ otherwise. Integral flows and many-to-one
+matchings correspond, so $w$ is this many-to-one assignment game.
+For such games the core is described by salaries: after adding zero-value
+dummies to balance quotas, fix an optimal matching $\mu$ that fills all quotas;
+then $(x,y)$ is in the core if and only if $0\le y_j\le a_{i(j)j}$,
+$y_k-y_j\ge a_{ik}-a_{ij}$ for $j\in\mu(i)$, $k\notin\mu(i)$, and
+$x_i=\sum_{j\in\mu(i)}(a_{ij}-y_j)$. The salary set is a nonempty compact
+lattice under coordinatewise $\min$ and $\max$, so the minimum salary vector
+maximizes every firm payoff and the maximum salary vector maximizes every
+worker payoff. (Sketch of this classical many-to-one fact;
+see~\cite{AtayNunezSolymosi2026}: the teams $\{i\}\cup\mu(i)$ are tight, which
+gives the formula for $x_i$; deleting or replacing one matched worker gives
+the two salary inequalities; conversely, for any firm $i$ and worker set $U$
+within its quota, pairing each $k\in U\setminus\mu(i)$ with a distinct
+$j\in\mu(i)\setminus U$ gives $x_i\ge\sum_{k\in U}(a_{ik}-y_k)$, and summing
+over the one-firm teams of any coalition matching covers the coalition.
+Two inequalities $y_k\ge y_j+c$ and $z_k\ge z_j+c$ imply the same for
+$\min(y,z)$ and $\max(y,z)$.) Lifting through
+\eqref{eq:face} and the sinkward transfer gives the two side-optimal core
+points of the flow game.
+A middle arc's deletion lowers the integral flow by $0$ or $1$; as in
+Lemma~\ref{lem:ideals}, its core maximum is $0$ or $1$, and an arc with
+maximum one is used by every integral maximum flow, so $m\le T$. If $m=0$,
+average the two side-optimal points. Otherwise average them with a core point
+attaining one positive middle maximum and raise the other $m-1$ middle
+coordinates by at most $1/3$. Proposition~\ref{prop:chain}, scaled by $q$,
+lies in this class and gives equality.
+\end{proof}
+When both endpoint sides have arbitrary capacities this argument fails: one
+endpoint owner may serve several opposite owners, and splitting it into unit
+players changes the core. Theorem~\ref{thm:endpoint} shows that the
+conclusion itself fails there.
+
+\section{Embedding transportation games}\label{sec:embed}
+\begin{proposition}[\st{proved}]\label{prop:embed}
+Let $I,J$ be disjoint sets of owners with capacities $r_i,c_j\ge0$ and
+allowed pairs $E\subseteq I\times J$, and let $w$ be the transportation game
+with unit returns on $E$ (worth $=$ maximum amount shipped on allowed pairs
+within the members' capacities), with $w(I\cup J)>0$. There is a three-layer
+arc-player flow game, in which the owners in $I\cup J$ keep their identity
+and $D$ is a set of new middle owners, whose core is exactly
+$\{(x,0_D):x\in\core(w)\}$.
+\end{proposition}
+\begin{proof}
+Let $\bar M=\min\{\sum r_i,\sum c_j\}$. Use arcs $sL_i$ of capacity $r_i$,
+$R_jt$ of capacity $c_j$, and for each allowed pair two parallel middle arcs
+$L_iR_j$ of capacity $\bar M$, each with a new owner. With all middle owners
+present, endpoint coalitions have worth $w$. Deleting one middle arc leaves
+its twin, so the grand worth is unchanged and by Lemma~\ref{lem:ideals} every
+middle owner gets zero at every core point; testing endpoint coalitions plus
+all middle owners puts the endpoint restriction in $\core(w)$. Conversely,
+extend $x\in\core(w)$ by zeros: every flow coalition's worth is at most the
+transportation worth of its endpoint part.
+\end{proof}
+So Theorem~\ref{thm:endpoint} is not an artefact of the two-hop form: every
+unit-return transportation game is, core for core, a flow game.
+
+\begin{remark}[Mixed uncrossing does not close tight sets]
+For fixed public middle capacities, the flow value $w(Q,R)$ of active
+endpoint sets satisfies the mixed inequality
+$w(Q,R)+w(Q',R')\ge w(Q\cap Q',R\cup R')+w(Q\cup Q',R\cap R')$~\cite{GoemansIwataZenklusen2012}.
+It has the wrong direction to make crossed coalitions tight. Two-hop example:
+sources of capacities $3,3$, sinks $2,2,1$, core point $(0,0;2,2,1)$. The
+coalitions $(\{a_1\},\{b_1,b_3\})$ and $(\{a_1,a_2\},\{b_2,b_3\})$ are tight
+(worth $3$ each), but their crossed pair has worths $3,1$ and payments $5,1$.
+\end{remark}
+
+\section{More than three sectors}\label{sec:K}
+We use the model of~\cite[Section~2]{F} on the complete graph with $K\ge3$
+sectors $N_1,\dots,N_K$, each of size $m$; sparse graphs are included by zero
+matrices. A team $t$ has one player per sector and worth $w(t)$, the sum of
+its $\binom K2$ nonnegative pair values; only complete teams produce. Assume
+$T>0$ and $\core\ne\emptyset$, and let
+\[
+ s_K(M)=\min\Bigl\{y(N)-T:\ y_i\ge H_i/K\ (i\in N),\ y(t)\ge w(t)\ \text{for every team }t\Bigr\}.
+\]
+For an integral matching $P$ leaving $k\ge1$ players unmatched per sector put
+$\omega_K(M,P)=w(P)+\frac1K\sum_{i\notin\cup P}H_i-T$, a lower bound for
+$s_K(M)$. For $K=3$ these are $s(M)$ and $\omega(M,P)$ of~\cite[Section~6]{F}.
+
+\begin{theorem}[\st{proved}]\label{thm:K}
+Every finite market satisfies
+\[
+ s_K(M)<\frac{2(K-2)}{K(K-1)}\,T,\qquad
+ \omega_K(M,P)\le\frac{2(K-2)(k-1)}{K\bigl(k(K-1)-1\bigr)}\,T .
+\]
+\end{theorem}
+At $K=3$ both bounds are those of~\cite[Section~6]{F}, which are sharp. At
+$K=4,5,6$ the first bound is $T/3$, $3T/10$, $4T/15$. We do not know whether
+it is sharp for any $K\ge4$, and we have no lower-bound family for $K\ge4$.
+
+\begin{proof}
+Relabel so that the diagonal teams $j=0,\dots,m-1$ form an optimal perfect
+matching (it exists since sectors have equal size and values are
+nonnegative). Let $d_j$ be the worth of diagonal team $j$ and $u_{a,j}$ the
+sum of its pair values at its sector-$a$ player; then $\sum_jd_j=T$ and
+$\sum_{a,j}u_{a,j}=2T$. Every diagonal team is tight at every core point, so
+$0\le H_{a,j}\le d_j$; put $\delta_{a,j}=d_j-H_{a,j}\ge0$. Replacing $(a,j)$ in
+team $j$ by $(a,h)$ keeps all pairs away from sector $a$, so
+\begin{equation}\label{eq:range}
+ x_{a,j}-x_{a,h}\le u_{a,j}\qquad(x\in\core).
+\end{equation}
+Let $\lambda$ be a fractional matching (team weights with loads
+$\mu_i=\sum_{t\ni i}\lambda_t\le1$), $\nu_i=1-\mu_i$,
+$W=\sum_t\lambda_tw(t)$, $S=\sum_i\nu_iH_i$, $V_K=KW+S$,
+$k=m-\sum_t\lambda_t$ (residual mass per sector), $\beta=\sum_i\nu_iu_i$,
+$C_2=\sum_i\nu_i^2u_i$ and
+$E=\sum_{a,j}\bigl(\sum_{b\ne a}\nu_{b,j}\bigr)\delta_{a,j}\ge0$. We show
+\begin{align}
+ V_K&\le(3K-4)T-(K-2)\beta-E/(K-1),\label{eq:K1}\\
+ V_K&\le KT+\beta-C_2/k\qquad(k>0).\label{eq:K2}
+\end{align}
+\emph{Proof of \eqref{eq:K1}.} For a team $t=(j_1,\dots,j_K)$ and an ordered
+pair of distinct sectors $(b,c)$, subtract the tight diagonal $j_b$ from the
+coverage of $t$ and use~\eqref{eq:range} on the other $K-2$ sectors:
+$x_{c,j_c}-x_{c,j_b}\ge w(t)-d_{j_b}-\sum_{a\ne b,c}u_{a,j_a}$. Evaluating at a
+core point that attains $H_{c,j_b}$ gives the same bound for
+$H_{c,j_c}-H_{c,j_b}$ (each pair may use its own core point). Summing over
+the $K(K-1)$ ordered pairs, with $H^\Sigma_j=\sum_aH_{a,j}$,
+\[
+ K(K-1)w(t)\le(K-1)\sum_ad_{j_a}+(K-1)(K-2)\sum_au_{a,j_a}
+ +K\sum_aH_{a,j_a}-\sum_aH^\Sigma_{j_a}.
+\]
+Multiply by $\lambda_t$, sum over teams and add $(K-1)S$. With
+$n_j=\sum_b\mu_{b,j}$, the coefficient of $H_{a,j}$ becomes
+$K\mu_{a,j}+(K-1)\nu_{a,j}-n_j=\sum_{b\ne a}\nu_{b,j}$. Writing
+$H_{a,j}=d_j-\delta_{a,j}$, the $H$ and $d$ terms add up to $K(K-1)T-E$, and
+the budget terms to $(K-1)(K-2)(2T-\beta)$. The left side is $(K-1)V_K$.
+
+\emph{Proof of \eqref{eq:K2}.} Fractional coverage gives
+$\sum_i\mu_ix_i\ge W$, so $\sum_i\nu_ix_i\le T-W$ for $x\in\core$. At a core
+point attaining $H_i$, the other players of $i$'s sector receive at least
+$H_i-u_i$ by~\eqref{eq:range}, so $T-W\ge\nu_iH_i+(k-\nu_i)(H_i-u_i)$, i.e.\
+$kH_i\le T-W+(k-\nu_i)u_i$. Multiply by $\nu_i\ge0$ and sum, using
+$\sum_i\nu_i=Kk$: $kS\le Kk(T-W)+k\beta-C_2$.
+
+\emph{Conclusion.} By LP duality, as in~\cite[Section~6]{F},
+$s_K(M)=\max_\lambda(V_K/K-T)$, and the maximum is attained. For $k>0$, the
+weights $\frac1{K-1}$ and $\frac{K-2}{K-1}$ on \eqref{eq:K1} and
+\eqref{eq:K2} cancel $\beta$:
+$V_K\le\bigl(K+\frac{2(K-2)}{K-1}\bigr)T-\frac{E}{(K-1)^2}-\frac{(K-2)C_2}{(K-1)k}$.
+This is strict if $C_2>0$; if $C_2=0$ then $\beta=0$ and \eqref{eq:K2} gives
+$V_K\le KT$. If $k=0$ then $W\le T$ and $V_K\le KT$. Applying this at a
+maximizing $\lambda$ gives the strict bound. For an integral $P$ with $k\ge1$,
+$\nu_i\in\{0,1\}$ and $C_2=\beta$; drop $E$ and use the weights
+$\frac{k-1}{k(K-1)-1}$ and $\frac{k(K-2)}{k(K-1)-1}$, which sum to one and
+cancel $\beta$, to get
+$V_K\le\bigl(K+\frac{2(K-2)(k-1)}{k(K-1)-1}\bigr)T$, and
+$\omega_K=V_K/K-T$.
+\end{proof}
+
+\begin{remark}
+The argument uses only a tight optimal team partition and numbers $u_i\ge0$
+satisfying~\eqref{eq:range}; with $B=\sum_iu_i$ in place of $2T$ it gives
+$s_K\le(K-2)B/[K(K-1)]$. Pair-additivity is what gives $B=2T$.
+\end{remark}
+
+\section{Further structure in three sectors}\label{sec:anc}
+In this section $K=3$, with sectors $1,2,3$ and pair matrices $A$ (sectors
+$1,2$), $B$ ($1,3$) and $C$ ($2,3$), as in~\cite[Section~6]{F}; $x_a(j)$ is
+the payoff of player $(a,j)$, and $s(M)=s_3(M)$.
+
+\subsection{A sparse description of the core}
+Suppose all pair values vanish off the pairs of the diagonal optimal matching
+on $m$ labels and of one further (player-disjoint) matching $P$ of $r$ teams,
+which may reuse diagonal labels. Call these pairs \emph{supported} (even if
+their value is zero).
+\begin{proposition}[\st{proved}]\label{prop:sparse}
+$x\in\core$ if and only if there are $\ell_1,\ell_2,\ell_3$ with:
+(1) $x\ge0$ and $0\le\ell_a\le x_i$ for every sector-$a$ player $i$;
+(2) $x_i+x_j+\ell_c\ge a_{ij}$ for every supported pair $\{i,j\}$, where $c$ is
+its missing sector; (3) the team inequalities of the diagonal teams and of $P$;
+(4) for each supported off-diagonal pair joining labels $\alpha\ne\beta$, the
+two team inequalities obtained by completing it at label $\alpha$ or at $\beta$;
+(5) $x(N)=T$. The system has $3m+3$ variables and at most $7m+10r$
+inequalities besides nonnegativity.
+\end{proposition}
+\begin{proof}
+For a core point take $\ell_a$ equal to the sector minima; (2) follows by
+completing the pair with a minimizing player. Conversely, take any team. If it
+has two supported off-diagonal pairs, they share a player that lies in one
+team of $P$, so the team is in $P$. If it has exactly one, either a label
+repeats and the team is one of the completions in (4), or its worth is that
+pair's value and (2) with $\ell_c\le x_k$ covers it. With no supported
+off-diagonal pair, the team is diagonal, or contains at most one supported
+pair, or has worth zero; (3), (2) or (1) covers it. Summing over disjoint
+teams gives every coalition constraint. The count is $3m$ envelope,
+$\le3m+3r$ pair, $m+r$ team and $\le6r$ completion inequalities.
+\end{proof}
+
+\subsection{Core maxima that need linearly many core points}
+\begin{proposition}[\st{proved}]\label{prop:faces}
+In the family $M^\ell$ of~\cite[Section~6]{F} ($m=2\ell+1$, $T=6\ell+3$,
+$H_i=3$ for all $i$), let $U$ be the $3(\ell+1)$ players outside the $\ell$
+special teams. A core point attains $H_i=3$ for at most one $i\in U$, so
+exactly $3(\ell+1)$ core points are needed to attain all these maxima.
+\end{proposition}
+\begin{proof}
+If $(a,j)$ gets $3$, diagonal tightness gives the other two players at label
+$j$ zero; completing their diagonal pair (value one) with any sector-$a$
+player shows that every sector-$a$ payoff is at least one. A second
+maximum in another sector $a'$ would force every sector-$a'$ payoff to be
+at least one, contradicting the zero at label $j$. Two maxima in the same
+sector would give that sector's $\ell+1$ players in $U$ at least
+$(\ell+1)+4$, but the $\ell$ special teams, each of worth five, force
+$x(U)\le T-5\ell=\ell+3$. One witness per player of $U$ suffices (they exist by~\cite{F}).
+\end{proof}
+
+\subsection{A ring and the effect of weakening one pair}
+For $b\ge2$ take $m=4b$ labels, all three pair matrices equal to the identity,
+and the teams $e_j=(j,(j+1)\bmod b,b+j)$ and $f_j=(2b+2j,2b+2j+1,j)$,
+$0\le j<b$, with pair values $(A,B,C)=(2,1,2)$ on each; call the market $R_b$.
+Let $R'_b$ be $R_b$ with the single entry $A(0,1)$ lowered from $2$ to $0$.
+\begin{theorem}[\st{proved}]\label{thm:ring}
+Both markets have nonempty core and $T=12b$, and $s(R_b)=0$ while
+$s(R'_b)=4b-2$; every core maximum of $R'_b$ equals $3$.
+\end{theorem}
+\begin{proof}
+\emph{$R_b$.} Pay $(4/3,4/3,1/3)$ at each hub label $j<b$, and at each other
+label $7/3$ to its unique player used by a team $e_j$ or $f_j$ and $1/3$ to
+the other two. Diagonal teams get $3$, ring and attached teams $5$, total
+$12b$; a team with two positive off-diagonal pairs is one of the $e_j,f_j$,
+and in any other team a pair of value two gets at least $8/3$ from its
+endpoints and $1/3$ from the third player, a pair of value one gets at least
+$8/3$, and a team with no off-diagonal pair has worth at most one. So
+$y\in\core$ and $T=12b$. On $\core$,
+the completions $(j,j+1,j)$ and $(j,j+1,j+1)$ with diagonal tightness give
+$x_2(j+1)\ge x_2(j)$ and $x_1(j)\ge x_1(j+1)$ (indices mod $b$), hence
+equalities around the ring; write $A,B,C$ for the common hub payoffs and
+$c=\min_kx_3(k)$. The ring team gives $x_3(b+j)\ge2+C$, and completing the
+diagonal $(1,2)$ pair at $b+j$ with a sector-3 minimizer gives
+$1-c\le3-x_3(b+j)\le1-C$, so $c=C$ and the other two payoffs at $b+j$ are at
+most one. Similarly at attached labels $u=2b+2j$, $v=u+1$, with
+$p=x_1(u)$, $q=x_2(v)$: $p+q+c\ge5$, $q\le3-a-c$, $p\le3-d-c$ (where
+$a,d$ are the sector-1 and sector-2 minima), so the other coordinates there
+are at most one. Thus unmatched and hub-sector-3 players have maximum at most
+one and all others at most three; $y$ pays these at least $1/3$ and $1$, so
+$s(R_b)=0$.
+
+\emph{$R'_b$.} Removing $e_0$ from the label--team incidence graph leaves label
+$z=b$ isolated and a tree on the other $4b-1$ labels. Rooting the tree at a
+label $\rho$ with sector colour $k$ and colouring each newly reached label by
+its sector position in the team that reaches it, every remaining (``hard'')
+team has at least two endpoints coloured by their own sector. For a target
+$(k,\rho)$ with $\rho\ne z$, colour $z$ by $3$ and pay
+$x_a(j)=\one_{\{a=k\}}+2\cdot\one_{\{\kappa(j)=a\}}$. For targets at $z$ pay
+three to the target sector at $z$ and use the colourings $\kappa^1$ (root $0$,
+colour $1$) and $\kappa^2$ (root $1$, colour $2$), which satisfy
+$\kappa^1(0)=\kappa^1(1)=1$ and $\kappa^2(0)=\kappa^2(1)=2$:
+target $1$: $x_a(j)=\one_{\{a=1\}}+\one_{\{\kappa^1(j)=a\}}+\one_{\{\kappa^2(j)=a\}}$;
+target $2$: $\one_{\{a=2\}}+2\cdot\one_{\{\kappa^2(j)=a\}}$;
+target $3$: $\one_{\{a=3\}}+2\cdot\one_{\{\kappa^1(j)=a\}}$.
+Each label totals three and the target gets three. Hard teams get at least
+four colour units plus a base unit; hard pairs get two colour units; the only
+positive pairs touching $z$ are $B(0,z)=1$ and $C(1,z)=2$, and a direct check
+of the three targets at $z$ (labels $0,1,z$ carry $(0,3,0)$ for target $2$,
+and $(2,1,0),(2,1,0),(3,0,0)$ for target $1$) shows every team through them is
+covered. So all these points are in the core; diagonal tightness bounds every
+maximum by three, so all core maxima equal three.
+For the subsidy, pay one to everyone plus two to the sector-1 player of each
+hard team: total $12b+2(2b-1)$, and every team is covered. Conversely the
+$2b$ teams of $\{e_j\}\cup\{f_j\}$ have worth $5(2b-1)+3$ and leave $6b$
+players who need one each, so the protected total is at least $16b-2$.
+\end{proof}
+\begin{corollary}[\st{proved}]
+Scaled to $T=1$, $R_b$ and $R'_b$ differ by $\delta_b=1/(6b)$ in one pair
+value and by at most $\delta_b$ in every coalition worth, while their
+subsidies differ by $1/3-\delta_b$. So no modulus $\omega(\delta)\to0$ bounds
+the change of $s(M)/T$ uniformly over market sizes.
+\end{corollary}
+
+\subsection{An optimal subsidy dual that must contain cycles}
+\begin{proposition}[\st{checked}: exact certificate]\label{prop:cycles}
+There is a three-sector market with $m=11$ labels, $T=1$, nonempty core,
+unique (diagonal) optimal matching and $s(M)=76/303$, such that every optimal
+solution of the subsidy dual of~\cite[Section~6]{F} gives weight one to the
+six teams $(1,0,2)$, $(3,4,1)$, $(0,5,3)$, $(6,3,7)$, $(8,9,5)$, $(7,10,8)$
+(labels in sectors $1,2,3$). Their label--team incidence graph is connected
+with $17$ vertices and $18$ edges, so it has two independent cycles; no
+optimal dual is supported on a forest.
+\end{proposition}
+\begin{sloppypar}
+The market (entries divided by $5252$; omitted entries zero): diagonal
+$(A,B,C)$ at labels $0,\dots,10$:
+$(108,234,144)$, $(252,144,90)$, $(144,198,198)$, $(90,108,108)$,
+$(154,144,148)$, $(108,234,144)$, $(153,153,144)$, $(189,144,153)$,
+$(144,144,198)$, $(198,144,198)$, $(198,144,198)$; and the off-diagonal pair
+values of the six teams above, in the same order:
+$(252,288,252)$, $(158,144,234)$, $(252,198,108)$, $(153,297,153)$,
+$(288,234,306)$, $(333,198,342)$.
+\emph{Certificate.} The file \texttt{CYCLIC\_FRONTIER\_CERTIFICATES.json}
+contains all $33$ core maxima, a core point attaining each, a dual
+certificate for each maximum, and a protected allocation $y$ with a matching
+dual of value $76/303$. The checker \texttt{verify\_cyclic\_necessity.py}
+verifies these exactly, shows that the average of the $33$ witnesses has only
+the eleven diagonal teams and two others tight (forcing the diagonal
+optimum), and that six strict-floor players each lie in exactly one
+remaining $y$-tight team, so complementary slackness forces those six teams
+to weight one in every optimal dual; it also rejects a corrupted forcing step.
+\end{sloppypar}
+
+\section{Verification, AI use and open questions}\label{sec:methods}
+\begin{sloppypar}
+\emph{Programs} (folder \texttt{verifiers/}, outputs in \texttt{outputs/}).
+Theorem~\ref{thm:endpoint}: \texttt{verify\_endpoint.py} checks all
+$2\times4096$ coalition inequalities for $U,V$ and the subset-sum facts;
+\texttt{check\_endpoint\_certificates.py} checks Table~\ref{tab:cert} and $U,V,Y$
+exactly. Theorem~\ref{thm:unit}: \texttt{verify\_initial.py} replays the
+chains $n=1,2,3$ on all coalitions; \texttt{verify\_certificates.py} checks
+five unequal-capacity calibration games. Section~\ref{sec:K}:
+\texttt{verify\_four\_sector.py} checks the $K=4$ coefficient identities.
+Section~\ref{sec:anc}: \texttt{verify\_sector\_min\_core.py},
+\texttt{verify\_coattainability.py}, \texttt{verify\_broken\_ring.py} ($b\le8$),
+\texttt{ring\_zero.py} ($b\le12$) and \texttt{verify\_cyclic\_necessity.py}.
+Except for Proposition~\ref{prop:cycles}, these are corroboration; the proofs
+above do not depend on them.
+\end{sloppypar}
+
+\emph{Lean.} \texttt{lean/FlowSideOptimal.lean} (Lean 4.32.1, Mathlib) defines
+the twelve-owner game from the network, proves that the worth is the
+maximum flow, and proves every claim of Theorem~\ref{thm:endpoint} over the
+real core, using the certificates of Table~\ref{tab:cert}
+(axioms: \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+\emph{AI use.} Prepared with AI assistance (Anthropic Claude: Claude Fable~5.1,
+Claude Haiku~4.5, Claude Opus~5.5; OpenAI Codex: gpt-5.5 for QA, the main model of the October
+sessions not recorded) under the author's direction; not independently
+refereed. The proofs were checked by AI models only.
+
+\emph{Open.} Whether $s_{1/3}(G)\le T/3$ holds for all rational-capacity flow
+networks with paths of at most three arcs (Theorem~\ref{thm:endpoint} has
+subsidy zero, so it does not decide this); the supremum of $s_K(M)/T$ for
+$K\ge4$; and side-optimality in the multiple-partners model with one unit
+per pair.
+
+\begin{thebibliography}{99}\small
+\bibitem{F} M.~Flanagan. Protecting individual core maxima in multi-sided
+assignment markets: cycles, trees and subsidies. Manuscript, 2026
+(folder \texttt{tree-cycle-core-maxima} of this repository).
+\bibitem{AtayNunezSolymosi2026} A.~Atay, M.~N\'u\~nez and T.~Solymosi. On the
+vertices of the core of a many-to-one assignment game. \emph{J. Global
+Optim.}, 2026. doi:10.1007/s10898-026-01632-7.
+\bibitem{GoemansIwataZenklusen2012} M.~X. Goemans, S.~Iwata and R.~Zenklusen.
+A flow model based on polylinking system. \emph{Math. Program.} 135:1--23,
+2012. doi:10.1007/s10107-011-0446-2.
+\bibitem{Isbell1959} J.~R. Isbell. On the enumeration of majority games.
+\emph{Math. Tables Aids Comput.} 13:21--28, 1959.
+doi:10.1090/S0025-5718-1959-0103129-5.
+\bibitem{KalaiZemel1982} E.~Kalai and E.~Zemel. Generalized network problems
+yielding totally balanced games. \emph{Oper. Res.} 30:998--1008, 1982.
+doi:10.1287/opre.30.5.998.
+\bibitem{Nunez2013} M.~N\'u\~nez. The assignment game: core, competitive
+equilibria and multiple partnership. Lecture slides, COST IC1205 summer
+school, Budapest, July 2013.
+\url{https://archive.illc.uva.nl/COST-IC1205/documents/Budapest-2013-Slides/Nunez.pdf}.
+\bibitem{NunezRafels2015} M.~N\'u\~nez and C.~Rafels. A survey on assignment
+markets. \emph{J. Dyn. Games} 2:227--256, 2015. doi:10.3934/jdg.2015003.
+(Accepted manuscript read.)
+\bibitem{PerezCastrilloSotomayor2019} D.~P\'erez-Castrillo and M.~Sotomayor.
+Comparative statics in the multiple-partners assignment game. \emph{Games
+Econ. Behav.} 114:177--192, 2019. doi:10.1016/j.geb.2019.01.004.
+\bibitem{Robles2017} F.~J. Robles. \emph{Essays on assignment markets:
+Vickrey outcome and Walrasian equilibrium}. PhD thesis, Universitat de
+Barcelona, 2017.
+\bibitem{RoblesNunez2016} F.~Robles and M.~N\'u\~nez. One-seller assignment
+markets with multi-unit demands: core and competitive equilibrium. Manuscript
+dated 24 November 2016; published in \emph{Int. J. Econ. Theory}
+15:169--182, 2019, doi:10.1111/ijet.12166.
+\bibitem{SanchezSoriano2001} J.~S\'anchez-Soriano, M.~A. L\'opez and
+I.~Garc\'{\i}a-Jurado. On the core of transportation games. \emph{Math.
+Social Sci.} 41:215--225, 2001. doi:10.1016/S0165-4896(00)00057-3.
+\bibitem{ShapleyShubik1971} L.~S. Shapley and M.~Shubik. The assignment game
+I: The core. \emph{Int. J. Game Theory} 1:111--130, 1971.
+doi:10.1007/BF01753437.
+\end{thebibliography}
+\end{document}
