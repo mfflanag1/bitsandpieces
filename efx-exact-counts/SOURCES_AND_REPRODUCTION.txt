@@ -1,0 +1,27 @@
+This package contains original mathematical instances, source/checking wrappers,
+solver input encodings, numerical outputs, and a compressed DRAT proof. No
+third-party solver or proof-checker implementation/binary is bundled.
+
+CaDiCaL 1.9.5, tag rel-1.9.5, commit
+146207318796f094dcded87349a64f0c6927309e:
+https://github.com/arminbiere/cadical
+Pinned license:
+https://raw.githubusercontent.com/arminbiere/cadical/146207318796f094dcded87349a64f0c6927309e/LICENSE
+
+External drat-trim commit 2e3b2dc0ecf938addbd779d42877b6ed69d9a985:
+https://github.com/marijnheule/drat-trim
+
+The MIT grant for original Python code is by Maxwell Flanagan. It does not assert
+ownership of CaDiCaL, drat-trim, OR-Tools, Z3, python-sat, NumPy or their bundled
+software dependencies. The retained CaDiCaL run log contains its original copyright
+banner and the exact historical environment/path strings. Its third-party notice
+is preserved separately under LICENSES/CaDiCaL-pinned-LICENSE.txt. Mathematical
+proof certificates and solver inputs/outputs are generated research artifacts;
+CC BY covers only any author-owned expressive compilation, not a claim of exclusive
+rights over mathematical facts or third-party tool text. The drat-trim runtime log
+is retained as factual provenance with no new third-party text license asserted.
+
+Priority comparison is limited to inspected constructions (including Neoh–Teh),
+not a worldwide priority search. No cited research paper is bundled. The certificate
+removes reliance on a solver's bare UNSAT verdict; the semantic conclusion still
+depends on the translation and the external proof checker.

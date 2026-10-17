@@ -1,0 +1,14 @@
+efx0_count_Goods47 : (Finset.filter (IsEFX0 MGoods47) Finset.univ).card = 4
+efx0_count_Goods58 : (Finset.filter (IsEFX0 MGoods58) Finset.univ).card = 5
+'ResultsEfx.efx0_count_Goods47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResultsEfx.efx0_count_Goods48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResultsEfx.efx0_count_Goods49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResultsEfx.efx0_count_Goods58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResultsEfx.efx0_count_Goods410' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResultsEfx.pos_Goods47' depends on axioms: [propext]
+'ResultsEfx.pos_Goods48' depends on axioms: [propext]
+'ResultsEfx.pos_Goods49' depends on axioms: [propext]
+'ResultsEfx.pos_Goods58' depends on axioms: [propext]
+'ResultsEfx.pos_Goods410' depends on axioms: [propext]
+'ResultsEfx.efxGoods_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResultsEfx.card_filter_eq_countP' depends on axioms: [propext, Classical.choice, Quot.sound]

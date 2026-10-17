@@ -1,0 +1,486 @@
+{
+  "schema": 1,
+  "prepared": "2026-10-18",
+  "default_is_not_blanket": true,
+  "per_file": [
+    {
+      "path": "LICENSES/CC-BY-4.0.txt",
+      "license": "CC0-1.0",
+      "rights_holder_or_scope": "Creative Commons",
+      "role": "canonical license legal code",
+      "limitations": "License legal code itself is not the author manuscript license grant."
+    },
+    {
+      "path": "LICENSES/CaDiCaL-pinned-LICENSE.txt",
+      "license": "MIT",
+      "rights_holder_or_scope": "CaDiCaL authors named in retained notice",
+      "role": "third-party canonical license notice",
+      "limitations": "Copied at pinned solver revision; no CaDiCaL implementation is bundled."
+    },
+    {
+      "path": "LICENSES/MIT-original-code.txt",
+      "license": "MIT",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "canonical MIT grant for original code",
+      "limitations": "Standard license wording with author copyright notice; grant scope is the original-code class only."
+    },
+    {
+      "path": "LICENSE_SCOPE.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "Manuscript.pdf",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "unchanged manuscript or editable manuscript source",
+      "limitations": "Any quoted third-party text, bibliographic facts/titles, names and public-domain material are excluded from this grant."
+    },
+    {
+      "path": "README.txt",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original documentation or manifest",
+      "limitations": "Any quoted third-party text, bibliographic facts/titles, names and public-domain material are excluded from this grant."
+    },
+    {
+      "path": "RELEASE_MANIFEST.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "RIGHTS_AND_ATTRIBUTION.txt",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original documentation or manifest",
+      "limitations": "Any quoted third-party text, bibliographic facts/titles, names and public-domain material are excluded from this grant."
+    },
+    {
+      "path": "SHA256SUMS",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original documentation or manifest",
+      "limitations": "Any quoted third-party text, bibliographic facts/titles, names and public-domain material are excluded from this grant."
+    },
+    {
+      "path": "SOURCES_AND_REPRODUCTION.txt",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original documentation or manifest",
+      "limitations": "Any quoted third-party text, bibliographic facts/titles, names and public-domain material are excluded from this grant."
+    },
+    {
+      "path": "reproduction/artifacts/generalized_parking/README.md",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original documentation or manifest",
+      "limitations": "Any quoted third-party text, bibliographic facts/titles, names and public-domain material are excluded from this grant."
+    },
+    {
+      "path": "reproduction/artifacts/generalized_parking/certificates.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/artifacts/generalized_parking/verify_certificates.py",
+      "license": "MIT",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original analysis/checking/rendering source",
+      "limitations": "Does not cover imported third-party dependencies or externally invoked solvers/checkers."
+    },
+    {
+      "path": "reproduction/cegar.py",
+      "license": "MIT",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original analysis/checking/rendering source",
+      "limitations": "Does not cover imported third-party dependencies or externally invoked solvers/checkers."
+    },
+    {
+      "path": "reproduction/countcegar.py",
+      "license": "MIT",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original analysis/checking/rendering source",
+      "limitations": "Does not cover imported third-party dependencies or externally invoked solvers/checkers."
+    },
+    {
+      "path": "reproduction/fast_verify.py",
+      "license": "MIT",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original analysis/checking/rendering source",
+      "limitations": "Does not cover imported third-party dependencies or externally invoked solvers/checkers."
+    },
+    {
+      "path": "reproduction/paper/main.pdf",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "unchanged manuscript or editable manuscript source",
+      "limitations": "Any quoted third-party text, bibliographic facts/titles, names and public-domain material are excluded from this grant."
+    },
+    {
+      "path": "reproduction/paper/main.tex",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "unchanged manuscript or editable manuscript source",
+      "limitations": "Any quoted third-party text, bibliographic facts/titles, names and public-domain material are excluded from this grant."
+    },
+    {
+      "path": "reproduction/repro/countcegar_k4/MANIFEST.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/repro/countcegar_k4/README.md",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original documentation or manifest",
+      "limitations": "Any quoted third-party text, bibliographic facts/titles, names and public-domain material are excluded from this grant."
+    },
+    {
+      "path": "reproduction/repro/countcegar_k4/certificates/DRAT_CERTIFICATE.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/repro/countcegar_k4/certificates/cadical-1.9.5.solve.log",
+      "license": "LicenseRef-CaDiCaL-Log",
+      "rights_holder_or_scope": "Mixed: generated run facts and CaDiCaL-authored banner",
+      "role": "scientific solver provenance log (local paths and hostname redacted; see HASH_REISSUE.md)",
+      "limitations": "Retain original copyright banner; CaDiCaL text under pinned MIT notice. No Maxwell Flanagan relicensing of third-party banner."
+    },
+    {
+      "path": "reproduction/repro/countcegar_k4/certificates/countcegar_K4_sat.cadical-1.9.5.binary.drat.xz",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/repro/countcegar_k4/certificates/drat-trim.verify.log",
+      "license": "LicenseRef-Tool-Run-Facts",
+      "rights_holder_or_scope": "Generated run facts; third-party tool text remains with its rights holder",
+      "role": "unchanged scientific proof-check provenance log",
+      "limitations": "No new license granted over third-party tool-authored output text; factual verification output is retained with attribution, not tool source."
+    },
+    {
+      "path": "reproduction/repro/countcegar_k4/check_sat.py",
+      "license": "MIT",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original analysis/checking/rendering source",
+      "limitations": "Does not cover imported third-party dependencies or externally invoked solvers/checkers."
+    },
+    {
+      "path": "reproduction/repro/countcegar_k4/check_z3.py",
+      "license": "MIT",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original analysis/checking/rendering source",
+      "limitations": "Does not cover imported third-party dependencies or externally invoked solvers/checkers."
+    },
+    {
+      "path": "reproduction/repro/countcegar_k4/make_manifest.py",
+      "license": "MIT",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original analysis/checking/rendering source",
+      "limitations": "Does not cover imported third-party dependencies or externally invoked solvers/checkers."
+    },
+    {
+      "path": "reproduction/repro/countcegar_k4/reconstruct.py",
+      "license": "MIT",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original analysis/checking/rendering source",
+      "limitations": "Does not cover imported third-party dependencies or externally invoked solvers/checkers."
+    },
+    {
+      "path": "reproduction/repro/countcegar_k4/replay_sat.py",
+      "license": "MIT",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original analysis/checking/rendering source",
+      "limitations": "Does not cover imported third-party dependencies or externally invoked solvers/checkers."
+    },
+    {
+      "path": "reproduction/repro/countcegar_k4/requirements.txt",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original dependency configuration",
+      "limitations": "No dependency source/binary bundled; each separately installed dependency keeps its own license."
+    },
+    {
+      "path": "reproduction/repro/countcegar_k4/test_sat_differential.py",
+      "license": "MIT",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original analysis/checking/rendering source",
+      "limitations": "Does not cover imported third-party dependencies or externally invoked solvers/checkers."
+    },
+    {
+      "path": "reproduction/repro/countcegar_k4/test_slot_boundary.py",
+      "license": "MIT",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original analysis/checking/rendering source",
+      "limitations": "Does not cover imported third-party dependencies or externally invoked solvers/checkers."
+    },
+    {
+      "path": "reproduction/repro/countcegar_k4/verify_drat.py",
+      "license": "MIT",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original analysis/checking/rendering source",
+      "limitations": "Does not cover imported third-party dependencies or externally invoked solvers/checkers."
+    },
+    {
+      "path": "reproduction/repro/counting_witnesses/README.md",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original documentation or manifest",
+      "limitations": "Any quoted third-party text, bibliographic facts/titles, names and public-domain material are excluded from this grant."
+    },
+    {
+      "path": "reproduction/repro/counting_witnesses/instances.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/repro/counting_witnesses/last_run.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/repro/counting_witnesses/requirements.txt",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original dependency configuration",
+      "limitations": "No dependency source/binary bundled; each separately installed dependency keeps its own license."
+    },
+    {
+      "path": "reproduction/repro/counting_witnesses/verify_all.py",
+      "license": "MIT",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original analysis/checking/rendering source",
+      "limitations": "Does not cover imported third-party dependencies or externally invoked solvers/checkers."
+    },
+    {
+      "path": "reproduction/results/ch5_A.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/results/countcegar_K4.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/results/countcegar_K4.log",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/results/countcegar_K4_complete.smt2",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/results/countcegar_K4_complete_model.pbtxt",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/results/countcegar_K4_complete_response.pbtxt",
+      "license": "LicenseRef-Tool-Run-Facts",
+      "rights_holder_or_scope": "Generated solver run facts; third-party tool text remains with its rights holder",
+      "role": "unchanged scientific runtime statistics/response",
+      "limitations": "No new grant over OR-Tools-authored field labels/text; factual output retained as provenance, not bundled solver source."
+    },
+    {
+      "path": "reproduction/results/countcegar_K4_complete_stats.txt",
+      "license": "LicenseRef-Tool-Run-Facts",
+      "rights_holder_or_scope": "Generated solver run facts; third-party tool text remains with its rights holder",
+      "role": "unchanged scientific runtime statistics/response",
+      "limitations": "No new grant over OR-Tools-authored field labels/text; factual output retained as provenance, not bundled solver source."
+    },
+    {
+      "path": "reproduction/results/countcegar_K4_reconstructed.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/results/countcegar_K4_reconstruction.jsonl",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/results/countcegar_K4_reconstruction_run.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/results/countcegar_K4_sat.cnf",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/results/countcegar_K4_sat.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/results/countcegar_K4_sat_differential.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/results/countcegar_K4_sat_replay.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/results/countcegar_K4_z3.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/results/countcegar_slot_boundary.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/results/countpool_K4.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/results/countpool_K4_complete.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/results/t47.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/results/tb4.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/results/tb4b.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/results/tight410_witness.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/results/tight49_witness.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/results/tight69_witness.json",
+      "license": "CC-BY-4.0",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original mathematical instance, encoding, generated certificate or scientific provenance",
+      "limitations": "CC BY only for any author-owned expression/selection/arrangement, not exclusive rights over mathematical facts or third-party tool text."
+    },
+    {
+      "path": "reproduction/verify.py",
+      "license": "MIT",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original analysis/checking/rendering source",
+      "limitations": "Does not cover imported third-party dependencies or externally invoked solvers/checkers."
+    },
+    {
+      "path": "reproduction/verify2.py",
+      "license": "MIT",
+      "rights_holder_or_scope": "Maxwell Flanagan, to the extent of author-owned rights",
+      "role": "original analysis/checking/rendering source",
+      "limitations": "Does not cover imported third-party dependencies or externally invoked solvers/checkers."
+    }
+  ],
+  "excluded_from_upload": [
+    {
+      "path": "reproduction/RELEASE_MANIFEST.json",
+      "reason": "Historical/private packaging, stale administrative metadata, alternate manuscript format, or superseded public documentation; not needed for selected public reproduction route."
+    },
+    {
+      "path": "reproduction/supplement/README.md",
+      "reason": "Historical/private packaging, stale administrative metadata, alternate manuscript format, or superseded public documentation; not needed for selected public reproduction route."
+    },
+    {
+      "path": "reproduction/supplement/build_release.py",
+      "reason": "Historical/private packaging, stale administrative metadata, alternate manuscript format, or superseded public documentation; not needed for selected public reproduction route."
+    },
+    {
+      "path": "reproduction/supplement/test_build_release.py",
+      "reason": "Historical/private packaging, stale administrative metadata, alternate manuscript format, or superseded public documentation; not needed for selected public reproduction route."
+    },
+    {
+      "path": "AUTHOR_DECLARATIONS.txt / AI_USE_AUTHOR_CHECK.txt / evidence/ / internal reviews and receipts",
+      "reason": "Private author coordination and internal review evidence; excluded from public release."
+    },
+    {
+      "path": "WORKING_PAPER_PACKAGE.zip and private full-package metadata",
+      "reason": "Local handoff archive is not the public upload profile."
+    }
+  ],
+  "custom_classes": {
+    "LicenseRef-CaDiCaL-Log": "Mixed tool runtime facts and retained CaDiCaL MIT-licensed banner; see pinned notice.",
+    "LicenseRef-Tool-Run-Facts": "Factual runtime verification record, no new grant over tool-authored text."
+  },
+  "inventory_note": "Every actual upload member is classified, including scope/integrity files. Hashes are in RELEASE_MANIFEST.json; scope is not a promise of ownership of third-party content."
+}

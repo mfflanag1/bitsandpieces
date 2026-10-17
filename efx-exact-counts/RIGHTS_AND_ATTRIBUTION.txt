@@ -1,0 +1,36 @@
+RIGHTS AND ATTRIBUTION — Exact count-n EFX instances for additive valuations beyond m=n+2 and a bounded counting verification
+Prepared 2026-10-18. Author: Maxwell Flanagan, sole author, no affiliation.
+
+For author-owned material identified in LICENSE_SCOPE.json:
+Copyright (c) 2026 Maxwell Flanagan.
+Manuscript, editable text, original diagrams/figures, and documentation:
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+Original Python code: MIT License, https://opensource.org/license/mit
+
+Suggested citation before a public identifier exists:
+Flanagan, Maxwell. 2026. Exact count-n EFX instances for additive valuations beyond m=n+2 and a bounded counting verification. Working paper, version 1.0.
+Once an authorized record exists, cite that exact version's DOI; none is invented here.
+For CC BY material, preserve author attribution and the license link, identify
+changes, and do not imply endorsement. For original code, preserve its MIT notice.
+
+These grants apply only to rights held by the author, including any original
+expression or selection/arrangement in derived outputs. They do not claim
+copyright in facts or mathematical truths, confer provider database rights,
+or relicense quotations, bibliographic titles, source observations, names,
+third-party software, license text, logos or tool-generated notices. Public-domain
+material remains public domain; third-party material retains its own terms.
+The per-file scope is decisive; this is not a blanket license over all bytes.
+
+Third-party inputs and dependencies are documented in SOURCES_AND_REPRODUCTION.txt.
+They are obtained separately under their own applicable terms. No provider raw
+dataset, source paper, website snapshot, or third-party solver/checker software
+is included in this public ZIP. Dependency requirement lists are original
+configuration, not bundles or licenses for the referenced dependencies.
+
+Canonical license-text provenance:
+CC BY 4.0 English legal code: https://creativecommons.org/licenses/by/4.0/legalcode.txt (retrieved 2026-10-18).
+MIT standard text: https://opensource.org/license/mit (checked 2026-10-18);
+Maxwell Flanagan copyright line applies only to the original-code class.
+Creative Commons makes its license legal code available under CC0; the license
+text itself is not authored or relicensed by Maxwell Flanagan.
