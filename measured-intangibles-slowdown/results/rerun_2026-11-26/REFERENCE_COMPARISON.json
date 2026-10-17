@@ -1,0 +1,117 @@
+{
+  "compared_csv_columns": {
+    "bea_vintage_accounting_comparison.csv": [
+      "vintage",
+      "period_comparison",
+      "component_id",
+      "pre_mean_pp",
+      "post_mean_pp",
+      "slowdown_contribution_pp",
+      "share_of_value_added_slowdown_pct",
+      "value_added_slowdown_pp"
+    ],
+    "euklems_expanded_intangibles_comparison.csv": [
+      "series_name",
+      "pre_period",
+      "post_period",
+      "pre_mean_pp",
+      "post_mean_pp",
+      "slowdown_contribution_pp",
+      "share_of_lp_slowdown_pct",
+      "source_vintage"
+    ],
+    "euklems_multicountry_robustness.csv": [
+      "specification",
+      "industry_code",
+      "pre_period",
+      "post_period",
+      "complete_country_count",
+      "positive_slowdown_country_count",
+      "stable_slowdown_country_count",
+      "positive_slowdown_share_median_pct",
+      "positive_slowdown_share_p75_pct",
+      "positive_slowdown_share_max_pct",
+      "stable_slowdown_share_median_pct",
+      "stable_slowdown_share_max_pct"
+    ],
+    "euklems_multicountry_slowdown.csv": [
+      "geo_code",
+      "geo_name",
+      "pre_period",
+      "post_period",
+      "pre_labor_productivity_growth_pp",
+      "post_labor_productivity_growth_pp",
+      "labor_productivity_slowdown_pp",
+      "pre_expanded_intangible_contribution_pp",
+      "post_expanded_intangible_contribution_pp",
+      "expanded_intangible_slowdown_contribution_pp",
+      "expanded_intangible_share_of_slowdown_pct",
+      "positive_slowdown",
+      "slowdown_at_least_0_25_pp"
+    ],
+    "omitted_intangible_scale_bound.csv": [
+      "target_slowdown_coverage_pct",
+      "aggregate_slowdown_pp",
+      "measured_intangible_contribution_pp",
+      "required_total_intangible_contribution_pp",
+      "additional_unmeasured_contribution_required_pp",
+      "required_total_multiple_of_measured",
+      "additional_multiple_of_measured",
+      "unmeasured_share_of_required_total_pct",
+      "interpretation"
+    ],
+    "omitted_intangible_sensitivity_frontier.csv": [
+      "target_slowdown_coverage_pct",
+      "required_additional_contribution_multiple",
+      "omitted_service_income_share_multiple",
+      "required_relative_service_growth_deceleration",
+      "identity",
+      "claim_ceiling"
+    ],
+    "omitted_intangible_sensitivity_scenarios.csv": [
+      "scenario_id",
+      "omitted_service_income_share_multiple",
+      "relative_service_growth_deceleration",
+      "implied_additional_contribution_multiple",
+      "implied_total_intangible_contribution_pp",
+      "implied_slowdown_coverage_pct",
+      "covers_10_pct",
+      "covers_25_pct",
+      "covers_50_pct",
+      "covers_100_pct",
+      "status"
+    ],
+    "slowdown_decomposition.csv": [
+      "scope",
+      "component_id",
+      "mean_1998_2004_pp",
+      "mean_2005_2019_pp",
+      "change_pp",
+      "slowdown_contribution_pp",
+      "share_of_value_added_slowdown_pct",
+      "value_added_slowdown_pp"
+    ],
+    "slowdown_specification_curve.csv": [
+      "pre_start",
+      "pre_end",
+      "post_start",
+      "post_end",
+      "exclusion",
+      "value_added_slowdown_pp",
+      "capital_share_pct",
+      "tfp_share_pct",
+      "capitalized_intangibles_share_pct"
+    ]
+  },
+  "compared_json_leaf_counts": {
+    "euklems_expanded_intangibles_summary.json": 11,
+    "euklems_multicountry_summary.json": 73,
+    "omitted_intangible_sensitivity_summary.json": 65
+  },
+  "comparison": "source rebuild versus frozen derived tables",
+  "failure_count": 0,
+  "failures": [],
+  "max_abs_numeric_gap": 0.0,
+  "numeric_absolute_tolerance": 1e-09,
+  "status": "passed"
+}

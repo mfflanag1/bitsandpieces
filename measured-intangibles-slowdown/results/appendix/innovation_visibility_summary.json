@@ -1,0 +1,18 @@
+{
+  "claim_ceiling": "descriptive current-vintage Domar-weight decomposition; not causal and not a CES estimate",
+  "decomposition_identity_gap_pp": -2.636779683484747e-16,
+  "domar_weight_effect_pp": 0.11634652445261316,
+  "domar_weight_effect_share_pct": 16.88553845606882,
+  "integrated_tfp_slowdown_pp": 0.689030585286412,
+  "largest_positive_weight_effect_industry": "Computer and electronic products",
+  "largest_positive_weight_effect_pp": 0.1448291959621005,
+  "maximum_annual_published_reconstruction_gap_pp": 0.006546464419506071,
+  "mean_integrated_tfp_contribution_post_pp": 0.3859598320823068,
+  "mean_integrated_tfp_contribution_pre_pp": 1.0749904173687188,
+  "postperiod": "2005-2019",
+  "preperiod": "1998-2004",
+  "within_industry_growth_effect_pp": 0.5792272677647298,
+  "within_industry_growth_share_pct": 84.06408657809583,
+  "within_period_covariance_effect_pp": -0.006543206930930634,
+  "within_period_covariance_share_pct": -0.9496250341646001
+}

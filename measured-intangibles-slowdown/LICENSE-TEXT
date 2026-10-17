@@ -1,0 +1,16 @@
+Text, figures and computed outputs in this folder (README.md, brief/, figures/,
+results/, data/SOURCES manifest text) are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
+Copyright (c) 2026 Maxwell Flanagan.
+Licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Code (Python scripts) is licensed under the MIT License; see LICENSE.
+
+Exception: data/bea_snapshot/bea_ilpa_2025/scb_1997_2023.html is an exact copy
+of a U.S. Bureau of Economic Analysis web page, kept because the code checks its
+SHA-256. BEA information is public domain unless stated otherwise
+(https://www.bea.gov/help/faq/145); it is not licensed under CC BY. See
+data/bea_snapshot/SOURCE_AND_REUSE.txt.
+
+No EUKLEMS & INTANProd data, raw or derived, are included. data/fetch_inputs.py
+downloads them from the owner; they remain under the owner's terms.

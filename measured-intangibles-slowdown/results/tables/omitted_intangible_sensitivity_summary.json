@@ -1,0 +1,105 @@
+{
+  "aggregate_slowdown_pp": 1.1900095238095239,
+  "break_even_by_deceleration": [
+    {
+      "assumed_relative_service_growth_deceleration": 0.5,
+      "required_omitted_service_income_share_multiple": 4.176520019772618,
+      "target_slowdown_coverage_pct": 10.0
+    },
+    {
+      "assumed_relative_service_growth_deceleration": 1.0,
+      "required_omitted_service_income_share_multiple": 2.088260009886309,
+      "target_slowdown_coverage_pct": 10.0
+    },
+    {
+      "assumed_relative_service_growth_deceleration": 2.0,
+      "required_omitted_service_income_share_multiple": 1.0441300049431546,
+      "target_slowdown_coverage_pct": 10.0
+    },
+    {
+      "assumed_relative_service_growth_deceleration": 4.0,
+      "required_omitted_service_income_share_multiple": 0.5220650024715773,
+      "target_slowdown_coverage_pct": 10.0
+    },
+    {
+      "assumed_relative_service_growth_deceleration": 0.5,
+      "required_omitted_service_income_share_multiple": 13.441300049431549,
+      "target_slowdown_coverage_pct": 25.0
+    },
+    {
+      "assumed_relative_service_growth_deceleration": 1.0,
+      "required_omitted_service_income_share_multiple": 6.720650024715774,
+      "target_slowdown_coverage_pct": 25.0
+    },
+    {
+      "assumed_relative_service_growth_deceleration": 2.0,
+      "required_omitted_service_income_share_multiple": 3.360325012357887,
+      "target_slowdown_coverage_pct": 25.0
+    },
+    {
+      "assumed_relative_service_growth_deceleration": 4.0,
+      "required_omitted_service_income_share_multiple": 1.6801625061789436,
+      "target_slowdown_coverage_pct": 25.0
+    },
+    {
+      "assumed_relative_service_growth_deceleration": 0.5,
+      "required_omitted_service_income_share_multiple": 28.882600098863097,
+      "target_slowdown_coverage_pct": 50.0
+    },
+    {
+      "assumed_relative_service_growth_deceleration": 1.0,
+      "required_omitted_service_income_share_multiple": 14.441300049431549,
+      "target_slowdown_coverage_pct": 50.0
+    },
+    {
+      "assumed_relative_service_growth_deceleration": 2.0,
+      "required_omitted_service_income_share_multiple": 7.220650024715774,
+      "target_slowdown_coverage_pct": 50.0
+    },
+    {
+      "assumed_relative_service_growth_deceleration": 4.0,
+      "required_omitted_service_income_share_multiple": 3.610325012357887,
+      "target_slowdown_coverage_pct": 50.0
+    },
+    {
+      "assumed_relative_service_growth_deceleration": 0.5,
+      "required_omitted_service_income_share_multiple": 59.765200197726195,
+      "target_slowdown_coverage_pct": 100.0
+    },
+    {
+      "assumed_relative_service_growth_deceleration": 1.0,
+      "required_omitted_service_income_share_multiple": 29.882600098863097,
+      "target_slowdown_coverage_pct": 100.0
+    },
+    {
+      "assumed_relative_service_growth_deceleration": 2.0,
+      "required_omitted_service_income_share_multiple": 14.941300049431549,
+      "target_slowdown_coverage_pct": 100.0
+    },
+    {
+      "assumed_relative_service_growth_deceleration": 4.0,
+      "required_omitted_service_income_share_multiple": 7.470650024715774,
+      "target_slowdown_coverage_pct": 100.0
+    }
+  ],
+  "causal_claim_authorized": false,
+  "evidence_class": "growth_accounting_break_even_sensitivity",
+  "interpretation": "Conditional on a fixed output boundary and additive contribution convention, the model does not estimate sigma or gamma. It exposes their joint burden and prevents a large missing stock from being conflated with a large slowdown contribution.",
+  "measured_intangible_contribution_pp": 0.03853333333333331,
+  "measured_slowdown_coverage_pct": 3.2380693231746824,
+  "model": {
+    "break_even_condition": "sigma * gamma equals the required additional multiple",
+    "equation": "c_total = c_measured * (1 + sigma * gamma)",
+    "gamma": "omitted capital-service growth deceleration divided by measured intangible deceleration",
+    "maintained_assumptions": [
+      "the real-value-added slowdown denominator is held fixed",
+      "omitted capital services add to the declared contribution account without renormalizing observed factor shares",
+      "sigma summarizes the relevant period-average service-income-share ratio",
+      "gamma summarizes the contribution-relevant service-growth deceleration ratio"
+    ],
+    "sigma": "omitted capital-service income share divided by measured intangible capital-service income share"
+  },
+  "schema_version": "1.0",
+  "status": "economic_sensitivity_frontier_complete",
+  "strongest_limitation": "Capitalizing omitted investment can change measured value added, the slowdown denominator, factor shares, and the residual. Income shares, service prices, depreciation, gestation, and period-specific service-growth deceleration for omitted assets are also not observed."
+}

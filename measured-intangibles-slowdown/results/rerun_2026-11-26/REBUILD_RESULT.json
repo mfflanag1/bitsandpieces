@@ -1,0 +1,25 @@
+{
+  "bea_measured_intangible_share_pct": 3.2380693231746824,
+  "complete_country_codes": [
+    "AT",
+    "BE",
+    "CZ",
+    "DE",
+    "DK",
+    "ES",
+    "FI",
+    "FR",
+    "IT",
+    "LT",
+    "NL",
+    "SE",
+    "SI",
+    "UK",
+    "US"
+  ],
+  "euklems_us_share_pct": 0.858913883006288,
+  "locked_raw_file_count": 5,
+  "omitted_50pct_required_additional_multiple": 14.441300049431549,
+  "source_geography_count": 34,
+  "status": "source_to_result_rebuild_complete"
+}

@@ -1,0 +1,9 @@
+# Versions used for the 26 Nov 2026 rerun (Python 3.10.14, macOS).
+# The source project pinned numpy==2.3.5 and pandas==2.2.3; outputs were identical under these.
+numpy==2.2.6
+pandas==2.3.3
+openpyxl==3.1.5
+lxml==6.0.2
+matplotlib==3.10.8   # figures only
+reportlab==5.0.0     # PDF only; uses the Georgia system font (macOS)
+pypdf                # optional checks

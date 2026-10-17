@@ -1,0 +1,5 @@
+Source: U.S. Bureau of Economic Analysis. April 2025 ILPA article.
+URL: https://apps.bea.gov/scb/issues/2025/04-april/0425-integrated-industry-level-production.htm
+This contains the exact frozen 106,567-byte whole HTML response used by the parser, SHA256 d6389564d9414978740fde7ee29bd2b9bc5840a06cf614c638ed40a78407461e. The freshly retrieved 108,381-byte current response is NOT the bundled file; all table cells match.
+BEA-authored information is covered by https://www.bea.gov/help/faq/145 (public domain unless stated otherwise). No contrary notice was found in the article. This does not assign a license to third-party code, logos or linked assets. No linked images, scripts or fonts are bundled; do not present the snapshot as a republished website or endorsement. It is an exact research input for parsing the tables.
+Four numerical inputs remain owner-acquired. EUKLEMS raw files are excluded.

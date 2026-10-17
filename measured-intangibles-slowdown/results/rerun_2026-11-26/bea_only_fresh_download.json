@@ -1,0 +1,13 @@
+{
+  "bea_measured_intangible_share_pct": 3.2380693231746824,
+  "omitted_50pct_required_additional_multiple": 14.441300049431549,
+  "byte_comparison": {
+    "bea_vintage_accounting_comparison.csv": "identical",
+    "omitted_intangible_scale_bound.csv": "identical",
+    "omitted_intangible_sensitivity_frontier.csv": "identical",
+    "omitted_intangible_sensitivity_scenarios.csv": "identical",
+    "omitted_intangible_sensitivity_summary.json": "identical",
+    "slowdown_decomposition.csv": "identical",
+    "slowdown_specification_curve.csv": "identical"
+  }
+}

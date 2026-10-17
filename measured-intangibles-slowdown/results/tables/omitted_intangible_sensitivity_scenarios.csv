@@ -1,0 +1,5 @@
+scenario_id,omitted_service_income_share_multiple,relative_service_growth_deceleration,implied_additional_contribution_multiple,implied_total_intangible_contribution_pp,implied_slowdown_coverage_pct,covers_10_pct,covers_25_pct,covers_50_pct,covers_100_pct,status
+parity,1.0,1.0,1.0,0.07706666666666662,6.476138646349365,False,False,False,False,illustrative_factorization_not_calibrated
+twice_income_same_deceleration,2.0,1.0,2.0,0.11559999999999993,9.714207969524047,False,False,False,False,illustrative_factorization_not_calibrated
+fourfold_income_double_deceleration,4.0,2.0,8.0,0.3467999999999998,29.14262390857214,True,True,False,False,illustrative_factorization_not_calibrated
+eightfold_income_double_deceleration,8.0,2.0,16.0,0.6550666666666662,55.0471784939696,True,True,True,False,illustrative_factorization_not_calibrated
