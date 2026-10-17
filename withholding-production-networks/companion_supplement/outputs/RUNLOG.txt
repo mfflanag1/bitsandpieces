@@ -1,0 +1,28 @@
+Run of 26 Nov 2026 on a fresh copy of ../programs (and of ../../supplement/programs/single_owner_bounds),
+Python 3.10.14, macOS, each command as `python3 -I -B -O <script>` from the programs/ root
+unless noted. rc = exit code; secs = wall time.
+
+base               rc=0 secs=13   paper5/truthful_cooperation/verification/run_all.py --output base      (6 verifiers PASS; reports match stored regression hashes)
+hierarchy          rc=0 secs=1    paper5/truthful_cooperation/verification/run_hierarchy.py --output hierarchy (14 certificates, 24 comparisons PASS)
+sharp              rc=0 secs=0    paper5/truthful_cooperation/verification/run_sharp.py --output sharp   (24 certificates, 168 corruptions rejected)
+six_hour           rc=0 secs=112  research_campaigns/2026-10-07-six-hour-campaign/verification/run_all.py --output six_hour_campaign.json (26/26 PASS)
+series_parallel    rc=0 secs=4    research_campaigns/2026-10-06-series-parallel/verification/verify.py
+wheatstone         rc=0 secs=2    research_campaigns/2026-10-06-wheatstone/verification/verify.py
+wheatstone_simple  rc=0 secs=0    research_campaigns/2026-10-06-wheatstone/verification/verify_simple.py
+monotone_envelope  rc=0 secs=6    research_campaigns/2026-10-06-monotone-envelope/verification/verify.py
+pooling            rc=0 secs=4    research_campaigns/2026-10-04-truthful-subsidy/verify_pooling.py
+shapley            rc=0 secs=1    research_campaigns/2026-10-04-ownership-subsidy/verify_shapley.py
+many_owner         rc=0 secs=24   research_campaigns/2026-10-04-many-owner-subsidy/verify_many_owner.py
+frontier           rc=0 secs=2    research_campaigns/2026-10-04-mechanism-frontier/verify_frontier.py
+duals              rc=0 secs=0    research_campaigns/2026-10-04-stage-scaling/verify_duals.py
+                                  (first attempt rc=1: the verifier hashes discover_stages.py, which had not
+                                   been copied; after copying it unchanged, PASS. discover_stages.py is not run.)
+thresholds         rc=0 secs=3    research_campaigns/2026-10-04-stage-scaling/verify_thresholds.py
+softmax            rc=0 secs=2    research_campaigns/2026-10-04-stage-scaling/verify_softmax.py
+architecture       rc=0 secs=0    paper5/truthful_cooperation/review_update_2026-10-16/checks/architecture/verify_transcription.py
+                                  (run inside its own directory; JSON in architecture_json/)
+single_owner_bounds rc=0 secs=26  ../../supplement/programs/single_owner_bounds/REPRODUCE.py (5 x PASS; run in a copy;
+                                  REPRODUCTION_RESULT.json byte-identical to the flagship supplement's; JSON in single_owner_bounds_json/)
+
+Paths: the scratch run directory is written <outputs> or <programs>, and the interpreter path is written python3.
+Nothing else in the outputs was changed.

@@ -1,0 +1,1 @@
+PASS: 14 hierarchy certificates and 24 exact pairwise comparisons; <outputs>/hierarchy

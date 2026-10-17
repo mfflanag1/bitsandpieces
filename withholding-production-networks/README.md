@@ -13,6 +13,7 @@ Owners report resources to a monotone, concave, degree-one homogeneous technolog
 - `paper/`: the anonymized manuscript (`manuscript.tex`, `manuscript.bib`) and `manuscript.pdf` (32 pages, acmart `acmsmall` layout with a neutral title page), rebuilt with no undefined references.
 - `supplement/`: the anonymized supplement (programs, outputs, README, `SHA256SUMS`).
 - `checks/`: the 26 Nov 2026 run (stdout and JSON of every program).
+- `companion_supplement/`: an earlier, longer (74-page) indexed supplement with results not in the paper (finite-pool mechanisms, network rules, fixed-mask architecture barriers, finite sampling); a front note maps the parts the paper supersedes. Own README, programs and outputs.
 
 ## What was checked (26 Nov 2026)
 | Program | Result |
