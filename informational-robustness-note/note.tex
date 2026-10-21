@@ -1,0 +1,572 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Finite Successor-Graph Certificates for Informationally Robust Mechanisms},pdfauthor={Maxwell Flanagan}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\Delta}
+\newcommand{\G}{G_I}
+\newcommand{\mi}{\mathord{-}i}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\title{Finite Successor-Graph Certificates for\\Informationally Robust Mechanisms}
+\author{Maxwell Flanagan}
+\date{October 21, 2026 (technical note; byline and AI-use statement added November 26, 2026)}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a finite mechanism-design environment, agents observe a fixed base information
+structure and may have additional information. We show that every finite
+participation-secure mechanism admits arbitrarily accurate lower-bound
+certificates in finite mixed-action extensions, using one prescribed deviation
+for each action and base signal. The prescribed deviations form a directed graph and
+may cycle. The proof combines the finite guarantee program's dual certificate
+with a finite approximation to mixed actions. If successor mixtures are
+approximated within $\eta_i$ in $\ell_1$, the loss is at most
+$(C/2)\sum_i R_i\eta_i$, where $C$ is a common deviation flow and $R_i$ is a
+payoff oscillation. A rational simplex grid gives an explicit action-count
+bound. The result also yields a convergent exhaustive hierarchy of finite
+linear programs for the supremum finite-mechanism guarantee. An exact posted-price
+example separates a chosen graph certificate from the full guarantee and
+illustrates how its rounding loss depends on the chosen deviation flow.
+No convergence of the original censored-history programs, equality of maximum
+guarantee and minimum potential, or computational efficiency is asserted.
+\end{abstract}
+
+\section{Question and scope}
+
+The guarantee of a mechanism is its lowest payoff to the designer across the
+admissible information structures and equilibria. When agents necessarily
+observe a base signal, obedience must be conditioned both on an action
+recommendation and on that signal. Brooks and Du's dual reduction represents
+successive deviations by histories of base signals
+\cite[Section~7.2.1, Theorem~5]{BD2025}. Their discussion of finite
+approximations identifies a difficulty: mixtures along signal histories need
+not converge, so the truncation argument for a single deviation kernel does
+not directly extend \cite[footnote~27]{BD2025}.
+
+This note studies a different finite approximation. Its actions are finitely
+many mixtures of original actions. For each own action and observed base
+signal, a directed edge specifies one deviation. Edges can return to earlier
+actions. We call this a \emph{successor-graph certificate}; the graph is part
+of the analyst's certificate, not a dynamic protocol that the mechanism must
+execute. The outcome rule itself does not observe the agents' private signals.
+
+The main result gives a uniform error bound for such certificates. Two
+consequences make the existence statement explicit: a finite simplex grid
+bounds the number of actions needed relative to a given reference mechanism,
+and enumeration over finite graphs gives a monotone hierarchy of finite
+linear programs. The hierarchy converges, but no rate or useful stopping rule
+follows from the argument.
+
+The ingredients are ordinary finite linear-programming duality, the
+multilinearity of independent mixtures, and a total-variation payoff bound.
+The intended contribution is their precise finite-graph consequence in the
+model with base information. In particular, this note does not identify a
+graph certificate with a censored or linearly ordered history mechanism.
+It does not settle the guarantee--potential question. Participation security
+is maintained throughout; elementary-mechanism reductions address a separate
+structural question \cite{BD2026}.
+
+The construction is also related to Bayesian dual reduction. Myerson's
+September 2026 paper studies incentive-compatible coordination mechanisms
+for a fixed Bayesian game, with both type-report and action incentives
+\cite[Sections~2--3]{Myerson2026}. Its primal and dual incentive-feasibility
+programs have value zero. Theorems~1--3 identify coordination mechanisms
+in a reduced game with a stable subset of original mechanisms, preserve
+incentive compatibility within that correspondence, and yield an elementary
+reduction. Stochastic deviation kernels and mixed-action reductions are
+shared ingredients. Here the objective instead minimizes an arbitrary
+designer payoff at a fixed base-information marginal, and the claimed bound
+concerns approximation error for a particular restricted certificate form.
+Those theorem statements do not themselves give this error bound; neither
+their different objective nor our bound establishes general novelty for
+the underlying reduction method.
+
+\section{Finite environment and a dual certificate}
+
+There are $N$ agents, a finite state set $\Theta$, and a finite outcome set
+$\Omega$. Agent $i$ and the designer have real utility functions
+$u_i(\omega,\theta)$ and $w(\omega,\theta)$. Outside options are normalized
+to zero. A fixed finite base information structure is
+$I=(S,\sigma)$, where $S=\prod_i S_i$ and
+$\sigma\in\D(S\times\Theta)$. We delete any own signal with zero marginal
+probability, so every $s_i\in S_i$ has positive marginal probability. Agents
+observe their own base signals and may observe further information. We hold
+$I$ and the environment fixed throughout.
+
+A finite mechanism $M=(A,m)$ has $A=\prod_i A_i$ and an outcome lottery
+$m(\cdot\mid a)\in\D(\Omega)$ at each action profile. Write
+\[
+ \bar u_i(a,\theta)=\sum_\omega m(\omega\mid a)u_i(\omega,\theta),
+ \qquad
+ \bar w(a,\theta)=\sum_\omega m(\omega\mid a)w(\omega,\theta).
+\]
+It is \emph{participation secure} if each agent has an action $a_i^0$ such
+that $\bar u_i(a_i^0,a_{\mi},\theta)\geq0$ for every
+$a_{\mi}$ and $\theta$. We assume at least one finite participation-secure
+mechanism exists.
+
+For a finite $M$, its restricted guarantee $\G(M)$ is the minimum of
+$\sum_{a,s,\theta}q(a,s,\theta)\bar w(a,\theta)$ over probability
+distributions $q$ with marginal $\sigma$ on $S\times\Theta$ and constraints
+\begin{equation}\label{eq:obedience}
+ \sum_{a_{\mi},s_{\mi},\theta}
+ q(a_i,a_{\mi},s_i,s_{\mi},\theta)
+ \bigl[\bar u_i(a_i',a_{\mi},\theta)-\bar u_i(a,\theta)\bigr]
+ \leq0
+ \quad\text{for every }i,a_i,a_i',s_i.
+\end{equation}
+This is the base-information Bayes-correlated-equilibrium formulation used in
+\cite[Section~7.2.1]{BD2025}. These are unnormalized conditional obedience
+constraints; no division by the probability of a recommendation is required.
+The feasible set is nonempty, because the finite Bayesian game with base
+information $I$ has an equilibrium. It is compact and the objective is bounded.
+
+For any finite collection of nonnegative off-diagonal multipliers
+$\alpha_i(a_i'\mid a_i,s_i)$, define
+\begin{align}
+ \lambda_\alpha(a,s,\theta)
+ &=\bar w(a,\theta)
+  +\sum_i\sum_{a_i'\ne a_i}\alpha_i(a_i'\mid a_i,s_i)
+    \bigl[\bar u_i(a_i',a_{\mi},\theta)-\bar u_i(a,\theta)\bigr],
+    \label{eq:row}\\
+ V(\alpha,M)
+ &=\sum_{s,\theta}\sigma(s,\theta)
+       \min_{a\in A}\lambda_\alpha(a,s,\theta).
+       \label{eq:dualvalue}
+\end{align}
+Obedience gives $V(\alpha,M)\leq\G(M)$. Finite LP duality supplies an
+optimal finite $\alpha$ for which equality holds: after the marginal
+constraints are dualized, their state-and-signal variables are exactly the
+pointwise floors in \eqref{eq:dualvalue}. The results below first apply to
+any $\alpha$; optimality is used only to replace $V(\alpha,M)$ by $\G(M)$.
+
+Choose one number
+\begin{equation}\label{eq:flow}
+ C>0,\qquad
+ C\geq \max_{i,a_i,s_i}\sum_{a_i'\ne a_i}\alpha_i(a_i'\mid a_i,s_i).
+\end{equation}
+Complete each multiplier row with diagonal weight equal to $C$ minus its
+off-diagonal sum, and denote the result by $\widehat\alpha$. Set
+\[
+ K_{i,s_i}(a_i,a_i')=\widehat\alpha_i(a_i'\mid a_i,s_i)/C.
+\]
+Every $K_{i,s_i}$ is stochastic. Mixtures are row vectors, so $b_iK_{i,s_i}$
+is the successor mixture. The same $C$ works for every agent and base signal.
+Diagonal completion does not change \eqref{eq:row}. Strict inequality in
+\eqref{eq:flow} can be imposed if desired, but is not needed here.
+
+Let
+\begin{equation}\label{eq:oscillation}
+ R_i=\max_{\theta\in\Theta}
+       \left(\max_{a\in A}\bar u_i(a,\theta)
+                        -\min_{a\in A}\bar u_i(a,\theta)\right).
+\end{equation}
+These constants are finite in the stated environment. No bound uniform over
+all possible reference mechanisms is needed for the approximation theorem.
+
+\section{Finite successor graphs}
+
+For $b=(b_i)_i\in\prod_i\D(A_i)$, let
+$m_b(\omega)=\sum_a\prod_i b_i(a_i)m(\omega\mid a)$, and use
+$\widetilde u_i(b,\theta)$ and $\widetilde w(b,\theta)$ for its expected
+payoffs. In this construction, the draws of original actions are independent
+conditional on the new action labels $b$. The labels themselves may be
+correlated in equilibrium.
+
+Take finite sets $F_i\subseteq\D(A_i)$ containing $\delta_{a_i^0}$ and
+maps $\tau_i:F_i\times S_i\to F_i$. Their induced mechanism $M_F$ has
+action space $F=\prod_iF_i$ and outcome lottery $m_b$ at $b$. Define the
+graph's virtual row and lower bound by
+\begin{align}
+ \Lambda_\tau(b,s,\theta)
+ &=\widetilde w(b,\theta)+C\sum_i
+   \bigl[\widetilde u_i(\tau_i(b_i,s_i),b_{\mi},\theta)
+                    -\widetilde u_i(b,\theta)\bigr],\label{eq:graphrow}\\
+ L(M_F,\tau,C)
+ &=\sum_{s,\theta}\sigma(s,\theta)
+                  \min_{b\in F}\Lambda_\tau(b,s,\theta).
+                  \label{eq:graphvalue}
+\end{align}
+For fixed $b_i$, the successor depends only on agent $i$'s base signal.
+It need not be a successor in a common linear order.
+
+\begin{theorem}[Finite-graph approximation]\label{thm:main}
+Fix a finite participation-secure $M$, nonnegative multipliers $\alpha$, and
+$C$ satisfying \eqref{eq:flow}. Suppose each finite $F_i$ contains the secure
+vertex, and let maps $\tau_i:F_i\times S_i\to F_i$ satisfy
+\begin{equation}\label{eq:approxclosure}
+ \norm{\tau_i(b_i,s_i)-b_iK_{i,s_i}}_1\leq\eta_i
+ \quad\text{for all }b_i\in F_i,\ s_i\in S_i.
+\end{equation}
+Then $M_F$ is participation secure and
+\begin{equation}\label{eq:main}
+ \G(M_F)\ \geq\ L(M_F,\tau,C)
+ \ \geq\ V(\alpha,M)-\frac C2\sum_iR_i\eta_i.
+\end{equation}
+For optimal multipliers, $V(\alpha,M)=\G(M)$.
+\end{theorem}
+
+\begin{proof}
+First, $\delta_{a_i^0}$ is secure in $M_F$: its expected utility against
+every $b_{\mi}$ is a convex combination of the original secure-action
+inequalities, state by state.
+
+For any BCE of $M_F$ above $I$, the deviation from $b_i$ to
+$\tau_i(b_i,s_i)$ is available conditional on $(b_i,s_i)$. Add those
+obedience inequalities with coefficient $C$. The expected virtual row is
+no greater than the designer's expected payoff. Since the marginal on
+$(s,\theta)$ is $\sigma$, the expected virtual row is at least
+\eqref{eq:graphvalue}. Taking the worst BCE proves the first inequality
+in \eqref{eq:main}.
+
+For the second inequality, replace $\tau_i(b_i,s_i)$ temporarily by the
+exact successor $b_iK_{i,s_i}$, and call the resulting row $\Lambda_K$.
+Expanding the independent mixtures and using $CK=\widehat\alpha$ gives
+the pointwise identity
+\begin{equation}\label{eq:identity}
+ \Lambda_K(b,s,\theta)
+   =\sum_{a\in A}\left(\prod_i b_i(a_i)\right)
+                      \lambda_\alpha(a,s,\theta)
+   \geq\min_a\lambda_\alpha(a,s,\theta).
+\end{equation}
+For example, the $i$th difference on the left expands as
+\[
+ C\sum_{a,a_i'}\left(\prod_jb_j(a_j)\right)
+ K_{i,s_i}(a_i,a_i')
+ \bigl[\bar u_i(a_i',a_{\mi},\theta)-\bar u_i(a,\theta)\bigr].
+\]
+The diagonal term vanishes, leaving precisely the $i$th multiplier term
+on the right of \eqref{eq:identity}.
+
+For fixed $b_{\mi}$ and $\theta$, utility is linear in the own mixture.
+Its coefficient vector has oscillation at most $R_i$. For probability
+vectors $p,q$ and any vector $v$,
+\[
+ |(p-q)\cdot v|\leq\tfrac12\norm{p-q}_1(\max v-\min v).
+\]
+Thus \eqref{eq:approxclosure} implies, pointwise,
+\[
+ \Lambda_\tau(b,s,\theta)
+ \geq\Lambda_K(b,s,\theta)-\frac C2\sum_iR_i\eta_i
+ \geq\min_a\lambda_\alpha(a,s,\theta)-\frac C2\sum_iR_i\eta_i.
+\]
+Minimize over $b$ and average over $\sigma$ to obtain the result.
+\end{proof}
+
+The proof compares one action with one successor. It does not approximate a
+long realized trajectory, and no horizon multiplies the error. It also does
+not require the finite action labels to be reachable by exact histories.
+This last observation permits an explicit grid construction.
+
+\section{Existence, size, and an exhaustive hierarchy}
+
+\subsection{Orbit actions}
+
+For each agent, form the orbit
+\[
+ O_i=\left\{\delta_{a_i^0}K_{i,s_i^1}\cdots K_{i,s_i^\ell}:
+                         \ell\geq0,\ s_i^j\in S_i\right\}.
+\]
+It need not be closed, but is totally bounded as a subset of a finite
+simplex. For any $\eta_i>0$, a finite $\eta_i$-net with centers in $O_i$, together with the
+secure vertex, approximates every exact successor of any of its centers.
+Choosing a nearest available center yields \eqref{eq:approxclosure}.
+Theorem~\ref{thm:main} therefore applies with each new action itself an
+exact finite-history mixture. This proves existence without an ergodicity
+assumption, but does not give a bound on the lengths of representative
+histories.
+
+\subsection{An explicit rational grid}
+
+Let $d_i=|A_i|$. For an integer $m_i\geq1$, use the full grid
+\[
+ F_i(m_i)=\left\{(k_1,\ldots,k_{d_i})/m_i:
+               k_j\in\mathbb Z_{\geq0},\ \sum_jk_j=m_i\right\}.
+\]
+For a simplex point $p$, round its first $d_i-1$ coordinates down to
+multiples of $1/m_i$ and put the remaining mass in its last coordinate.
+Call the resulting point $Q_{m_i}(p)$. It is in $F_i(m_i)$, and
+\begin{equation}\label{eq:griderror}
+ \norm{Q_{m_i}(p)-p}_1
+ =2\sum_{j<d_i}\left(p_j-\frac{\lfloor m_ip_j\rfloor}{m_i}\right)
+ \leq\frac{2(d_i-1)}{m_i}.
+\end{equation}
+Set $\tau_i(b_i,s_i)=Q_{m_i}(b_iK_{i,s_i})$.
+
+\begin{corollary}[Action-count bound]\label{cor:grid}
+For optimal multipliers of a finite reference mechanism $M$, a common $C$
+satisfying \eqref{eq:flow}, and the maps
+$\tau_i(b_i,s_i)=Q_{m_i}(b_iK_{i,s_i})$, the grid mechanism has
+\[
+ |F_i(m_i)|=\binom{m_i+d_i-1}{d_i-1},\qquad
+ L(M_F,\tau,C)\geq\G(M)-C\sum_i\frac{R_i(d_i-1)}{m_i}.
+\]
+In particular, a common denominator
+\[
+ m=\max\left\{1,\left\lceil
+        \frac{C\sum_iR_i(d_i-1)}{\varepsilon}\right\rceil\right\}
+\]
+gives error at most $\varepsilon>0$.
+\end{corollary}
+\begin{proof}
+The count is the number of weak compositions of $m_i$ into $d_i$ parts.
+Every vertex is included, including the secure one. Apply
+Theorem~\ref{thm:main} using \eqref{eq:griderror}. If the numerator in the
+displayed common denominator is zero, the error is already zero.
+\end{proof}
+
+This is a size bound relative to $M$, its optimal multiplier flow and its
+payoff oscillations. It does not bound the size of a nearly optimal reference
+mechanism across all mechanisms, or promise efficient enumeration.
+
+As the next lemma shows, the grid changes the available labels but preserves
+the full guarantee exactly. What is approximated is the lower bound obtained
+by retaining only the prescribed successor deviations.
+
+\begin{lemma}[Mixed extensions containing the pure actions]\label{lem:extension}
+If every $F_i$ contains every pure vertex of $\D(A_i)$, then
+$\G(M_F)=\G(M)$.
+\end{lemma}
+\begin{proof}
+Lift an original BCE to the pure labels in $F$. Obedience to each additional
+mixed label follows by averaging the original pure-deviation inequalities,
+so the same designer payoff is feasible in $M_F$.
+
+Conversely, take a BCE of $M_F$. Conditional on $(b_i,s_i)$, let $v(a_i)$
+be the payoff from choosing original pure action $a_i$, integrating the
+opponents' mixtures and conditional states. Obedience to every pure vertex
+gives $\sum_{a_i}b_i(a_i)v(a_i)\geq v(a_i')$ for every $a_i'$.
+The left side is an average, so every action with $b_i(a_i)>0$ maximizes
+$v$. Draw each original action independently from its recommended mixture.
+For any fixed $(a_i,s_i)$, the original obedience inequality is the sum over
+$b_i$ of the just-established inequalities, weighted by $b_i(a_i)$ and
+the probability of $(b_i,s_i)$. It holds. The induced original-action
+distribution has the required marginal $\sigma$ and the same designer
+payoff. Each BCE therefore induces a payoff-equivalent BCE in the other
+mechanism, giving equality of the minima.
+\end{proof}
+
+This is the usual invariance under adding mixed strategies, with the
+conditioning on base signals made explicit. Orbit subnets need not contain
+all pure vertices, so this equality does not apply to them automatically.
+
+\subsection{Finite linear programs over graphs}
+
+Write
+\[
+ G_I^{\mathrm{fin}}=\sup\{\G(M):M\text{ is finite and participation secure}\}.
+\]
+For an integer budget $B\geq1$, enumerate action counts $1\leq n_i\leq B$,
+integers $1\leq C\leq B$, and all maps
+$\tau_i:\{1,\ldots,n_i\}\times S_i\to\{1,\ldots,n_i\}$.
+For each choice, optimize over outcome lotteries $m(\omega\mid b)$ and
+real floors $\ell(s,\theta)$:
+\begin{align}
+ \text{maximize}\quad&\sum_{s,\theta}\sigma(s,\theta)\ell(s,\theta),
+                    \label{eq:hierarchy}\\[-2pt]
+ \text{subject to}\quad
+ &m(\cdot\mid b)\in\D(\Omega) &&\text{for every }b,\nonumber\\
+ &\sum_\omega m(\omega\mid1,b_{\mi})u_i(\omega,\theta)\geq0
+                 &&\text{for every }i,b_{\mi},\theta,\nonumber\\
+ &\ell(s,\theta)\leq \bar w_m(b,\theta)
+   +C\sum_i\bigl[\bar u_{i,m}(\tau_i(b_i,s_i),b_{\mi},\theta)
+                        -\bar u_{i,m}(b,\theta)\bigr]
+                 &&\text{for every }b,s,\theta.\nonumber
+\end{align}
+Here the bars are the expected payoffs of the variable mechanism $m$;
+there is no reference mechanism in this LP. The graph and $C$ are fixed
+before optimization, so all constraints are linear. Let $H_B$ be the
+largest optimum among these finitely many LPs.
+
+\begin{corollary}[Exhaustive finite-graph hierarchy]\label{cor:hierarchy}
+Each LP in \eqref{eq:hierarchy} is feasible and has a finite attained
+optimum. The sequence satisfies
+\[
+ H_B\leq H_{B+1}\leq G_I^{\mathrm{fin}},\qquad
+ \lim_{B\to\infty}H_B=G_I^{\mathrm{fin}}.
+\]
+If all primitive probabilities and utilities are rational, each $H_B$ is
+the optimum of a finite collection of rational LPs.
+\end{corollary}
+\begin{proof}
+Take any participation-secure mechanism and play all its secure actions.
+The resulting lottery $\nu^0$ gives every agent nonnegative utility at
+every state. The constant mechanism that always chooses $\nu^0$ is
+therefore feasible for every enumerated graph. For fixed $m$, optimal
+floors equal the minima of the right sides of \eqref{eq:hierarchy}.
+After this substitution, the objective is continuous in $m$. The
+participation-secure outcome lotteries form a nonempty compact subset of
+a finite product of simplices. The maximum is thus finite and attained.
+
+Any graph's objective is a valid obedience lower bound on its mechanism's
+guarantee, by the first part of Theorem~\ref{thm:main}'s proof. Hence
+$H_B\leq G_I^{\mathrm{fin}}$. The enumerated classes are nested, giving
+monotonicity.
+
+For the reverse limiting inequality, fix a finite secure $M$ and
+$\varepsilon>0$. Choose optimal finite multipliers and an integer $C$
+satisfying \eqref{eq:flow}. Corollary~\ref{cor:grid} supplies a finite
+grid mechanism and maps with certificate at least $\G(M)-\varepsilon$.
+Relabel each secure vertex as action~1. For all sufficiently large $B$,
+its counts, maps and $C$ are enumerated, so $H_B\geq\G(M)-\varepsilon$.
+Taking the supremum over finite $M$ and letting $\varepsilon$ decrease
+proves convergence. Rationality follows directly from the LP coefficients.
+\end{proof}
+
+The hierarchy can be prohibitively large: even for fixed action counts,
+the number of successor graphs is $\prod_i n_i^{n_i|S_i|}$. Convergence
+does not give a known error as a function of $B$, a stopping certificate
+for a requested tolerance, or convergence of a different LP hierarchy.
+Bare existence of a convergent exhaustive LP hierarchy already follows by
+enumerating bounded nonnegative rational multiplier arrays in the finite
+dual program. For fixed multipliers, optimization over secure outcome
+lotteries and floors is linear; for a fixed reference mechanism, the dual
+value is continuous in the multiplier array, so rational arrays approximate
+an optimum. The point of Corollary~\ref{cor:hierarchy} is therefore the
+common-flow, one-successor representation, not a first general
+computability or enumeration result.
+
+\section{An exact posted-price example}\label{sec:example}
+
+A buyer has value $v\in\{0,2\}$ with equal probabilities and observes
+$v$. The seller posts price~1. The buyer's actions are reject and buy.
+Reject gives both parties zero; buy gives buyer utility $v-1$ and seller
+payoff~1. The base signal reveals $v$, so rejection is uniquely optimal
+at $v=0$ and purchase is uniquely optimal at $v=2$. The guarantee is $1/2$.
+
+Take the only nonzero off-diagonal multipliers to be
+\[
+ \alpha_0(\text{reject}\mid\text{buy})=1,\qquad
+ \alpha_2(\text{buy}\mid\text{reject})=1.
+\]
+The original virtual rows are $(0,2)$ at $v=0$ and $(1,1)$ at $v=2$,
+listed in reject/buy order. Their averaged minima are $1/2$, proving
+optimality of these multipliers without a numerical LP solve.
+
+Let $p$ be the probability of buying in a mixed action and choose $C=2$.
+The two stochastic kernels induce
+\begin{equation}\label{eq:examplekernels}
+ T_0(p)=p/2,\qquad T_2(p)=(1+p)/2.
+\end{equation}
+Every diagonal entry of the two kernels is positive. Nevertheless,
+starting at $p_0=0$ and applying $T_0,T_2,T_0,T_2,\ldots$ gives
+\[
+ p_{2r}=\frac23(1-4^{-r}),\qquad
+ p_{2r+1}=\frac13(1-4^{-r}).
+\]
+The two subsequences approach different limits. This is an illustration
+of failure of convergence along a signal word, not a claim that every
+form of truncation must fail. The choice of flow matters: $C=1$ is also
+admissible and gives $T_0(p)=0$, $T_2(p)=1$. Its orbit is just $\{0,1\}$
+and its exact two-action graph certificate attains $1/2$. The alternating
+word still oscillates, now between zero and one. Thus the $C=2$ construction
+below illustrates a particular rounding loss, not an inherent need for a
+large graph or a positive approximation loss in this environment.
+
+On the grid $F_m=\{0,1/m,\ldots,1\}$, round each successor's purchase
+probability down:
+\[
+ \tau_0(k/m)=\frac{\lfloor k/2\rfloor}{m},\qquad
+ \tau_2(k/m)=\frac{\lfloor(m+k)/2\rfloor}{m}.
+\]
+The induced mechanism makes the original purchase lottery with probability
+$p$ and otherwise rejects. Since $0$ and $1$ are available, its guarantee
+remains $1/2$. Its graph virtual rows, however, are
+\begin{align*}
+ \Lambda_0(k/m)&=\frac{3k-2\lfloor k/2\rfloor}{m},\\
+ \Lambda_2(k/m)&=\frac{2\lfloor(m+k)/2\rfloor-k}{m}.
+\end{align*}
+The first row is nonnegative and equals zero at $k=0$. The second minimum
+is $1-1/m$, because the grid contains both parities of $m+k$. Hence, for
+every integer $m\geq1$,
+\begin{equation}\label{eq:examplevalue}
+ L(M_{F_m},\tau,2)=\frac{m-1}{2m}.
+\end{equation}
+Here $R=1$ and the largest $\ell_1$ successor error is $1/m$, so
+Theorem~\ref{thm:main} gives the conservative lower bound $1/2-1/m$.
+The actual certificate loss is $1/(2m)$. Choosing better directed rounding
+can improve the certificate; the stated rounding rule is fixed to expose
+the approximation error transparently.
+
+\begin{table}[ht]
+\centering
+\caption{Exact denominator-4 successor graph. Its certificate is $3/8$;
+the mechanism's guarantee is $1/2$.}
+\label{tab:example}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$p$ & $\tau_0(p)$ & $\tau_2(p)$ & $\Lambda_0(p)$ & $\Lambda_2(p)$\\
+\midrule
+$0$   & $0$   & $1/2$ & $0$   & $1$\\
+$1/4$ & $0$   & $1/2$ & $3/4$ & $3/4$\\
+$1/2$ & $1/4$ & $3/4$ & $1$   & $1$\\
+$3/4$ & $1/4$ & $3/4$ & $7/4$ & $3/4$\\
+$1$   & $1/2$ & $1$   & $2$   & $1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The accompanying standard-library Python script uses rational arithmetic
+to reconstruct the kernels, virtual rows, table, rounding distances and
+selected grid values of \eqref{eq:examplevalue}. The displayed formula
+for every $m$ follows from the parity argument above, not from testing
+finitely many denominators. No data or equilibrium solver is needed.
+
+\section{Limits of the result}
+
+The approximation is at a fixed finite environment and base information
+structure. It concerns guarantees and explicit lower-bound certificates.
+It provides no potential-side construction, orientation bridge, or equality
+between the two optimization problems.
+
+The orbit-net version preserves finite-history mixture labels but changes
+the successor architecture. The grid version need not preserve even those
+labels. Neither is the original censoring of append-only signal histories.
+Calling the resulting graphs ``ordered mechanisms'' would conflate
+different feasible classes.
+
+The quantitative bound is conditional on a reference mechanism and its
+dual flow. The exhaustive LP hierarchy is an existence result with finite
+stages, not a practical procedure justified by runtime or benchmark
+evidence. No empirical claim or new numerical bound for the correlated-value
+wedge is made. The posted-price example establishes no economic advantage
+over the original two-action mechanism. An application or structural use of
+the restricted certificate form would be needed to establish a substantive
+standalone contribution beyond this technical observation.
+
+\paragraph{AI use.} Prepared with AI assistance (Anthropic Claude: Claude Fable 5.1, Claude Opus
+5.5; OpenAI Codex: gpt-6-astra) under the author's direction; the proofs were checked by AI models only and the note has
+not been independently refereed.
+
+\begin{thebibliography}{9}
+\bibitem{BD2025}
+Benjamin Brooks and Songzi Du (2025).
+\emph{Dual Reductions and the First-Order Approach for Informationally
+Robust Mechanism Design}. Working paper, December 9, 2025.
+\url{https://benjaminbrooks.net/downloads/brooksdu_dual.pdf}.
+
+\bibitem{BD2026}
+Benjamin Brooks and Songzi Du (2026).
+\emph{Participation Security and Elementary Mechanisms}.
+Working paper, June 3, 2026.
+\url{https://benjaminbrooks.net/downloads/brooksdu_participation.pdf}.
+
+\bibitem{Myerson2026}
+Roger B. Myerson (2026).
+\emph{Dual Reduction of Bayesian Games}.
+Working paper, September 2026.
+\url{https://home.uchicago.edu/~rmyerson/research/eldual2026bayes.pdf}.
+\end{thebibliography}
+\end{document}

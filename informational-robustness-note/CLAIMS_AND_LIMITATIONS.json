@@ -1,0 +1,78 @@
+{
+  "date": "2026-10-21",
+  "status": "FROZEN INTERNAL TECHNICAL NOTE; CONTRIBUTION UNRESOLVED",
+  "environment": [
+    "Finite agents, states, outcomes, actions, base signals",
+    "Fixed base information I=(S,sigma)",
+    "At least one finite participation-secure mechanism",
+    "Zero-marginal own signals deleted without changing the BCE program value"
+  ],
+  "claims": [
+    {
+      "id": "finite_graph",
+      "location": "Theorem 1",
+      "claim": "G_I(M_F) >= L >= V(alpha,M) - C/2 sum_i R_i eta_i",
+      "evidence": "Written finite-LP/row-identity proof; prior native audit supports underlying argument",
+      "limit": "Optimal alpha required only to identify V with G_I(M); common C dominates all signal-conditioned rows"
+    },
+    {
+      "id": "grid",
+      "location": "Corollary 2",
+      "claim": "Full denominator-m_i grid has binomial action count and certificate loss <= C sum_i R_i(d_i-1)/m_i",
+      "evidence": "Explicit floor/residual construction and theorem",
+      "limit": "Relative to fixed M and dual flow; no uniform near-optimal reference-mechanism bound"
+    },
+    {
+      "id": "mixed_extension",
+      "location": "Lemma 3",
+      "claim": "If all original pure actions remain, full BCE guarantee is exactly unchanged",
+      "evidence": "Signal-conditioned lift and independent-action pushforward proof",
+      "limit": "Does not apply automatically to orbit subnets; presented as standard mixed-extension invariance"
+    },
+    {
+      "id": "hierarchy",
+      "location": "Corollary 4",
+      "claim": "Finite graph-LP maxima H_B are monotone and tend to supremum finite secure guarantee",
+      "evidence": "Compact feasibility/attainment and grid approximation",
+      "limit": "No rate, efficient algorithm, tolerance stopping rule, original-history result or global guarantee-potential result; a general exhaustive rational-multiplier hierarchy already follows from finite duality"
+    },
+    {
+      "id": "example",
+      "location": "Section 5",
+      "claim": "Posted-price certificate (m-1)/(2m), full guarantee 1/2, and alternating-signal nonconvergence",
+      "evidence": "Exact algebra plus Fraction checker for m=1..32,t=0..41",
+      "limit": "Chosen C=2 and floor rounding illustrate a loss; admissible C=1 gives an exact two-action graph. No economic superiority or inherent large-graph necessity is claimed."
+    }
+  ],
+  "not_claimed": [
+    "Convergence of original censored or append-only history LPs",
+    "G*=P*",
+    "New correlated-value wedge numerical bound",
+    "Efficient graph enumeration",
+    "Global novelty",
+    "External review"
+  ],
+  "priority": "Bounded closest-source comparison completed, including Brooks-Du December2025 and Myerson September2026. The restricted common-flow/one-successor error bound is not directly stated in inspected Myerson theorems, but a sufficient standalone economic contribution and global novelty remain unestablished.",
+  "sources": [
+    {
+      "url": "https://benjaminbrooks.net/downloads/brooksdu_dual.pdf",
+      "version": "December 9, 2025",
+      "last_checked_in_inherited_receipt": "2026-10-20",
+      "scope": "Model pp6-7; Section7.2.1/Theorem5 pp34-35; footnote27 pp40-41; Appendix pp45-46",
+      "local_pdf_sha256": "2cb5b4a0fc65d793a19ef34479663d2277bfcac08e99ee4059490dff3993681d",
+      "note": "Hash binds retained local PDF, not an asserted byte match to live URL"
+    },
+    {
+      "url": "https://benjaminbrooks.net/downloads/brooksdu_participation.pdf",
+      "version": "June 3, 2026",
+      "scope": "Participation security/elementary-mechanism context; separate structural question"
+    },
+    {
+      "url": "https://home.uchicago.edu/~rmyerson/research/eldual2026bayes.pdf",
+      "version": "September 2026; 37 pages",
+      "local_pdf_sha256": "aed94dc30961f521d2e156cff1ce169f3647ad28686a1d73b0f3275e9ef04152",
+      "scope": "Sections2-3; Theorems1-3. Fixed-game IC coordination and zero-valued incentive-feasibility dual differ from arbitrary designer guarantee; shared mixed-deviation machinery acknowledged.",
+      "independent_check": "Root/source reviewer compared full source; authoring agent directly re-read pp6-8 and21-24 before incorporating the narrow comparison."
+    }
+  ]
+}
