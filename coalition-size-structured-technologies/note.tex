@@ -1,0 +1,661 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,array,longtable,enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Coalition size and structured technologies: a results note},pdfauthor={Maxwell Flanagan}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\DP}{\mathrm{DP}}
+\newcommand{\WP}{\mathrm{WP}}
+\newcommand{\st}[1]{\textsf{[#1]}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\title{Coalition size and structured technologies\\in destruction- and withholding-proof production\\[4pt]
+\large A results note}
+\author{Maxwell Flanagan}
+\date{26 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note collects proved results on subsidised payment rules for production games
+that resist under-reporting of resources by coalitions. They are companions to the
+paper \emph{The cost of destruction-proofness and withholding-proofness in production
+games} (the ``flagship'', \cite{Flagship}), which settles the case in which every
+coalition is protected and the technology is arbitrary. Nothing here is in that paper.
+The results concern (i) the size $s$ of the protected coalitions when production
+activities use at most $r$ resources, (ii) structured technologies: resource graphs,
+one common capacity feeding many private branches, one common resource with a private
+diminishing-returns block, and norm reserve cones, (iii) partial recovery of withheld
+resources and marginal floors, and (iv) budgets measured against the gain from
+cooperation rather than total output. Each statement is labelled \st{PROVED} (a
+conventional proof exists in the archive and is sketched or cited here) or
+\st{CHECKED} (a finite exact computation, re-run for this note). One finite
+certificate, $K_3(1)\ge 11/10$, is also verified in Lean~4 (modulo the standard
+symmetrisation lemma, which is proved on paper). The note is a record of results, not
+a paper: proofs are sketched and point to archived proof texts.
+
+\smallskip\noindent\emph{Prepared with AI assistance (Anthropic Claude: Claude Fable 5.1, Claude Opus 5.5; OpenAI Codex: gpt-6-astra) under the
+author's direction; not independently refereed.} All reviews referred to below
+were model reviews (Codex and Claude sessions, models as above), not human specialist review.
+\end{abstract}
+
+\tableofcontents
+
+\section{Summary}
+
+Throughout, $c\simeq0.5430633898$ is the unique root in $(1/2,1)$ of
+$c(2-e^{-1/c})=1$. ``Sharp'' means matching upper and lower bounds on the
+worst-case factor over the stated class, with the number of owners allowed to grow.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.8cm}@{}}
+\toprule
+\# & Result & Status & Archived source\\
+\midrule\endhead
+\multicolumn{4}{@{}l}{\emph{Coalition size $s$, activity arity $r$ (Section~\ref{sec:size})}}\\
+\ref{thm:sparse} & $K_r^{\WP}(s)\le r s^{r-1}$ for packing technologies of arity $\le r$ & PROVED & P9 \S4\\
+\ref{thm:arity3} & $K_3^{\DP}(s)\ge\sqrt{s/6}$; ladder $B_s$, $B_6=493/243$, $B_s\sim\frac{\sqrt{2\pi}}{3\sqrt e}\sqrt s$ & PROVED, CHECKED & P9 \S5\\
+\ref{thm:fixedarity} & $K_r^{\DP}(s)\ge\frac{r-1}{r}\bigl(\frac{s}{2(r-1)}\bigr)^{(r-2)/(r-1)}$ & PROVED, CHECKED & P9 App.~A\\
+\ref{prop:fano} & $K_3^{\DP}(1)\ge 11/10$ (Fano institution); $K_3^{\DP}(2)\ge13/9$ & CHECKED (Lean for $11/10$) & 18 Nov gate\\
+\multicolumn{4}{@{}l}{\emph{Resource graphs, arity two (Section~\ref{sec:graphs})}}\\
+\ref{thm:graph32} & every-coalition DP factor exactly $3/2$ on every weighted fractional resource graph & PROVED & root 01, 03, 06, 08\\
+\ref{thm:graph2} & every-coalition WP plus full marginal floors: factor exactly $2$; floor-free WP in $[1+c,2]$ & PROVED & root 08\\
+\ref{thm:multipartite} & complete multipartite components: WP factor exactly $1+c$ & PROVED & root 50\\
+\ref{thm:p4} & four-vertex path, blow-ups, unions: WP rule with factor $1+1/\sqrt2$ & PROVED, CHECKED & P9 \S6\\
+\ref{prop:p6} & the leaf-layer recursion fails on the six-vertex path & PROVED, CHECKED & P9 \S6\\
+\multicolumn{4}{@{}l}{\emph{Common capacity, arity three (Section~\ref{sec:commoncap})}}\\
+\ref{thm:cc} & $\min(P,\sum_j\min(a_j,b_j))$: every-coalition DP factor $\Theta(M^{1/4})$ & PROVED, CHECKED & root 21\\
+\ref{thm:cck} & $\min(P,\sum_j\min_\ell x_{j\ell})$: $\Theta_k(M^{(k-1)/(2k)})$ for DP and for WP & PROVED, CHECKED & root 22\\
+\multicolumn{4}{@{}l}{\emph{Other structures and contracts}}\\
+\ref{thm:onecommon} & one common resource + private DR block: DP factor exactly $3/2$ & PROVED, CHECKED & root 58\\
+\ref{thm:partial} & partial recovery $\beta$, floor $\theta$: $K_d(\beta,\theta)=1+(d-1)\max\{\mu(\beta),\theta\}$ & PROVED & root 14, 17\\
+\ref{thm:reserve} & $F(t,x)=t-\|x\|$, $L_1$-embeddable norm: DP $3/2$, WP $1+c$, sharp, dimension-free & PROVED, CHECKED & root 42\\
+\ref{thm:gain3}, \ref{thm:gainpair}, \ref{thm:gainsampling} & gain-only budgets: $5/4$ (three owners), linear order under pair WP, $\sqrt{8D/\pi}$ sampling coefficient & PROVED, CHECKED & root 27, 30, 32, 40\\
+\ref{app:methods} & six method obstructions (not lower bounds for all rules) & PROVED, CHECKED & Oct 20--25 gates\\
+\bottomrule
+\end{longtable}
+
+\paragraph{Labels.} \st{PROVED}: a complete conventional proof is in the archived
+source named in the table and Appendix~\ref{app:sources}; it was read and rederived by
+at least one model reviewer; it has not been refereed or read by a human specialist.
+\st{CHECKED}: a finite exact (rational-arithmetic) computation that was re-run for this
+note (Appendix~\ref{app:checks}). A check corroborates finite instances of a theorem;
+it never replaces the proof of a statement quantified over all profiles.
+
+\paragraph{What the flagship already contains, and therefore is not repeated.}
+The exact every-coalition factors $D_d^{\DP}=(d+1)/2$ and $D_d^{\WP}=1+c(d-1)$
+\cite[Thm.~3.1]{Flagship}, including the face-average rules and the Leontief lower
+bounds; single-owner bounds in the number of linear forms, owners and resources
+\cite[\S4]{Flagship}; the grand-marginal rule \cite[Prop.~4.5]{Flagship}; the
+monotone-envelope proposition \cite[Prop.~5.1]{Flagship}. Its open-questions section
+states that it treats neither partial recovery nor protection of coalitions of size
+$1<s<\infty$; its change log records that the $(r,s)$, graph and common-capacity
+results were cut. Where a result below uses a flagship result (for example the $d=2$
+lower bound $3/2$ as the sharpness half of Theorem~\ref{thm:graph32}) this is said.
+
+\paragraph{Direct antecedent: Cs\'oka and Pint\'er.} The basic conflict between core
+allocation and monotonicity that this note quantifies is not new. Cs\'oka and
+Pint\'er \cite{CsokaPinter2016} (B.E.\ J.\ Theor.\ Econ.\ 16 (2016) 143--158; working
+paper MPRA 26515, 2010) show that on risk-allocation games no rule satisfies Core
+Compatibility, Equal Treatment and Strong Monotonicity. Their Example~3.8 (Table~3 of
+the 2016 version) reads as a five-owner Leontief instance (a minimum of 19
+coordinates) in which the efficient core forces one owner's payment to fall when that
+owner restores a resource. This reading is taken from an archived campaign note whose
+exact replication was re-run; the 2016 text itself was not re-read for this note. It
+gives only $\kappa\ge 36/35$ at arity 19 and affects no bound below, but it is a direct
+antecedent of the conflict. We claim no new axiom; the contribution is the quantitative
+factors.
+
+\section{Model and notation}\label{sec:model}
+
+We use the flagship's model \cite[\S2]{Flagship}. An institution has a finite set $N$
+of owners ($n=|N|$), $d$ resource types, a technology $F\colon\R_+^d\to\R_+$ that is
+finite, coordinatewise nondecreasing, concave and positively homogeneous of degree one,
+and a report domain $\prod_i\{b_i:0\le b_i\le\bar b_i\}$. Owners, technology and domain
+are fixed in every comparison. Write $b_S=\sum_{i\in S}b_i$, $C=b_N$. A \emph{rule} is
+any map $y$ from profiles to $\R_+^N$. It \emph{covers} if $y_S(b)\ge F(b_S)$ for
+\emph{every} coalition $S$ and profile $b$, and has \emph{factor} $\kappa$ if
+$y_N(b)\le\kappa F(C)$. For $s\in\{1,2,\dots\}\cup\{\infty\}$, a coalition $S$ with
+$|S|\le s$ and withdrawals $0\le\delta_i\le b_i$ ($i\in S$, members with $\delta_i=0$
+allowed), the rule is
+\begin{align*}
+ \text{$s$-destruction-proof (DP):}\quad& y_S(b)\ge y_S(b-\delta),\\
+ \text{$s$-withholding-proof (WP):}\quad& y_S(b)\ge y_S(b-\delta)+F(\delta_S),\\
+ \text{$s$-$\beta$-withholding-proof ($0\le\beta\le1$):}\quad& y_S(b)\ge y_S(b-\delta)+\beta F(\delta_S).
+\end{align*}
+WP implies DP; $\beta=0$ is DP and $\beta=1$ is WP. Coverage is always required for all
+coalitions, whatever $s$ is. In the archived sources DP is called TCWM
+(\emph{transferable coalition withholding monotonicity}) and WP is called \emph{full
+OUT} (full outside-production protection). A \emph{marginal floor} with parameter
+$\theta\in[0,1]$ requires $y_i(b)\ge\theta[F(C)-F(C-b_i)]$ for every owner.
+
+\paragraph{Packing technologies and arity.} A packing technology is
+$F(c)=\max\{\pi\cdot x:Ax\le c,\ x\ge0\}$ with $A,\pi\ge0$; its \emph{activity arity} is
+the largest number of resources a positive-profit activity uses. For $X\in\{\DP,\WP\}$
+let $\kappa^X_s(I)$ be the infimum of factors of nonnegative covering $s$-$X$-proof
+rules for institution $I$, and
+\[
+ K_r^X(s)=\sup\{\kappa^X_s(I): I \text{ a finite packing institution of arity}\le r\},
+\]
+the supremum over all finite owner and resource counts and all endowment boxes. Since
+WP implies DP, $K_r^{\DP}(s)\le K_r^{\WP}(s)$. (P9 writes $K_r(s)$ and
+$K_r^{\mathrm{OUT}}(s)$.)
+
+\paragraph{Gain-only budgets.} With $f_i=F(b_i)$, $S_0=\sum_if_i$ and $G=F(C)-S_0\ge0$, a
+\emph{gain-only} budget with coefficient $K$ is $y_N(b)\le S_0+K G$. A total factor
+$\kappa$ does not imply any finite gain coefficient.
+
+\paragraph{Symmetrisation.} Every lower bound below is for arbitrary rules: no
+continuity, anonymity, linearity or price form is assumed. The lower-bound proofs average
+a candidate rule over a finite group of simultaneous relabelings of owners and resources
+that preserve the technology and the domain; all constraints are linear in payments,
+so the average is admissible with the same factor and is equivariant (P9, Lemma~5.2).
+This is a proof device; no owner is added, split or removed in any comparison.
+
+\section{Coalition size at bounded arity}\label{sec:size}
+
+\begin{theorem}[Sparse upper bound {\st{PROVED}}]\label{thm:sparse}
+For every finite packing institution of arity at most $r\ge1$ and every $s\ge1$ there is
+a nonnegative rule that covers every coalition, is $s$-withholding-proof, and has factor
+$r s^{r-1}$. Hence $K_r^{\DP}(s)\le K_r^{\WP}(s)\le r s^{r-1}$, independently of the
+numbers of owners and resources. With $p=1/s$ one such rule is
+\[
+ y_i(b)=p^{1-r}\,\E_{R}\bigl[F(b_i+b_R)-F(b_R)\bigr],
+\]
+where $R\subseteq N\setminus\{i\}$ contains each other owner independently with
+probability $p$ (a binomial semivalue).
+\end{theorem}
+\begin{proof}[Proof sketch]
+Fix a profile, $v(T)=F(b_T)$ and $U_i(R)=v(R)-v(R\setminus i)$. (a) Optimal duals give
+$\sum_{i\in T}U_i(R)\ge v(T)$ for $T\subseteq R$. (b) Assigning each row used by an
+optimal plan of $S$ to a supplier with probability proportional to holdings splits
+$v(S)$ into nonnegative pieces, each supported on at most $r$ owners; this gives
+$\sum_{i\in R}U_i(R)\le r\,v(R)$ and the thinning bound $\E v(S\cap R_p)\ge p^r v(S)$.
+Conditioning on $i\in R_p$ turns these into coverage of \emph{every} $S$ and the budget
+$y_N\le rF(C)$ (concavity). For WP, expand $\sum_{i\in C}m_i=\sum_Ac_C(A)F(b_A)$ with
+$c_C(A)=p^{|A|-1}(1-p)^{n-|A|-1}(|A\cap C|-p|C|)$; for $|C|\le s=1/p$ every
+coefficient of a value affected by $C$'s report is nonnegative, so superadditivity gives
+a loss of at least the same expression at the withheld profile $\delta$, which coverage
+at $\delta$ bounds below by $F(\delta_C)$. Full proof: P9 Theorem~4.1 and Lemma~4.2.
+\end{proof}
+
+At $s=1$ the rule is the grand-marginal rule of \cite[Prop.~4.5]{Flagship}; the new
+content there is the bound $r$ in terms of arity rather than $\min\{d,n,K\}$. For
+$r=2$ Theorem~\ref{thm:graph32} below gives the much better $3/2$ for every $s$ under
+DP.
+
+\begin{theorem}[Arity-three lower bound {\st{PROVED}}; finite values \st{CHECKED}]\label{thm:arity3}
+For every $s\ge1$, $\sqrt{s/6}\le K_3^{\DP}(s)$. More precisely, for every $M\ge1$ there
+is a unit-profit packing technology of arity three on $d=2^{M+1}-1$ resources with
+$n=2M+1$ fully eligible owners (each with report box $[0,1]^d$) for which every
+nonnegative covering rule that is $(2M-1)$-destruction-proof has factor at least
+\[
+ \max\Bigl\{\tfrac23Q_M,\ 1+\tfrac{2(M-1)}{3M}Q_M\Bigr\},\qquad
+ Q_M=\prod_{m=2}^M\frac{2m}{2m-1}=\frac{4^M}{2\binom{2M}{M}}\ \ge\tfrac12\sqrt{3M+1}.
+\]
+Optimising the ladder for fixed $s$: with $h=\lceil s/2\rceil$, $K_3^{\DP}(s)\ge B_s=
+1+\frac{2(s-1)Q_h}{3h}\bigl(\frac{s-1}{s}\bigr)^{s-h}$ ($B_1=1$), and
+$B_s/\sqrt s\to\sqrt{2\pi}/(3\sqrt e)\approx0.507$. Exact values: $B_2=4/3$,
+$B_3=43/27$, $B_4=7/4$, $B_5=2149/1125$, $B_6=493/243$ (13 owners, 127 rows), $B_{12}=2873809/1102248$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Resources are the nonzero vectors of $V=\mathbb F_2^{M+1}$ (basis $v,e_1,\dots,e_M$);
+activities are the triples $\{a,b,a+b\}$. Owners $p,h_1,\ell_1,\dots,h_M,\ell_M$. At
+profile $C_m$, $p$ reports $v$, every $h_j$ reports $e_j$ (also for $j>m$), and
+$\ell_j$ reports $v+e_j$ for $j\le m$ and nothing otherwise. Only the $m$ branches
+$\{v,e_j,v+e_j\}$, $j\le m$, are supported, so $F(C_m)=1$. Average over
+$\mathrm{GL}(V)\times\mathfrak S_N$. At $C_1$ the three productive owners get a common
+payment $a$ with $3a\ge1$ (coverage, not an incentive constraint). At $C_m$ the $2m$
+active private owners get a common payment $q_m$; let $T_m=2mq_m$. The move
+$C_{m-1}\to C_m$ restores only $\ell_m$; protecting $\ell_m$ together with the $2m-2$
+old active private owners (passive members) gives $(2m-1)q_m\ge 2(m-1)q_{m-1}$, i.e.\
+$T_m\ge\frac{2m}{2m-1}T_{m-1}$, using only nonnegativity of $\ell_m$'s old payment. So
+$\kappa\ge T_M\ge\frac23Q_M$; terminal branch coverage $z+2q_M\ge1$ for the root owner
+gives the second bound. For coalition size $s$, protect only $\min\{s-1,2m-2\}$ old
+owners; the product is maximised at length $M=s$ or $s+1$, giving $B_s$. The multipliers
+form a nonnegative rational certificate. Full proof: P9 Theorem~5.1 and Corollary~5.4.
+\end{proof}
+
+\begin{theorem}[Fixed arity {\st{PROVED}}; finite values \st{CHECKED}]\label{thm:fixedarity}
+Let $r\ge3$, $k=r-1$. For every $s\ge1$,
+\[
+ K_r^{\DP}(s)\ \ge\ \frac{k}{k+1}\Bigl(\frac{s}{2k}\Bigr)^{(k-1)/k},\qquad\text{so}\quad
+ K_r^{\DP}(s)=\Omega_r\bigl(s^{(r-2)/(r-1)}\bigr).
+\]
+The optimised certificate is $B_{k,s}=1+\frac{k(s-1)}{(k+1)h}Q_{k,h}\rho^{s-h}$ with
+$h=\lceil s/k\rceil$, $\rho=(s-1)/s$, $Q_{k,h}=\Gamma(h+1)\Gamma(1+\frac1k)/\Gamma(h+\frac1k)$,
+and $B_{k,s}-1\sim\frac{k}{k+1}\Gamma(1+\frac1k)k^{1/k}e^{-(k-1)/k}s^{(k-1)/k}$. The
+witness has $1+ks$ fully eligible owners and $2^{1+(k-1)s}-1$ rows; a realisation with one
+pure owner per row gives the same bounds.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Replace binary triples by binary circuits of size $k+1$ in $\mathbb F_2^{1+(k-1)M}$; the
+branch $j$ is $\{v,e_{j,1},\dots,e_{j,k-1},w_j\}$ with $w_j=v+\sum_\ell e_{j,\ell}$. A
+zero-sum subset of the displayed rows has size $kt+(t\bmod 2)$ for $t$ active branches,
+so only single branches are supported. The ladder recurrence is
+$(a_m+1)q_m\ge a_mq_{m-1}$, $a_m=\min\{s-1,k(m-1)\}$, seed $(k+1)q_1\ge1$, terminal
+$z+kq_M\ge1$. Full proof: P9 Appendix~A (Theorem~A.3, Corollaries~A.4--A.6).
+\end{proof}
+
+\begin{proposition}[Small-$s$ certificates on the Fano institution {\st{CHECKED}}]\label{prop:fano}
+Let $I_7$ be the $M=2$ instance of Theorem~\ref{thm:arity3}: the seven nonzero vectors of
+$\mathbb F_2^3$ as resources, the seven Fano lines as unit-profit activities, five fully
+eligible owners with boxes $[0,1]^7$. Then every nonnegative covering rule on $I_7$ that is
+destruction-proof for single owners has factor at least $11/10$. Hence
+$K_3^{\DP}(1)\ge11/10$ (the ladder gives only $B_1=1$), and since WP implies DP also
+$K_3^{\WP}(1)\ge 11/10$. On the same institution $\kappa_2^{\DP}(I_7)\ge13/9$, so
+$K_3^{\DP}(2)\ge13/9>B_2=4/3$.
+\end{proposition}
+\begin{proof}[Certificate]
+Restrict an equivariant rule (symmetrisation over $\mathrm{GL}(3,2)\times\mathfrak S_5$)
+to profiles in which every owner reports $0$, one unit row, or two unit rows. The
+13-row certificate uses three budget rows (profiles with $F=2$), eight coverage rows
+(coalitions of 2, 3 or 4 owners with $F\in\{1,2\}$) and two single-owner DP comparisons;
+the weights are multiples of $1/10$, and the weighted sum is
+$\kappa\ge 11/10+\sum(\text{nonpositive coefficients})\times(\text{payments})$.
+The rows, their concrete profiles, the explicit packings and fractional covers that
+certify every production value, and the cancellation were re-derived independently
+(\nolinkurl{checks/fano/independent_fano_check.py}) and then verified in Lean 4
+(\texttt{lean/FanoK3.lean}, theorem \texttt{FanoK3.kappa\_ge}; axioms
+\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The Lean theorem
+assumes an equivariant rule; the reduction from an arbitrary rule is the symmetrisation
+lemma (P9 Lemma~5.2), which is proved on paper, not in Lean. The value $13/9$ at $s=2$ is
+an exact rational dual certificate of the finite LP (checked in exact arithmetic by the
+gate script); it is not in Lean.
+\end{proof}
+
+\noindent Finite-profile LP values on $I_7$ (lower bounds on $\kappa_s(I_7)$; ``exact''
+means the rational primal and dual agree on the finite profile class):
+
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$s$ & class 1 & class 2 & ladder $B_s$ & new bound?\\
+\midrule
+1 & $1$ (exact) & $11/10$ (exact) & $1$ & yes\\
+2 & $4/3$ (exact) & $13/9$ (cert.\ lower) & $4/3$ & yes\\
+3 & $13/9$ (exact) & $163253/104806\approx1.5577$ (cert.\ lower) & $43/27\approx1.5926$ & no\\
+4 & $13/9$ (exact) & $5/3$ (cert.\ lower) & $7/4$ & no\\
+5 & $13/9$ (exact) & $5/3$ (cert.\ lower) & $2149/1125\approx1.910$ & no\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Class 1: every owner reports $0$ or one unit row; class 2: up to two unit rows.
+The last column says whether the class-2 value exceeds the best previously known lower
+bound $B_s$ on $K_3^{\DP}(s)$. The WP values equal the DP values at every entry. Class 2 has 1,874
+profile orbits and 7,382 orbit variables. This fills the \texttt{RESULTS\_CLASS2}
+placeholder left in the 18 November gate report, from that gate's own output file; for
+this note we re-ran class~2 at $s=1$ (DP and WP) and $s=2$ (DP), and class~1 at $s\le3$, and
+obtained the same values. The class-2 entries for $s\ge3$ are taken from the archived output. The
+reading is narrow: the ladder is optimal on its own single-row profile class but not on
+its institution. Two small-$s$ values say nothing about the exponent; the window for
+$K_3^{\DP}(s)$ remains $[\sqrt{s/6},\,3s^2]$.
+
+\section{Resource graphs (arity two)}\label{sec:graphs}
+
+A weighted resource graph $G=(V,E)$ with public edge profits $w_e\ge0$ has
+$F_w(c)=\max\{\sum_ew_ex_e:x\ge0,\ \sum_{e\ni v}x_e\le c_v\}$ (fractional capacitated
+matching). Owners may hold arbitrary mixed bundles.
+
+\begin{theorem}[Graph destruction-proofness, factor $3/2$ {\st{PROVED}}]\label{thm:graph32}
+For every finite weighted resource graph there is a nonnegative rule that covers every
+coalition, is destruction-proof for every coalition ($s=\infty$), and has factor $3/2$,
+for any numbers of owners and resources. The factor is sharp: by
+\cite[Prop.~3.3]{Flagship} with $d=2$ (one edge, $F=\min(A,B)$) no smaller factor works
+for all institutions.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Unit profits first. With $h(t)=t^2$ on $[0,\frac12]$ and $h(t)=t-\frac14$ on
+$[\frac12,1]$, let $p(c)$ minimise $\sum_vc_vh(p_v)$ over fractional vertex covers
+$0\le p\le1$, $p_u+p_v\ge1$; pay $y_i=\sum_vb_{iv}p_v(c)$. The minimiser is unique on
+positive capacities. Tight-edge components are either low/high bipartite with prices
+$t=B/(2A)$ and $1-t$ ($A$, $B$ the low and high capacity totals, $A>B$) or all at
+$\frac12$. Coverage is weak duality. KKT multipliers form a maximum fractional matching,
+and the component payment $tA+(1-t)B=(\frac32-t)B\le\frac32B$ gives the budget. For a
+coalition holding $a\le A$ low and $b\le B$ high capacity, the derivative of its payment
+is $t(1-a/A+b/A)\ge0$ for a low restoration and $\ge1-2t\ge0$ for a high one; finitely
+many pattern changes and a boundary regularisation complete DP for every coalition.
+Integer profits: the antidiagonal unfolding of \cite{KLST2001} (copies $(v,a)$,
+$a<W$, edges $(u,a)(v,b)$ with $a+b=w_{uv}-1$) satisfies $F_w(c)=F_H(Bc)$ for every
+real $c$, with each owner holding all copies of its own resources, so all inequalities
+transfer; rational profits by scaling; real profits by a common compactness limit of the
+price fields. Archived proofs: \nolinkurl{HUBER_PRICE_THREE_HALVES_v2},
+\nolinkurl{UNIVERSAL_WEIGHTED_THREE_HALVES_v2}; lower bound
+\nolinkurl{COALITION_THREE_HALVES_CANDIDATE} (which is the flagship's $d=2$ bound).
+\end{proof}
+
+\begin{theorem}[Graph withholding-proofness with marginal floors {\st{PROVED}}]\label{thm:graph2}
+With $p$ as above and $q_v=\min(2p_v,1)$, the rule $y_i=\sum_vb_{iv}q_v(c)$ has total
+exactly $2F$, covers every coalition, is withholding-proof for every coalition, and pays
+every owner at least its full deletion marginal $F(C)-F(C-b_i)$. This extends to all
+weighted graphs. For the combined contract (WP plus full marginal floors) the factor $2$
+is sharp, already on one edge with $m$ owners of one resource and one of the other
+(lower bound $2-1/m$). Without floors, the worst-case WP factor on graphs lies in
+$[1+c,\,2]$; the lower end is \cite[Thm.~3.1]{Flagship} at $d=2$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+On a low/high component $q_{\rm low}=B/A$, $q_{\rm high}=1$; a coalition's payment
+derivative along a restoration with low/high parts $l,h$ is
+$(B/A)(1-a/A)l+(1+a/A)h\ge h$; on half-price components it is the restored amount. The
+rounded cover ($0$ low, $1$ high, $\frac12$ half) is a fractional vertex cover, so the
+derivative is at least $F(d)$ by weak duality \emph{applied to the withheld bundle},
+which handles edges between components. The floor uses the residual plan
+$\lambda_{uv}[1-\max(t_u,t_v)]$. Archived proof: \nolinkurl{GRAPH_OUTSIDE_TWO_CANDIDATE}.
+\end{proof}
+
+\begin{theorem}[Complete multipartite components {\st{PROVED}}]\label{thm:multipartite}
+If every connected component of a unit-profit graph is complete multipartite, the sharp
+every-coalition WP factor is $1+c$, uniformly in the numbers of owners and resources.
+Conversely, $F_G$ has an exact decomposition $\sum_lw_l\min(a_l\cdot c,b_l\cdot c)$ with
+$w_l>0$ and nonnegative public $a_l,b_l$ if and only if every component is complete
+multipartite.
+\end{theorem}
+\begin{proof}[Proof sketch]
+For a complete multipartite component with part totals $C_j$, $C=\sum_jC_j$,
+$F=\min\{C/2,C-\max_jC_j\}=\frac12\sum_j\min(C_j,C-C_j)$. Apply the two-resource WP rule
+(factor $1+c$, \cite[Prop.~3.4]{Flagship} at $d=2$) to each term with weight
+$\frac12$; coalition values, withheld values and budgets add. The converse uses a
+positive-hinge lemma excluding $P_4$ and the paw as induced subgraphs. Archived:
+\nolinkurl{GRAPH_BINARY_MINIMUM_DECOMPOSITION}, root adjudication 50.
+\end{proof}
+
+\begin{theorem}[Four-vertex path {\st{PROVED}}; exact replay \st{CHECKED}]\label{thm:p4}
+For the unit-profit path $B-A-D-C$, $F=\min\{A+C,B+D,A+D\}$, there is an explicit
+nonnegative rule that covers every coalition, is withholding-proof for every coalition at
+every real profile (arbitrary mixed owners), and has factor $1+1/\sqrt2$. The same holds
+for complete blow-ups of the path (each vertex replaced by an independent group, all edges
+between adjacent groups), finite disjoint unions, and added isolated resources. The rule
+attains the ratio $1+1/\sqrt2$ at $(A,B,C,D)=(4,1,1,1)$; this is not a lower bound for
+other rules, and optimality on $P_4$ is open.
+\end{theorem}
+\begin{proof}[Proof sketch]
+With $\alpha=1/\sqrt2$, $\beta=\frac12$, form the bipartite double cover with left
+capacities $c_v$ and right capacities $\alpha c_v$; its two components have values
+$V=\min\{A+C,\alpha(B+D),A+\alpha D\}$ and $V'$ (reflected). Among all maximum-flow left
+uses select $w_C=\mathrm{clamp}(\beta C;\max\{0,V-A\},\min\{C,\alpha D,V\})$,
+$w_A=V-w_C$ and the reflection, and pay $y_i=\sum_vb_{iv}w_v/c_v$. Collapsing the cover
+gives total $V+V'\le(1+\alpha)F$. On each smooth cell the restoration coefficients
+$g_v=p_v+\sum_ja_j\partial_vp_j$ satisfy $g\ge0$ and $g_u+g_v\ge1$ on every edge (case
+analysis over five cones), which gives WP after integration with a generic positive
+perturbation; blow-ups aggregate exactly. Full proof: P9 Theorem~6.1.
+\end{proof}
+
+\begin{proposition}[Failure of fixed leaf reserves {\st{PROVED}}; \st{CHECKED}]\label{prop:p6}
+For every $0<\alpha<1$, $0\le\beta<1$, the leaf-layer generalisation of this selector
+fails withholding-proofness on the six-vertex path, already for one mixed owner. This
+excludes one recursive construction, not tree mechanisms in general. (P9
+Proposition~6.4.)
+\end{proposition}
+
+\section{Common capacity: tree incidence does not give constants}\label{sec:commoncap}
+
+Arity two gives a constant factor (Theorem~\ref{thm:graph32}). At arity three even a
+technology whose resource--activity incidence graph is a tree does not.
+
+\begin{theorem}[Quarter power {\st{PROVED}}; \st{CHECKED}]\label{thm:cc}
+For $F(P,a,b)=\min\bigl(P,\sum_{j=1}^M\min(a_j,b_j)\bigr)$:
+\begin{enumerate}[nosep]
+\item With $R$ pure owners of $P$ (boxes $[0,1/R]$) and pure owners $A_j,B_j$ (boxes
+$[0,1]$), every nonnegative covering rule that is destruction-proof for every coalition
+has factor $\kappa\ge P_MR/(R^2+P_M)$, $P_M=\prod_{m=2}^M\frac{2m}{2m-1}$. With $R$ near
+$\sqrt{P_M}$ this is $\sim\pi^{1/4}M^{1/4}/(2\sqrt2)$.
+\item For arbitrary fixed mixed owners there is a nonnegative covering rule, DP for
+every coalition, with factor $2+\max\{1,(16M/27)^{1/4}\}$.
+\end{enumerate}
+Hence the worst-case every-coalition DP factor of this family is $\Theta(M^{1/4})$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Lower: at an auxiliary profile with branch 1 at $(\varepsilon,\varepsilon)$,
+$\varepsilon=1/R$, funding and power-owner symmetry give the branch pair at least
+$\varepsilon(1-\kappa\varepsilon)$; restoring branches one owner at a time and
+protecting the changing owner together with all previously active branch owners gives
+$(1-\frac1{2m})T_m\ge T_{m-1}$, with no axiom on inactive owners; $T_M\le\kappa$. Upper:
+with a public cap $C\ge1$, $g_j=\min(P/C,a_j,b_j)$, $G=\sum g_j$, $r=P/G$,
+$h=\min(1,C/r)$, $f=\min(1,2\sqrt r/(3\sqrt{3C}))$, pay prices $h$ on $P$ and
+$fg_j/a_j$, $fg_j/b_j$ on the branch rows; $h+f\ge1$ when $r>C$, the derivative
+conditions $h'\le0\le f'$, $h+rh'\ge0$, $f-2rf'\ge0$ give DP for any coalition, and the
+budget is $\max\{C+2,1+4\sqrt M/(3\sqrt3C)\}$. Archived:
+\nolinkurl{UNRESTRICTED_COMMON_CAP_QUARTER_POWER_LOWER},
+\nolinkurl{COMMON_CAP_QUARTER_POWER_UPPER}.
+\end{proof}
+
+\begin{theorem}[Private arity $k$; withholding-proofness {\st{PROVED}}; \st{CHECKED}]\label{thm:cck}
+For fixed $k\ge2$ and $F(P,x)=\min\bigl(P,\sum_{j=1}^M\min_{\ell\le k}x_{j\ell}\bigr)$
+(activity arity $k+1$), the worst-case every-coalition factor is
+$\Theta_k(M^{(k-1)/(2k)})$ both for DP and for WP. The lower bound
+$\kappa\ge Q_{M,k}R/(R^2+Q_{M,k})$, $Q_{M,k}=\Gamma(M+1)\Gamma(1+\frac1k)/\Gamma(M+\frac1k)$,
+holds for DP and so for WP. A WP rule: $g_j=\min(P/C,x_{j1},\dots,x_{jk})$,
+$h=\min(1,C/r)$, $f=\min(1,(r/C)^{1/k})$, prices $h$ on $P$ and $fg_j/x_{j\ell}$, with
+factor $\max\{C+k,\,1+kM^{(k-1)/k}/C\}$; take $C=\max\{1,\sqrt k\,M^{(k-1)/(2k)}\}$.
+Leading constants are open.
+\end{theorem}
+\noindent Archived: \nolinkurl{COMMON_CAP_GENERAL_ARITY_RATE},
+\nolinkurl{COMMON_CAP_FULL_OUTSIDE_RATE}, root adjudication 22 (which also transfers the
+results to positive public coefficients by fractional-knapsack layering).
+
+\begin{remark}
+For single owners the same technologies have WP factor at most $3$ (resp.\ $k+1$) by
+the grand-marginal rule (Theorem~\ref{thm:sparse} at $s=1$). The growth is caused by
+coalition protection. The lower bounds use coalitions of size up to $2M-1$; they are
+statements about $s=\infty$ and do not improve the $s$-dependence of
+Theorem~\ref{thm:arity3}.
+\end{remark}
+
+\section{One common resource and a private diminishing-returns block}\label{sec:onecommon}
+
+\begin{theorem}[{\st{PROVED}}; \st{CHECKED}]\label{thm:onecommon}
+Let $F(P,c)$ be continuous, monotone, concave and homogeneous on $\R_+\times\R_+^m$,
+with $F(0,c)=F(P,0)=0$ and DR-submodular in the private block $c$ for each fixed $P$.
+There is a nonnegative rule, a function of the aggregate report only, that covers every
+coalition, is destruction-proof for every coalition and has factor $3/2$, for any $m$ and
+any owners. The factor is sharp ($\min(P,c_1)$ is in the class). No WP claim is made.
+\end{theorem}
+\begin{proof}[Proof sketch]
+For smooth $F$, price every coordinate by $q(P,c)=\int_0^1\!\!\int_0^1\nabla F(tP,sc)\,ds\,dt$,
+i.e.\ the flagship's $(d+1)/2$ face-average rule \cite[Prop.~3.2]{Flagship} applied with
+the private block treated as one coordinate. Then $Pq_P=\int_0^1F(P,sc)ds$,
+$c\cdot q_c=\int_0^1F(tP,c)dt$, and the total is at most $F(P,c/2)+F(P/2,c)\le\frac32F$.
+Private DR and Euler's identity give $F_{Pc_j}\ge0$, so averaged private prices rise in
+$P$ and fall in $c$; this gives DP for every mixed coalition. Nonsmooth $F$ by log
+convolution and a common limit. For $F_r(P,c)=\min_S[P\,r(S)+c(E\setminus S)]$ with
+$r$ a monotone submodular set function the prices are explicit and rational. Archived:
+\nolinkurl{TWO_COMMON_FRESH_ONE_COMMON_DR_BLOCK_THEOREM}. Two heterogeneous common
+resources are open; the obvious three-block extension fails (exact obstruction archived).
+\end{proof}
+
+\section{Partial recovery and marginal floors}\label{sec:partial}
+
+\begin{theorem}[Partial-recovery frontier {\st{PROVED}}]\label{thm:partial}
+There is a function $\mu\colon[0,1]\to[\frac12,c]$ such that, for every $d\ge1$, the
+worst-case factor of nonnegative covering rules that are $\beta$-withholding-proof for
+every coalition, over all technologies on $d$ resources and all finite owner models, is
+\[
+ K_d(\beta)=1+(d-1)\mu(\beta).
+\]
+$\mu(\beta)=\frac12$ for $\beta\le\beta_0=1-\frac{a_0(1-a_0)}2\approx0.9190487$, where
+$a_0\in(0,\frac12)$ solves $-\log a_0+2a_0=2$; on $[\beta_0,1]$, $\mu$ increases strictly to
+$\mu(1)=c$, with the parametrisation: for $0\le a\le a_0$, $b\in(a,1)$ solves
+$\log\frac{1-a}{1-b}=1+b-a-a^2$, $\mu=1/(1+b+a-a^2)$, $\beta=\mu(1+b)$. If in addition every
+owner must receive $\theta$ times its deletion marginal, the factor is
+$K_d(\beta,\theta)=1+(d-1)\max\{\mu(\beta),\theta\}$.
+\end{theorem}
+In flagship terms: the endpoints are $K_d(0)=D_d^{\DP}=(d+1)/2$ and
+$K_d(1)=D_d^{\WP}=1+c(d-1)$, and the destruction-proof factor $(d+1)/2$ already suffices to
+protect the fraction $\beta_0\approx0.919$ of the value of withheld resources (with a
+different face law from the flagship's uniform one): partial recovery up to $\beta_0$
+costs nothing extra in the worst case.
+\begin{proof}[Proof sketch]
+Upper: the flagship's common-scalar face rule $H_j(C)=\E F(C_je_j+UC_{-j})$, $y_i=\sum_j
+b_{ij}H_j/C_j$, with the law of $U$ having density $2\mu$ on $(0,a)$ and $\mu/(1-u)$ on
+$(a,b)$. Its mean is $\mu$; with $q(t)=\E\min(1,U/t)$ it satisfies $q(t)+\mu t\ge1$ (coverage) and
+$\mu(1+t)+\E[(1-U)\mathbf 1_{U>t}]\ge\beta$ (the singleton-corner derivative, checked on
+constant, linear and hinge generators). Lower: the flagship's price reduction
+\cite[Lemma~B.1]{Flagship} goes through with $\beta F(\delta)$ in place of $F(\delta)$;
+for $\min(A,B)$ the pair inequality $z+(1-t)z'\ge\beta-Ct$ with $z(t)=tq(t)$ integrates to
+$\beta\le C(1+b)$. Floors: mix with the proportional full-floor rule. Archived:
+\nolinkurl{SHARP_PARTIAL_OUTSIDE_FRONTIER}, \nolinkurl{PARTIAL_OUTSIDE_FLOOR_FRONTIER},
+root adjudications 14 and 17.
+\end{proof}
+
+\section{Norm reserve cones}\label{sec:reserve}
+
+\begin{theorem}[{\st{PROVED}}; \st{CHECKED}]\label{thm:reserve}
+Let $V$ be a finite-dimensional normed space with a fixed linear isometric embedding
+into $L_1(\Omega,\mu)$ (every $\ell_p$, $1\le p\le2$, including Euclidean norms). Owners
+report bundles $(t_i,x_i)$ in the cone $t\ge\|x\|$ (withdrawals stay in the cone);
+$F(t,x)=t-\|x\|$. There are nonnegative covering rules with factor $3/2$ that are
+destruction-proof for every coalition and with factor $1+c$ that are withholding-proof
+for every coalition. Both factors are sharp for every nonzero $V$, independently of
+$\dim V$ and the number of owners.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Write $u_i=Lx_i$, $a_i=u_i^+$, $b_i=u_i^-$, $f_i=t_i-\|x_i\|$; then
+$F(\sum_Sb)=\sum_Sf_i+2\int\min(\sum_Sa_i,\sum_Sb_i)d\mu$. Pay
+$y_i=\kappa f_i+2\int\pi_i\,d\mu$, where $\pi$ is the two-input rule for $\min(A,B)$ with
+factor $\kappa$. The positive and negative parts $a_i,b_i$ need not move monotonically
+under cone withdrawals; the standalone reserve term $\kappa f_i$ pays for the worst such
+loss (signed transfer lemma: partial derivatives of the scalar rule in $[0,\kappa]$ give
+DP; their sum in $[1,2\kappa-1]$ gives WP). Lower bounds: the map $(a,b)\mapsto
+(a+b,(a-b)e)$ embeds $2\min(a,b)$. Archived: \nolinkurl{CONE_L1_EMBEDDABLE_SHARP_THEOREM},
+root adjudication 42. The application to physical reserve pooling is conditional on
+ownership, feasible withdrawals and reliability data that have not been established.
+\end{proof}
+
+\section{Gain-only budgets: boundary cases}\label{sec:gain}
+
+These results replace the total budget $\kappa F(C)$ by $S_0+KG$. The central question,
+pair destruction-proofness ($s=2$, DP) with a gain-only budget, is open.
+
+\begin{theorem}[Three owners {\st{PROVED}}; \st{CHECKED}]\label{thm:gain3}
+With three owners and two resources (any $F$ in the class), the raw Banzhaf rule
+$y_i=\E_R[F(b_R+b_i)-F(b_R)]$ (others included with probability $\frac12$) covers every
+coalition, is $2$-withholding-proof, and satisfies $y_N\le S_0+\frac54G$. For
+$F=\min(A,B)$ the coefficient $5/4$ is sharp among all rules. If all three owners may
+coordinate ($s=3$), no finite gain coefficient exists on the fully eligible $\min(A,B)$
+domain. With four owners the coefficient is at least $9/7$ (lower bound only).
+\end{theorem}
+
+\begin{theorem}[Linear order under pair withholding-proofness {\st{PROVED}}; \st{CHECKED}]\label{thm:gainpair}
+For $F=\min(A,B)$ with $n\ge5$ fully eligible owners, let $K_n(\beta)$ be the least gain
+coefficient of nonnegative rules that cover every coalition and are
+$2$-$\beta$-withholding-proof. Then
+\[
+ \frac{(n-4)\max\{0,28\beta-27\}}{22}\le K_n(\beta)\le\frac n2 .
+\]
+In particular $(n-4)/22\le K_n(1)\le n/2$. The upper bound is the rule
+$y_i=f_i+G/2$, valid for any superadditive $F$.
+\end{theorem}
+\noindent Archived: \nolinkurl{PAIRWISE_GAIN_NINETEEN_ROW_CERTIFICATE} (nine profiles,
+19 rows, exact), \nolinkurl{PAIRWISE_GAIN_TRANSLATION_REDUCTION}, root adjudications 32,
+34, 40. The lower bound holds only for $\beta>27/28$; pair DP ($\beta=0$) with a gain-only
+budget is open.
+
+\begin{theorem}[Single owners, sampling coefficient {\st{PROVED}}; \st{CHECKED}]\label{thm:gainsampling}
+For every $F$ on $d$ resources and $n$ owners there is a nonnegative rule that covers
+every coalition, is withholding-proof for single owners, and has
+$y_N\le S_0+\min\{d,\ n\sqrt{2/(n+1)},\ K_{d+1}\}\,G$, where $K_D=2/Z_D$ with
+$Z_D=\int_0^1(1-q)^{-D-1}e^{-Dq/(1-q)}dq$ and $K_D\sim\sqrt{8D/\pi}$. (Archived:
+\nolinkurl{REFINED_GAIN_SAMPLING_DENSITY}, \nolinkurl{GAIN_ONLY_MASK_AND_DIMENSION_THEOREM},
+root adjudications 27 and 30.)
+\end{theorem}
+
+\appendix
+\section{Method obstructions}\label{app:methods}
+
+Each item below is an exact obstruction to one \emph{proof method or rule architecture}
+for the arity-three problem. None is a lower bound for arbitrary rules and none changes
+the window $[\sqrt{s/6},3s^2]$. Status: \st{PROVED}, with exact finite replays
+(\st{CHECKED}) in the archived campaigns.
+\begin{enumerate}[label=A\arabic*.]
+\item \emph{Price-normalised duals} (20 Oct gate). A four-owner arity-three technology
+has exact finite-profile optimum $285/278$; one comparison is essential, so no
+objective-preserving normalisation of the dual to efficient prices with nonnegative
+defects exists on that profile set. A frozen-background bound shows a ratio above $3$
+needs a component with at least four varying owners ($L\le\max(k,r)D$).
+\item \emph{Coverage-preserving layer repair} (25 Oct reset). For every $m$ there is an
+arity-three institution with $3m$ owners, $s=2$, true optimum $1$, whose full-WP dual
+certificate ($L=5m/2$, $D=6m$) cannot be repaired into globally one-layer certificates
+retaining its coverage rows at cost below $D'/D\ge m/2-1/4$.
+\item \emph{Laminar certificate selection} (25 Oct). One arity-three min-activity, four
+multirow owners, $s=2$, three profiles: finite optimum $9/8$, while every laminar-coverage
+dual has ratio at most $1$ (perturbed: $12/11$ versus $34/33$).
+\item \emph{Irreversible compensation} (25 Oct). For two owners and $\min(a,b)$ on
+$[0,2]^2$, a rule that keeps every reserve once granted needs factor $1+3L/4$ on an
+$L$-step chain, so no finite factor; reserves must be released and reassigned.
+\item \emph{Fixed nonnegative marginal weights} (17 Oct, root 64--65). Protecting groups
+of size $s$ on arity-$r$ production with any fixed nonnegative whole-owner marginal
+weights (asymmetric and population-dependent allowed) costs $\Theta_r(s^{r-1})$; an exact
+16-owner certificate with groups of size $4$ forces factor $5$ on $\min_3$, where general
+rules have factor $2$. Report-adaptive weights escape this on $\min_2$.
+\item \emph{Positive binary lifts and leaf recursion} (17 Oct root 50; P9). Exact positive
+two-input decompositions exist only for complete multipartite components
+(Theorem~\ref{thm:multipartite}); for triangle- and $C_4$-free $d$-regular graphs the
+positive-lift architecture costs $\ge(d+1)/2$. The $P_4$ selector does not extend by
+fixed leaf reserves (Proposition~\ref{prop:p6}).
+\end{enumerate}
+
+\section{Checks run for this note}\label{app:checks}
+All runs were on copies, with Python 3.10 (standard library, plus NumPy/SciPy for the
+Fano LP only), assertions enabled. Outputs are in \texttt{checks/outputs/}.
+\begin{itemize}[nosep]
+\item P9 replay (\nolinkurl{checks/p9_arity/reproduce.py}): 6/6 PASS (projective geometry
+and scalar ladder, bounded-coalition tail, general-arity geometry and tail, pure-owner
+institution, lifted original-variable certificate: 34,440 inequalities cancelling 26,040
+payment coordinates).
+\item P9 graph replays (\texttt{evidence/graph}): $P_4$ protected-leaf exact replay and
+$P_6$ leaf-recursion check, PASS.
+\item Overnight campaign curated replay (\nolinkurl{checks/overnight_2026-10-17/handoff/replay_curated.py}):
+26/26 PASS, of which the following bear on this note: \texttt{graph\_kkt},
+\texttt{graph\_fptas}, \texttt{partial\_outside}, \texttt{rational\_partial},
+\texttt{l1\_transfer}, \texttt{l1\_independent}, \texttt{pair\_lower},
+\texttt{common\_cap\_upper}, \texttt{common\_cap\_lower}, \nolinkurl{binary_lift_barrier},
+\texttt{sampling\_barrier}, \texttt{one\_common\_dr}, \nolinkurl{polymatroid_oracle},
+\texttt{coverage\_flow}, \nolinkurl{positive_marginal_*} (three).
+\item Eleven further archived checkers (\nolinkurl{handoff/run_extra.py}): graph WP factor
+2, multipartite decomposition, common-cap WP and arity-$k$, universal and antidiagonal
+weight lifts, three-owner $5/4$, four-owner $9/7$, sampling density, finite WP
+obstruction, Huber price: 11/11 PASS.
+\item Fano LP (\texttt{checks/fano}): class 1, $s=1,2,3$ and class 2, $s=1$ (DP and WP)
+and $s=2$ (DP) re-run; values as in Proposition~\ref{prop:fano}. Independent
+re-derivation of the 13-row certificate: PASS. Lean build of \texttt{FanoK3.lean}: PASS.
+\end{itemize}
+
+\section{Archived sources}\label{app:sources}
+The proofs cited live in the author's research archive (not public). ``P9'' is the
+manuscript \emph{The cost of coalition withholding: resource dimension and coalition size}
+(31 Oct 2026, unpublished), whose $(r,s)$, arity and graph sections were cut from the
+flagship. ``Root $n$'' is \nolinkurl{ROOT_ADJUDICATION_$n$} of the 17 October 2026 overnight
+campaign; capitalised file names are proof texts of that campaign. The four method
+gates of 20--25 October and the 18 November arity-three gate are separate dated campaign
+folders. Checker code from these sources is copied unchanged under \texttt{checks/}.
+
+\begin{thebibliography}{99}
+\bibitem{Flagship} M. Flanagan. The cost of destruction-proofness and withholding-proofness
+in production games. Manuscript, November 2026.
+\bibitem{BachrachEtAl2009} Y. Bachrach, E. Elkind, R. Meir, D. Pasechnik, M. Zuckerman,
+J. Rothe, J. S. Rosenschein. The cost of stability in coalitional games. SAGT 2009,
+LNCS 5814, 122--134; arXiv:0907.4385.
+\bibitem{CsokaPinter2016} P. Cs\'oka, M. Pint\'er. On the impossibility of fair risk
+allocation. B.E. J. Theor. Econ. 16(1) (2016) 143--158; MPRA 26515 (2010).
+\bibitem{Dogan2016} E. Do\u{g}an. Absence-proofness: group stability beyond the core.
+IJGT 45 (2016) 601--616.
+\bibitem{HuangEtAl2025} Huang et al. Mechanism design in max-flows. arXiv:2502.08248.
+\bibitem{KLST2001} M.-Y. Kao, T.-W. Lam, W.-K. Sung, H.-F. Ting. A decomposition theorem
+for maximum weight bipartite matchings. SIAM J. Comput. 31(1) (2001) 18--26.
+\bibitem{MoulinSprumont2005} H. Moulin, Y. Sprumont. On demand responsiveness in additive
+cost sharing. J. Econ. Theory 125 (2005) 1--35.
+\bibitem{Thomson2024} W. Thomson. Allocation rules are very generally vulnerable to the
+strategic withholding of endowments. IJGT 53 (2024) 791--809.
+\end{thebibliography}
+See \texttt{PRIOR\_ART.md} for what each source contributes and what must be credited.
+\end{document}

@@ -1,0 +1,105 @@
+{
+  "python": "3.10.14 | packaged by conda-forge | (main, Mar 20 2024, 12:51:49) [Clang 16.0.6 ]",
+  "status": "PASS",
+  "checks": [
+    {
+      "script": "root/check_graph_outside_two.py",
+      "sha256": "c2b7dc50935076b4a9ac4c768a3ce6cc9522dd17a1b97ebb62cb8a627b674385",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 16.09,
+      "stdout_tail": "{\"status\": \"PASS\", \"arithmetic\": \"exact Fraction\", \"counts\": {\"profiles\": 256, \"coalition_coverage\": 1792, \"outside_deviations\": 1792, \"full_marginal_floors\": 768}, \"scope\": \"finite diagnostics only; all-real theorem is analytic\"}\n",
+      "stderr_tail": ""
+    },
+    {
+      "script": "energy/check_graph_binary_decomposition.py",
+      "sha256": "b06bd0d7654ec8699ca634dac3d1b1fe48d5899f1177447b472a318035acdb1d",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 1.5,
+      "stdout_tail": "{\n  \"status\": \"PASS\",\n  \"labeled_graphs_checked\": 33867,\n  \"maximum_vertices\": 6,\n  \"exact_partial_hinge_witnesses\": 4,\n  \"scope\": \"finite diagnostics for analytically proved general classification\"\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "script": "composition/check_common_cap_full_outside.py",
+      "sha256": "91612c71679b08f41f9940ccd22e718ed3f3d736bfad99d9ffd82849354db835",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 41.97,
+      "stdout_tail": "{\n  \"status\": \"PASS\",\n  \"checks\": {\n    \"funding\": 7000,\n    \"coverage\": 7000,\n    \"full_OUT\": 8296,\n    \"exact_floor_failure\": 1\n  },\n  \"private_arities\": [\n    1,\n    2,\n    3,\n    4,\n    5,\n    6,\n    7\n  ],\n  \"random_branches_up_to\": 26,\n  \"arithmetic\": \"exact fractions and certified kth-root sign intervals\",\n  \"limits\": \"Unresolved two-root comparisons raise; finite checks corroborate the directional all-profile proof.\"\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "script": "composition/check_common_cap_arity.py",
+      "sha256": "ed541be58bc6796d69591542ed44a3ce742cd3952d5fd6efc3c67a5ef211ab0a",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 23.5,
+      "stdout_tail": "{\n  \"status\": \"PASS\",\n  \"checks\": {\n    \"funding\": 4900,\n    \"coverage\": 4900,\n    \"TCWM\": 4900,\n    \"lower_algebra\": 4200\n  },\n  \"private_arities\": [\n    1,\n    2,\n    3,\n    4,\n    5,\n    6,\n    7\n  ],\n  \"random_branches_up_to\": 21,\n  \"arithmetic\": \"exact fractions and certified kth-root sign intervals\",\n  \"limits\": \"No general two-radical equality oracle; unresolved comparisons raise. Finite checks supplement the analytic proof.\"\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "script": "composition/verify_universal_weight_lift.py",
+      "sha256": "3d1851f30d71cf3c75236101abe83edd97df294dd85cbe8cf2d69ae0f6bc2b9c",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 3.64,
+      "stdout_tail": "{\n  \"status\": \"PASS\",\n  \"arithmetic\": \"Fraction throughout; independent weighted dual enumeration, clipped lifted dual, and exact symmetrized maxflow primal\",\n  \"coalition_profiles\": 449,\n  \"cases\": [\n    {\n      \"case\": \"triangle\",\n      \"profits\": [\n        1,\n        5,\n        13\n      ],\n      \"original_vertices\": 3,\n      \"original_edges\": 3,\n      \"lift_vertices\": 39,\n      \"lift_edges\": 107,\n      \"coalition_profiles\": 64\n    },\n    {\n      \"case\": \"C6\",\n      \"profits\": [\n        1,\n        4,\n        2,\n        7,\n        3,\n        5\n      ],\n      \"original_vertices\": 6,\n      \"original_edges\": 6,\n      \"lift_vertices\": 42,\n      \"lift_edges\": 63,\n      \"coalition_profiles\": 64\n    },\n    {\n      \"case\": \"K4\",\n      \"profits\": [\n        1,\n        2,\n        3,\n        4,\n        5,\n        7\n      ],\n      \"original_vertices\": 4,\n      \"original_edges\": 6,\n      \"lift_vertices\": 28,\n      \"lift_edges\": 63,\n      \"coalition_profiles\": 64\n    },\n    {\n      \"case\": \"K23\",\n      \"profits\": [\n        2,\n        1,\n        6,\n        4,\n        7,\n        3\n      ],\n      \"original_vertices\": 5,\n      \"original_edges\": 6,\n      \"lift_vertices\": 35,\n      \"lift_edges\": 69,\n      \"coalition_profiles\": 64\n    },\n    {\n      \"case\": \"odd5\",\n      \"profits\": [\n        1,\n        2,\n        7,\n        4,\n        3\n      ],\n      \"original_vertices\": 5,\n      \"original_edges\": 5,\n      \"lift_vertices\": 35,\n      \"lift_edges\": 48,\n      \"coalition_profiles\": 64\n    },\n    {\n      \"case\": \"weighted_star\",\n      \"profits\": [\n        1,\n        4,\n        8,\n        3\n      ],\n      \"original_vertices\": 5,\n      \"original_edges\": 4,\n      \"lift_vertices\": 40,\n      \"lift_edges\": 53,\n      \"coalition_profiles\": 64\n    },\n    {\n      \"case\": \"zero_edge\",\n      \"profits\": [\n        2,\n        3\n      ],\n      \"original_vertices\": 4,\n      \"original_edges\": 2,\n      \"lift_vertices\": 12,\n      \"lift_edges\": 9,\n      \"coalition_profiles\": 64\n    }\n  ],\n  \"rational_example\": {\n    \"profits\": [\n      \"1/6\",\n      \"1/2\",\n      \"5/6\",\n      \"1/3\"\n    ],\n    \"capacity\": [\n      \"2/3\",\n      \"5/2\",\n      \"3/2\",\n      \"7/3\"\n    ],\n    \"value\": \"77/36\"\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "script": "composition/verify_antidiagonal_weight_lift.py",
+      "sha256": "4fec45103d3e9a5a9e6c1ae65182773ac4607be06a5b46e7389d75b82d1151eb",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 2.07,
+      "stdout_tail": "{\n  \"status\": \"PASS\",\n  \"arithmetic\": \"Fraction throughout; independent weighted dual enumeration, clipped lifted dual, and exact symmetrized maxflow primal\",\n  \"coalition_profiles\": 449,\n  \"cases\": [\n    {\n      \"case\": \"triangle\",\n      \"profits\": [\n        1,\n        5,\n        13\n      ],\n      \"original_vertices\": 3,\n      \"original_edges\": 3,\n      \"lift_vertices\": 39,\n      \"lift_edges\": 19,\n      \"coalition_profiles\": 64\n    },\n    {\n      \"case\": \"C6\",\n      \"profits\": [\n        1,\n        4,\n        2,\n        7,\n        3,\n        5\n      ],\n      \"original_vertices\": 6,\n      \"original_edges\": 6,\n      \"lift_vertices\": 42,\n      \"lift_edges\": 22,\n      \"coalition_profiles\": 64\n    },\n    {\n      \"case\": \"K4\",\n      \"profits\": [\n        1,\n        2,\n        3,\n        4,\n        5,\n        7\n      ],\n      \"original_vertices\": 4,\n      \"original_edges\": 6,\n      \"lift_vertices\": 28,\n      \"lift_edges\": 22,\n      \"coalition_profiles\": 64\n    },\n    {\n      \"case\": \"K23\",\n      \"profits\": [\n        2,\n        1,\n        6,\n        4,\n        7,\n        3\n      ],\n      \"original_vertices\": 5,\n      \"original_edges\": 6,\n      \"lift_vertices\": 35,\n      \"lift_edges\": 23,\n      \"coalition_profiles\": 64\n    },\n    {\n      \"case\": \"odd5\",\n      \"profits\": [\n        1,\n        2,\n        7,\n        4,\n        3\n      ],\n      \"original_vertices\": 5,\n      \"original_edges\": 5,\n      \"lift_vertices\": 35,\n      \"lift_edges\": 17,\n      \"coalition_profiles\": 64\n    },\n    {\n      \"case\": \"weighted_star\",\n      \"profits\": [\n        1,\n        4,\n        8,\n        3\n      ],\n      \"original_vertices\": 5,\n      \"original_edges\": 4,\n      \"lift_vertices\": 40,\n      \"lift_edges\": 16,\n      \"coalition_profiles\": 64\n    },\n    {\n      \"case\": \"zero_edge\",\n      \"profits\": [\n        2,\n        3\n      ],\n      \"original_vertices\": 4,\n      \"original_edges\": 2,\n      \"lift_vertices\": 12,\n      \"lift_edges\": 5,\n      \"coalition_profiles\": 64\n    }\n  ],\n  \"rational_example\": {\n    \"profits\": [\n      \"1/6\",\n      \"1/2\",\n      \"5/6\",\n      \"1/3\"\n    ],\n    \"capacity\": [\n      \"2/3\",\n      \"5/2\",\n      \"3/2\",\n      \"7/3\"\n    ],\n    \"value\": \"77/36\"\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "script": "energy/check_pairwise_gain_three_owner.py",
+      "sha256": "6ada32acb78956f80f1c1ab0a28842dd9ebd2529e99eaf156d3dcf68b9eb2738",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 36.75,
+      "stdout_tail": "{\n  \"status\": \"PASS\",\n  \"arithmetic\": \"exact rational finite expectations\",\n  \"profiles\": 600,\n  \"coalition_coverage_checks\": 4200,\n  \"pair_outside_checks\": 28800,\n  \"pair_cancellation_identities\": 1800,\n  \"gain_budget_checks\": 600,\n  \"finite_lower_checks\": 12,\n  \"four_owner_raw_banzhaf_deficient_coalition_payment\": \"15/8\",\n  \"four_owner_coalition_value\": \"2\"\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "script": "energy/check_pair_gain_four_owner_dual.py",
+      "sha256": "d5ade1a0084873fc159ffead7c2660bd6f6b525b82e45fb52cb037b0136c8cf7",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 0.04,
+      "stdout_tail": "{\n  \"status\": \"PASS\",\n  \"arithmetic\": \"exact rational summed valid inequalities\",\n  \"constraint_count\": 14,\n  \"K_coefficient\": \"-1\",\n  \"right_hand_side\": \"-9/7\",\n  \"gain_coefficient_lower\": \"9/7\",\n  \"nonzero_nonnegative_payment_coefficients\": {\n    \"((1, 0, 0, 1, 0, 2, 0, 0, 0), 0)\": \"4/7\",\n    \"((2, 0, 0, 0, 2, 0, 0, 0, 0), 0)\": \"2/7\"\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "script": "root/check_refined_gain_density.py",
+      "sha256": "5f47ae9a0aee55a008d1f5d21576344cb8123ee1b046ffe693487f002052e43f",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 4.37,
+      "stdout_tail": "{\n  \"status\": \"PASS\",\n  \"exact_scope\": \"rational refined trace, conditioning and density differential/moment identities\",\n  \"numerical_scope\": \"positive density quadrature checks; not a global proof\",\n  \"profiles\": 50,\n  \"mask_trace_bounds\": 2960,\n  \"conditioning_bounds\": 150,\n  \"density_integrals\": 50,\n  \"zero_gain_profiles\": 94,\n  \"constants\": [\n    {\n      \"D\": 1,\n      \"K_exact\": \"2\",\n      \"K\": 2.0,\n      \"old\": 3.0,\n      \"asymptotic\": 1.5957691216057308\n    },\n    {\n      \"D\": 2,\n      \"K_exact\": \"8/3\",\n      \"K\": 2.6666666666666665,\n      \"old\": 3.8284271247461903,\n      \"asymptotic\": 2.256758334191025\n    },\n    {\n      \"D\": 3,\n      \"K_exact\": \"54/17\",\n      \"K\": 3.176470588235294,\n      \"old\": 4.464101615137754,\n      \"asymptotic\": 2.763953195770684\n    },\n    {\n      \"D\": 4,\n      \"K_exact\": \"256/71\",\n      \"K\": 3.6056338028169015,\n      \"old\": 5.0,\n      \"asymptotic\": 3.1915382432114616\n    },\n    {\n      \"D\": 8,\n      \"K_exact\": \"2097152/425331\",\n      \"K\": 4.9306351994094015,\n      \"old\": 6.656854249492381,\n      \"asymptotic\": 4.51351666838205\n    },\n    {\n      \"D\": 16,\n      \"K_exact\": \"18014398509481984/2648261961071387\",\n      \"K\": 6.802347643204465,\n      \"old\": 9.0,\n      \"asymptotic\": 6.383076486422923\n    },\n    {\n      \"D\": 32,\n      \"K_exact\": \"43556142965880123323311949751266331066368/4610176456862512170024551892019981497003\",\n      \"K\": 9.447825560135406,\n      \"old\": 12.313708498984761,\n      \"asymptotic\": 9.0270333367641\n    },\n    {\n      \"D\": 64,\n      \"K_exact\": \"546812681195752981093125556779405341338292357723303109106442651602488249799843980805878294255763456/41462845850326277964630373309114037827083935352723270042045155087149130886680129300574365657062091\",\n      \"K\": 13.188016161979148,\n      \"old\": 17.0,\n      \"asymptotic\": 12.766152972845846\n    }\n  ]\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "script": "energy/check_finite_outside_obstruction.py",
+      "sha256": "c56d33fb2bbb6c856088393b77a944133b0d990f6bc25a425763b9f5a3ba56ae",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 0.03,
+      "stdout_tail": "{\n  \"status\": \"PASS\",\n  \"L\": 2000,\n  \"owners_per_role_symbolic\": \"12000 * 1110^2003\",\n  \"funding_lower_exact\": \"1588934000/1058001797\",\n  \"funding_lower_decimal\": 1.5018254264836566,\n  \"gap_over_three_halves\": \"3862609/2116003594\",\n  \"scope\": \"exact algebra checks for compressed analytic certificate; not profile enumeration\"\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "script": "composition/verify_huber_price.py",
+      "sha256": "7f62501a3a69dc74fbfd0e3b80567a973e6fcc46224990808c1698cb885c997f",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 75.93,
+      "stdout_tail": "{\n  \"status\": \"PASS\",\n  \"arithmetic\": \"exact fractions throughout\",\n  \"scope\": \"finite corroboration only; general proof is separate\",\n  \"profiles\": 1728,\n  \"incentive_transitions\": 5680,\n  \"exhaustive_binary\": [\n    {\n      \"graph\": \"edge\",\n      \"profiles\": 16,\n      \"coordinate_transitions\": 32\n    },\n    {\n      \"graph\": \"path4\",\n      \"profiles\": 256,\n      \"coordinate_transitions\": 1024\n    },\n    {\n      \"graph\": \"star4\",\n      \"profiles\": 256,\n      \"coordinate_transitions\": 1024\n    }\n  ],\n  \"random_seed\": 20261017,\n  \"random_by_graph\": {\n    \"edge\": 150,\n    \"path4\": 150,\n    \"star4\": 150,\n    \"path6\": 150,\n    \"binary7\": 150,\n    \"triangle\": 150,\n    \"cycle5\": 150,\n    \"complete4\": 150\n  },\n  \"worst_sample\": [\n    \"187/126\",\n    {\n      \"graph\": \"edge\",\n      \"bundles\": [\n        [\n          \"6\",\n          \"1/3\"\n        ],\n        [\n          \"9/2\",\n          \"0\"\n        ]\n      ],\n      \"payments\": [\n        \"80/189\",\n        \"1/14\"\n      ],\n      \"F\": \"1/3\"\n    }\n  ],\n  \"seconds\": 75.799\n}\n",
+      "stderr_tail": ""
+    }
+  ]
+}
