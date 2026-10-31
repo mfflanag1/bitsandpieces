@@ -1,0 +1,8 @@
+verify_owner_sqrt.py: PASS
+verify_finite_mask_v2.py: PASS
+verify_vcap_mask.py: PASS
+verify_dimension_sqrt.py: PASS
+verify_compressed_dimension.py: PASS
+real 27.64
+user 27.50
+sys 0.10

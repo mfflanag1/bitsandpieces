@@ -1,0 +1,2279 @@
+% acmart (acmsmall) layout with a neutral title page: no conference block,
+% copyright block or footer text.
+\documentclass[format=acmsmall, review=false]{acmart}
+\acmConference{}{}{}
+\startPage{0}
+\settopmatter{printacmref=false, printccs=false, printfolios=false}
+\AtBeginDocument{%
+  \fancypagestyle{firstpagestyle}{\renewcommand{\headrulewidth}{0pt}\fancyhf{}}%
+  \fancypagestyle{neutralpage}{\renewcommand{\headrulewidth}{0pt}\fancyhf{}%
+    \fancyhead[R]{\thepage}}%
+  \pagestyle{neutralpage}%
+  \renewcommand{\footnotetextcopyrightpermission}[1]{}%
+  \renewcommand{\footnotetextauthorsaddresses}[1]{}%
+}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{mathtools}
+\setcitestyle{authoryear}
+
+% acmart defines its theorem environments at the end of the preamble.
+\AtEndPreamble{%
+  \theoremstyle{acmdefinition}%
+  \newtheorem{remark}[theorem]{Remark}%
+  \newtheorem{observation}[theorem]{Observation}%
+}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\DP}{\mathrm{DP}}
+\newcommand{\WP}{\mathrm{WP}}
+\newcommand{\bprod}{\beta_{\mathrm{prod}}}
+\newcommand{\bdag}{\beta_{\mathrm{dag}}}
+\setlength{\emergencystretch}{2em}
+
+\title[Destruction-proofness and withholding-proofness in production games]{The cost of destruction-proofness and withholding-proofness in production games}
+
+
+\begin{abstract}
+Owners of complementary resources can be paid more after reporting less than
+they hold when payments are selected from the core of the production game at
+each report. We measure the subsidy that removes this incentive while every
+coalition still receives at least what it can produce alone. A payment rule
+has factor $\kappa$ if total payments never exceed $\kappa$ times production;
+equivalently, after division by $\kappa$, it never pays out more than is
+produced and gives every coalition at least the fraction $1/\kappa$ of its
+stand-alone value. Following the literature on manipulation via endowments we
+separate destruction-proofness, where unreported resources are worth nothing
+to their owner, from withholding-proofness, where the owner keeps what the
+unreported resources produce, and we consider deviations by single owners
+and by coalitions with side payments.
+For monotone, concave, homogeneous technologies on $d$ resources, the smallest
+factor that protects every coalition is exactly $(d+1)/2$ under
+destruction-proofness and exactly $1+c(d-1)$ under withholding-proofness,
+where $c(2-e^{-1/c})=1$ and $c\simeq0.543$. Explicit rules attain both
+factors, and both are tight for the Leontief technology.
+When only single owners are to be deterred and the technology is a minimum of
+$K$ linear forms, as in linear production programs and flow networks, a
+destruction-proof rule with factor $(1+o(1))\log K/\log\log K$ exists and no
+rule does better in the worst case, even on acyclic networks with one owner
+per edge. The explicit bound is $17.1$ at $K=10^6$, where
+$\log K/\log\log K=5.3$. For every concave homogeneous technology with $n$
+owners the single-owner factor is at most
+$\min\{(d+1)/2,\ n\sqrt{2/(n+1)},\ 1+2\sqrt d\}$; its optimal order in $n$ and
+$d$ is open between $\log/\log\log$ and the square root.
+On the Leontief technology with $d$ inputs, deterring single owners therefore
+costs $\Theta(\log d/\log\log d)$ while deterring every coalition costs
+$\Theta(d)$.
+\end{abstract}
+
+\begin{document}
+
+\begin{titlepage}
+\maketitle
+\vspace{0.6cm}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\end{titlepage}
+
+\section{Introduction}\label{sec:intro}
+
+Several owners hold bundles of $d$ resources. Pooled, the resources produce
+$F(C)$, where $C$ is the aggregate bundle and the technology $F$ is monotone,
+concave and homogeneous of degree one. Linear production programs and maximum
+flows in capacitated networks are examples. At any fixed profile of bundles
+the resulting cooperative game has a nonempty core: supporting prices of $F$
+at $C$ pay each owner the value of its bundle, exhaust production, and give
+every coalition at least what it could produce alone \citep{Owen1975}.
+
+The bundles are reported by the owners, and an owner can report less than it
+holds. A rule that selects a core allocation at every reported profile can
+then pay an owner more after the owner reports less.
+\citet{HuangEtAl2025} show that in maximum-flow games with one owner per edge
+this cannot be avoided: for every core-selection rule there is a network,
+with four edges, in which some owner's payment increases when that owner
+under-reports its capacity. For coalitions,
+\citet{Dogan2016} gives a game with three workers and two firms in which the
+workers gain, under every core selection, when two of them stay out.
+
+We ask how much money removes the incentive. A sponsor may pay the owners
+more than they produce. A rule has \emph{factor} $\kappa\ge1$ if total
+payments never exceed $\kappa F(C)$; the subsidy is then at most
+$(\kappa-1)F(C)$. Payments must be nonnegative and must give every coalition
+at least its stand-alone production at every profile, and the rule must
+satisfy an incentive condition at every profile. The same statements can be
+read without a sponsor. Dividing all payments by $\kappa$ gives a rule that
+never pays out more than is produced, satisfies the same monotonicity
+condition, and gives every coalition at least the fraction $1/\kappa$ of its
+stand-alone production (Observation~\ref{obs:readings}). In the terminology of
+\citet[Definition~3.3]{ImmorlicaEtAl2008}, payments with factor $\kappa$ lie
+in the $\kappa$-core of the game at each profile.
+
+\paragraph{Two incentive conditions.}
+The literature on manipulation via endowments distinguishes what happens to
+the resources an agent does not bring. A rule is \emph{destruction-proof} if
+no agent prefers its assignment after part of its endowment has been
+destroyed, and \emph{hiding-proof} if no agent prefers the assignment after
+hiding part of the endowment together with the hidden part itself
+\citep{AtlamazKlaus2007}. \citet{Thomson2024} calls the second condition
+\emph{withholding-proofness}: the final bundle of an agent who withholds
+consists of what the rule assigns together with whatever was withheld. In
+our setting utility is money. Destruction-proofness says that an owner's
+payment is nondecreasing in its own reported bundle. Withholding-proofness
+says that the payment lost by reporting $\delta$ less is at least
+$F(\delta)$, what the unreported resources produce on their own. For a
+coalition with side payments both conditions apply to the coalition's total
+payment and to its pooled unreported resources. We write $s$ for the largest
+coalition size that is protected; coverage of stand-alone production is
+required for all coalitions whatever $s$ is.
+
+\paragraph{Every coalition.}
+Let $D_d^{\DP}$ and $D_d^{\WP}$ be the smallest factors that work for every
+institution with $d$ resources when every coalition is protected, under
+destruction-proofness and withholding-proofness respectively.
+Theorem~\ref{dim:main} gives
+\[
+ D_d^{\DP}=\frac{d+1}{2},\qquad D_d^{\WP}=1+c(d-1),\qquad
+ c\bigl(2-e^{-1/c}\bigr)=1,\quad c\simeq0.543 .
+\]
+For two resources the factors are $3/2$ and $1.543$; for three they are $2$
+and $2.086$. The upper bounds are explicit payment formulas of the form
+``per-resource amount, divided among owners in proportion to holdings'', with
+the amount an average of $F$ over shrunken copies of the aggregate bundle.
+The lower bounds hold for arbitrary rules on the Leontief technology
+$F(C)=\min_jC_j$ with unit endowment boxes. The destruction-proof lower bound
+is a three-profile argument with an explicit finite-owner bound
+(Proposition~\ref{dim:finite-lower}); the withholding-proof lower bound
+reduces arbitrary rules to homogeneous prices and then to a differential
+inequality for two resources (Appendix~\ref{app:wp-lower}).
+
+\paragraph{Single owners.}
+When only single owners are protected ($s=1$) the answer depends on a
+different parameter. Suppose $F$ is the minimum of $K$ fixed nonnegative
+linear forms; for a linear production program these are the vertices of the
+dual polyhedron, and for a flow network they are the structural cuts.
+Theorem~\ref{prod:upper} constructs a destruction-proof rule with factor
+\[
+ \kappa_j(K)=j+\frac{\log K+2\log j+1}{\log\bigl(j^3/(j^2+j-1)\bigr)}
+ \qquad(j=2,3,\ldots),
+\]
+which is $(1+o(1))\log K/\log\log K$ for a suitable $j$, uniformly in the
+numbers of owners and resources. Theorem~\ref{single:lower} shows that no
+rule has a smaller worst-case factor to first order, and that this remains
+true on simple directed acyclic networks with one owner per edge. The
+asymptotic statement should be read with the finite values in
+Table~\ref{tab:finiteK}: the best $\kappa_j(K)$ is $10.9$ at $K=10^2$,
+$17.1$ at $K=10^6$ and $24.6$ at $K=10^{12}$, against
+$\log K/\log\log K=3.0$, $5.3$ and $8.3$, and the lower-bound construction
+certifies only $1.32$ at $K=10^3$, $1.97$ at $K=10^6$ and $2.99$ at
+$K=10^{12}$.
+For arbitrary monotone concave homogeneous technologies with $n$ owners and
+$d$ resources, Theorem~\ref{general:sqrt} gives the single-owner factor
+$\min\{d,\,n\sqrt{2/(n+1)},\,1+2\sqrt d\}$, and Theorem~\ref{dim:main}
+improves the first term to $(d+1)/2$. The lower bounds in $n$ and $d$ are
+$(1-o(1))\log n/\log\log n$ and $(1-o(1))\log d/\log\log d$; the optimal
+orders are open.
+
+\begin{table}[t]
+\caption{Factors $\kappa$: total payments are at most $\kappa$ times
+production, every coalition receives at least its stand-alone production, and
+the stated coalitions cannot gain by reporting less. Equivalently
+(Observation~\ref{obs:readings}) payments never exceed production and every
+coalition receives at least $1/\kappa$ of its stand-alone production.
+$F$ is monotone, concave and homogeneous on $d$ resources; $n$ is the number
+of owners; $K$ is the number of linear forms when $F$ is a minimum of linear
+forms. The constant $c\simeq0.543$ solves $c(2-e^{-1/c})=1$.}
+\label{tab:results}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Protected & Unreported resources & Factor & Statement\\
+\midrule
+every coalition & worthless\newline(destruction-proof)
+ & exactly $(d+1)/2$, worst case over institutions with $d$ resources
+ & Theorem~\ref{dim:main}\\[2pt]
+every coalition & productive\newline(withholding-proof)
+ & exactly $1+c(d-1)$, worst case over institutions with $d$ resources
+ & Theorem~\ref{dim:main}\\[2pt]
+single owners & worthless
+ & $(1+o(1))\log K/\log\log K$, worst case over technologies with $K$ forms
+   and over acyclic networks with $K$ cuts; at most $\kappa_j(K)$ for every
+   $K$
+ & Theorems~\ref{prod:upper}, \ref{single:lower}\\[2pt]
+single owners & worthless
+ & at most $\min\{(d+1)/2,\ n\sqrt{2/(n+1)},\ 1+2\sqrt d,\ K\}$; worst case
+   at least $(1-o(1))\log d/\log\log d$ and $(1-o(1))\log n/\log\log n$
+ & Theorems~\ref{dim:main}, \ref{general:sqrt}, \ref{single:lower};
+   Proposition~\ref{marginal:baseline}\\[2pt]
+single owners & productive
+ & at most $\min\{1+c(d-1),\ n,\ K\}$; the lower bounds of the previous two
+   rows apply
+ & Theorem~\ref{dim:main}; Proposition~\ref{marginal:baseline}\\[2pt]
+single owners & worthless; no owner paid less than under a given efficient
+   core selection
+ & at least $(n+6)/8$ on a technology with $K=n/2$ forms
+ & Proposition~\ref{floor:prop}\\
+\midrule
+each incumbent when others join
+ & (cross-monotonic schemes)
+ & at least $(n-1)/2$ in a maximum-flow game, for served sets of $n$
+   agents
+ & proof of \citet[Theorem~3.6]{ImmorlicaEtAl2008}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{One technology, three answers.}
+The Leontief technology $F(C)=\min_{e\le d}C_e$ is a minimum of $K=d$ forms
+and is the lower-bound instance for both parts of Theorem~\ref{dim:main} and
+for Theorem~\ref{single:lower}. On it, as the number of owners grows,
+deterring single owners from destroying resources costs
+$(1+o(1))\log d/\log\log d$, deterring every coalition from destroying
+resources costs $(d+1)/2$, and deterring every coalition from withholding
+them costs $1+c(d-1)$. Table~\ref{tab:results} collects the statements.
+
+\paragraph{Raising a core selection.}
+A natural repair starts from an efficient core selection and only raises
+payments until each owner's payment is nondecreasing in its own report.
+Proposition~\ref{floor:prop} shows that on a technology with $n$ owners and
+$n/2$ linear forms every such repair has factor at least $(n+6)/8$, whatever
+the core selection. Theorems~\ref{prod:upper} and~\ref{general:sqrt} give
+destruction-proof rules for the same technology with factors
+$\kappa_j(n/2)$ and $n\sqrt{2/(n+1)}$. The linear cost comes from the floor,
+not from destruction-proofness.
+
+\subsection{Related work}\label{sec:related}
+
+\paragraph{Manipulation via endowments.}
+\citet{AtlamazKlaus2007} report that \citet{Postlewaite1979} introduced
+hiding-proofness and destruction-proofness for classical exchange economies
+and showed that hiding-proofness is incompatible with efficiency and
+individual rationality, whereas destruction-proofness is compatible with
+them. According to its abstract, \citet{Thomson2024} shows that the
+incompatibility of efficiency and withholding-proofness persists when three
+restrictions are imposed together: preferences are homothetic, an agent who
+withholds recovers only a percentage of what it withheld, however small, and
+the rule satisfies one of three fairness requirements. \citet{FujinakaWakayama2025} list destruction, withholding and
+hiding, transfer, and augmentation as the forms of endowment manipulation
+that have been studied, and treat withdrawal of an agent together with its
+endowment in object exchange. These results are qualitative and concern
+single agents in ordinal models. We study the same two conditions with
+transferable utility, for coalitions as well as single owners, and we
+measure the cost of imposing them. The contrast with exchange economies is
+that in production games destruction-proofness is already incompatible with
+efficient core selection \citep{HuangEtAl2025}, so it too has a price.
+
+\paragraph{Capacity reports in production and flow games.}
+\citet{HuangEtAl2025} study maximum-flow games with one owner per edge,
+private capacities and under-reporting only. Besides the impossibility for
+core selections they show that the Shapley value is truthful and they
+construct a truthful rule based on minimal cuts that satisfies further
+properties and is not a core selection. The rules they study distribute exactly the maximum flow; subsidies are
+not considered. We keep every coalition
+inequality and let total payments exceed production.
+\citet{AmigoBelzarenaVaton2016} define resource-monotonicity of a revenue
+sharing rule for a fixed alliance, which is single-owner
+destruction-proofness in our terms, and prove it for the Shapley value in
+their model.
+
+\paragraph{Coalitional conditions.}
+\citet[equation~(3)]{Dogan2016} defines absence-proofness for allocation
+rules on games and their subgames: no coalition $S$ gains when a subset
+$T\subseteq S$ stays out, collects its stand-alone worth $v(T)$, and $S$
+pools this with what $S\setminus T$ receives in the game without $T$.
+If absent players are paid zero, this is the special case of our coalitional
+withholding-proofness in which the members of $T$ report nothing and all
+other owners report their whole bundles. His Example~1, a glove game with
+three workers and two firms, shows that no rule is absence-proof on a rich
+domain containing that game; in our terms it shows that the factor one is
+not attainable for the Leontief technology with $d=2$.
+\citet{FujinakaWakayama2025} describe absence-proofness as a coalitional
+version of withdrawal-proofness. Our conditions allow partial withdrawals of
+real-valued bundles, payments to owners who report nothing, and total
+payments above production. The requirement that a group's total share not
+fall when its members jointly raise their inputs also appears in cost
+sharing: \citet[p.~1741]{Sprumont2010} states it as Strong Group Demand
+Monotonicity and notes, by adapting arguments of \citet{MoulinSprumont2005},
+that no additive cost-sharing method satisfies it together with the Dummy
+axiom. We do not claim either coalitional condition as a new axiom.
+
+\paragraph{Budget-balance factors.}
+\citet{ImmorlicaEtAl2008} bound the budget-balance factor of cross-monotonic
+cost-sharing and profit-sharing schemes. Their Theorem~3.6 states that no
+cross-monotonic profit-sharing scheme for the maximum-flow game is
+$o(n)$-budget-balanced, where $n$ is the number of agents in the served set;
+its proof gives the explicit bound $(n-1)/2$ on the factor. The network
+has two layers of $n-1$ parallel unit edges,
+so coalition values are those of the Leontief technology with $d=2$.
+Cross-monotonicity requires that no incumbent's share fall when other agents
+join. Our conditions concern an owner's or a coalition's own report, and on
+that technology they cost at most $3/2$ (destruction) and $1.543$
+(withholding) when every coalition is protected, independently of $n$. The cost of stability of
+\citet{BachrachEtAl2009,BachrachEtAl2018} is the smallest external payment
+that stabilises one given game. In our model every profile already has an
+efficient core allocation, so that cost is zero at each profile; the factors
+measured here arise from linking profiles.
+
+\paragraph{Frugality of procurement mechanisms.}
+A different measure of what truthfulness costs on networks is the
+overpayment of truthful procurement mechanisms. According to its abstract,
+\citet{ArcherTardos2007} consider buying an $s$--$t$ path whose edges are
+owned by agents with private costs, observe that on simple instances the
+Vickrey--Clarke--Groves mechanism pays $\Theta(n)$ times the cost of the
+path, in their notation, even when another path costs only $(1+\epsilon)$
+times as much, and show
+that on two large classes of graphs every min-function mechanism, a class
+containing every truthful mechanism with some further properties, can be
+forced to overpay as badly. \citet{ElkindSahaiSteiglitz2004} show that every
+truthful mechanism for this problem can be forced to pay the cost of the
+shortest path plus half the number of its edges times the difference between
+the costs of the second-shortest and the shortest path. According to its
+abstract, \citet{KarlinKempeTamir2005} define a frugality ratio for all
+monopoly-free set systems and give, for shortest-path and
+$r$-out-of-$k$-sets auctions, a mechanism that is always within a constant
+factor of optimal. In those models agents have private costs, the buyer
+selects a team, and payments are compared with a cost benchmark. Here owners
+report productive endowments, nothing is selected, every coalition must
+receive its stand-alone production, and payments are compared with
+production.
+
+\paragraph{Static cores and payment architecture.}
+Core allocations from dual prices of linear production games go back to
+\citet{Owen1975}; see also \citet{SametZemel1984}. According to its abstract, \citet{Cao2026} studies production functions
+whose induced games have nonempty cores at every endowment distribution and
+shows that a concave production function has this property if and only if
+it is homogeneous. The Leontief games with
+single-resource owners used in our lower bounds are weighted multi-glove
+games, whose total balancedness is shown by \citet{MorettiNorde2021}. Paying
+an owner the sum over goods of a per-good price times its holding is the
+architecture of the extended Aumann--Shapley method of
+\citet[Definition~2]{Sprumont2005}; the rules of Section~\ref{dim:section}
+have this form with different, subsidised prices. Supporting prices,
+marginal contributions, symmetrisation over relabellings, Chernoff bounds
+and union bounds are standard tools. What the paper adds are the exact
+factors of Theorem~\ref{dim:main} and the upper and lower bounds of
+Section~\ref{single:section}.
+
+\section{Model}\label{sec:model}
+
+\subsection{Institutions and rules}
+An \emph{institution} fixes a finite set $N$ of owners, $n=|N|$, a number $d$
+of resource types, a technology $F\colon\R_+^d\to\R_+$ and a report domain
+$\cB=\prod_{i\in N}\cB_i$. Owner $i$ reports a bundle $b_i\in\cB_i$. We write
+$b_S=\sum_{i\in S}b_i$ for $S\subseteq N$ and $C=b_N$ for the aggregate
+report. Each $\cB_i$ is a box
+$\{b_i\in\R_+^d:b_i\le\bar b_i\}$ with an endowment bound
+$\bar b_i\in[0,\infty]^d$; a zero coordinate of $\bar b_i$ means that owner
+$i$ cannot supply that resource. The domain is \emph{unbounded} if every
+coordinate of every $\bar b_i$ is infinite, so that $\cB_i=\R_+^d$, and
+\emph{bounded} if all are finite. In a \emph{single-resource} domain each
+owner can supply one resource only. In every case an owner who holds $b_i$
+can report any coordinatewise smaller bundle and cannot report more than it
+holds. Owners, technology and domain are the same in every comparison.
+
+The technology is finite-valued, coordinatewise nondecreasing, concave and
+positively homogeneous of degree one; $\mathfrak F_d$ denotes this class.
+Thus $F(0)=0$ and $F$ is superadditive,
+\begin{equation}\label{eq:superadditive}
+ F(x+y)=2F\bigl((x+y)/2\bigr)\ge F(x)+F(y).
+\end{equation}
+No continuity is assumed at the boundary of the orthant. A technology is
+\emph{min-linear with $K$ forms} if $F(C)=\min_{w\in V}w\cdot C$ for a set
+$V\subseteq\R_+^d$ of $K$ vectors; $\mathfrak M_d\subseteq\mathfrak F_d$
+denotes the min-linear technologies. The \emph{Leontief} technology is
+$F(C)=\min_{1\le e\le d}C_e$, with $K=d$. Linear production programs and
+maximum flows are min-linear (Corollary~\ref{prod:lp}).
+
+A \emph{rule} is an arbitrary map $y\colon\cB\to\R_+^N$; it need not be
+continuous, anonymous or linear. Write $y_S(b)=\sum_{i\in S}y_i(b)$. The rule
+\emph{covers} if
+\begin{equation}\label{eq:coverage}
+ y_S(b)\ge F(b_S)\qquad\text{for all }S\subseteq N\text{ and }b\in\cB,
+\end{equation}
+and it has \emph{factor} $\kappa\ge1$ if
+\begin{equation}\label{eq:funding}
+ y_N(b)\le\kappa F(C)\qquad\text{for all }b\in\cB.
+\end{equation}
+The subsidy is then at most $(\kappa-1)F(C)$. Coverage of $N$ gives
+$y_N(b)\ge F(C)$, and at $F(C)=0$ all payments vanish. An owner who reports
+zero may receive a positive payment when $F(C)>0$.
+
+\begin{definition}[Destruction-proofness and withholding-proofness]
+\label{def:contracts}
+Let $s\in\{1,2,\ldots\}\cup\{\infty\}$. Consider a coalition $S\subseteq N$
+with $|S|\le s$, a profile $b\in\cB$, and withdrawals $\delta$ with
+$0\le\delta_i\le b_i$ for $i\in S$ and $\delta_i=0$ for $i\notin S$. A rule
+$y$ is \emph{$s$-destruction-proof} if for all such $S,b,\delta$
+\begin{equation}\label{eq:dp}
+ y_S(b)\ge y_S(b-\delta),
+\end{equation}
+and \emph{$s$-withholding-proof} if for all such $S,b,\delta$
+\begin{equation}\label{eq:wp}
+ y_S(b)\ge y_S(b-\delta)+F(\delta_S).
+\end{equation}
+Members of $S$ with $\delta_i=0$ are allowed. For $s=1$ we say that the rule
+is destruction-proof or withholding-proof \emph{for single owners}, and for
+$s=\infty$ \emph{for every coalition}.
+\end{definition}
+
+Both conditions compare the same rule at two profiles of the same
+institution. Condition \eqref{eq:dp} says that the members of $S$, who can
+redistribute payments among themselves, do not receive more in total after
+some of them report less; nothing is earned from the unreported resources.
+For $s=1$ it says that $y_i(b_i,b_{-i})$ is nondecreasing in $b_i$.
+Condition \eqref{eq:wp} adds to the right-hand side what the pooled
+unreported resources produce. Since $F\ge0$, withholding-proofness implies
+destruction-proofness for the same $s$, so a lower bound for
+destruction-proof rules applies to withholding-proof rules and a
+withholding-proof rule is destruction-proof. Taking $\delta_i=b_i$ for all
+$i\in S$ in \eqref{eq:wp} gives $y_S(b)\ge F(b_S)$, so withholding-proofness
+implies coverage of the protected coalitions; coverage \eqref{eq:coverage}
+is required for all coalitions for every $s$. Neither condition addresses
+over-reports, private costs of supplying resources, or changes in the set
+of owners.
+
+For an institution $I$, a condition $X\in\{\DP,\WP\}$ and a size $s$, let
+$\kappa^X_s(I)$ be the infimum of the factors of nonnegative covering
+$s$-$X$-proof rules for $I$; the infimum need not be attained. Define
+\begin{equation}\label{eq:frontiers}
+ D_d^{X}=\sup\bigl\{\kappa^X_\infty(I):\ I\text{ has $d$ resources, a
+ technology in }\mathfrak F_d\text{, a bounded domain}\bigr\},
+ \quad X\in\{\DP,\WP\}.
+\end{equation}
+For single owners we use the unbounded domain. For a technology $F$ on
+$\R_+^d$ and $n$ owners let $\beta_n(F)=\kappa^{\DP}_1(I)$ for the
+institution $I$ with technology $F$, $n$ owners and the unbounded domain,
+and put
+\begin{equation}\label{eq:single-frontiers}
+\begin{aligned}
+ \bprod(K)&=\sup\{\beta_n(F): n,d\ge1,\ F\text{ min-linear with at most $K$
+ forms}\},\\
+ \beta^{\mathrm{own}}_n&=\sup_{d\ge1,\,F\in\mathfrak M_d}\beta_n(F),\qquad
+ \beta^{\mathrm{conc}}_n=\sup_{d\ge1,\,F\in\mathfrak F_d}\beta_n(F),\qquad
+ \beta^{\mathrm{dim}}_d=\sup_{n\ge1,\,F\in\mathfrak M_d}\beta_n(F).
+\end{aligned}
+\end{equation}
+Each infimum is taken for one institution; rules for different institutions
+are unrelated.
+
+\subsection{Two readings and two domains}
+
+\begin{observation}[Subsidised core and approximate core]\label{obs:readings}
+Let $\kappa\ge1$ and $x=y/\kappa$. The rule $y$ is nonnegative, covers, is
+$s$-destruction-proof and has factor $\kappa$ if and only if $x$ is
+nonnegative, $s$-destruction-proof, satisfies $x_N(b)\le F(C)$ and
+\begin{equation}\label{eq:approx-core}
+ x_S(b)\ge\frac{1}{\kappa}F(b_S)\qquad\text{for all }S\subseteq N,\ b\in\cB.
+\end{equation}
+The same equivalence holds for $s$-withholding-proofness if in
+\eqref{eq:wp} the term $F(\delta_S)$ is replaced by $F(\delta_S)/\kappa$ for
+$x$.
+\end{observation}
+\begin{proof}
+All conditions are linear inequalities in the payments, homogeneous except
+for the terms $F(b_S)$, $F(C)$ and $F(\delta_S)$; divide by $\kappa$.
+\end{proof}
+
+Every factor in this paper can therefore be read in two ways. With a sponsor,
+$y$ covers every coalition and costs at most $\kappa$ times production.
+Without a sponsor, $x$ distributes at most what is produced and is in the
+core up to the multiplicative factor $1/\kappa$. For withholding-proofness
+the second reading deters a coalition that would realise the fraction
+$1/\kappa$ of what its unreported resources produce.
+
+\begin{observation}[Domains]\label{obs:domains}
+Let $\cB'\subseteq\cB$ be two report domains for the same owners and
+technology. If a rule on $\cB$ is nonnegative,
+covers, has factor $\kappa$ and is $s$-destruction-proof or
+$s$-withholding-proof, then so is its restriction to $\cB'$.
+\end{observation}
+\begin{proof}
+Coverage and the factor are required profile by profile. Domains are
+products of boxes, so if $b\in\cB'$ and $0\le\delta\le b$ then
+$b-\delta\in\cB'$, and every comparison in
+\eqref{eq:dp} or \eqref{eq:wp} for $\cB'$ is a comparison for $\cB$.
+\end{proof}
+
+All upper-bound rules below are defined on the unbounded domain and
+therefore serve every domain. A lower bound proved on one domain holds on
+every larger domain. In particular the value of $D_d^{X}$ in
+\eqref{eq:frontiers} does not change if all domains are admitted.
+
+\begin{remark}[The benchmark at one profile]\label{rem:static}
+At each profile there are payments with factor one that cover every
+coalition. If $F$ is min-linear and $w\in V$ attains the minimum at $C$,
+the payments $w\cdot b_i$ sum to $F(C)$ and
+$w\cdot b_S\ge F(b_S)$. For $F\in\mathfrak F_d$ the same holds with a
+supporting price of $F$ on the face of the orthant spanned by $C$
+(Appendix~\ref{app:general}). The factors studied here are caused by the
+incentive conditions, which link different profiles.
+\end{remark}
+
+\section{Every coalition: the exact dimension factors}\label{dim:section}
+
+In this section every coalition is protected ($s=\infty$) and the technology
+is any $F\in\mathfrak F_d$. Continuity between different faces of the orthant
+is not assumed. Recall $D_d^{\DP}$ and $D_d^{\WP}$ from \eqref{eq:frontiers}.
+
+\begin{theorem}[Exact dimension factors]\label{dim:main}
+For every integer $d\ge1$,
+\begin{equation}\label{dim:frontiers}
+ D_d^{\DP}=\frac{d+1}{2},\qquad
+ D_d^{\WP}=1+c(d-1),
+ \qquad c\bigl(2-e^{-1/c}\bigr)=1,
+\end{equation}
+where $c$ is the unique solution in $(1/2,1)$; $c\simeq0.5430633898$.
+The upper bounds are attained by the payment formulas
+\eqref{dim:uniform-rule} and \eqref{dim:log-rule}, which are defined at every
+profile of the unbounded domain for arbitrary owners holding arbitrary
+bundles. At a report with exactly $k\ge1$ active resource coordinates these
+rules have the stronger factors $(k+1)/2$ and $1+c(k-1)$, and at the zero
+report they pay zero. The matching lower bounds hold for the Leontief
+technology $F(C)=\min_{1\le j\le d}C_j$ on bounded domains with unit boxes,
+as the number of owners grows.
+\end{theorem}
+
+The theorem is a worst-case statement over institutions with $d$ resources.
+It does not assert the same lower bound for every technology or for every
+fixed number of owners. The withholding-proof lower bound is proved in
+Appendix~\ref{app:wp-lower} on single-resource owners with unit intervals;
+that domain is contained in the domain of unit boxes, so by
+Observation~\ref{obs:domains} the bound also holds on unit boxes. The
+destruction-proof lower bound uses owners who report bundles of several
+resources (profile $P_2$ in the proof of
+Proposition~\ref{dim:finite-lower}); we do not know whether $(d+1)/2$ is
+also the worst case when every owner can supply only one resource. The lower bounds assume no anonymity, continuity,
+measurability, homogeneity or price representation of the rule; the proofs
+derive symmetric rules and prices from an arbitrary rule. By
+Observation~\ref{obs:readings}, the first equality says that a rule which is
+destruction-proof for every coalition and never pays out more than is
+produced can guarantee every coalition the fraction $2/(d+1)$ of its
+stand-alone production, and no larger fraction in general.
+
+\subsection{A destruction-proof rule with factor $(d+1)/2$}
+
+For an aggregate report $C=\sum_ib_i$ let $I=\{j:C_j>0\}$ and $k=|I|$.
+For $j\in I$ define the face average, with independent uniform shrinking of
+the other active coordinates, and the payments
+\begin{equation}\label{dim:uniform-rule}
+ A_j(C)=\int_{[0,1]^{I\setminus\{j\}}}
+ F\Bigl(C_j e_j+\sum_{\ell\in I\setminus\{j\}}u_\ell C_\ell e_\ell\Bigr)
+ \,du_{-j},\qquad
+ y_i(b)=\sum_{j\in I}\frac{b_{ij}}{C_j}A_j(C).
+\end{equation}
+An integral over an empty set of coordinates is its integrand, and all
+payments are zero when $I$ is empty.
+
+\begin{proposition}\label{dim:uniform-upper}
+The rule \eqref{dim:uniform-rule} is nonnegative, covers every coalition, is
+destruction-proof for every coalition at all profiles of the unbounded
+domain, and has total payment at most $(k+1)F(C)/2$ when $k\ge1$.
+\end{proposition}
+
+\begin{proof}
+For a coalition with aggregate holding $a$ and outsiders with fixed aggregate
+$o$, the coalition's payment for coordinate $j$ is
+\[
+ \frac{a_j}{a_j+o_j}A_j(a+o).
+\]
+Both nonnegative factors are nondecreasing under any coordinatewise increase
+of $a$. If a new coordinate becomes active, its own contribution is
+nonnegative. In each old face average, integrating over the newly active
+coordinate cannot lower the old integrand, in which that coordinate was
+identically zero. This proves \eqref{eq:dp} for every coalition and every
+finite withdrawal, including comparisons between different faces.
+
+For coverage, work in the $k$-dimensional active face. A finite concave
+function is locally Lipschitz and differentiable almost everywhere on the
+relative interior. At such a point $x$ its gradient $g(x)$ is nonnegative,
+and homogeneity gives $g(x)\cdot x=F(x)$. Moreover
+\begin{equation}\label{dim:gradient-majorant}
+ g(x)\cdot z\ge F(z)
+ \quad\text{for every nonnegative $z$ supported on this face.}
+\end{equation}
+This includes boundary points $z$: for $0<t<1$ apply the supporting
+inequality at $x$ to $(1-t)x+tz$ and combine it with concavity along the same
+segment. After subtracting $F(x)$ and dividing by $t$, Euler's identity
+gives \eqref{dim:gradient-majorant} without a limit at the boundary.
+
+Let $U_j$, $j\in I$, be independent uniform random variables on $[0,1]$ and
+write $U\odot C$ for the coordinatewise product. For almost every fixed
+$U_{-j}$, absolute continuity in one variable on $[\varepsilon,1]$ gives
+\[
+ C_j\int_\varepsilon^1
+ \partial_jF(u_jC_j,U_{-j}C_{-j})\,du_j
+ =F(C_j,U_{-j}C_{-j})-F(\varepsilon C_j,U_{-j}C_{-j})
+ \le F(C_j,U_{-j}C_{-j}).
+\]
+The derivatives are nonnegative. Letting $\varepsilon\downarrow0$ and using
+Tonelli's theorem yields $\E g_j(U\odot C)\le A_j(C)/C_j$. Averaging
+\eqref{dim:gradient-majorant} over $x=U\odot C$ gives
+$\sum_jz_jA_j(C)/C_j\ge F(z)$. Taking $z=b_S$ for a coalition $S$ proves
+coverage.
+
+Finally, two applications of concavity give
+\begin{align*}
+ \sum_{j\in I}A_j(C)
+ &\le\sum_{j\in I}
+ F\Bigl(C_je_j+\tfrac12\sum_{\ell\in I\setminus\{j\}}C_\ell e_\ell\Bigr)
+ \le kF\Bigl(\frac{k+1}{2k}C\Bigr)
+ =\frac{k+1}{2}F(C).
+\end{align*}
+For $k=1$ the formula pays exactly $F(C)$, and the empty face is immediate.
+\end{proof}
+
+\subsection{The matching lower bound for destruction-proofness}
+
+\citeauthor{Dogan2016}'s glove game already shows that the factor one is
+impossible for $d=2$. The next proposition gives the exact loss for every
+$d$ with a finite number of owners.
+
+\begin{proposition}[A finite obstruction]\label{dim:finite-lower}
+Let $d\ge2$ and $t\ge2$ be integers. Consider the Leontief technology
+$F(C)=\min_jC_j$ with $n=(d-1)t+1$ owners, each with endowment box
+$[0,1]^d$. Every nonnegative covering rule that is destruction-proof for
+every coalition has factor at least
+\begin{equation}\label{dim:finite-bound}
+ 1+\frac{(t-1)\bigl((d-1)t-1\bigr)}{2t^2+(d-3)t-1}.
+\end{equation}
+\end{proposition}
+
+For $d=2$ the bound \eqref{dim:finite-bound} is $1+(t-1)/(2t+1)$, which is
+$6/5$ with three owners and tends to $3/2$. For $d=2$ the same three
+profiles give the larger value $1+(t-1)/(2t)$, which is $5/4$ with three
+owners: there are no groups $1,\ldots,d-2$, so coverage at $P_0$ gives
+$2b\ge1$ directly in place of \eqref{dim:b-bound}. Only the limit $3/2$ is
+used below.
+
+\begin{proof}
+Suppose the factor is $\kappa$ and put $\eta=\kappa-1\ge0$. Average the rule
+over all permutations of the owner labels and of the resource labels. The
+domain and the technology are invariant under these finite groups, and
+nonnegativity, every coverage inequality, every inequality \eqref{eq:dp} and
+the factor are linear in the rule and are preserved. It therefore suffices
+to consider an invariant rule; symmetry is not assumed of the original rule.
+
+At profile $P_0$, put $t$ owners reporting one unit of resource $j$ and
+nothing else in each resource group $j=1,\ldots,d-2$, one such owner in each
+of the groups $d-1$ and $d$, and let the other $t-1$ owners report zero.
+Let the respective payments per owner be $a$, $b$ and $w\ge0$. Selecting one
+owner from each resource group produces one, and total production is one.
+Thus
+\[
+ (d-2)a+2b\ge1,\qquad
+ (d-2)ta+2b+(t-1)w\le\kappa.
+\]
+Subtracting gives $(d-2)(t-1)a+(t-1)w\le\eta$, whence
+\begin{equation}\label{dim:b-bound}
+ 2b\ge1-\frac{\eta}{t-1}.
+\end{equation}
+When $d=2$ the terms for the absent first groups are zero.
+
+At $P_1$, the $t-1$ zero reporters each report one unit of resource $d-1$.
+Inequality \eqref{eq:dp}, applied to these owners together with the original
+owner of resource $d-1$, shows that this group's payment at $P_1$ is at
+least $b+(t-1)w\ge b$. The first $d-1$ groups are now symmetric. If $S$ is
+their union, then $y_S(P_1)\ge(d-1)b$.
+
+At $P_2$, every member of the same coalition $S$ raises its report to one
+unit of each of the resources $1,\ldots,d-1$ and zero of resource $d$. These
+are increases within the unit boxes. The owner of resource $d$ is unchanged.
+Write $m=(d-1)t$. All $m$ members of $S$ now receive the same payment $p$;
+let $q$ be the payment of the last owner. One member of $S$ together with
+that owner produces one, so $p+q\ge1$, while $mp+q\le\kappa$. Consequently
+\[
+ (d-1)b\le y_S(P_1)\le y_S(P_2)=mp
+ \le\frac{m}{m-1}\,\eta.
+\]
+Combining this with \eqref{dim:b-bound} and rearranging gives
+\eqref{dim:finite-bound}; all denominators are positive. All $n$ owners are
+present throughout, and the proof never assumes that an owner who reports
+zero is paid zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dim:main}, destruction-proof part]
+Letting $t\to\infty$ in \eqref{dim:finite-bound} gives
+$D_d^{\DP}\ge(d+1)/2$ for $d\ge2$, and
+Proposition~\ref{dim:uniform-upper} with Observation~\ref{obs:domains} gives
+the reverse inequality. For $d=1$, homogeneity makes $F$ linear on its ray;
+linear payments and coverage of the grand coalition give $D_1^{\DP}=1$.
+\end{proof}
+
+\subsection{A withholding-proof rule with factor $1+c(d-1)$}
+
+Put $t_0=1-e^{-1/c}$. The defining equation for $c$ gives $c(1+t_0)=1$. The
+function $h(x)=x(2-e^{-1/x})$ has
+\[
+ h'(x)=2-e^{-1/x}(1+1/x)>1\quad(x>0),
+\]
+and $h(1/2)<1<h(1)$, which proves existence and uniqueness of $c$ in
+$(1/2,1)$. Let $U$ have density
+\begin{equation}\label{dim:log-law}
+ f_U(u)=\frac{c}{1-u}\,\ind_{(0,t_0)}(u).
+\end{equation}
+It has total mass $-c\log(1-t_0)=1$ and mean
+$c[-t_0-\log(1-t_0)]=c$. Use one common scalar in each face average:
+\begin{equation}\label{dim:log-rule}
+ H_j(C)=\E F\Bigl(C_je_j+U\sum_{\ell\ne j}C_\ell e_\ell\Bigr),
+ \qquad y_i(b)=\sum_{j:C_j>0}\frac{b_{ij}}{C_j}H_j(C).
+\end{equation}
+Terms for inactive coordinates are zero. The rules
+\eqref{dim:uniform-rule} and \eqref{dim:log-rule} are different.
+
+\begin{proposition}\label{dim:out-upper}
+The rule \eqref{dim:log-rule} is nonnegative, covers every coalition and is
+withholding-proof for every coalition at all profiles of the unbounded
+domain, and its total payment is at most $[1+c(k-1)]F(C)$ when $k\ge1$.
+\end{proposition}
+
+The proof is in Appendix~\ref{app:wp-upper}. Destruction-proofness and the
+budget follow as in Proposition~\ref{dim:uniform-upper}, the budget from
+$\E U=c$ and two applications of Jensen's inequality. For
+withholding-proofness one differentiates a coalition's payment along a
+restoration direction $z$ and shows that the derivative is at least $F(z)$.
+The derivative is affine in the fraction of each resource that the coalition
+holds, so it suffices to treat coalitions that hold all or none of each
+resource. A coalition holding nothing is handled by a scalar inequality for
+the law \eqref{dim:log-law}; a coalition holding at least two resources by
+$2c\ge1$; and a coalition holding exactly one resource by an inequality for
+concave functions on $[0,t_0]$, which is where the equation
+$c(1+t_0)=1$ is used with equality.
+
+\subsection{The matching lower bound for withholding-proofness}
+
+The lower bound $D_d^{\WP}\ge1+c(d-1)$ is proved in
+Appendix~\ref{app:wp-lower} for the Leontief technology with
+single-resource owners and unit report intervals. It has three steps.
+First, if a factor $\kappa$ were feasible for every number of owners, a
+compactness argument over owner counts and an averaging over integer
+dilations would produce nonnegative, degree-zero homogeneous, locally
+Lipschitz prices $p(C)$ that satisfy the budget, coverage and withholding
+inequalities for all real bundles (Lemma~\ref{dim:price-reduction}). Second,
+letting all but two resources become abundant gives a symmetric price rule
+for $\min\{A,B\}$ in which the expenditure on the long resource is at most
+$D=(\kappa-1)/(d-1)$ times the short quantity
+(Lemma~\ref{dim:pair-limit}). Third, for such a pair rule the
+withholding inequality along the diagonal direction $(h,h)$ is a
+differential inequality whose solution forces $D(2-e^{-1/D})\ge1$, that is,
+$D\ge c$ (Lemma~\ref{dim:pair-obstruction}). The argument is a contrapositive
+over finite institutions: for each $\kappa<1+c(d-1)$ some finite institution
+has no rule with factor $\kappa$. No explicit owner count is obtained for
+this part.
+
+\begin{remark}\label{dim:scope}
+Theorem~\ref{dim:main} concerns total payments to coalitions. It does not
+determine the factor for single owners, which is the subject of
+Section~\ref{single:section}. The integrals in \eqref{dim:uniform-rule} and
+\eqref{dim:log-rule} are payment formulas; no efficient evaluation for an
+arbitrary value oracle is asserted. A contract in which a coalition recovers
+only a fixed fraction of what its unreported resources produce lies between
+the two parts of the theorem and is not treated.
+\end{remark}
+
+\section{Single owners}\label{single:section}
+
+In this section only single owners are protected ($s=1$) and the domain is
+unbounded. A rule is called \emph{admissible} if it is nonnegative, covers
+every coalition \eqref{eq:coverage}, and is destruction-proof for single
+owners: each $y_i(b_i,b_{-i})$ is coordinatewise nondecreasing in $b_i$.
+Write $T=F(C)$ for grand production. All logarithms are natural.
+
+\subsection{Technologies with $K$ linear forms}\label{prod:section}
+
+Fix a nonempty finite family $V=\{w^1,\ldots,w^K\}\subseteq\R_+^d$ with a
+report-independent priority order, and let
+\[
+ F(C)=\min_{w\in V}w\cdot C .
+\]
+The family $V$ is the same at all reports. Its size may be exponential in a
+compact description of the technology.
+
+\begin{theorem}[Upper bound in the number of forms]\label{prod:upper}
+For every integer $j\ge2$ there is an admissible rule with factor
+\begin{equation}\label{prod:constant}
+ \kappa_j(K)=j+\frac{\log K+2\log j+1}{\alpha_j},\qquad
+ \alpha_j=\log\frac{j^3}{j^2+j-1}>0.
+\end{equation}
+With $L=\log K$ and $j=\max\{2,\lceil L/[\log(2+L)]^2\rceil\}$ this factor is
+$(1+o(1))\log K/\log\log K$ as $K\to\infty$, uniformly over owner counts,
+dimensions, technologies and reports. Profiles with $T=0$ receive zero, and
+for $K=1$ the rule pays $w\cdot b_i$ and has factor one.
+\end{theorem}
+
+\paragraph{The rule.}
+For $q\in(0,1)$ let $B_i$, $i\in N$, be independent bits with
+$\Prob(B_i=0)=q$; owner $i$ is \emph{deleted} when $B_i=0$. Choose the first
+minimiser of the uncapped objective of the remaining owners,
+\[
+ W(b,B)=\operatorname*{first\,argmin}_{w\in V}
+               \sum_i B_i(w\cdot b_i),\qquad
+ a_i(w,b)=\min\{w\cdot b_i,T\}.
+\]
+Only the payment contribution $a_i$ is capped. Put
+\begin{align}
+ z_i^q&=\E a_i(W,b),&
+ p_i^q&=\E[a_i(W,b)\mid B_i=0],\label{prod:p}\\
+ m_i^q&=\E_{B_{-i}}\Bigl[F\Bigl(b_i+\sum_{h\ne i}B_hb_h\Bigr)
+                         -F\Bigl(\sum_{h\ne i}B_hb_h\Bigr)\Bigr],
+ &r_i^q&=qp_i^q+(1-q)m_i^q.\label{prod:hybrid}
+\end{align}
+The payment is the deterministic quantity
+\begin{equation}\label{prod:payment}
+ y_i(b)=j\int_0^{1/j}r_i^q(b)\,dq.
+\end{equation}
+At a fixed profile these quantities are polynomials in $q$. The random bits
+only define a finite expectation; the rule is deterministic, and no
+continuity or genericity of the reports is needed. In words: a deleted
+owner is paid at the price selected by the others, capped at grand
+production, and a present owner is paid its marginal product among the
+present owners; the deletion probability is averaged over $[0,1/j]$.
+
+\begin{proof}[Proof of Theorem~\ref{prod:upper}]
+\emph{Admissibility.} Conditional on $B_i=0$, every score and the selected
+form are independent of $b_i$. For that fixed nonnegative form both
+$w\cdot b_i$ and $T$ are nondecreasing in $b_i$, so their minimum is. In
+$m_i^q$ the second term is independent of $b_i$ and the first is
+nondecreasing. Nonnegative mixtures with report-independent weights preserve
+monotonicity and nonnegativity.
+
+For any $w$ and $S$, if some $i\in S$ has $w\cdot b_i\ge T$ then
+$\sum_{i\in S}a_i(w,b)\ge T\ge F(b_S)$. Otherwise no term in $S$ is capped
+and the sum is $w\cdot b_S\ge F(b_S)$. Thus the capped contributions of
+every fixed form cover every coalition, and so does $z^q$. Fix $B_{-i}$ and
+let $w_1$ be the minimiser selected when $B_i=1$. The value without $i$ is
+at most the objective of this same form without $i$, whence
+\begin{equation}\label{prod:endpoint}
+ F\Bigl(b_i+\sum_{h\ne i}B_hb_h\Bigr)-F\Bigl(\sum_{h\ne i}B_hb_h\Bigr)
+ \ge w_1\cdot b_i=a_i(w_1,b).
+\end{equation}
+The equality holds because $w_1\cdot b_i$ is a nonnegative summand of the
+selected value with $i$ present, which is at most $T$. Averaging gives
+$r_i^q\ge z_i^q$, and hence coverage for $r^q$ and for $y$.
+
+\emph{Budget identity.} Define $g(q)=\E F(\sum_iB_ib_i)$,
+$Z(q)=\sum_i z_i^q$ and $R(q)=\sum_i r_i^q$. Capping leaves the contribution
+of every present owner unchanged:
+\[
+ \sum_iB_i a_i(W,b)=F\Bigl(\sum_iB_ib_i\Bigr).
+\]
+Consequently $q\sum_i p_i^q=Z-g$. Differentiating the polynomial $g$ gives
+$\sum_i m_i^q=-g'$, so $R=Z-g-(1-q)g'$. Since $g(0)=T$ and $g\ge0$, for
+$0<\eta<1$ integration by parts gives
+\begin{equation}\label{prod:integral}
+ \int_0^\eta R\,dq=\int_0^\eta Z\,dq+T-(1-\eta)g(\eta)
+                         -2\int_0^\eta g\,dq
+ \le\int_0^\eta Z\,dq+T.
+\end{equation}
+
+\emph{Tail bound.} Suppose $T>0$. For each fixed form let
+$\theta_i(w)=a_i(w,b)/T\in[0,1]$ and $\rho_w=\sum_i\theta_i(w)$. The selected
+form satisfies $\sum_iB_i\theta_i(W)\le1$. For $\lambda>0$ put
+$\alpha=-\log(q+(1-q)e^{-\lambda})$. The convex function
+$u\mapsto\log(q+(1-q)e^{-\lambda u})$ lies below its chord $-\alpha u$ on
+$[0,1]$. Independence and Markov's inequality give, for every fixed $w$,
+\[
+ \Prob\Bigl(\sum_iB_i\theta_i(w)\le1\Bigr)
+ \le e^\lambda\prod_i\bigl(q+(1-q)e^{-\lambda\theta_i(w)}\bigr)
+ \le e^{\lambda-\alpha\rho_w}.
+\]
+A union bound over the $K$ forms and integration of the tail yield
+\begin{equation}\label{prod:chernoff}
+ \Prob(\rho_W\ge x)\le\min\{1,K e^{\lambda-\alpha x}\},\qquad
+ \frac{Z(q)}T=\E\rho_W\le\frac{\log K+\lambda+1}{\alpha}.
+\end{equation}
+Take $\eta=1/j$ and $\lambda=2\log j$. For $q\le1/j$,
+$q+(1-q)e^{-\lambda}\le(j^2+j-1)/j^3$, so $\alpha\ge\alpha_j$, and
+\eqref{prod:integral}--\eqref{prod:chernoff} give \eqref{prod:constant}.
+For the displayed choice of $j$, as $L\to\infty$,
+$j\sim L/(\log L)^2$, $\alpha_j\sim\log L$ and $j=o(L/\log L)$, which proves
+the asymptotic statement.
+
+\emph{Boundary cases.} If $T=0$ all masked production values and capped
+contributions vanish. If $K=1$ no contribution is capped,
+$p_i^q=m_i^q=w\cdot b_i$ and $y_i=w\cdot b_i$. Finally, writing $1_S$ for the
+indicator of a set $S\subseteq N\setminus\{i\}$ of present owners, each term
+of $r_i^q$ is
+$q^{n-1-|S|}(1-q)^{|S|}[q\,a_i(W(b,1_S),b)+(1-q)(F(b_{S\cup\{i\}})-F(b_S))]$,
+whose integral over $[0,1/j]$ is a finite sum with rational coefficients.
+Payments are therefore exact rationals for rational data. No efficient
+enumeration of masks or forms is claimed.
+\end{proof}
+
+\begin{corollary}[Production programs and networks]\label{prod:lp}
+Theorem~\ref{prod:upper} applies to
+$F(C)=\max\{\pi\cdot x:x\ge0,\ Ax\le C\}$ for a fixed matrix $A\ge0$ with
+every activity column nonzero and fixed positive profits $\pi$; $V$ can be
+the set of vertices of $\{w\ge0:A^{\top}w\ge\pi\}$. For single-commodity
+directed flow, with one resource per edge, $V$ can be the set of
+characteristic vectors of the inclusion-minimal source--sink edge cuts,
+which we call \emph{structural cuts}.
+\end{corollary}
+\begin{proof}
+Each activity is bounded by a positive entry in its column, so the feasible
+production set is compact at every finite $C$. The dual polyhedron is
+nonempty and pointed. Strong duality and attainment at a vertex give the
+min-linear representation, including at boundary capacities. For networks,
+max-flow/min-cut gives the representation by cuts; cuts that are not
+inclusion-minimal can be removed because capacities are nonnegative. Owners
+and forms are the same at all profiles.
+\end{proof}
+
+The cap in $a_i$ is needed for the budget, and Appendix~\ref{app:single-misc}
+gives a two-owner example in which the same rule without the cap has
+unbounded factor. It also contains a worked numerical example of the rule.
+
+\paragraph{Finite values.}
+Theorem~\ref{prod:upper} is explicit for every $K$, and its asymptotic
+equivalence with $\log K/\log\log K$ sets in slowly. Table~\ref{tab:finiteK}
+lists $\min_j\kappa_j(K)$, evaluated from \eqref{prod:constant}, together
+with the lower bound that Lemma~\ref{lem:weighted-hierarchy} certifies at the
+parameters used in the proof of Theorem~\ref{single:lower}. At $K=10^6$ the
+explicit upper bound is $17.1$, the certified worst-case lower bound is
+$1.97$, and $\log K/\log\log K=5.3$. The ratio of the explicit upper bound to
+$\log K/\log\log K$ is $3.2$ at $K=10^6$ and still $2.4$ at $K=10^{100}$. For
+$K\le8$ the bound $K$ of Proposition~\ref{marginal:baseline} is smaller
+than every $\kappa_j(K)$. The choice of $j$ in the theorem is made for the
+asymptotic statement; at $K=10^6$ it gives $j=2$ and $\kappa_2=36.5$, while
+$j=6$ is best.
+
+\begin{table}[t]
+\caption{Single owners, destruction-proofness, technologies with at most $K$
+linear forms. Upper bound: $\min\{K,\min_j\kappa_j(K)\}$ from
+\eqref{prod:constant} and Proposition~\ref{marginal:baseline}, with the
+minimising $j$; it holds for every technology with $K$ forms. Lower bound:
+the largest value that Lemma~\ref{lem:weighted-hierarchy} certifies for a
+Leontief technology with at most $K$ resources at the parameters
+\eqref{single:params} with $k=\lceil2\ell Z\rceil$ exactly, over
+$d_0=2,\ldots,46$ (Appendix~\ref{app:numerics}); it bounds the worst case
+$\bprod(K)$. Since \eqref{single:params} allows any larger $k$, the column
+is a conservative certificate and not the best value the lemma gives. The
+program that computes the table is described in
+Appendix~\ref{app:numerics}.}
+\label{tab:finiteK}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$K$ & certified lower bound & upper bound & best $j$ & $\log K/\log\log K$\\
+\midrule
+$2$        & $1$     & $2$     & --  & --\\
+$10$       & $1$     & $9.00$  & $4$ & $2.76$\\
+$10^{2}$   & $1$     & $10.90$ & $4$ & $3.02$\\
+$10^{3}$   & $1.32$  & $12.62$ & $5$ & $3.57$\\
+$10^{4}$   & $1.32$  & $14.19$ & $5$ & $4.15$\\
+$10^{6}$   & $1.97$  & $17.07$ & $6$ & $5.26$\\
+$10^{9}$   & $2.30$  & $20.99$ & $7$ & $6.84$\\
+$10^{12}$  & $2.99$  & $24.60$ & $8$ & $8.33$\\
+$10^{24}$  & $4.66$  & $37.34$ & $11$ & $13.77$\\
+$10^{50}$  & $8.33$  & $60.80$ & $16$ & $24.26$\\
+$10^{100}$ & $14.66$ & $99.70$ & $24$ & $42.33$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Bounds in the numbers of owners and resources}
+\label{general:section}
+
+The number of forms can be much larger than the description of the
+technology. The next theorem bounds the factor directly by the numbers of
+owners and resources, for every technology in $\mathfrak F_d$; no min-linear
+representation is needed.
+
+\begin{theorem}[Owner and dimension bounds]\label{general:sqrt}
+For all $n,d\ge1$ and every $F\in\mathfrak F_d$ there is an admissible rule
+on the unbounded domain with
+\begin{equation}\label{general:combined}
+ y_N(b)\le
+ \min\Bigl\{d,\ n\sqrt{\frac{2}{n+1}},\ 1+2\sqrt d\Bigr\}\,T .
+\end{equation}
+Each of the three bounds is uniform in the other parameter, and each holds
+when $F$ has downward discontinuities at the boundary of the orthant. More
+precisely, for every fixed $0<a<1$ the supporting-price rule
+\eqref{general:rule}, averaged over deletion probabilities in $[0,a]$, has
+both factors
+\begin{align}
+ \Lambda^{\mathrm{own}}_n(a)&=\frac{na}{2}+
+ \frac{n[1-(1-a)^{n+1}]}{(n+1)a},\label{general:owner}\\
+ \Lambda^{\mathrm{dim}}_d(a)&=\frac{1+2d[-a-\log(1-a)]}{a},
+ \label{general:dimension}
+\end{align}
+and \eqref{general:owner} remains valid at $a=1$.
+\end{theorem}
+
+The proof is in Appendix~\ref{app:general}. The rule has the same structure
+as \eqref{prod:payment}: deleted owners are paid at a capped supporting price
+of $F$ at the aggregate bundle of the present owners, and present owners are
+paid their marginal products. The bound $n\sqrt{2/(n+1)}$ uses only that a
+capped payment is at most $T$; the bound $1+2\sqrt d$ uses a coordinatewise
+estimate of capped prices and Lemma~\ref{general:reciprocal}. The rule is
+chosen from the public numbers $n$ and $d$ before reports are made; no
+pointwise minimum of payment vectors is taken.
+
+\begin{remark}[The term $d$]\label{rem:dplus1}
+The rule \eqref{dim:uniform-rule} is destruction-proof for every coalition
+and hence for single owners. By Proposition~\ref{dim:uniform-upper} the term
+$d$ in \eqref{general:combined} can be replaced by $(d+1)/2$, which is
+smaller than $1+2\sqrt d$ for $d\le17$. For two owners the bound
+$n\sqrt{2/(n+1)}=1.63$ is not optimal: the Shapley payments are admissible
+with factor one (Proposition~\ref{prod:uncapped}).
+\end{remark}
+
+The simplest admissible rule pays each owner its marginal product in the
+grand coalition. It is the source of the term $d$ in
+\eqref{general:combined}, and it is the one rule in this section that is
+also withholding-proof.
+
+\begin{proposition}[Grand-marginal rule]\label{marginal:baseline}
+For $F\in\mathfrak F_d$ let $U_i(b)=F(C)-F(C-b_i)$. The rule $U$ is
+admissible, is withholding-proof for single owners, and satisfies
+$U_N(b)\le\min\{d,n\}\,T$. If $F$ is min-linear with $K$ forms then also
+$U_N(b)\le K\,T$.
+\end{proposition}
+\begin{proof}
+Monotonicity gives $U_i\ge0$. The subtracted term does not depend on $b_i$
+and $F(C)$ is nondecreasing in $b_i$, so $U_i$ is nondecreasing in $b_i$.
+If owner $i$ reports $b_i-\delta$ instead of $b_i$, the subtracted term is
+unchanged and the payment falls by $F(C)-F(C-\delta)\ge F(\delta)$ by
+\eqref{eq:superadditive}; this is \eqref{eq:wp} for $s=1$. For coverage,
+let $u$ be a supporting price at $C$ as in Remark~\ref{rem:static}, so that
+$u\cdot C=F(C)$ and $u\cdot z\ge F(z)$ for $0\le z\le C$. Then
+$U_i\ge u\cdot C-u\cdot(C-b_i)=u\cdot b_i$ and
+$U_S\ge u\cdot b_S\ge F(b_S)$.
+
+Suppose $T>0$ and put $\rho_i=\max_{e:C_e>0}b_{ie}/C_e\le1$. Then
+$C-b_i\ge(1-\rho_i)C$, so $U_i\le\rho_iT$ by monotonicity and homogeneity,
+and $\sum_i\rho_i\le\sum_{e:C_e>0}\sum_ib_{ie}/C_e\le d$. Also $U_i\le T$,
+which gives the bound $nT$. Let $F$ be min-linear and choose for each owner
+a form $w(i)\in V$ minimising $w\cdot(C-b_i)$. For a nonempty group $G$ of
+owners with the same form $w$, writing $A=w\cdot C\ge T$,
+\[
+ \sum_{i\in G}U_i=|G|(T-A)+w\cdot b_G
+ \le|G|T-(|G|-1)A\le T .
+\]
+There are at most $K$ groups.
+\end{proof}
+
+\subsection{Lower bounds}\label{dag:section}
+
+A \emph{network institution} is a finite directed graph with a source and a
+sink and one owner per edge, each owner reporting the capacity of its edge;
+coalition worth is the maximum source--sink flow through the coalition's
+edges. This is a single-resource domain with one resource per edge. The
+number of structural cuts depends on the graph and not on the reports. Let
+$\bdag(K)$ be the supremum of $\kappa^{\DP}_1(I)$ over network institutions
+$I$ on simple directed acyclic graphs with at most $K$ structural cuts. Recall $\bprod$, $\beta^{\mathrm{own}}_n$,
+$\beta^{\mathrm{conc}}_n$ and $\beta^{\mathrm{dim}}_d$ from
+\eqref{eq:single-frontiers}.
+
+\begin{theorem}[Lower bounds for single owners]\label{single:lower}
+\leavevmode
+\begin{enumerate}
+\item[(i)] As $K\to\infty$,
+\[
+ \bdag(K)=(1+o(1))\frac{\log K}{\log\log K},\qquad
+ \bprod(K)=(1+o(1))\frac{\log K}{\log\log K}.
+\]
+The lower bound for $\bdag$ holds along an explicit sequence of simple
+directed acyclic graphs at their exact numbers of structural cuts, and for
+the worst case with at most $K$ cuts; no statement is made for every exact
+number of cuts. The graphs are explicit; their cut numbers are known exactly
+as a product $k\chi_{m,m}$ in which the factor $\chi_{m,m}$ is bounded but
+not computed (Appendix~\ref{app:dag}).
+\item[(ii)] As $n\to\infty$ along all integers,
+\[
+ (1-o(1))\frac{\log n}{\log\log n}\le\beta^{\mathrm{own}}_n
+ \le\beta^{\mathrm{conc}}_n\le n\sqrt{\frac{2}{n+1}} .
+\]
+\item[(iii)] As $d\to\infty$ along all integers,
+\[
+ (1-o(1))\frac{\log d}{\log\log d}\le\beta^{\mathrm{dim}}_d
+ \le\sup_{n\ge1,\,F\in\mathfrak F_d}\beta_n(F)
+ \le\min\Bigl\{\frac{d+1}{2},\ 1+2\sqrt d\Bigr\}.
+\]
+\end{enumerate}
+The lower bounds in (ii) and (iii), and the lower bound for $\bprod$ in (i),
+hold for Leontief technologies $F(C)=\min_eC_e$, already on single-resource
+domains. In (ii) the number of resources grows with $n$, and in (iii) the
+number of owners grows with $d$.
+\end{theorem}
+
+Since withholding-proofness implies destruction-proofness, the lower bounds
+hold for rules that are withholding-proof for single owners. The upper bounds
+are Theorems~\ref{prod:upper} and~\ref{general:sqrt},
+Corollary~\ref{prod:lp} and Remark~\ref{rem:dplus1}. All lower bounds come
+from one counting argument, stated next for Leontief technologies and
+adapted to networks in Appendix~\ref{app:dag}.
+
+\begin{lemma}[Weighted-profile hierarchy]\label{lem:weighted-hierarchy}
+Fix integers $d_0\ge1$, $m>d_0$ and $k\ge2$, and a real $\alpha>0$. Consider
+the Leontief technology on $k$ resources with $m$ owners of each resource
+on the single-resource domain in which each owner reports any nonnegative
+amount of its own resource. Set
+\[
+ A=(d_0+1)m-d_0^2,\quad \lambda=A/\alpha,\quad
+ Z=\sum_{h=0}^{d_0}\frac{\lambda^h}{h!},\quad
+ p_h=\frac{\lambda^h}{h!\,Z}.
+\]
+Every admissible rule has factor
+\begin{equation}\label{eq:weighted-bound}
+ \kappa\ge\frac{A}{(1+\alpha)\mathcal T},\qquad
+ \mathcal T=m+(m-1)\sum_{r=1}^{d_0}
+             \Bigl(\sum_{h=r}^{d_0} p_h\Bigr)^k
+ \le m\bigl[1+d_0 e^{-kp_0}\bigr].
+\end{equation}
+\end{lemma}
+
+The proof (Appendix~\ref{app:hierarchy}) uses only profiles in which every
+report is $1$ or $m$. A resource whose owners include $h$ reports equal to
+$m$ has \emph{type} $h$. Two coalition inequalities at each profile bound a
+weighted sum of the payments to owners reporting $1$ from below. Raising one
+such report to $m$ moves its resource from type $h$ to type $h+1$, and
+destruction-proofness bounds the owner's old payment by its new one.
+Averaging over profiles whose types are independent with the truncated
+Poisson law $p$ makes every such transfer land on the budget of the
+destination profile with total weight $\alpha$. The parameters
+\begin{equation}\label{single:params}
+ \ell=\lceil\log(d_0+1)\rceil,\quad g=\lceil\sqrt{\ell}\,\rceil,\quad
+ m=d_0g,\quad\alpha=1/g,\quad k\ge\lceil2\ell Z\rceil
+\end{equation}
+give $\kappa\ge(1-o(1))d_0$ with $\log k=(1+o(1))d_0\log d_0$, which is the
+rate in Theorem~\ref{single:lower}. In the network version each resource is
+replaced by a module of parallel branches between shared fans of auxiliary
+edges; the auxiliary edges belong to owners whose payments are accounted for
+separately, and no edge is free. Proposition~\ref{dag:subdivision} shows why
+that accounting is needed: after every edge of a network is subdivided into
+two separately owned edges, an admissible rule with factor one exists.
+
+\section{Raising a core selection is costly}\label{floor:section}
+
+Suppose a baseline rule $q$ selects an efficient core allocation at every
+profile: $q_N(b)=F(C)$ and $q_S(b)\ge F(b_S)$ for all $S$. A sponsor who has
+committed to $q$ might restore incentives by topping payments up, never
+paying an owner less than $q$ does. The cheapest way to do so is to pay
+each owner the largest baseline payment it could obtain by reporting less,
+\begin{equation}\label{eq:envelope}
+ E_i^q(b)=\sup_{0\le a_i\le b_i}q_i(a_i,b_{-i}) .
+\end{equation}
+The next proposition shows that this repair costs a factor linear in the
+number of owners on a simple family of technologies, for every baseline.
+The statement binds only rules that respect the floor $q$; the rules of
+Section~\ref{single:section} do not.
+
+\begin{proposition}[Monotone envelope of a core selection]\label{floor:prop}
+Let $F$ be min-linear, the domain unbounded, and $q$ a rule that selects an
+efficient core allocation at every profile.
+\begin{enumerate}
+\item[(a)] The rule $E^q$ in \eqref{eq:envelope} is finite, covers every
+coalition and is destruction-proof for single owners. Every rule $y$ that is
+destruction-proof for single owners and satisfies $y_i(b)\ge q_i(b)$ for all
+$i$ and $b$ satisfies $y\ge E^q$.
+\item[(b)] For every integer $g\ge2$ there is a min-linear technology with
+$g$ forms with coefficients in $\{0,1\}$, on $d=2g$ resources with $n=2g$
+owners, such that for every such $q$ some profile $b$ has
+\begin{equation}\label{eq:core-bound}
+ E^q_N(b)\ge\frac{g+3}{4}\,F(C)=\frac{n+6}{8}\,F(C).
+\end{equation}
+The profile may depend on $q$.
+\end{enumerate}
+Consequently, on that institution every rule that is destruction-proof for
+single owners and never pays an owner less than $q$ has factor at least
+$(n+6)/8$.
+\end{proposition}
+
+\begin{proof}
+(a) An under-report does not increase production, so
+$q_i(a_i,b_{-i})\le F(C)$ and the supremum is finite. The set over which it
+is taken grows with $b_i$, which proves destruction-proofness. The choice
+$a_i=b_i$ gives $E^q\ge q$ and hence coverage. If $y$ is destruction-proof
+and dominates $q$, then
+$y_i(b)\ge y_i(a_i,b_{-i})\ge q_i(a_i,b_{-i})$ for every $0\le a_i\le b_i$;
+take the supremum.
+
+(b) Partition the owners into $g$ pairs $(h_j,l_j)$, give each owner its own
+resource, and put $F(C)=\min_j(C_{h_j}+C_{l_j})$. Call the pairs
+\emph{pools}. At profile $\Pi_j$, pool $j$ has capacities $(1,1)$ and every
+other pool has capacities $(4,1)$, the first entry being that of $h$. At
+profile $\Pi_{ij}$, pools $i$ and $j$ have capacities $(1,1)$ and the other
+pools have $(4,1)$. Every such profile has production $2$, and $\Pi_{ij}$ is
+obtained from $\Pi_j$ by owner $h_i$ alone reducing its report from $4$ to
+$1$.
+
+At $\Pi_j$, the coalition of both owners of pool $j$ and the owners $h$ of
+all other pools has value $2$. Efficiency therefore forces all owners $l$ of
+the large pools to receive zero. A coalition of either owner of pool $j$
+with all owners $l$ of the large pools has value $1$, forcing each owner of
+pool $j$ to receive at least $1$. Thus the core is the single allocation
+that pays these two owners $1$ each.
+
+At $\Pi_{ij}$, the same argument first makes all payments to the owners $l$
+of the remaining large pools zero. Each coalition containing one owner from
+each of the pools $i$ and $j$ and all those owners $l$ has value $1$. Two
+disjoint choices force the four payments in the small pools to total at
+least $2$, so all other payments vanish, and the four cross-pair
+inequalities with efficiency give exactly
+\[
+ (x_{h_i},x_{l_i};x_{h_j},x_{l_j})
+       =(\mu,\mu;1-\mu,1-\mu),\qquad 0\le\mu\le1.
+\]
+Set $a_{ij}=q_{h_i}(\Pi_{ij})$. Then $a_{ij}+a_{ji}=1$. At $\Pi_j$ the two
+owners of pool $j$ have envelope payment at least $1$, and each $h_i$,
+$i\ne j$, has envelope payment at least $a_{ij}$, so
+$E^q_N(\Pi_j)\ge2+\sum_{i\ne j}a_{ij}$. Averaging over $j$ gives a profile
+$\Pi_j$ with $E^q_N(\Pi_j)\ge2+(g-1)/2$. Dividing by the production $2$ gives
+\eqref{eq:core-bound}.
+\end{proof}
+
+The least monotone majorant in (a) is an elementary order construction, and
+that efficient core selection conflicts with single-owner
+destruction-proofness is the result of \citet{HuangEtAl2025}. For abstract
+games the conflict is older. \citet{Arin2011} studies core concepts on
+balanced games when the worth of every coalition containing one player
+rises and all other worths stay fixed, which is the change induced by an
+owner reporting more. He reports Young's result that no core concept is
+monotonic in this sense and proves, with a four-player example, that none
+satisfies even his weaker strong core monotonicity (Theorem~3 of the working
+paper). These are qualitative statements. Part (b) is a quantitative
+version on a family where the conflict grows with the number of owners. The technology in (b) has $K=g=n/2$ forms. For it,
+Theorem~\ref{prod:upper} gives an admissible rule with factor
+$\kappa_j(n/2)$ and Theorem~\ref{general:sqrt} one with factor
+$n\sqrt{2/(n+1)}$. Both are $o(n)$: an admissible rule that is free to pay
+some owner less than the core selection does is cheaper by an unbounded
+factor.
+
+\section{Scope and open questions}\label{sec:discussion}
+
+\paragraph{What the conditions do not cover.}
+Utility is the payment, plus stand-alone production of unreported resources
+under withholding-proofness. Supplying a resource has no private cost.
+Owners cannot report more than they hold, cannot split into several owners
+or merge, and the set of owners is fixed; \citet{HuangEtAl2025} treat
+splitting and merging in flow games. The rules are deterministic. A sponsor's
+objective is not modelled; Observation~\ref{obs:readings} gives the reading
+that needs no sponsor.
+
+\paragraph{Computation.}
+The rule of Theorem~\ref{prod:upper} is a finite sum over subsets of owners
+and uses the list of $K$ forms, which can be exponentially long in the
+description of a network or a production program. The rules of
+Section~\ref{dim:section} are integrals of $F$. Exact rational evaluation is
+possible for rational min-linear data. We claim no polynomial-time
+implementation.
+
+\paragraph{Single owners: the gap in $n$ and $d$.}
+For single owners the worst-case factor over technologies in
+$\mathfrak F_d$ lies between $(1-o(1))\log d/\log\log d$ and
+$\min\{(d+1)/2,1+2\sqrt d\}$, and in terms of the number of owners between
+$(1-o(1))\log n/\log\log n$ and $n\sqrt{2/(n+1)}$. For Leontief technologies
+the lower bound is the truth to first order, by
+Theorem~\ref{prod:upper} with $K=d$. We do not know whether technologies
+with many more supporting forms than resources force a polynomial factor.
+For every coalition the corresponding question is settled by
+Theorem~\ref{dim:main}.
+
+\paragraph{Finite parameters.}
+Table~\ref{tab:finiteK} shows a wide interval between the explicit upper
+bound and the certified lower bound at every moderate $K$. Exact optimal
+factors for small numbers of forms, resources and owners are not known,
+apart from the cases with factor one (one form; two owners) and the exact
+all-coalition factors.
+
+\paragraph{Between the conditions.}
+Theorem~\ref{dim:main} treats coalitions that recover nothing or everything
+from unreported resources, and all coalitions at once. We do not treat
+partial recovery, for which \citet{Thomson2024} reports that the
+impossibility in exchange economies persists, nor protection of coalitions
+up to a given size $1<s<\infty$. The lower bounds of Theorem~\ref{dim:main} are
+worst-case over the number of owners; for a fixed small number of owners
+Proposition~\ref{dim:finite-lower} gives smaller values, and the exact
+dependence on $n$ is open. For withholding-proofness the lower-bound
+argument gives no explicit number of owners.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{manuscript}
+
+\appendix
+
+\section{Proof of Proposition~\ref{dim:out-upper}: the withholding-proof rule}
+\label{app:wp-upper}
+
+Recall $t_0=1-e^{-1/c}$, $c(1+t_0)=1$, the law \eqref{dim:log-law} of $U$
+with $\E U=c$, and the rule \eqref{dim:log-rule}.
+
+\begin{lemma}[Two scalar inequalities]\label{dim:scalar}
+For $x\in\R_{++}^k$, $k\ge2$,
+\begin{equation}\label{dim:ray-lemma}
+ \sum_{j=1}^k\frac{\E\min\{x_j,U\min_{\ell\ne j}x_\ell\}}{x_j}\ge1.
+\end{equation}
+If $\Psi\colon[0,1]\to\R_+$ is nondecreasing and concave and $0\le t\le t_0$,
+then, with derivatives taken almost everywhere,
+\begin{equation}\label{dim:hinge-lemma}
+ \int_0^{t_0}[\Psi(u)-u\Psi'(u)]\,du
+ =2\int_0^{t_0}\Psi(u)\,du-t_0\Psi(t_0)
+ \ge t_0\Psi(t)-t\Psi(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \eqref{dim:ray-lemma}, choose one smallest coordinate $\mu$, let $\sigma$
+be the second-smallest coordinate, counting multiplicity, and put
+$t=\mu/\sigma$. The smallest coordinate contributes
+\[
+ \varphi(t)=\E\min\{1,U/t\}
+ =\begin{cases}
+ 1-c-c(1-t)\log(1-t)/t,&0<t\le t_0,\\
+ c/t,&t_0\le t\le1.
+ \end{cases}
+\]
+A second-smallest coordinate contributes $ct$, and all other terms are
+nonnegative. If $t\le t_0$, then
+$\varphi(t)+ct-1=c(1-t)[-1-\log(1-t)/t]\ge0$.
+If $t\ge t_0$, then $\varphi(t)+ct=c(t+t^{-1})\ge2c>1$.
+
+For \eqref{dim:hinge-lemma}, a possible downward jump of $\Psi$ at zero may be
+filled with the right limit. This does not change the integral and only
+strengthens the assertion when $t=0$. A finite nondecreasing concave
+function is continuous from the left at one: apply concavity to a segment
+ending at one and let the segment parameter tend to one. After filling
+zero, therefore, $\Psi$ is continuous on $[0,1]$. The integral identity follows
+by integration by parts from a positive endpoint and passage to zero;
+boundedness gives $u\Psi(u)\to0$.
+
+A continuous piecewise-linear nondecreasing concave function on $[0,1]$ is a
+nonnegative constant plus a nonnegative linear function plus a positive
+linear combination of hinges $\min\{u,\tau\}$, $0<\tau\le1$. For a constant
+$\Gamma$, the left side of the inequality minus the right side is
+$t\Gamma$; for $\Gamma u$ it is $t\Gamma(1-t_0)$. For the hinge with
+parameter $\tau$ it is
+\[
+ \begin{cases}
+ \tau(t-\tau),&\tau\le t,\\
+ (\tau-t)(t_0-\tau),&t<\tau<t_0,\\
+ t(\tau-t_0),&\tau\ge t_0.
+ \end{cases}
+\]
+Each is nonnegative. Linear interpolation on increasingly fine grids
+approximates a continuous concave function uniformly by such functions, and
+the middle expression in \eqref{dim:hinge-lemma} involves only values of
+$\Psi$, so the inequality passes to the limit.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{dim:out-upper}]
+Nonnegativity is immediate. As in the proof of
+Proposition~\ref{dim:uniform-upper}, the payment of a coalition with
+holding $a$ for coordinate $j$ is the product of its nondecreasing share
+$a_j/(a_j+o_j)$ and the nondecreasing face value $H_j(a+o)$, and an
+activated coordinate cannot lower any old contribution. Thus \eqref{eq:dp}
+holds for every coalition, including across faces. Two applications of
+Jensen's inequality give
+\[
+ \sum_jH_j(C)
+ \le\sum_jF\Bigl(C_je_j+c\sum_{\ell\ne j}C_\ell e_\ell\Bigr)
+ \le[1+c(k-1)]F(C).
+\]
+
+\emph{Smooth technologies.} First suppose that $F$ is smooth on the positive
+relative interior of every face. Fix a positive aggregate $C$ in its active
+face, coalition holdings $0\le a\le C$, and a nonnegative restoration
+direction $z$ on this face. Write $\omega_j=a_j/C_j$ and
+$v_j(u)=C_je_j+u\sum_{\ell\ne j}C_\ell e_\ell$. Differentiating the
+coalition's payment $y_S$ while both $a$ and $C$ increase in direction $z$
+gives
+\begin{align}
+ \mathrm{d}y_S[z]&=\sum_j\{(1-\omega_j)L_j(z)+\omega_j M_j(z)\},
+ \label{dim:holding-derivative}\\
+ L_j(z)&=\frac{H_j(C)}{C_j}z_j,\nonumber\\
+ M_j(z)&=\E\left[U\nabla F(v_j(U))\cdot z
+ +(1-U)\partial_jF(v_j(U))z_j\right].\nonumber
+\end{align}
+The gradients are nonnegative and satisfy \eqref{dim:gradient-majorant}, so
+$L_j\ge0$ and $M_j\ge cF(z)$. The expression is affine in each holding
+fraction $\omega_j$. It is therefore enough to prove $\mathrm{d}y_S[z]\ge F(z)$ at
+every corner $\omega\in\{0,1\}^k$.
+
+The result is immediate if $F(z)=0$. For $k=1$ the technology is linear on
+the active ray and the assertion follows directly; assume $k\ge2$. Suppose
+first that $z$ is strictly positive on the active face. If at least two
+holding fractions are one, the derivative is at least $2cF(z)\ge F(z)$. If
+all are zero, put $x_j=C_j/z_j$. Monotonicity and homogeneity imply
+\[
+ \frac{F(v_j(u))}{F(z)}
+ \ge\min\{x_j,u\min_{\ell\ne j}x_\ell\},
+\]
+and \eqref{dim:ray-lemma} yields $\sum_jL_j(z)\ge F(z)$.
+
+It remains to consider a corner with only $\omega_j=1$. Normalise
+$G(x)=F(z\odot x)/F(z)$, so that $G(\mathbf1)=1$. A common rescaling of
+$x=C/z$ leaves the normalised directional expressions in
+\eqref{dim:holding-derivative} unchanged, so we may arrange
+$\min_{\ell\ne j}x_\ell=1$. Put $t=x_j$ and $V=G(x)$. Every face vector is at
+least $ux$, so the other coordinates satisfy
+\[
+ \sum_{\ell\ne j}\frac{L_\ell(z)}{F(z)}
+ \ge cV\sum_{\ell\ne j}\frac1{x_\ell}\ge cV.
+\]
+The first part of $M_j/F(z)$ is at least $c$. If $V\ge t_0$, the sum is at
+least $c(1+t_0)=1$. If $t\ge1$, monotonicity gives $V\ge1$, so this case is
+covered. The only remaining case is $0<t\le V<t_0$.
+
+Set $\Psi(u)=G(te_j+u\sum_{\ell\ne j}x_\ell e_\ell)$. Then $\Psi(t)\ge t$,
+$\Psi(1)=V$, and Euler's identity gives
+\[
+ \partial_jG(te_j+u x_{-j})
+ =\frac{\Psi(u)-u\Psi'(u)}{t}.
+\]
+Because $(1-u)f_U(u)=c$ on $(0,t_0)$, the second part of $M_j/F(z)$ is at
+least
+\[
+ \frac{c}{t}\int_0^{t_0}[\Psi(u)-u\Psi'(u)]\,du
+ \ge c(t_0-V)
+\]
+by \eqref{dim:hinge-lemma}. The corner therefore contributes at least
+$c+c(t_0-V)+cV=1$. This completes every corner.
+
+Differentiation under the expectation is justified locally by Euler's
+identity and the nonnegativity of gradients:
+\[
+ C_j\partial_jF(v_j(u))\le F(C),\qquad
+ uC_\ell\partial_\ell F(v_j(u))\le F(C)\quad(\ell\ne j).
+\]
+These bounds dominate the differentiated integrands on every compact set of
+positive capacities, including as $u\downarrow0$. For directions with zero
+coordinates, apply the inequality to $z+\varepsilon\mathbf1_I$ and let
+$\varepsilon\downarrow0$: the derivative is a finite linear function of its
+direction, and monotonicity gives $F(z+\varepsilon\mathbf1_I)\ge F(z)$. No
+continuity of $F$ across faces is used.
+
+\emph{Finite restorations.} For a finite restoration $z$, take
+$a(\tau)=a(0)+\tau z$ and $C(\tau)=o+a(\tau)$, $0\le\tau\le1$. For every
+$\tau>0$ the active face is the fixed face of $C(1)$. On $[\varepsilon,1]$
+the active coordinates of $C(\tau)$ stay in a compact set of positive
+capacities, $F$ is smooth on this face, and the domination bounds above
+allow differentiation under the expectation. Hence $\tau\mapsto y_S(\tau)$
+is differentiable on $[\varepsilon,1]$ with a bounded derivative, so it is
+Lipschitz and in particular absolutely continuous there.
+The derivative inequality therefore integrates on $[\varepsilon,1]$ to
+$y_S(1)-y_S(\varepsilon)\ge(1-\varepsilon)F(z)$. Inequality \eqref{eq:dp}
+gives $y_S(\varepsilon)\ge y_S(0)$ even if the initial activation produces a
+payment jump. Letting $\varepsilon\downarrow0$ proves \eqref{eq:wp} for
+smooth $F$. A one-coordinate face is handled by its linear formula and the
+zero face is immediate.
+
+\emph{General technologies.} Choose a smooth probability density for $Z$
+supported in $[-1,1]^d$ and let
+\[
+ F_\varepsilon(x)=\E_Z
+ F\bigl(\operatorname{diag}(e^{\varepsilon Z_j})x\bigr).
+\]
+This preserves nonnegativity, monotonicity, concavity and degree-one
+homogeneity. Convolution in logarithmic coordinates makes $F_\varepsilon$
+smooth on every positive relative face. Monotonicity and homogeneity give
+\begin{equation}\label{dim:smoothing-bound}
+ e^{-\varepsilon}F(x)\le F_\varepsilon(x)
+ \le e^\varepsilon F(x)
+ \qquad\text{on every face.}
+\end{equation}
+The inequalities \eqref{eq:wp} for $F_\varepsilon$ pass to the limit, since
+\eqref{dim:smoothing-bound} also bounds each face average and each
+nonnegative payment multiplicatively. This proves withholding-proofness on
+the whole class $\mathfrak F_d$, including technologies with downward jumps
+at the boundary. Restoring a coalition's entire bundle from its zero report
+then proves coverage, because the coalition's payment under
+\eqref{dim:log-rule} is zero when its members report zero.
+\end{proof}
+
+\section{The lower bound $D_d^{\WP}\ge1+c(d-1)$}\label{app:wp-lower}
+
+Throughout this appendix the technology is
+$F_r(C)=\min_{1\le j\le r}C_j$ for a fixed $r\ge2$; in the proof of
+Theorem~\ref{dim:main} it is used with $r=d$. The argument reduces an
+arbitrary rule on finitely many owners to a price rule, and it does not
+restrict attention to price rules.
+
+\begin{lemma}[Prices forced by bounded finite-owner institutions]
+\label{dim:price-reduction}
+Fix $r\ge2$. Suppose that for every $n_0$ the institution with $n_0$ owners
+of each of the $r$ resources, each owner able to report any amount in
+$[0,1]$ of its own resource and nothing else, admits a nonnegative, covering
+rule that is withholding-proof for every coalition and has factor $\kappa$.
+Then there are nonnegative prices $p(C)$ on $\R_{++}^r$, homogeneous of
+degree zero and locally Lipschitz, such that
+\begin{align}
+ C\cdot p(C)&\le\kappa F_r(C),\label{dim:price-budget}\\
+ a\cdot p(C)&\ge F_r(a)\qquad(0\le a\le C),
+ \label{dim:price-coverage}\\
+ a\cdot p(C)&\ge(a-u)\cdot p(C-u)+F_r(u)
+ \qquad(0\le u\le a\le C).
+ \label{dim:price-out}
+\end{align}
+When an aggregate has a zero coordinate, all its prices may be set to zero
+and these statements still hold at every nonnegative real profile. The
+prices can be chosen symmetric under permutations of the resources.
+\end{lemma}
+
+\begin{proof}
+For each $n_0$, average its rule over permutations of the owners of each
+resource. At a binary profile with $m_j$ owners of resource $j$ reporting
+one and the others reporting zero, write $\pi_j^{(n_0)}(m)$ for the payment
+of an owner of resource $j$ who reports one. For integer vectors
+$0\le u\le a\le m$, the budget, coverage, and the comparison \eqref{eq:wp}
+in which $u_j$ coalition members of resource $j$ switch from one to zero
+give
+\begin{align}
+ m\cdot\pi^{(n_0)}(m)&\le\kappa F_r(m),\nonumber\\
+ a\cdot\pi^{(n_0)}(m)&\ge F_r(a),\label{dim:count-array}\\
+ a\cdot\pi^{(n_0)}(m)&\ge
+ (a-u)\cdot\pi^{(n_0)}(m-u)+F_r(u).\nonumber
+\end{align}
+Owners who report zero may have positive payments; we have only dropped
+their nonnegative payments from the budget and from the right side of the
+last inequality. Set an unused coordinate $\pi_j(m)$ to zero when $m_j=0$.
+For $m_j>0$ the budget gives
+$0\le\pi_j^{(n_0)}(m)\le\kappa F_r(m)/m_j$, independently of $n_0$. A
+diagonal subsequence as $n_0\to\infty$ therefore gives one array $\pi(m)$
+satisfying \eqref{dim:count-array} for all integer count vectors: every
+finite group of these constraints is available once $n_0$ exceeds its
+largest count. The set $\mathcal C$ of arrays obeying these constraints and
+coordinate bounds is nonempty, convex, and compact in the product topology.
+
+For a positive integer $h$ let $(\Theta_h\pi)(m)=\pi(hm)$. Multiplying all
+counts in \eqref{dim:count-array} by $h$ and dividing by $h$ shows that
+$\Theta_h$ maps $\mathcal C$ into itself. These linear maps commute. For the
+first $L$ primes $\ell_1,\ldots,\ell_L$, average $\Theta_h\pi$ over
+$h=\prod_{i=1}^L\ell_i^{e_i}$, $0\le e_i<L$; by convexity the average
+$\bar\pi_L$ lies in $\mathcal C$. For a fixed prime $\ell_i$,
+$\Theta_{\ell_i}\bar\pi_L$ is the same average with $e_i$ running over
+$1,\ldots,L$ instead of $0,\ldots,L-1$, while the averages over the other
+exponents are unchanged. The layers $1\le e_i\le L-1$ cancel, and
+$\Theta_{\ell_i}\bar\pi_L-\bar\pi_L$ is $1/L$ times the difference between
+the layer $e_i=L$ and the layer $e_i=0$. Both layers are averages of arrays
+in $\mathcal C$, so in coordinate $(m,v)$ both lie in
+$[0,\kappa F_r(m)/m_v]$, and the difference is at most
+$\kappa F_r(m)/(Lm_v)$ in absolute value. Take a subsequential limit
+$\bar\pi$ of $(\bar\pi_L)$ in the compact set $\mathcal C$. Each
+$\Theta_\ell$ only re-indexes coordinates, so it is continuous in the
+product topology, and the bound gives $\Theta_\ell\bar\pi=\bar\pi$ for every
+prime $\ell$. Hence $\bar\pi$ is fixed by every positive integer dilation;
+we write $\pi$ for $\bar\pi$ below.
+
+For rational $C>0$ define $p(C)=\pi(LC)$, where the integer $L$ clears the
+denominators. Invariance under integer dilations makes this independent of
+$L$ and homogeneous under positive rational scaling. Clearing the
+denominators of $C,a,u$ in \eqref{dim:count-array} proves
+\eqref{dim:price-budget}--\eqref{dim:price-out} for rational data.
+
+Regularity follows from finite comparisons and not from any property of the
+original rules. For rational $C,C'>0$ put
+$\vartheta=\min_j C_j/C'_j$ and $v=C-\vartheta C'\ge0$. At aggregate
+$\vartheta C'$, give a coalition all of resource $j$ and no other resource;
+then restore $v$ to that same coalition. Inequality \eqref{eq:dp}, which is
+implied by \eqref{dim:price-out}, and rational homogeneity yield
+\begin{equation}\label{dim:relative-comparison}
+ p_j(C')-p_j(C)
+ \le\frac{v\cdot p(C)}{\vartheta C'_j}.
+\end{equation}
+On any compact box $[\underline x,\overline x]^r$ with $\underline x>0$,
+the coordinate prices are bounded by $\kappa\overline x/\underline x$, the
+denominator is at least $\underline x^2/\overline x$, and
+\[
+ 0\le v_\ell\le\|C-C'\|_\infty(1+\overline x/\underline x).
+\]
+Interchanging $C,C'$ supplies the opposite inequality. Thus $p$ is Lipschitz
+on the rational points of each such box and has a unique locally Lipschitz
+extension to the positive orthant. Its inequalities and homogeneity pass to
+real data by continuity. If coalition holdings or withdrawn amounts have
+zero coordinates, approximate the retained holdings $a-u$, the withdrawals
+$u$ and the outsiders' holdings $C-a$ separately by nonnegative rational
+vectors with the same zero patterns, and reconstruct $a$ and $C$ by
+summation. This preserves $0\le u\le a\le C$, and both positive aggregate
+totals remain positive.
+
+If $F_r(C)=0$, every subbundle of $C$ has zero worth, so zero prices give
+coverage and budget on that face. If $C>0$ but $F_r(C-u)=0$, the right
+payment in \eqref{dim:price-out} is zero, while coverage and monotonicity
+give $a\cdot p(C)\ge F_r(a)\ge F_r(u)$. These observations complete all
+boundary comparisons. Finally, average the constructed prices over the
+finite group of permutations of the resources. All the inequalities,
+homogeneity and local Lipschitz continuity survive, and the resulting prices
+are symmetric.
+\end{proof}
+
+\begin{lemma}[Removing abundant coordinates]\label{dim:pair-limit}
+Under the hypothesis of Lemma~\ref{dim:price-reduction} there is a
+symmetric, homogeneous, locally Lipschitz price rule $(P_1,P_2)$ for the
+two-resource technology $\min\{A,B\}$ with nonnegative payments, coverage,
+the withholding inequality \eqref{dim:price-out}, factor $\kappa$, and the
+expenditure cap
+\begin{equation}\label{dim:pair-cap}
+ B P_2(A,B)\le D A\quad(B\ge A>0),
+ \qquad D=\frac{\kappa-1}{r-1},
+\end{equation}
+together with its symmetric counterpart.
+\end{lemma}
+
+\begin{proof}
+At $(A,M,\ldots,M)$, $0<A<M$, symmetry gives a price $\varpi$ of the short
+resource and a common price $b$ of the long resources. Coverage of a bundle
+with $A$ units of every resource and the budget yield
+\[
+ \varpi+(r-1)b\ge1,\qquad A\varpi+(r-1)Mb\le\kappa A.
+\]
+Subtracting $A$ times the first inequality gives
+$Mb\le D A M/(M-A)$.
+At $(A,B,M,\ldots,M)$ with $A\le B\le M$, restore a coalition owning all $B$
+units of the second resource to $M$ units. Inequality \eqref{eq:dp} gives
+\begin{equation}\label{dim:prelimit-cap}
+ Bp_2(A,B,M,\ldots,M)\le D\frac{AM}{M-A}.
+\end{equation}
+For $r=2$ the left side is independent of $M$; letting $M\to\infty$ already
+proves the lemma with the prices from Lemma~\ref{dim:price-reduction}.
+Suppose henceforth $r\ge3$.
+
+For each positive rational pair $(A,B)$, the first two prices at
+$(A,B,M,\ldots,M)$ lie in $[0,\kappa]$. A common diagonal subsequence
+$M\to\infty$ gives prices $P_1,P_2$ on rational pairs. They inherit symmetry
+and the pair budget $\kappa\min\{A,B\}$, and
+\eqref{dim:prelimit-cap} gives \eqref{dim:pair-cap}. For coalition pair
+holdings $(a,b)\le(A,B)$, add $\min\{a,b\}$ units of every extra resource to
+this coalition. The added payment is at most
+\[
+ \min\{a,b\}\sum_{j\ge3}p_j(A,B,M,\ldots,M)
+ \le\frac{\kappa\min\{a,b\}\min\{A,B\}}{M},
+\]
+which vanishes. The coalition's worth is $\min\{a,b\}$, so pair coverage
+survives.
+
+For the withholding inequality the shifted totals of the extra resources in
+a deviation must be controlled. For fixed $w\ge0$ compare
+$z=(A,B,M,\ldots,M)$ and $z'=(A,B,M-w,\ldots,M-w)$, where $M>w$.
+Inequality~\eqref{dim:relative-comparison}, first in one orientation and
+then in the other, gives for $j=1,2$
+\begin{align}
+ p_j(z')-p_j(z)&\le\frac{w\kappa\min\{A,B\}}{Mz_j},
+ \label{dim:shift-bound}\\
+ p_j(z)-p_j(z')&\le
+ \frac{w\kappa\min\{A,B\}}{(M-w)z_j}.\nonumber
+\end{align}
+Indeed, the forward residual consists only of $w$ units in each extra
+coordinate; the reverse scaling is $(M-w)/M$ and its residual lies in the
+first two coordinates. The budget bounds both residual expenditures.
+
+Fix rational pair holdings $(a,b)$ and withdrawals $(u,v)\le(a,b)$, and put
+$w=\min\{u,v\}$. Give that coalition $w$ units of every extra resource and
+withdraw all of them. Its unreported resources produce $w$. The payment for
+the extra coordinates at the high profile vanishes as above, and its
+retained extra holdings at the low profile are zero. At the low pair
+$(A-u,B-v)$ with positive production, the totals $M-w$ need not lie on the
+diagonal subsequence of $M$ chosen above. Along that subsequence, however,
+\eqref{dim:shift-bound} bounds the difference between the first two prices
+at extra totals $M-w$ and at extra totals $M$ by $O(w/M)$, with a constant
+that depends only on $\kappa$ and the pair. The prices with extra totals
+$M-w$ therefore converge along the same subsequence, to the same limit
+$P_j(A-u,B-v)$. If that low pair has zero production, its entire
+payment is zero by the budget. The limiting inequality is therefore
+\begin{align*}
+ aP_1(A,B)+bP_2(A,B)
+ \ge{}&(a-u)P_1(A-u,B-v)\\
+ &+(b-v)P_2(A-u,B-v)+\min\{u,v\}.
+\end{align*}
+Set prices to zero at pairs with zero production. We have obtained a price
+rule on rational pairs satisfying all required finite inequalities and the
+cap.
+
+This limit need not yet be homogeneous. Consider the compact convex set of
+price arrays on rational pairs obeying these inequalities, symmetry, the
+budget and \eqref{dim:pair-cap}. Each coordinate is bounded by
+$\kappa\min\{A,B\}/A$ or $\kappa\min\{A,B\}/B$. The operations
+$(\Theta_hP)(A,B)=P(hA,hB)$ preserve the set. Repeat the averaging over
+prime dilations from Lemma~\ref{dim:price-reduction}; all the constraints
+are homogeneous and closed, so the resulting array is homogeneous and
+retains the cap. The comparison \eqref{dim:relative-comparison} now gives
+local Lipschitz continuity and the extension to real positive pairs exactly
+as before. Coverage handles any low profile with zero production as in the
+last paragraph of that proof.
+\end{proof}
+
+\begin{lemma}[The two-resource obstruction]\label{dim:pair-obstruction}
+Every pair-price rule with the properties of Lemma~\ref{dim:pair-limit} has
+$D\ge c$.
+\end{lemma}
+
+\begin{proof}
+For $A\ge B>0$ write $t=B/A$, $p(t)=P_1(A,B)$ and $\varpi(t)=P_2(A,B)$. These are
+well defined by homogeneity and locally Lipschitz for $0<t\le1$, and the cap
+gives $p(t)\le Dt$. The budget gives $\varpi(t)\le\kappa$, while symmetry at the
+balanced profile gives $\varpi(1)=p(1)\le D$.
+
+If a coalition owns all of the short resource and restores only that
+resource, \eqref{eq:dp} implies that $\zeta(t)=t\varpi(t)$ is nondecreasing. To
+use the withholding inequality, start at aggregate $(A,B)$ with coalition
+holdings $(0,B)$ and restore $(h,h)$ to that same coalition. Its new holdings
+are $(h,B+h)$ and the new aggregate is $(A+h,B+h)$, with outsiders fixed.
+This is a restoration starting from a zero holding of the first resource,
+not a withdrawal from that zero holding. At almost every $t<1$,
+differentiating the inequality \eqref{dim:price-out} for this restoration at
+$h=0+$ gives
+\[
+ p(t)+\varpi(t)+t(1-t)\varpi'(t)\ge1.
+\]
+Using the cap, this yields
+\[
+ \left[\frac{t\varpi(t)}{1-t}\right]'
+ =\frac{\varpi(t)+t(1-t)\varpi'(t)}{(1-t)^2}
+ \ge\frac{1-Dt}{(1-t)^2}.
+\]
+Integrate from $\varepsilon$ to $t$ and send $\varepsilon\downarrow0$.
+Boundedness of $\varpi$ makes the lower endpoint vanish, and hence
+\[
+ \zeta(t)\ge (1-D)t-D(1-t)\log(1-t).
+\]
+Since $\zeta$ is nondecreasing and $\zeta(1)=\varpi(1)\le D$, the right side is
+at most $D$ for every $0<t<1$. If $D=0$ this is already a contradiction. For
+$D>0$ its maximum occurs at $t=1-e^{-1/D}$ and equals $1-D+De^{-1/D}$.
+Consequently $D(2-e^{-1/D})\ge1$, and the strict monotonicity of
+$h(x)=x(2-e^{-1/x})$ shown in Section~\ref{dim:section} implies $D\ge c$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dim:main}, withholding-proof part]
+Proposition~\ref{dim:out-upper} and Observation~\ref{obs:domains} give
+$D_d^{\WP}\le1+c(d-1)$. For $d\ge2$, suppose a factor $\kappa<1+c(d-1)$ were
+feasible for every institution of Lemma~\ref{dim:price-reduction} with
+$r=d$. Lemmas~\ref{dim:price-reduction}--\ref{dim:pair-obstruction} would
+give $(\kappa-1)/(d-1)\ge c$, a contradiction. Therefore for each such
+$\kappa$ at least one finite institution with unit report intervals has no
+rule with factor $\kappa$. This is a compactness argument in contrapositive
+form over finite institutions, not a rule for infinitely many owners. If the
+supremum of the infimal factors of these institutions were smaller than
+$1+c(d-1)$, choosing $\kappa$ strictly between them would give a rule with
+factor $\kappa$ for every one of them; this also deals with infima that are
+not attained. For $d=1$, linear payments are withholding-proof with factor
+one, and coverage forces that factor.
+\end{proof}
+
+\section{Proof of Theorem~\ref{general:sqrt}: owner and dimension bounds}
+\label{app:general}
+
+Here $F\in\mathfrak F_d$ is arbitrary, the domain is unbounded and $T=F(C)$.
+
+\subsection{Supporting prices on faces}
+For $x\ne0$ let $\Sigma_x=\{z\ge0:z_e=0\text{ whenever }x_e=0\}$ be the
+coordinate face spanned by $x$, and restrict $F$ to $\Sigma_x$. At the
+relative-interior point $x$, finite concavity gives a supergradient $u$.
+Monotonicity forces each active coordinate of $u$ to be nonnegative, and
+homogeneity applied above and below $x$ gives $u\cdot x=F(x)$. For a
+boundary point $z\in\Sigma_x$, apply the supporting inequality at
+$(1-t)x+tz$, $0<t<1$, and the concavity lower bound on that segment to obtain
+$u\cdot z\ge F(z)$; continuity at the boundary is not needed. Choose the
+unique minimum-norm vector in the nonempty closed convex set of such
+nonnegative supports on $\Sigma_x$, and extend its linear form to
+\[
+ \ell_x(z)=\begin{cases}u\cdot z,&z\in\Sigma_x,\\+\infty,&z\notin\Sigma_x.
+ \end{cases}
+\]
+Set $\ell_0(0)=0$ and $\ell_0(z)=+\infty$ for $z\ne0$. This is one fixed
+selection depending only on $x$. In particular the payments $\ell_C(b_i)$
+are finite, sum to $F(C)$ and cover every coalition, which is the claim of
+Remark~\ref{rem:static}. For min-linear technologies the first minimising
+form in the priority order is an alternative choice, and the bounds below
+hold for either.
+
+\subsection{The rule}
+For a set $B\subseteq N$ of present owners put $x_B=\sum_{i\in B}b_i$ and
+$A_i(B)=\min\{\ell_{x_B}(b_i),T\}$. The vector $(A_i(B))_{i\in N}$ covers
+every coalition: if the price of some member reaches $T$, its capped payment
+alone suffices; otherwise all relevant prices are finite on the support face
+and their sum majorises the coalition's worth. For $i\in B$,
+\[
+ F(x_B)-F(x_B-b_i)\ge \ell_{x_B}(b_i),
+\]
+because the support touches at $x_B$ and majorises $F(x_B-b_i)$; this
+marginal product is at most $T$. Replace the prices of present owners by
+these marginal products and keep $A_i(B)$ for deleted owners. Coverage is
+preserved. The price selected for a deleted owner does not depend on its own
+report, while its price and the cap are nondecreasing in that report. The
+marginal product of a present owner has a fixed second term and a
+nondecreasing first term. So for every fixed $B$, and for every
+report-independent mixture over $B$, the resulting rule is admissible.
+
+Let each owner be deleted independently with probability $q$, and let
+$p_i^q=\E[A_i(B)\mid i\notin B]$,
+$m_i^q=\E[F(x_B)-F(x_B-b_i)\mid i\in B]$ and
+$r_i^q=qp_i^q+(1-q)m_i^q$, as in \eqref{prod:p}--\eqref{prod:hybrid} with
+$\ell_{x_B}$ in place of the selected form. At a fixed profile every capped
+payment is finite, so these are polynomials in $q$. Define
+\begin{equation}\label{general:rule}
+ y_i^a(b)=\frac1a\int_0^a r_i^q(b)\,dq,\qquad 0<a\le1 .
+\end{equation}
+The endpoints have measure zero, including when $a=1$. Writing
+$g(q)=\E F(x_B)$ and $\Gamma(q)=q\sum_i p_i^q$, differentiation of the
+polynomial $g$ gives
+\begin{equation}\label{general:endpoint}
+ \sum_i r_i^q=\Gamma(q)-(1-q)g'(q),\qquad
+ \int_0^a-(1-q)g'(q)\,dq
+ =T-(1-a)g(a)-\int_0^a g(q)\,dq.
+\end{equation}
+No derivative of $F$ with respect to reports occurs.
+
+\subsection{Owner-count bound}
+Every payment to a deleted owner is at most $T$, whence $\Gamma(q)\le nqT$.
+The event that no owner is deleted gives $g(q)\ge(1-q)^nT$. Substituting
+both estimates in \eqref{general:endpoint}, integrating and dividing by $a$
+yields
+\[
+ y^a_N(b)\le\Bigl(\frac{na}{2}+
+ \frac{n[1-(1-a)^{n+1}]}{(n+1)a}\Bigr)T=\Lambda^{\mathrm{own}}_n(a)\,T.
+\]
+Dropping the power term gives
+$\Lambda^{\mathrm{own}}_n(a)\le na/2+n/[(n+1)a]$. The choice
+$a=\sqrt{2/(n+1)}\le1$ equalises the two terms and proves the owner bound in
+\eqref{general:combined}. For $n=1$ the exact expression is
+$\Lambda^{\mathrm{own}}_1(a)=1$.
+
+\subsection{Resource-dimension bound}
+\begin{lemma}[Bernoulli reciprocal bound]\label{general:reciprocal}
+Let $u_i\ge0$, retain each $i$ independently with probability $1-q$, let $B$
+be the retained set and $S_B=\sum_{i\in B}u_i$. Define $\min\{u_i/S_B,1\}$ to
+be zero when $u_i=0$ and one when $u_i>0=S_B$. Then
+\[
+ \E\sum_{i\notin B}\min\{u_i/S_B,1\}\le\frac{2q}{1-q}.
+\]
+\end{lemma}
+\begin{proof}
+With zero-over-zero interpreted as zero,
+$\min\{u/S,1\}\le2u/(u+S)$. Conditioning on the bit of $i$ gives
+\[
+ \E\sum_{i\notin B}\frac{u_i}{u_i+S_B}
+ =\frac q{1-q}\,\E\sum_{i\in B}\frac{u_i}{S_B}
+ =\frac q{1-q}\,\Prob(S_B>0)\le\frac q{1-q}.
+\]
+In the first equality both conditioned ratios are
+$u_i/(u_i+\sum_{h\ne i,\,h\in B}u_h)$, and the other bits have the same law.
+\end{proof}
+
+Suppose $T>0$. For every $B$ and every owner $i$,
+\begin{equation}\label{general:coordinate}
+ \frac{A_i(B)}T\le
+ \sum_{e=1}^d\min\Bigl\{\frac{b_{ie}}{(x_B)_e},1\Bigr\},
+\end{equation}
+with the conventions of the lemma. If $b_i$ has a positive coordinate
+outside $\Sigma_{x_B}$, the right side is at least one. Otherwise the
+selected nonnegative support $u$ satisfies
+$\sum_eu_e(x_B)_e=F(x_B)\le T$, so each active term obeys
+$u_eb_{ie}/T\le b_{ie}/(x_B)_e$; apply
+$\min\{\sum_e z_e,1\}\le\sum_e\min\{z_e,1\}$. The case $x_B=b_i=0$ is
+immediate. The same argument applies to a minimising form of a min-linear
+technology, since prices off the face remain capped by $T$.
+
+Sum \eqref{general:coordinate} over deleted owners and use
+Lemma~\ref{general:reciprocal} separately in each resource coordinate:
+$\Gamma(q)\le 2dqT/(1-q)$. The integral in \eqref{general:endpoint} is at
+most $T$. Since $\int_0^a q/(1-q)\,dq=-a-\log(1-a)$, this proves the factor
+$\Lambda^{\mathrm{dim}}_d(a)$ in \eqref{general:dimension}. Also
+\[
+ -a-\log(1-a)=\sum_{i\ge2}\frac{a^i}{i}
+ \le\frac{a^2}{2(1-a)},\qquad
+ \Lambda^{\mathrm{dim}}_d(a)\le\frac1a+\frac{da}{1-a},
+\]
+and $a=1/(1+\sqrt d)$ gives $1+2\sqrt d$. At $T=0$, monotonicity makes all
+coalition values, caps and marginal products vanish.
+
+\subsection{Conclusion}
+The bound $dT$ is that of the grand-marginal rule of
+Proposition~\ref{marginal:baseline}. Selecting one of the three rules from
+the public numbers $n$ and $d$ before reports are made proves
+\eqref{general:combined}. For a min-linear technology the rule of
+Theorem~\ref{prod:upper} is a fourth choice. The scalar constant two in
+Lemma~\ref{general:reciprocal} is sharp as $q\downarrow0$: two equal positive
+weights give an expected ratio for deleted items of exactly $2q$. This does
+not show that the constant in $1+2\sqrt d$ is optimal for the rule. \qed
+
+\section{Lower bounds for single owners on Leontief technologies}
+\label{app:hierarchy}
+
+\subsection{Proof of Lemma~\ref{lem:weighted-hierarchy}}
+If the rule has no finite factor there is nothing to prove; otherwise let
+$\kappa$ be its factor. Average the rule over the finite group generated by
+permutations of the $k$ resources, each carrying its group of owners, and by
+permutations of the owners of one resource. Relabelling preserves the game,
+and averaging preserves nonnegativity, coverage, the factor and every
+own-report comparison. A lower bound for the invariant rule therefore bounds
+the original rule. No anonymity axiom is used, and no owner is split.
+
+All reports below are $1$ or $m$; an owner reporting $1$ is \emph{low} and
+one reporting $m$ is \emph{high}. A resource has \emph{type} $h$ if $h$ of
+its owners are high and $m-h$ are low, $0\le h\le d_0$; its total is then
+$m+h(m-1)$. For a histogram $\nu=(\nu_0,\ldots,\nu_{d_0})$ with
+$\sum_h\nu_h=k$, consider a profile with $\nu_h$ resources of type $h$. By
+invariance the payments depend only on the histogram and on the owner's
+type and report; denote the payments of low and high owners of a type-$h$
+resource by $x_h(\nu)$ and $z_h(\nu)$, with value zero for absent types.
+Since $m>d_0$, every resource has a low owner.
+
+Two coalitions give the inequality used at each histogram. The first has one
+low owner of every resource and is worth one, so
+$\sum_{h=0}^{d_0}\nu_hx_h(\nu)\ge1$. The second has $m-d_0+1$ low owners of
+every resource of type $h<d_0$ and one high owner of every resource of type
+$d_0$. Its worth is $m-d_0+1$ if some resource has type below $d_0$ and $m$
+otherwise, so
+$(m-d_0+1)\sum_{h<d_0}\nu_hx_h(\nu)+\nu_{d_0}z_{d_0}(\nu)\ge m-d_0+1$.
+Multiply these inequalities by $m-d_0$ and $d_0$ respectively and add. The
+coefficients of type $d_0$ then equal those in that type's total payment,
+and
+\begin{equation}\label{eq:weighted-cover}
+ A\le A\sum_{h<d_0}\nu_hx_h(\nu)
+          +\nu_{d_0}\bigl[(m-d_0)x_{d_0}(\nu)+d_0z_{d_0}(\nu)\bigr].
+\end{equation}
+
+Now average over profiles by drawing the types of the $k$ resources
+independently from $p$. This is a device of the proof; the rule is
+deterministic. The multinomial weight of the histogram $\nu$ is
+\[
+ \mu(\nu)=k!\prod_{h=0}^{d_0}\frac{p_h^{\nu_h}}{\nu_h!}.
+\]
+For $h<d_0$ and $\nu_h>0$, raise the report of one low owner of a type-$h$
+resource from $1$ to $m$. The new histogram is $\nu'=\nu-e_h+e_{h+1}$, and
+destruction-proofness for that owner gives
+$x_h(\nu)\le z_{h+1}(\nu')$. Cancellation in the multinomial weights yields
+\begin{equation}\label{eq:transport}
+ \mu(\nu)\nu_h=\frac{p_h}{p_{h+1}}\mu(\nu')\nu'_{h+1}.
+\end{equation}
+The map $\nu\mapsto\nu'$ is a bijection between histograms with $\nu_h>0$
+and histograms with $\nu'_{h+1}>0$. Summing the inequalities of the changing
+owners therefore gives
+\[
+ \E[\nu_hx_h]\le\frac{p_h}{p_{h+1}}\E[\nu_{h+1}z_{h+1}].
+\]
+Neither constancy of $T$ nor the payments of unchanged owners are used.
+Since $A p_h/p_{h+1}=\alpha(h+1)$, averaging \eqref{eq:weighted-cover}
+implies
+\begin{align*}
+ A&\le \alpha\,\E\Bigl[\sum_{r=1}^{d_0} r\,\nu_rz_r\Bigr]
+       +\E\bigl[\nu_{d_0}((m-d_0)x_{d_0}+d_0z_{d_0})\bigr]
+  \le(1+\alpha)\,\E[y_N]\le(1+\alpha)\,\kappa\,\E[T].
+\end{align*}
+Both bracketed sums are parts of the same nonnegative total payment
+$\sum_h\nu_h[(m-h)x_h+hz_h]$.
+
+If $H_1,\ldots,H_k$ are the independent types, then
+$T=m+(m-1)\min_jH_j$, and the tail-sum formula gives $\E T=\mathcal T$. The
+probability that no resource has type zero is $(1-p_0)^k$; otherwise $T=m$,
+while always $T\le m(1+d_0)$. Hence
+$\mathcal T\le m[1+d_0(1-p_0)^k]\le m[1+d_0 e^{-kp_0}]$, which proves
+\eqref{eq:weighted-bound}. \qed
+
+\subsection{Proof of Theorem~\ref{single:lower}, except the network lower
+bound}
+
+\emph{Parameters.} For an integer $d_0\ge2$ use \eqref{single:params}:
+$\ell=\lceil\log(d_0+1)\rceil$, $g=\lceil\sqrt\ell\,\rceil$, $m=d_0g$,
+$\alpha=1/g$, so that $A=(d_0+1)m-d_0^2$ and $\lambda=Ag$, and put
+$k_{d_0}=\lceil2\ell Z\rceil$. Here $g\ge2$, so $m>d_0$, and for every
+integer $k\ge k_{d_0}$ we have $kp_0=k/Z\ge2\ell\ge2\log(d_0+1)$.
+Lemma~\ref{lem:weighted-hierarchy} gives, for the Leontief technology on $k$
+resources with $m$ single-resource owners per resource,
+\begin{equation}\label{single:finite}
+ \kappa\ge\frac{d_0+1-d_0/g}{(1+1/g)\bigl(1+d_0/(d_0+1)^2\bigr)}
+ =(1-o(1))\,d_0\qquad(k\ge k_{d_0}).
+\end{equation}
+Also $\log\lambda=2\log d_0+O(\log\log d_0)$ and $\lambda\ge d_0$. The terms
+of $Z$ increase up to index $d_0$, so
+$\lambda^{d_0}/d_0!\le Z\le(d_0+1)\lambda^{d_0}/d_0!$. Stirling's formula
+gives $\log Z=(1+o(1))d_0\log d_0$ and hence
+\begin{equation}\label{single:logs}
+ \log k_{d_0}=(1+o(1))\,d_0\log d_0,\qquad
+ \log(k_{d_0}m)=(1+o(1))\,d_0\log d_0 .
+\end{equation}
+
+\emph{From single-resource owners to bundles, and padding.} Let $F_k$ be the
+Leontief technology on $k$ resources. The single-resource domain of
+Lemma~\ref{lem:weighted-hierarchy} is contained in the unbounded domain for
+the same $km$ owners, so by Observation~\ref{obs:domains} the bound
+\eqref{single:finite} holds for $\beta_{km}(F_k)$. If $n\ge n'$, restricting an admissible $n$-owner rule to
+profiles in which the last $n-n'$ owners report zero, and discarding their
+nonnegative payments, gives an admissible $n'$-owner rule whose factor is no
+larger. All coalition constraints and own-report comparisons of the first
+$n'$ owners remain, so $\beta_n(F)\ge\beta_{n'}(F)$.
+
+\emph{Part (iii).} For every integer $d\ge k_{d_0}$ the bound
+\eqref{single:finite} with $k=d$ gives
+$\beta^{\mathrm{dim}}_d\ge\beta_{dm}(F_d)\ge(1-o(1))d_0$. Fix
+$0<\varepsilon<1$ and choose
+$d_0=\lfloor(1-\varepsilon)\log d/\log\log d\rfloor$. By \eqref{single:logs},
+$\log k_{d_0}\le(1-\varepsilon+o(1))\log d<\log d$ for all large $d$, so
+$d\ge k_{d_0}$ and
+$\beta^{\mathrm{dim}}_d\ge(1-\varepsilon-o(1))\log d/\log\log d$. Take the
+lower limit and let $\varepsilon\downarrow0$. The upper bounds are
+Theorem~\ref{general:sqrt} and Remark~\ref{rem:dplus1}.
+
+\emph{Part (ii).} For $n\ge k_{d_0}m$, padding gives
+$\beta^{\mathrm{own}}_n\ge\beta_n(F_{k_{d_0}})\ge
+\beta_{k_{d_0}m}(F_{k_{d_0}})\ge(1-o(1))d_0$. Choose
+$d_0=\lfloor(1-\varepsilon)\log n/\log\log n\rfloor$ and use the second
+relation in \eqref{single:logs} in the same way. The upper bound is
+Theorem~\ref{general:sqrt}, and
+$\beta^{\mathrm{own}}_n\le\beta^{\mathrm{conc}}_n$ because
+$\mathfrak M_d\subseteq\mathfrak F_d$.
+
+\emph{Part (i), production.} The Leontief technology on $K$ resources is
+min-linear with $K$ forms, so $\bprod(K)\ge\beta_{Km}(F_K)$ and the argument
+of part (iii) with $K$ in place of $d$ gives
+$\bprod(K)\ge(1-o(1))\log K/\log\log K$. The upper bound is
+Theorem~\ref{prod:upper}. For networks, the technology of a network
+institution is min-linear with one form per structural cut
+(Corollary~\ref{prod:lp}), and its domain is contained in the unbounded
+domain, so Theorem~\ref{prod:upper} and Observation~\ref{obs:domains} give
+$\bdag(K)\le\kappa_j(K)$ for every $j$. The lower bound for $\bdag$ is proved in
+Appendix~\ref{app:dag}. \qed
+
+\section{The lower bound on acyclic networks}\label{app:dag}
+
+This appendix proves the lower bound for $\bdag(K)$ in
+Theorem~\ref{single:lower}(i). A layered network with one layer of parallel
+edges per resource reproduces the Leontief technology but is not a simple
+graph, and Proposition~\ref{dag:subdivision} shows that subdividing its
+edges would destroy the bound. The construction below is a simple directed
+acyclic graph in which the auxiliary edges are owned by strategic owners and
+their payments are accounted for.
+
+\subsection{The construction and the proof}
+Fix integers $d_0\ge1$, $m>d_0$, $R\ge1$ and $k\ge2$. One \emph{module} with
+terminals $s_0,s_1$ has vertices $l_1,\ldots,l_R$, $u_1,\ldots,u_m$,
+$v_1,\ldots,v_m$, $r_1,\ldots,r_R$ and edges
+\[
+ s_0l_\sigma,\quad l_\sigma u_j,\quad u_jv_j,\quad v_jr_\tau,\quad r_\tau s_1
+ \qquad(1\le \sigma,\tau\le R,\ 1\le j\le m).
+\]
+The vertices $l_\sigma$ and $r_\tau$ are the left and right \emph{fans}, and
+$u_jv_j$ is the $j$-th \emph{middle edge}. Take $k$ modules in series by
+identifying consecutive terminals. Each middle edge reports $1$ or $m$, and
+every other edge, called \emph{auxiliary}, reports $m^2$. Every edge,
+including every auxiliary edge, has its own owner, whose report domain is
+$\R_+$; only the finitely many profiles used in the proof keep the auxiliary
+reports fixed.
+
+A module has \emph{type} $h$ if $h$ of its middle edges report $m$,
+$0\le h\le d_0$. For a subset $J$ of the middle edges of a module, choose one
+left fan and one right fan, and take the two terminal edges of these fans
+together with the edges joining them to the middle edges in $J$ and the
+edges of $J$. This coalition has module flow $\sum_{j\in J}\gamma_j$, where $\gamma_j$
+is the report of the $j$-th middle edge: the middle cut bounds the flow from
+above, and the selected branches carry it because their total is at most
+$m^2$. In particular the whole graph has
+\begin{equation}\label{dag:value}
+ T=m+(m-1)\min_{1\le i\le k}h_i ,
+\end{equation}
+where $h_i$ is the type of module $i$. If the two fans are chosen
+independently and uniformly, any particular auxiliary edge is included with
+probability at most $1/R$.
+
+Let an admissible rule with factor $\kappa$ be given. Average it over
+permutations of the modules and, within each module, over permutations of
+its $m$ branches, relabelling the auxiliary edges incident to each branch.
+These are permutations of the owners that preserve every coalition's flow at
+all profiles: module flows combine by their minimum, so permuting modules
+preserves coalition values. Averaging preserves all the required
+inequalities. At a histogram $\nu=(\nu_0,\ldots,\nu_{d_0})$ of module types,
+write $x_h(\nu)$ and $z_h(\nu)$ for the payments of middle edges reporting
+$1$ and $m$ in a type-$h$ module, and
+\[
+ Y(\nu)=\sum_h\nu_h[(m-h)x_h(\nu)+hz_h(\nu)],\qquad
+ Q(\nu)=\text{total payment of the auxiliary owners}.
+\]
+No symmetry of the auxiliary payments is assumed; $Y+Q\le\kappa T$.
+
+First choose one low middle edge in each module, supported by random fans.
+Averaging coverage over the fans and using nonnegativity gives
+$\sum_h\nu_hx_h+Q/R\ge1$. Next put $q_0=m-d_0+1$ and choose $q_0$ low middle
+edges in each module of type below $d_0$ and one high middle edge in each
+module of type $d_0$; this is possible because $m>d_0$. The coalition has
+worth at least $q_0$, giving
+$q_0\sum_{h<d_0}\nu_hx_h+\nu_{d_0}z_{d_0}+Q/R\ge q_0$.
+Multiply the first inequality by $m-d_0$ and the second by $d_0$. With
+$A=(d_0+1)m-d_0^2$,
+\begin{equation}\label{dag:coalitions}
+ A\le A\sum_{h<d_0}\nu_hx_h+
+ \nu_{d_0}[(m-d_0)x_{d_0}+d_0z_{d_0}]+(m/R)\,Q.
+\end{equation}
+
+Fix $\alpha>0$, set $\lambda=A/\alpha$,
+$Z=\sum_{h=0}^{d_0}\lambda^h/h!$ and $p_h=\lambda^h/(h!Z)$, and average over
+profiles with independent module types of probabilities $p_h$; let
+$\mu(\nu)$ be the multinomial weight of the histogram $\nu$. Raising the
+report of one low middle edge from $1$ to $m$ gives
+$x_h(\nu)\le z_{h+1}(\nu')$ at $\nu'=\nu-e_h+e_{h+1}$; every other report,
+including every auxiliary report, is unchanged. The identities
+\[
+ \mu(\nu)\nu_h=(p_h/p_{h+1})\mu(\nu')\nu'_{h+1},\qquad
+ A p_h/p_{h+1}=\alpha(h+1)
+\]
+transport only the payment of the owner whose report changes. Averaging
+\eqref{dag:coalitions} therefore yields
+\begin{align}
+ A&\le\alpha\,\E\sum_{h=1}^{d_0}h\nu_hz_h+
+ \E\,\nu_{d_0}[(m-d_0)x_{d_0}+d_0z_{d_0}]+(m/R)\,\E Q\notag\\
+ &\le(1+\alpha)\,\E Y+(m/R)\,\E Q
+ \le\max\{1+\alpha,m/R\}\,\kappa\,\E T.\label{dag:transport}
+\end{align}
+The last step uses that $Y$ and $Q$ are disjoint parts of the budget; their
+coefficients are not added. By the tail-sum formula and $p_0=1/Z$,
+\begin{equation}\label{dag:mean}
+ \E T=m+(m-1)\sum_{r=1}^{d_0}\Bigl(\sum_{h=r}^{d_0}p_h\Bigr)^k
+ \le m\bigl[1+d_0 e^{-k/Z}\bigr].
+\end{equation}
+
+Let $\chi_{m,R}$ be the number of structural cuts of one module. A
+structural cut is the set of edges leaving the set of vertices reachable
+from the source after its deletion, so $1\le\chi_{m,R}\le2^{2R+2m}$. A
+structural cut of a series composition lies entirely in one module:
+otherwise every module retains a path, or an edge removed in another module
+is redundant. Hence the number of structural cuts of the whole graph is
+exactly $K=k\chi_{m,R}$. We do not compute $\chi_{m,R}$; the argument uses
+only $1\le\chi_{m,R}\le2^{2R+2m}$.
+
+For $d_0\ge2$ choose the parameters \eqref{single:params} with $R=m$ and
+$k=\lceil2\ell Z\rceil$. Then $m/R=1\le1+\alpha$, and
+\eqref{dag:transport}--\eqref{dag:mean} give
+\[
+ \kappa\ge\frac{d_0+1-d_0/g}{(1+1/g)(1+d_0e^{-2\ell})}=(1-o(1))\,d_0 .
+\]
+Here $\lambda=(d_0+1)d_0g^2-d_0^2g>d_0$, so
+$\lambda^{d_0}/d_0!\le Z\le(d_0+1)\lambda^{d_0}/d_0!$, and Stirling's
+formula gives $\log k=(1+o(1))d_0\log d_0$. Since $m=o(d_0\log d_0)$,
+\[
+ \log k\le\log K\le\log k+4m\log2=(1+o(1))\,d_0\log d_0 .
+\]
+This proves the lower bound along the sequence $K_{d_0}=k\chi_{m,m}$. For a
+fixed $0<\varepsilon<1$ and a large cut budget $K$, take
+$d_0=\lfloor(1-\varepsilon)\log K/\log\log K\rfloor$. Then $K_{d_0}\le K$
+eventually, which gives the coefficient $1-\varepsilon$ for the worst case
+with at most $K$ cuts. Let $\varepsilon\downarrow0$. \qed
+
+\subsection{Subdivision removes the obstruction}
+
+\begin{proposition}\label{dag:subdivision}
+Let every edge of a finite directed network be subdivided into two edges
+with separate owners. The resulting network institution has an admissible
+rule with factor one.
+\end{proposition}
+\begin{proof}
+For the reports $(a_e,b_e)$ of the two owners of the subdivided edge $e$ set
+$\gamma_e=\min(a_e,b_e)$. Let $Q(\gamma)$ be the core allocation of the original
+network at capacities $\gamma$ that pays $\gamma_e$ on the first minimum cut in a
+fixed priority order and zero elsewhere. Pay $Q_e(\gamma)$ to the owner of pair
+$e$ with the higher report, split it equally at equality, and pay the owner
+with the lower report zero. With the report of the other owner of its pair
+fixed, an owner's payment is zero below that report, half of $Q_e$ at
+equality and $Q_e$ above it, and in the last two cases all capacities $\gamma$
+and hence $Q_e$ are fixed. The payment is therefore nondecreasing in the
+owner's report, even if $Q$ is not monotone. For a coalition $S$ let $S^*$
+be the set of original edges both of whose owners belong to $S$. The value
+of $S$ is exactly the value of $S^*$ in the original network at capacities
+$\gamma$, and the payment to $S$ is at least $Q(S^*)$, which is at least that
+value. Total payment is $T$.
+\end{proof}
+
+\section{The single-owner rule: an example and the role of the cap}
+\label{app:single-misc}
+
+\paragraph{A worked example.}
+Take two owners, $F(C)=\min\{C_1,C_2\}$, the ordered forms
+$V=((1,0),(0,1))$ and $j=2$ in Theorem~\ref{prod:upper}. Owner~2 reports
+$b_2=(0,2)$ throughout; compare owner~1's bundle $(3,0)$ with its
+under-report $(1,0)$. At either profile write $T=F(b_1+b_2)$. When owner~1 is
+deleted, the first form is selected whether or not owner~2 is present,
+including at the tie when both are deleted, so $p_1^q=T$. When owner~2 is
+deleted, its capped contribution is $T$ exactly when owner~1 is present, so
+$p_2^q=(1-q)T$. Both marginal terms equal $(1-q)T$. For example, at the full
+report with owner~1 deleted and owner~2 present, owner~1's contribution $3$
+is capped at $T=2$. Thus
+\[
+ r_1^q=T(1-q+q^2),\qquad r_2^q=T(1-q),\qquad
+ (y_1,y_2)=\Bigl(\frac{5T}{6},\frac{3T}{4}\Bigr).
+\]
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+Report of owner 1 & $T$ & $y_1$ & $y_2$ & Total payment & Subsidy\\
+\midrule
+$(3,0)$ & $2$ & $5/3$ & $3/2$ & $19/6$ & $7/6$\\
+$(1,0)$ & $1$ & $5/6$ & $3/4$ & $19/12$ & $7/12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The under-report lowers owner~1's payment. Singleton production values are
+zero and total payment is $19T/12\ge T$, so every coalition is covered at
+both profiles. The example illustrates the rule and not a necessary subsidy:
+the Shapley payments of Proposition~\ref{prod:uncapped} are $(1,1)$ and
+$(1/2,1/2)$ at the two profiles.
+
+\begin{proposition}[Two owners; the cap]\label{prod:uncapped}
+\leavevmode
+\begin{enumerate}
+\item[(a)] For two owners and $F\in\mathfrak F_d$ on the unbounded domain,
+the Shapley payments $P_i(b)=[F(b_i)+F(b_1+b_2)-F(b_{3-i})]/2$ are
+admissible and have factor one.
+\item[(b)] If the cap is removed from the contribution of a deleted owner in
+\eqref{prod:p}, the factor of the rule \eqref{prod:payment} is unbounded
+over technologies with two owners and two forms.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) The payments sum to $F(b_1+b_2)$. They are nonnegative and nondecreasing
+in the owner's own bundle by monotonicity of $F$, and they cover singletons
+because $F(b_1+b_2)\ge F(b_1)+F(b_2)$ by \eqref{eq:superadditive}.
+
+(b) Take the production program with unit profits and activity columns
+$(1,1)$ and $(M,0)$, $M>1$, and owners with bundles $b_1=(M,0)$ and
+$b_2=(0,1)$, so $C=(M,1)$. The dual vertices are $(1,0)$ and
+$(1/M,1-1/M)$, and $T=2-1/M$. If owner~1 is deleted and owner~2 is present,
+$(1,0)$ is the unique minimiser of the score and gives owner~1 the uncapped
+contribution $M$. Thus $r_1^q\ge q(1-q)M$, and with $j=2$ the payment of
+owner~1 is at least $M/6$, which is unbounded relative to $T<2$.
+\end{proof}
+
+\section{Numerical evaluations and programs}\label{app:numerics}
+
+The programs for the following computations, with their outputs, are in
+the supplementary material (\texttt{supplement/}), together
+with a README that maps each program to the statement it checks. None of
+them is part of a proof.
+
+\paragraph{Table~\ref{tab:finiteK}.}
+The upper bound is $\min\{K,\min_{2\le j<2000}\kappa_j(K)\}$ evaluated in
+floating point from \eqref{prod:constant}. The lower bound is
+$A/((1+\alpha)\mathcal T)$ from \eqref{eq:weighted-bound} at the parameters
+\eqref{single:params} with $k=\lceil2\ell Z\rceil$, for
+$d_0=2,\ldots,46$; $Z$ and $k$ are computed in exact rational arithmetic and
+$\mathcal T$ with $600$ significant digits. For a given $K$ the table
+reports the largest such value with $k\le K$; this is a lower bound for
+$\bprod(K)$ because $\bprod$ is nondecreasing in $K$. The first certificates
+are $1.3155$ at $k=580$ ($d_0=2$, $2320$ owners), $1.6416$ at $k=19{,}924$,
+$1.9685$ at $k=963{,}268$ and $2.2955$ at $k=60{,}263{,}751$.
+
+\paragraph{The constant $c$.}
+Bisection on $x(2-e^{-1/x})=1$ gives $c=0.543063389825$ and
+$t_0=1-e^{-1/c}=0.841405660437$.
+
+\paragraph{Checks of formulas.}
+The worked example of Appendix~\ref{app:single-misc} was recomputed in exact
+rational arithmetic over all four deletion patterns. Exact finite checks of
+the rule of Theorem~\ref{prod:upper} on small instances, of the identities in
+the proof of Theorem~\ref{general:sqrt}, and of the transport identity and
+coalition values in the network construction of Appendix~\ref{app:dag} for
+small parameters were run and passed. The rules \eqref{dim:uniform-rule} and
+\eqref{dim:log-rule} were evaluated numerically on random instances and
+tested for coverage, the budget, and inequalities \eqref{eq:dp} and
+\eqref{eq:wp}; the bound of Proposition~\ref{dim:finite-lower} was
+compared with the smallest factor allowed by the inequalities used in its
+proof; and the core computations in the
+proof of Proposition~\ref{floor:prop} were checked by enumeration for
+$g\le4$. Such checks corroborate particular identities and instances. The
+statements for all profiles and the asymptotic statements rest on the
+proofs.
+
+\section{Use of generative AI}\label{app:ai}
+
+Prepared with AI assistance (Codex, OpenAI, helped develop the payment rules and the proofs; Claude Code, Anthropic, helped check the proofs and assemble the manuscript); not independently refereed.
+
+\end{document}

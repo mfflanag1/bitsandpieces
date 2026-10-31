@@ -1,0 +1,5 @@
+general_production PASS
+simple_dag_lower PASS
+core_projection PASS
+two_owner_scope PASS
+lower_symmetry PASS

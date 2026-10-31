@@ -1,0 +1,86 @@
+{
+ "finite_obstruction": {
+  "cases": 77,
+  "max_abs_gap_LP_vs_formula_d_ge_3": 4.440892098500626e-16,
+  "d2_formula_vs_LP_value_by_t": {
+   "2": [
+    "6/5",
+    "5/4"
+   ],
+   "3": [
+    "9/7",
+    "4/3"
+   ],
+   "4": [
+    "4/3",
+    "11/8"
+   ],
+   "5": [
+    "15/11",
+    "7/5"
+   ],
+   "6": [
+    "18/13",
+    "17/12"
+   ],
+   "7": [
+    "7/5",
+    "10/7"
+   ],
+   "8": [
+    "24/17",
+    "23/16"
+   ],
+   "9": [
+    "27/19",
+    "13/9"
+   ],
+   "10": [
+    "10/7",
+    "29/20"
+   ],
+   "11": [
+    "33/23",
+    "16/11"
+   ],
+   "12": [
+    "36/25",
+    "35/24"
+   ]
+  },
+  "examples": {
+   "d=2,t=2": "6/5",
+   "d=2,t=10": "10/7",
+   "d=3,t=2": "10/7",
+   "d=3,t=10": "370/199",
+   "d=5,t=10": "190/73"
+  }
+ },
+ "floor": {
+  "2": {
+   "owners": 4,
+   "lp_checks": 15,
+   "bound_total": "5/2",
+   "factor": "5/4",
+   "n_plus_6_over_8": "5/4",
+   "min_over_random_selectors_of_max_envelope_total": "5/2"
+  },
+  "3": {
+   "owners": 6,
+   "lp_checks": 45,
+   "bound_total": "3",
+   "factor": "3/2",
+   "n_plus_6_over_8": "3/2",
+   "min_over_random_selectors_of_max_envelope_total": "3"
+  },
+  "4": {
+   "owners": 8,
+   "lp_checks": 98,
+   "bound_total": "7/2",
+   "factor": "7/4",
+   "n_plus_6_over_8": "7/4",
+   "min_over_random_selectors_of_max_envelope_total": "7/2"
+  }
+ },
+ "status": "PASS"
+}

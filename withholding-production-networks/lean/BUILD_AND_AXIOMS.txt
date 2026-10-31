@@ -1,0 +1,33 @@
+Build and axiom report (26 Nov 2026)
+
+Toolchain: leanprover/lean4:v4.32.1; Mathlib tag v4.32.1.
+Modules: ResultsWave4.FiniteObstruction, ResultsWave4.CoreEnvelope, ResultsWave4.GrandMarginal (Lean library ResultsWave4 of the staging project).
+Command: lake build
+Result: Build completed successfully (8661 jobs).
+Errors: 0. Warnings: linter style warnings only (unused section variables, tactic-sequencing hints).
+Search for sorry / admit / native_decide / axiom declarations in the sources: none found.
+
+#print axioms for every exported theorem:
+'Withholding.FiniteObstruction.avg_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.FiniteObstruction.avg_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.FiniteObstruction.finite_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.FiniteObstruction.finite_obstruction_d2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.FiniteObstruction.three_owners_five_quarters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.FiniteObstruction.dp_frontier_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.CoreEnvelope.core_Pi1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.CoreEnvelope.core_Pi2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.CoreEnvelope.envelope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.CoreEnvelope.envelope_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.CoreEnvelope.envelope_dp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.CoreEnvelope.envelope_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.CoreEnvelope.envelope_of_core_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.GrandMarginal.U_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.GrandMarginal.U_dp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.GrandMarginal.U_withholding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.GrandMarginal.U_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.GrandMarginal.U_budget_owners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.GrandMarginal.U_budget_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.GrandMarginal.U_budget_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.GrandMarginal.U_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.GrandMarginal.shapley_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.GrandMarginal.shapley_admissible_minLinear' depends on axioms: [propext, Classical.choice, Quot.sound]

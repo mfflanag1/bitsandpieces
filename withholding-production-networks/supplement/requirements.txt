@@ -1,0 +1,4 @@
+# Only programs/section3_all_coalitions/ needs these; all other programs use the
+# Python standard library (Python 3.8 or later). Versions used for outputs/:
+numpy==2.2.6
+scipy==1.15.3
