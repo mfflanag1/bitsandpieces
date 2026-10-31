@@ -1,0 +1,10 @@
+{
+  "configurations_n5": 2961,
+  "configurations_n6": 37277,
+  "s5_extremal_cfg_target_1_2_feasible": false,
+  "s5_extremal_cfg_target_49_100_feasible": true,
+  "s5_extremal_cfg_target_49_100_ratio": "1/2",
+  "s6_dropped_strict_distance_assertions": 1,
+  "s6_p3_n3_t0_with_G23_selections": "sat",
+  "s6_p3_n3_t0_original": "unsat"
+}

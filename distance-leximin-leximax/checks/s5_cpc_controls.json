@@ -1,0 +1,22 @@
+{
+ "1_target_49_100_cvc5": "sat",
+ "2_genuine_proof": {
+  "first_line": "correct",
+  "exit_code": 0
+ },
+ "2_genuine_last_step_false": true,
+ "3_reference_without_assertions": {
+  "first_line": "Fatal failure within void ethos::Lexer::parseError(const std::string &, bool) at /Users/runner/work/ethos/ethos/src/lexer.cpp:88",
+  "exit_code": -6
+ },
+ "4_last_conclusion_changed": {
+  "first_line": "Fatal failure within void ethos::Lexer::parseError(const std::string &, bool) at /Users/runner/work/ethos/ethos/src/lexer.cpp:88",
+  "exit_code": -6
+ },
+ "5_last_step_deleted": {
+  "first_line": "correct",
+  "exit_code": 0
+ },
+ "5_last_step_deleted_last_step_false": false,
+ "status": "PASS"
+}

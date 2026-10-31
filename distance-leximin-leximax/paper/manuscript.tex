@@ -1,0 +1,1573 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,enumitem,array,float}
+\usepackage[round,authoryear]{natbib}
+\setcitestyle{aysep={}}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={The distance between the leximin and leximax core allocations},
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Lmin}{\operatorname{Lmin}}
+\newcommand{\Lmax}{\operatorname{Lmax}}
+\newcommand{\core}{C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\up}{{\uparrow}}
+\newcommand{\dn}{{\downarrow}}
+
+\title{The distance between the leximin and leximax core allocations}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The leximin core allocation raises the lowest payoffs as far as the core
+allows; the leximax core allocation lowers the highest. Both are single-valued
+selections from the core. They are studied in the egalitarian literature as the
+Lmin and Lmax solutions and, for the assignment game, by Vazirani, who asks
+where the two allocations lie in the polytope of optimal dual solutions. We
+measure how far apart they can be, in $\ell_1$ distance divided by the worth
+of the grand coalition, class by class. For every game with zero singleton
+worths and $n$ players the ratio is at most $2-2/(n-1)$. For matching games on
+graphs with nonempty core, the leximin allocation gives every player at least
+half of that player's maximum core payoff, and the ratio is at most $k/(k+1)$
+when a maximum-weight matching has $k$ positive edges; bipartite games attain
+this bound for every $k\ge2$. For three-sided assignment games both
+conclusions fail: with weights in $\{0,1,2,3\}$ the ratio approaches $2$ and
+the leximin payoff of some player is an arbitrarily small fraction of that
+player's maximum core payoff. Additive three-sided games keep a one-third
+guarantee and have supremum $4/3$. For exact games the supremum $s_n$
+satisfies $2-s_n=2/n+O(\log n/n^2)$, and a computer-assisted argument gives
+$s_5=1/2$ and $s_6=2/3$. For the assignment game these results bound the
+positions of the two allocations in the dual polytope; they do not
+characterize them.
+\end{abstract}
+
+\noindent\textbf{Keywords:} core; leximin; leximax; assignment game; matching
+game; exact game
+
+\section{Introduction}\label{sec:intro}
+
+The core of a cooperative game usually contains many allocations. Two
+selections from the core apply an egalitarian criterion directly to the vector
+of individual payoffs. The \emph{leximin} core allocation maximizes the
+smallest payoff, then the second smallest, and so on. The \emph{leximax} core
+allocation minimizes the largest payoff, then the second largest, and so on.
+Each exists and is unique whenever the core is nonempty.
+
+Both selections have been studied under several names. \citet{arin2001}
+introduce the leximin stable allocation as the application of the Rawlsian
+criterion to the core. \citet{dietzenbacher2021} calls the two selections the
+$\Lmin$ solution, attributed to \citet{arin2001}, and the $\Lmax$ solution,
+attributed to \citet{arin2003}, who characterize a lexicographically maximal
+solution on the class of large core games. \citet{dietzenbacher2021} shows that
+on the largest class of games on which aggregate monotonicity and egalitarian
+core selection are compatible, these two axioms characterize $\Lmax$. On
+convex games the core contains an allocation that Lorenz-dominates every other
+core allocation \citep{duttaray1989}; that allocation is both selections
+(Remark~\ref{rem:lorenz}). On a subclass of assignment games the leximax
+selection was studied two decades before the work of Vazirani discussed below:
+\citet{klijn2003} define the leximax solution,
+following an unpublished 1997 discussion paper of Arin and I\~narra, as the
+core allocation whose payoffs, arranged in non-increasing order, are
+lexicographically smallest, which is $\Lmax$. They study it on neighbor games,
+the assignment games whose players stand in a line and only neighbors can
+gain from cooperating, and give an algorithm of order $p^3$ for it, where $p$
+is the number of players. \citet{vazirani2025} studies both objects on the
+whole class of assignment games of \citet{shapley1971}, under the names
+leximin and leximax core imputations. Vazirani proves that the leximin imputation
+is unique for every game with nonempty core and notes that the leximax case is
+analogous, gives combinatorial algorithms that compute both imputations of an
+assignment game in $O(mn^3)$ time, and gives examples in which the two differ. \citet{gangam2026} study the two imputations for max-flow, minimum
+spanning tree and $b$-matching games. We use the names $\Lmin$ and $\Lmax$.
+
+Among the open problems at the end of the paper, \citet[Sect.~11]{vazirani2025}
+lists the following, where LP~(3) is the dual of the linear programming
+relaxation of maximum-weight bipartite matching:
+\begin{quote}
+``Where in the polytope of optimal dual solutions to LP~(3) do the leximin and
+leximax core imputations lie? Characterize these points; see also
+Section~1.1.''
+\end{quote}
+
+This paper studies one aspect of that question and of its analogue for other
+classes of games: how far apart the two allocations can be. Let $v$ be a game
+with player set $N$, $|N|=n$, zero singleton worths, $T=v(N)>0$ and nonempty
+core. Write $x=\Lmin(v)$, $z=\Lmax(v)$ and
+\[
+ \rho(v)=\frac{\|x-z\|_1}{T}.
+\]
+Both allocations are nonnegative with total $T$, so $0\le\rho\le2$, and
+$\rho/2$ is the fraction of the worth $T$ that changes recipients when one
+selection replaces the other. For a player $i$ let $H_i(v)$ be the largest
+payoff of $i$ in the core. We also ask how small $x_i/H_i$ can be, that is,
+which fraction of a player's best core payoff the leximin allocation
+guarantees.
+
+\begin{table}[t]
+\centering
+\caption{Bounds on $\rho=\|\Lmin-\Lmax\|_1/v(N)$ and on the guarantee
+$x_i/H_i$, by class of games. All games have zero singleton worths, $v(N)>0$
+and nonempty core; $n$ is the number of players. A dash means that the
+quantity is not determined in this paper.}\label{tab:main}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
+\toprule
+Class of games & $\inf_i x_i/H_i$ & Distance $\rho$ & Source\\
+\midrule
+All games (any compact convex set of allocations) & $0$ (row 4) &
+ $\rho\le 2-\dfrac{2}{n-1}$ & Lemma~\ref{lem:overlap}\\
+Matching games on graphs, $k$ positive edges in a maximum-weight matching
+ & $1/2$, sharp &
+ $\rho\le\dfrac{k}{k+1}$, attained for every $k\ge2$; $\rho=0$ if $k=1$;
+ maximum for $n\ge4$ players $\dfrac{\lfloor n/2\rfloor}{\lfloor n/2\rfloor+1}$
+ & Theorem~\ref{thm:pairs}\\
+Three-sided assignment games with additive weights and equal sectors
+ & $1/3$, sharp & $\rho\le 4/3$; supremum $4/3$ & Proposition~\ref{prop:additive}\\
+Three-sided assignment games & $0$ & supremum $2$;
+ the $n$-player supremum $S_n$ has $2-S_n=O(\log n/n)$
+ & Theorem~\ref{thm:triples}, Proposition~\ref{prop:rate}\\
+Exact games & --- &
+ $2-s_n=\dfrac2n+O\Bigl(\dfrac{\log n}{n^2}\Bigr)$; explicit bounds
+ \eqref{eq:finite-squeeze} for $n\ge128$ & Theorem~\ref{thm:exact}\\
+Exact games, $n=5$ & --- & $s_5=1/2$ (upper bound computer-assisted) &
+ Proposition~\ref{prop:lower56}, Theorem~\ref{thm:upper56}\\
+Exact games, $n=6$ & --- & $s_6=2/3$ (upper bound computer-assisted) &
+ Proposition~\ref{prop:lower56}, Theorem~\ref{thm:upper56}\\
+Exact games, $7\le n\le48$ & --- & explicit lower bounds, e.g.\ $56/65\le s_7\le5/3$ &
+ Proposition~\ref{prop:moderate}, Lemma~\ref{lem:overlap}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main} states the results. We describe them in turn and say for
+each what was known.
+
+\paragraph{A bound for all games.}
+For any maximin point $x$ and any minimax point $z$ of a compact convex set of
+nonnegative vectors with common total $T$, the coordinatewise minimum of $x$
+and $z$ has total at least $T/(n-1)$, so $\|x-z\|_1/T\le2-2/(n-1)$
+(Lemma~\ref{lem:overlap}). The proof takes a few lines. We include it because
+the bound is the reference point for the rest of the table and because exact
+games approach it.
+
+\paragraph{Matching games on graphs.}
+For a matching game on a graph with nonempty core, in particular for every
+assignment game, Theorem~\ref{thm:pairs} states that $x_i\ge H_i/2$ for every
+player and that $\rho\le k/(k+1)$, where $k$ is the number of positive-weight
+edges of a maximum-weight matching. Both constants are sharp. For bipartite
+graphs the inequality $x_i\ge H_i/2$ follows from invariants of the leximin
+algorithm of \citet{vazirani2025}, although it is not stated there
+(Remark~\ref{rem:vazirani}); we give a direct proof that also covers general
+graphs. We are not aware of an earlier statement of the distance bound or of
+the family that attains it.
+
+\paragraph{Three-sided assignment games.}
+In the $m$-sided assignment games of \citet{quint1991} with $m=3$ neither
+conclusion survives. Theorem~\ref{thm:triples} gives games with weights in
+$\{0,1,2,3\}$, equal sectors and nonempty core in which $\rho$ is arbitrarily
+close to $2$ and some player receives an arbitrarily small fraction of that
+player's maximum core payoff. The core of each game is described completely;
+it has three degrees of freedom. When the weights are sums of individual
+coefficients the picture changes again: the guarantee is $1/3$ and the
+supremum of $\rho$ is $4/3$ (Proposition~\ref{prop:additive}). The description
+of the core of an additive game on which this rests is elementary, and we do
+not claim it.
+
+\paragraph{Exact games.}
+Let $s_n$ be the supremum of $\rho$ over exact games with $n$ players and zero
+singleton worths. Theorem~\ref{thm:exact} shows $2-s_n=2/n+O(\log n/n^2)$.
+The upper bound is Lemma~\ref{lem:overlap}. The lower bound uses games whose
+core is a segment. Every ingredient of that construction is known: the
+realization of a segment as the entire core of the minimum of two additive
+games is a special case of results of \citet[Chap.~5]{rosenmuller2000}, a
+five-player instance appears in \citet{raghavan2005}, and Fibonacci weight
+systems of the kind we use occur in the theory of homogeneous weighted
+majority games \citep{pressacco2015}. What Section~\ref{sec:exact} adds is the
+computation of the two selections on such segments and the choice of
+parameters that matches the upper bound to first order. For five and six
+players, explicit games give $s_5\ge1/2$ and $s_6\ge2/3$, and a
+computer-assisted argument shows that these values cannot be exceeded
+(Section~\ref{sec:small}). The human part of that argument is short and is
+given in full; the finite part consists of linear feasibility problems decided
+by satisfiability-modulo-theories solvers. For $7\le n\le48$, minima of three or four
+additive games give larger lower bounds than the segment games, for example
+$s_7\ge56/65$ (Proposition~\ref{prop:moderate}).
+
+\paragraph{Relation to the open problem.}
+We do not characterize the leximin and leximax core imputations of the
+assignment game. Theorem~\ref{thm:pairs} gives two quantitative facts about
+their position in the polytope $C$ of optimal dual solutions. First, $C$ is
+contained in the box $\{y:0\le y\le 2x\}$, so the leximin imputation $x$ lies in
+the part of $C$ in which every agent receives at least half of the agent's
+maximum over $C$. Second, the leximax imputation, and every other minimax
+point of $C$, lies within $\ell_1$ distance $\frac{k}{k+1}$ times the worth of
+the game from $x$, and this cannot be improved for any $k\ge2$. The first fact
+is implicit in Vazirani's algorithm, as noted above. Neither fact identifies
+the two points.
+
+\paragraph{Interpretation and limits.}
+All core allocations distribute the same total, so $\rho$ does not measure a
+loss of efficiency; it differs in this respect from the price of fairness of
+\citet{bertsimas2011}, which is a relative loss of total utility. The results
+are worst-case statements. The extremal three-sided games use players whose
+core payoff is zero and replicated teams, and we make no claim about how often
+such configurations occur. Section~\ref{sec:conclusion} lists what is not
+settled here.
+
+\paragraph{Organization.}
+Section~\ref{sec:prelim} fixes notation and proves the bound for all games.
+Sections~\ref{sec:pairs} and~\ref{sec:triples} treat matching games on graphs
+and three-sided assignment games. Sections~\ref{sec:exact},
+\ref{sec:small} and~\ref{sec:moderate} treat exact games, first for large $n$,
+then for $n=5,6$ and then for $7\le n\le48$. The Appendix specifies the finite systems used in
+Section~\ref{sec:small}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Games, cores and the two selections}
+
+Let $N$ be a finite set of $n\ge2$ players. For $y\in\R^N$ and $S\subseteq N$
+write $y(S)=\sum_{i\in S}y_i$. A \emph{game} is a function
+$v:2^N\to\R$ with $v(\varnothing)=0$, and its \emph{core} is
+\[
+ \core(v)=\{y\in\R^N: y(N)=v(N),\ y(S)\ge v(S)\ \text{for all }S\subseteq N\}.
+\]
+Throughout, every game satisfies $v(\{i\})=0$ for all $i\in N$, has
+$T:=v(N)>0$, and has a nonempty core. The core is then a nonempty compact
+convex subset of
+\[
+ \Delta_T=\{y\in\R^N:\ y\ge0,\ y(N)=T\}.
+\]
+
+For $y\in\R^N$ let $y^\up$ and $y^\dn$ denote the vectors of the coordinates
+of $y$ in nondecreasing and in nonincreasing order. For a nonempty compact
+convex set $K\subseteq\Delta_T$,
+\begin{align*}
+ \Lmin(K)&\ \text{is the point }x\in K\text{ whose }x^\up
+            \text{ is lexicographically maximal over }K,\\
+ \Lmax(K)&\ \text{is the point }z\in K\text{ whose }z^\dn
+            \text{ is lexicographically minimal over }K.
+\end{align*}
+We write $\Lmin(v)$ and $\Lmax(v)$ when $K=\core(v)$. Both selections order
+the payoffs of all players, including players whose payoff is the same at
+every point of $K$; neither orders coalition excesses. \citet[Lemma~3]{vazirani2025}
+proves uniqueness of the leximin imputation for every game with nonempty core.
+Vazirani's definitions order the payoffs of the essential agents of an assignment
+game only; the remaining agents receive zero at every core imputation, so the
+two definitions select the same points.
+
+\begin{lemma}\label{lem:unique}
+For every nonempty compact convex $K\subseteq\Delta_T$ the points $\Lmin(K)$
+and $\Lmax(K)$ exist and are unique.
+\end{lemma}
+
+\begin{proof}
+Each order statistic is a continuous function of $y$, so successive
+maximization of the first, second, \dots\ entry of $y^\up$ over nonempty
+compact sets gives a point with lexicographically maximal $y^\up$. Suppose two
+distinct points $x,x'\in K$ are both lexicographically maximal. Then
+$x^\up=x'^\up$. Let $\ell$ be the smallest value for which the sets
+$A=\{i:x_i=\ell\}$ and $A'=\{i:x'_i=\ell\}$ differ. They have the same
+cardinality, so $|A\cap A'|<|A|$. The midpoint $m=(x+x')/2$ lies in $K$. It
+agrees with $x$ on all players with $x_i<\ell$, it has $m_i=\ell$ exactly for
+$i\in A\cap A'$, and $m_i>\ell$ for all remaining players. Hence $m^\up$ is
+lexicographically larger than $x^\up$, a contradiction. The statement for
+$\Lmax$ follows by applying the argument to $-K$, because
+$(-y)^\up=-(y^\dn)$.
+\end{proof}
+
+A \emph{maximin point} of $K$ is a point of $K$ that maximizes $\min_iy_i$,
+and a \emph{minimax point} is a point that minimizes $\max_iy_i$. The point
+$\Lmin(K)$ is a maximin point and $\Lmax(K)$ is a minimax point. Several
+bounds below hold for arbitrary maximin or minimax points.
+
+For $x,z\in\Delta_T$ put
+\begin{equation}\label{eq:overlap}
+ O(x,z)=\sum_{i\in N}\min(x_i,z_i),\qquad\text{so that}\qquad
+ \|x-z\|_1=2T-2\,O(x,z).
+\end{equation}
+With $x=\Lmin(K)$ and $z=\Lmax(K)$ we write
+\[
+ \rho(K)=\frac{\|x-z\|_1}{T}
+        =\frac2T\sum_{i:\,z_i>x_i}(z_i-x_i),
+ \qquad H_i(K)=\max_{y\in K}y_i .
+\]
+Thus $\rho/2$ is the total variation distance between the probability vectors
+$x/T$ and $z/T$. Multiplying a game by a positive constant does not change
+$\rho$ or the ratios $x_i/H_i$.
+
+\subsection{A bound for all games}
+
+\begin{lemma}\label{lem:overlap}
+Let $K$ be a nonempty compact convex subset of $\Delta_T$, let $x$ be a
+maximin point of $K$ and let $z$ be a minimax point of $K$. Then
+\[
+ O(x,z)\ \ge\ \frac{T}{n-1}
+ \qquad\text{and hence}\qquad
+ \frac{\|x-z\|_1}{T}\ \le\ 2-\frac{2}{n-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+If $x=z$ then $O(x,z)=T$. Otherwise let $a=\min_ix_i$ and $M=\max_iz_i$. Then
+$a\le T/n\le M$, and $a=M$ would force both points to be the uniform vector,
+so $a<M$.
+
+Some index $i$ with $x_i=a$ satisfies $z_i\le a$. Otherwise every coordinate
+at which $x$ attains its minimum would increase along the segment from $x$ to
+$z$, while all other coordinates of $x$ exceed $a$; a point of the segment
+close to $x$ would then have minimum larger than $a$, contradicting the choice
+of $x$. Similarly some index $j$ with $z_j=M$ satisfies $x_j\ge M$. The two
+indices are distinct because $x_i=a<M\le x_j$. Therefore
+$O(x,z)\ge z_i+M$. Since $z\ge0$ has total $T$ and all its coordinates are at
+most $M$,
+\[
+ T\le z_i+(n-1)M\le (n-1)(z_i+M)\le (n-1)\,O(x,z).
+\]
+The second statement follows from \eqref{eq:overlap}.
+\end{proof}
+
+In particular $\rho(v)\le2-2/(n-1)<2$ for every game, and $\rho(v)=0$ when
+$n=2$.
+
+\begin{remark}\label{rem:lorenz}
+Let $x,y\in\Delta_T$. Say that $x$ Lorenz-dominates $y$ if
+$\sum_{r\le\ell}x^\up_r\ge\sum_{r\le\ell}y^\up_r$ for every $\ell$. If a point
+$x\in K$ Lorenz-dominates every point of $K$, then $x=\Lmin(K)=\Lmax(K)$.
+Indeed, at the first index $r$ where $x^\up$ and $y^\up$ differ the partial
+sums up to $r-1$ agree, so $x^\up_r>y^\up_r$; and since the totals are equal,
+the sums of the $\ell$ largest coordinates of $x$ are at most those of $y$,
+which gives the statement for $\Lmax$ in the same way. By
+\citet{duttaray1989}, as recalled in \citet[Sect.~2]{vazirani2025}, the core
+of a convex game contains such a point. Hence $\rho=0$ on convex games.
+\end{remark}
+
+\section{Matching games on graphs}\label{sec:pairs}
+
+Let $G=(N,E)$ be a graph and $w:E\to\R_+$ a weight function. In the
+\emph{matching game} of $(G,w)$ the worth $v(S)$ of a coalition is the maximum
+weight of a matching of the subgraph induced by $S$; see \citet{biro2012}.
+When $G$ is bipartite this is the assignment game of \citet{shapley1971}.
+Singletons have worth zero. We assume $T=v(N)>0$.
+
+A vector $p$ is in the core if and only if
+\begin{equation}\label{eq:paircore}
+ p\ge0,\qquad p(N)=T,\qquad p_i+p_j\ge w_{ij}\ \text{ for every edge }ij\in E .
+\end{equation}
+The conditions are core inequalities for singletons and pairs. Conversely, if
+$p$ satisfies \eqref{eq:paircore} and $S$ is a coalition, summing the edge
+inequalities over a maximum-weight matching of $S$ and using $p\ge0$ gives
+$p(S)\ge v(S)$. For bipartite $G$ the core is the set of optimal solutions of
+the dual of the assignment linear program and is nonempty \citep{shapley1971}.
+For general $G$ the core can be empty; we assume it is not, and write $C$ for
+it.
+
+Fix a maximum-weight matching and let $M^*$ be the set of its edges of
+positive weight; put $k=|M^*|\ge1$. Summing \eqref{eq:paircore} over $M^*$
+shows that for every $p\in C$
+\begin{equation}\label{eq:pairs-tight}
+ p_i+p_j=w_{ij}\ \text{ for }ij\in M^*,\qquad
+ p_i=0\ \text{ for every player not covered by }M^* .
+\end{equation}
+We call the two endpoints of an edge of $M^*$ \emph{partners}. Throughout this
+section $x=\Lmin(C)$.
+
+\begin{lemma}\label{lem:half}
+For every $y\in C$ and every player $i$, $y_i\le 2x_i$. Consequently
+$\|x-y\|_1\le T$ for every $y\in C$.
+\end{lemma}
+
+\begin{proof}
+Put $d=y-x$ and suppose $d_a=\delta>0$ for some player $a$. Define
+\[
+ A=\{i:d_i\ge\delta\},\qquad B=\{i:d_i\le-\delta\}.
+\]
+By \eqref{eq:pairs-tight}, $d$ vanishes on players not covered by $M^*$ and
+takes opposite values on partners. Hence the partner of a player of $A$ lies
+in $B$ and conversely, so $|A|=|B|$.
+
+Let $uv\in E$ be an edge that is tight at $x$, that is, $x_u+x_v=w_{uv}$.
+Feasibility of $y$ gives $d_u+d_v\ge0$. If $u\in B$ this forces
+$d_v\ge\delta$, so $v\in A$. Put $h=\one_A-\one_B$. Then $h(N)=0$ and
+$h_u+h_v\ge0$ on every edge that is tight at $x$. Every $i\in B$ has
+$x_i=y_i-d_i\ge\delta>0$. Since only finitely many constraints are slack at
+$x$, the point $x+\varepsilon h$ satisfies \eqref{eq:paircore} for all
+sufficiently small $\varepsilon>0$.
+
+Suppose $\min_{i\in B}x_i>\mu:=\min_{i\in A}x_i$. For small $\varepsilon$ the
+point $x+\varepsilon h$ has the same coordinates below $\mu$ as $x$, because
+those players are outside $A\cup B$; it has fewer coordinates equal to $\mu$,
+because the players of $A$ at level $\mu$ move up and the players of $B$ stay
+above $\mu$; and all its other coordinates exceed $\mu$. Its nondecreasing
+rearrangement is therefore lexicographically larger than $x^\up$, which
+contradicts the definition of $x$. Hence
+\[
+ \delta\le\min_{i\in B}x_i\le\min_{i\in A}x_i\le x_a,
+ \qquad y_a=x_a+\delta\le2x_a .
+\]
+Players with $d_i\le0$ satisfy $y_i\le x_i$. Finally $\min(x_i,y_i)\ge y_i/2$
+for every $i$, so $O(x,y)\ge T/2$ and $\|x-y\|_1\le T$ by \eqref{eq:overlap}.
+\end{proof}
+
+\begin{theorem}\label{thm:pairs}
+Let $(G,w)$ be a matching game with $T>0$ and nonempty core $C$, and let
+$k\ge1$ be the number of positive-weight edges of any maximum-weight matching.
+Parts \textup{(b)} and \textup{(c)} hold for each choice of the matching, so
+\textup{(b)} holds with the smallest such $k$. Let $x=\Lmin(C)$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item $x_i\ge H_i(C)/2$ for every player $i$. The constant $1/2$ cannot be
+ increased.
+\item $\|x-z\|_1\le\dfrac{k}{k+1}\,T$ for every minimax point $z$ of $C$, in
+ particular for $z=\Lmax(C)$.
+\item If $k=1$ then $\Lmin(C)=\Lmax(C)$.
+\item For every $k\ge2$ there is a bipartite graph with $2k$ vertices and
+ weights in $\{1,2\}$ whose matching game has $\rho=k/(k+1)$.
+\end{enumerate}
+Consequently the maximum of $\rho$ over matching games with $n$ players and
+nonempty core is $0$ for $n\le3$ and
+$\lfloor n/2\rfloor/(\lfloor n/2\rfloor+1)$ for $n\ge4$, and the same holds
+for assignment games.
+\end{theorem}
+
+\begin{proof}
+(a) Apply Lemma~\ref{lem:half} to a core point $y$ with $y_i=H_i(C)$. For
+sharpness take a single edge of weight $1$: the core is the set of splits
+$(t,1-t)$, $x=(1/2,1/2)$ and $H_i=1$.
+
+(b) Let $z$ be a minimax point and $M=\max_az_a>0$. By
+\eqref{eq:pairs-tight} the change from $x$ to $z$ on the two endpoints of an
+edge $e\in M^*$ has the form $(d_e,-d_e)$. Put $q_e=|d_e|$ and
+$D=\sum_{e\in M^*}q_e$, so that $\|x-z\|_1=2D$. Let $s_e=w_e$ be the common
+total of the endpoints of $e$.
+
+Consider an edge $e\in M^*$. The endpoint whose payoff decreases from $x$ to
+$z$ has $x$-payoff at least $q_e$ because $z\ge0$. The endpoint whose payoff
+increases has $z$-payoff equal to its $x$-payoff plus $q_e$, and at most twice
+its $x$-payoff by Lemma~\ref{lem:half}; hence its $x$-payoff is at least
+$q_e$ and its $z$-payoff is at least $2q_e$. Therefore
+\begin{equation}\label{eq:pair}
+ s_e\ge2q_e,\qquad q_e\le M/2,\qquad D\le kM/2 .
+\end{equation}
+
+Some player $a$ satisfies $z_a=M$ and $x_a\ge M$; this is the second half of
+the proof of Lemma~\ref{lem:overlap}. Since $M>0$, player $a$ is an endpoint
+of an edge $f\in M^*$, and $q_f=x_a-M$. The partner of $a$ has $x$-payoff at
+least $q_f$, as shown above. Thus $s_f\ge M+2q_f$. Adding this to the first
+inequality of \eqref{eq:pair} for the other edges gives
+\[
+ T=\sum_{e\in M^*}s_e\ \ge\ M+2D\ \ge\ 2D\Bigl(1+\frac1k\Bigr),
+\]
+which is (b).
+
+(c) If $k=1$, all players except the two endpoints of the single edge of
+$M^*$ are fixed at zero by \eqref{eq:pairs-tight}, and the payoffs of the two
+endpoints sum to $T$ and range over a closed interval of splits. Maximizing
+the smaller and minimizing the larger of two numbers with a fixed sum both
+select the split of the interval closest to the equal split.
+
+(d) Let $k\ge2$ and take the complete bipartite graph with sides
+$\{1,\dots,k\}$ and $\{1',\dots,k'\}$ and weights $w_{ij'}=c_j$, where
+$c=(1,\dots,1,2)$. Every perfect matching has weight $T=k+1$, and every edge
+lies in a perfect matching. By \eqref{eq:pairs-tight}, applied to each perfect
+matching, every edge inequality is an equality at every core point. Writing
+$u_i$ and $v_j$ for the payoffs of the two sides, the core is therefore
+\[
+ u_i=t\quad(1\le i\le k),\qquad v_j=c_j-t\quad(1\le j\le k),\qquad0\le t\le1 .
+\]
+The smallest coordinate is $\min(t,1-t)$, which is maximized only at $t=1/2$.
+The largest coordinate is $2-t$, which is minimized only at $t=1$. So
+$\Lmin$ and $\Lmax$ are the points with $t=1/2$ and $t=1$. All $2k$
+coordinates differ by $1/2$, so $\|x-z\|_1=k$ and $\rho=k/(k+1)$.
+
+For the last statement, a matching on $n$ vertices has at most
+$\lfloor n/2\rfloor$ edges and $k/(k+1)$ increases with $k$; for $n\le3$ we
+have $k=1$. An isolated vertex added to the graph in (d) receives zero at
+every core point and changes neither selection.
+\end{proof}
+
+\begin{remark}[The bipartite half bound and Vazirani's algorithm]\label{rem:vazirani}
+For bipartite $G$ with rational weights the inequality $y\le2x$ of
+Lemma~\ref{lem:half} can be read off from the leximin algorithm of
+\citet{vazirani2025}. Vazirani's Algorithm~1 starts from an arbitrary core imputation
+$y$. A clock $\Omega$ starts at the smallest payoff $\Omega_0\ge0$ of an
+essential agent under $y$ and rises at unit rate. While a component is under
+repair, the payoffs of its agents change at unit rate \citep[Definition~19]{vazirani2025}; no
+other payoff changes. The components that are repaired consist of essential
+agents \citep[Theorem~7]{vazirani2025}. When a component is moved to the sets called Frozen or
+Fully-Repaired at time $t$, the smallest payoff of an essential agent in it is
+$t$ \citep[Lemma~5]{vazirani2025}, and its payoffs do not change afterwards, because Step~2
+of Algorithm~1 changes only the payoffs of components in the set Active.
+The algorithm outputs the leximin core imputation $x$ \citep[Theorem~8]{vazirani2025}. For an
+agent $i$ whose payoff changes during the run, let $t_i$ be the last time at
+which a component containing $i$ is moved to Frozen $\cup$ Fully-Repaired; the
+set of vertices in Frozen $\cup$ Fully-Repaired only grows during the run, as
+the proof of \citet[Lemma~12]{vazirani2025} uses. Then $|x_i-y_i|\le t_i-\Omega_0$ and $x_i\ge t_i$,
+hence $y_i\le2x_i-\Omega_0\le2x_i$. An agent whose payoff never changes has
+$x_i=y_i$. This deduction is ours; the inequality is not stated in
+\citet{vazirani2025}. We therefore regard part (a) of
+Theorem~\ref{thm:pairs}, for assignment games, as a consequence of that
+algorithm. Lemma~\ref{lem:half} is a direct proof that uses neither
+bipartiteness nor rationality.
+\end{remark}
+
+\begin{remark}[General graphs from bipartite graphs]\label{rem:cover}
+Part (a) for general graphs can also be derived from the bipartite case by
+the bipartite double cover of $G$. Take two copies $i',i''$ of every vertex
+$i$ and, for every edge $ij$ of $G$, the two edges $i'j''$ and $j'i''$ with
+weight $w_{ij}$. Duplicating a maximum-weight matching of $G$ gives a matching
+of weight $2T$ in the cover, and for $p\in C$ the vector $(p,p)$ covers every
+edge of the cover and has total $2T$. Hence the cover has worth $2T$ and
+$(p,p)$ is in its core. The leximin point of the core of the cover is unique,
+so it is invariant under exchanging the two copies and has the form
+$(\tilde x,\tilde x)$ with $\tilde x\in C$. The nondecreasing rearrangement
+of $(p,p)$ repeats each entry of $p^\up$ twice, so $\tilde x=\Lmin(C)$.
+Applying the bipartite case to $(y,y)$ gives $y\le2x$. This reduction doubles
+the number of matching edges and therefore does not give part (b).
+\end{remark}
+
+\begin{remark}\label{rem:nonexact}
+The games in part (d) are not exact: the player $k'$ has payoff at least $1$
+at every core point and singleton worth $0$. The same holds for the games of
+Section~\ref{sec:triples}. The rows of Table~\ref{tab:main} for matching games
+and for exact games therefore concern different classes.
+\end{remark}
+
+\section{Three-sided assignment games}\label{sec:triples}
+
+A \emph{three-sided assignment game} is the case $m=3$ of the $m$-sided
+assignment game of \citet{quint1991}. The player set is the disjoint union of
+three \emph{sectors} $N_0,N_1,N_2$. A \emph{team} is a set containing one
+player of each sector, and every team $e$ has a weight $w_e\ge0$. The worth
+$v(S)$ is the maximum total weight of pairwise disjoint teams contained in
+$S$. As in Section~\ref{sec:pairs}, a vector $p$ is in the core if and only if
+\begin{equation}\label{eq:triplecore}
+ p\ge0,\qquad p(N)=T,\qquad p(e)\ge w_e\ \text{ for every team }e ,
+\end{equation}
+and if the core is nonempty then every team of a maximum-weight family of
+disjoint teams is tight at every core point and every player outside these
+teams receives zero. The core can be empty \citep{quint1991}; we consider
+games with nonempty core and $T>0$.
+
+\subsection{Additive weights}
+
+\begin{proposition}\label{prop:additive}
+Consider a three-sided assignment game with $m$ players in each sector and
+weights $w_{ijk}=a_i+b_j+c_k\ge0$ for $i\in N_0$, $j\in N_1$, $k\in N_2$, with
+$T>0$. Its core $C$ is nonempty, $x=\Lmin(C)$ satisfies $x_i\ge H_i(C)/3$ for
+every player, and $\|x-y\|_1\le\frac43T$ for every $y\in C$. The constant
+$1/3$ cannot be increased, and the supremum of $\rho$ over this class is
+$4/3$.
+\end{proposition}
+
+\begin{proof}
+Subtract from the coefficients of each sector their minimum. This gives
+offsets $\beta_i\ge0$ for all players $i$, with at least one offset equal to
+zero in each sector, and a number $\sigma$, the sum of the three minima, such
+that $w_e=\beta(e)+\sigma$ for every team $e$. The team formed by three
+players with offset zero has weight $\sigma$, so $\sigma\ge0$.
+
+Every perfect matching of the three sectors has weight
+$T=\beta(N)+m\sigma$, and every team lies in a perfect matching. Hence every
+team is tight at every core point: $p(e)=\beta(e)+\sigma$ for all teams $e$.
+Comparing teams that differ in one player shows that $p_i-\beta_i$ is
+constant on each sector. The core is therefore
+\[
+ C=\Bigl\{\,p:\ p_i=\beta_i+t_s\ \text{for }i\in N_s,\quad
+ t_0,t_1,t_2\ge0,\quad t_0+t_1+t_2=\sigma\Bigr\},
+\]
+where $t_s\ge0$ is nonnegativity at a player with offset zero. Conversely
+every such $p$ satisfies \eqref{eq:triplecore}. In particular $C$ is nonempty.
+
+The smallest coordinate of $p$ is $\min_st_s$, attained at the players with
+offset zero. It is maximized only at $t_0=t_1=t_2=\sigma/3$, which therefore
+gives $x$. For $i\in N_s$ we get $H_i=\beta_i+\sigma\le3(\beta_i+\sigma/3)=3x_i$,
+with equality at a player with offset zero when $\sigma>0$. For $y\in C$ with
+parameters $t$,
+\[
+ \|x-y\|_1=m\sum_{s}|t_s-\sigma/3|\le\tfrac43m\sigma\le\tfrac43T .
+\]
+For the supremum take $m\ge2$ and $w_{ijk}=1+\one_{i=1}+\one_{j=1}$. Then
+$T=m+2$, $\sigma=1$, the offsets are $1$ for the first player of sectors $0$
+and $1$ and $0$ otherwise. The largest coordinate of $p$ is
+$\max(1+t_0,1+t_1,t_2)\ge1$, with equality only at $t=(0,0,1)$, which gives
+$\Lmax(C)$. Hence $\|x-z\|_1=m(\frac13+\frac13+\frac23)$ and
+$\rho=4m/(3(m+2))\to4/3$.
+\end{proof}
+
+Core nonemptiness for additive weights is already in \citet[p.~496]{quint1991}.
+After ordering each sector by its coefficients an additive array is
+supermodular, with equality, and monotone; these are the two conditions that
+define the assortative multisided assignment games whose cores are studied by
+\citet{mry2020}. We do not claim the description of $C$ above as new.
+
+\subsection{A family with distance approaching \texorpdfstring{$2$}{2}}
+
+\begin{theorem}\label{thm:triples}
+For all integers $L\ge1$ and $R\ge0$ there is a three-sided assignment game
+with equal sectors, weights in $\{0,1,2,3\}$, nonempty core and
+\[
+ n=9(L+R)+12,\qquad T=3(L+R+2),
+\]
+for which
+\begin{equation}\label{eq:rho}
+ \rho=\frac{2\bigl((R+2)2^L-1\bigr)}{(2^L+2)(L+R+2)},
+\end{equation}
+and in which some player $i$ has $H_i=1$ and $x_i=2/(2^L+2)$, where
+$x=\Lmin$. The game has $12(L+R)+9$ teams of positive weight. Consequently
+no positive constant $c$ satisfies $x_i\ge cH_i$ for all three-sided
+assignment games with nonempty core, and the supremum of $\rho$ over these
+games is $2$.
+\end{theorem}
+
+The rest of this subsection constructs the games and proves the theorem.
+
+\paragraph{The game.}
+Indices $i,j,k$ range over $\mathbb Z_3=\{0,1,2\}$ and are added modulo $3$;
+the sectors are $N_0,N_1,N_2$. The players are:
+\begin{itemize}[nosep]
+\item three players $G_0,G_1,G_2$ with $G_i\in N_i$;
+\item for every level $\ell=0,\dots,L$ and every $i$, players
+ $U_{\ell i},V_{\ell i},D_{\ell i}$. If $\ell$ is even they lie in
+ $N_i,N_{i+1},N_{i+2}$ respectively; if $\ell$ is odd they lie in
+ $N_{i+1},N_i,N_{i+2}$ respectively;
+\item for every $r=1,\dots,R$ and every $i$, players
+ $U'_{ri},V'_{ri},D'_{ri}$ in the same sectors as
+ $U_{Li},V_{Li},D_{Li}$.
+\end{itemize}
+Each sector has $3(L+R)+4$ players. Put $s_0=2$ and $s_\ell=1$ for
+$\ell\ge1$. The teams of positive weight are listed in
+Table~\ref{tab:teams}, where $\{j,k\}=\mathbb Z_3\setminus\{i\}$; all other
+teams have weight zero. One checks from the sector assignment that every
+listed set contains one player of each sector.
+
+\begin{table}[H]
+\centering
+\caption{Teams of positive weight in the game of Theorem~\ref{thm:triples}.
+Here $i\in\mathbb Z_3$, $\{j,k\}=\mathbb Z_3\setminus\{i\}$, $0\le\ell\le L$
+unless stated otherwise, and $1\le r\le R$.}\label{tab:teams}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Type & Team & Range & Weight\\
+\midrule
+1 & $\{U_{\ell i},V_{\ell i},D_{\ell i}\}$ & & $s_\ell$\\
+2 & $\{U_{\ell i},V_{\ell i},G_{i+2}\}$ & & $s_\ell$\\
+3 & $\{U_{0i},G_{i+1},G_{i+2}\}$ & & $1$\\
+4 & $\{U_{\ell i},V_{\ell-1,j},V_{\ell-1,k}\}$ & $1\le\ell\le L$ & $2$\\
+5 & $\{V_{\ell i},U_{\ell-1,j},U_{\ell-1,k}\}$ & $1\le\ell\le L$ & $3$ if $\ell=1$, else $1$\\
+6 & $\{U'_{ri},V'_{ri},D'_{ri}\}$ & & $1$\\
+7 & $\{U'_{ri},V'_{ri},G_{i+2}\}$ & & $1$\\
+8 & $\{U'_{ri},V_{Li},G_{i+2}\}$ & & $1$\\
+9 & $\{V'_{ri},U_{Li},G_{i+2}\}$ & & $1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Worth and nonemptiness of the core.}
+The teams of types 1 and 6 are pairwise disjoint and have total weight
+$6+3L+3R$. Let $z$ be the allocation that gives $1$ to every $U_{0i}$ and
+$V_{0i}$, $0$ to every $U_{\ell i}$ with $\ell\ge1$ and every $U'_{ri}$, $1$
+to every $V_{\ell i}$ with $\ell\ge1$ and every $V'_{ri}$, and $0$ to all
+players $D_{\ell i}$, $D'_{ri}$, $G_i$. It has total $6+3L+3R$ and satisfies
+$z(e)\ge w_e$ for every team in Table~\ref{tab:teams}. Summing $z$ over any
+family of disjoint teams bounds the weight of the family by $6+3L+3R$. Hence
+$T=3(L+R+2)$, the teams of types 1 and 6 form a maximum-weight family, and
+$z$ is in the core.
+
+\begin{lemma}\label{lem:triplecore}
+Let $J$ be the $3\times3$ matrix of ones and $I$ the identity. A vector $p$ is
+in the core if and only if $p$ vanishes on all players
+$D_{\ell i},D'_{ri},G_i$ and there are vectors $q_0,\dots,q_L\in[0,1]^3$ with
+\begin{equation}\label{eq:rec}
+ q_\ell=(J-I)\,q_{\ell-1}\quad(1\le\ell\le L),
+ \qquad\text{that is,}\qquad q_{\ell i}=q_{\ell-1,j}+q_{\ell-1,k},
+\end{equation}
+such that
+\begin{align*}
+ p(U_{0i})&=1+q_{0i}, & p(V_{0i})&=1-q_{0i},\\
+ p(U_{\ell i})&=q_{\ell i}, & p(V_{\ell i})&=1-q_{\ell i}\qquad(1\le\ell\le L),\\
+ p(U'_{ri})&=q_{Li}, & p(V'_{ri})&=1-q_{Li}.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Let $p$ be in the core. The teams of types 1 and 6 form a maximum-weight
+family that covers every player except $G_0,G_1,G_2$. Hence $p(G_i)=0$ and
+these teams are tight. The teams of types 2 and 7 then give
+$p(U_{\ell i})+p(V_{\ell i})\ge s_\ell$ and $p(U'_{ri})+p(V'_{ri})\ge1$, so
+$p(D_{\ell i})=p(D'_{ri})=0$ and both inequalities are equalities. The teams
+of type 3 give $p(U_{0i})\ge1$. This defines numbers $q_{\ell i}$ as in the
+statement, with $q_{0i}\ge0$, and $p\ge0$ gives $0\le q_{\ell i}\le1$.
+
+For $\ell=1$ the teams of types 4 and 5 read
+\[
+ q_{1i}+(1-q_{0j})+(1-q_{0k})\ge2,\qquad
+ (1-q_{1i})+(1+q_{0j})+(1+q_{0k})\ge3,
+\]
+that is, $q_{1i}\ge q_{0j}+q_{0k}$ and $q_{1i}\le q_{0j}+q_{0k}$. For
+$\ell\ge2$ they read $q_{\ell i}+(1-q_{\ell-1,j})+(1-q_{\ell-1,k})\ge2$ and
+$(1-q_{\ell i})+q_{\ell-1,j}+q_{\ell-1,k}\ge1$, which again are the two
+opposite inequalities. This proves \eqref{eq:rec}. The teams of types 8 and 9
+give $p(U'_{ri})\ge1-p(V_{Li})=q_{Li}$ and
+$1-p(U'_{ri})+q_{Li}\ge1$, so $p(U'_{ri})=q_{Li}$.
+
+Conversely, a vector of the stated form is nonnegative, has total
+$6+3L+3R=T$, and satisfies the inequality of every team in
+Table~\ref{tab:teams} by the computations above. Teams of weight zero impose
+nothing beyond nonnegativity. By \eqref{eq:triplecore} it is in the core.
+\end{proof}
+
+Thus the core is parametrized by $q_0\in\R^3$ subject to
+$(J-I)^\ell q_0\in[0,1]^3$ for $0\le\ell\le L$. Note that
+$(J-I)(1,1,1)^\top=2(1,1,1)^\top$ and that $J-I$ is invertible, with
+eigenvalues $2,-1,-1$.
+
+\paragraph{The two selections.}
+\emph{Leximax.} Every core point has $p(U_{0i})\ge1$, and the point $z$ above,
+which corresponds to $q_0=0$, has largest coordinate $1$. A core point with
+largest coordinate $1$ has $q_0=0$ and is therefore $z$. So $z$ is the only
+minimax point and $z=\Lmax$.
+
+\emph{Leximin.} The players $D_{\ell i},D'_{ri},G_i$ receive zero at every
+core point. For $q_0=t(1,1,1)^\top$ with $0<t<2^{-L}$ all other players
+receive a positive payoff. Hence $\Lmin$ maximizes the smallest payoff $\eta$
+among the other players. If all of them receive at least $\eta$, then the
+players $U_{1i}$ and $V_{Li}$ give
+\[
+ 2\sum_iq_{0i}=\sum_iq_{1i}\ge3\eta,\qquad
+ 2^L\sum_iq_{0i}=\sum_iq_{Li}\le3(1-\eta),
+\]
+so $2^{L-1}\eta\le1-\eta$, that is, $\eta\le2/(2^L+2)$. Put
+\begin{equation}\label{eq:x}
+ t=\frac1{2^L+2},\qquad q_{\ell i}=2^\ell t .
+\end{equation}
+This satisfies \eqref{eq:rec} and gives $p(U_{1i})=2t$ and
+$p(V_{Li})=p(V'_{ri})=1-2^Lt=2t$, while all other payoffs of players
+$U,V,U',V'$ are at least $2t$. So the largest possible $\eta$ is
+$2/(2^L+2)$. If a core point attains it, the two displayed inequalities are
+equalities, which forces $q_{1i}=\eta$ for all $i$ and hence, by
+invertibility of $J-I$, $q_0=t(1,1,1)^\top$. The maximin point among the
+players with positive payoff is therefore unique, and $x=\Lmin$ is the point
+given by \eqref{eq:x}.
+
+\paragraph{Proof of Theorem~\ref{thm:triples}.}
+From $z$ to $x$ the payoffs of $U_{\ell i}$ and $V_{\ell i}$ change by
+$2^\ell t$ and $-2^\ell t$, and those of $U'_{ri}$ and $V'_{ri}$ by $2^Lt$ and
+$-2^Lt$. Hence
+\[
+ \|x-z\|_1=6t\Bigl(\sum_{\ell=0}^{L}2^\ell+R\,2^L\Bigr)
+ =\frac{6\bigl((R+2)2^L-1\bigr)}{2^L+2},
+\]
+and dividing by $T$ gives \eqref{eq:rho}. The player $V_{Li}$ has payoff
+$1-q_{Li}\le1$ in the core, with value $1$ at $z$, and payoff $2/(2^L+2)$ at
+$x$. Counting the teams in Table~\ref{tab:teams} gives
+$6(L+1)+3+6L+12R=12(L+R)+9$. With $R=L^2$ and $L\to\infty$, \eqref{eq:rho}
+tends to $2$, and $\rho\le2$ always. \qed
+
+\medskip
+For example, $L=4$ and $R=16$ give $n=192$ and $\rho=287/198>4/3$. By
+Lemma~\ref{lem:overlap} the value $2$ is not attained.
+
+\subsection{The rate in the number of players}
+
+\begin{proposition}\label{prop:rate}
+Let $S_n$ be the supremum of $\rho$ over three-sided assignment games with $n$
+players, nonempty core and arbitrary sector sizes. For $n\ge30$ put
+$\kappa=\lfloor(n-12)/9\rfloor$. Then
+\[
+ 0\le 2-S_n\le\frac{2\lceil\log_2\kappa\rceil+4}{\kappa+2}+\frac{2}{(\kappa+2)^2}
+ =O\Bigl(\frac{\log n}{n}\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+We have $\kappa\ge2$. Take $L=\lceil\log_2\kappa\rceil\ge1$ and
+$R=\kappa-L\ge0$ in Theorem~\ref{thm:triples}, and add the remaining
+$n-9\kappa-12\le8$ players to arbitrary sectors with weight zero on all their
+teams. These players receive zero at every core point, so both selections are
+unchanged on the other players. From \eqref{eq:rho}, with $L+R=\kappa$,
+\[
+ 2-\rho=\frac{2L\,2^L}{(2^L+2)(\kappa+2)}+\frac4{2^L+2}
+        +\frac2{(2^L+2)(\kappa+2)} .
+\]
+Since $2^L\ge\kappa$, the three terms are at most $2L/(\kappa+2)$,
+$4/(\kappa+2)$ and $2/(\kappa+2)^2$.
+\end{proof}
+
+By Lemma~\ref{lem:overlap} also $2-S_n\ge2/(n-1)$. We do not know the order of
+$2-S_n$ between these bounds.
+
+\subsection{Two remarks on the family}
+
+\begin{example}[A small guarantee without disagreement]\label{ex:control}
+A small value of $x_i/H_i$ does not require the two selections to differ.
+Modify the game of Theorem~\ref{thm:triples} as follows: take $R=0$, set
+$s_0=1$, delete the teams of type 3, and give the teams of type 5 weight $1$
+at every level. The argument of Lemma~\ref{lem:triplecore} shows that the core
+consists of the vectors with $p(U_{\ell i})=u_{\ell i}$,
+$p(V_{\ell i})=1-u_{\ell i}$, zero on all other players, where
+$u_\ell=(J-I)^\ell u_0\in[0,1]^3$. If all players $U,V$ receive at least
+$\eta$, then $\sum_iu_{0i}\ge3\eta$ and $2^L\sum_iu_{0i}\le3(1-\eta)$, so
+$\eta\le1/(2^L+1)$. If all receive at most $M$, then
+$\sum_iu_{0i}\ge3(1-M)$ and $2^L\sum_iu_{0i}\le3M$, so $M\ge2^L/(2^L+1)$.
+Both bounds are attained only at $u_{\ell i}=2^\ell/(2^L+1)$. Hence
+$\Lmin=\Lmax$, while the player $V_{Li}$ has $H_i=1$ and
+$x_i=1/(2^L+1)$.
+\end{example}
+
+\begin{remark}[Position relative to restricted classes]\label{rem:classes}
+The weights of Theorem~\ref{thm:triples} are not sums of pairwise terms. On
+the $2\times2\times2$ subarray with players $(G_0,U_{00})$, $(G_1,V_{00})$,
+$(G_2,D_{00})$, indexed by $0$ and $1$ in each sector, the only nonzero
+weights are $w_{111}=2$, $w_{110}=2$ and $w_{100}=1$, so
+\[
+ w_{111}-w_{110}-w_{101}-w_{011}+w_{100}+w_{010}+w_{001}-w_{000}=1,
+\]
+whereas this expression vanishes for every array of the form
+$f_{ab}+g_{ac}+h_{bc}$.
+
+\citet[Theorem~3.2]{mry2026} show that in a supermodular multisided assignment
+market with equal sectors that satisfies their local monotonicity condition,
+the maximum core payoffs of all agents of one sector are attained at a common
+core allocation. For $L\ge2$ the games of Theorem~\ref{thm:triples} do not
+have this property, for any ordering of the agents within sectors. Since
+$(J-I)^2=J+I$, all entries of $(J-I)^L$ are positive, so $V_{Li}$ attains its
+maximum $1$ only at $q_0=0$. At $q_0=0$ the player $U_{0i'}$ receives $1$,
+which is less than its payoff at $q_0=t(1,1,1)^\top$ with $t>0$ small. Every
+sector contains a player $V_{Li}$ and a player $U_{0i'}$.
+\end{remark}
+
+\section{Exact games with many players}\label{sec:exact}
+
+A game $v$ is \emph{exact} if its core is nonempty and for every coalition $S$
+some core allocation $y$ has $y(S)=v(S)$. As before all games have zero
+singleton worths and $T=v(N)>0$. Let
+\[
+ s_n=\sup\{\rho(v):\ v\ \text{exact with }n\text{ players}\}.
+\]
+We do not assume that the supremum is attained.
+
+We use games that are minima of two additive games. Let $U,V\in\R^N_+$ with
+$U(N)=V(N)=T>0$ and $\min(U_i,V_i)=0$ for every $i$, and put
+$v(S)=\min\{U(S),V(S)\}$. Then $v(\{i\})=0$, $v(N)=T$, both $U$ and $V$
+satisfy every core inequality, and every $v(S)$ is attained by $U$ or by $V$.
+So $v$ is exact and $[U,V]\subseteq\core(v)$. The core can be larger than the
+segment $[U,V]$; Section~\ref{sec:small} contains examples.
+
+\begin{lemma}\label{lem:segment}
+Let $p\ge1$ and let $A\in\{0,1\}^{p\times p}$ be an invertible matrix such
+that $d=A^{-1}\one$ has positive entries. Let $r\ge1$ be an integer with
+$H:=r-\sum_id_i\ge1$. On a player set consisting of one player $h$, players
+$1,\dots,p$, and $r$ further players called receivers, let
+\[
+ U=(H,d_1,\dots,d_p;0,\dots,0),\qquad V=(0,\dots,0;1,\dots,1),
+ \qquad v(S)=\min\{U(S),V(S)\},
+\]
+where $V$ is $1$ on the receivers. Then $v$ is exact with $v(N)=r$, and
+$\core(v)=[U,V]$. With $\alpha=\min_id_i$,
+\begin{equation}\label{eq:selector-t}
+\begin{aligned}
+ \Lmin(v)&=t_{\min}U+(1-t_{\min})V, &\qquad t_{\min}&=\frac1{1+\alpha},\\
+ \Lmax(v)&=t_{\max}U+(1-t_{\max})V, &\qquad t_{\max}&=\frac1{1+H},
+\end{aligned}
+\end{equation}
+and
+\begin{equation}\label{eq:segment-deficit}
+ 2-\rho(v)=\frac{2\alpha}{1+\alpha}+\frac{2}{1+H}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Exactness and $[U,V]\subseteq\core(v)$ were shown above. Every column of $A$
+is nonzero, so $Ad=\one$ and $d>0$ give $d_i\le1$ for every $i$.
+
+Let $D\subseteq\{1,\dots,p\}$ be the set indicated by a row of $A$ and let $e$
+be a receiver. Then $U(D\cup\{e\})=V(D\cup\{e\})=1$, and both $U$ and $V$ give
+the complement of $D\cup\{e\}$ the value $r-1$. Hence
+$v(D\cup\{e\})+v(N\setminus(D\cup\{e\}))=r$, and every core point $y$ satisfies
+$y(D)+y_e=1$. For a fixed row and varying $e$ this shows that all receivers
+have the same payoff, say $1-t$. Then $y(D)=t$ for every row, so the vector
+$(y_1,\dots,y_p)$ equals $tA^{-1}\one=td$. Efficiency gives $y_h=tH$, and
+$y\ge0$ gives $0\le t\le1$. So $y=tU+(1-t)V$.
+
+On the segment the smallest coordinate is $\min\{t\alpha,1-t\}$ and the
+largest is $\max\{tH,1-t\}$, because $0<\alpha\le d_i\le1\le H$. The first is
+maximized only at $t_{\min}$ and the second is minimized only at $t_{\max}$.
+A unique maximin point is $\Lmin$ and a unique minimax point is $\Lmax$. Since
+$\|U-V\|_1=2r$ and $t_{\min}\ge t_{\max}$,
+$\rho(v)=2(t_{\min}-t_{\max})$, which is \eqref{eq:segment-deficit}.
+\end{proof}
+
+The condition on $A$ matters. A minimum of two additive games with disjoint
+supports and equal totals is always exact, but its core need not be the
+segment between them.
+
+\begin{proposition}\label{prop:fibonacci}
+Let $F_1=F_2=1$ and $F_{j+2}=F_{j+1}+F_j$. For integers $m\ge2$ and
+$r\ge m+1$ put $F=F_{m+1}$, $H=r-m$ and
+\[
+ a_i=F_{m-i+1}/F,\qquad b_i=1-a_i\qquad(1\le i\le m).
+\]
+On players $h,A_1,\dots,A_m,B_1,\dots,B_m$ and $r$ receivers let
+\begin{equation}\label{eq:generators}
+ U=(H,a_1,\dots,a_m,b_1,\dots,b_m;0,\dots,0),\qquad V=(0,\dots,0;1,\dots,1).
+\end{equation}
+The game $v(S)=\min\{U(S),V(S)\}$ has $n=r+2m+1$ players, is exact, has
+$\core(v)=[U,V]$, and
+\begin{equation}\label{eq:fibonacci-deficit}
+ 2-\rho(v)=\frac2{F_{m+1}+1}+\frac2{r-m+1}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The following $2m$ subsets of $\{A_1,\dots,A_m,B_1,\dots,B_m\}$ have
+$U$-weight one:
+\begin{align*}
+ &\{A_i,B_i\}\quad(1\le i\le m), &
+ &\{A_{i+1},A_{i+2},B_i\}\quad(1\le i\le m-2),\\
+ &\{A_{m-1},B_m\}, & &\{A_1,A_2\}.
+\end{align*}
+For the second family this is the recurrence $F_{m-i+1}=F_{m-i}+F_{m-i-1}$;
+for the last two sets it is $a_{m-1}=a_m$ and $a_1+a_2=F_{m+1}/F=1$.
+
+Their incidence matrix is invertible. In the homogeneous system the first
+family gives $B_i=-A_i$, and the others give $A_i=A_{i+1}+A_{i+2}$ for
+$1\le i\le m-2$, $A_{m-1}=A_m$ and $A_1+A_2=0$. With $A_m=u$ this yields
+$A_i=F_{m-i+1}u$ and then $F_{m+1}u=0$, so the solution is zero. For $m=2$
+the second family is empty and the argument is unchanged.
+
+The vector $d=(a,b)$ is positive and solves the system with right-hand side
+$\one$. Its entries sum to $m$, and its smallest entry is $a_m=1/F$, since
+$\min_ib_i=1-a_1=F_{m-1}/F\ge1/F$. Apply Lemma~\ref{lem:segment} with
+$2m$ in place of $p$, $\alpha=1/F$ and $H=r-m\ge1$.
+\end{proof}
+
+\begin{theorem}\label{thm:exact}
+For every $n\ge2$, $s_n\le2-\dfrac{2}{n-1}$. For every $n\ge128$,
+\begin{equation}\label{eq:finite-squeeze}
+ \frac2{n-1}\ \le\ 2-s_n\ \le\ \frac2{n-12\lceil\log_2n\rceil}+\frac2{n^2+1}.
+\end{equation}
+Consequently
+\begin{equation}\label{eq:asymptotic}
+ 2-s_n=\frac2n+O\Bigl(\frac{\log n}{n^2}\Bigr)
+ \qquad\text{and}\qquad \lim_{n\to\infty}n(2-s_n)=2 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The first statement and the left inequality of \eqref{eq:finite-squeeze} are
+Lemma~\ref{lem:overlap}. For the right inequality let $n\ge128$,
+$\Lambda=\lceil\log_2n\rceil$, $m=4\Lambda$ and $r=n-8\Lambda-1$, so that
+$n=r+2m+1$. We need $r\ge m+1$, that is, $n\ge12\Lambda+2$. For $n=128$ this
+reads $128\ge86$. For $\Lambda\ge8$ we have $n\ge2^{\Lambda-1}+1$, and
+$2^{\Lambda-1}+1\ge12\Lambda+2$ holds for $\Lambda=8$ and then for all larger
+$\Lambda$. Next, $F_{2j+1}\ge2^j$ for $j\ge0$, by induction from
+$F_{2j+3}=2F_{2j+1}+F_{2j}\ge2F_{2j+1}$. Hence
+$F_{m+1}\ge2^{2\Lambda}\ge n^2$, and $r-m+1=n-12\Lambda$.
+Proposition~\ref{prop:fibonacci} gives an exact game with $n$ players and
+$2-\rho\le2/(n^2+1)+2/(n-12\Lambda)$. Finally
+\[
+ \frac2{n-12\Lambda}-\frac2n=\frac{24\Lambda}{n(n-12\Lambda)}
+ =O\Bigl(\frac{\log n}{n^2}\Bigr),
+\]
+which gives \eqref{eq:asymptotic}.
+\end{proof}
+
+\begin{remark}[Size of the data]\label{rem:integer}
+The games in the proof are determined by the two vectors $U$ and $V$.
+Multiplying by $F_{m+1}$ makes all their entries integers. If $m$ is instead
+chosen as the least integer with $F_{m+1}\ge n^2$, and $r=n-2m-1$, then for
+all sufficiently large $n$ we have $m=O(\log n)$, $r\ge m+1$ and
+$F_{m+1}<2n^2$, so the scaled game has total $rF_{m+1}=O(n^3)$ and every entry
+of the two vectors has $O(\log n)$ bits.
+\end{remark}
+
+\paragraph{Known ingredients.}
+The representation of exact games as minima of additive games with equal
+totals is classical \citep[Chap.~5, Definition~1.18 and Remark~1.19]{rosenmuller2000}.
+The statement $\core(v)=[U,V]$ of Lemma~\ref{lem:segment} is a special case of
+\citet[Chap.~5, Theorems~3.16 and~3.19]{rosenmuller2000}: generators with
+disjoint supports that satisfy the rank condition of Theorem~3.16 there are
+exactly the extreme points of the core, and the coalitions $D\cup\{e\}$ in
+our proof verify that rank condition. \citet[Example~4.3]{raghavan2005} give
+the five-player game with $U=(2,1,0,0,0)$ and $V=(0,0,1,1,1)$ and note that
+its core is the segment $[U,V]$. This is Lemma~\ref{lem:segment} with $p=1$,
+$A=(1)$ and $r=3$, and \eqref{eq:selector-t} gives
+$\Lmin=(1,\frac12,\frac12,\frac12,\frac12)$,
+$\Lmax=(\frac23,\frac13,\frac23,\frac23,\frac23)$ and $\rho=1/3$ for it. Games
+built from two proposals for dividing a total are studied as bifocal
+distribution games by \citet{gadea2016}. Weight systems with Fibonacci entries
+and unit sums on prescribed coalitions occur in the theory of homogeneous
+weighted majority games: \citet{pressacco2015} study the games whose weights
+and minimal winning quota are consecutive Fibonacci numbers, a family they
+trace to work of Isbell from 1956, and Pressacco, Plazzotta and Ziani show that the
+incidence matrix of the minimal winning coalitions of a parsimonious game is
+nonsingular (Theorem~4.2 of their preprint ``Twin relationships in
+parsimonious games: some results'', 2014, arXiv:1404.2305). We have not derived the matrix
+of Proposition~\ref{prop:fibonacci} from these results; its verification
+above is self-contained. We claim neither the segment construction nor the
+Fibonacci weights. The contribution of this section is formula
+\eqref{eq:selector-t} for the two selections and the resulting estimate
+\eqref{eq:finite-squeeze}.
+
+\section{Exact games with five and six players}\label{sec:small}
+
+For small $n$ the bound $2-2/(n-1)$ is far from the truth. This section
+determines $s_5$ and $s_6$. The lower bounds are explicit games. The upper
+bounds are computer-assisted.
+
+\subsection{Two games}
+
+\begin{proposition}\label{prop:lower56}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item Let $v$ be the minimum of the additive games $g=(1,0,0,1,2)$ and
+ $h=(0,1,3,0,0)$ on five players. Then $v$ is exact, $T=4$,
+ \[
+ \Lmin(v)=\bigl(\tfrac12,\tfrac12,\tfrac54,\tfrac12,\tfrac54\bigr),\qquad
+ \Lmax(v)=(1,0,1,1,1),\qquad\rho(v)=\tfrac12 .
+ \]
+\item Let $v$ be the minimum of $g=(4,1,1,0,0,0)$ and $h=(0,0,0,2,2,2)$ on six
+ players. Then $v$ is exact, $T=6$,
+ \[
+ \Lmin(v)=\bigl(\tfrac83,\tfrac23,\tfrac23,\tfrac23,\tfrac23,\tfrac23\bigr),\qquad
+ \Lmax(v)=\bigl(\tfrac43,\tfrac13,\tfrac13,\tfrac43,\tfrac43,\tfrac43\bigr),\qquad
+ \rho(v)=\tfrac23 .
+ \]
+\end{enumerate}
+Hence $s_5\ge1/2$ and $s_6\ge2/3$.
+\end{proposition}
+
+\begin{proof}
+Both games are exact with zero singleton worths by the observation at the
+beginning of Section~\ref{sec:exact}.
+
+(a) Number the players $1,\dots,5$. We have $v(\{1,2\})=1$ and
+$v(\{3,4,5\})=3$, and also $v(\{2,4\})=1$ and $v(\{1,3,5\})=3$. In both cases
+the two worths sum to $T$, so every core point $y$ has $y_1+y_2=1$ and
+$y_2+y_4=1$. With $s=y_1$,
+\[
+ y_1=y_4=s,\qquad y_2=1-s,\qquad y_3+y_5=3-s,\qquad 0\le s\le1 .
+\]
+The points $z=(1,0,1,1,1)$ and $c=(0,1,2,0,1)$ are in the core. For $z$: if
+$5\notin S$ then $z(S)\ge g(S)$; if $3,5\in S$ then $z(S)=g(S)$; if $5\in S$
+and $3\notin S$ then $z(S)\ge1\ge h(S)$. For $c$: if $3\notin S$ then
+$c(S)\ge h(S)$; if $3,5\in S$ then $c(S)=h(S)$; if $3\in S$ and $5\notin S$
+then $c(S)\ge2\ge g(S)$. Hence
+$x:=\frac12c+\frac14g+\frac14z=(\frac12,\frac12,\frac54,\frac12,\frac54)$
+is in the core.
+
+The smallest coordinate of a core point is at most $\min(s,1-s)\le1/2$, with
+equality only if $s=1/2$, and then $y_1=y_2=y_4=1/2$ and $y_3+y_5=5/2$. Among
+these points the nondecreasing rearrangement is lexicographically largest
+only for $y_3=y_5=5/4$. So $\Lmin(v)=x$. The largest coordinate of a core
+point is at least $(y_3+y_5)/2=(3-s)/2\ge1$, with equality only if $s=1$ and
+$y_3=y_5=1$, that is, only at $z$. So $\Lmax(v)=z$, and
+$\|x-z\|_1=2=T/2$.
+
+(b) Number the players $0,\dots,5$ and put $O=\{1,2\}$, $B=\{3,4,5\}$. For a
+coalition $S$ let $\epsilon=1$ if $0\in S$ and $\epsilon=0$ otherwise,
+$i=|S\cap O|$ and $j=|S\cap B|$; then $g(S)=4\epsilon+i$ and $h(S)=2j$. For
+$b\in B$ the complement of $O\cup\{b\}$ has worth $\min(4,4)=4$, so every
+core point $y$ satisfies
+\begin{equation}\label{eq:cap}
+ y_1+y_2+y_b\le2\qquad(b\in B).
+\end{equation}
+
+Let $x=(\frac83,\frac23,\dots,\frac23)$ and
+$z=(\frac43,\frac13,\frac13,\frac43,\frac43,\frac43)$. Both are in the core.
+Indeed $x(S)=\frac83\epsilon+\frac23(i+j)$ and
+$z(S)=\frac43\epsilon+\frac13i+\frac43j$, and we must show that each is at
+least $\min(4\epsilon+i,2j)$. If $\epsilon=0$ and $j\ge1$ the minimum is
+$i\le2j$, and $\frac23(i+j)\ge i$ and $\frac13i+\frac43j\ge i$ both reduce to
+$2j\ge i$; if $j=0$ the minimum is $0$. If $\epsilon=1$ and $j\le1$ the
+minimum is at most $2$, while $x(S)\ge\frac83$ and $z(S)\ge\frac43+\frac43j$,
+which is at least $2j$. If $\epsilon=1$ and $j=2$ the minimum is $4$, and
+$x(S)=4+\frac23i$, $z(S)=4+\frac13i$. If $\epsilon=1$ and $j=3$ the minimum is
+$\min(4+i,6)$, and $x(S)=\frac{14}3+\frac23i$, $z(S)=\frac{16}3+\frac13i$,
+which are at least $4,5,6$ for $i=0,1,2$.
+
+By \eqref{eq:cap} the smallest coordinate of a core point is at most $2/3$,
+with equality only if $y_1=y_2=y_b=2/3$ for every $b\in B$, that is, only at
+$x$. So $\Lmin(v)=x$. Let $y$ be a core point with largest coordinate $M$.
+Summing \eqref{eq:cap} over $b\in B$ and using $y(B)=6-y_0-y_1-y_2$ gives
+$2(y_1+y_2)\le y_0\le M$. Then $6=y_0+(y_1+y_2)+y(B)\le M+M/2+3M$, so
+$M\ge4/3$, with equality only if $y_0=y_3=y_4=y_5=4/3$ and $y_1+y_2=2/3$.
+Among these points the nonincreasing rearrangement is lexicographically
+smallest only for $y_1=y_2=1/3$. So $\Lmax(v)=z$, and
+$\|x-z\|_1=\frac43+\frac23+2=4$.
+\end{proof}
+
+\subsection{Upper bounds}
+
+\begin{theorem}[computer-assisted]\label{thm:upper56}
+Every exact game with five players and zero singleton worths has
+$\rho\le1/2$, and every such game with six players has $\rho\le2/3$. Hence
+$s_5=1/2$ and $s_6=2/3$.
+\end{theorem}
+
+The proof has two parts. Lemmas~\ref{lem:anchors}--\ref{lem:stage} show that a
+game violating the bound would give a solution of one of finitely many
+systems of linear constraints over the reals, combined by ``and'' and ``or''.
+The systems are specified in the Appendix. That none of them has a solution
+was established by satisfiability-modulo-theories solvers in exact rational
+arithmetic; this is the computer-assisted part. Scaling the game, we assume
+$T=1$. Let $x=\Lmin(v)$ and $z=\Lmax(v)$.
+
+\begin{lemma}\label{lem:anchors}
+Let $v$ be an exact game. Then
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item at least two players $i$ have $z_i=\max_jz_j$;
+\item some player $i$ with $z_i=\max_jz_j$ has $x_i\ge z_i$;
+\item some player $i$ with $x_i=\min_jx_j$ has $z_i\le x_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Parts (b) and (c) are shown in the proof of Lemma~\ref{lem:overlap} when
+$x\ne z$ and are trivial when $x=z$. For (a), suppose $i$ is the only player
+with $z_i=\max_jz_j$. Then $z_i>0$. By exactness there is a core point $q$
+with $q_i=v(\{i\})=0$. For small $\varepsilon>0$ the core point
+$(1-\varepsilon)z+\varepsilon q$ has $i$-th coordinate below $z_i$ and all
+other coordinates below $z_i$, which contradicts the choice of $z$.
+\end{proof}
+
+Let $y\in\R^N$ and let $h\in\R^N$ be nonzero with $h(N)=0$. Call a player $i$
+\emph{affected} if $h_i\ne0$. We say that $h$ is \emph{ascending at $y$} if
+every affected player whose payoff $y_i$ is smallest among the affected
+players has $h_i>0$, and \emph{descending at $y$} if every affected player
+whose payoff is largest among the affected players has $h_i<0$.
+
+\begin{lemma}\label{lem:blocker}
+Let $v$ be a game and $h\ne0$ with $h(N)=0$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item If $h$ is ascending at $x=\Lmin(v)$, there is a coalition
+ $S\ne\varnothing,N$ with $x(S)=v(S)$ and $h(S)<0$.
+\item If $h$ is descending at $z=\Lmax(v)$, there is a coalition
+ $S\ne\varnothing,N$ with $z(S)=v(S)$ and $h(S)<0$.
+\end{enumerate}
+In case (a) every core point $q$ therefore satisfies $q(S)\ge v(S)=x(S)$,
+and in case (b) $q(S)\ge v(S)=z(S)$.
+\end{lemma}
+
+\begin{proof}
+(a) Let $\ell$ be the smallest payoff $x_i$ of an affected player. Players
+with $x_i<\ell$ are not affected. For small $\varepsilon>0$ the vector
+$x+\varepsilon h$ has the same coordinates below $\ell$ as $x$, fewer
+coordinates equal to $\ell$, because the affected players at level $\ell$
+move up, and all other coordinates above $\ell$. Its nondecreasing
+rearrangement is lexicographically larger than $x^\up$. Hence
+$x+\varepsilon h\notin\core(v)$ for all small $\varepsilon>0$. Since
+$h(N)=0$ and the coalitions that are not tight at $x$ have positive slack,
+some tight coalition $S\ne\varnothing,N$ has $h(S)<0$. Part (b) is the same
+argument for $-z$. The last statement is the definition of the core.
+\end{proof}
+
+\paragraph{Six players.}
+Let $v$ be an exact game on $N=\{1,\dots,6\}$ with $T=1$ and suppose
+$\|x-z\|_1>2/3$. Let $P=\{i:x_i>z_i\}$ and $M=\{i:z_i>x_i\}$, with $p=|P|\ge1$
+and $m=|M|\ge1$. After relabelling, $P=\{1,\dots,p\}$ and
+$M=\{p+1,\dots,p+m\}$. Since $x(N)=z(N)$,
+$\|x-z\|_1=2\sum_{i\in P}(x_i-z_i)$. For each player $i$ choose a core point
+$q^i$ with $q^i_i=0$; it exists by exactness. By Lemma~\ref{lem:anchors} and
+Lemma~\ref{lem:blocker}, the vectors $x,z,q^1,\dots,q^6$ satisfy, for
+\emph{every} nonzero $h\in\mathbb Z^6$ with $h(N)=0$, the conditions
+(S1)--(S5) of the Appendix. There are fifteen pairs $(p,m)$ with $p,m\ge1$
+and $p+m\le6$. For each of them the Appendix lists a finite set
+$\mathcal D_{p,m}$ of directions $h$ with entries in $\{-2,\dots,2\}$ such that
+the system formed by (S1)--(S4) and the instances of (S5) for
+$h\in\mathcal D_{p,m}$ has no real solution. The sets have between $0$ and
+$90$ elements. This contradiction proves $\rho\le2/3$.
+
+\paragraph{Five players.}
+For $n=5$ we use a different finite reduction, based on the following
+description of the two selections by linear certificates.
+
+\begin{lemma}\label{lem:stage}
+Let $v$ be a game, $x=\Lmin(v)$ and $i\in N$. Let
+$N_<=\{j:x_j<x_i\}$ and $N_==\{j:x_j=x_i\}$. Then there are numbers
+$\lambda_S\ge0$ for the coalitions $S\ne\varnothing,N$ with $x(S)=v(S)$,
+numbers $\sigma_j\ge0$ for $j\in N_=$, and real numbers $\eta$ and $\pi_j$
+for $j\in N_<$, such that for every player $j$
+\begin{equation}\label{eq:stage}
+ -\sum_{S\ni j}\lambda_S+\eta+[j\in N_<]\,\pi_j-[j\in N_=]\,\sigma_j=[j=i],
+\end{equation}
+where $[\,\cdot\,]$ is $1$ if the statement holds and $0$ otherwise. For
+$z=\Lmax(v)$ the same holds with $N_<$ replaced by $N_>=\{j:z_j>z_i\}$, with
+$N_==\{j:z_j=z_i\}$, with tightness taken at $z$, and with \eqref{eq:stage}
+replaced by
+\begin{equation}\label{eq:stage-max}
+ -\sum_{S\ni j}\lambda_S+\eta+[j\in N_>]\,\pi_j+[j\in N_=]\,\sigma_j=-[j=i].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider the polyhedron $Q$ of all $u\in\core(v)$ with $u_j=x_j$ for
+$j\in N_<$ and $u_j\ge x_i$ for all other $j$. It contains $x$. No $u\in Q$
+has $u_i>x_i$: otherwise the midpoint of $x$ and $u$ would be a core point
+that agrees with $x$ on $N_<$, has all other coordinates at least $x_i$, and
+has fewer coordinates equal to $x_i$ than $x$, so that its nondecreasing
+rearrangement would be lexicographically larger than $x^\up$. Thus $x$
+maximizes $u_i$ over $Q$. Therefore no direction $d$ with $d(N)=0$,
+$d(S)\ge0$ for the coalitions tight at $x$, $d_j=0$ for $j\in N_<$ and
+$d_j\ge0$ for $j\in N_=$ has $d_i>0$, because $x+\varepsilon d\in Q$ for
+small $\varepsilon>0$. By Farkas' lemma the unit vector of $i$ is a
+combination of the vectors $-\one_S$ for tight $S$ and $-\one_{\{j\}}$ for
+$j\in N_=$ with nonnegative coefficients, and of $\one_N$ and
+$\one_{\{j\}}$ for $j\in N_<$ with real coefficients. This is
+\eqref{eq:stage}. The statement for $z$ follows in the same way: $z$
+minimizes $u_i$ over the core points $u$ with $u_j=z_j$ when $z_j>z_i$ and
+$u_j\le z_i$ otherwise.
+\end{proof}
+
+Let $v$ be an exact game on five players with $T=1$ and suppose
+$\|x-z\|_1>1/2$. Let $m_1<\dots<m_a$ be the distinct values of the
+coordinates of $x$ and $M_1<\dots<M_b$ those of $z$, and let $\tau_{kl}$ be
+the number of players $i$ with $x_i=m_k$ and $z_i=M_l$. Up to relabelling of
+the players, the matrix $\tau=(\tau_{kl})$ determines which players share
+which levels; we call it the \emph{configuration} of $v$. It is a matrix of
+nonnegative integers with total $5$ and no zero row or column, and there are
+$2961$ such matrices. For a given configuration, the worths $v(S)$, the
+levels $m_k$ and $M_l$, core points attaining $v(S)$ for each coalition $S$,
+and the multipliers of Lemma~\ref{lem:stage} for each player and each of the
+two selections satisfy the system (E1)--(E6) of the Appendix. For each of the
+$2961$ configurations this system has no real solution. This proves
+$\rho\le1/2$ and completes the proof of Theorem~\ref{thm:upper56}, given the
+computations described in the Appendix. \qed
+
+\section{Exact games with seven to forty-eight players}\label{sec:moderate}
+
+For moderate $n$ the segment games of Section~\ref{sec:exact} are far from the
+upper bound, and minima of three or four additive games do better. If $u^1,\dots,u^k\in\R^N_+$ have the
+same total $T>0$ and every player has coordinate $0$ in at least one $u^j$,
+then $v(S)=\min_ju^j(S)$ has zero singleton worths, every $u^j$ lies in the
+core, and every $v(S)$ is attained by some $u^j$; so $v$ is exact, as in the
+case $k=2$ of Section~\ref{sec:exact}.
+
+\begin{proposition}\label{prop:moderate}
+\leavevmode
+\begin{enumerate}
+\item[(a)] For an integer $m\ge1$ let the players be a set $W$ of $m$ players
+and players $b,c,d,e,e',g$, so that $n=m+6$, and put $T=9m+4$. With
+coordinates listed as $W$; $b,c$; $d,e,e',g$, let $v_m$ be the minimum of the
+additive games given by
+\[
+\begin{aligned}
+ X&=(1,\dots,1;\ 3m,\ 5m;\ 1,1,1,1),\\
+ P&=(0,\dots,0;\ 0,\ 0;\ 4m+1,\ 2m+1,\ 2m+1,\ m+1),\\
+ Q&=(0,\dots,0;\ 3m+2,\ 6m+2;\ 0,0,0,0),\\
+ R&=\bigl(0,\dots,0;\ 0,\ \tfrac{7m+1}2;\ \tfrac{m+1}2,\ 2m+1,\ 2m+1,\ m+1\bigr).
+\end{aligned}
+\]
+Then $\Lmin(v_m)=X$,
+\[
+ \Lmax(v_m)=\Bigl(\tfrac1{5m},\dots,\tfrac1{5m};\ \tfrac35,\ L;\
+ L,L,L,\ \tfrac{5m+4}5\Bigr),\qquad L=\frac{10m+3}5,
+\]
+and $\rho(v_m)=\dfrac{14(5m-1)}{5(9m+4)}$.
+\item[(b)] For integers $m\ge2$ and $r\ge3$ let the players be a set $W$ of
+$m$ players, players $b,c,d$, a set $E$ of $r$ players and a player $g$, so
+that $n=m+r+4$. Put $T=2mr+m+r+1$, $Y=m(2r-1)$ and $q=2m+1$. With
+coordinates listed as $W$; $b,c,d$; $E$; $g$, let $w_{m,r}$ be the minimum
+of the additive games given by
+\[
+\begin{aligned}
+ X&=(1,\dots,1;\ m-1,\ Y,\ 1;\ 1,\dots,1;\ 1),\\
+ P&=(0,\dots,0;\ 0,\ 0,\ 0;\ q,\dots,q;\ m+1),\\
+ Q&=(0,\dots,0;\ m+1,\ rq,\ 0;\ 0,\dots,0;\ 0).
+\end{aligned}
+\]
+Then $\Lmin(w_{m,r})=X$, $\Lmax(w_{m,r})=\lambda X+(1-\lambda)P$ with
+$\lambda=\dfrac{2m+1}{m(2r+1)}$, and
+$\rho(w_{m,r})=\dfrac{2(2mr-m-1)}{2mr+m+r+1}$.
+\end{enumerate}
+Consequently $s_n\ge\dfrac{14(5n-31)}{5(9n-50)}$ for $n\ge7$, and
+$s_n\ge\rho(w_{m,r})$ whenever $m\ge2$, $r\ge3$ and $m+r+4=n$.
+\end{proposition}
+
+\begin{proof}
+In both families the vectors are nonnegative with total $T$, and every player
+has a zero coordinate in $P$ or $Q$, so both games are exact with zero
+singleton worths. Each value $v(S)$ used below is the minimum of the
+generator sums over $S$ and is checked by direct evaluation. Let $y$ be a
+core allocation.
+
+(a) The generators give
+\begin{gather*}
+ v(Wcde)=v(Wcde')=6m+2,\quad v(bcdee')=8m+3,\quad v(cdg)=v(cde')=5m+2,\\
+ v(beg)=v(be'g)=3m+2,\quad v(cee'g)=5m+3.
+\end{gather*}
+\emph{Leximin.} The sets $cde'$ and $beg$ partition $N\setminus W$, so
+$y(W)\le T-(5m+2)-(3m+2)=m$ and some player of $W$ receives at most $1$.
+Since $X$ is in the core and its smallest coordinate is $1$, the smallest
+coordinate of $\Lmin(v_m)$ is $1$. Let $y\ge\one$. Then $y_i=1$ for $i\in W$.
+The complement of $bcdee'$ is $W\cup\{g\}$, so $y_g\le T-(8m+3)-m=1$. The
+identities
+\begin{align*}
+ 2\one_N-\one_{bcdee'}-\one_{cdg}-\one_{be'g}&=2\one_W+\one_e,\\
+ 2\one_N-\one_{bcdee'}-\one_{cdg}-\one_{beg}&=2\one_W+\one_{e'},\\
+ 4\one_N-2\cdot\one_{bcdee'}-\one_{cdg}-\one_{beg}-\one_{be'g}-\one_{cee'g}&=4\one_W+\one_d
+\end{align*}
+give $y_e\le2T-(8m+3)-(5m+2)-(3m+2)-2m=1$, likewise $y_{e'}\le1$, and
+$y_d\le4T-2(8m+3)-(5m+2)-2(3m+2)-(5m+3)-4m=1$. So $y_i=1$ for every
+$i\ne b,c$. The complement of $cdg$ is $W\cup\{b,e,e'\}$, so
+$y_b\le T-(5m+2)-m-2=3m$, and efficiency gives $y_c=8m-y_b\ge5m$. Among such
+$y$ the ordered vector is $(1,\dots,1,y_b,y_c)$, which is lexicographically
+largest when $y_b=3m$, that is, at $y=X$. Hence $\Lmin(v_m)=X$.
+
+\emph{Leximax.} Let $z$ be the vector displayed in (a). From
+$\one_{Wcde}+\one_{bcdee'}+\one_{cdg}-\one_N=2\one_c+2\one_d+\one_e$,
+\[
+ 2y_c+2y_d+y_e\ge(6m+2)+(8m+3)+(5m+2)-(9m+4)=5L,
+\]
+and the same holds with $e'$ in place of $e$ (use $Wcde'$). So the largest
+coordinate of $y$ is at least $L$, with equality only if
+$y_c=y_d=y_e=y_{e'}=L$. Now $z=\alpha X+\beta P+\gamma R$ with
+\[
+ \alpha=\frac1{5m},\qquad \beta=\frac{(3m+1)(5m-1)}{5m(7m+1)},\qquad
+ \gamma=\frac{4(5m-1)}{5(7m+1)},
+\]
+which are positive and sum to $1$; so $z$ is in the core, and its largest
+coordinate is $L$. Hence $\Lmax(v_m)$ has $c,d,e,e'$ at $L$. Suppose $y$ does
+too. The coalition $cdg$ gives $y_g\ge5m+2-2L=(5m+4)/5$, and
+$\one_{Wcde}+\one_{bcdee'}+\one_{beg}-\one_N=\one_b+\one_c+\one_d+2\cdot\one_e$
+gives $y_b\ge(6m+2)+(8m+3)+(3m+2)-(9m+4)-4L=3/5$. By efficiency
+$y(W)=T-4L-y_b-y_g\le1/5$. So the fifth largest coordinate of $y$ is at least
+$y_g\ge(5m+4)/5$. If $y_g=(5m+4)/5$, the sixth largest is at least
+$y_b\ge3/5$, because $y_i\le1/5$ for $i\in W$. If also $y_b=3/5$, then
+$y(W)=1/5$, and the ordered vector of $(y_i)_{i\in W}$ with this sum is
+lexicographically smallest only when it is constant. Since $z$ attains each of
+these bounds, $\Lmax(v_m)=z$. On $W$, $b$ and $c$ the vector $X-z$ is
+positive, with sum $(m-\frac15)+(3m-\frac35)+(5m-L)=\frac{7(5m-1)}5$; on the
+other players it is negative. Both vectors have total $T$, so
+$\|X-z\|_1=14(5m-1)/5$.
+
+(b) For every $e\in E$ and $w\in W$ the generators give
+\begin{gather*}
+ v(N\setminus W)=T-m,\quad v(bcdE)=v(WcE)=v((W\setminus w)cdE)=rq,\\
+ v(bdg)=v(beg)=v(wbg)=m+1,\quad v(c(E\setminus e)g)=2mr-m+r.
+\end{gather*}
+\emph{Leximin.} The first value gives $y(W)\le m$. Since $X$ is in the core
+and its smallest coordinate is $1$ (recall $m\ge2$), the smallest coordinate
+of $\Lmin(w_{m,r})$ is $1$. Let $y\ge\one$. Then $y_i=1$ for $i\in W$, and
+the complement $W\cup\{g\}$ of $bcdE$ gives $y_g\le T-rq-m=1$, so $y_g=1$.
+For $e\in E$, the coalitions $bdg$ and $beg$ give $y_b+y_d\ge m$ and
+$y_b+y_e\ge m$, and the complement $W\cup\{b,d,e\}$ of $c(E\setminus e)g$
+gives $y_b+y_d+y_e\le T-(2mr-m+r)-m=m+1$. With $y_d,y_e\ge1$ these force
+$y_e=y_d=1$ and $y_b=m-1$, and efficiency gives $y_c=Y$. So $X$ is the only
+core allocation with all coordinates at least $1$, and $\Lmin(w_{m,r})=X$.
+
+\emph{Leximax.} Put $\mu=\lambda Y=(2m+1)(2r-1)/(2r+1)$. Since
+$0<\lambda<1$, the vector
+$z=\lambda X+(1-\lambda)P=(\lambda,\dots,\lambda;\ \lambda(m-1),\ \mu,\
+\lambda;\ \mu,\dots,\mu;\ m+1-m\lambda)$ is in the core. Its coordinates at
+$c$ and on $E$ equal $\mu$ and the others are smaller, because
+$\mu-z_g=(2mr-m-1)/(2r+1)$, $\mu-z_b=\lambda(2mr-2m+1)$ and
+$\mu-\lambda=\lambda(Y-1)$ are positive. Let $\eta=1/(2r+1)$. Then
+\[
+ \eta\one_{bcdE}+\eta\one_{WcE}+\frac\eta r\sum_{e\in E}\one_{c(E\setminus e)g}
+ =\eta\one_N+2\eta\one_c+\varepsilon\one_E,\qquad
+ \varepsilon=\frac{(2r-1)\eta}r,
+\]
+and $2\eta+r\varepsilon=1$. Applying the left side to $y$ and using
+$y(S)\ge v(S)$ gives
+\[
+ 2\eta y_c+\varepsilon\,y(E)\ \ge\ \eta\bigl(2rq+(2mr-m+r)-T\bigr)=\mu.
+\]
+So the largest coordinate of $y$ is at least $\mu$. If it equals $\mu$, then
+$y_c=\mu$, $y_e=\mu$ for every $e\in E$, and the coalitions $bcdE$, $WcE$
+and $c(E\setminus e)g$ are tight. Tightness gives $y_b+y_d=rq-(r+1)\mu=m\lambda$,
+$y(W)=m\lambda$ and $y_g=2mr-m+r-r\mu=m+1-m\lambda$. For $w\in W$ the
+coalition $wbg$ gives $y_w+y_b\ge m+1-y_g=y_b+y_d$, so $y_w\ge y_d$, and
+$(W\setminus w)cdE$ gives $y(W)-y_w+y_d+(r+1)\mu\ge rq$, so $y_d\ge y_w$.
+Hence $y_w=y_d=\lambda$ for every $w\in W$, $y_b=\lambda(m-1)$ and $y=z$.
+So $z$ is the only core allocation whose largest coordinate is $\mu$, and
+$\Lmax(w_{m,r})=z$. On $W$, $b$, $c$ and $d$ the vector $X-z$ equals
+$(1-\lambda)X$, with sum $(1-\lambda)m(2r+1)=2mr-m-1$; on $E$ and $g$ it is
+negative. Hence $\|X-z\|_1=2(2mr-m-1)$.
+
+The bounds on $s_n$ follow, with $m=n-6$ in (a).
+\end{proof}
+
+\begin{remark}[Which bound is best]\label{rem:moderate}
+We compared exactly, over all admissible parameters, the explicit lower
+bounds of Lemma~\ref{lem:segment} with $p=1$ and of
+Propositions~\ref{prop:fibonacci} and~\ref{prop:moderate}. For
+$7\le n\le127$ the largest comes from
+Proposition~\ref{prop:moderate}(a) for $7\le n\le13$, from
+Proposition~\ref{prop:moderate}(b) for $14\le n\le48$, and from
+Proposition~\ref{prop:fibonacci} for $49\le n\le127$. For $n=7,\dots,13$ the
+bounds from (a) are $56/65$, $63/55$, $196/155$, $133/100$, $48/35$, $7/5$
+and $476/335$; for $n=14$, (b) with $(m,r)=(4,6)$ gives $86/59$. For large $n$
+neither family competes with Theorem~\ref{thm:exact}: $\rho(v_m)\to14/9$,
+and since $2-\rho(w_{m,r})=2(2m+r+2)/(2mr+m+r+1)$, along $m/r\to a>0$ we get
+$n(2-\rho(w_{m,r}))\to(a+1)(2a+1)/a\ge3+2\sqrt2$. We do not claim that either
+family is extremal.
+\end{remark}
+
+\section{Concluding remarks}\label{sec:conclusion}
+
+The results are bounds on a distance and on a ratio. They leave the following
+points open.
+
+For the assignment game, the characterization of the leximin and leximax core
+imputations asked for by \citet{vazirani2025} remains open. For matching games
+with capacities ($b$-matching games) we have no results.
+
+For three-sided assignment games with $n$ players the supremum $S_n$ of
+$\rho$ satisfies $2/(n-1)\le2-S_n=O(\log n/n)$, and we do not know the order.
+The extremal games contain players whose core payoff is identically zero;
+we have not studied games without such players.
+
+For exact games we have not treated $n\le4$. For $7\le n\le127$ we have
+explicit lower bounds but no matching upper bound.
+Proposition~\ref{prop:moderate} gives the best of our lower bounds for
+$7\le n\le48$ and Proposition~\ref{prop:fibonacci}, which gives
+$s_n\ge2-2/(F_{m+1}+1)-2/(n-3m)$ for $2\le m\le(n-2)/3$, for
+$49\le n\le127$ (Remark~\ref{rem:moderate}); Lemma~\ref{lem:overlap} gives
+$s_n\le2-2/(n-1)$. For example $56/65\le s_7\le5/3$ and $1.973\le s_{127}\le125/63<1.985$. We do not know whether $s_n$
+is attained, and we have not studied the ratio $x_i/H_i$ on exact games. The
+upper bounds for $n=5,6$ rest on computations; proofs that can be checked by
+hand would be preferable.
+
+\section*{Statements and Declarations}
+
+\paragraph{Funding.} No funding was received for this work.
+
+\paragraph{Competing interests.} The author has no competing interests to
+declare that are relevant to the content of this article.
+
+\paragraph{Data availability.} No datasets were generated or analysed. The
+formulas, solver proofs and scripts for the computations of
+Section~\ref{sec:small} and the Appendix, and programs that check the
+constructions of Sections~\ref{sec:pairs}--\ref{sec:exact} and~\ref{sec:moderate} on finite
+instances in exact arithmetic, are provided as supplementary
+material; the files for Section~\ref{sec:small} are in its
+directories \texttt{verifiers/s5close} and \texttt{verifiers/s6}, and those
+for Sections~\ref{sec:pairs}--\ref{sec:exact} and~\ref{sec:moderate} in \texttt{constructions}. The proofs in
+Sections~\ref{sec:prelim}--\ref{sec:exact} and~\ref{sec:moderate} do not depend on these programs.
+
+\paragraph{Use of AI tools.} Prepared with AI assistance (Claude Code, Anthropic; Codex, OpenAI); not independently refereed.
+
+\appendix
+\section*{Appendix: the finite systems of \texorpdfstring{Section~\ref{sec:small}}{Section 6}}
+
+\subsection*{A.1 Six players}
+
+Fix $p,m\ge1$ with $p+m\le6$. The unknowns are $x,z,q^1,\dots,q^6\in\R^6$.
+For a set $S\subseteq\{1,\dots,6\}$ and a vector $y$ write $y(S)$ for the sum
+of its coordinates in $S$. Let $\mathcal D$ be a finite set of pairs
+$(\mathrm{side},h)$, where the side is ``min'' or ``max'' and
+$h\in\mathbb Z^6$ is nonzero with $h(N)=0$. The system
+$\Phi_{p,m}(\mathcal D)$ consists of the following conditions.
+\begin{enumerate}[label=\textup{(S\arabic*)},nosep]
+\item $x,z,q^1,\dots,q^6\ge0$; the coordinates of each of these vectors sum to
+ $1$; and $q^i_i=0$ for $i=1,\dots,6$.
+\item $x_i>z_i$ for $i\le p$; $z_i>x_i$ for $p<i\le p+m$; $x_i=z_i$ for
+ $i>p+m$.
+\item $2\sum_{i\le p}(x_i-z_i)>2/3$.
+\item The three conclusions of Lemma~\ref{lem:anchors}.
+\item For every $(\mathrm{min},h)\in\mathcal D$: if $h$ is ascending at $x$,
+ then there is $S\ne\varnothing,N$ with $h(S)<0$, $z(S)\ge x(S)$ and
+ $q^i(S)\ge x(S)$ for $i=1,\dots,6$. For every $(\mathrm{max},h)\in\mathcal D$:
+ if $h$ is descending at $z$, then there is $S\ne\varnothing,N$ with
+ $h(S)<0$, $x(S)\ge z(S)$ and $q^i(S)\ge z(S)$ for $i=1,\dots,6$.
+\end{enumerate}
+Each condition is a Boolean combination of linear inequalities in the $48$
+unknowns. Section~\ref{sec:small} shows that a six-player exact game with
+$T=1$ and $\rho>2/3$ yields, after relabelling, a solution of
+$\Phi_{p,m}(\mathcal D)$ for every $\mathcal D$. Table~\ref{tab:menus} gives,
+for each pair $(p,m)$, the number of elements of a set $\mathcal D_{p,m}$ for
+which $\Phi_{p,m}(\mathcal D_{p,m})$ has no solution. The sets themselves are
+part of the data described below. In thirteen cases all entries of the
+directions are in $\{-1,0,1\}$; for $(p,m)=(2,3)$ and $(3,3)$ entries $\pm2$
+occur.
+
+\begin{table}[H]
+\centering
+\caption{Number of directions in the sets $\mathcal D_{p,m}$; $e=6-p-m$ is the
+number of players with $x_i=z_i$.}\label{tab:menus}
+\small
+\begin{tabular}{@{}lrrrrrrrrrrrrrrr@{}}
+\toprule
+$(p,m,e)$ & 114 & 123 & 132 & 141 & 150 & 213 & 222 & 231 & 240 & 312 & 321 & 330 & 411 & 420 & 510\\
+\midrule
+$|\mathcal D_{p,m}|$ & 1 & 1 & 1 & 1 & 0 & 2 & 5 & 14 & 8 & 2 & 52 & 71 & 2 & 90 & 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{A.2 Five players}
+
+Fix a configuration $\tau$ with $a$ rows and $b$ columns and number the
+players so that $\tau$ determines the level indices $k(i)$ and $l(i)$ of each
+player $i$. The unknowns are the levels $m_1<\dots<m_a$ and $M_1<\dots<M_b$,
+the worths $v(S)$ for $S\subseteq N$, vectors $w^S\in\R^5$ for
+$S\ne\varnothing,N$, and the multipliers below. Put $x_i=m_{k(i)}$ and
+$z_i=M_{l(i)}$.
+\begin{enumerate}[label=\textup{(E\arabic*)},nosep]
+\item $v(\varnothing)=0$, $v(\{i\})=0$ for all $i$, $v(N)=1$, and $v(S)\ge0$
+ for all $S$.
+\item $m_1\ge0$, $M_1\ge0$, $x(N)=z(N)=1$, and $x(S)\ge v(S)$, $z(S)\ge v(S)$
+ for all $S\ne\varnothing,N$.
+\item For every $S\ne\varnothing,N$: $w^S(N)=1$, $w^S(S')\ge v(S')$ for all
+ $S'\ne\varnothing,N$, and $w^S(S)=v(S)$.
+\item For every player $i$ there are multipliers as in
+ Lemma~\ref{lem:stage} satisfying \eqref{eq:stage}, where the requirement
+ that $\lambda_S$ is used only for coalitions tight at $x$ is expressed as
+ ``$\lambda_S=0$ or $x(S)=v(S)$''.
+\item For every player $i$ there are multipliers satisfying
+ \eqref{eq:stage-max}, with ``$\lambda_S=0$ or $z(S)=v(S)$''.
+\item $\sum_i|x_i-z_i|>1/2$.
+\end{enumerate}
+Conditions (E1)--(E3) express that $v$ is an exact game with zero singleton
+worths and that $x,z$ are core points with the level structure $\tau$;
+(E4) and (E5) hold for $x=\Lmin(v)$ and $z=\Lmax(v)$ by
+Lemma~\ref{lem:stage}.
+
+\subsection*{A.3 The computations}
+
+The fifteen systems of A.1 are stored as formulas in the SMT-LIB format. Each
+was found unsatisfiable by the solvers Z3 \citep{demoura2008} and cvc5
+\citep{barbosa2022}; for each, cvc5 produced a proof in its CPC format that
+was checked by the proof checker Ethos, with the formula (its assertion names
+removed) given as the reference and the last step checked to conclude
+\emph{false}, as for the systems of A.2 below. The $2961$ systems of A.2 are written
+as SMT-LIB formulas by the program that builds them. Each of these formulas
+was found unsatisfiable by Z3 and by cvc5, and for each, cvc5 produced a CPC
+proof that Ethos accepted; Ethos was given the formula as its reference, so
+that every assumption of the proof is an assertion of the formula, and the
+last step of each proof was checked to conclude \emph{false}. The
+five-player proofs total about 2.5\,GB and are not stored; the
+supplementary material contains their SHA-256 hashes, the formulas and proofs
+for 13 configurations, and the program that regenerates and checks all
+of them. The proofs certify that the formulas are unsatisfiable; that the
+formulas express the systems above rests on the programs that generate them.
+All solver runs use exact rational arithmetic, and a run that ends without a
+definite answer is treated as a failure. The computations were last repeated
+in November 2026 with Z3 5.0.0, cvc5 1.3.3 and Ethos 0.2.3; the fifteen
+systems of A.1 take about three minutes in total, and producing and checking
+the proofs for the $2961$ systems of A.2 takes about 26 minutes on
+eight processor cores. As controls, the system of A.2 for the
+configuration of the game in Proposition~\ref{prop:lower56}(a) becomes
+satisfiable when the bound $1/2$ in (E6) is replaced by $49/100$, and the
+system of A.1 for $(p,m)=(3,3)$ becomes satisfiable when (S3) is replaced by
+the two selections of the game in Proposition~\ref{prop:lower56}(b), scaled to
+total $1$. The formulas, the direction sets, the proofs and the scripts are in
+the supplementary material named in the data availability statement.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

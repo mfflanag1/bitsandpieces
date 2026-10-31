@@ -1,0 +1,7 @@
+G(2,3) EXACT WITNESS VERIFIED
+Lmin=(Fraction(8, 3), Fraction(2, 3), Fraction(2, 3), Fraction(2, 3), Fraction(2, 3), Fraction(2, 3))
+Lmax=(Fraction(4, 3), Fraction(1, 3), Fraction(1, 3), Fraction(4, 3), Fraction(4, 3), Fraction(4, 3))
+distance=4; T=6; rho=2/3
+real 15.97
+user 15.82
+sys 0.03

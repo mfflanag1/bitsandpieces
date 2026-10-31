@@ -1,0 +1,3 @@
+z3-solver==5.0.0.0
+# Also needed for verifiers/s6/replay_frozen_formulas.py (not pip packages):
+#   z3 executable 5.0.0, cvc5 1.3.3, Ethos 0.2.3 and the cvc5 CPC signatures (proofs/eo/cpc)

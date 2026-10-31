@@ -1,0 +1,25 @@
+### p2_selectors_suite 2026-11-26T18:38:31Z
+exit 0
+### p3_assignment_suite 2026-11-26T18:38:44Z
+exit 0
+### lower_bound_games 2026-11-26T18:39:45Z
+exit 0
+### moderate_selectors 2026-11-26T18:39:45Z
+exit 0
+### moderate_proof_steps 2026-11-26T18:42:25Z
+exit 0
+### g23_witness 2026-11-26T18:42:35Z
+exit 0
+### controls 2026-11-26T18:42:50Z
+exit 0
+### s5_compare 2026-11-26T18:53:46Z
+exit 0
+### s5_cpc_controls 2026-11-26T18:53:46Z
+exit 0
+s6 regenerated identical: 15/15
+### s6_replay 2026-11-26T18:54:57Z
+exit 0
+### s6_strict_recheck 2026-11-26T18:58:30Z
+exit 0
+overall: PASS
+rc=0
