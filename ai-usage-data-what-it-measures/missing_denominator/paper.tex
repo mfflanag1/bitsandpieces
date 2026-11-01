@@ -1,0 +1,468 @@
+\pdfinfoomitdate 1
+\pdfsuppressptexinfo -1
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{setspace}
+\onehalfspacing
+\hypersetup{pdftitle={What Must Be Counted? The Missing Denominator in AI Productivity Measurement},pdfauthor={Maxwell Flanagan}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{What Must Be Counted?\\
+\large The Missing Denominator in AI Productivity Measurement}
+\author{Maxwell Flanagan\thanks{Prepared with AI assistance (Anthropic Claude models, including Claude Opus 5.5 for this copy; OpenAI Codex) under the
+author's direction; not independently refereed. Version 1.1 (results-repository
+copy, 26 November 2026): identical to working-paper release v1.0 of 18 October 2026 except
+for this note and the removal of contact details from the title page.}}
+\date{17 October 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent
+AI-use records, worker reports, and productivity outcomes measure different
+units. We give an operational accounting test for aggregating task-level AI
+savings: an accepted output must have a stable episode identifier,
+counterfactual baseline human hours, and a compatible population denominator.
+Record counts fail this test when the same output can be split across chats or
+batched into one. For a fixed accepted-output frame we state a sharp exposure
+interval conditional on a measured aggregate saving share and task-speed
+support. We then show why a published mean of workers' saved-hours ratios
+need not supply that aggregate share, and why an open survey bracket does not
+yield a finite latent upper bound. A two-worker example makes the denominator
+error and its exposure consequence explicit. We specify the joint statistics
+that would resolve the survey bridge and the additional outcome links needed
+for realized productivity. No national productivity effect is estimated.
+\end{abstract}
+
+\noindent\textbf{JEL:} C43, C81, O33, O47 \qquad
+\textbf{Keywords:} AI, economic measurement, productivity, aggregation,
+partial identification
+
+\section{Introduction}
+
+A task experiment can show that AI shortens a specified job. A platform can
+count interactions. A worker can report hours they believe AI saved. None of
+these observations, by itself, says how much of the economy's accepted output
+was produced with AI or how much measured output rose. To carry a task effect
+to a population, its numerator and denominator must refer to the same
+outputs, people, and accounting period.
+
+The measurement problem is concrete. A user may split one assignment into
+several chats, batch several outputs into one chat, or let several agents run
+in parallel. Counts and machine-minutes change, while the accepted
+human-work product need not. Conversely, a worker's report of hours saved
+is about a counterfactual amount of human work, not necessarily time spent
+typing prompts. The Real-Time Population Survey (RPS) asks employed users
+how many additional hours they would have needed to complete the same amount
+of work without generative AI \cite{bickwp,bickpublished,fred}. That is closer to the
+desired unit, but the published series does not disclose enough of its
+current aggregation algorithm to establish that its number equals the
+hour-weighted aggregate needed below.
+
+This paper is a measurement note, not a new general partial-identification
+method. The algebra of ratios, survey weighting, and interval endpoints is
+standard. The contribution is an application-specific \emph{source-to-claim
+discipline}: (i) an output-preserving test for whether a telemetry unit can
+carry an aggregate effect; (ii) a same-frame decomposition of worker reports,
+counterfactual baseline hours, and exposure; (iii) a precise
+nonidentification result for a commonly available survey summary; and (iv)
+a minimal disclosure and episode-linkage specification that would make the
+quantity estimable. These pieces are useful even when a national point
+estimate cannot be defended. Existing work already documents platform
+selection and the mismatch between chat shares and population task shares
+\cite{yinogut,bicktasks}; neither selection correction nor generic sharp
+bounds are priority claims here.
+
+The empirical status is intentionally narrow. The official RPS/FRED series
+describes a saving share for employed adults ages 18--64 \cite{fred}.
+Its wording is not an executable formula. The producers' earlier discussion
+divides each respondent's saved hours by that respondent's worked hours
+before discussing an average \cite{bickwp,bickblog}. That older description
+cannot establish the formula used for later quarterly releases.
+Consequently, this paper does not use the published national percentage to
+calibrate its exposure interval. The earlier, data-heavy application remains
+a conditional companion exercise, not evidence on which the result here
+depends.
+
+\section{A stable unit: accepted output and baseline hours}
+
+Fix a period and a well-defined set of accepted work outputs. Index
+production episodes by \(e\). An episode is an accepted output together with
+the human resources needed to produce it in the observed workflow. Let
+\(h_e\geq0\) be current human hours and \(b_e\geq0\) the human hours needed
+for the \emph{same accepted output and quality} without AI. This
+counterfactual is a measurement target, not something known from an AI log.
+Let \(A_e\in\{0,1\}\) indicate that AI was used in the episode. Write
+\(H=\sum_e h_e>0\) for current human hours and
+\(Y=\sum_e A_e(b_e-h_e)\) for direct saved human hours. For the simple
+accounting exercise below, nonassisted episodes have \(b_e=h_e\) and
+assisted episodes satisfy \(0\leq h_e\leq b_e\). These restrictions exclude
+AI-induced rework, displacement to other workers, changes in output quality,
+and equilibrium reallocation; relaxing them requires additional outcomes
+rather than relabeling an AI-use count.
+
+The relevant exposure object is
+\begin{equation}\label{eq:target}
+I^b=\frac{\sum_e A_e b_e}{H}.
+\end{equation}
+It is baseline human hours attached to AI-assisted accepted outputs per
+current human hour. It is not a worker-adoption probability. Since baseline
+hours for the same output equal current hours plus saving, \(I^b\) can exceed
+one without an error.
+
+\begin{definition}[Output-preserving record change]
+A record change splits, merges, or relabels telemetry records while leaving
+the set of accepted episodes and every episode's \(A_e,h_e,b_e\) unchanged.
+A statistic is representation-invariant if it is unchanged under every such
+change.
+\end{definition}
+
+\begin{proposition}[Record-unit test]\label{prop:records}
+An aggregate formed from stable episode-level contributions is
+representation-invariant. A raw record count, or a fixed nonzero saving
+assigned to each record, is not representation-invariant if an accepted
+episode may be split into two records or two episodes may be batched into
+one record without changing accepted output.
+\end{proposition}
+\noindent\emph{Proof.}
+The episode set and contributions are unchanged by definition, so their
+sum is unchanged. Splitting one record adds one to the record count;
+merging two removes one. Multiplying either count by a fixed nonzero
+per-record saving changes the aggregate even though production does not.
+\hfill\(\square\)
+
+This is a diagnostic, not a claim that logs lack value. A log can identify
+tasks, usage modes, or machine cost. It can also support an economic sum if
+its records are linked to stable episodes and a defensible allocation of
+episode resources across records. Without that linkage, the identity
+\[
+\frac{\text{saving}}{H}
+=\frac{\text{records}}{H}\,
+ \frac{\text{saving}}{\text{record}}
+\]
+is correct only when both factors are measured on the same record frame.
+Substituting a task-speed effect measured per baseline hour for the second
+factor silently adds an unmeasured record-to-baseline-hour bridge.
+
+\section{What a compatible saving share would identify}
+
+For each assisted episode with \(b_e>0\), define its proportional saving
+\(\delta_e=(b_e-h_e)/b_e\). Let \(s=Y/H\). Holding the accepted-output frame
+fixed gives the exact identity
+\begin{equation}\label{eq:identity}
+s=\sum_{e:A_e=1}\frac{b_e}{H}\delta_e
+  = I^b\,\bar\delta_b,\qquad
+\bar\delta_b=\frac{\sum_{e:A_e=1}b_e\delta_e}
+                  {\sum_{e:A_e=1}b_e}.
+\end{equation}
+The relevant mean speed is baseline-hour weighted. A simple average of
+experiment-level speeds generally is not \(\bar\delta_b\).
+
+\begin{proposition}[Conditional direct-workflow exposure]
+\label{prop:exposure}
+Suppose a compatible aggregate saved-hour share \(s\geq0\) is observed
+exactly on the fixed accepted-output frame, and each assisted episode's
+proportional saving is in \([\ell,u]\subseteq[0,1]\), with \(u>0\).
+Assume the compatibility condition \(s\leq u(1+s)\).
+Using only \(H,s\), and the speed support, the closure of the
+feasible exposure set across otherwise unrestricted episode
+allocations is
+\[
+\frac{s}{u}\ \leq\ I^b\ \leq\
+\begin{cases}
+\min\{1+s,s/\ell\},&\ell>0,\\
+1+s,&\ell=0.
+\end{cases}
+\]
+The inequalities hold on every fixed accounting frame. Sharpness is
+relative to the stated information set: observing individual episode
+hours or a fixed AI-indicator pattern can narrow it. If the
+compatibility condition fails, the maintained model is refuted
+and its feasible set is empty.
+\end{proposition}
+\noindent\emph{Proof.}
+Equation \eqref{eq:identity} and \(\bar\delta_b\in[\ell,u]\) imply the
+speed endpoints. Also \(\sum_e b_e=H+Y=H(1+s)\), so assisted baseline
+hours cannot exceed all baseline hours, giving \(I^b\leq1+s\).
+The stated condition ensures \(s/u\leq1+s\); if \(\ell>0\),
+\(s/\ell\geq s/u\).
+For any \(I^b\) in the displayed interval, normalize \(H=1\).
+Allocate baseline and current hours \(I^b,I^b-s\) to assisted
+episodes and \(1+s-I^b,1+s-I^b\) to unassisted episodes.
+All are nonnegative because \(I^b\geq s/u\geq s\) and
+\(I^b\leq1+s\). The assisted mean speed is \(s/I^b\), within
+\([\ell,u]\). If \(s=I^b=0\), choose no assisted hours; if
+\(s=0<I^b\), choose zero assisted speed, possible only when
+\(\ell=0\). This attains every value in the interval on an
+otherwise unrestricted episode allocation.
+\hfill\(\square\)
+
+The proposition says what a correctly measured \(s\) would permit; it does
+not manufacture \(s\) from a worker-use rate, active minutes, or platform
+conversations. Nor does the interval estimate realized productivity. Saved
+hours are a possible resource release for the same accepted output. Whether
+those hours become additional valued output, on-the-job leisure, rework, or
+a change in quality is a separate question.
+
+\section{The RPS aggregation bridge}
+
+The RPS saving question concerns the preceding week. The current FRED
+notes say that employed AI users select a bracket from less than one
+additional hour to more than four, and that nonusers are assigned zero
+\cite{fred}. For its November 2024 wave, the producers coded the
+lowest bracket as zero and the open top as four, calling the resulting
+quantity a conservative lower construction. The intervening choices
+were one, two, three, and four hours \cite{bickwp}.
+Neither this historical coding nor FRED's verbal label certifies the
+current quarterly series' exact order of division and aggregation,
+sample exclusions, or survey weights.
+
+Let \(a_i\geq0\) be survey weights normalized to one on one common
+included sample of employed workers, \(H_i>0\) worked hours, \(C_i\geq0\)
+coded saved hours, and \(r_i=C_i/H_i\). Two plausible published
+summaries are
+\begin{equation}\label{eq:meanratio}
+M=\sum_i a_i r_i,\qquad
+S_C=\frac{\sum_i a_i C_i}{\sum_i a_i H_i}.
+\end{equation}
+The first is a respondent-weighted mean of ratios; the second is a ratio
+of weighted totals. The latter is also the \emph{hours-weighted} mean of
+respondent ratios, with weights proportional to \(a_iH_i\).
+
+\begin{proposition}[Exact survey bridge]\label{prop:covariance}
+On the same sample and with the same survey weights,
+\begin{equation}\label{eq:covariance}
+S_C=M+\frac{\Cov_a(H_i,r_i)}{\E_a[H_i]}.
+\end{equation}
+Consequently, a released \(M\) equals the coded saving share \(S_C\)
+needed for equation \eqref{eq:identity} only if the weighted covariance
+vanishes. A released \(M\) alone does not identify \(S_C\).
+\end{proposition}
+\noindent\emph{Proof.}
+Because \(C_i=H_ir_i\),
+\(\sum_i a_i C_i=\E_a[H_ir_i]
+=\E_a[H_i]\E_a[r_i]+\Cov_a(H_i,r_i)\).
+Divide by \(\E_a[H_i]\). The two constructions in Table
+\ref{tab:example} share \(M\) and differ in \(S_C\), proving the last
+claim. \hfill\(\square\)
+
+This identity is elementary; its importance is that a released
+percentage and standard error for \(M\) do not provide the covariance
+or the design-based uncertainty for \(S_C\). A different missing-hours
+rule, nonuser sample, weight variable, or wave vintage can create an
+additional mismatch even if the arithmetic formula is known. The
+source-to-estimand test must therefore include the common sample and
+coding, not just a verbal phrase such as share of total hours.
+
+\begin{table}[H]
+\centering
+\caption{Worked illustration: the same mean worker ratio, different
+hour aggregates}
+\label{tab:example}
+\small
+\begin{tabular}{p{0.30\textwidth}ccccc}
+\toprule
+Profile & \((H_1,H_2)\) & \((C_1,C_2)\) & \(M\) & \(S_C\) &
+\(I^b\) if \(\delta\in[.25,.50]\)\\
+\midrule
+Saving at shorter-hours worker & \((10,40)\) & \((1,0)\) & \(5\%\) &
+\(2\%\) & \(4\)--\(8\%\)\\
+Saving at longer-hours worker & \((10,40)\) & \((0,4)\) & \(5\%\) &
+\(8\%\) & \(16\)--\(32\%\)\\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}
+\begin{minipage}{0.95\textwidth}
+\footnotesize\emph{Notes:} Two workers receive equal survey weight.
+Zero and four follow the historical conservative endpoint codes; one
+hour is a listed response choice. The exposure column is purely hypothetical:
+it additionally assumes coded saving equals actual same-output
+resource saving, a fixed accepted-output frame, and a baseline-hour
+weighted proportional saving in \([.25,.50]\).
+It is not an RPS estimate or a national calibration.
+\end{minipage}
+\end{table}
+
+The example is not a bound on the actual RPS discrepancy. It proves that
+the statistic \(M=5\%\) alone can correspond to materially different
+hour aggregates, even using the familiar conservative codes. With
+\(s=S_C\) under the additional hypothetical assumptions, Proposition
+\ref{prop:exposure} maps 2\% into 4--8\% exposure and 8\% into
+16--32\%. In a real survey, quality, reported-versus-actual saving,
+and the task-speed support would require separate validation.
+
+The open upper response bracket creates a second, distinct boundary.
+If a positive-weight respondent reports more than four hours, a
+latent saved-hour total consistent with that bracket has no finite
+upper endpoint from the question alone. Coding the bracket as four
+constructs a finite \emph{lower} statistic; it does not turn the
+latent response into a four-hour maximum. Adding \(y_i\leq H_i\)
+creates a finite sensitivity bound, but this is not in the public
+question and must be feasible respondent by respondent. In particular,
+an open-top response with \(H_i<4\) refutes that cap for the same
+respondent under literal bracket interpretation. Public marginals
+do not allow the joint feasibility check.
+On the fixed-output frame of Section 3, \(y_i\leq H_i\) also entails
+\(\delta_i=y_i/(H_i+y_i)\leq1/2\); it is a narrower sensitivity
+than the unrestricted \([0,1]\) speed support, not an implication
+of that support.
+
+\section{What the public sources support}
+
+\begin{table}[H]
+\centering
+\caption{Source-to-claim ledger for the current measurement note}
+\label{tab:sources}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{p{0.25\textwidth}p{0.34\textwidth}p{0.31\textwidth}}
+\toprule
+Source & Claim supported here & Claim not licensed \\
+\midrule
+RPS/FRED national series notes \cite{fred} &
+Population label, saved-hour question, brackets, and nonuser zero rule &
+Executable current-vintage formula; same-sample hour totals; national
+productivity gain\\
+Producers' November 2024 study and 2025 explanation
+\cite{bickwp,bickblog} &
+Historical zero/four coding and respondent-ratio-first description &
+Formula and exclusions for a later FRED quarter\\
+Selected platform records, in principle &
+Composition and frequency on the recorded platform frame &
+Representative accepted episodes or baseline-hour weights without a bridge\\
+Linked representative episode survey, if fielded &
+Same-output counterfactual and current resources on accepted outputs &
+National realized value-added effect without output and quality measures\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The current FRED page remained verbally unchanged in the bounded
+primary-source check on 17 October 2026 \cite{fred}. The older
+ratio-first producer description is evidence of a real ambiguity, not
+proof that the current series uses \(M\). We therefore classify the
+current national source-to-\(S_C\) bridge as \emph{unresolved}. We do
+not revise a numerical national exposure estimate by guessing the
+covariance's sign. The earlier 2025Q4 plug-in intervals depend on
+an unverified equality and belong in a conditional companion analysis,
+not in the abstract or headline of this note.
+
+\section{A sufficient release and the realized-output boundary}
+
+The minimum survey-side disclosure to determine the coded
+hours-weighted saving share is the pair
+\(\sum_i a_i C_i\) and \(\sum_i a_i H_i\) on the \emph{same}
+included sample, plus the definition of the weights, exclusions,
+period, and bracket codes. Reporting also
+\(\sum_i a_i C_i/H_i\) reveals the covariance bridge directly.
+For design-based uncertainty, the joint design or a compatible
+variance estimate for the ratio of totals is needed; a standard error
+for \(M\) cannot simply be reused. Joint saving-category and worked-hour
+information can test proposed caps and calculate their implications,
+but does not itself give a finite latent upper bound when the highest
+saving category is open. Such a bound additionally requires a justified
+upper-support restriction, checked for respondent-level feasibility,
+and enough design information to propagate sampling uncertainty.
+No individual-level public disclosure is required if suitable
+privacy-preserving sufficient totals are released.
+
+Even perfect survey aggregation stops short of measured productivity.
+Let \(z_e\) be accepted output quantity and quality and let
+\(v(z_e)\) be its measured value added. A direct saved-hour report
+can coexist with different \(v(z_e)\), other human inputs,
+verification and rework, and subsequent use of freed resources.
+For example, the same one-hour saving can be spent on leisure,
+on an additional accepted output, or on correcting quality loss.
+These worlds have the same use log and same reported saving but
+different measured productivity. If one imposes a nonnegative
+realization rate in \([0,1]\), the lower bound on a realized
+productivity contribution remains zero; without that restriction,
+failed attempts and quality loss can make the net contribution
+negative. This is an observational-equivalence statement, not a
+forecast.
+
+A fieldable episode frame would record: a stable accepted-output ID;
+the task and production setting; AI use and all attempts including
+failures; counterfactual and current human time on that output;
+verification and rework; quality and acceptance criteria; relevant
+machine cost; a sampling weight tied to the target economy; and the
+downstream output/resource outcome. The first six items stabilize the
+technical resource account. The last two connect it to a population
+and realized productivity. Releasing another platform marginal
+without these links cannot close the corresponding bridge.
+
+\section{Discussion and conclusion}
+
+The defensible result is a boundary with a constructive remedy.
+Counterfactual baseline hours on accepted output are the denominator
+for carrying a task-speed effect into a direct-workflow exposure
+account. Stable episodes prevent arbitrary record splitting and
+batching from changing that account. A compatible aggregate saving
+share and speed support imply a sharp \emph{conditional} exposure
+interval; neither an average respondent ratio nor a coded lower
+bracket statistic may be substituted without checking its survey
+formula, sample, and support. The current public RPS/FRED notes do
+not establish that bridge, and the open-top response cannot give a
+finite latent upper bound without an extra restriction.
+
+This note does not identify a U.S. productivity effect, discover a
+new property of ratios, or claim that episode-level data are already
+available. Its added value is an auditable measurement contract:
+every national claim must name the accepted-output frame, hour
+weight, survey aggregation order, interval support, population
+transport, and realized-output link. The next minimum evidence
+for the held national exposure calibration is the current-vintage
+same-sample weighted saving and worked-hour totals, with codes and
+exclusions. The next evidence for a positive productivity claim is
+linked accepted output, quality, and downstream resource use.
+
+\section*{AI assistance and author review}
+OpenAI Codex assisted with research, manuscript drafting and editing, and preparation and checking of code and analyses. Historical Codex model identifiers are unspecified in the available record. Claude-family tools were used for later bounded internal reviews. The author personally reviewed this work and its supporting mathematical arguments, code and results, and remains responsible for its content. Internal AI reviews are not human peer review.
+
+\begin{thebibliography}{9}
+\bibitem{bickwp}
+Bick, A., Blandin, A., and Deming, D. (2024).
+The Rapid Adoption of Generative AI.
+Federal Reserve Bank of St. Louis Working Paper 2024-027.
+\url{https://s3.amazonaws.com/real.stlouisfed.org/wp/2024/2024-027.pdf}.
+
+\bibitem{bickblog}
+Bick, A., Blandin, A., and Deming, D. (2025).
+The Impact of Generative AI on Work Productivity.
+Federal Reserve Bank of St. Louis, \emph{On the Economy}, 27 February.
+\url{https://www.stlouisfed.org/on-the-economy/2025/feb/impact-generative-ai-work-productivity}.
+
+\bibitem{bickpublished}
+Bick, A., Blandin, A., and Deming, D. (2026).
+The Rapid Adoption of Generative AI.
+\emph{Management Science} 72(10), 8440--8456.
+\url{https://doi.org/10.1287/mnsc.2025.02523}.
+
+\bibitem{fred}
+Bick, A., Blandin, A., and Deming, D. (2026).
+Generative Artificial Intelligence, Time Savings: Employed Adults
+(RPSGENAITSALL). FRED, Federal Reserve Bank of St. Louis.
+Series notes accessed 17 October 2026.
+\url{https://fred.stlouisfed.org/series/RPSGENAITSALL}.
+
+\bibitem{bicktasks}
+Bick, A., Blandin, A., Deming, D., and Schumacher, T. (2026).
+What Work Does Generative AI Do?
+Working paper listed by the Real-Time Population Survey.
+\url{https://sites.google.com/view/covid-rps/generative-ai}.
+
+\bibitem{yinogut}
+Yin, M. and Ogut, B. (2026).
+Who Uses AI? Platform Selection and the Measurement of Occupational
+AI Exposure. arXiv:2605.21743.
+\url{https://arxiv.org/abs/2605.21743}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,34 @@
+== Nov 2025 legacy release: overlap sample n=1294 tasks (wage-bill weight available for 799)
+  wage-bill  work-unit gap (pts)  rho=1:  43.6  rho=1.25:  42.4  rho=1.5:  41.3  rho=2:  39.6  rho=3:  36.8  rho=5:  33.1  rho=10:  28.1
+  wage-bill  break-even rho: gap < 15 pts at rho >= inf; gap = 0 at rho = inf
+  equal-task work-unit gap (pts)  rho=1:  43.9  rho=1.25:  42.6  rho=1.5:  41.4  rho=2:  39.4  rho=3:  36.5  rho=5:  32.6  rho=10:  27.5
+  equal-task break-even rho: gap < 15 pts at rho >= inf; gap = 0 at rho = inf
+  task odds ratios (tasks with positive gap, n=1155; 700 have API share 1, immune to splitting): q10 2.08, q25 3.51, median 5.77, q75 10.49
+    share of all overlap tasks whose gap survives rho=2: 0.859
+    share of all overlap tasks whose gap survives rho=3: 0.821
+    share of all overlap tasks whose gap survives rho=5: 0.747
+== 2026-04-01 monthly release: overlap sample n=679 tasks (wage-bill weight available for 269)
+  wage-bill  work-unit gap (pts)  rho=1:  37.8  rho=1.25:  35.8  rho=1.5:  34.0  rho=2:  30.8  rho=3:  25.3  rho=5:  17.1  rho=10:   4.6
+  wage-bill  break-even rho: gap < 15 pts at rho >= 5.65; gap = 0 at rho = 12.74
+  equal-task work-unit gap (pts)  rho=1:  37.0  rho=1.25:  35.1  rho=1.5:  33.2  rho=2:  30.0  rho=3:  24.6  rho=5:  16.4  rho=10:   3.6
+  equal-task break-even rho: gap < 15 pts at rho >= 5.43; gap = 0 at rho = 12.05
+  task odds ratios (tasks with positive gap, n=669; 1 have API share 1, immune to splitting): q10 3.46, q25 5.81, median 10.94, q75 23.26
+    share of all overlap tasks whose gap survives rho=2: 0.953
+    share of all overlap tasks whose gap survives rho=3: 0.918
+    share of all overlap tasks whose gap survives rho=5: 0.789
+== 2026-05-01 monthly release: overlap sample n=709 tasks (wage-bill weight available for 280)
+  wage-bill  work-unit gap (pts)  rho=1:  37.7  rho=1.25:  35.9  rho=1.5:  34.2  rho=2:  31.1  rho=3:  25.9  rho=5:  18.1  rho=10:   5.7
+  wage-bill  break-even rho: gap < 15 pts at rho >= 5.99; gap = 0 at rho = 13.53
+  equal-task work-unit gap (pts)  rho=1:  37.2  rho=1.25:  35.4  rho=1.5:  33.7  rho=2:  30.5  rho=3:  25.4  rho=5:  17.5  rho=10:   5.0
+  equal-task break-even rho: gap < 15 pts at rho >= 5.80; gap = 0 at rho = 13.00
+  task odds ratios (tasks with positive gap, n=703; 0 have API share 1, immune to splitting): q10 3.45, q25 5.97, median 11.70, q75 24.42
+    share of all overlap tasks whose gap survives rho=2: 0.962
+    share of all overlap tasks whose gap survives rho=3: 0.931
+    share of all overlap tasks whose gap survives rho=5: 0.803
+== Monthly artifact LP bound under record splitting (API automation share transformed; artifact shares and consumer levels held fixed)
+  2026-04-01 n=677  mean residual above sharp set (pts)  rho=1:   9.7  rho=1.25:   7.7  rho=1.5:   5.9  rho=2:   2.6  rho=3:  -2.8  rho=5: -10.9  rho=10: -23.7
+    share of tasks above their set  rho=1: 0.82  rho=1.5: 0.71  rho=2: 0.57  rho=3: 0.41
+    mean residual = 0 at rho = 2.46
+  2026-05-01 n=708  mean residual above sharp set (pts)  rho=1:   9.7  rho=1.25:   7.8  rho=1.5:   6.1  rho=2:   3.0  rho=3:  -2.2  rho=5: -10.0  rho=10: -22.5
+    share of tasks above their set  rho=1: 0.82  rho=1.5: 0.69  rho=2: 0.59  rho=3: 0.43
+    mean residual = 0 at rho = 2.55

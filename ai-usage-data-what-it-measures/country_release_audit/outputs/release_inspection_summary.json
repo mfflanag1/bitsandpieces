@@ -1,0 +1,253 @@
+{
+ "2025-09-15": {
+  "rows": 100062,
+  "columns": [
+   "geo_id",
+   "geography",
+   "date_start",
+   "date_end",
+   "platform_and_product",
+   "facet",
+   "level",
+   "variable",
+   "cluster_name",
+   "value"
+  ],
+  "platform_and_product": {
+   "Claude AI (Free and Pro)": 100062
+  },
+  "geography": {
+   "country": 52918,
+   "global": 29656,
+   "state_us": 17488
+  },
+  "date_start": {
+   "2025-08-04": 100062
+  },
+  "date_end": {
+   "2025-08-11": 100062
+  },
+  "country_variables": {
+   "usage_count": 173,
+   "usage_pct": 173
+  },
+  "periods": {
+   "2025-08-04..2025-08-11": {
+    "countries_with_row": 173,
+    "usage_count_n": 173,
+    "usage_count_min": 16.0,
+    "usage_count_median": 583.0,
+    "usage_count_max": 208200.0,
+    "n_ge_200": 116,
+    "n_lt_200": 57,
+    "sum_usage_count": 964494.0,
+    "usage_pct_n": 173,
+    "usage_pct_min": 0.0016589009366569,
+    "usage_pct_sum": 100.0,
+    "n_with_content_rows": 158
+   }
+  }
+ },
+ "2026-01-15": {
+  "rows": 458778,
+  "columns": [
+   "geo_id",
+   "geography",
+   "date_start",
+   "date_end",
+   "platform_and_product",
+   "facet",
+   "level",
+   "variable",
+   "cluster_name",
+   "value"
+  ],
+  "platform_and_product": {
+   "Claude AI (Free and Pro)": 458778
+  },
+  "geography": {
+   "global": 264808,
+   "country-state": 129460,
+   "country": 64510
+  },
+  "date_start": {
+   "2025-11-13": 458778
+  },
+  "date_end": {
+   "2025-11-20": 458778
+  },
+  "country_variables": {
+   "usage_count": 174,
+   "usage_pct": 174
+  },
+  "periods": {
+   "2025-11-13..2025-11-20": {
+    "countries_with_row": 174,
+    "usage_count_n": 174,
+    "usage_count_min": 15.0,
+    "usage_count_median": 606.0,
+    "usage_count_max": 219666.0,
+    "n_ge_200": 119,
+    "n_lt_200": 55,
+    "sum_usage_count": 999875.0,
+    "usage_pct_n": 174,
+    "usage_pct_min": 0.0015001875234404,
+    "usage_pct_sum": 99.99999999999997,
+    "n_with_content_rows": 173
+   }
+  }
+ },
+ "2026-03-24": {
+  "rows": 477717,
+  "columns": [
+   "geo_id",
+   "geography",
+   "date_start",
+   "date_end",
+   "platform_and_product",
+   "facet",
+   "level",
+   "variable",
+   "cluster_name",
+   "value"
+  ],
+  "platform_and_product": {
+   "Claude AI (Free, Pro, and Max)": 477717
+  },
+  "geography": {
+   "global": 271313,
+   "country-state": 143918,
+   "country": 62486
+  },
+  "date_start": {
+   "2026-02-05": 477717
+  },
+  "date_end": {
+   "2026-02-12": 477717
+  },
+  "country_variables": {
+   "usage_count": 178,
+   "usage_pct": 178
+  },
+  "periods": {
+   "2026-02-05..2026-02-12": {
+    "countries_with_row": 178,
+    "usage_count_n": 178,
+    "usage_count_min": 15.0,
+    "usage_count_median": 557.5,
+    "usage_count_max": 222372.0,
+    "n_ge_200": 119,
+    "n_lt_200": 59,
+    "sum_usage_count": 989313.0,
+    "usage_pct_n": 178,
+    "usage_pct_min": 0.0015,
+    "usage_pct_sum": 98.9313,
+    "n_with_content_rows": 177
+   }
+  }
+ },
+ "2026-06-26": {
+  "rows": 1636573,
+  "columns": [
+   "date_start",
+   "date_end",
+   "geo_id",
+   "geo_level",
+   "category_name",
+   "hierarchy_level",
+   "metric_id",
+   "value",
+   "node_name",
+   "node_external_id"
+  ],
+  "geo_level": {
+   "country": 673272,
+   "global": 554941,
+   "subregion": 408360
+  },
+  "date_start": {
+   "2026-05-01": 892804,
+   "2026-04-01": 743769
+  },
+  "date_end": {
+   "2026-06-01": 892804,
+   "2026-05-01": 743769
+  },
+  "country_variables": {
+   "artifact_image_or_graphic_pct": 235,
+   "collaboration_bucket_automation_pct": 235,
+   "use_case_coursework_pct": 235,
+   "artifact_educational_material_pct": 235,
+   "artifact_creative_writing_pct": 235,
+   "collaboration_validation_pct": 235,
+   "human_education_years_mean": 235,
+   "artifact_analysis_or_summary_pct": 235,
+   "use_case_personal_pct": 235,
+   "artifact_app_or_website_pct": 235,
+   "artifact_recipe_or_meal_plan_pct": 235,
+   "multitasking_pct": 235,
+   "artifact_plan_or_strategy_pct": 235,
+   "artifact_explanation_or_answer_pct": 235,
+   "human_only_time_mean": 235,
+   "artifact_chart_or_visualization_pct": 235,
+   "human_with_ai_time_mean": 235,
+   "collaboration_feedback_loop_pct": 235,
+   "usage_pct": 235,
+   "collaboration_bucket_augmentation_pct": 235,
+   "artifact_game_or_interactive_pct": 235,
+   "artifact_academic_paper_or_thesis_pct": 235,
+   "artifact_marketing_or_social_content_pct": 235,
+   "use_case_work_pct": 235,
+   "collaboration_directive_pct": 235,
+   "collaboration_learning_pct": 235,
+   "collaboration_none_pct": 235,
+   "usage_per_capita_index": 235,
+   "artifact_other_pct": 235,
+   "artifact_presentation_or_slides_pct": 235,
+   "artifact_translation_pct": 235,
+   "artifact_idea_or_brainstorm_pct": 235,
+   "artifact_math_or_calculation_pct": 235,
+   "artifact_script_or_snippet_pct": 235,
+   "ai_autonomy_mean": 235,
+   "human_only_ability_pct": 235,
+   "artifact_ui_or_design_mockup_pct": 235,
+   "artifact_advice_or_recommendation_pct": 235,
+   "artifact_email_or_message_pct": 235,
+   "artifact_blog_or_article_pct": 235,
+   "artifact_sql_or_database_query_pct": 235,
+   "ai_education_years_mean": 235,
+   "artifact_data_or_spreadsheet_pct": 235,
+   "artifact_config_or_infra_pct": 235,
+   "artifact_document_or_report_pct": 235,
+   "collaboration_task_iteration_pct": 235,
+   "artifact_none_pct": 235,
+   "artifact_resume_or_job_application_pct": 235,
+   "artifact_code_fix_or_debug_pct": 235,
+   "artifact_video_or_animation_pct": 235,
+   "artifact_audio_or_music_pct": 235,
+   "artifact_ml_or_ai_system_pct": 235
+  },
+  "periods": {
+   "2026-04-01..2026-05-01": {
+    "countries_with_row": 114,
+    "usage_pct_n": 114,
+    "usage_pct_min": 0.03,
+    "usage_pct_sum": 82.03,
+    "aui_n": 114,
+    "aui_min": 0.05,
+    "aui_max": 6.44,
+    "n_with_content_rows": 114
+   },
+   "2026-05-01..2026-06-01": {
+    "countries_with_row": 121,
+    "usage_pct_n": 121,
+    "usage_pct_min": 0.02,
+    "usage_pct_sum": 87.49,
+    "aui_n": 121,
+    "aui_min": 0.07,
+    "aui_max": 6.4,
+    "n_with_content_rows": 121
+   }
+  }
+ }
+}

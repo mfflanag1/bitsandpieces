@@ -1,0 +1,8 @@
+{
+  "protocol": "papers/deployment_capital/ARTIFACT_EXTENSION_PROTOCOL.md",
+  "artifact_metric_count": 32,
+  "artifact_composition_explanation_gate": false,
+  "context_beyond_artifacts_gate": false,
+  "result_branch": "mixed artifact-composition result",
+  "causal_mediation_claim_authorized": false
+}

@@ -1,0 +1,7 @@
+{
+  "protocol": "papers/deployment_capital/RESEARCH_PROTOCOL.md",
+  "aei_gate_passes": true,
+  "hatch_gate_passes": false,
+  "paper_branch": "AEI deployment-context measurement paper with HATCH null",
+  "causal_claim_authorized": false
+}

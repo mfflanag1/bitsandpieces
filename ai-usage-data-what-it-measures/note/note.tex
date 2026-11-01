@@ -1,0 +1,294 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{proposition}{Proposition}
+\newcommand{\odds}{\operatorname{odds}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\E}{\mathbb E}
+
+\title{What Public AI-Usage Data Measure\\[3pt]
+\large Same-task platform gaps, record units and survey denominators}
+\author{Maxwell Flanagan\thanks{Prepared with AI assistance (Anthropic Claude models, including Claude Opus 5.5 for this copy; OpenAI Codex) under the
+author's direction; not independently refereed. Claude is made by Anthropic, the
+producer of the Anthropic Economic Index (AEI) data analysed here; Claude assisted with that
+analysis. Anthropic was not involved in this note. Code, derived tables and checksums are
+in the accompanying folder.}}
+\date{Draft, 26 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Public AI-usage statistics count different units: consumer conversations, API records,
+survey respondents. Economic claims need a fourth: accepted units of work. This note
+collects four results about what follows from that.
+(i) For the same O*NET task, the share of AEI interactions classified as automation is
+43.6 percentage points higher on the first-party API than on Claude.ai in November 2025,
+and 37.8 and 37.7 points higher in April and May 2026. A sharp linear-programming bound
+rejects ``artifact mix is the only platform difference'' by at least 9.7 points.
+(ii) The API unit is a record and the consumer unit is a conversation. If automated API
+work is split into more records than augmented API work, record shares overstate work
+shares. The gap for a task vanishes exactly when the relative splitting factor reaches the
+task's API-versus-consumer odds ratio. The headline monthly gaps stay above 15 points up to
+a factor of about 5.5, but the artifact-bound rejection disappears at a factor of about 2.5.
+(iii) Two survey results: a published mean of respondents' saved-hours ratios differs from
+the hours-weighted saving share by $\Cov(H,r)/\E[H]$, and an open top bracket has no finite
+latent upper bound.
+(iv) The AEI country releases are not a panel.
+Everything here is descriptive or an identity; nothing is causal.
+\end{abstract}
+
+\section{Units}
+
+The AEI documentation counts Claude.ai usage in \emph{conversations} and first-party API
+usage in \emph{records} \cite{aeihf}. A worker survey counts respondents and their reported
+hours \cite{fred}. Productivity accounting needs accepted outputs and the human hours they
+would have needed without AI. A statistic can carry an economic aggregate only if it is
+unchanged when the same accepted output is recorded differently.
+
+\begin{proposition}[Record-unit test; \cite{md}, Prop.~1]\label{prop:records}
+Call a change to the records that splits, merges or relabels them, while leaving the
+accepted outputs and their human hours unchanged, \emph{output-preserving}. An aggregate of
+stable episode-level contributions is unchanged by every output-preserving change. A raw
+record count, or a fixed saving per record, is not.
+\end{proposition}
+
+\noindent
+Status: proved, elementary \cite{md}. Every result below is a consequence of this
+proposition or a measurement under its caveat.
+
+\section{The same-task deployment-context gap}
+
+For task $j$ and platform $p\in\{A,C\}$ (API, consumer) let $y_{jp}$ be the share of
+classified interactions labelled automation (directive or feedback loop) rather than
+augmentation (task iteration, validation, learning). The estimand is
+$\Delta = \sum_j \omega_j (y_{jA}-y_{jC})$. It is taken over tasks with platform tilt
+$u_{jA}/(u_{jA}+u_{jC})\in[0.05,0.95]$, with external OES/O*NET wage-bill weights $\omega_j$
+that use no platform traffic. The protocol was fixed before estimation.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccccr}
+\toprule
+Release & Wage-bill & Equal-task & Overlap & $N_{\mathrm{WB}}$ & WB coverage \\
+\midrule
+November 2025 & 43.6 [39.9, 47.5] & 43.9 [42.5, 45.4] & 29.7 [24.9, 35.2] & 799 & 44.4\% \\
+April 2026 & 37.8 [34.3, 40.4] & 37.0 [35.8, 38.2] & 37.2 [34.1, 40.4] & 268 & 20.5\% \\
+May 2026 & 37.7 [34.2, 40.9] & 37.2 [36.0, 38.5] & 37.8 [34.8, 41.1] & 280 & 21.6\% \\
+\bottomrule
+\end{tabular}
+\caption{API-minus-consumer automation-share gaps, percentage points, with 95\%
+task-bootstrap intervals (1,999 draws). November uses the legacy count files; April and May
+use the June 2026 monthly release, which has a different schema and consumer surface. They
+are replications, not a time series. Source:
+\texttt{deployment\_context\_gap/outputs/table\_context\_main.tex}.}
+\label{tab:gap}
+\end{table}
+
+The gap is positive for 89\% of the 1,294 November overlap tasks, and for 99\% of
+April and May tasks. Anthropic's own reports already show that API traffic is more
+automation-heavy in aggregate \cite{aeisep}. What is added here is the comparison within
+the same task, and the following bound.
+
+\paragraph{Artifact composition.} The monthly files give, for every task and platform, 32
+artifact shares $\pi^p_{jk}$ (analysis, document, code fix, \ldots) as a marginal separate
+from collaboration mode. Suppose that, within a task, automation propensities $m_{jk}$ are
+common across platforms and only artifact mix differs. Then $y^p_j = \pi^{p\prime}_j m_j$,
+and conditioning on the consumer level gives the sharp set
+\[
+\overline y^A_j=\max_{m\in[0,1]^{32}}\pi^{A\prime}_j m \quad\text{s.t.}\quad
+\pi^{C\prime}_j m = y^C_j
+\]
+for the upper end (a fractional knapsack). The lower end is analogous. Observed API
+automation exceeds $\overline y^A_j$ by 9.7 points on average in both months: the lower 95\%
+limits are 8.9 and 9.0, and the wage-bill-weighted values 11.3 and 10.3. Of tasks, 82\% lie
+above their sets. Allowing separate propensities on the two platforms, every compatible
+joint distribution needs, for the median task, one artifact category in which the platforms
+differ by about 20 points. Status: exact LP on the published marginals; the bounding logic
+is classical ecological inference \cite{duncan1953,manski2003}.
+
+\paragraph{A historical analogue that fails.} A preregistered test using 106 technologies in
+HATCH 2.0 \cite{hatch2026} asks whether national state capacity speeds the diffusion of
+complex, customised or coarse-grained technologies disproportionately. It finds nothing: all
+three Holm-adjusted $p$-values are 1.00.
+
+\section{The record-unit objection, bounded}
+
+An agentic client can turn one task into many API requests, and an agent loop is exactly
+what AEI calls a ``feedback loop'', an automation mode. If automated API work produces more
+records per unit of work than augmented API work, the API record share overstates the API
+work share. This is Proposition~\ref{prop:records} applied to Table~\ref{tab:gap}. AEI does
+not publish records per episode, so the size of the effect is not identified. Its
+break-even value is.
+
+\begin{proposition}[Odds identity]\label{prop:odds}
+On platform $p$ let automation-mode and augmentation-mode work units produce on average
+$r^p_{\mathrm{aut}}$ and $r^p_{\mathrm{aug}}$ records, and let $\rho_p =
+r^p_{\mathrm{aut}}/r^p_{\mathrm{aug}}$. Then the record share $y$ and the work share $w$
+satisfy $\odds(y_p) = \rho_p\,\odds(w_p)$. Hence $w_A > w_C$ if and only if
+\[
+\rho := \rho_A/\rho_C \;<\; \frac{\odds(y_A)}{\odds(y_C)},
+\]
+the task's API-versus-consumer odds ratio. Taking the consumer conversation as the work unit
+($\rho_C=1$), the API work share is $w_A = y_A/(y_A+\rho(1-y_A))$.
+\end{proposition}
+
+\begin{proof}
+With $W_{\mathrm{aut}}, W_{\mathrm{aug}}$ work units,
+\[
+y=\frac{r_{\mathrm{aut}}W_{\mathrm{aut}}}{r_{\mathrm{aut}}W_{\mathrm{aut}}+r_{\mathrm{aug}}W_{\mathrm{aug}}},
+\qquad\text{so}\qquad
+\frac{y}{1-y}=\rho\,\frac{W_{\mathrm{aut}}}{W_{\mathrm{aug}}}=\rho\,\frac{w}{1-w}.
+\]
+Odds are increasing in the share.
+\end{proof}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+$\rho$ & 1 & 1.5 & 2 & 3 & 5 & 10 & gap $<15$ at \\
+\midrule
+Nov 2025, wage-bill gap & 43.6 & 41.3 & 39.6 & 36.8 & 33.1 & 28.1 & never \\
+Apr 2026, wage-bill gap & 37.8 & 34.0 & 30.8 & 25.3 & 17.1 & 4.6 & $\rho\ge5.65$\\
+May 2026, wage-bill gap & 37.7 & 34.2 & 31.1 & 25.9 & 18.1 & 5.7 & $\rho\ge5.99$\\
+\midrule
+Apr 2026, LP residual & 9.7 & 5.9 & 2.6 & $-2.8$ & $-10.9$ & $-23.7$ & $=0$ at $2.46$\\
+May 2026, LP residual & 9.7 & 6.1 & 3.0 & $-2.2$ & $-10.0$ & $-22.5$ & $=0$ at $2.55$\\
+\bottomrule
+\end{tabular}
+\caption{Gap and artifact-LP residual (percentage points) when API automation records are
+deflated by a relative splitting factor $\rho$ (Proposition~\ref{prop:odds}, consumer
+conversation as the work unit). Equal-task weights give the same picture (break-even 5.43
+and 5.80 for the 15-point level). In the LP rows, artifact shares and consumer levels are
+held fixed. Source: \texttt{record\_unit/record\_unit\_output.txt}.}
+\label{tab:rho}
+\end{table}
+
+The task-level break-even odds ratios have medians of 5.8 (November) and about 11 (April
+and May). In November, 809 of 1,294 overlap tasks have no augmentation-classified API
+records at all: 0 of a median 42 records, with no suppression, since the collaboration
+counts sum to the task totals. These tasks keep a positive gap at every $\rho$, which is why
+the November gap never falls below 15 points.
+
+\paragraph{Reading.} The \emph{same-task gap} survives moderate record splitting. Erasing
+the monthly gap needs automated API work to generate 12--14 times as many records per unit
+of work, relative to augmented work, as on the consumer side. Bringing it under 15 points
+needs about 5.5--6 times. The \emph{rejection of artifact mix alone} is fragile: a relative
+splitting factor of about 2.5 removes it. Nothing in the public data rules out a factor of
+that size for agentic API traffic. The 9.7-point bound should therefore be quoted as
+conditional on records being comparable work units across collaboration modes.
+\emph{Further caveats:} the artifact shares are record-weighted too, the consumer
+conversation need not itself be a work unit, and $\rho<1$ (augmentation split more finely)
+would widen the gap.
+
+\section{The survey side}
+
+Fix a period and its accepted outputs. Let $H$ be current human hours, $s$ the saved-hours
+share, and $I^b$ the baseline hours on AI-assisted outputs per current hour.
+
+\paragraph{Conditional exposure interval} \cite[Prop.~2]{md}. If a compatible saving share
+$s$ is observed and every assisted episode's proportional saving lies in $[\ell,u]$ with
+$s\le u(1+s)$, then
+\[
+s/u\;\le\; I^b\;\le\;\min\{1+s,\ s/\ell\},
+\]
+and every value in the interval is attained. The upper end is $1+s$ when $\ell=0$.
+
+\paragraph{Survey bridge} \cite[Prop.~3]{md}. Fix one sample with weights $a_i$ normalised
+to one, worked hours $H_i$, coded saved hours $C_i$ and ratios $r_i=C_i/H_i$. Then the
+hours-weighted share $S_C=\sum a_iC_i/\sum a_iH_i$ and the mean of ratios $M=\sum a_ir_i$
+satisfy
+\[
+S_C \;=\; M + \frac{\Cov_a(H_i,r_i)}{\E_a[H_i]} .
+\]
+So a published $M$ does not identify $S_C$. Two equally weighted workers with hours
+$(10,40)$ and savings $(1,0)$ or $(0,4)$ both give $M=5\%$, but $S_C=2\%$ or $8\%$. With
+$\delta\in[0.25,0.5]$ these map into exposure intervals of 4--8\% or 16--32\%. An open top
+bracket (``more than four hours'') gives a finite \emph{lower} statistic when coded as four,
+and no finite latent upper bound.
+
+\noindent
+Status: proved (elementary); the example is checked in exact rational arithmetic
+(\texttt{verify\_example.py} in the folder \texttt{missing\_denominator/}). The RPS/FRED series \cite{fred} reports
+a ``share of total work hours saved'', but its notes do not give the order in which ratios
+and totals are formed, so whether it is $M$ or $S_C$ is unresolved.
+
+\section{The AEI country releases are not a panel}
+
+Four releases carry country-level Claude.ai usage. Three are seven-day samples of
+1,000,000 conversations (Aug 2025, Nov 2025, Feb 2026). The fourth is a monthly file (April
+and May 2026) from continuous telemetry whose sampling rate is not published. The country
+observable is a share of the sample. No release gives levels, users or spend by country.
+Between releases, at least four definitions change:
+\begin{itemize}
+\item the product universe: Free+Pro, then +Max, then chat+Cowork including the desktop
+app;
+\item the sampling frame: fixed weekly samples, then hourly telemetry aggregated by month;
+\item the unknown or unpublished geography mass in the denominator: 15.7\%, 15.7\%,
+18.4\%, 18.0\%, 12.5\%;
+\item suppression floors: a published 15-conversation floor, then an unpublished
+geography floor under which a missing row is not a zero.
+\end{itemize}
+The three weekly windows also fall in different seasons: from August to February the usage
+index rises for 87\% of 30 European countries and falls for all 10 Southern-hemisphere
+countries.
+
+On the 112 countries present in all five observations, ranks are stable (Spearman
+0.95--0.99). Between-release changes are not sampling noise: the median Poisson standard
+deviation is 0.033 log points, against median absolute changes of 0.11--0.13. The implied
+non-sampling dispersion of 0.18--0.23 log points per step mixes platform, coverage, season
+and behaviour, and five snapshots cannot separate these. So the releases support a
+cross-sectional ranking. They do not support a panel of country usage changes to set
+against local wages or prices, which in any case vary across countries mainly through
+exchange rates. Status: empirical data audit; every number is recomputed from the
+downloaded files (\texttt{country\_release\_audit/}).
+
+\section{What would close the gaps}
+
+Three disclosures would close the gaps above:
+\begin{enumerate}
+\item records per stable work episode, or an episode identifier, by collaboration mode and
+platform, which would identify $\rho$;
+\item the joint artifact-by-collaboration distribution within each task, which would replace
+the LP bound with a point;
+\item common-sample totals $\sum a_iC_i$ and $\sum a_iH_i$ for the survey.
+\end{enumerate}
+Country usage levels under a fixed product definition would make the country files a panel.
+Without these, public AI-usage aggregates measure \emph{how} AI is used within tasks, and
+the size of the platform contrast, more securely than \emph{how much} work it does.
+
+\paragraph{Data.} AEI data: Anthropic, Hugging Face dataset \texttt{Anthropic/EconomicIndex}
+(data CC BY, code MIT) \cite{aeihf}. HATCH 2.0: Greene and Nemet (CC BY 4.0)
+\cite{hatch2026}. O*NET task statements: CC BY 4.0. OES wages: public domain. The derived
+tables in the folder are redistributed with this attribution; raw releases are not included
+and are fetched by script with SHA-256 checks.
+
+\begin{thebibliography}{9}\small
+\bibitem{aeihf} Anthropic (2025--2026). Anthropic Economic Index, releases 2025-09-15,
+2026-01-15, 2026-03-24 and 2026-06-26. Hugging Face dataset \texttt{Anthropic/EconomicIndex},
+\url{https://huggingface.co/datasets/Anthropic/EconomicIndex}; release
+\texttt{data\_documentation.md} files define the units. Accessed 1 and 26 November 2026.
+\bibitem{aeisep} Anthropic (2025). Anthropic Economic Index report, September 2025.
+\url{https://www.anthropic.com/research/anthropic-economic-index-september-2025-report}.
+\bibitem{duncan1953} Duncan, O.~D., and Davis, B. (1953). An Alternative to Ecological
+Correlation. \emph{American Sociological Review} 18(6): 665--666.
+\bibitem{fred} Bick, A., Blandin, A., and Deming, D. Generative Artificial Intelligence,
+Time Savings: Employed Adults (RPSGENAITSALL). FRED, Federal Reserve Bank of St.~Louis.
+\url{https://fred.stlouisfed.org/series/RPSGENAITSALL}. Notes accessed 26 November 2026.
+\bibitem{hatch2026} Greene, J., and Nemet, G. (2026). Extended Historical Adoption of
+Technology Dataset 2.0. Zenodo, doi:10.5281/zenodo.19579793. Article: Greene, J.~H., Gidden,
+M.~J., Brutschin, E., and Nemet, G.~F. (2026), Drivers of Technology Diffusion Speed in
+Countries, \emph{Nature Communications}, doi:10.1038/s41467-026-73563-6.
+\bibitem{manski2003} Manski, C.~F. (2003). \emph{Partial Identification of Probability
+Distributions}. Springer.
+\bibitem{md} Flanagan, M. (2026). What Must Be Counted? The Missing Denominator in AI
+Productivity Measurement. Working paper v1.0, 18 October 2026; v1.1 (contact details
+removed, AI-use note added) included in this folder as \texttt{missing\_denominator/paper.pdf}.
+\end{thebibliography}
+\end{document}

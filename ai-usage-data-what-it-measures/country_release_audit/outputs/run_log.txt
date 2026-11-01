@@ -1,0 +1,174 @@
+
+===== 2025-09-15 release_2025_09_15__aei_raw_claude_ai_2025-08-04_to_2025-08-11.csv (100062, 10)
+columns: ['geo_id', 'geography', 'date_start', 'date_end', 'platform_and_product', 'facet', 'level', 'variable', 'cluster_name', 'value']
+platform_and_product -> {'Claude AI (Free and Pro)': np.int64(100062)}
+geography -> {'country': np.int64(52918), 'global': np.int64(29656), 'state_us': np.int64(17488)}
+date_start -> {'2025-08-04': np.int64(100062)}
+date_end -> {'2025-08-11': np.int64(100062)}
+country-level facets: {'request': np.int64(36458), 'onet_task': np.int64(14502), 'collaboration': np.int64(1612), 'country': np.int64(346)}
+country facet variables: {'usage_count': np.int64(173), 'usage_pct': np.int64(173)}
+country rows (geo x period): 173 | distinct countries: 173
+  period ('2025-08-04', '2025-08-11') {'countries_with_row': 173, 'usage_count_n': 173, 'usage_count_min': 16.0, 'usage_count_median': 583.0, 'usage_count_max': 208200.0, 'n_ge_200': 116, 'n_lt_200': 57, 'sum_usage_count': 964494.0, 'usage_pct_n': 173, 'usage_pct_min': 0.0016589009366569, 'usage_pct_sum': 100.0, 'n_with_content_rows': 158}
+
+===== 2026-01-15 release_2026_01_15__aei_raw_claude_ai_2025-11-13_to_2025-11-20.csv (458778, 10)
+columns: ['geo_id', 'geography', 'date_start', 'date_end', 'platform_and_product', 'facet', 'level', 'variable', 'cluster_name', 'value']
+platform_and_product -> {'Claude AI (Free and Pro)': np.int64(458778)}
+geography -> {'global': np.int64(264808), 'country-state': np.int64(129460), 'country': np.int64(64510)}
+date_start -> {'2025-11-13': np.int64(458778)}
+date_end -> {'2025-11-20': np.int64(458778)}
+country-level facets: {'request': np.int64(37960), 'onet_task': np.int64(14580), 'collaboration': np.int64(1636), 'ai_autonomy': np.int64(1384), 'ai_education_years': np.int64(1384), 'human_education_years': np.int64(1384), 'human_only_time': np.int64(1384), 'human_with_ai_time': np.int64(1384), 'use_case': np.int64(1034), 'multitasking': np.int64(682), 'human_only_ability': np.int64(678), 'task_success': np.int64(672), 'country': np.int64(348)}
+country facet variables: {'usage_count': np.int64(174), 'usage_pct': np.int64(174)}
+country rows (geo x period): 174 | distinct countries: 174
+  period ('2025-11-13', '2025-11-20') {'countries_with_row': 174, 'usage_count_n': 174, 'usage_count_min': 15.0, 'usage_count_median': 606.0, 'usage_count_max': 219666.0, 'n_ge_200': 119, 'n_lt_200': 55, 'sum_usage_count': 999875.0, 'usage_pct_n': 174, 'usage_pct_min': 0.0015001875234404, 'usage_pct_sum': 99.99999999999997, 'n_with_content_rows': 173}
+
+===== 2026-03-24 release_2026_03_24__aei_raw_claude_ai_2026-02-05_to_2026-02-12.csv (477717, 10)
+columns: ['geo_id', 'geography', 'date_start', 'date_end', 'platform_and_product', 'facet', 'level', 'variable', 'cluster_name', 'value']
+platform_and_product -> {'Claude AI (Free, Pro, and Max)': np.int64(477717)}
+geography -> {'global': np.int64(271313), 'country-state': np.int64(143918), 'country': np.int64(62486)}
+date_start -> {'2026-02-05': np.int64(477717)}
+date_end -> {'2026-02-12': np.int64(477717)}
+country-level facets: {'request': np.int64(35314), 'onet_task': np.int64(14970), 'collaboration': np.int64(1662), 'ai_autonomy': np.int64(1416), 'human_education_years': np.int64(1416), 'ai_education_years': np.int64(1412), 'human_with_ai_time': np.int64(1400), 'human_only_time': np.int64(1392), 'use_case': np.int64(1068), 'multitasking': np.int64(702), 'human_only_ability': np.int64(698), 'task_success': np.int64(680), 'country': np.int64(356)}
+country facet variables: {'usage_count': np.int64(178), 'usage_pct': np.int64(178)}
+country rows (geo x period): 178 | distinct countries: 178
+  period ('2026-02-05', '2026-02-12') {'countries_with_row': 178, 'usage_count_n': 178, 'usage_count_min': 15.0, 'usage_count_median': 557.5, 'usage_count_max': 222372.0, 'n_ge_200': 119, 'n_lt_200': 59, 'sum_usage_count': 989313.0, 'usage_pct_n': 178, 'usage_pct_min': 0.0015, 'usage_pct_sum': 98.9313, 'n_with_content_rows': 177}
+
+===== 2026-06-26 release_2026_06_26__aei_claude_ai_2026-06-26.csv (1636573, 10)
+columns: ['date_start', 'date_end', 'geo_id', 'geo_level', 'category_name', 'hierarchy_level', 'metric_id', 'value', 'node_name', 'node_external_id']
+geo_level -> {'country': np.int64(673272), 'global': np.int64(554941), 'subregion': np.int64(408360)}
+date_start -> {'2026-05-01': np.int64(892804), '2026-04-01': np.int64(743769)}
+date_end -> {'2026-06-01': np.int64(892804), '2026-05-01': np.int64(743769)}
+country-level categories: {'onet': np.int64(251062), 'request': np.int64(213640), 'soc_occupation': np.int64(196350), 'overall': np.int64(12220)}
+overall metrics at country level: {'artifact_image_or_graphic_pct': np.int64(235), 'collaboration_bucket_automation_pct': np.int64(235), 'use_case_coursework_pct': np.int64(235), 'artifact_educational_material_pct': np.int64(235), 'artifact_creative_writing_pct': np.int64(235), 'collaboration_validation_pct': np.int64(235), 'human_education_years_mean': np.int64(235), 'artifact_analysis_or_summary_pct': np.int64(235), 'use_case_personal_pct': np.int64(235), 'artifact_app_or_website_pct': np.int64(235), 'artifact_recipe_or_meal_plan_pct': np.int64(235), 'multitasking_pct': np.int64(235), 'artifact_plan_or_strategy_pct': np.int64(235), 'artifact_explanation_or_answer_pct': np.int64(235), 'human_only_time_mean': np.int64(235), 'artifact_chart_or_visualization_pct': np.int64(235), 'human_with_ai_time_mean': np.int64(235), 'collaboration_feedback_loop_pct': np.int64(235), 'usage_pct': np.int64(235), 'collaboration_bucket_augmentation_pct': np.int64(235), 'artifact_game_or_interactive_pct': np.int64(235), 'artifact_academic_paper_or_thesis_pct': np.int64(235), 'artifact_marketing_or_social_content_pct': np.int64(235), 'use_case_work_pct': np.int64(235), 'collaboration_directive_pct': np.int64(235), 'collaboration_learning_pct': np.int64(235), 'collaboration_none_pct': np.int64(235), 'usage_per_capita_index': np.int64(235), 'artifact_other_pct': np.int64(235), 'artifact_presentation_or_slides_pct': np.int64(235), 'artifact_translation_pct': np.int64(235), 'artifact_idea_or_brainstorm_pct': np.int64(235), 'artifact_math_or_calculation_pct': np.int64(235), 'artifact_script_or_snippet_pct': np.int64(235), 'ai_autonomy_mean': np.int64(235), 'human_only_ability_pct': np.int64(235), 'artifact_ui_or_design_mockup_pct': np.int64(235), 'artifact_advice_or_recommendation_pct': np.int64(235), 'artifact_email_or_message_pct': np.int64(235), 'artifact_blog_or_article_pct': np.int64(235), 'artifact_sql_or_database_query_pct': np.int64(235), 'ai_education_years_mean': np.int64(235), 'artifact_data_or_spreadsheet_pct': np.int64(235), 'artifact_config_or_infra_pct': np.int64(235), 'artifact_document_or_report_pct': np.int64(235), 'collaboration_task_iteration_pct': np.int64(235), 'artifact_none_pct': np.int64(235), 'artifact_resume_or_job_application_pct': np.int64(235), 'artifact_code_fix_or_debug_pct': np.int64(235), 'artifact_video_or_animation_pct': np.int64(235), 'artifact_audio_or_music_pct': np.int64(235), 'artifact_ml_or_ai_system_pct': np.int64(235)}
+country rows (geo x period): 235 | distinct countries: 121
+  period ('2026-04-01', '2026-05-01') {'countries_with_row': 114, 'usage_pct_n': 114, 'usage_pct_min': 0.03, 'usage_pct_sum': 82.03, 'aui_n': 114, 'aui_min': 0.05, 'aui_max': 6.44, 'n_with_content_rows': 114}
+  period ('2026-05-01', '2026-06-01') {'countries_with_row': 121, 'usage_pct_n': 121, 'usage_pct_min': 0.02, 'usage_pct_sum': 87.49, 'aui_n': 121, 'aui_min': 0.07, 'aui_max': 6.4, 'n_with_content_rows': 121}
+
+iso file columns: ['iso_alpha_2', 'iso_alpha_3', 'country_name']
+  iso_alpha_2 iso_alpha_3   country_name
+0          AF         AFG    Afghanistan
+1          AX         ALA  Aland Islands
+2          AL         ALB        Albania
+2025-09-15 unmapped iso2: ['not_classified']
+2025-09-15 lowest 12 usage_count: [16, 16, 16, 17, 17, 18, 19, 21, 21, 25, 26, 28] | n in [15,30): 14 | n in [30,60): 20
+2026-01-15 unmapped iso2: ['not_classified']
+2026-01-15 lowest 12 usage_count: [15, 15, 19, 19, 20, 21, 21, 23, 24, 27, 29, 30] | n in [15,30): 11 | n in [30,60): 20
+2026-03-24 unmapped iso2: ['NONE', 'not_classified']
+2026-03-24 lowest 12 usage_count: [15, 15, 18, 18, 19, 19, 19, 19, 20, 25, 26, 26] | n in [15,30): 16 | n in [30,60): 19
+June file: lowest usage_pct Apr: [0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03] May: [0.02, 0.02, 0.02, 0.02, 0.02, 0.03, 0.03, 0.03]
+June codes unmapped to iso3 names: []
+
+weekly releases: countries with any row in all three: 166 | >=200 in all three: 113
+  only-in-2025-09-15: ['DMA', 'TKM'] | missing-from-{r}: ['ABW', 'ATG', 'COM', 'VCT', 'VIR']
+  only-in-2026-01-15: ['MYT'] | missing-from-{r}: ['GGY', 'GRD', 'SMR']
+  only-in-2026-03-24: ['GIB', 'MAF'] | missing-from-{r}: ['SYC']
+  >=200 in 2025-09-15: 115
+  >=200 in 2026-01-15: 118
+  >=200 in 2026-03-24: 117
+  >=200 in some but not all: ['HTI', 'LAO', 'MNE', 'MNG', 'REU', 'SYC', 'TGO', 'TTO']
+
+June release: Apr countries 114 May 121 both 114 | Apr-only: [] | May-only: ['BWA', 'COG', 'HTI', 'MOZ', 'NAM', 'TGO', 'TTO']
+Countries >=200 in all three weekly releases AND published in both Apr and May 2026: 112
+pop file columns: ['iso_alpha_3', 'year', 'working_age_pop', 'country_code', 'country_name']
+using ['iso_alpha_3', 'country_code'] ['working_age_pop']
+
+June denominator check (implied pop share / WB2024 share), n= 121 median 0.899 IQR 0.889 0.91 min 0.703 max 1.08
+  among countries with >0.5% of world working-age pop (n=39): median 0.899, range 0.874-0.951
+  APRIL: all n=114 median 0.853 IQR 0.842-0.864 | big countries n=39 median 0.853 range 0.713-0.876
+
+VALIDATION own AUI vs official enriched AUI (Sept 2025): n=166, max abs diff 0.2036, max rel diff 0.0291
+  official AUI published for n countries: 194 | enriched usage_tier counts: {0.0: np.int64(28), 1.0: np.int64(53), 2.0: np.int64(40), 3.0: np.int64(36), 4.0: np.int64(37)}
+
+usage_pct published sums:  {'2025-09-15': np.float64(100.0), '2026-01-15': np.float64(100.0), '2026-03-24': np.float64(98.93)} | Apr26 82.03 May26 87.49
+
+AUI columns: ['aui_2026-01-15_own', 'aui_2026-03-24_own', 'aui_2025-09-15_own', 'aui_2026-04_pub', 'aui_2026-05_pub']
+                    aui_2026-01-15_own  aui_2026-03-24_own  aui_2025-09-15_own  aui_2026-04_pub  aui_2026-05_pub
+aui_2026-01-15_own               1.000               0.980               0.980            0.964            0.964
+aui_2026-03-24_own               0.980               1.000               0.969            0.973            0.969
+aui_2025-09-15_own               0.980               0.969               1.000            0.949            0.946
+aui_2026-04_pub                  0.964               0.973               0.949            1.000            0.996
+aui_2026-05_pub                  0.964               0.969               0.946            0.996            1.000
+
+Top 15 by own AUI 2025-09-15 vs published AUI May 2026:
+                 name  aui_2026-01-15_own  aui_2026-03-24_own  aui_2025-09-15_own  aui_2026-04_pub  aui_2026-05_pub
+iso3                                                                                                               
+ISR            Israel                5.03                4.37                7.21             3.03             3.05
+SGP         Singapore                4.30                4.64                4.70             6.44             5.81
+AUS         Australia                3.36                3.45                4.22             5.83             6.40
+NZL       New Zealand                3.19                3.02                4.17             4.37             4.84
+KOR       South Korea                3.21                3.05                3.83             3.92             3.78
+USA     United States                3.80                3.84                3.73             4.25             3.87
+EST           Estonia                3.14                3.26                3.20             3.35             3.21
+CAN            Canada                3.24                3.67                3.00             4.65             4.13
+MLT             Malta                2.70                3.37                2.91             3.87             4.00
+CHE       Switzerland                3.30                4.07                2.89             4.74             5.02
+LUX        Luxembourg                3.15                4.25                2.82             4.80             4.85
+GBR    United Kingdom                2.67                3.11                2.74             3.40             3.35
+NLD   The Netherlands                2.69                3.38                2.64             3.74             3.90
+CYP            Cyprus                2.21                2.75                2.46             2.91             3.08
+DNK           Denmark                2.16                2.55                2.37             3.37             3.57
+
+largest absolute AUI moves (own Aug-2025 -> own Feb-2026) among overlap:
+                      name  aui_2025-09-15_own  aui_2026-01-15_own  aui_2026-03-24_own  aui_2026-05_pub  d_aug_feb
+iso3                                                                                                              
+ISR                 Israel                7.21                5.03                4.37             3.05      -2.84
+NZL            New Zealand                4.17                3.19                3.02             4.84      -1.15
+TWN                 Taiwan                2.36                1.82                1.40             2.08      -0.97
+KOR            South Korea                3.83                3.21                3.05             3.78      -0.79
+AUS              Australia                4.22                3.36                3.45             6.40      -0.77
+ECU                Ecuador                0.98                1.08                0.37             0.58      -0.61
+CAN                 Canada                3.00                3.24                3.67             4.13       0.67
+ARE   United Arab Emirates                1.33                1.65                2.00             2.84       0.67
+NLD        The Netherlands                2.64                2.69                3.38             3.90       0.74
+FRA                 France                2.00                2.73                2.93             3.97       0.93
+CHE            Switzerland                2.89                3.30                4.07             5.02       1.18
+LUX             Luxembourg                2.82                3.15                4.25             4.85       1.43
+
+2026-04: published usage coverage U_pub=0.8203; WB2024 working-age pop share of published set P_pub=0.9623; predicted implied/WB ratio if both shares renormalised = 0.8525; if only usage renormalised = 0.8203
+
+2026-05: published usage coverage U_pub=0.8749; WB2024 working-age pop share of published set P_pub=0.9726; predicted implied/WB ratio if both shares renormalised = 0.8996; if only usage renormalised = 0.8749
+
+Harmonised (all global-relative, WB2024 denominator) Spearman:
+                        aui_2025-09-15_own  aui_2026-01-15_own  aui_2026-03-24_own  aui_2026-04_harmonised  aui_2026-05_harmonised
+aui_2025-09-15_own                   1.000               0.980               0.969                   0.948                   0.948
+aui_2026-01-15_own                   0.980               1.000               0.980                   0.963                   0.966
+aui_2026-03-24_own                   0.969               0.980               1.000                   0.972                   0.969
+aui_2026-04_harmonised               0.948               0.963               0.972                   1.000                   0.994
+aui_2026-05_harmonised               0.948               0.966               0.969                   0.994                   1.000
+Pearson of log AUI:
+                        aui_2025-09-15_own  aui_2026-01-15_own  aui_2026-03-24_own  aui_2026-04_harmonised  aui_2026-05_harmonised
+aui_2025-09-15_own                   1.000               0.984               0.967                   0.951                   0.946
+aui_2026-01-15_own                   0.984               1.000               0.978                   0.964                   0.963
+aui_2026-03-24_own                   0.967               0.978               1.000                   0.975                   0.972
+aui_2026-04_harmonised               0.951               0.964               0.975                   1.000                   0.994
+aui_2026-05_harmonised               0.946               0.963               0.972                   0.994                   1.000
+
+median abs log change between consecutive observations (overlap sample):
+  aui_2025-09-15_own -> aui_2026-01-15_own: median |dlog| 0.109, IQR of dlog [-0.130, 0.099], mean dlog -0.003
+  aui_2026-01-15_own -> aui_2026-03-24_own: median |dlog| 0.127, IQR of dlog [-0.146, 0.125], mean dlog -0.035
+  aui_2026-03-24_own -> aui_2026-04_harmonised: median |dlog| 0.172, IQR of dlog [-0.182, 0.154], mean dlog +0.006
+  aui_2026-04_harmonised -> aui_2026-05_harmonised: median |dlog| 0.134, IQR of dlog [0.044, 0.190], mean dlog +0.133
+  2026-04: countries with usage_pct <= 0.05 (rounding error >= 10%): 25 of 114; <= 0.10 (>=5%): 48
+  2026-05: countries with usage_pct <= 0.05 (rounding error >= 10%): 27 of 121; <= 0.10 (>=5%): 50
+
+saved; overlap n = 112
+2025-09-15 non-ISO country rows:         geo_id geography    variable         value; not_classified   country usage_count 150999.000000; not_classified   country   usage_pct     15.655774
+   global usage_count row: [] | sum of country usage_count: 964494.0
+2026-01-15 non-ISO country rows:         geo_id geography    variable         value; not_classified   country usage_count 156576.000000; not_classified   country   usage_pct     15.659557
+   global usage_count row: [] | sum of country usage_count: 999875.0
+2026-03-24 non-ISO country rows:         geo_id geography    variable       value;           NONE   country usage_count   2340.0000;           NONE   country   usage_pct      0.2340; not_classified   country usage_count 181586.0000; not_classified   country   usage_pct     18.1586
+   global usage_count row: [] | sum of country usage_count: 989313.0
+June global overall metrics: ['ai_autonomy_mean', 'ai_education_years_mean', 'artifact_academic_paper_or_thesis_pct', 'artifact_advice_or_recommendation_pct', 'artifact_analysis_or_summary_pct', 'artifact_app_or_website_pct'] ...; any usage_count-like? ['usage_pct', 'usage_per_capita_index']
+  Europe               n= 30  mean dlog Aug25->Nov25 +0.024  Aug25->Feb26 +0.148  (share positive Aug->Feb 0.87)
+  Southern hemisphere  n= 10  mean dlog Aug25->Nov25 -0.079  Aug25->Feb26 -0.326  (share positive Aug->Feb 0.00)
+  Other                n= 72  mean dlog Aug25->Nov25 -0.003  Aug25->Feb26 -0.075  (share positive Aug->Feb 0.42)
+                               pair   n  median_sd_poisson  median_abs_dlog  share_abs_z_gt2  share_abs_z_gt3  sd_of_dlog  implied_nonsampling_sd
+             2025-09-15->2026-01-15 112              0.033            0.109            0.670            0.562       0.188                   0.182
+2025-09-15->2026-01-15  [count<500]  24              0.075            0.124            0.417            0.167       0.206                   0.192
+ 2025-09-15->2026-01-15  [500-5000]  57              0.036            0.102            0.632            0.561       0.169                   0.165
+   2025-09-15->2026-01-15  [>=5000]  31              0.014            0.134            0.935            0.871       0.195                   0.194
+             2026-01-15->2026-03-24 112              0.033            0.127            0.714            0.571       0.230                   0.226
+2026-01-15->2026-03-24  [count<500]  18              0.074            0.157            0.556            0.222       0.156                   0.136
+ 2026-01-15->2026-03-24  [500-5000]  62              0.038            0.126            0.661            0.532       0.230                   0.226
+   2026-01-15->2026-03-24  [>=5000]  32              0.015            0.114            0.906            0.844       0.237                   0.236
+
+unknown-geography or unpublished share of sample: Aug25 15.66%, Nov25 15.66%, Feb26 18.16% (+0.23% 'NONE'); Apr26 17.97% unpublished, May26 12.51% unpublished

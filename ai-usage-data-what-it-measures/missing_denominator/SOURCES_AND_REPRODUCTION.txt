@@ -1,0 +1,14 @@
+The source-to-claim ledger in reproduction/SOURCE_TO_CLAIM.md describes the
+measurement boundary. Current FRED notes and tracker methodology do not establish
+the current-vintage order of operations, common-sample saved-hour/worked-hour
+totals, or finite latent support above the highest saving bracket. The publisher's
+advertised replication link led to an email-and-terms form, which was not used.
+Historical-paper replication would not by itself establish the later tracker
+formula. The national calibration is outside this completed conditional note.
+
+Primary routes:
+https://fred.stlouisfed.org/series/RPSGENAITSALL
+https://www.genaiadoptiontracker.com/
+https://pubsonline.informs.org/doi/suppl/10.1287/mnsc.2025.02523
+
+No third-party raw input, source paper, or website snapshot is included.

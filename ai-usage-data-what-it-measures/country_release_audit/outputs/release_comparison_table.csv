@@ -1,0 +1,15 @@
+item,"3rd, 2025-09-15","4th, 2026-01-15","5th, 2026-03-24","6th 'Cadences', 2026-06-26"
+Collection window,2025-08-04 to 08-11 (7 days),2025-11-13 to 11-20 (7 days),2026-02-05 to 02-12 (7 days),calendar months April and May 2026 (date_end exclusive); report text: conversations sampled 10 Apr–10 Jun 2026
+Platform coverage (data file),Claude AI (Free and Pro),Claude AI (Free and Pro),"Claude AI (Free, Pro, and Max)","Claude chat and Cowork (Free, Pro, Max) on Claude.ai and the desktop app; Claude Code and API excluded from geography"
+Platform coverage (report/appendix),Free and Pro,"**Free, Pro and Max** (conflicts with the data file)",'paid Claude.ai accounts have access to all model classes'; plans not restated,"consumer Free/Pro/Max accounts, chat + Cowork"
+Sample design,"random sample of 1,000,000 conversations, trust-and-safety flags excluded; VPN/anycast/hosting excluded; IP geolocation","same; 1,000,000","same; 1,000,000",continuous telemetry: 'a fixed number of conversations every hour'; rate not published; sampled total not published
+Country-level usage variables,"usage_count, usage_pct (raw); AUI, per-capita, tier in a published enriched file","usage_count, usage_pct only (no enriched file)","usage_count, usage_pct only",usage_pct (rounded to 2 dp) and usage_per_capita_index only; no counts
+Sum of country usage_count,"964,494","999,875","989,313",not available
+Countries with any row,173,174,178,"114 (Apr), 121 (May)"
+Countries at or above 200 sampled conversations,116,119,119,unknown (counts withheld); published set 114/121
+Smallest published count,16,15,15,"usage_pct 0.03 (Apr), 0.02 (May)"
+Suppression / publication rules,privacy filter: cells with fewer than 15 conversations and 5 unique accounts removed; 200-observation floor applied only in figures/enrichment,same; Seychelles dropped for abusive traffic,no minimum-observation statement in data documentation; same 15-floor visible in data,'aggregation thresholds and the geography sample floor' both required; numeric values not published; missing row ≠ zero
+Unknown-geography or unpublished share of sample,15.66% (not_classified row),15.66%,18.16% + 0.23% 'NONE',"17.97% (Apr), 12.51% (May) unpublished"
+Denominator for the usage index,"World Bank population 15–64, 2024 vintage, Taiwan added from national statistics (documented, file supplied)",'World Bank' working-age population; vintage and file not supplied,working-age population; source not documented,"working-age (15–64) population share; source not documented; **both shares renormalised to the published country set** (verified: implied/WB-2024 ratio 0.853 Apr, 0.899 May vs predicted 0.853, 0.900)"
+Classifier / taxonomy,Sonnet 4; O*NET 2010 SOC,Sonnet 4.5,O*NET 2019 SOC codes,"new two-step O*NET classifier, O*NET 30.2, new request clusters, longer transcript window"
+Geography added,"country, US state, global",country-state (ISO 3166-2 worldwide) added,same,subregion; AUI only for US states at that grain
