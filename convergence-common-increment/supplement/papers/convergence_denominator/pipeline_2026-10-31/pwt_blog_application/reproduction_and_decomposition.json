@@ -1,0 +1,105 @@
+{
+  "published_slopes_reproduced_per_doubling": {
+    "GDP per hour": {
+      "slope": -0.0020767266998176826,
+      "hc1_se": 0.0010073404605574965
+    },
+    "Capital per unit of output": {
+      "slope": 0.0025831840205247317,
+      "hc1_se": 0.0015247117847220853
+    },
+    "Human capital": {
+      "slope": -0.0007013400649558476,
+      "hc1_se": 0.00028055942579090557
+    },
+    "TFP (residual)": {
+      "slope": -0.003963984689025502,
+      "hc1_se": 0.0018337707036767336
+    }
+  },
+  "variable_checks": {
+    "countries_with_avh_1990": 48,
+    "level_max_rel_diff_where_avh": 5.745034669423356e-15,
+    "imputed_hours_modal_value": 1795.6,
+    "imputed_hours_share_at_modal_value": 0.8545454545454545,
+    "human_capital_contribution_max_abs_diff": 2.246466901389965e-16,
+    "growth_max_abs_diff_where_avh": 0.0011316407881432483,
+    "tfp_panel_equals_a_minus_b_minus_c_max_abs_diff": 0.0011316446986147054,
+    "published_slopes_add_up_max_abs_diff": 5.41403363893498e-06
+  },
+  "decomposition": {
+    "all_103": {
+      "countries": 103,
+      "mean_increment_usd_per_hour_per_year": 0.3249608778350618,
+      "conventional_slope_per_doubling": -0.002076726699817682,
+      "conventional_hc1_se": 0.0010073404605574962,
+      "denominator_slope_per_doubling": -0.012631590115486643,
+      "denominator_hc1_se": 0.00038285925008788626,
+      "residual_slope_per_doubling": 0.010554863415668962,
+      "residual_hc1_se": 0.001052068205034173,
+      "denominator_share": 6.082451829889596
+    },
+    "avh_observed": {
+      "countries": 48,
+      "mean_increment_usd_per_hour_per_year": 0.49590325355506265,
+      "conventional_slope_per_doubling": -0.005250942672948349,
+      "conventional_hc1_se": 0.0014168739195966793,
+      "denominator_slope_per_doubling": -0.012765504343839834,
+      "denominator_hc1_se": 0.00065288880633862,
+      "residual_slope_per_doubling": 0.007514561670891487,
+      "residual_hc1_se": 0.0010720303664588009,
+      "denominator_share": 2.4310881186353037
+    }
+  },
+  "bootstrap": {
+    "all_103": {
+      "conventional": {
+        "p025": -0.004018784361171062,
+        "p975": -4.3556671704287706e-05,
+        "successful_draws": 1999
+      },
+      "denominator": {
+        "p025": -0.013681697144437151,
+        "p975": -0.01141126327093107,
+        "successful_draws": 1999
+      },
+      "residual": {
+        "p025": 0.008086006413320631,
+        "p975": 0.012942783847533203,
+        "successful_draws": 1999
+      },
+      "share": {
+        "p025": 3.057738441163455,
+        "p975": 34.89575777384423,
+        "successful_draws": 1951
+      },
+      "prob_share_ge_half": 0.9759879939969985,
+      "prob_residual_negative": 0.0
+    },
+    "avh_observed": {
+      "conventional": {
+        "p025": -0.007563981596293896,
+        "p975": -0.0017089833006353162,
+        "successful_draws": 1999
+      },
+      "denominator": {
+        "p025": -0.014167518268856252,
+        "p975": -0.010930389437987739,
+        "successful_draws": 1999
+      },
+      "residual": {
+        "p025": 0.005295296048077499,
+        "p975": 0.01042945059424836,
+        "successful_draws": 1999
+      },
+      "share": {
+        "p025": 1.7252976761706922,
+        "p975": 6.542461571933458,
+        "successful_draws": 1994
+      },
+      "prob_share_ge_half": 0.9974987493746873,
+      "prob_residual_negative": 0.0
+    }
+  },
+  "draws": 1999
+}

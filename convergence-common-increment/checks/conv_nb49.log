@@ -1,0 +1,13 @@
+           dataset  start_year  end_year  countries  actual_beta  denominator_beta  residual_beta  denominator_share_of_negative_beta
+       BCL PPP TFP        1960      1980         23    -0.025496         -0.020499      -0.004997                            0.804000
+       BCL PPP TFP        1980      2000         23    -0.008211         -0.012385       0.004174                            1.508358
+       BCL PPP TFP        2000      2020         23     0.007973         -0.005418       0.013391                                 NaN
+PWT production TFP        1959      1979         60    -0.011618         -0.012035       0.000417                            1.035932
+PWT production TFP        1979      1999         91    -0.005424          0.003195      -0.008619                           -0.588956
+PWT production TFP        1999      2019        118    -0.014488         -0.007085      -0.007403                            0.489006
+   PWT welfare TFP        1959      1979         60    -0.010220         -0.013168       0.002948                            1.288470
+   PWT welfare TFP        1979      1999         91    -0.010331          0.005470      -0.015802                           -0.529490
+   PWT welfare TFP        1999      2019        118    -0.017565         -0.009225      -0.008340                            0.525183
+real 6.35
+user 5.96
+sys 0.18

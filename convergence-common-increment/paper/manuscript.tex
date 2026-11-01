@@ -1,0 +1,378 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,float,graphicx,natbib,placeins,setspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When Convergence Is Arithmetic: A Common-Increment Benchmark for Productivity}}
+\usepackage{microtype}
+\graphicspath{{figures/}}
+\onehalfspacing
+
+\title{When Convergence Is Arithmetic:\\A Common-Increment Benchmark for Productivity}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Equal absolute productivity gains imply faster percentage growth from lower levels, so negative convergence coefficients need not indicate catch-up. I decompose conventional beta into the coefficient implied by a common sample-mean absolute increment and a residual, and ask how robust measured international convergence is to benchmark and data vintage. In Penn World Table (PWT) total factor productivity (TFP) and a long-run advanced-country panel the benchmark ranges from more than all measured convergence to divergence, and out of sample it describes some samples better than proportional growth, others worse. Applied to the PWT team's 1990--2019 illustration for gross domestic product (GDP) per hour, it implies six times the observed slope: relative to equal absolute gains, that near-global sample diverges. Across PWT 10.0, 10.01 and 11.0 on matched samples, conventional beta keeps its sign but the split moves, through a growth revision in 10.01 that follows a documented change in method and is nearly uncorrelated with initial level and through China and Venezuela in 11.0. Fixed-core production residuals never separate from zero.
+\end{abstract}
+
+\noindent\textbf{JEL Classification:} O47, O33, C23.\\
+\textbf{Keywords:} productivity convergence; additive growth; total factor productivity; beta convergence; data vintages.
+
+\section{Introduction}
+
+How much of measured international productivity catch-up is arithmetic? The standard beta-convergence regression asks whether initially less productive economies subsequently grow faster \citep{baumol1986,barrosala1992}. A negative slope is commonly read as catch-up: technology diffusion, capital deepening, institutional improvement, or movement toward a common steady state. That reading presumes that percentage growth is the natural object to compare across initial levels. If productivity instead advances by similar absolute amounts across countries, the same advance is a larger percentage gain for the country that starts lower, and a negative slope appears with no catch-up at all.
+
+The premise has recent support. \citet{joneslopezphilippon2026}, superseding \citet{philippon2022}, find that U.S. TFP is better described by additive than exponential growth and report supporting evidence from forecasts and international series. \citet{sampi2024} finds support for additive TFP growth in most high-income countries and limited support in middle-income countries. The denominator intuition itself is prior art: \citet[p.~18]{philippon2022} contrasts absolute TFP increments with percentage-growth comparisons across advanced economies, noting how higher initial levels compress the latter. This paper does not claim to originate that observation.
+
+It turns the observation into a diagnostic for cross-country data. For each country and window, I construct the growth rate implied by giving every country the balanced sample's mean annual absolute TFP increment, and subtract it from observed growth. Because the operation is performed country by country before estimation, the conventional convergence coefficient is exactly the sum of a denominator (benchmark) coefficient and a residual coefficient. Additive accounting of beta coefficients has precedent in the convergence literature \citep{delafuente2001}; the contribution here is the particular common-level-increment counterfactual and a matched-country, matched-window, matched-release map of where it is large, where its sign reverses, and when its residual interpretation is fragile. The common increment is estimated from the same outcomes being decomposed. It is not an identified technology shock, and residual beta is not a causal estimate of diffusion.
+
+Three findings follow. First, the benchmark is economically large but regime-dependent. In 1959/60--1979/80 it accounts for most or more of measured convergence in both PWT and the Bergeaud--Cette--Lecat (BCL) advanced-country panel. In PWT 1979--1999 the sample-mean TFP increment is negative, so the benchmark predicts divergence while residual growth converges. For welfare TFP the increment's bootstrap interval excludes zero; for production TFP it does not, and the negative production increment comes from the 31 countries in the 1979--1999 sample outside the fixed 60-country core (in the core its point estimate is positive). After 1999 the expanding-sample split is roughly even. Second, the split depends on the productivity concept and on country composition. Production and welfare TFP agree after 1999 but not before; OECD labor-productivity convergence inside an ex-post rich club is almost entirely arithmetic; near-global Maddison GDP per capita hides a large arithmetic component beneath a near-zero conventional beta. Third, and most relevant to anyone estimating catch-up on PWT, the split is not invariant to the data release even though the sign of conventional beta is. On identical countries and windows, PWT 10.0, 10.01, and 11.0 give negative conventional beta in every window, but in the fixed 60-country core the post-1999 production residual point estimate moves from $+0.0014$ to $-0.0010$ to $-0.0034$. I show why. The 10.01 release documents a change in the construction of investment-price deflators \citep{pwt1001note}. In the fixed core, the revision lowered measured 1999--2019 TFP growth in 59 of the 60 countries, and in my computation the revisions are nearly uncorrelated with initial level (correlation $+0.14$); conventional beta moved by only $+0.0006$, but the sample-mean increment fell by two-thirds, raising denominator beta by $0.0030$ and hence lowering residual beta by $0.0024$. The 11.0 change is concentrated in two countries: China's switch to official national accounts \citep{pwt110note} and Venezuela's revised 1999 level. In every release the fixed-core residual interval includes zero. Finally, applied to the PWT team's own 1990--2019 illustration \citep{marapin2023}, in which a slope of $-0.21$ per doubling of GDP per hour is attributed mainly to TFP, the benchmark implies a slope of $-1.26$: measured convergence in that near-global sample is one sixth of what equal absolute gains would produce, and a held-out comparison indicates that growth there was closer to proportional than additive. The input accounting is untouched; the scale against which it is read changes.
+
+The contribution is methodological and interpretive. This is not a new causal determinant of productivity, nor does it eliminate genuine catch-up. It supplies a specification check when an additive or mixed productivity process is plausible, and it records a property of that check: because the benchmark depends on the level of a small sample mean, same-signed revisions to measured growth that are uncorrelated with initial level move the split while leaving the conventional slope almost unchanged. Its practical implication is that a convergence estimate on PWT should report the release, the country set, conventional beta, and both components. The benchmark is not an empirically identified component of technological progress.
+
+\subsection{Related literature}
+\label{sec:literature}
+
+Three literatures bear on the exercise. The first concerns the growth law. \citet{joneslopezphilippon2026} compare additive and exponential models of TFP in time series, for the United States and then country by country for other economies; they treat catch-up as a reason for caution in reading their international evidence and do not estimate convergence regressions. The held-out comparison in Section~\ref{sec:validation} asks a cross-section version of the question that \citet{sampi2024} puts to cross-country TFP time series. Its answer also varies across samples, but here by window and productivity concept, where \citet{sampi2024} reports a difference by income group. The distinction between ratios and gaps is established as well: \citet{kant2019} defines relative convergence as a falling rich--poor income ratio and absolute convergence as a falling income gap, and shows that the first is necessary but not sufficient for the second. The decomposition used here takes the cross-section implication of an additive law, a common increment in levels, and expresses it in the units of the convergence regression, so that it can be set against the estimated slope coefficient by coefficient.
+
+The second is the recent debate on unconditional convergence in income per capita. \citet{patel2021} find that poorer countries have been catching up with richer ones, slowly, since the mid-1990s; \citet{kremer2022} document a trend toward unconditional convergence since 1990 and convergence since 2000; and \citet{roy2016} conclude that convergence began earlier than widely believed. \citet{acemoglu2022} attribute the change reported by \citet{kremer2022} to the omission of country fixed effects, and \citet{johnson2020} conclude that developing countries as a group have not closed the income gap with the advanced economies. These papers ask whether, and since when, the slope is negative. The decomposition takes a slope as given and asks how much of it a common absolute increment would generate; it does not adjudicate that debate. Other work splits measured convergence along different lines. Convergence accounting splits beta into additive factor contributions \citep{delafuente2001}. Growth-accounting exercises allocate it across inputs: \citet{verma2025} attributes more than half of income convergence over 2000--2019 to physical and human capital and finds that TFP diverged over 1980--2000 and converged afterwards, and \citet{marapin2023} attribute convergence in GDP per hour over 1990--2019 mainly to TFP. \citet{imam2026}, using PWT 11.0, allocates the systematic part of the observed fall in cross-country income dispersion between economies below and above estimated long-run income paths and attributes about one third of it over 1960--2019 to compression from above. These are accountings of an observed slope or change in dispersion, as is the split used here; they differ in what is held fixed. The diagnostic here instead asks what beta would be under a common \emph{level} increment in the observed sample. The split itself uses only the initial and final levels of the variable being compared, not a production function or an estimated steady state, and it can be reported beside an accounting by input, as Section~\ref{sec:application} does. The classical critiques of beta convergence concern different mechanisms: ex-post sample selection \citep{delong1988} and regression to the mean \citep{friedman1992,quah1993}.
+
+The third concerns data revisions. \citet{johnson2013} show that GDP estimates vary substantially and systematically across versions of the Penn World Table, and that growth studies using low-frequency data are robust to the revisions while studies using annual data are less so. \citet{ciccone2010} find that conclusions about the determinants of growth drawn with agnostic priors change with the revision from PWT 6.1 to PWT 6.2. \citet{herrendorf2026} find no unconditional convergence in manufacturing productivity over 1990--2018 in data designed for cross-country productivity comparisons, where an earlier study using another source had found it. The matched-release comparison in Section~\ref{sec:vintage} puts the same question to PWT 10.0, 10.01, and 11.0, and to TFP rather than GDP. It holds countries and windows fixed, separates each release difference into a level-anchor channel, a growth-path channel, and an interaction, and attributes it to countries. For the conventional slope the result is in line with \citet{johnson2013}: over 20-year windows its sign survives the revisions. The sign of the benchmark component also survives in the expanding samples, but the size of the benchmark/residual split does not, because it depends on the level of a small sample-mean increment.
+
+\section{The denominator decomposition}
+\label{sec:decomposition}
+
+Let $A_{i0}>0$ denote country $i$'s initial productivity and let the observation window contain $T$ years. Write its endpoint as
+\begin{equation}
+ A_{iT}=A_{i0}+T\bar{\Delta}+U_i,
+\end{equation}
+where $\bar{\Delta}$ is the cross-country mean annual absolute increment in the balanced sample and $U_i$ is the remaining cumulative increment. Observed annual log growth is
+\begin{equation}
+ g_i=\frac{1}{T}\log\left(\frac{A_{iT}}{A_{i0}}\right).
+\end{equation}
+Define the common-increment or denominator benchmark
+\begin{equation}
+ g_i^D=\frac{1}{T}\log\left(\frac{A_{i0}+T\bar{\Delta}}{A_{i0}}\right)
+ =\frac{1}{T}\log\left(1+\frac{T\bar{\Delta}}{A_{i0}}\right),
+\end{equation}
+and residual growth $g_i^R=g_i-g_i^D$. This log benchmark is defined only when $A_{i0}+T\bar{\Delta}>0$ for every included country. The implementation rejects a window otherwise; every reported primary and matched-release window passes this check. Regressing each component on $a_{i0}=\log A_{i0}$ with the same sample and controls yields
+\begin{equation}
+ \hat\beta=\hat\beta^D+\hat\beta^R.
+\end{equation}
+This identity follows from OLS linearity and, as an accounting device, does not by itself establish a new convergence mechanism \citep{delafuente2001}. It does not rely on the common-increment model being true. The mean absolute increment is a within-sample counterfactual chosen for transparency. Countries may have different shocks, measurement error, institutions, or frontier exposure; all of these can affect both the benchmark and the residual. Neither coefficient is a causal parameter.
+
+The benchmark's sign is informative. Its local slope is
+\begin{equation}
+ \frac{\partial g_i^D}{\partial \log A_{i0}}
+ =-\frac{\bar{\Delta}}{A_{i0}+T\bar{\Delta}}.
+\end{equation}
+When $\bar{\Delta}>0$, identical absolute advances mechanically imply beta convergence. When $\bar{\Delta}<0$, an identical absolute loss is proportionally larger for initially less productive countries and mechanically implies divergence. When $\bar{\Delta}=0$, the component vanishes. Thus the benchmark's algebraic sign can reverse; it does not manufacture a negative coefficient in every sample. Observing this sign pattern alone is not a test that actual productivity growth follows an additive law. Under common proportional growth, $A_{iT}=A_{i0}e^{gT}$, all countries have the same log growth and $\hat\beta=0$. If $g>0$, the sample-mean absolute increment is positive, so $\hat\beta^D<0$ and $\hat\beta^R>0$ exactly offset. For example, assigning 2-percent annual proportional growth for 20 years to the 60 PWT 10.0 fixed-core production start levels in 1999 gives $\hat\beta=0$, $\hat\beta^D=-0.0201$, and $\hat\beta^R=+0.0201$. A positive residual beta can therefore represent proportional growth rather than economically meaningful divergence.
+
+The ratio $s^D=\hat\beta^D/\hat\beta$ is reported only when conventional beta is negative. It is descriptive, not a structural share. Values above one mean residual growth offsets some mechanically predicted convergence; negative values mean denominator arithmetic opposes observed convergence. Near-zero conventional beta makes the ratio unstable, so the two coefficient components are the primary estimands.
+
+A further property matters for the release comparison below. Write $w_i=(a_{i0}-\bar a)/\sum_j (a_{j0}-\bar a)^2$ for the OLS weights of the unconditional regression, so that $\hat\beta=\sum_i w_i g_i$ and $\hat\beta^D=\sum_i w_i g_i^D$ with $\sum_i w_i=0$. Consider a revision that changes country $i$'s measured annual growth by $\delta_i$ while leaving its initial level $A_{i0}$ fixed, as a pure growth-path revision does under the start-year anchoring of Section~\ref{sec:data}. Then $\hat\beta$ moves by exactly $\sum_i w_i\delta_i=\mathrm{cov}(\delta_i,a_{i0})/\mathrm{var}(a_{i0})$ in sample moments: zero for a uniform change, and small when the changes are nearly uncorrelated with initial level. The same revision multiplies each endpoint $A_{iT}$ by $e^{T\delta_i}$ and therefore changes $\bar\Delta$ by approximately the sample mean of $\delta_i A_{iT}$, a change that can be large relative to a small $\bar\Delta$ even when every $\delta_i$ is small. With initial levels fixed, $\hat\beta^D$ is strictly decreasing in $\bar\Delta$ and equals zero at $\bar\Delta=0$, so a downward revision (negative $\delta_i$) raises $\hat\beta^D$: toward zero while $\bar\Delta$ remains positive, and through zero if its sign flips. By the identity, $\hat\beta^R$ absorbs the difference. The decomposition therefore attributes a same-signed, level-uncorrelated growth revision largely to the residual. This is a limitation of the diagnostic, and Section~\ref{sec:vintage} shows that it is what one PWT release did. The property assumes fixed initial levels; a revision that also moves the anchors $A_{i0}$ falls outside it, and Section~\ref{sec:vintage} separates the two channels.
+
+\section{Data and empirical design}
+\label{sec:data}
+
+\subsection{Sources and level anchoring}
+
+The primary source is Penn World Table 10.0, which covers 183 countries from 1950 through 2019 \citep{feenstra2015,pwt100}. The 10.01 release enters as an intermediate comparison \citep{pwt1001}. PWT distinguishes variables suitable for within-country growth from variables suitable for cross-country level comparisons. For production TFP, I anchor each country's \texttt{rtfpna} path to its start-year \texttt{ctfp} level. I apply the same bridge to welfare-relevant \texttt{rwtfpna} and \texttt{cwtfp}. This preserves within-country changes while making initial levels comparable across countries in each window.
+
+Two later releases are compared on the exact PWT 10.0 country sets and windows; they do not replace the primary release. PWT 10.01 is a minor revision whose release note describes a single methodological change: asset-price deflators are now normalised to the national-accounts investment deflator before, rather than after, ICT prices are harmonised to U.S.\ quality-adjusted deflators. This primarily affects the \texttt{*na} growth variables, including \texttt{rtfpna} and \texttt{rwtfpna}, lowering average 1970--2010 TFP growth across the 118 countries with TFP data from 0.41 to 0.22 percent per year while the cross-country correlation of growth rates between the two releases is 0.98--0.99; the note states that the \texttt{c*} level variables are primarily determined by purchasing power parities, which are unchanged, although it lists \texttt{ctfp} and \texttt{cwtfp} among the affected variables \citep{pwt1001note}. PWT 11.0 is a major revision with the same variable definitions: it incorporates ICP 2021 purchasing power parities with a 2021 reference year, national-accounts revisions through 2023, and official GDP data for China in place of the alternative Wu series previously used; the two Chinese series differ by 3.3 percentage points of annual growth over 1979--1998 and 1.3 points over 1998--2021 \citep{pwt110,pwt110note}. Because the bridge uses a level anchor and a growth path, each release difference can be split exactly into an anchor channel, a growth-path channel, and an interaction term by combining one release's start-year \texttt{ctfp} with the other release's \texttt{rtfpna} ratio.
+
+The second source is the long-term productivity database of \citet{bergeaud2016}. Its PPP-converted TFP levels provide a balanced panel of 23 advanced economies and a different measurement architecture. The primary estimates use version 2.6, which runs through 2022. The February 2026 version 2.7 extends through 2024 and revises historical sources \citep{bcl27}; the matched-version check below retains the original 23 countries and 1960--2020 endpoints, excluding the new \texttt{ZE} aggregate.
+
+\subsection{Windows, inference, and robustness margins}
+
+The primary design uses non-overlapping 20-year windows: 1960--1980, 1980--2000, and 2000--2020 in BCL; and 1959--1979, 1979--1999, and 1999--2019 in PWT. Sampling uncertainty is obtained from 1,999 country bootstrap draws within each window. I do not treat rolling windows as independent replications. Rolling estimates at five-year intervals and horizons of 10, 15, 20, 25, and 30 years are descriptive stability checks.
+
+The benchmark is intentionally sparse. I therefore separate robustness checks along three margins. First, I hold country composition fixed at the intersection observed in all four endpoints: 23 BCL countries and 60 countries for each PWT concept. Second, I replace the mean absolute increment with the median and a symmetric 10-percent trimmed mean. Third, for PWT I add start-year log human capital and log capital--output ratio to all three regressions. The controls proxy for steady-state heterogeneity without conditioning on subsequent outcomes. Because every component uses the same design matrix and observations, the conditional coefficient identity remains exact.
+
+\subsection{Use of AI tools}
+\label{sec:ai}
+
+Prepared with AI assistance (Claude Code, Anthropic; Codex, OpenAI); not independently refereed.
+
+\section{Results}
+
+Table~\ref{tab:primary} reports the exact coefficient decomposition, and Figure~\ref{fig:decomposition} plots it. Early-period convergence is largely consistent with a common absolute increment. In BCL over 1960--1980, conventional beta is $-0.0255$ and denominator beta is $-0.0205$. In PWT over 1959--1979, denominator beta exceeds conventional beta in absolute value, slightly for production TFP ($-0.0120$ against $-0.0116$) and by about 30 percent for welfare TFP ($-0.0132$ against $-0.0102$), leaving a residual coefficient near zero for production and positive for welfare.
+
+\begin{table}[H]
+\centering
+\caption{Conventional beta and its two components}
+\label{tab:primary}
+\small
+\input{tables/primary_decomposition.tex}
+\begin{minipage}{0.94\textwidth}\footnotesize
+\emph{Notes:} Annual log TFP growth is regressed on log initial TFP. The denominator component gives every country the balanced sample's mean annual absolute increment. Residual beta is conventional beta minus denominator beta. The identity holds up to displayed rounding.
+\end{minipage}
+\end{table}
+
+The middle period reverses the benchmark sign. From 1979 to 1999, PWT 10.0's common absolute increment is negative. The denominator coefficient is therefore positive: $0.0032$ for production TFP and $0.0055$ for welfare TFP. Conventional convergence in that period comes from residual beta, not denominator arithmetic. The production mean-increment bootstrap interval includes zero, however (Table~\ref{tab:mean-increment}), so its sign is less precisely estimated than the welfare counterpart. This sign reversal shows that the procedure does not label every sample convergent.
+
+\begin{table}[H]
+\centering
+\caption{Mean absolute increments determine the benchmark sign}
+\label{tab:mean-increment}
+\small
+\input{tables/mean_increment_inference.tex}
+\begin{minipage}{0.94\textwidth}\footnotesize
+\emph{Notes:} Point estimates are from the primary releases; intervals are 2.5th--97.5th percentiles of the 1,999-draw country bootstraps of Table~\ref{tab:bootstrap}, with the mean recomputed in every draw. BCL and PWT level units differ, so increment magnitudes are not directly comparable across families. The sign of the unadjusted benchmark slope follows the sign of this increment; the table is not a test of additive growth.
+\end{minipage}
+\end{table}
+
+Since 1999, both PWT 10.0 measures split conventional convergence almost evenly in their available-country samples. Production beta of $-0.0145$ consists of denominator beta $-0.0071$ and residual beta $-0.0074$; welfare beta of $-0.0176$ consists of $-0.0092$ and $-0.0083$. The fixed-sample results below show that the production split should not be read as invariant to country entry. BCL differs over 2000--2020: conventional beta is positive even though denominator beta remains negative; its residual coefficient is positive enough to offset the negative benchmark coefficient. This is a comparison with a specified counterfactual, not evidence by itself of an economic divergence mechanism.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figure_beta_decomposition.png}
+\caption{The conventional convergence coefficient is the sum of a denominator component and a residual component.}
+% Alt text: Nine bars compare conventional beta with stacked denominator and residual coefficients for three BCL windows and three windows each for PWT production and welfare TFP. The denominator component changes sign in the PWT middle window; BCL's final conventional beta is positive while its denominator component is negative.
+\label{fig:decomposition}
+\end{figure}
+
+Conditional on the source releases and the country-resampling design, the early denominator-share estimates are comparatively precise. The bootstrap probability that the share exceeds one-half (Table~\ref{tab:bootstrap}) is 0.995 in BCL 1960--1980, 0.989 for PWT production 1959--1979, and 0.993 for PWT welfare in the same period. For 1999--2019, the corresponding probabilities are 0.454 and 0.568: the point estimates are near one-half, but sampling uncertainty counsels against a sharp majority claim. These probabilities do not incorporate uncertainty from subsequent data revisions.
+
+\begin{table}[H]
+\centering
+\caption{Country-bootstrap diagnostics}
+\label{tab:bootstrap}
+\small
+\input{tables/bootstrap_inference.tex}
+\begin{minipage}{0.9\textwidth}\footnotesize
+\emph{Notes:} 1,999 country-resampling draws per row. The share ratio is defined for bootstrap draws with negative conventional beta. Probabilities use the complete set of successful draws, with non-negative conventional-beta draws not counted as evidence that the share exceeds one-half.
+\end{minipage}
+\end{table}
+
+\FloatBarrier
+\section{Application: what the benchmark adds to an existing convergence exercise}
+\label{sec:application}
+
+The PWT team's own convergence illustration, published as a blog post with interactive charts rather than as a refereed study, is a natural test of whether the diagnostic changes how an existing result should be read. \citet{marapin2023} regress average annual growth of GDP per hour over 1990--2019 on the 1990 level of GDP per hour (PWT 10.01, 103 countries, log-2 scale) and obtain a slope of $-0.21$ percentage points per doubling of the initial level; they then split that slope exactly into the contributions of capital per unit of output ($+0.26$), human capital ($-0.07$), and TFP ($-0.40$), and conclude that TFP has been the main contributing factor to labour-productivity convergence. Their interactive chart embeds the 103 country observations and the three contributions, so the exercise can be reproduced from their own data: Table~\ref{tab:application}, Panel A, recovers all four slopes to two decimals, and the published contributions add up to the published total to within $0.001$ percentage points. Their 1990 level matches PWT 10.01 \texttt{cgdpo}/(\texttt{emp}$\times$\texttt{avh}) to machine precision for the 48 countries with observed hours; for 47 of the other 55 countries the chart uses a common imputed value of 1,795.6 hours per worker, and for the remaining eight a country-specific value. Their human-capital contribution equals the growth of \texttt{hc}, and their TFP panel equals growth minus the other two contributions to within $0.1$ percentage points, with one exception (Taiwan, whose chart growth rate also differs from the PWT-computed rate by the same $0.1$ points).
+
+\begin{table}[H]
+\centering
+\caption{The PWT team's 1990--2019 convergence illustration and the common-increment split}
+\label{tab:application}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{tables/pwt_blog_application.tex}
+\begin{minipage}{0.97\textwidth}\footnotesize
+\emph{Notes:} Slopes are OLS coefficients on $\log_2$ of 1990 GDP per hour, in percentage points of annual growth per doubling, computed from the chart data of \citet{marapin2023} (103 countries, PWT 10.01). Panel A reproduces their published decomposition by input. Panel B applies this paper's decomposition to the same outcome and regressor: the denominator slope gives every country the sample-mean absolute increment of GDP per hour (2017 dollars per hour per year), and the residual is the remainder. Intervals are 2.5th--97.5th percentiles of a 1,999-draw country bootstrap that recomputes the common increment in every draw. Panel C repeats Panel B for the 48 countries whose 1990 hours are observed rather than imputed. The final level used for the increment is the chart's own hybrid: the PPP-based 1990 level grown at the national-accounts rate, so the increment is in 2017 dollars per hour of that hybrid series. The denominator share is reported for completeness; its interval is conditional on draws with a negative conventional slope (1,951 of 1,999) and, with a small conventional slope, unstable; the coefficients are the estimands.
+\end{minipage}
+\end{table}
+
+The benchmark changes the scale against which the $-0.21$ should be read. The sample-mean absolute increment is $0.32$ dollars of GDP per hour per year; giving every country that increment would by itself produce a slope of $-1.26$ per doubling (interval $[-1.37,-1.14]$), six times the measured convergence. The residual slope is therefore $+1.06$ ($[+0.81,+1.29]$): relative to equal absolute gains, the poorer countries in this near-global sample grew \emph{less}, not more. This is divergence relative to the additive benchmark only: the conventional slope remains negative, and the benchmark describes this sample poorly (Section~\ref{sec:validation}). The subsample with observed 1990 hours gives the same picture (conventional $-0.53$, denominator $-1.28$, residual $+0.75$). Two readings follow, and both leave the PWT team's accounting intact. First, the measured convergence of $-0.21$ is small by the benchmark's standard; observed growth across these 103 countries was much closer to common proportional growth, under which the conventional slope would be zero and the residual would exactly offset the denominator term, than to common absolute growth. Section~\ref{sec:validation} finds the same out of sample. Second, the attribution of the measured slope to TFP, capital and human capital is an exact accounting of the $-0.21$ by input; the common-increment split is an exact accounting of the same slope by counterfactual. They answer different questions and can be reported side by side: TFP is the main input behind the modest measured convergence, and that convergence is roughly one sixth of what equal absolute advances in GDP per hour would have generated. Neither statement is causal.
+
+\FloatBarrier
+\section{Robustness and interpretation}
+\label{sec:robustness}
+
+The rolling-window atlas (Figure~\ref{fig:rolling}) shows why pooling window estimates into a single headline is misleading. For negative-beta 20-year windows, the median denominator ratio is 1.19 in BCL, 0.49 for PWT production TFP, and 0.49 for PWT welfare TFP. These windows overlap in countries and calendar time and are therefore not independent observations. Their value is to expose regime changes, not to raise an artificial replication count.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figure_rolling_share.png}
+\caption{Descriptive rolling-window estimates. Lines connect overlapping 20-year windows and should not be interpreted as independent replications.}
+% Alt text: Three lines trace the denominator share of negative conventional beta across overlapping 20-year windows for BCL, PWT production TFP, and PWT welfare TFP. The paths vary substantially by window and source rather than showing one stable share.
+\label{fig:rolling}
+\end{figure}
+
+The pattern persists across horizons, but its magnitude declines with longer PWT windows. Appendix Table~\ref{tab:horizon} reports median ratios among negative-beta windows. BCL remains near one at 25- and 30-year horizons, whereas PWT ratios decline toward 0.2--0.33. Longer windows average across positive- and negative-increment regimes and leave more room for country-specific cumulative dynamics.
+
+
+The production and welfare results are close after 1999 but differ in earlier magnitudes, so conclusions about catch-up depend partly on the productivity concept. A convergence claim should state whether it concerns productive capacity, welfare-relevant productivity, or another measured residual.
+
+Table~\ref{tab:fixed} holds countries fixed across all three periods in the primary releases. BCL is already balanced, so its estimates are unchanged. PWT's 1959--1979 estimates are also unchanged because that first window defines the 60-country intersection. In PWT 10.0 the middle-period denominator coefficient changes from $0.0032$ in the 91-country production window to $-0.0012$ in the fixed sample, although the welfare coefficient remains positive. The post-1999 production result also changes: among the fixed 60 countries, denominator beta is $-0.0047$ while residual beta has a slightly positive point estimate. Welfare TFP remains split almost evenly. These are properties of the PWT 10.0 release; the matched-release comparison below shows that the fixed-core production residual has a negative point estimate already in PWT 10.01, and why.
+
+\begin{table}[H]
+\centering
+\caption{Fixed-country-sample decomposition}
+\label{tab:fixed}
+\small
+\input{tables/fixed_sample_robustness.tex}
+\begin{minipage}{0.94\textwidth}\footnotesize
+\emph{Notes:} Countries must have valid levels at all four endpoints within a data family. The fixed samples contain 23 BCL countries and 60 countries for each PWT measure.
+\end{minipage}
+\end{table}
+
+Table~\ref{tab:composition} explains the sensitivity \emph{within PWT 10.0}. I partition each expanding PWT window into the fixed 60-country core and later-coverage countries, then decompose the pooled OLS cross-product exactly into within-core, within-entrant, and between-group terms. ``Entrant'' denotes entry into the endpoint-balanced estimation sample, not necessarily a newly created country. In production TFP after 1999, the 58 entrants begin at a mean level of 0.52 versus 0.74 in the core. With the full-sample benchmark held fixed, their within-group residual beta is $-0.0123$, compared with $0.0028$ in the core; the corresponding HC1 standard errors are $0.0056$ and $0.0035$. The within-entrant contribution to pooled residual beta is $-0.0067$; the combined between-group contribution is $-0.0015$. This exact descriptive accounting does not establish a vintage-invariant claim that residual production catch-up is absent from the core: the PWT 10.01 and 11.0 core point estimates are negative. Welfare TFP is less discontinuous in PWT 10.0: both groups have negative within-group residual beta; the entrant contribution is the larger one in 1999--2019, and the core contribution in 1979--1999.
+
+\begin{table}[H]
+\centering
+\caption{Mechanism behind PWT sample-composition sensitivity}
+\label{tab:composition}
+\small
+\input{tables/composition_mechanism.tex}
+\begin{minipage}{0.97\textwidth}\footnotesize
+\emph{Notes:} Panel A shows group slopes under the pooled common-increment benchmark; these slopes do not add directly. Panel B shows their exact pooled-OLS cross-product contributions: core within + entrant within + between = full residual beta, up to rounding. The between term combines both groups' between cross-products. Core slope differs from the rebenchmarked fixed-sample slope in Table~\ref{tab:fixed}. Post-1999 production group-slope HC1 standard errors are 0.0035 (core) and 0.0056 (entrants); this is descriptive, not a causal contrast.
+\end{minipage}
+\end{table}
+
+\FloatBarrier
+\subsection{Matched releases: what moved, and why}
+\label{sec:vintage}
+
+Figure~\ref{fig:source-vintage} summarizes the release comparison. Across PWT 10.0, 10.01, and 11.0, on exactly the same 60 countries and windows, conventional beta keeps a negative point estimate and every residual interval includes zero. Between 10.0 and 10.01 the denominator and residual components move in opposite directions while conventional beta moves little ($+0.0006$ over 1999--2019 and $+0.0015$ over 1979--1999, both well inside the intervals); between 10.01 and 11.0 conventional beta itself moves ($-0.0035$ and $-0.0053$). The bottom panels show where the residual changes come from: from 10.0 to 10.01, a growth revision of the same sign in 59 of the 60 countries whose contributions are spread across many of them (the eight largest carry 58 percent of the absolute contributions); from 10.01 to 11.0, a revision that is not same-signed (26 of the 60 countries are revised down) and whose contributions are concentrated in two countries (the eight largest carry 71 percent). The rest of this subsection documents the figure. The primary tables use PWT 10.0 and BCL 2.6 throughout. Table~\ref{tab:matched} compares the three releases for production TFP on the original 10.0 country sets and windows; no later outcomes or new countries enter. The full 36-row comparison for both TFP concepts, the paired-bootstrap results, the attribution files, and the input checksums are in the replication materials. In the expanding samples the benchmark sign is stable across releases, which largely reflects the sign of the mean absolute increment, but its magnitude is not: the post-1999 production denominator share is $0.49$ in 10.0, $0.29$ in 10.01, and $0.37$ in 11.0. Conventional beta is negative in every window of every release.
+
+\begin{table}[H]
+\centering
+\caption{Matched PWT releases, production TFP}
+\label{tab:matched}
+\footnotesize
+\input{tables/matched_release_production.tex}
+\begin{minipage}{0.97\textwidth}\footnotesize
+\emph{Notes:} Each window uses exactly the same countries in all three releases: the expanding sample is the set available in PWT 10.0 for that window, and the fixed 60 are the countries with valid production TFP at all four endpoints in PWT 10.0. $\bar\Delta$ is the mean annual absolute increment in start-year-anchored \texttt{ctfp} units. Bracketed intervals for the fixed core are 2.5th--97.5th percentiles of a 1,999-draw country bootstrap that recomputes the common increment in every draw; identical index draws are used across releases within a window. These per-release intervals and the paired release-difference intervals quoted in the text come from two separate 1,999-draw country bootstraps. Welfare TFP (in the replication materials) has positive fixed-core residual point estimates in 1959--1979 and negative estimates in both later windows across all three releases. In PWT 11.0, both later-window welfare residuals exclude zero under HC1 inference.
+\end{minipage}
+\end{table}
+
+The fixed-core interpretation changes more than the expanding-sample one. In the same 60 production-TFP countries over 1999--2019, residual beta is $+0.0014$ in PWT 10.0, $-0.0010$ in 10.01, and $-0.0034$ in 11.0. This zero crossing is \emph{relative to the common-increment benchmark only}: conventional beta remains negative in all three releases ($-0.0033$, $-0.0027$, and $-0.0062$), so it is not a reversal of conventional convergence against a proportional-growth null. The individual residual intervals in Table~\ref{tab:matched} all include zero, and the 10.0 positive point estimate is itself fragile: omitting Venezuela alone gives $-0.0010$ in PWT 10.0. The 10.0-to-10.01 and 10.0-to-11.0 \emph{differences} are better determined than the levels, and both exclude zero; the 10.01-to-11.0 difference does not. A 1,999-draw \emph{paired} country bootstrap, recomputing each release's common increment, gives 95-percent percentile intervals for post-1999 production residual-beta differences of $[-0.0037,-0.0009]$ for 10.01 minus 10.0, $[-0.0083,0.0020]$ for 11.0 minus 10.01, and $[-0.0107,-0.0002]$ for 11.0 minus 10.0, and every one of the 60 leave-one-country-out differences is negative for each pair. The fixed-core 1979--1999 denominator beta likewise moves from $-0.0012$ to $+0.0011$ between 10.0 and 10.01 and is $+0.0010$ in 11.0; but the fixed-core mean increment is within noise in every release, with bootstrap probabilities of a positive increment of $0.75$, $0.29$, and $0.35$, so that sign change should not be read as a regime result.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figure_vintage_summary.png}
+\caption{The matched-release result in one figure. Top: conventional, denominator and residual slopes in the fixed 60-country production core by PWT release, with 95-percent country-bootstrap intervals (identical index draws across releases within a window). Bottom: the eight largest exact country contributions $c_i$ to the change in residual beta between releases over 1999--2019, with the other 52 countries aggregated.}
+% Alt text: Four panels. The top two show, for 1979--1999 and 1999--2019, three coefficients with vertical interval bars at each of three PWT releases; conventional beta stays negative, the denominator and residual bars move in opposite directions between the first two releases while conventional beta itself falls at the third, and every residual interval crosses zero. The bottom two are horizontal bar charts of country contributions: Zambia leads a set of small, mostly negative bars for the 10.0-to-10.01 change, while China and Venezuela dominate the 10.01-to-11.0 change with offsetting positive bars for Zambia, India and Thailand.
+\label{fig:source-vintage}
+\end{figure}
+
+Table~\ref{tab:attribution} attributes the two fixed-core release differences to channels and to countries. Panel A splits each difference exactly into the part obtained by switching only the start-year level anchor (\texttt{ctfp}), the part obtained by switching only the growth path (the \texttt{rtfpna} ratio), and an interaction. Panel B decomposes the residual-beta difference across countries using $\Delta\hat\beta^R=\sum_i c_i$ with $c_i=w_i^{B}g_i^{R,B}-w_i^{A}g_i^{R,A}$, which sums exactly.
+
+\begin{table}[H]
+\centering
+\caption{Attribution of fixed-core release differences}
+\label{tab:attribution}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{tables/vintage_attribution.tex}
+\begin{minipage}{0.97\textwidth}\footnotesize
+\emph{Notes:} Fixed 60 countries, production TFP. ``Growth path only'' combines release A's \texttt{ctfp} anchors with release B's \texttt{rtfpna} ratios; ``level anchor only'' does the reverse; the interaction is the remainder, so the three columns sum to the total. Arrows read from the earlier to the later release. In Panel B, $c_i$ is country $i$'s exact contribution to the residual-beta difference, the leave-one-out (LOO) range is the release difference recomputed on 59 countries, and ``negative'' counts omissions for which that difference is negative. Country codes are ISO3.
+\end{minipage}
+\end{table}
+
+The two release steps have different anatomies. From 10.0 to 10.01 the change is almost entirely a growth-path revision, and a broad one: measured 1999--2019 production-TFP growth is lower in 10.01 for 59 of the 60 core countries, by a median $0.20$ percentage points per year. The revisions are not uniform (cross-country standard deviation $0.15$ points), but they are same-signed and nearly uncorrelated with initial level (correlation $+0.14$). This is consistent with the deflator change described in the release note, which lists no other methodological change and reports an average TFP-growth reduction of $0.19$ points per year over 1970--2010 across the 118 countries with TFP data \citep{pwt1001note}. The note's own correlation of that 1970--2010 difference with log GDP per capita is $-0.24$; it differs from the $+0.14$ above in window, sample and regressor. Such a revision barely moves conventional beta ($+0.0006$), but it cuts the fixed-core mean increment from $0.0026$ to $0.0009$ and moves denominator beta from $-0.0047$ to $-0.0017$; by the identity, residual beta moves by $-0.0024$ ($=+0.0006-0.0030$). The 1999 level anchors also move (median absolute change $0.022$ log points), but the anchor channel contributes only $+0.0001$. Six countries account for half of the absolute contributions, with Zambia the largest, but the difference is negative in all 60 leave-one-out samples. The same mechanism, with every one of the 60 countries revised down, turns the 1979--1999 fixed-core mean increment from slightly positive to slightly negative and hence flips the sign of a near-zero denominator beta. That statement concerns $\bar\Delta$ and $\hat\beta^D$, whose level-anchor contributions are $+0.0001$ and $-0.0002$; it does not extend to the 1979--1999 residual, where the anchor channel moves conventional beta by $+0.0013$ and residual beta by $+0.0015$ against a total residual change of $-0.0008$ (Table~\ref{tab:attribution}, Panel A), so that release step is not the pure growth-path revision of Section~\ref{sec:decomposition}. From 10.01 to 11.0 the change is instead concentrated. China's 1999--2019 production-TFP growth is $2.25$ percentage points per year higher in 11.0, coinciding with PWT's move to official Chinese national accounts (the release also revises schooling data and labor-share estimation), and Venezuela's 1999 anchor is $0.27$ log points higher while its already negative increment becomes more negative. These two countries contribute $-0.0016$ each to a total of $-0.0024$; four countries account for half of the absolute contributions, and partially offsetting positive contributions come from Zambia, India, and Thailand. In this step the level-anchor channel ($-0.0012$) exceeds the growth-path channel ($-0.0007$). In the 1979--1999 window China alone contributes $-0.0064$ to a residual-beta difference of $-0.0052$, its 1979 anchor falling by $0.74$ log points and its growth rising by $3.6$ points per year; omitting China the 11.0-minus-10.01 difference is $+0.0008$. There the interaction term ($-0.0029$) exceeds both channels, so the channel split is uninformative and the country attribution carries the result.
+
+Three lessons follow. First, the fixed-core ``sign change'' across releases is a reallocation inside intervals that include zero, not evidence that the economic behavior of the core countries was re-measured as divergent and then convergent. Second, the diagnostic is sensitive to exactly the kind of revision PWT 10.01 made: a same-signed change in measured growth, nearly uncorrelated with initial level, that leaves conventional beta almost intact but changes the common increment on which the benchmark is built. A reader who wants the benchmark/residual split must therefore state the release. Third, the 11.0 differences are a China (and Venezuela) story; the PWT release note documents the China change and the direction observed here is consistent with it, although the TFP revision exceeds the note's GDP-growth revision and 11.0 also changed other inputs, while the source of the Venezuela revision is not singled out in the note and is not attributed here. Revisions jointly change level anchors and within-country paths; the paired and leave-one-out intervals condition on the observed releases and independent-country resampling, not on future revisions or common shocks. The same attribution for welfare TFP (in the replication materials) shows the same growth-channel pattern from 10.0 to 10.01 in both later windows, with 59 or 60 of the 60 countries revised down and the fixed-core residual-beta difference negative in all 60 leave-one-out samples, and essentially no 10.01-to-11.0 change in the 1999--2019 window ($+0.00002$). In BCL, version 2.7 preserves a negative denominator beta in all three windows and positive conventional beta in 2000--2020.
+
+In the primary releases, the common-increment estimate is not driven by extreme level changes. Appendix Table~\ref{tab:increment} replaces the mean with the median and a symmetric 10-percent trimmed mean. All 27 denominator coefficients (the 9 baselines and 18 alternatives) retain the baseline sign, which is largely a check that these alternative common increments have the same sign, not independent confirmations of an economic mechanism. For PWT 10.0 production after 1999, denominator beta ranges from $-0.0062$ to $-0.0073$. The estimator check and the release check answer different questions.
+
+
+Appendix Table~\ref{tab:conditional} reports conditional PWT 10.0 estimates. Adding start-year human capital and capital--output ratio preserves the three sign regimes. The conditional denominator share after 1999 is 0.36 for production TFP and 0.39 for welfare TFP, below the unconditional one-half estimates because conditional residual convergence is stronger. Conditioning changes the allocation between the two components; it does not turn the common-increment benchmark into a causal estimand.
+
+
+Finally, a leave-one-country-out check recomputes every primary window once for each included country. The sign of denominator beta is unchanged in every omission across all nine windows. Given the algebraic link between its sign and the mean increment, this only rules out the narrow concern that one country changes the sign of that sample mean; it is not a separate test of additive growth.
+
+\subsection{Is the common increment empirically informative? A held-out comparison}
+\label{sec:validation}
+
+The benchmark is a reference, but a reference is more useful if it also describes the data. Table~\ref{tab:validation} compares four predictors of a country's annual log growth, each fitted on all other countries in the same sample and window and evaluated on the held-out country (leave-one-country-out): common proportional growth (one parameter, the mean log growth), the common absolute increment used throughout this paper (one parameter), a two-parameter mixture $A_{iT}=A_{i0}e^{gT}+T\Delta$ fitted by least squares, and the conventional two-parameter linear regression of growth on log initial level. Each predictor is used as specified rather than as a fitted growth model: the common absolute increment is the sample-mean level change, exactly as the benchmark uses it, whereas the other three are least-squares fits in log growth. The comparison is therefore between these prediction rules as applied, not a contest between growth-model families. It is descriptive and cross-sectional; it is not a test of any country's growth law, which \citet{joneslopezphilippon2026} address with time-series methods.
+
+\begin{table}[H]
+\centering
+\caption{Leave-one-country-out prediction error of four growth benchmarks}
+\label{tab:validation}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{tables/benchmark_validation.tex}
+\begin{minipage}{0.97\textwidth}\footnotesize
+\emph{Notes:} Root-mean-square error of the predicted annual log growth of the held-out country, in percentage points per year, over all countries in the sample. ``Best'' is the lowest column. The absolute-increment rule is estimated from level changes and the other three from log-growth errors, as described in the text. The last column is the share of countries for which the absolute-increment prediction has a smaller absolute error than the proportional one. PWT rows use PWT 10.0 TFP with the paper's start-year anchoring; the last row is the 103-country GDP-per-hour sample of Section~\ref{sec:application}. For 1959--1979 the expanding PWT sample is the 60-country core.
+\end{minipage}
+\end{table}
+
+The common absolute increment is a competitive one-parameter description in some samples and not in others. It predicts held-out countries better than proportional growth in BCL 1960--1980 ($0.74$ percentage points against $1.08$, beating proportional growth for 74 percent of countries), in PWT 1959--1979 ($1.19$ against $1.26$ for production and $1.13$ against $1.17$ for welfare TFP), and in every post-1999 PWT sample, by margins of $0.02$ to $0.18$ points ($1.44$ against $1.59$ for expanding production TFP and $1.45$ against $1.63$ for expanding welfare TFP). It is close to proportional growth in the 1979--1999 windows, where the mean increment is near zero or negative, and in BCL 1980--2000, with proportional growth better by $0.054$ points for expanding welfare TFP in 1979--1999 ($1.57$ against $1.63$ in the rounded entries of Table~\ref{tab:validation}). It is worse in BCL 2000--2020 and much worse in the near-global GDP-per-hour sample ($2.35$ against $1.39$), consistent with that sample's large positive residual in Section~\ref{sec:application}. The sign of the mean increment determines the benchmark slope's sign; its predictive usefulness is a separate empirical question. The two-parameter linear regression is best in 7 of the 14 rows and within $0.03$ points of the best predictor in all but one (the fixed-60 production sample after 1999, where the absolute increment is best), and the mixture adds little to it: where the absolute increment describes the data, it captures most of what the linear slope captures with one parameter fewer. The benchmark is a description in the early-window and post-1999 TFP samples where this paper reports it as accounting for much of measured convergence, and a reference rather than a description elsewhere.
+
+\subsection{Independent-data replication}
+
+The decomposition should not depend on the PWT and BCL measurement architectures. Table~\ref{tab:replication} repeats the exercise on two independently constructed sources: Maddison Project real GDP per capita in 2011 international dollars \citep{bolt2020}, whose windows mirror the PWT windows with the final window shifted to 1998--2018, and OECD Productivity Database constant-PPP levels \citep{oecdpdb}, using GDP per person employed for the two non-overlapping PWT-matched windows and GDP per hour worked where the hours margin is observed. Neither source measures TFP, so the replication tests whether the arithmetic transfers across data families and productivity concepts, not whether the TFP-specific regime timing reappears.
+
+\begin{table}[H]
+\centering
+\caption{Independent-data replication}
+\label{tab:replication}
+\small
+\input{tables/independent_replication.tex}
+\begin{minipage}{0.94\textwidth}\footnotesize
+\emph{Notes:} Same estimator and reporting as Table~\ref{tab:primary}. $^{\dagger}$The two GDP-per-hour windows overlap by eleven years and are descriptive. OECD constant-PPP GDP per person employed covers only 14 countries at the 1979 endpoints; hour-based OECD measures begin in 1995. The OECD, EA20, and EU27\_2020 aggregates are excluded.
+\end{minipage}
+\end{table}
+
+Three results carry over. First, every replication window has a negative denominator coefficient, as the benchmark's algebra requires when the common absolute increment is positive; this sign alone is not independent evidence for an additive growth law. Second, the component accounts for 95 percent of OECD GDP-per-worker convergence over 1999--2019, with a bootstrap probability of 0.99 that the share exceeds one-half, and it exceeds measured convergence over 1979--1999 among the 14 early-coverage countries, where residual beta is positive. Selection into an ex-post rich club \citep{delong1988} and denominator arithmetic can therefore compound within this benchmark. Third, the near-global Maddison panel exhibits a large offsetting decomposition. Conventional beta is near zero or positive in the first two windows and only $-0.0022$ in 1998--2018, while the denominator component ranges from $-0.021$ to $-0.029$ and residual beta is positive with bootstrap probability 1.000 in all three windows. This is a statement relative to the common-increment benchmark; common proportional growth can also produce a positive residual beta. What does not carry over is the PWT 10.0 1979--1999 sign reversal: GDP-per-capita and labor-productivity increments are positive in every replication window, so the replication confirms the arithmetic and its magnitude rather than the TFP-specific regime dates or a causal mechanism.
+
+GDP-based productivity can be unusually sensitive to multinational activity in Ireland and Luxembourg \citep{oecd2026compendium}. Excluding both countries leaves the OECD conclusion intact: the denominator share is 0.92 rather than 0.95 for GDP per worker in 1999--2019, 1.10 rather than 1.16 for GDP per hour in 1995--2015, and 0.75 rather than 0.84 for GDP per hour in 2004--2024. The baseline keeps both countries; the full set of exclusion results is in the replication materials.
+
+A separate replication isolates the growth-measurement architecture. Table~\ref{tab:klems_replication} keeps the paper's PWT 10.0 \texttt{ctfp} level anchors but replaces the growth path with the EU KLEMS \& INTANProd value-added TFP index \citep{euklems2023,bontadini2023}, an independently constructed national-accounts growth-accounting series, in a matched 12-country sample over 1999--2019. The KLEMS decomposition agrees with matched-sample PWT in the signs of conventional beta and the common-increment benchmark, and the KLEMS denominator shares of 0.43 for the total economy and 0.34 for the market economy lie inside the wide matched-PWT country-bootstrap 95-percent interval $[0.04,0.44]$. The benchmark-sign agreement mostly reflects positive mean increments and should not be counted as a separate empirical validation. In a focused 1,999-draw country bootstrap, the KLEMS residual-beta interval is $[-0.0120,0.0193]$ for the total economy and $[-0.0316,-0.0055]$ for the market economy; the former does not separate from zero. Because the anchor is still PWT 10.0, this tests the growth architecture rather than independent levels; the Maddison and OECD panels above provide the independent-levels comparison.
+
+\input{tables/klems_replication.tex}
+
+Several limitations define the claim. The common increment is a benchmark, not an estimate of a global technology frontier. Measurement error can enter initial levels and increments jointly, and Section~\ref{sec:vintage} shows that a same-signed revision to measured growth that is uncorrelated with initial level is attributed largely to the residual by construction. Fixed samples trade composition stability for external validity, and the PWT release comparison shows that a substantive residual sign can depend on revisions even when the denominator-sign regime survives. Spatial dependence, common shocks, and country-specific trends are not modeled. A demanding extension would need a structural model or independent variation to attribute residual convergence to diffusion rather than to other sources.
+
+\FloatBarrier
+\section{Conclusion}
+
+A negative beta coefficient is not by itself evidence of catch-up through diffusion. The decomposition applied here separates it exactly into a common-increment benchmark and a residual, but neither is a causal attribution. Across PWT and BCL TFP, independent Maddison and OECD level data, and a matched EU KLEMS growth-accounting comparison, the benchmark component ranges from more than all measured convergence to opposing convergence, and its sign follows the sign of the sample-mean increment.
+
+The international result is a statement about robustness with two parts. Measured convergence itself is robust in sign: on identical countries and windows, conventional beta has a negative point estimate in every window of PWT 10.0, 10.01, and 11.0. In the fixed 60-country core, however, the country-bootstrap interval for conventional beta itself includes zero in six of the nine window--release cells (all of 1979--1999 and 1999--2019; Figure~\ref{fig:source-vintage}, top panels; the three 1959--1979 intervals, which exclude zero, are in the replication materials), so the post-1979 fixed-core slopes are imprecise in every release. Its arithmetic content is not robust: the benchmark/residual split moves across releases, and in the fixed 60-country core the post-1999 production residual crosses zero \emph{relative to the common-increment benchmark} while its interval includes zero in every release. The attribution shows that this movement has identifiable sources rather than being diffuse noise: a documented change to investment-price deflators in PWT 10.01 that lowered measured TFP growth in nearly every country, almost independently of initial level, cutting the common increment by two-thirds while leaving conventional beta almost unchanged, and in PWT 11.0 the switch to official Chinese national accounts together with a revised Venezuelan level. The first of these is also a caution about the diagnostic itself, which attributes such revisions largely to the residual.
+
+Two further checks bound the benchmark's usefulness. Out of sample, the common absolute increment predicts held-out countries better than common proportional growth in BCL 1960--1980, in PWT 1959--1979 and in the post-1999 PWT samples, no better in the 1979--1999 windows, and worse in BCL 2000--2020 and in the near-global GDP-per-hour sample, so it is a description in some samples and a reference in others. Applied to the PWT team's 1990--2019 illustration, it leaves their input accounting intact and adds the scale: the measured slope of $-0.21$ per doubling is about one sixth of the arithmetic benchmark, and relative to that benchmark the near-global sample diverges. Three extensions would sharpen the diagnostic without changing its descriptive status: industry-level decompositions around technology transitions in which the contribution of a new technology is plausibly a common absolute increment; firm-level panels in which the benchmark can be computed in physical or fixed-quality units; and continued matched-release tracking as PWT and other databases are revised. Survival of the broad sign pattern across revisions would still not identify the underlying growth law.
+
+The practical recommendation is to report conventional beta, the beta generated by a clearly specified common absolute increment, and residual beta, together with the data release and country set. Doing so does not choose additive growth in advance. It shows what conventional beta would contain under one transparent level-growth counterfactual, and it makes visible when a change in that content comes from a change in the data rather than in the economies being compared.
+
+\appendix
+\setcounter{table}{0}
+\renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\theHtable}{A\arabic{table}}
+\section{Additional robustness tables}
+\label{app:robustness}
+
+Tables~\ref{tab:horizon}--\ref{tab:conditional} report the horizon, common-increment-estimator and conditional checks discussed in Section~\ref{sec:robustness}.
+
+\begin{table}[H]
+\centering
+\caption{Median denominator share by window horizon}
+\label{tab:horizon}
+\small
+\input{tables/horizon_robustness.tex}
+\begin{minipage}{0.9\textwidth}\footnotesize
+\emph{Notes:} Medians are calculated across descriptive rolling windows with negative conventional beta. Windows overlap and are not used as independent observations for inference.
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Denominator beta under robust common-increment estimators}
+\label{tab:increment}
+\small
+\input{tables/increment_robustness.tex}
+\begin{minipage}{0.94\textwidth}\footnotesize
+\emph{Notes:} Entries are $\hat\beta^D$. The trimmed estimator drops the lowest and highest 10 percent of annual absolute country increments before computing the common benchmark.
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Conditional PWT convergence decomposition}
+\label{tab:conditional}
+\small
+\input{tables/conditional_robustness.tex}
+\begin{minipage}{0.94\textwidth}\footnotesize
+\emph{Notes:} Every regression includes start-year log human capital and log capital--output ratio. HC1 standard errors are in the replication materials. The beta identity holds using the common estimation sample.
+\end{minipage}
+\end{table}
+
+\section*{Statements and Declarations}
+
+\paragraph{Funding.} No funds, grants, or other support was received.
+
+\paragraph{Competing interests.} The author has no competing interests to declare that are relevant to the content of this article.
+
+\paragraph{Data and code availability.} All data analysed in this study are third-party data that can be downloaded from the providers: Penn World Table 10.0, 10.01, and 11.0 \citep{pwt100,pwt1001,pwt110}; the Long-Term Productivity Database, versions 2.6 and 2.7 \citep{bergeaud2016,bcl27}; the Maddison Project Database 2020 \citep{bolt2020}; the OECD Productivity Database \citep{oecdpdb}; the EU KLEMS \& INTANProd 2023 release \citep{euklems2023}; and the chart data of \citet{marapin2023}. The replication files are in this repository, in the folder \texttt{supplement/}. They contain the analysis code and tests, the download address and SHA-256 checksum of each provider file, instructions for obtaining those files, the aggregate results, the chart data of \citet{marapin2023}, and, for the fixed 60-country PWT sample, the per-country diagnostics behind Tables~\ref{tab:matched} and \ref{tab:attribution} (start-year log levels, anchor and growth revisions, mean increments, exact per-country contributions, and leave-one-country-out release differences). It does not contain the providers' raw files. The Penn World Table releases, the Maddison Project Database, and the chart of \citet{marapin2023} are published under Creative Commons Attribution licences. The Long-Term Productivity Database is offered for non-commercial use with citation, and the author has not confirmed that its files or the EU KLEMS \& INTANProd files may be redistributed; those inputs must therefore be obtained from the providers.
+
+\paragraph{Use of AI tools.} See Section~\ref{sec:ai}.
+
+\bibliographystyle{apalike}
+\bibliography{references}
+\end{document}

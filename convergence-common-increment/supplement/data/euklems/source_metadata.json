@@ -1,0 +1,10 @@
+{
+  "source": "EU KLEMS & INTANProd 2023 release, Luiss Lab of European Economics",
+  "file": "growth_accounts.csv",
+  "url": "https://www.dropbox.com/scl/fi/vw1drt9u8i5vcqtrhqbxx/growth-accounts.csv?rlkey=1tfoq18uo9vtkadhx24p3tx59&dl=1",
+  "landing_page": "https://euklems-intanprod-llee.luiss.it/download/",
+  "retrieved": "2026-08-08",
+  "sha256": "9d16792f82f0c30bc564c4bb341b0c535dc3dbb851518fbdae4f9a58a014fa1c",
+  "size_bytes": 204918897,
+  "notes": "Long format: nace_r2_code, geo_code, year, var, value. TFP variable used: VATFP_I (value-added based TFP index, 2015=100), aggregates TOT and MARKT. Years 1995-2021. Redistribution: cite Bontadini et al. (2023) EU KLEMS & INTANProd release notes."
+}

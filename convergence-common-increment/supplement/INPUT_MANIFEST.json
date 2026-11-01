@@ -1,0 +1,71 @@
+{
+  "date": "2026-10-17",
+  "raw_inputs": [
+    {
+      "name": "PWT 10.0",
+      "bundle_alias": "data/pwt100.xlsx",
+      "url": "https://www.rug.nl/ggdc/docs/pwt100.xlsx",
+      "sha256": "1a13ca27ada7bcab29c15430b3fe7f4d6c3cf0d2ee3eef3aed31d0fc0a2085d3",
+      "bytes": 6561820,
+      "included": false
+    },
+    {
+      "name": "PWT 10.01",
+      "bundle_alias": "data/pwt1001.xlsx",
+      "url": "https://dataverse.nl/api/access/datafile/354095",
+      "sha256": "bf2b66c5fd8b465870eeab8bbfa3a57e73253a3236a933286259efbbb5fb67a2",
+      "bytes": 6551843,
+      "included": false
+    },
+    {
+      "name": "PWT 11.0",
+      "bundle_alias": "data/pwt110.xlsx",
+      "url": "https://dataverse.nl/api/access/datafile/554105",
+      "sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3",
+      "bytes": 5839841,
+      "included": false
+    },
+    {
+      "name": "BCL 2.6",
+      "bundle_alias": "data/bcl_database.xlsx",
+      "url": "https://www.longtermproductivity.com/download/BCLDatabase_online_v2.6.xlsx",
+      "sha256": "e35e1b91ab4f799b6a10b45050af820237d6f859ea712dc879f276e434024a98",
+      "bytes": 559537,
+      "included": false
+    },
+    {
+      "name": "BCL 2.7",
+      "bundle_alias": "data/bcl_database_v2_7.xlsx",
+      "url": "https://www.longtermproductivity.com/download/BCLDatabase_online_v2.7.xlsx",
+      "sha256": "0942674fec8ee88929c1bd16f8ddd25ccc4828eaf5c37c9a38a1b3bf497bd28c",
+      "bytes": 277375,
+      "included": false
+    },
+    {
+      "name": "Maddison 2020",
+      "bundle_alias": "data/maddison.xlsx",
+      "url": "https://www.rug.nl/ggdc/historicaldevelopment/maddison/data/mpd2020.xlsx",
+      "sha256": "d20853c2e0930d6855fb6d8138da11f24fcf313d234e2db9773ea1f551adfec3",
+      "bytes": 1764793,
+      "included": false
+    },
+    {
+      "name": "OECD PDB",
+      "bundle_alias": "data/productivity/oecd_pdb_levels.csv",
+      "url": "https://sdmx.oecd.org/archive/rest/data/OECD.SDD.TPS,DSD_PDB@DF_PDB_LV,1.0/all?startPeriod=1970&format=csvfilewithlabels",
+      "sha256": "b2aa6a6bd3117febef4b6275742424d32afb38640fe13e61eb1c05ef5af33aea",
+      "bytes": 10087881,
+      "included": false,
+      "order_insensitive_sha256": "454640ab230bcf2c483df045f6d2a12baf931f0b1e805916009af8d1a0cf2be0"
+    },
+    {
+      "name": "EU KLEMS 2023",
+      "bundle_alias": "data/euklems/growth_accounts.csv",
+      "url": "https://www.dropbox.com/scl/fi/vw1drt9u8i5vcqtrhqbxx/growth-accounts.csv?rlkey=1tfoq18uo9vtkadhx24p3tx59&dl=1",
+      "sha256": "9d16792f82f0c30bc564c4bb341b0c535dc3dbb851518fbdae4f9a58a014fa1c",
+      "bytes": 204918897,
+      "included": false
+    }
+  ],
+  "note": "Official OECD archive may reorder otherwise identical rows; see access audit."
+}
