@@ -1,0 +1,8 @@
+The manuscript text, notes, certificates and data files in this folder (everything
+that is not program code) are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0).
+Copyright (c) 2026 the authors.
+Licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Program code (Python, C, shell, Lean and similar files) is licensed under the MIT
+License in LICENSE. Third-party data are not redistributed here; see README.md.

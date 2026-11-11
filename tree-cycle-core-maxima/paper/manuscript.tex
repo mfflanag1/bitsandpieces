@@ -1,0 +1,1874 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[round,authoryear]{natbib}
+\usepackage{enumitem,float}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Protecting individual core maxima in multi-sided assignment markets: cycles, trees and subsidies}}
+\setlist{nosep}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\core}{\mathcal C}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\pack}{\mathcal P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\urlprefix}{}
+\title{Protecting individual core maxima in multi-sided assignment markets: cycles, trees and subsidies}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A core allocation of an assignment market can leave a player with a small
+share of the largest payoff that the same player receives at another core
+allocation. We ask what fraction of every player's core maximum one core
+allocation can guarantee, and what it costs to restore a guarantee that the
+core cannot give. Sectors of equal size are joined by a graph, a team has one
+player from each sector, its worth is the sum of nonnegative pair values over
+the edges, and only complete teams produce. If the graph contains
+a cycle, there are markets with nonempty core, pair values in $\{0,1,2\}$ and
+a strictly positive core allocation in which the best guaranteed fraction is
+arbitrarily small; in the triangle market we construct, with $3q+1$
+players per sector, it equals $1/(2q+3)$. If the graph is a tree with $K$ sectors, the leximin core
+allocation gives every player at least $1/K$ of the core maximum, and $1/K$
+cannot be improved; that some core allocation does so follows from
+sector-optimal allocations of a known kind. On a path, one core allocation
+pays a player its marginal contribution and every player outside its
+sector at least its payoff at any prescribed core allocation of the market
+without that player.
+For three
+sectors, the outside subsidy needed to pay every player one third of the
+core maximum while covering all coalitions is less than one third of the
+grand coalition's worth in every market; one third is the supremum.
+\end{abstract}
+\noindent\textbf{Keywords:} assignment game; multi-sided market; core;
+leximin; cost of stability; marginal contribution.
+\par\noindent\textbf{JEL classification:} C71; C78.
+
+\section{Introduction}
+A core allocation of a cooperative game leaves no coalition able to earn more
+on its own. It need not treat an individual player well in comparison with
+what the same player obtains at other core allocations. In assignment markets
+the gap can be large: the core is a polytope, and at some of its points a
+player receives nothing although another core allocation pays that player a
+substantial amount.
+
+We study this gap in multi-sided assignment markets. For a market $M$ with
+nonempty core $\core(M)$, the \emph{core maximum} of player $i$ is
+$H_i=\max\{p_i:p\in\core(M)\}$, and a payoff vector $p$ is
+\emph{$\theta$-protected} if $p_i\ge\theta H_i$ for every player $i$. The
+numbers $H_i$ are attained one player at a time. They are not outside options,
+and in general no allocation attains all of them. We ask three questions. How
+large a level $\theta$ can a core allocation guarantee, uniformly over all
+markets with a given sector structure? Does the leximin core allocation, which
+is defined without reference to the maxima, attain that level? And when the
+core guarantees no positive level, how much money must be added from outside
+to pay every player a fixed fraction of $H_i$ while every coalition is still
+covered?
+
+\paragraph{Model.}
+The model, stated in Section~\ref{sec:model}, is the pair-additive case of
+the $m$-sided assignment game of \citet[equation~(3.1)]{Quint1991}: only
+complete teams produce, and team worth is a sum of nonnegative pair values
+over the edges of a connected sector graph $G$. On a path it is the locally
+additive game of \citet{Stuart1997} with nonnegative values and equal sector
+sizes, and for $K=2$ the assignment game of \citet{ShapleyShubik1971}.
+
+\paragraph{Results.}
+\emph{Cycles.} If $G$ contains a cycle, no positive level can be guaranteed
+(Theorem~\ref{thm:class}(a)). For every $q\ge1$ we construct a market on $G$
+with $3q+1$ players per sector and pair values in $\{0,1,2\}$ that has a core
+allocation with all coordinates positive, and in which no core allocation is
+$\theta$-protected for $\theta>1/(2q+2)$. On the triangle the entire core of
+this market is a simplex, which we describe explicitly, and the best level is
+exactly $1/(2q+3)$ (Theorem~\ref{thm:class}(b)). The number of sectors, the
+size of a team and the range of the pair values stay fixed while the number of
+players grows, and the core is nonempty throughout. The obstruction is
+therefore not an empty core, and not a player who can never be paid.
+
+\emph{Trees.} If $G$ is a tree, every market has a $1/K$-protected core
+allocation, the leximin core allocation is one, and $1/K$ is best possible
+(Theorem~\ref{thm:class}(c)). The proof describes the core in coordinates
+attached to the edges of the rooted tree (Lemma~\ref{lem:cut}) and combines
+two core allocations by a clipping operation (Lemma~\ref{lem:clip}). Clipping
+gives, for each sector, a core allocation at which all players of that sector
+receive their core maxima together (Proposition~\ref{prop:sector}), and the
+average of $K$ such allocations is $1/K$-protected. Sector-optimal core
+allocations are classical for $K=2$ and known in neighbouring multi-sided
+models, so this part is a short corollary of a familiar kind. What we add is
+that leximin attains the level $1/K$ (Proposition~\ref{prop:leximin}). The
+market showing that $1/K$ is best possible has one player per sector.
+
+\emph{Paths.} When $G$ is a path we prove an entry result
+(Theorem~\ref{thm:entry}): for every core allocation $z$ of the market
+without player $i$ there is a core allocation of the full market that pays
+$i$ the marginal contribution $v(N)-v(N\setminus\{i\})$ and pays every player
+outside $i$'s sector at least as much as $z$. It implies that every core
+maximum equals the player's marginal contribution
+(Corollary~\ref{cor:marginal}). This equality is largely known. For two
+sectors a stronger form of the theorem is due to \citet{Mo1988}, and the
+middle sector of a three-sector path follows from Mo's result by a splitting
+argument. For end sectors the equality follows from a trading-network result
+of \citet{HatfieldKojimaKominers2026} once a path market is written as a
+trading network with finite penalties (Section~\ref{sec:paths}); the joining step of our proof then extends it to
+interior sectors. What the theorem adds is the protection clause: $y_j\ge
+z_j$ for every player $j$ outside $i$'s sector, for an arbitrary prescribed
+$z$, at end sectors of paths with at least three sectors and at interior
+sectors of paths with at least four.
+
+\emph{Subsidies.} For three sectors let $s(M)$ be the least amount by which
+total payments must exceed $T$ if every team is to receive at least its worth
+and every player at least $H_i/3$, where the $H_i$ are the maxima over the
+original core. Then $s(M)<T/3$ in every market, and the supremum of $s(M)/T$
+is $1/3$ (Theorem~\ref{thm:subsidy}). The subsidy is zero when the three
+sectors form a path. An integral partial matching that leaves $k$ players
+unmatched per sector yields a lower bound on $s(M)$ of at most
+$2(k-1)T/[3(2k-1)]$, with equality in an explicit family
+(Theorem~\ref{thm:integral}). We have no corresponding sharp result for more
+than three sectors or for floors $\alpha H_i$ with $\alpha\ne1/3$.
+
+\paragraph{Related literature.}
+\emph{Multi-sided assignment games.} \citet{Quint1991} and
+\citet{Lucas1995} study the core of games in which only complete teams
+produce; such cores may be empty, and Lucas records a criterion for
+$2\times2\times2$ arrays. \citet{Stuart1997} proves that the core is nonempty
+when team values are sums over consecutive sectors of a chain.
+\citet{Sherstyuk1999} shows that stable matchings exist when the
+characteristic function is supermodular and gives an algorithm for extreme
+core payoffs; \citet{Martinez2020} study the extreme core points of
+assortative multisided assignment games in that line. Under supermodularity
+and a local monotonicity condition, \citet[Theorem~3.2]{Martinez2026} compute
+all core maxima and show that the maxima of one side are attained at a common
+core allocation; averaging one such allocation per side gives a
+$1/K$-protected core allocation (our deduction). The cyclic markets of
+Section~\ref{sec:cycles} with $2q+2>K$ have no $1/K$-protected core
+allocation and so lie outside that class, whichever orderings of the players
+within sectors are used.
+
+The closest model is that of \citet{AtayNunez2019}. There the sectors are
+also joined by a graph and worth is additive over its edges, but every
+connected set of players from distinct sectors is a productive coalition.
+For a cycle-free graph they show that the core is the composition of the
+cores of the bilateral games on the edges (their Theorem~1), that a graph
+with at least three players per sector is strongly balanced exactly when it
+is cycle-free (Corollary~1), and that for each sector there is a core
+allocation at which all its players receive their core maxima, which equal
+their marginal contributions (Proposition~2). When $G$ is a tree and the
+sectors have equal size, their game has the same grand worth as ours and more
+coalition constraints, so its core is contained in ours; our maxima $H_i$
+can be larger, and Example~\ref{ex:partial} shows that the best protection
+level differs. Neither tree result implies the other. \citet{AtayBahelSolymosi2023}
+study markets with buyers, sellers and middlemen in which a middleman may
+serve several pairs: buyer-optimal and seller-optimal core allocations
+exist and pay marginal contributions, while a middleman-optimal core
+allocation need not exist. In our strict model on a three-sector path every
+sector, the middle one included, has a sector-optimal core allocation
+(Proposition~\ref{prop:sector}). \citet{TejadaRafels2010} select core
+allocations of balanced multi-sided assignment games by a bargaining
+criterion that extends the symmetrically pairwise-bargained allocations of
+the two-sided case; the criterion rests on the threat that each agent
+derives from an alternative matching.
+
+\emph{Protection relative to core maxima.} In the two-sided assignment game
+the midpoint of the buyers-optimal and sellers-optimal core allocations is
+the fair-division point of \citet{Thompson1981} and coincides with the
+$\tau$-value \citep{NunezRafels2003}; see \citet[footnote~10]{AtayNunez2019}.
+\citet{NunezRafels2008} obtain it as the Nash and Kalai--Smorodinsky solution
+of an associated bargaining problem, and \citet{Trudeau2018} relates it to
+the concede-and-divide rule for bankruptcy problems. In a working
+paper, \citet[Definition~6 and Example~7]{NunezRafels2004} define the
+half-optimal core, the set of core
+allocations that pay every agent at least half of the agent's core maximum,
+note that it contains the $\tau$-value, and give a $2\times2$ market in
+which no level above one half is attainable. Thus the benchmark $H_i$, the
+notion of $\theta$-protection and the best level $1/2$ for $K=2$ are not
+new. Compromise values, studied in general form by
+\citet{GillesvandenBrink2026}, also combine upper and lower bounds on payoffs;
+the $\tau$-value uses marginal contributions as upper bounds. Our benchmark
+is the core maximum, and on paths the two coincide
+(Corollary~\ref{cor:marginal}).
+
+\emph{Leximin core allocations.} The leximin allocation of the core appears
+as the leximin stable allocation of \citet{ArinInarra2001}.
+\citet{Vazirani2025} proves that every game with
+nonempty core has a unique leximin core imputation and gives a
+combinatorial algorithm for the two-sided assignment game.
+\citet[p.~1621]{Gangam2026} note that in a max-flow game on a path of $n$
+unit-capacity edges the equal split pays each edge $1/n$; there every core
+maximum is one, so the best level is $1/n$ (our reading), but the productive
+coalition grows with $n$, whereas our cyclic markets have teams of fixed
+size $K$.
+
+\emph{Subsidies.} The cost of stability of \citet{Bachrach2018} is the least
+outside payment that makes the core of a game nonempty. \citet[Section~2]{Meir2011}
+and \citet[Section~5]{Bachrach2018}, following \citet{BejanGomez2009},
+also define the cost of extending a given efficient payoff vector to a stable
+one. Our games are balanced, so their cost of stability is zero; the subsidy
+$s(M)$ is needed only because of the floors $H_i/3$, and it equals the least
+cost of stability of an efficient payoff vector above the floors
+(Section~\ref{sec:cos}). For games on an interaction graph of the players,
+in which only connected coalitions may form, \citet{Meir2013} bound the
+relative cost of stability by the treewidth of the graph plus one, and
+\citet{Bousquet2015} relate it to a further graph parameter, the thicket
+number. There the graph restricts coalitions of players and a tree makes
+the core nonempty; here the graph joins sectors, all games considered have
+a nonempty core, and acyclicity decides whether individual floors can be
+met without outside money. \citet{NunezLugilde2024} impose on a balanced game
+the claims given by a previously used stable allocation when the revenue of
+the grand coalition is divided anew; no outside money is involved.
+
+\emph{Entry.} \citet[Theorem~1, Lemma~2 and T-Lemma~5]{Mo1988} shows for the
+two-sided assignment game that an entrant's maximum core payoff is the
+entrant's marginal contribution and that it is attained at a core allocation
+which leaves all incumbents at the old allocation that is optimal for the
+opposite side. \citet[Online Appendix~C, Proposition~C.2]{HatfieldKojimaKominers2026}
+show that in trading networks with fully substitutable valuations the
+seller-optimal stable mechanism provides marginal rewards to unit-supply
+sellers; their footnote~4 notes that, by symmetry, the buyer-optimal
+mechanism is strategy-proof for unit-demand buyers and induces their efficient
+investment. Section~\ref{sec:paths} explains how this applies to the end
+sectors of a path and what it does not give. Our proof does not use their result.
+
+\paragraph{Organisation.}
+Section~\ref{sec:model} states the model and the classification,
+Sections~\ref{sec:cycles}--\ref{sec:paths} treat cycles, trees and paths,
+Section~\ref{sec:subsidy} the subsidy, Section~\ref{sec:discussion} open
+questions, and Section~\ref{sec:methods} the verification programs and the
+use of AI tools. The proof of the entry result is in Appendix~\ref{sec:appendix}, and the
+trading-network step of Section~\ref{sec:paths} in Appendix~\ref{sec:network}.
+
+\section{Model and classification}\label{sec:model}
+\subsection{Markets, core and core maxima}
+Let $G=(V,E)$ be a connected simple graph with $K=|V|\ge2$ vertices, called
+\emph{sectors}. Fix an integer $m\ge1$ and a set $J$ of $m$ labels. Sector
+$v$ consists of the players $(v,j)$, $j\in J$, and $N=V\times J$ is the set
+of players. Every edge $uv\in E$ carries a matrix
+$A_{uv}=(A_{uv}(i,j))_{i,j\in J}$ of nonnegative reals, where $i$ is a label
+in sector $u$ and $j$ a label in sector $v$. Zero matrices are allowed. A
+\emph{team} $t=(t_v)_{v\in V}\in J^V$ is identified with the set of players
+$\{(v,t_v):v\in V\}$, and its worth is
+\[
+ w(t)=\sum_{uv\in E}A_{uv}(t_u,t_v).
+\]
+A \emph{matching} is a set $P$ of pairwise disjoint teams, with worth
+$w(P)=\sum_{t\in P}w(t)$; it is \emph{perfect} if it has $m$ teams. Only
+teams produce: the worth of a coalition $S\subseteq N$ is
+\[
+ v(S)=\max\{w(P):P\text{ a matching with }t\subseteq S\text{ for all }t\in P\},
+\]
+where the empty matching has worth zero. In particular $v(S)=0$ if $S$
+contains no team, so pairs of players have worth zero even when their pair
+value is positive. We write $T=v(N)$. Since sectors have equal size and pair
+values are nonnegative, every matching extends to a perfect matching of at
+least the same worth, so some perfect matching has worth $T$.
+
+A \emph{market} $M$ consists of $G$, $J$ and the matrices $A_e$, $e\in E$. Its
+core is
+\[
+ \core(M)=\{p\in\R^N:p(N)=T,\ p(S)\ge v(S)\text{ for all }S\subseteq N\},
+ \qquad p(S)=\sum_{i\in S}p_i .
+\]
+We call $M$ \emph{admissible} if $T>0$ and $\core(M)\ne\emptyset$, and write
+$\MM(G)$ for the set of admissible markets with sector graph $G$, of all
+sizes $m\ge1$. An edge with the zero matrix has the same effect as a missing
+edge. The graph $G$ therefore lists the pairs of sectors that are allowed to
+interact, and the classification below is in terms of this allowed graph.
+
+\begin{lemma}\label{lem:core}
+For every market,
+\begin{equation}\label{eq:core}
+ \core(M)=\{p\in\R^N_+:\ p(N)=T,\ p(t)\ge w(t)\text{ for every team }t\}.
+\end{equation}
+If $P^*$ is a perfect matching of worth $T$, then $p(t)=w(t)$ for every
+$t\in P^*$ and every $p\in\core(M)$.
+\end{lemma}
+\begin{proof}
+Singletons have worth zero and $v(t)\ge w(t)$, so core allocations satisfy
+the conditions in~\eqref{eq:core}. Conversely, let $p$ satisfy them and let
+$S\subseteq N$. Summing $p(t)\ge w(t)$ over a matching of worth $v(S)$ inside
+$S$ and using $p_i\ge0$ for the remaining players of $S$ gives
+$p(S)\ge v(S)$. Finally,
+$T=p(N)=\sum_{t\in P^*}p(t)\ge\sum_{t\in P^*}w(t)=T$, so each inequality
+$p(t)\ge w(t)$, $t\in P^*$, holds with equality.
+\end{proof}
+
+Let $M$ be admissible. The core is a nonempty compact convex set, and the
+\emph{core maximum} of player $i$ is $H_i=\max\{p_i:p\in\core(M)\}\ge0$.
+Since $T>0$, the set $N_+=\{i:H_i>0\}$ is nonempty. A vector $p\in\R^N$ is
+\emph{$\theta$-protected} if $p_i\ge\theta H_i$ for all $i\in N$. The best
+level attainable in the core is
+\[
+ \rho(M)=\max\{\theta:\text{some }p\in\core(M)\text{ is $\theta$-protected}\}
+        =\max_{p\in\core(M)}\min_{i\in N_+}\frac{p_i}{H_i}.
+\]
+Averaging one maximiser for each player of $N_+$ shows that
+$\rho(M)\ge1/|N_+|\ge1/(Km)$ in every admissible market, so $\rho(M)$ can be
+small only in large markets.
+
+The \emph{leximin} allocation $x=x(M)$ is the point of $\core(M)$ whose
+vector of coordinates, arranged in nondecreasing order, is lexicographically
+largest. All $Km$ coordinates take part, including those that are zero
+throughout the core. It exists by successive maximisation over compact sets
+and is unique because the average of two distinct maximisers would be
+strictly better; see \citet[Lemma~3]{Vazirani2025}. For a graph $G$ we define the two worst-case levels
+\[
+ c(G)=\inf_{M\in\MM(G)}\ \min_{i\in N_+}\frac{x_i(M)}{H_i},
+ \qquad
+ R(G)=\inf_{M\in\MM(G)}\rho(M),
+\]
+so that $c(G)\le R(G)$. The infima are over markets of all sizes on the fixed
+graph $G$.
+
+The following elementary bound is used for cycles and for subsidies.
+
+\begin{lemma}\label{lem:partial}
+Let $M$ be admissible, let $P$ be a matching, let $U$ be the set of players
+in no team of $P$, and let $\eta=T-w(P)$ be the shortfall of $P$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $p(U)\le\eta$ for every $p\in\core(M)$.
+\item If $0\le h_i\le H_i$ for $i\in U$ and $\sum_{i\in U}h_i>0$, then
+ $\rho(M)\le\eta/\sum_{i\in U}h_i$.
+\item If $U\ne\emptyset$ and some $p\in\core(M)$ has $p_i\ge\eta/|U|$ for all
+ $i\in N$, then the leximin allocation satisfies $x_i=\eta/|U|$ for every
+ $i\in U$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) By Lemma~\ref{lem:core},
+$p(N\setminus U)=\sum_{t\in P}p(t)\ge w(P)=T-\eta$. (ii) If $p\in\core(M)$ is
+$\theta$-protected, then
+$\theta\sum_{i\in U}h_i\le\theta\sum_{i\in U}H_i\le p(U)\le\eta$. (iii) By
+(i), the smallest coordinate of any core allocation is at most $\eta/|U|$,
+and $p$ attains this value. Hence the smallest coordinate of $x$ is
+$\eta/|U|$, all coordinates of $x$ are at least $\eta/|U|$, and (i) gives
+$\eta\ge x(U)\ge|U|\cdot\eta/|U|$. Thus $x_i=\eta/|U|$ on $U$.
+\end{proof}
+
+\subsection{The classification}
+\begin{theorem}\label{thm:class}
+Let $G$ be a connected graph on $K\ge2$ sectors.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $G$ contains a cycle, then $c(G)=R(G)=0$. More precisely, for every
+ integer $q\ge1$ there is a market $M_{G,q}\in\MM(G)$ with $3q+1$ players per
+ sector and all pair values in $\{0,1,2\}$ such that $\core(M_{G,q})$
+ contains an allocation with all coordinates positive,
+ $\rho(M_{G,q})\le1/(2q+2)$, and some player has core maximum $1$ and leximin
+ payoff $1/[K(q+1)]$.
+\item If $G$ is a triangle, the market $M_q=M_{G,q}$ satisfies
+ $\rho(M_q)=1/(2q+3)$.
+\item If $G$ is a tree, then $c(G)=R(G)=1/K$. In every market of $\MM(G)$ the
+ leximin allocation is $1/K$-protected, and there is a market in $\MM(G)$
+ with $\rho(M)=1/K$.
+\end{enumerate}
+\end{theorem}
+Parts (a) and (b) are proved in Section~\ref{sec:cycles} and part (c) in
+Section~\ref{sec:trees}. The zeros in (a) are infima over market sizes; by
+the remark above, no single market has $\rho(M)=0$. The theorem is about the allowed graph: the
+markets in (a) put zero matrices on every allowed edge outside one cycle.
+We do not treat markets in which every allowed edge must carry a positive
+matrix.
+
+\begin{example}[Complete teams and partial teams]\label{ex:partial}
+Let $G$ be the path $1$--$2$--$3$ with one player per sector and both edge
+values equal to one. In our model only the triple produces, $T=2$ and
+$\core=\{p\ge0:p_1+p_2+p_3=2\}$. All three core maxima equal $2$ and
+$\rho=1/3$. If the adjacent pairs could also produce their edge values, as
+in the model of \citet{AtayNunez2019}, the core would in addition require
+$p_1+p_2\ge1$ and $p_2+p_3\ge1$. The core maxima would be $(1,2,1)$, and
+$(1/2,1,1/2)$ would be $1/2$-protected; no higher level is possible there,
+because the maxima sum to four and the total is two. Admitting partial teams
+thus changes the benchmark as well as the feasible set, and a statement
+about one model does not transfer to the other.
+\end{example}
+
+\section{Cycles: vanishing protection with a nonempty core}\label{sec:cycles}
+\subsection{The triangle market}
+In this section the sectors of the triangle are $1,2,3$, and we write
+$A=A_{12}$, $B=A_{13}$, $C=A_{23}$. Fix an integer $q\ge1$ and the label set
+\[
+ J=\{L_0\}\cup\{O_s,L_s,R_s:1\le s\le q\},\qquad m=|J|=3q+1 .
+\]
+The players with label $t$ are denoted $a_t,b_t,c_t$ in sectors $1,2,3$, so
+that the team $(a_t,b_u,c_v)$ has worth $A(t,u)+B(t,v)+C(u,v)$. The market
+$M_q$ is given by Table~\ref{tab:entries}; all entries not listed are zero.
+There are $8q+1$ nonzero entries. We call the labels $L_s,R_s$ \emph{weak}
+and the labels $O_s$ \emph{strong}. The rows of $A$ and $B$ indexed by weak
+labels vanish, so a weak player of sector~1 adds nothing to the worth of any
+team.
+
+\begin{table}[H]
+\centering
+\caption{Nonzero pair values of the triangle market $M_q$}\label{tab:entries}
+\begin{tabular}{lll}\toprule
+Entries & Range & Value\\\midrule
+$C(L_s,L_s)$ & $0\le s\le q$ & $1$\\
+$C(R_s,R_s)$ & $1\le s\le q$ & $1$\\
+$A(O_s,O_s),\ B(O_s,O_s)$ & $1\le s\le q$ & $2$\\
+$A(O_s,R_s),\ B(O_s,L_s)$ & $1\le s\le q$ & $2$\\
+$C(R_s,L_s),\ C(L_{s-1},O_s)$ & $1\le s\le q$ & $1$\\\bottomrule
+\end{tabular}
+\end{table}
+
+The diagonal team $(a_t,b_t,c_t)$ has worth $1$ if $t$ is weak and $4$ if $t$
+is strong, so the diagonal matching has worth $(2q+1)+4q=6q+1$. Put
+$\tau=1/[3(q+1)]$ and define two payoff vectors $\phi$ and $\psi$, listed in
+the order $(a_t,b_t,c_t)$:
+\begin{equation}\label{eq:witnesses}
+\begin{array}{c|c|c}
+\text{label }t&\phi&\psi\\\hline
+L_s\ (0\le s\le q)&\bigl(\tau,\ 1-(3s+2)\tau,\ (3s+1)\tau\bigr)&(0,0,1)\\
+R_s\ (1\le s\le q)&\bigl(\tau,\ 1-2\tau,\ \tau\bigr)&(0,1,0)\\
+O_s\ (1\le s\le q)&\bigl(4-(3s-1)\tau,\ \tau,\ (3s-2)\tau\bigr)&(3,0,1).
+\end{array}
+\end{equation}
+
+\begin{lemma}\label{lem:triangle}
+The market $M_q$ has $T=6q+1$, the diagonal matching is optimal, and
+$\phi,\psi\in\core(M_q)$. Every coordinate of $\phi$ is at least $\tau$, and
+every team has worth at most $5$.
+\end{lemma}
+\begin{proof}
+All coordinates of $\psi$ are nonnegative. For $\phi$, the smallest
+coordinate in sector~2 at a label $L_s$ is attained at $s=q$ and equals
+$1-(3q+2)\tau=\tau$; the smallest coordinate in sector~3 at a label $O_s$ is
+attained at $s=1$ and equals $\tau$; and $1-2\tau\ge\tau$,
+$4-(3s-1)\tau\ge3+4\tau$. Hence $\phi\ge\tau$ coordinatewise. Both vectors
+give each diagonal team exactly its worth, so both have total $6q+1$.
+
+We check that both vectors cover every team $(a_t,b_u,c_v)$. Suppose first
+that $t$ is weak. Then the worth is $C(u,v)$, which is $0$ or $1$, and the
+pairs $(u,v)$ with $C(u,v)=1$ are those of Table~\ref{tab:weak-cover}. In
+each case the two players $b_u,c_v$ already receive at least $1-\tau$ under
+$\phi$ and at least $1$ under $\psi$; adding $\phi_{a_t}=\tau$ or
+$\psi_{a_t}=0$ covers the team. Teams of worth zero are covered by
+nonnegativity.
+
+\begin{table}[H]
+\centering
+\caption{Teams whose first player is weak: the pairs $(u,v)$ with
+$C(u,v)=1$}\label{tab:weak-cover}
+\begin{tabular}{lll}\toprule
+$(u,v)$ & $\phi_{b_u}+\phi_{c_v}$ & $\psi_{b_u}+\psi_{c_v}$\\\midrule
+$(L_s,L_s)$ & $1-\tau$ & $1$\\
+$(R_s,R_s)$ & $1-\tau$ & $1$\\
+$(R_s,L_s)$ & $1+(3s-1)\tau$ & $2$\\
+$(L_{s-1},O_s)$ & $1-\tau$ & $1$\\\bottomrule
+\end{tabular}
+\end{table}
+
+Now let $t=O_s$. The entry $A(O_s,u)$ is positive only for
+$u\in\{O_s,R_s\}$ and $B(O_s,v)$ only for $v\in\{O_s,L_s\}$. If at most one
+of the two entries is positive, the worth is at most $2+1=3$, which is
+covered by $\phi_{a_{O_s}}\ge3+4\tau$ and by $\psi_{a_{O_s}}=3$. If both are
+positive, the four cases of Table~\ref{tab:strong-cover} remain, and since
+$\tau\le1/6$ all of them are covered. The tables also show that no team has
+worth above $5$.
+
+\begin{table}[H]
+\centering
+\caption{Teams $(a_{O_s},b_u,c_v)$ with $A(O_s,u)>0$ and
+$B(O_s,v)>0$}\label{tab:strong-cover}
+\begin{tabular}{llll}\toprule
+$(u,v)$ & worth & payoff under $\phi$ & payoff under $\psi$\\\midrule
+$(O_s,O_s)$ & $4$ & $4$ & $4$\\
+$(O_s,L_s)$ & $4$ & $4+3\tau$ & $4$\\
+$(R_s,O_s)$ & $4$ & $5-3\tau$ & $5$\\
+$(R_s,L_s)$ & $5$ & $5$ & $5$\\\bottomrule
+\end{tabular}
+\end{table}
+
+A nonnegative vector that covers every team has total at least the worth of
+every matching. Hence $T\le6q+1$, the diagonal matching attains this value,
+and $\phi,\psi\in\core(M_q)$ by Lemma~\ref{lem:core}.
+\end{proof}
+
+\subsection{A matching that pins the leximin payoff}
+For $s=1,\dots,q$ consider the teams
+\[
+ N_s=(a_{O_s},b_{R_s},c_{L_s}),\qquad E_s=(a_{L_{s-1}},b_{L_{s-1}},c_{O_s}),
+\]
+of worth $5$ and $1$. They are pairwise disjoint: they use the labels
+$O_1,\dots,O_q,L_0,\dots,L_{q-1}$ in sector~1, the labels
+$R_1,\dots,R_q,L_0,\dots,L_{q-1}$ in sector~2, and the labels
+$L_1,\dots,L_q,O_1,\dots,O_q$ in sector~3. The matching
+$P_q=\{N_s,E_s:1\le s\le q\}$ has worth $6q=T-1$, and its set of unmatched
+players is
+\begin{equation}\label{eq:unmatched}
+ U_q=\{c_{L_0},a_{L_q},b_{L_q}\}\cup\{a_{R_s},b_{O_s},c_{R_s}:1\le s\le q\},
+ \qquad|U_q|=3q+3 .
+\end{equation}
+
+\begin{proposition}\label{prop:target}
+In $M_q$ the player $c_{L_0}$ has core maximum $H_{c_{L_0}}=1$ and leximin
+payoff $x_{c_{L_0}}=1/[3(q+1)]$.
+\end{proposition}
+\begin{proof}
+The shortfall of $P_q$ is $\eta=1$ and $\eta/|U_q|=\tau$. By
+Lemma~\ref{lem:triangle}, $\phi$ is a core allocation with all coordinates at
+least $\tau$, so Lemma~\ref{lem:partial}(iii) gives $x_i=\tau$ for every
+$i\in U_q$, in particular for $c_{L_0}$. The diagonal team at $L_0$ has worth
+one and is tight at every core allocation (Lemma~\ref{lem:core}), so
+$H_{c_{L_0}}\le1$, and $\psi$ pays $c_{L_0}$ exactly one.
+\end{proof}
+We do not need, and do not claim, that $\phi$ is the leximin allocation.
+
+\subsection{The entire core of the triangle market}
+Let $p\in\core(M_q)$. If $t,t'$ are weak labels, replacing $a_t$ by $a_{t'}$
+in the tight diagonal team at $t$ gives a team of the same worth $C(t,t)=1$,
+so $p_{a_{t'}}\ge p_{a_t}$; by symmetry all weak players of sector~1 receive a
+common payoff $\alpha\ge0$. Write
+\[
+ l_s=p_{c_{L_s}}\ (0\le s\le q),\qquad
+ r_s=p_{c_{R_s}},\quad d_s=p_{b_{O_s}},\quad o_s=p_{c_{O_s}}\ (1\le s\le q).
+\]
+Tightness of the diagonal teams gives
+\begin{equation}\label{eq:diagonal-triangle}
+ p_{b_{L_s}}=1-\alpha-l_s,\qquad p_{b_{R_s}}=1-\alpha-r_s,\qquad
+ p_{a_{O_s}}=4-d_s-o_s .
+\end{equation}
+Coverage of $E_s$ and of $N_s$ reads $o_s\ge l_{s-1}$ and
+$l_s\ge\alpha+r_s+d_s+o_s$. Put
+\[
+ e_s=o_s-l_{s-1},\qquad f_s=l_s-\alpha-r_s-d_s-o_s,\qquad
+ h=p_{b_{L_q}}=1-\alpha-l_q .
+\]
+Then $l_s-l_{s-1}=\alpha+d_s+r_s+e_s+f_s$, and summing over $s$ and using the
+definition of $h$ gives
+\begin{equation}\label{eq:simplex}
+ (q+1)\alpha+l_0+\sum_{s=1}^q(d_s+r_s+e_s+f_s)+h=1,
+ \qquad \alpha,l_0,d_s,r_s,e_s,f_s,h\ge0 .
+\end{equation}
+
+\begin{proposition}\label{prop:simplex}
+The map $p\mapsto(\alpha,l_0,(d_s,r_s,e_s,f_s)_{s\le q},h)$ is a bijection
+from $\core(M_q)$ onto the set of solutions of~\eqref{eq:simplex}. Its
+inverse is given by~\eqref{eq:diagonal-triangle} and the recursion
+\begin{equation}\label{eq:recursion}
+ o_s=l_{s-1}+e_s,\qquad l_s=l_{s-1}+\alpha+d_s+r_s+e_s+f_s .
+\end{equation}
+In particular $\core(M_q)$ is affinely isomorphic to a simplex of dimension
+$4q+2$.
+\end{proposition}
+\begin{proof}
+We have shown that every core allocation yields a solution
+of~\eqref{eq:simplex}, and the parameters determine $p$
+through~\eqref{eq:diagonal-triangle} and~\eqref{eq:recursion}. It remains to
+show that every solution of~\eqref{eq:simplex} yields a core allocation.
+
+\emph{Nonnegativity and efficiency.} By~\eqref{eq:recursion}, $l_s$ is
+nondecreasing in $s$ and $l_q=1-\alpha-h\le1-\alpha$, so
+$p_{b_{L_s}}=1-\alpha-l_s\ge h\ge0$. Also $r_s\le l_s-\alpha\le1-2\alpha$, so
+$p_{b_{R_s}}\ge\alpha\ge0$, and $d_s+o_s\le l_s-\alpha-r_s\le1$, so
+$p_{a_{O_s}}\ge3$. The remaining coordinates are $\alpha,l_s,r_s,d_s,o_s\ge0$.
+Each diagonal team receives its worth, so the total is $6q+1=T$.
+
+\emph{Teams with a weak first player.} Such a player receives $\alpha$. For
+the four types of pairs $(u,v)$ in Table~\ref{tab:weak-cover} the team
+receives
+\[
+ 1,\qquad1,\qquad1+l_s-r_s,\qquad1+o_s-l_{s-1}=1+e_s,
+\]
+respectively, each at least the worth $1$ because $l_s\ge r_s$.
+
+\emph{Teams with first player $a_{O_s}$.} If at most one of $A(O_s,u)$,
+$B(O_s,v)$ is positive, the worth is at most $3\le p_{a_{O_s}}$. Otherwise
+$(u,v)$ is one of the four pairs of Table~\ref{tab:strong-cover}, with worths
+$4,4,4,5$, and the team receives
+\[
+ 4,\qquad4+l_s-o_s,\qquad5-\alpha-r_s-d_s,\qquad5+f_s,
+\]
+respectively. These cover the worths because $l_s\ge o_s$,
+$\alpha+r_s+d_s\le l_s\le1$ and $f_s\ge0$. Teams of worth zero are covered by
+nonnegativity, and Lemma~\ref{lem:core} gives $p\in\core(M_q)$.
+
+After replacing $\alpha$ by $(q+1)\alpha$, the left side
+of~\eqref{eq:simplex} is a sum of $4q+3$ nonnegative coordinates equal to
+one, which is a simplex of dimension $4q+2$.
+\end{proof}
+
+\begin{proposition}\label{prop:rho-triangle}
+In $M_q$ the core maxima are
+\begin{equation}\label{eq:ideals}
+ H_{a_t}=\frac1{q+1}\ \text{for weak }t,\qquad H_{a_{O_s}}=4,
+ \qquad H_{b_t}=H_{c_t}=1\ \text{for every label }t,
+\end{equation}
+and $\rho(M_q)=1/(2q+3)$. A $1/(2q+3)$-protected core allocation with all
+coordinates positive exists.
+\end{proposition}
+\begin{proof}
+\emph{Upper bounds.} For weak $t$, \eqref{eq:simplex} gives
+$(q+1)\alpha\le1$. Tightness of the diagonal team gives
+$p_{a_{O_s}}\le4$. In sectors $2$ and $3$ every coordinate is at most one:
+$p_{b_{L_s}},p_{b_{R_s}}\le1$ by~\eqref{eq:diagonal-triangle}, and
+$d_s,r_s,o_s\le l_s\le l_q\le1$ by~\eqref{eq:recursion}.
+
+\emph{Attainment.} Each bound is attained at a vertex of the simplex. Setting
+$\alpha=1/(q+1)$ and all other parameters zero pays every weak player of
+sector~1 the amount $1/(q+1)$. Setting $h=1$ gives $l_s=o_s=d_s=r_s=0$, hence
+$p_{a_{O_s}}=4$ and $p_{b_{L_s}}=p_{b_{R_s}}=1$. Setting $d_s=1$ gives
+$p_{b_{O_s}}=1$, setting $r_s=1$ gives $p_{c_{R_s}}=1$, and setting $l_0=1$
+gives $l_s=o_s=1$ for all $s$. These are different allocations; no two of the
+maxima are claimed to be attained together.
+
+\emph{The best level.} By~\eqref{eq:unmatched}, $U_q$ consists of $q+1$ weak
+players of sector~1, each with core maximum $1/(q+1)$, and $2q+2$ players of
+sectors $2$ and $3$, each with core maximum one. Thus
+$\sum_{i\in U_q}H_i=2q+3$, and Lemma~\ref{lem:partial}(ii) with $\eta=1$
+gives $\rho(M_q)\le1/(2q+3)$. For the reverse inequality put
+$\theta=1/(2q+3)$ and choose
+\[
+ \alpha=\frac{\theta}{q+1},\qquad l_0=h=\theta,\qquad d_s=r_s=\theta,
+ \qquad e_s=f_s=0\quad(1\le s\le q).
+\]
+Then~\eqref{eq:simplex} holds. Every payoff in sectors $2$ and $3$ is at
+least $\theta$: $l_s\ge l_0=\theta$, $o_s=l_{s-1}\ge\theta$,
+$d_s=r_s=\theta$, $p_{b_{L_s}}\ge h=\theta$ and
+$p_{b_{R_s}}=1-\alpha-\theta\ge\theta$. Weak players of sector~1 receive
+$\alpha=\theta H_i$, and $p_{a_{O_s}}\ge3\ge4\theta$. Hence this allocation
+is $\theta$-protected and positive.
+\end{proof}
+
+\begin{example}[Twelve players]\label{ex:q1}
+For $q=1$ the labels are $L_0,O_1,L_1,R_1$ and $T=7$.
+Table~\ref{tab:small-protection} lists the core maxima and the
+$1/5$-protected allocation $p^*$ constructed in the proof. The payoffs sum to
+seven and the smallest ratio $p^*_i/H_i$ is $1/5$. The matching $P_1$ has
+worth six and leaves six players whose core maxima sum to five, so no core
+allocation does better. The leximin allocation pays $c_{L_0}$ the amount
+$1/6$, although its core maximum is one. A lottery over core allocations
+does not help in expectation, since its mean is a core allocation.
+
+\begin{table}[H]
+\centering
+\caption{Core maxima and a $1/5$-protected core allocation for $q=1$;
+entries in the order $(a_t,b_t,c_t)$}\label{tab:small-protection}
+\begin{tabular}{lll}\toprule
+Label $t$ & Core maxima & Allocation $p^*$\\\midrule
+$L_0$ & $(1/2,1,1)$ & $(1/10,7/10,1/5)$\\
+$O_1$ & $(4,1,1)$ & $(18/5,1/5,1/5)$\\
+$L_1$ & $(1/2,1,1)$ & $(1/10,1/5,7/10)$\\
+$R_1$ & $(1/2,1,1)$ & $(1/10,7/10,1/5)$\\\bottomrule
+\end{tabular}
+\end{table}
+\end{example}
+
+\subsection{Adding sectors}
+The triangle market is transferred to longer cycles and to arbitrary cyclic
+graphs by two operations on a market $M$ with $K$ sectors of size $m$ in
+which the \emph{diagonal} teams $(j,\dots,j)$, $j\in J$, form an optimal
+matching.
+
+\emph{Subdivision.} Let $uv\in E$ carry the matrix $B=A_{uv}$, with rows
+indexed by the labels of $u$, and let $D\in\R^J_+$ satisfy
+$D_j\ge\max_iB(i,j)$ for all $j$. Insert a new sector $d$ on the edge $uv$:
+the edge $uv$ is replaced by the edge $ud$, carrying $B$, and the edge $dv$,
+carrying the diagonal matrix with entries $D_j$.
+
+\emph{Zero sector.} Add a new sector $d$, joined to one or more old sectors
+by edges that carry zero matrices; put $D=0$.
+
+In both cases let $M'$ be the new market, and for a team $t$ of $M$ and a
+label $h$ let $(t,h)$ be the team of $M'$ that extends $t$ by the player
+$(d,h)$. Its worth is
+\begin{equation}\label{eq:newworth}
+ w'(t,h)=w(t)-B(t_u,t_v)+B(t_u,h)+D_h\one_{\{h=t_v\}}
+\end{equation}
+after a subdivision, and $w'(t,h)=w(t)$ after adding a zero sector.
+
+\begin{lemma}\label{lem:transfer}
+Let $M'$ be obtained from $M$ by a subdivision or by adding a zero sector.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $T'=T+\sum_jD_j$, the diagonal teams of $M'$ form an optimal matching,
+ and for every $z\in\core(M)$ the vector $(z,D)$, which pays $z_i$ to each
+ old player and $D_j$ to $(d,j)$, belongs to $\core(M')$.
+\item If $z\in\core(M)$ has all coordinates at least $\tau$, then the vector
+ that pays $z_i-\tau/(K+1)$ to each old player $i$ and $D_j+K\tau/(K+1)$ to
+ $(d,j)$ belongs to $\core(M')$, and all its coordinates are at least
+ $K\tau/(K+1)$.
+\item Let $P$ be a matching of $M$ with $r$ teams and shortfall $\eta$. After
+ a subdivision assume that every label $j$ with $D_j>0$ equals $t_v$ for
+ some $t\in P$, and let $P'=\{(t,t_v):t\in P\}$; after adding a zero sector
+ let $P'$ extend the teams of $P$ by $r$ distinct players of $d$. Then $P'$
+ is a matching of $M'$ with shortfall $\eta$, and its unmatched players are
+ those of $P$ together with $m-r$ players of sector $d$.
+\item Every old player $i$ has $H'_i\ge H_i$. If $i=(s,j)$, the diagonal team
+ at $j$ has worth $H_i$ in $M$, and $D_j=0$, then $H'_i=H_i$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $z\in\core(M)$. After a subdivision, \eqref{eq:newworth} gives
+$w'(t,h)=w(t)+D_h$ if $h=t_v$, and
+$w'(t,h)\le w(t)+B(t_u,h)\le w(t)+D_h$ otherwise, because $B\ge0$ and
+$D_h\ge B(t_u,h)$. In both cases $z(t)+D_h\ge w'(t,h)$. After adding a zero
+sector the same inequality holds with $D=0$. The vector $(z,D)$ is
+nonnegative and covers every team of $M'$, so every matching of $M'$ has
+worth at most its total $T+\sum_jD_j$. The diagonal matching of $M'$ has
+exactly this worth, since the diagonal team at $j$ gains $D_j$. Hence
+$T'=T+\sum_jD_j$, the diagonal matching is optimal, and
+$(z,D)\in\core(M')$ by Lemma~\ref{lem:core}.
+
+(b) Compared with $(z,D)$, each team loses $K\cdot\tau/(K+1)$ on its old
+players and gains $K\tau/(K+1)$ on its new player, so every team sum is
+unchanged; the total changes by $-Km\tau/(K+1)+mK\tau/(K+1)=0$. Old
+coordinates are at least $\tau-\tau/(K+1)=K\tau/(K+1)$ and new coordinates
+at least $K\tau/(K+1)$. Lemma~\ref{lem:core} applies.
+
+(c) Distinct teams of $P$ have distinct labels at $v$, so the teams of $P'$
+are disjoint. After a subdivision,
+$w'(P')=w(P)+\sum_{t\in P}D_{t_v}=w(P)+\sum_jD_j$ by the assumption on $P$,
+and with (a) the shortfall is $T'-w'(P')=T-w(P)=\eta$. After adding a zero
+sector worths are unchanged. In both cases exactly $r$ players of sector $d$
+are matched.
+
+(d) If $z\in\core(M)$ pays $H_i$ to $i$, then $(z,D)\in\core(M')$ pays $H_i$
+to $i$, so $H'_i\ge H_i$. Under the additional hypotheses the diagonal team
+of $M'$ at $j$ has worth $H_i+D_j=H_i$ and is tight at every core allocation
+of $M'$, by (a) and Lemma~\ref{lem:core}; since payoffs are nonnegative,
+$H'_i\le H_i$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:class}(a) and (b)]
+Part (b) is Proposition~\ref{prop:rho-triangle}. For (a), let $G$ contain a
+cycle and choose a simple cycle with sectors $v_1,\dots,v_\ell$ in cyclic
+order, $\ell\ge3$. Start from $M_q$ on the sectors
+$(v_1,v_2,v_3)=(1,2,3)$, in which the diagonal matching is optimal
+(Lemma~\ref{lem:triangle}), and track the matching $P_q$, the allocation
+$\phi$ and the player $c_{L_0}$.
+
+\emph{Longer cycles.} The matrix $B$ on the edge $v_1v_3$ has positive
+entries only in the columns $\mathcal H=\{O_s,L_s:1\le s\le q\}$, where the
+column maxima equal $2$. Let $D_j=2$ for $j\in\mathcal H$ and $D_j=0$
+otherwise, and subdivide $v_1v_3$ by a new sector $v_4$. The teams of $P_q$
+use exactly the labels of $\mathcal H$ in sector $v_3$, so
+Lemma~\ref{lem:transfer}(c) applies, and $D_{L_0}=0$. In the new market the
+edge $v_1v_4$ carries $B$ and the extended matching uses exactly the labels
+of $\mathcal H$ in sector $v_4$. We may therefore subdivide $v_1v_4$ by
+$v_5$ with the same $D$, and so on, until the sectors $v_1,\dots,v_\ell$
+form a cycle. Each step adds $\sum_jD_j=4q$ to the grand worth and keeps all
+pair values in $\{0,1,2\}$.
+
+\emph{The remaining sectors.} Add the other $K-\ell$ sectors of $G$ one at a
+time as zero sectors, and put zero matrices on all edges of $G$ outside the
+cycle, including chords. The result is a market $M_{G,q}$ with sector graph
+$G$ and $3q+1$ players per sector.
+
+\emph{Conclusions.} Lemma~\ref{lem:transfer}(a) shows by induction that
+every intermediate market has a nonempty core and positive grand worth, so
+$M_{G,q}\in\MM(G)$. The matching obtained from $P_q$ by
+Lemma~\ref{lem:transfer}(c) has $2q$ teams, shortfall $1$, and $K(q+1)$
+unmatched players, among them $c_{L_0}$ and the other players of $U_q$.
+Starting from $\phi\ge\tau=1/[3(q+1)]$, part (b) of the lemma produces after
+the step from $k$ to $k+1$ sectors a core allocation with all coordinates
+at least $1/[(k+1)(q+1)]$; in $M_{G,q}$ this is a positive core allocation
+with all coordinates at least $1/[K(q+1)]$. Lemma~\ref{lem:partial}(iii)
+then gives the leximin payoff $x_{c_{L_0}}=1/[K(q+1)]$. The diagonal team at
+$L_0$ has worth one in $M_q$ and $D_{L_0}=0$ at every step, so
+Lemma~\ref{lem:transfer}(d) and Proposition~\ref{prop:target} give
+$H_{c_{L_0}}=1$ in $M_{G,q}$. Finally, the $2q+2$ players of $U_q$ in
+sectors $2$ and $3$ have core maximum one in $M_q$
+by~\eqref{eq:ideals}, hence at least one in $M_{G,q}$ by
+Lemma~\ref{lem:transfer}(d), and they are unmatched. Lemma~\ref{lem:partial}(ii)
+with $h_i=1$ for these players and $h_i=0$ for the other unmatched players
+gives $\rho(M_{G,q})\le1/(2q+2)$. Letting $q\to\infty$ yields
+$R(G)=c(G)=0$.
+\end{proof}
+We do not claim that $\rho(M_{G,q})$ equals $1/(2q+2)$ when $G$ is not a
+triangle.
+
+\section{Trees: sector-optimal allocations and leximin}\label{sec:trees}
+Throughout this section $G$ is a tree and $M$ is a market on $G$ with $T>0$.
+\subsection{Diagonal form}
+Root the tree at a sector $r$ and orient every edge from parent to child,
+writing $a\to b$. For each edge $a\to b$ choose a perfect matching of maximum
+weight in the bipartite assignment problem with matrix $A_{ab}$; one exists
+because the entries are nonnegative. Going through the sectors in order of
+increasing distance from the root, relabel the players of each child sector
+so that this matching becomes the identity. On a tree no sector is
+relabelled twice. Write
+\[
+ d_{ab}(j)=A_{ab}(j,j),\qquad T_{ab}=\sum_{j\in J}d_{ab}(j),
+\]
+so that $T_{ab}$ is the optimal value of the assignment problem on the edge.
+
+\begin{lemma}\label{lem:tree-core}
+The diagonal teams $(j,\dots,j)$ form an optimal matching,
+$T=\sum_{e\in E}T_e$, and $\core(M)\ne\emptyset$. Consequently every diagonal
+team is tight at every core allocation.
+\end{lemma}
+\begin{proof}
+Let $P$ be a matching. For each edge $a\to b$ the pairs
+$(t_a,t_b)$, $t\in P$, form a matching in the bipartite graph of that edge,
+so their total value is at most $T_{ab}$. Summing over the edges gives
+$w(P)\le\sum_eT_e$, and the diagonal matching attains this bound. For
+nonemptiness, linear programming duality for the assignment problem
+\citep{ShapleyShubik1971} gives, for each edge $e=ab$, nonnegative vectors
+$\lambda^e$ on sector $a$ and $\mu^e$ on sector $b$ with
+$\lambda^e(i)+\mu^e(j)\ge A_{ab}(i,j)$ for all $i,j$ and total $T_e$. Let
+each player receive the sum of the dual values on the edges incident with the
+player's sector. This vector is nonnegative, has total $\sum_eT_e=T$, and
+pays a team $t$ at least $\sum_{ab\in E}A_{ab}(t_a,t_b)=w(t)$; it is in the
+core by Lemma~\ref{lem:core}. The last assertion is Lemma~\ref{lem:core}.
+\end{proof}
+For paths the nonemptiness of the core is the theorem of \citet{Stuart1997},
+and the composition of bilateral dual solutions is the construction of
+\citet[Proposition~1]{AtayNunez2019} in their model. Thus every market on a
+tree with $T>0$ is admissible.
+
+\subsection{Cut coordinates}
+For a sector $b\ne r$ let $S_b$ be the set of sectors of the subtree hanging
+from $b$, including $b$, and let $s_b=|S_b|$. For $p\in\R^N$ define the
+\emph{cut coordinates}
+\[
+ \gamma^p_b(j)=\sum_{v\in S_b}p_v(j)-\sum_{e\subseteq S_b}d_e(j)
+ \qquad(b\ne r,\ j\in J),
+\]
+where $p_v(j)$ is the payoff of player $(v,j)$ and the second sum is over the
+edges with both ends in $S_b$. Thus $\gamma^p_b(j)$ is what the players with
+label $j$ in the subtree at $b$ receive beyond the diagonal values inside
+that subtree. Put $\gamma^p_r\equiv0$.
+
+\begin{lemma}\label{lem:cut}
+A vector $p\in\R^N$ belongs to $\core(M)$ if and only if its cut coordinates
+satisfy, for every edge $a\to b$ and all $i,j\in J$,
+\begin{equation}\label{eq:cut}
+ \gamma_b(i)-\gamma_b(j)\ \ge\ A_{ab}(j,i)-d_{ab}(j),
+\end{equation}
+and, for every sector $v$ and $j\in J$,
+\begin{equation}\label{eq:reconstruct}
+ p_v(j)=\gamma_v(j)-\sum_{b:\,v\to b}\gamma_b(j)+\sum_{b:\,v\to b}d_{vb}(j)
+ \ \ge\ 0,\qquad\gamma_r\equiv0 .
+\end{equation}
+Conversely, every family $(\gamma_b)_{b\ne r}$ for which~\eqref{eq:cut} holds
+and the numbers $p_v(j)$ defined by~\eqref{eq:reconstruct} are nonnegative is
+the family of cut coordinates of the core allocation $p$.
+\end{lemma}
+\begin{proof}
+\emph{Necessity.} Let $p\in\core(M)$. Since the edges inside $S_v$ are the
+edges inside the subtrees $S_b$ of the children $b$ of $v$ together with the
+edges $vb$, the definition gives
+$\gamma^p_v(j)-\sum_b\gamma^p_b(j)=p_v(j)-\sum_bd_{vb}(j)$ for $v\ne r$,
+which is the equality in~\eqref{eq:reconstruct}. For $v=r$ the same
+computation with $S_r=V$ gives the equality with $\gamma_r(j)$ replaced by
+$\sum_vp_v(j)-\sum_ed_e(j)$, and this number is zero because the diagonal
+team at $j$ is tight. For~\eqref{eq:cut}, let $t$ be the
+team with label $i$ on the sectors of $S_b$ and label $j$ elsewhere. The
+only edge joining $S_b$ to its complement is $ab$, so
+\[
+ w(t)=\sum_{e\subseteq S_b}d_e(i)+\sum_{e\not\subseteq S_b,\,e\ne ab}d_e(j)
+      +A_{ab}(j,i).
+\]
+Subtracting from $p(t)\ge w(t)$ the equality that expresses tightness of the
+diagonal team at $j$, the terms outside $S_b$ cancel and~\eqref{eq:cut}
+remains.
+
+\emph{Sufficiency.} Let $\gamma$ satisfy~\eqref{eq:cut} and define $p\ge0$
+by~\eqref{eq:reconstruct}. For an arbitrary team $t$, every $\gamma_b$ with
+$b\ne r$ occurs in $\sum_vp_v(t_v)$ once with label $t_b$ and once, with a
+minus sign, with the label $t_a$ of its parent. Hence
+\[
+ p(t)=\sum_{a\to b}\bigl[\gamma_b(t_b)-\gamma_b(t_a)+d_{ab}(t_a)\bigr]
+ \ \ge\ \sum_{a\to b}A_{ab}(t_a,t_b)=w(t)
+\]
+by~\eqref{eq:cut} with $i=t_b$ and $j=t_a$. For a diagonal team the brackets
+reduce to $d_{ab}(j)$, so $p(N)=\sum_j\sum_ed_e(j)=T$. Thus $p\in\core(M)$ by
+Lemma~\ref{lem:core}. Summing~\eqref{eq:reconstruct} over $v\in S_b$ shows
+that $\gamma^p_b=\gamma_b$.
+\end{proof}
+
+\subsection{Clipping}
+\begin{lemma}[Clipping]\label{lem:clip}
+Let $x,y\in\core(M)$ and $\beta\ge0$. Put
+\[
+ \zeta_b(j)=\min\{\gamma^x_b(j),\ \gamma^y_b(j)+s_b\beta\}\quad(b\ne r),
+ \qquad\zeta_r\equiv0,
+\]
+and let $z$ be defined from $\zeta$ by~\eqref{eq:reconstruct}. Then
+$z\in\core(M)$,
+\[
+ z_v(j)\ge\min\{x_v(j),\,y_v(j)+\beta\}\quad(v\ne r),\qquad
+ z_r(j)\ge\max\{x_r(j),\,y_r(j)-(K-1)\beta\}.
+\]
+\end{lemma}
+\begin{proof}
+For fixed $b$, \eqref{eq:cut} is a system of difference inequalities
+$g(i)-g(j)\ge c_{ji}$ in the function $g=\gamma_b$. Its solution set is
+closed under adding a constant, and under pointwise minimum: if $g,g'$ are
+solutions then
+$\min\{g(i),g'(i)\}\ge\min\{g(j)+c_{ji},g'(j)+c_{ji}\}$. Since $\gamma^x_b$
+and $\gamma^y_b+s_b\beta$ are solutions, so is $\zeta_b$.
+
+Let $v\ne r$ and $j\in J$. If $\zeta_v(j)=\gamma^x_v(j)$, then
+$\zeta_b(j)\le\gamma^x_b(j)$ for each child $b$,
+and~\eqref{eq:reconstruct} gives $z_v(j)\ge x_v(j)$. If
+$\zeta_v(j)=\gamma^y_v(j)+s_v\beta$, then
+$\zeta_b(j)\le\gamma^y_b(j)+s_b\beta$ for each child, and
+since $s_v=1+\sum_{b:\,v\to b}s_b$, \eqref{eq:reconstruct} gives
+$z_v(j)\ge y_v(j)+\beta$. At the root, bounding every $\zeta_b(j)$ by
+$\gamma^x_b(j)$ gives $z_r(j)\ge x_r(j)$, and bounding it by
+$\gamma^y_b(j)+s_b\beta$ gives $z_r(j)\ge y_r(j)-(K-1)\beta$, because the
+subtrees of the children of the root have $K-1$ sectors in total. In
+particular $z\ge0$, and $z\in\core(M)$ by Lemma~\ref{lem:cut}.
+\end{proof}
+
+\subsection{Sector-optimal allocations and the leximin allocation}
+\begin{proposition}[Sector-optimal core allocations]\label{prop:sector}
+For every sector $v$ there is a core allocation $p^v$ with $p^v_i=H_i$ for
+all players $i$ of sector $v$. Consequently
+$\frac1K\sum_{v\in V}p^v$ is a $1/K$-protected core allocation, and
+$\rho(M)\ge1/K$.
+\end{proposition}
+\begin{proof}
+Root the tree at $r=v$. For $\beta=0$, Lemma~\ref{lem:clip} turns two core
+allocations $x,y$ into a core allocation $z$ with
+$z_r(j)\ge\max\{x_r(j),y_r(j)\}$ for all $j$. Choose for each $j\in J$ a core
+allocation $y^j$ with $y^j_r(j)=H_{(r,j)}$ and apply this step successively
+to $y^{j}$, $j\in J$. The result pays each player $(r,j)$ at least, hence
+exactly, $H_{(r,j)}$. For the second assertion, the average is a core
+allocation by convexity, and it pays a player $i$ of sector $v$ at least
+$p^v_i/K=H_i/K$ because all payoffs are nonnegative.
+\end{proof}
+
+\begin{proposition}[Leximin]\label{prop:leximin}
+The leximin allocation $x$ of $M$ satisfies $x_i\ge H_i/K$ for every player
+$i$.
+\end{proposition}
+\begin{proof}
+Let $i$ be a player and put $\alpha=x_i$. Suppose that $H_i>K\alpha$. The
+allocation $x$ is defined without reference to a root, and relabelling the
+players within sectors permutes the coordinates of every core allocation and
+hence of $x$, because the leximin order does not depend on the order of the
+coordinates. So we may root the tree at the sector of $i$. Choose $y\in\core(M)$ with $y_i=H_i$ and
+a number $\beta$ with $\alpha<\beta<H_i/K$, and let $z$ be the core
+allocation of Lemma~\ref{lem:clip}. Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $z_i\ge y_i-(K-1)\beta>K\beta-(K-1)\beta=\beta>\alpha$;
+\item if $x_k\le\alpha$, then $z_k\ge x_k$: this is clear in the root sector,
+ and elsewhere $z_k\ge\min\{x_k,y_k+\beta\}=x_k$ because
+ $y_k+\beta\ge\beta>\alpha\ge x_k$;
+\item if $x_k>\alpha$, then $z_k>\alpha$, because $x_k>\alpha$ and
+ $y_k+\beta>\alpha$.
+\end{enumerate}
+Let $n_0\ge1$ be the number of coordinates $k$ with $x_k\le\alpha$, and
+write $x_{(1)}\le x_{(2)}\le\cdots$ and $z_{(1)}\le z_{(2)}\le\cdots$ for the
+sorted coordinates. For every $\xi\le\alpha$, (2) and (3) give
+$\{k:z_k\le\xi\}\subseteq\{k:x_k\le\xi\}$. Hence $z_{(l)}\ge x_{(l)}$
+for all $l\le n_0$: otherwise $\xi=z_{(l)}<x_{(l)}\le\alpha$ would be at
+least as large as $l$ coordinates of $z$ but fewer than $l$ coordinates of
+$x$. Moreover, by (1)--(3) at most $n_0-1$ coordinates of $z$ are at most
+$\alpha$, so $z_{(n_0)}>\alpha\ge x_{(n_0)}$. The sorted vector of $z$ is
+therefore lexicographically larger than that of $x$, which contradicts the
+choice of $x$. Hence $H_i\le Kx_i$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:class}(c)]
+By Lemma~\ref{lem:tree-core} every market on $G$ with $T>0$ is admissible,
+and by Proposition~\ref{prop:leximin} its leximin allocation is
+$1/K$-protected, so $R(G)\ge c(G)\ge1/K$. For the reverse inequality take
+one player per sector, the value one on one edge and zero on the others.
+The only team has worth one and every proper coalition has worth zero, so
+the core is the unit simplex in $\R^K$. Every core maximum equals one and no
+point of the simplex gives every player more than $1/K$; thus $\rho=1/K$
+and the leximin allocation is the uniform one. Hence $c(G)\le R(G)\le1/K$.
+\end{proof}
+
+\begin{remark}[What is known for trees]\label{rem:known}
+The inequality $\rho(M)\ge1/K$ needs only
+Proposition~\ref{prop:sector}. For $K=2$ the sector-optimal allocations are
+the buyers-optimal and sellers-optimal core allocations of
+\citet{ShapleyShubik1971}, their average is the fair-division point, and the
+level $1/2$ is in \citet{NunezRafels2004}; we claim nothing
+new for $K=2$. For general trees, sector-optimal core allocations are known
+when partial teams produce \citep[Proposition~2]{AtayNunez2019} and for
+supermodular markets with local monotonicity
+\citep[Theorem~3.2]{Martinez2026}; we have not found the strict case of
+Proposition~\ref{prop:sector} stated, but it is of the same kind. When the
+graph has a cycle, sector-optimal core allocations need not exist in the
+model with partial teams \citep[Example~5]{AtayNunez2019}.
+Proposition~\ref{prop:leximin} does not follow from the existence of
+sector-optimal allocations. Our only example with $\rho(M)=1/K$ is the
+one-team market above.
+\end{remark}
+
+\begin{remark}[Distance to other core allocations]\label{rem:distance}
+If $y\in\core(M)$ on a tree, then $\min\{x_i,y_i\}\ge y_i/K$ by
+Proposition~\ref{prop:leximin}, so $\|x-y\|_1=2T-2\sum_i\min\{x_i,y_i\}
+\le2(1-1/K)T$, with equality in the one-team market at a vertex $y$.
+\end{remark}
+
+\section{Paths: protected entry}\label{sec:paths}
+On a path the benchmark $H_i$ has a direct interpretation. Let $G$ be the
+path with sectors $1,\dots,K$ in this order. For a player $i$, the
+\emph{subgame without $i$} is the restriction of $v$ to the subsets of
+$N\setminus\{i\}$; its sectors no longer have equal size. Its core is the set
+of vectors $z\in\R^{N\setminus\{i\}}$ with $z(N\setminus\{i\})=v(N\setminus\{i\})$
+and $z(S)\ge v(S)$ for all $S\subseteq N\setminus\{i\}$.
+
+\begin{theorem}[Entry on a path]\label{thm:entry}
+Let $M$ be a market on a path, let $i$ be a player, and let $z$ be a core
+allocation of the subgame without $i$. Then there is $y\in\core(M)$ with
+\[
+ y_i=v(N)-v(N\setminus\{i\})\qquad\text{and}\qquad
+ y_j\ge z_j\ \text{ for every player $j$ outside the sector of $i$.}
+\]
+\end{theorem}
+\begin{corollary}\label{cor:marginal}
+In every market on a path, $H_i=v(N)-v(N\setminus\{i\})$ for every player
+$i$. If moreover $T>0$, the leximin allocation pays every player at least
+$1/K$ of the player's marginal contribution to the grand coalition.
+\end{corollary}
+\begin{proof}
+Every core allocation $p$ satisfies
+$p(N\setminus\{i\})\ge v(N\setminus\{i\})$, hence
+$p_i\le v(N)-v(N\setminus\{i\})$. The subgame without $i$ has a nonempty core
+(Lemma~\ref{lem:flow} in Appendix~\ref{sec:appendix}, which is the theorem of
+\citealp{Stuart1997}), so Theorem~\ref{thm:entry} gives a core allocation
+that attains this bound. The second assertion is
+Proposition~\ref{prop:leximin}.
+\end{proof}
+The proof of Theorem~\ref{thm:entry} is in Appendix~\ref{sec:appendix}. For an end sector
+it compares the optimal values of the market and of the subgame after the
+payoffs $z$ have been subtracted from the team worths, and it uses an
+augmentation argument on the last edge of the path. For an interior sector
+the path is cut at the sector of $i$ and $z$ is split between the two
+parts.
+
+\paragraph{Two sectors and the middle of three.} For $K=2$ the theorem is
+contained, in a stronger form, in the results of \citet{Mo1988}: the old
+allocation that is best for the side opposite the entrant extends to a core
+allocation of the larger market that pays the entrant the marginal
+contribution, and it dominates every $z$ on that side; Mo does not require
+equal numbers on the two sides. For the middle sector of a three-sector path
+the theorem follows by applying Mo's result on the two edges after the
+splitting step of Appendix~\ref{sec:appendix}.
+
+\paragraph{The equality $H_i=v(N)-v(N\setminus\{i\})$ and trading networks.}
+For end sectors, the equality of Corollary~\ref{cor:marginal} follows from a
+result of \citet{HatfieldKojimaKominers2026}. A path market can be written as
+a trading network in the sense of \citet{HatfieldEtAl2013}. Each trade is a
+pair of players in adjacent sectors $s$ and $s+1$, with the player of
+sector $s$ as seller and the player of sector $s+1$ as buyer, and the pair
+value $A_s(t_s,t_{s+1})$ is credited to the buyer. A player of sector~$1$
+may sell at most one unit and buy nothing, a player of sector~$K$ may buy at
+most one unit and sell nothing, and a player of an interior sector must
+either not trade or buy exactly one unit and sell exactly one unit. Sets of
+trades of this kind decompose into complete teams. \citet{HatfieldEtAl2013}
+allow every other set of trades to have value $-\infty$, but the valuations
+of \citet{HatfieldKojimaKominers2026} are real-valued. We therefore charge a
+penalty $P>0$ for each trade beyond an allowed set; this is the bounded
+transformation of \citet[Appendix, Lemma~A.2]{HatfieldEtAl2013}. A single
+constant value for all other sets would not do: when $K\ge3$ and $m\ge2$,
+the valuation of an interior player is then not fully substitutable, whatever
+the constant. By
+Lemma~\ref{lem:network} in Appendix~\ref{sec:network}, the penalised
+valuations are fully substitutable in the sense of Definition~C.1 of
+\citet{HatfieldKojimaKominers2026}, also after the direction of every trade
+is reversed, and if $P$ exceeds the sum over players of their largest pair
+value, the coalition values of the network are those of $M$ and the players
+of sector~$1$ are unit-supply sellers. Their Proposition~C.2 (Online
+Appendix~C) then pays a player of sector~$1$, at the seller-optimal stable
+outcome, the difference $v(N)-v(N\setminus\{i\})$ between the surplus with
+and without that player; reversing the direction of every trade gives the
+same for sector~$K$. Competitive-equilibrium payoffs cover every coalition,
+because each agent's payoff is at least what it obtains from any of its own
+sets of trades at the equilibrium prices and the prices of trades inside a
+coalition cancel. Together with the upper bound in the proof of
+Corollary~\ref{cor:marginal}, this gives $H_i=v(N)-v(N\setminus\{i\})$ at end
+sectors, and we credit this equality to
+\citet{HatfieldKojimaKominers2026}. The joining step in the proof of Theorem~\ref{thm:entry} uses only
+$y^\pm_i=\Delta_\pm$ and not the clauses $y^\pm\ge z$, so the equality for
+interior sectors follows from the end-sector equality applied to the two
+parts $M_-$ and $M_+$ of the path. On every tree, when partial teams also produce,
+\citet[Proposition~2]{AtayNunez2019} prove that core maxima are marginal
+contributions; their subgames differ from ours, and in
+Example~\ref{ex:partial} the two vectors of marginal contributions are
+$(1,2,1)$ and $(2,2,2)$.
+
+\paragraph{What the theorem adds.} The contribution of
+Theorem~\ref{thm:entry} is the protection clause: a single core allocation
+that pays $i$ the marginal contribution and pays every player outside $i$'s
+sector at least $z_j$, for an arbitrary prescribed core allocation $z$ of the
+market without $i$. Apart from the cases covered by Mo's results, these are
+the end sectors when $K\ge3$ and the interior sectors when $K\ge4$. The proof
+of Proposition~C.2 of \citet{HatfieldKojimaKominers2026} does not take an
+allocation of the smaller market as input, and the seller-optimal outcome
+does not depend on $z$. At an end sector no allocation chosen independently
+of $z$ can protect every $z$. Take three sectors with players $a_1,a_2$,
+$b_1,b_2$ and $c,i$, and let the only positive pair values be
+$A_{12}(a_1,b_1)=1$ and $A_{23}(b_2,i)=1$. Then $v(N\setminus\{i\})=1$ and
+$v(N)=2$. The subgame without $i$ has a core allocation that pays $1$ to
+$a_1$ and another that pays $1$ to $b_1$. An allocation that pays $i$ the
+marginal contribution $1$ and protects both would have total at least
+$3>v(N)$. We have no corresponding statement for trees that are not paths.
+
+\section{Three sectors: the subsidy that restores one third}\label{sec:subsidy}
+By Theorem~\ref{thm:class}, a three-sector market on a path has a
+$1/3$-protected core allocation, while on the triangle the best level can be
+arbitrarily small. We now ask how much must be paid from outside to
+guarantee the level $1/3$ on the triangle. Throughout this section $K=3$,
+$G$ is the triangle, $A=A_{12}$, $B=A_{13}$, $C=A_{23}$, and $M\in\MM(G)$. A
+team is a triple $t=(t_1,t_2,t_3)\in J^3$ with worth
+$w(t)=A(t_1,t_2)+B(t_1,t_3)+C(t_2,t_3)$. Since zero matrices are allowed,
+three-sector paths are included.
+
+\subsection{The protected subsidy and its dual}
+The core maxima $H_i$ are those of the original market $M$ and are not
+recomputed. The \emph{protected subsidy} is
+\begin{equation}\label{eq:subsidy}
+ s(M)=\min\bigl\{y(N)-T:\ y\in\R^N,\ y_i\ge H_i/3\ (i\in N),\
+        y(t)\ge w(t)\ \text{for every team }t\bigr\}.
+\end{equation}
+Every feasible $y$ is nonnegative and covers every coalition, as in
+Lemma~\ref{lem:core}, so $s(M)\ge0$. Moreover $s(M)=0$ if and only if some
+core allocation is $1/3$-protected, that is, if and only if
+$\rho(M)\ge1/3$. In particular $s(M)=0$ whenever one of the matrices $A,B,C$
+is zero, by Proposition~\ref{prop:sector}.
+
+Let $\pack$ be the polytope of fractional matchings,
+\[
+ \pack=\Bigl\{\lambda=(\lambda_t)_{t\in J^3}\ge0:\
+       \mu_i:=\sum_{t\ni i}\lambda_t\le1\ \text{for all }i\in N\Bigr\},
+\]
+and for $\lambda\in\pack$ put $\nu_i=1-\mu_i$ and
+\begin{equation}\label{eq:dualquantities}
+ W=\sum_t\lambda_tw(t),\qquad S=\sum_{i\in N}\nu_iH_i,\qquad V=3W+S .
+\end{equation}
+
+\begin{lemma}\label{lem:dual}
+$s(M)=\max_{\lambda\in\pack}(W+S/3-T)=\max_{\lambda\in\pack}(V/3-T)$, and
+both extrema in~\eqref{eq:subsidy} and here are attained.
+\end{lemma}
+\begin{proof}
+Substitute $y_i=H_i/3+z_i$ in~\eqref{eq:subsidy}. The problem becomes to
+minimise $\sum_iz_i$ subject to $z\ge0$ and
+$\sum_{i\in t}z_i\ge w(t)-\sum_{i\in t}H_i/3$ for every team $t$, plus the
+constant $\sum_iH_i/3-T$. Its linear programming dual has one variable
+$\lambda_t\ge0$ per team and the constraints $\sum_{t\ni i}\lambda_t\le1$,
+with objective $\sum_t\lambda_t\bigl(w(t)-\sum_{i\in t}H_i/3\bigr)
+=W-\sum_i\mu_iH_i/3$. Adding the constant gives $W+S/3-T$. The primal
+problem is feasible and bounded below and $\pack$ is a nonempty compact
+polytope, so duality for finite linear programs applies.
+\end{proof}
+
+\begin{theorem}\label{thm:subsidy}
+Every three-sector market $M\in\MM(G)$ satisfies $s(M)<T/3$. On the other
+hand
+\[
+ \sup_{M\in\MM(G)}\frac{s(M)}{T}=\frac13,
+\]
+and the supremum is approached by markets with pair values in $\{0,1,2\}$.
+\end{theorem}
+The upper bound is proved in Section~\ref{sec:aggregation} and the family
+that approaches the supremum is given in Section~\ref{sec:family}. The proof
+of the upper bound rests on two estimates of the dual objective. With
+$\beta$ a weighted sum of diagonal pair values defined below, they read
+$V\le5T-\beta$ and $V\le3T+\beta$; their average is $V\le4T$, which by
+Lemma~\ref{lem:dual} is $s(M)\le T/3$. Keeping the slack terms gives the
+strict inequality.
+
+\subsection{Diagonal budgets and comparisons of core maxima}
+Choose an optimal perfect matching and relabel the players so that it is
+the diagonal matching $\{(j,j,j):j\in J\}$. Let
+\begin{align}
+ d_j&=A(j,j)+B(j,j)+C(j,j), &\sum_jd_j&=T,\label{eq:diagonal}\\
+ u_{1,j}&=A(j,j)+B(j,j),\quad u_{2,j}=A(j,j)+C(j,j),
+ &u_{3,j}&=B(j,j)+C(j,j).\notag
+\end{align}
+Thus $u_{a,j}$ is the sum of the two diagonal pair values in which player
+$(a,j)$ takes part, and
+\begin{equation}\label{eq:budget}
+ \sum_{a=1}^3\sum_{j\in J}u_{a,j}=2T .
+\end{equation}
+By Lemma~\ref{lem:core}, every $x\in\core(M)$ satisfies
+\begin{equation}\label{eq:caps}
+ \sum_{a=1}^3x_{a,j}=d_j,\qquad\text{hence}\qquad0\le H_{a,j}\le d_j,
+ \qquad\delta_{a,j}:=d_j-H_{a,j}\ge0 .
+\end{equation}
+No argument below divides by $d_j$, so zero diagonal values are allowed.
+
+\begin{lemma}[Range within a sector]\label{lem:range}
+For every $x\in\core(M)$, every sector $a$ and all labels $j,h$,
+\begin{equation}\label{eq:range}
+ x_{a,j}-x_{a,h}\le u_{a,j}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $t$ be the team formed by the two players of the diagonal team at $j$
+outside sector $a$ together with the player $(a,h)$. Its worth is at least
+the pair value between those two players, which is $d_j-u_{a,j}$. Their
+joint payoff is $d_j-x_{a,j}$ by~\eqref{eq:caps}, so coverage of $t$ gives
+$x_{a,h}+d_j-x_{a,j}\ge d_j-u_{a,j}$.
+\end{proof}
+
+\begin{lemma}[Six comparisons]\label{lem:comparison}
+Let $t=(t_1,t_2,t_3)$ be a team and $(a,b,c)$ a permutation of $(1,2,3)$.
+Then
+\begin{equation}\label{eq:comparison}
+ H_{c,t_c}-H_{c,t_b}\ \ge\ w(t)-d_{t_b}-u_{a,t_a}.
+\end{equation}
+The labels $t_1,t_2,t_3$ need not be distinct.
+\end{lemma}
+\begin{proof}
+Let $x\in\core(M)$. Subtracting the equality
+$x_{a,t_b}+x_{b,t_b}+x_{c,t_b}=d_{t_b}$ from $x(t)\ge w(t)$ gives
+\[
+ x_{c,t_c}-x_{c,t_b}\ \ge\ w(t)-d_{t_b}+x_{a,t_b}-x_{a,t_a}
+ \ \ge\ w(t)-d_{t_b}-u_{a,t_a},
+\]
+by Lemma~\ref{lem:range}. Now choose $x$ with $x_{c,t_b}=H_{c,t_b}$; then
+$x_{c,t_c}\le H_{c,t_c}$ and~\eqref{eq:comparison} follows. A different core
+allocation may be used for each of the six comparisons.
+\end{proof}
+
+\subsection{Aggregation over a fractional matching}\label{sec:aggregation}
+Fix $\lambda\in\pack$. Besides~\eqref{eq:dualquantities} let
+\begin{equation}\label{eq:residual}
+ k=m-\sum_t\lambda_t,\qquad\beta=\sum_{i\in N}\nu_iu_i,\qquad
+ C_2=\sum_{i\in N}\nu_i^2u_i,
+\end{equation}
+where $u_i=u_{a,j}$ for $i=(a,j)$. Each team has one player in each sector,
+so $\sum_{i\in\text{sector }a}\nu_i=k\ge0$ for $a=1,2,3$. For a label $j$
+let
+\[
+ \mu^j=\sum_{a=1}^3\mu_{a,j}\in[0,3],\qquad
+ H^j=\sum_{a=1}^3H_{a,j},\qquad
+ \Gamma=\sum_{a,j}\Bigl(\sum_{b\ne a}\nu_{b,j}\Bigr)\delta_{a,j}\ \ge0 .
+\]
+
+\begin{lemma}[First estimate]\label{lem:aggregate}
+For every $\lambda\in\pack$,
+\begin{equation}\label{eq:aggregate}
+ V\le5T-\beta-\frac\Gamma2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Sum~\eqref{eq:comparison} over the six permutations $(a,b,c)$ for a fixed
+team $t$. On the left, for each $c$ the two permutations ending in $c$
+contribute $2H_{c,t_c}-\sum_{b\ne c}H_{c,t_b}
+=3H_{c,t_c}-\sum_{b=1}^3H_{c,t_b}$, and summing over $c$ gives
+$3\sum_aH_{a,t_a}-\sum_aH^{t_a}$. On the right every $d_{t_b}$ and every
+$u_{a,t_a}$ occurs twice. Therefore
+\[
+ 6w(t)\ \le\ 2\sum_ad_{t_a}+2\sum_au_{a,t_a}+3\sum_aH_{a,t_a}-\sum_aH^{t_a}.
+\]
+Multiply by $\lambda_t$ and sum over all teams. With
+$D_\mu=\sum_{a,j}\mu_{a,j}d_j$, $U_\mu=\sum_{a,j}\mu_{a,j}u_{a,j}$ and
+$H_\mu=\sum_{a,j}\mu_{a,j}H_{a,j}$ this becomes
+\begin{equation}\label{eq:sixsum}
+ 6W\ \le\ 2D_\mu+2U_\mu+3H_\mu-\sum_j\mu^jH^j .
+\end{equation}
+Add $2S=2\sum_{a,j}\nu_{a,j}H_{a,j}$ to both sides. On the right the
+coefficient of $H_{a,j}$ becomes
+\begin{equation}\label{eq:coefficient}
+ 3\mu_{a,j}+2\nu_{a,j}-\mu^j=2+\mu_{a,j}-\mu^j=\sum_{b\ne a}\nu_{b,j}.
+\end{equation}
+Write $H_{a,j}=d_j-\delta_{a,j}$. Since the sum of~\eqref{eq:coefficient}
+over $a$ is $2\sum_a\nu_{a,j}$,
+\[
+ 3H_\mu+2S-\sum_j\mu^jH^j=2\sum_{a,j}\nu_{a,j}d_j-\Gamma .
+\]
+Finally $D_\mu+\sum_{a,j}\nu_{a,j}d_j=3T$ by~\eqref{eq:diagonal}, and
+$U_\mu=2T-\beta$ by~\eqref{eq:budget}. Hence
+$2V=6W+2S\le6T+2(2T-\beta)-\Gamma$.
+\end{proof}
+
+\begin{lemma}[Second estimate]\label{lem:residual}
+Let $\lambda\in\pack$ with $k>0$. Then for every player $i$
+\begin{equation}\label{eq:witness}
+ kH_i\ \le\ T-W+(k-\nu_i)u_i ,
+\end{equation}
+and consequently
+\begin{equation}\label{eq:residualbound}
+ V\le3T+\beta-\frac{C_2}{k}.
+\end{equation}
+For every $\lambda\in\pack$ we have $W\le T$.
+\end{lemma}
+\begin{proof}
+Let $x\in\core(M)$. Then
+$\sum_i\mu_ix_i=\sum_t\lambda_tx(t)\ge W$, and since $x(N)=T$,
+\begin{equation}\label{eq:residualcover}
+ \sum_{i\in N}\nu_ix_i\le T-W .
+\end{equation}
+As the left side is nonnegative, $W\le T$. Now fix a player $i$ in sector
+$a$ and choose $x$ with $x_i=H_i$. By Lemma~\ref{lem:range},
+$x_h\ge H_i-u_i$ for every other player $h$ of sector $a$. The players
+outside sector $a$ have nonnegative payoffs and weights, so
+\[
+ T-W\ \ge\ \sum_{h\in\text{sector }a}\nu_hx_h\ \ge\ \nu_iH_i+(k-\nu_i)(H_i-u_i)
+ =kH_i-(k-\nu_i)u_i ,
+\]
+where $k-\nu_i=\sum_{h\ne i}\nu_h\ge0$, the sum being over sector $a$. The
+bound $H_i-u_i$ may be negative and $\nu_i$ may be zero; the inequality holds
+in all cases. This is~\eqref{eq:witness}. Multiply~\eqref{eq:witness} by
+$\nu_i$ and sum over all players. The inequalities concern the numbers
+$H_i$, so a different allocation $x$ may have been used for each. Since
+$\sum_i\nu_i=3k$, we obtain $kS\le3k(T-W)+k\beta-C_2$, and division by $k$
+gives~\eqref{eq:residualbound}.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:subsidy}]
+Let $\lambda\in\pack$. If $k>0$, the average of~\eqref{eq:aggregate}
+and~\eqref{eq:residualbound} is
+\begin{equation}\label{eq:strictbound}
+ V\le4T-\frac\Gamma4-\frac{C_2}{2k}.
+\end{equation}
+If $C_2>0$ this is less than $4T$. If $C_2=0$, then $\nu_i^2u_i=0$ for all
+$i$, hence $\nu_iu_i=0$ and $\beta=0$, and~\eqref{eq:residualbound} gives
+$V\le3T<4T$. If $k=0$, then all $\nu_i$ vanish, $S=0$, and
+$V=3W\le3T<4T$ by Lemma~\ref{lem:residual}. Thus $V<4T$ at every point of
+the compact set $\pack$. The linear function $V$ attains its maximum on
+$\pack$, so $\max_{\pack}V<4T$, and Lemma~\ref{lem:dual} gives $s(M)<T/3$.
+\end{proof}
+
+\begin{remark}[The slack]\label{rem:slack}
+Let $\Lambda\ge0$ be the $\lambda$-weighted sum of the slacks in the six
+comparisons~\eqref{eq:comparison} over all teams, and for $k>0$ let
+$\Phi=\sum_i\nu_i\bigl[T-W+(k-\nu_i)u_i-kH_i\bigr]\ge0$ be the weighted
+slack in~\eqref{eq:witness}. The computations above are identities when
+these slacks are kept: $\Gamma+\Lambda=10T-2\beta-2V$ and
+$\Phi=3kT+k\beta-C_2-kV$, so that
+\[
+ 2k\,(4T-V)=\frac k2(\Gamma+\Lambda)+C_2+\Phi .
+\]
+\end{remark}
+
+\subsection{Integral matchings}\label{sec:integral}
+For a matching $P$ with set of unmatched players $U$ let $k=m-|P|$ be the
+number of unmatched players in each sector and
+\[
+ \omega(M,P)=w(P)+\frac13\sum_{i\in U}H_i-T .
+\]
+The indicator vector of $P$ lies in $\pack$, so $\omega(M,P)\le s(M)$ by
+Lemma~\ref{lem:dual}. An upper bound on $\omega(M,P)$ is therefore not an upper
+bound on $s(M)$.
+
+\begin{theorem}\label{thm:integral}
+If $k\ge1$, then
+\begin{equation}\label{eq:integral}
+ \omega(M,P)\le\frac{2(k-1)}{3(2k-1)}\,T .
+\end{equation}
+If $k=0$, then $\omega(M,P)\le0$. For every integer $k\ge2$ there are a market
+with $m=2k-1$ and a matching for which equality holds
+in~\eqref{eq:integral}.
+\end{theorem}
+\begin{proof}
+For the indicator vector of $P$ all $\nu_i$ lie in $\{0,1\}$, so
+$C_2=\beta$, and the two estimates give
+\[
+ V\le3T+\frac{k-1}k\beta,\qquad V\le5T-\beta .
+\]
+Multiply the first by $k/(2k-1)$ and the second by $(k-1)/(2k-1)$ and add.
+The terms in $\beta$ cancel and $V\le\bigl(4-\frac1{2k-1}\bigr)T$, which
+is~\eqref{eq:integral} because $\omega(M,P)=V/3-T$. For $k=1$ the second weight is
+zero. If $k=0$, then $P$ is perfect and $\omega(M,P)=w(P)-T\le0$. Equality for
+$k\ge2$ is shown in Proposition~\ref{prop:family} with $\ell=k-1$.
+\end{proof}
+
+\subsection{A family that approaches one third}\label{sec:family}
+Let $\ell\ge1$ be an integer, $m=2\ell+1$ and $J=\{0,1,\dots,2\ell\}$. Start
+with $A=B=C$ equal to the identity matrix. Define the \emph{special} teams
+\begin{equation}\label{eq:family}
+ e_0=(0,\ell,2\ell),\qquad e_s=(s,\ell+s,s-1)\quad(1\le s\le\ell-1),
+\end{equation}
+and for every special team $e=(j_1,j_2,j_3)$ set $A(j_1,j_2)=2$,
+$B(j_1,j_3)=1$ and $C(j_2,j_3)=2$. The three labels of a special team are
+distinct, so these entries are off the diagonal. The special teams are
+pairwise disjoint: they use the labels $\{0,\dots,\ell-1\}$ in sector~1,
+$\{\ell,\dots,2\ell-1\}$ in sector~2 and $\{2\ell,0,\dots,\ell-2\}$ in
+sector~3. Call the resulting market $M^\ell$. Its pair values lie in
+$\{0,1,2\}$.
+
+\begin{proposition}\label{prop:family}
+The market $M^\ell$ is admissible, with
+\begin{equation}\label{eq:familyvalues}
+ T=3(2\ell+1),\qquad H_i=3\ \text{ for all }i\in N,\qquad s(M^\ell)=2\ell .
+\end{equation}
+For the matching $P$ formed by the $\ell$ special teams, $k=\ell+1$ and
+$\omega(M^\ell,P)=2\ell$, which is equality in~\eqref{eq:integral}.
+\end{proposition}
+\begin{proof}
+\emph{An incidence tree.} Consider the bipartite graph whose vertices are the
+$2\ell+1$ labels and the $\ell$ special teams, a team being joined to its
+three labels. Consecutive special teams $e_{s-1},e_s$ share exactly the
+label $s-1$, non-consecutive ones share no label, and every label occurs in
+some special team. The graph is therefore connected, and it has $3\ell+1$
+vertices and $3\ell$ edges, so it is a tree.
+
+\emph{Core allocations.} Fix a label $r$ and a sector $a_0$. Root the
+incidence tree at $r$, give $r$ the colour $a_0$, and proceed outwards: when
+a special team is reached from its parent label, give each of its other two
+labels the colour of the sector in which that label occurs in the team.
+Since the graph is a tree, every label receives one colour $\kappa(j)$, and
+in every special team at least two of the three labels are coloured by
+their own sector. Define
+\begin{equation}\label{eq:colorwitness}
+ x_{a,j}=\one_{\{a=a_0\}}+2\cdot\one_{\{\kappa(j)=a\}} .
+\end{equation}
+This vector is nonnegative, pays every diagonal team $1+2=3$, has total
+$3m$, and pays $3$ to the player $(a_0,r)$.
+
+\emph{Coverage.} Every team receives $1$ from its player in sector $a_0$. A
+team with two positive off-diagonal pair values is a special team: the two
+pairs share a player, that player lies in only one special team, and the
+entries determine the other two labels. It has worth $2+1+2=5$ and receives
+at least $1+2+2$. A team with two diagonal pair values is a diagonal team,
+with worth and payoff $3$. Any other team has at most one off-diagonal and
+at most one diagonal positive pair value. If it has an off-diagonal one,
+the two players concerned belong to a special team and at least one of them
+is coloured by its own sector, so the team receives at least $1+2=3$, while
+its worth is at most $2+1$. Otherwise its worth is at most $1$. Hence $x$
+covers every team.
+
+\emph{The values.} The diagonal matching has worth $3m$ and $x$ is a
+nonnegative cover of total $3m$, so $T=3m$ and $x\in\core(M^\ell)$. Diagonal
+teams are tight in the core, so $H_i\le3$, and since $r$ and $a_0$ were
+arbitrary, $H_i=3$ for all $i$. Thus every floor $H_i/3$ equals $1$. The
+$\ell$ special teams form a matching of worth $5\ell$ that leaves
+$3m-3\ell$ players unmatched, so every feasible $y$
+in~\eqref{eq:subsidy} has total at least $5\ell+3m-3\ell=T+2\ell$.
+Conversely, pay $1$ to every player and a further $2$ to the sector-1 player
+of each special team. Special teams receive $5$, and every other team
+receives at least $3$ and has worth at most $3$ by the case distinction
+above. Hence $s(M^\ell)=2\ell$. Finally $k=m-\ell=\ell+1$ and
+$\omega(M^\ell,P)=5\ell+(3m-3\ell)-3m=2\ell
+=\frac{2\ell}{3(2\ell+1)}\,T$.
+\end{proof}
+The ratios $s(M^\ell)/T=2\ell/[3(2\ell+1)]$ increase to $1/3$, which
+completes the proof of Theorem~\ref{thm:subsidy}.
+
+\begin{example}[Nine players]\label{ex:nine}
+For $\ell=1$ the labels are $0,1,2$, the matrices are the $3\times3$
+identity with the additional entries $A(0,1)=2$, $B(0,2)=1$, $C(1,2)=2$, and
+$T=9$, $H_i=3$. Paying every player the floor $1$ costs nine but gives only
+three to the special team $(0,1,2)$, whose worth is five. Covering this team
+and paying the six other players their floors requires $5+6=11$.
+Table~\ref{tab:small-subsidy} attains this: the special team receives five,
+and every other team has worth at most three and receives at least three.
+The subsidy is $2=\frac29T$. The allocation has total eleven and is not a
+core allocation of the original market, whose core maxima define the
+floors.
+
+\begin{table}[H]
+\centering
+\caption{A protected allocation of least total for $\ell=1$}
+\label{tab:small-subsidy}
+\begin{tabular}{lccc}\toprule
+Label & Sector 1 & Sector 2 & Sector 3\\\midrule
+$0$ & $3$ & $1$ & $1$\\
+$1$ & $1$ & $1$ & $1$\\
+$2$ & $1$ & $1$ & $1$\\\bottomrule
+\end{tabular}
+\end{table}
+\end{example}
+
+\begin{remark}[Fractional matchings]\label{rem:fractional}
+The bound~\eqref{eq:integral} does not extend to fractional matchings with
+$k$ replaced by the residual mass $m-\sum_t\lambda_t$. In $M^1$ let
+$\lambda$ put weight $1/2$ on each of the three diagonal teams and on the
+special team. Then $W=7$ and $k=1$, the six players outside the special team
+have $\nu_i=1/2$, so $S=9$ and $W+S/3-T=1$, whereas the right side
+of~\eqref{eq:integral} vanishes for $k=1$. The proof of
+Theorem~\ref{thm:subsidy} avoids this by keeping the term $C_2$, which need
+not equal $\beta$. For the same reason Theorem~\ref{thm:integral} does not
+determine the largest value of $s(M)$ among markets of a given size $m$.
+\end{remark}
+
+\subsection{Relation to the cost of stability}\label{sec:cos}
+Let $l_i=H_i/3$. By~\eqref{eq:caps}, $\sum_il_i\le T$. For an efficient
+payoff vector $x$, that is $x(N)=T$, let $\mathrm{CoS}(x)$ be the least
+$\Delta\ge0$ for which some $y\ge x$ with $y(N)=T+\Delta$ covers every
+coalition; this is the cost of extending $x$ to a stable payoff vector in
+the sense of \citet[Section~2]{Meir2011} and
+\citet[Section~5]{Bachrach2018}. Then
+\begin{equation}\label{eq:cos}
+ s(M)=\min\{\mathrm{CoS}(x):\ x(N)=T,\ x\ge l\}.
+\end{equation}
+Indeed, if $y$ is feasible in~\eqref{eq:subsidy}, then $y\ge l$ and
+$y(N)\ge T\ge l(N)$, so some $x$ on the segment from $l$ to $y$ has
+$x(N)=T$, and $y$ extends $x$. Conversely, a stable extension of any
+efficient $x\ge l$ is feasible in~\eqref{eq:subsidy}. Since the game is
+balanced, its cost of stability in the sense of \citet{Bachrach2018} is
+zero; the subsidy is caused by the floors alone.
+
+The upper bound in Theorem~\ref{thm:subsidy} does not assume that the
+maxima of one sector are attained together. Pair-additivity and
+nonnegativity enter through~\eqref{eq:budget} and Lemma~\ref{lem:range};
+we make no statement for signed pair values or general arrays of team
+values.
+
+\section{Scope and open questions}\label{sec:discussion}
+The results are worst-case statements about the distribution of a fixed
+surplus within the core; they say nothing about typical markets,
+efficiency or incentives, and the subsidy result is static. We have not determined the supremum of the subsidy ratio for floors
+$H_i/K$ on complete graphs with $K\ge4$ sectors, the subsidy needed for
+floors $\alpha H_i$ with $\alpha\ne1/3$ on three sectors, or the largest
+value of $s(M)$ among three-sector markets of a given size. For the triangle
+with $m=3q+1$ players per sector the best level in the worst market lies
+between the general bound $1/(3m)$ and the value $3/(2m+7)$ of $M_q$; for
+longer cycles we only have $\rho(M_{G,q})\le1/(2q+2)$, and for trees we do
+not know the best level among markets with a given $m\ge2$. We have not
+determined the best level on trees when connected partial teams also
+produce, as in \citet{AtayNunez2019}; Example~\ref{ex:partial} shows that it
+differs from $1/K$. The cyclic construction uses zero matrices on some
+allowed edges, and we have no result when every allowed edge must carry a
+positive matrix. Finally, we do not know whether core maxima equal marginal
+contributions on every tree under strict team production.
+
+\section{Verification programs and use of AI tools}\label{sec:methods}
+\paragraph{Verification programs.}
+The supplementary material contains Python programs that recompute the finite
+statements of this paper for small parameters. They use exact rational
+arithmetic and, where indicated, the SMT solver Z3. For thirteen pairs of a
+graph and a parameter $q$, with up to eight sectors, they construct
+$M_{G,q}$, check that the two allocations of Section~\ref{sec:cycles} cover
+every team, and check the shortfall, the unmatched set and the pinned
+payoffs. For the triangle with $q\le8$ they check the vertices of the
+simplex, the maxima~\eqref{eq:ideals} and the allocation of
+Proposition~\ref{prop:rho-triangle}, and for $q\le4$ they confirm with Z3
+that the simplex description agrees with the team inequalities. For fifteen
+random tree markets they apply Lemma~\ref{lem:clip} 120 times and compare
+the result with the team inequalities. For the subsidy they check the
+identities behind Lemma~\ref{lem:aggregate} and Remark~\ref{rem:slack}
+symbolically and verify Proposition~\ref{prop:family} for $\ell\le12$; they
+also reject deliberately corrupted inputs. No statement of the paper depends
+on them, and they are not a formal verification.
+
+\paragraph{Use of AI tools.}
+Prepared with AI assistance (Claude Code, Anthropic; Codex, OpenAI); not independently refereed.
+
+\section*{Statements and Declarations}
+\paragraph{Funding.} No funding was received for conducting this study.
+\paragraph{Competing interests.} The author has no relevant financial or
+non-financial interests to disclose.
+\paragraph{Data availability.} No datasets were generated or analysed
+during the current study.
+\paragraph{Code availability.} The verification programs described in
+Section~\ref{sec:methods} are provided as supplementary material.
+
+\appendix
+\section{Proof of Theorem~\ref{thm:entry}}\label{sec:appendix}
+Let $G$ be the path with sectors $1,\dots,K$, write $X_s$ for the set of
+players of sector $s$ and $A_s=A_{s,s+1}$, so that a team
+$t=(t_1,\dots,t_K)$ has worth $w(t)=\sum_{s<K}A_s(t_s,t_{s+1})$. Subgames
+have sectors of unequal size. The description~\eqref{eq:core} of the core
+and its proof remain valid for them: a vector on a set $N'$ of players is a
+core allocation of the subgame on $N'$ if and only if it is nonnegative, has
+total $v(N')$ and covers every team contained in $N'$.
+
+\begin{lemma}[\citealp{Stuart1997}]\label{lem:flow}
+Let $X_1,\dots,X_K$ be finite sets, let $b_s$ be a real matrix on
+$X_s\times X_{s+1}$ for $s<K$, and let $\omega$ be a real function on
+$X=X_1\cup\dots\cup X_K$. For a team $t$ put
+$b(t)=\sum_{s<K}b_s(t_s,t_{s+1})+\sum_s\omega(t_s)$, and let $L$ be the
+maximum of $\sum_{t\in P}b(t)$ over all matchings $P$, the empty one
+included. Then there is $p\in\R^X_+$ with $p(X)=L$ and $p(t)\ge b(t)$ for
+every team $t$.
+\end{lemma}
+\begin{proof}
+Adding $\omega(x)$ to the entries of $b_s$ in the row of $x\in X_s$ for
+$s<K$, and to the entries of $b_{K-1}$ in the column of $x\in X_K$, we may
+assume $\omega=0$. The statement is then the Proposition of
+\citet{Stuart1997}, whose argument we recall. Consider the linear program
+that maximises $\sum_t\lambda_tb(t)$ over $\lambda\ge0$ with
+$\sum_{t\ni x}\lambda_t\le1$ for all $x\in X$. Its feasible solutions
+correspond to flows from $X_1$ to $X_K$ in the layered network with capacity
+one at every node, and the value of a solution is the cost of the flow. A
+network flow problem with integral capacities has an integral optimal
+solution, and an integral flow with unit node capacities is a matching.
+Hence the optimal value is $L$, and an optimal solution of the dual program,
+which minimises $p(X)$ over $p\ge0$ with $p(t)\ge b(t)$ for all $t$, has the
+required properties.
+\end{proof}
+Applied to $b=w$ on a set of players, the lemma shows that every subgame of
+a path market has a nonempty core.
+
+\begin{proposition}\label{prop:endpoint}
+Theorem~\ref{thm:entry} holds when $i$ belongs to an end sector.
+\end{proposition}
+\begin{proof}
+Reversing the path if necessary, let $i\in X_K$. Write $D=X_K$,
+$D'=D\setminus\{i\}$, $C=X_{K-1}$, $F=X_1\cup\dots\cup X_{K-1}$,
+$N'=N\setminus\{i\}$, $T=v(N)$, $T'=v(N')$ and $\Delta=T-T'$. If $m=1$, then
+$N'$ contains no team, $z=0$, the only team is $N$, and the allocation that
+pays $T$ to $i$ and zero to the others is as required. Let $m\ge2$.
+
+A team is written $t=(\alpha,d)$ with $d\in D$ and \emph{prefix}
+$\alpha=(t_1,\dots,t_{K-1})$; we write $c(\alpha)=t_{K-1}\in C$ and
+$z(\alpha)$ for the sum of $z$ over the players of $\alpha$. The
+\emph{residual worth} of $t$ is $w^z(t)=w(t)-z(\alpha)$, and $L'$ and $L$
+denote the maxima of $w^z(P)=\sum_{t\in P}w^z(t)$ over the matchings $P$ of
+$N'$ and of $N$.
+
+\emph{Step 1: $L'=T'-z(F)$ and $L\ge T-z(F)$.} Take a matching of $N'$ of
+worth $T'$ and extend it to $m-1$ teams $\pi_j=(\alpha_j,d_j)$,
+$j=1,\dots,m-1$; this does not lower its worth. Then
+$D'=\{d_1,\dots,d_{m-1}\}$, and each sector $s<K$ has exactly one player
+$x^*_s$ in none of these teams. Since $z\ge0$ covers every $\pi_j$ and
+$z(N')=T'=\sum_jw(\pi_j)$,
+\begin{equation}\label{eq:A1}
+ z(\pi_j)=w(\pi_j)\ \ (1\le j\le m-1),\qquad z_{x^*_s}=0\ \ (s<K).
+\end{equation}
+Every team $t=(\alpha,d)$ in $N'$ satisfies $w^z(t)=w(t)-z(\alpha)\le z_d$.
+Hence $w^z(P)\le z(D')=T'-z(F)$ for every matching $P$ of $N'$, and the
+matching $\{\pi_j\}$ attains this value by~\eqref{eq:A1}. A perfect matching
+of $N$ of worth $T$ contains every player of $F$ once, so its residual worth
+is $T-z(F)$.
+
+\emph{Step 2: potentials.} For a prefix $\alpha=(t_1,\dots,t_{K-1})$ let
+$\omega(\alpha)=\sum_{s<K-1}A_s(t_s,t_{s+1})-z(\alpha)$, for $c\in C$ let
+$b_c=\max\{\omega(\alpha):c(\alpha)=c\}$, and for $c\in C$, $d\in D$ let
+$g(c,d)=A_{K-1}(c,d)+b_c$. For $K=2$ a prefix is a player $c\in C$ and
+$\omega(c)=b_c=-z_c$. For every team $t=(\alpha,d)$ with $c=c(\alpha)$,
+\begin{equation}\label{eq:A2}
+ w^z(t)=\omega(\alpha)+A_{K-1}(c,d)=g(c,d)-\bigl(b_c-\omega(\alpha)\bigr)
+ \le g(c,d).
+\end{equation}
+Let $c_j=c(\alpha_j)$, $c_*=x^*_{K-1}$,
+$\alpha_*=(x^*_1,\dots,x^*_{K-1})$ and $h=b_{c_*}$. We claim that
+\begin{align}
+ &g(c,d_j)\le z_{d_j}\ \text{ for all }c\in C,\qquad
+  g(c_j,d_j)=z_{d_j},\qquad\omega(\alpha_j)=b_{c_j};\label{eq:A3}\\
+ &h\ge\omega(\alpha_*)\ge0,\qquad g(c_*,d)\ge h\ \text{ for all }d\in D,
+  \qquad g(c_j,d_j)\ge h .\label{eq:A4}
+\end{align}
+For~\eqref{eq:A3}: if $c(\alpha)=c$, the team $(\alpha,d_j)$ lies in $N'$,
+so $\omega(\alpha)+A_{K-1}(c,d_j)\le z_{d_j}$ by Step~1; maximising over
+$\alpha$ gives $g(c,d_j)\le z_{d_j}$. By~\eqref{eq:A1} and~\eqref{eq:A2},
+$z_{d_j}=w^z(\pi_j)=\omega(\alpha_j)+A_{K-1}(c_j,d_j)\le g(c_j,d_j)\le
+z_{d_j}$, so equality holds throughout. For~\eqref{eq:A4}: $z$ vanishes on
+the players of $\alpha_*$ by~\eqref{eq:A1} and pair values are nonnegative,
+so $\omega(\alpha_*)\ge0$, and $h\ge\omega(\alpha_*)$ by definition;
+$g(c_*,d)=A_{K-1}(c_*,d)+h\ge h$; and
+$g(c_j,d_j)=z_{d_j}\ge g(c_*,d_j)\ge h$ by~\eqref{eq:A3}.
+
+\emph{Step 3: completing an assignment.} Call a set $Q$ of pairwise disjoint
+pairs $(c,d)\in C\times D$ an assignment and put
+$g(Q)=\sum_{(c,d)\in Q}g(c,d)$. We claim: \emph{if $Q$ has $k<m$ pairs, one
+of which contains $i$, then there is an assignment $Q^+$ with $m$ pairs that
+contains the same pair with $i$ and satisfies $g(Q^+)\ge g(Q)+(m-k)h$.} It
+suffices to add one pair with a gain of at least $h$, keeping the pair with
+$i$. Let $c\in C$ be in no pair of $Q$, and repeat the following. If
+$c=c_*$, add a pair $(c_*,d)$ with $d\in D'$ in no pair; such a $d$ exists
+because at most $k-1\le m-2$ players of $D'$ are in pairs, and the gain is
+at least $h$ by~\eqref{eq:A4}. If $c=c_j$ and $d_j$ is in no pair, add
+$(c_j,d_j)$, again with gain at least $h$. If $c=c_j$ and $d_j$ is paired
+with some $c'\ne c_j$, replace $(c',d_j)$ by $(c_j,d_j)$; by~\eqref{eq:A3}
+this does not lower $g$, and it leaves $c'$ in no pair; continue with $c'$
+in place of $c$. A replacement increases the number of indices $j$ for which
+$(c_j,d_j)$ is a pair, and this number never decreases, so after at most
+$m-1$ replacements one of the first two cases occurs. Pairs containing $i$
+are never changed.
+
+\emph{Step 4: $L\le T-z(F)$.} Let $P$ be a matching of $N$. If no team of
+$P$ contains $i$, then $w^z(P)\le L'\le T-z(F)$ by Step~1. If $P$ is
+perfect, then $w^z(P)=w(P)-z(F)\le T-z(F)$. Otherwise $P$ has $k<m$ teams,
+one of which contains $i$. Let $Q$ be the assignment formed by the pairs
+$(c(\alpha),d)$, $(\alpha,d)\in P$, so that $w^z(P)\le g(Q)$
+by~\eqref{eq:A2}, and let $Q^+$ be as in Step~3. The prefixes
+$\alpha_1,\dots,\alpha_{m-1},\alpha_*$ are disjoint and end at the $m$
+players of $C$. Attaching to each pair $(c,d)\in Q^+$ the one of these
+prefixes that ends at $c$ gives a perfect matching $P^+$ of $N$ with
+\[
+ w^z(P^+)=g(Q^+)-\bigl(h-\omega(\alpha_*)\bigr)\ \ge\ g(Q)+(m-k-1)h
+ \ \ge\ g(Q)\ \ge\ w^z(P),
+\]
+by~\eqref{eq:A2}, \eqref{eq:A3} and~\eqref{eq:A4}. Since $P^+$ is perfect,
+$w^z(P^+)\le T-z(F)$. Hence $L=T-z(F)$ and $L-L'=\Delta$.
+
+\emph{Step 5: the allocation.} Apply Lemma~\ref{lem:flow} to the weights
+$b(t)=w^z(t)-\Delta\one_{\{i\in t\}}$, which have the required form with
+vertex weights $-z_x$ on $F$, $-\Delta$ at $i$ and zero on $D'$. Matchings
+without $i$ have $b$-weight at most $L'$, with equality for one of them, and
+matchings with $i$ have $b$-weight at most $L-\Delta=L'$. The lemma gives
+$p'\ge0$ with $p'(N)=L'$ and $p'(t)\ge b(t)$ for all teams. Let $p$ equal
+$p'$ except that $p_i=p'_i+\Delta$. Then $p\ge0$, $p(N)=L$ and
+$p(t)\ge w^z(t)$ for every team. The restriction of $p$ to $N'$ covers the
+residual worth of every team in $N'$, so $p(N')\ge L'$ and
+$p_i\le L-L'=\Delta$; with $p_i\ge\Delta$ this gives $p_i=\Delta$. Finally
+let $y_x=p_x+z_x$ for $x\in F$ and $y_d=p_d$ for $d\in D$. Then $y\ge0$,
+$y(t)=p(t)+z(\alpha)\ge w(t)$ for every team $t=(\alpha,d)$, and
+$y(N)=L+z(F)=T$. By Lemma~\ref{lem:core}, $y\in\core(M)$; moreover
+$y_i=\Delta$ and $y_x\ge z_x$ on $F$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:entry}]
+By Proposition~\ref{prop:endpoint} we may assume that $i\in X_r$ with
+$1<r<K$, and as there that $m\ge2$. Let $M_-$ be the market on the path
+$1,\dots,r$ with the matrices $A_1,\dots,A_{r-1}$ and $M_+$ the market on
+the path $r,\dots,K$ with $A_r,\dots,A_{K-1}$; both contain the sector
+$D=X_r$. Denote their player sets by $N_\pm$ and their games by $v_\pm$,
+and let $D'=D\setminus\{i\}$, $N'=N\setminus\{i\}$,
+$N'_\pm=N_\pm\setminus\{i\}$. Every team $t$ of $M$ is the union of a team
+$t^-$ of $M_-$ and a team $t^+$ of $M_+$ with the same player in $D$, and
+$w(t)=w_-(t^-)+w_+(t^+)$.
+
+\emph{Values.} We have
+\begin{equation}\label{eq:B1}
+ v(N)=v_-(N_-)+v_+(N_+),\qquad v(N')=v_-(N'_-)+v_+(N'_+).
+\end{equation}
+The inequalities $\le$ hold because a matching of $M$ splits into matchings
+of $M_-$ and $M_+$. For $\ge$, optimal matchings of $N_-$ and of $N_+$ may
+be taken perfect, and optimal matchings of $N'_-$ and of $N'_+$ may be taken
+with $m-1$ teams; in each case the two matchings use the same players of
+$D$ and can be joined there. In particular $\Delta=\Delta_-+\Delta_+$ with
+$\Delta_\pm=v_\pm(N_\pm)-v_\pm(N'_\pm)$.
+
+\emph{Splitting $z$.} For $d\in D'$ let $z^-_d$ be the maximum of
+$w_-(\alpha)-z(\alpha\setminus\{d\})$ over the teams $\alpha$ of $M_-$ that
+contain $d$, and let $z^+_d$ be the maximum of
+$w_+(\beta)-z(\beta\setminus\{d\})$ over the teams $\beta$ of $M_+$ that
+contain $d$. As in Step~1 above, a matching of $N'$ of worth $T'$ with $m-1$
+teams leaves in every sector $s\ne r$ one player, and $z$ vanishes on these
+players. The team of $M_-$ formed by $d$ and these players of the sectors
+$s<r$ shows that $z^-_d\ge0$, and similarly $z^+_d\ge0$. Joining maximising
+teams $\alpha$ and $\beta$ at $d$ gives a team in $N'$, and since $z$ covers
+it, $z^-_d+z^+_d\le z_d$. Let $z^-$ be the vector on $N'_-$ that equals $z$
+on the sectors $s<r$ and $z^-_d$ on $D'$, and define $z^+$ on $N'_+$
+likewise. Both are nonnegative, and by construction they cover every team in
+$N'_-$ and in $N'_+$ respectively, so $z^\pm(N'_\pm)\ge v_\pm(N'_\pm)$. On
+the other hand
+\[
+ z^-(N'_-)+z^+(N'_+)=z(N'\setminus D')+\sum_{d\in D'}(z^-_d+z^+_d)\le z(N')
+ =v(N')=v_-(N'_-)+v_+(N'_+)
+\]
+by~\eqref{eq:B1}. Hence $z^\pm(N'_\pm)=v_\pm(N'_\pm)$, and $z^-$ and $z^+$
+are core allocations of the subgames of $M_-$ and $M_+$ without $i$.
+
+\emph{Joining.} In $M_-$ and in $M_+$ the player $i$ belongs to an end
+sector. Proposition~\ref{prop:endpoint} gives $y^\pm\in\core(M_\pm)$ with
+$y^\pm_i=\Delta_\pm$, $y^-\ge z$ on the sectors $s<r$ and $y^+\ge z$ on the
+sectors $s>r$. Let $y$ equal $y^-$ on the sectors $s<r$, $y^+$ on the
+sectors $s>r$ and $y^-+y^+$ on $D$. Then $y\ge0$,
+$y(t)=y^-(t^-)+y^+(t^+)\ge w(t)$ for every team, and
+$y(N)=v_-(N_-)+v_+(N_+)=v(N)$ by~\eqref{eq:B1}. Thus $y\in\core(M)$ by
+Lemma~\ref{lem:core}, $y_i=\Delta_-+\Delta_+=\Delta$, and $y\ge z$ outside
+the sector of $i$.
+\end{proof}
+
+\section{The trading-network encoding}\label{sec:network}
+This appendix supplies the step used in Section~\ref{sec:paths} to apply
+Proposition~C.2 of \citet{HatfieldKojimaKominers2026}. Fix $P>0$. For a
+player and a set of trades, let $B$ be the trades in which the player buys and
+$S$ those in which it sells, and let $w_x\ge0$ be the pair value of a
+purchase $x$. A maximum over the empty set is $0$. The penalised valuations
+are
+\begin{align*}
+ u(S)&=-P\max(|S|-1,0) &&\text{(sector~$1$)},\\
+ u(B)&=-P|B|+\max_{x\in B}(P+w_x) &&\text{(sector~$K$)},\\
+ u(B,S)&=-P(|B|+|S|)+[S\ne\emptyset]\max_{x\in B}(2P+w_x)
+ &&\text{(interior sectors)},
+\end{align*}
+where $[S\ne\emptyset]$ is $1$ if $S\ne\emptyset$ and $0$ otherwise. On the
+sets allowed in Section~\ref{sec:paths} they take the values $0$, $w_x$ and
+$w_x$; on every other set a player's value is at least $P$ below its largest
+value. Equivalently, $u(\Psi)$ is the largest value of
+$u(\Psi')-P|\Psi\setminus\Psi'|$ over allowed subsets $\Psi'$ of $\Psi$, the
+transformation of \citet[Appendix, Lemma~A.2]{HatfieldEtAl2013}. Let $W$ be
+the sum over all players of their largest pair value of a purchase ($0$ for
+sector~$1$).
+
+\begin{lemma}\label{lem:network}
+\textup{(a)} For every $P>0$, each penalised valuation is fully substitutable
+in the sense of Definition~C.1 of \citet{HatfieldKojimaKominers2026}, and so
+is each valuation obtained from it by reversing the direction of every
+trade.
+
+\textup{(b)} Let $P>W$. If in a set of trades some player is not on an
+allowed set, the total value of the set is at most $W-P<0$. Hence, for every
+coalition $C$, the largest total value of a set of trades among players of
+$C$ equals $v(C)$.
+\end{lemma}
+
+\begin{proof}
+(a) Let $X$ and $Y$ be the trades in which the player can buy and sell. For
+$Z\subseteq E=X\cup Y$ put $g(Z)=u(Z\cap X,Y\setminus Z)$, so that
+$Z=B\cup(Y\setminus S)$ records the purchases and the sales not made. At
+prices $p$ the player's utility is $u(B,S)-p(B)+p(S)=g(Z)-p(Z)+p(Y)$, and
+$p(Y)$ does not depend on the choice. Hence demands correspond under
+$(B,S)\mapsto Z$, and Definition~C.1 for $u$ says: if $p\le\bar p$, the
+demands at $p$ and $\bar p$ are single sets $Z$ and $\bar Z$, and a trade in
+$Z$ has the same price at $p$ and $\bar p$, then it lies in $\bar Z$. (For a
+sale $y$ this is the contrapositive of the condition in Definition~C.1.)
+This is the gross substitutes condition for $g$, which holds if $g$ is
+M$^\natural$-concave \citep{FujishigeYang2003}, that is, if for all
+$Z_1,Z_2\subseteq E$ and $i\in Z_1\setminus Z_2$,
+\begin{equation}\label{eq:exchange}
+ g(Z_1)+g(Z_2)\le\max\Bigl\{g(Z_1-i)+g(Z_2+i),\
+ \max_{j\in Z_2\setminus Z_1}\bigl(g(Z_1-i+j)+g(Z_2+i-j)\bigr)\Bigr\}.
+\end{equation}
+Adding a function of the form $Z\mapsto\sum_{e\in Z}c_e$ does not affect
+\eqref{eq:exchange}. Reversing every trade exchanges $X$ and $Y$ and replaces
+$g$ by $Z\mapsto g(E\setminus Z)$; this function satisfies
+\eqref{eq:exchange} at $(Z_1,Z_2,i)$ because $g$ satisfies it at
+$(E\setminus Z_2,E\setminus Z_1,i)$, with the same $j$.
+
+Sector~$1$: $g(Z)=-P\max(|Y|-|Z|-1,0)$ is a concave function $\varphi$ of
+$|Z|$. If $|Z_1|>|Z_2|$, concavity gives \eqref{eq:exchange} with
+$g(Z_1-i)+g(Z_2+i)$. Otherwise $Z_2\setminus Z_1$ contains some $j$, and the
+sizes of $Z_1-i+j$ and $Z_2+i-j$ are those of $Z_1$ and $Z_2$.
+
+Interior sectors: since $|S|=|Y|-|Z\cap Y|$, the function $g$ differs from
+$h=fa$ by an additive term, where $f(Z)=1$ if $Y\not\subseteq Z$ and
+$f(Z)=0$ otherwise, and $a(Z)=\max_{x\in Z\cap X}c_x$ with $c_x=2P+w_x>0$.
+For sector~$K$ the same holds with $f\equiv1$ and $c_x=P+w_x$. We prove
+\eqref{eq:exchange} for $h\ge0$. Write $f_k=f(Z_k)$, $a_k=a(Z_k)$, and let
+$x_k$ attain $a_k$.
+
+Let $i\in X$. If $i\ne x_1$, the choice $h(Z_1-i)+h(Z_2+i)$ works, since
+$a(Z_1-i)=a_1$, $a(Z_2+i)\ge a_2$ and $f$ is unchanged. Let $i=x_1$, so
+$a_1=c_i$. If $f_1=0$, then $h(Z_2+i)\ge a_2f_2$. If $f_1=1$ and $f_2=0$,
+some $y\in Y\setminus Z_1$ lies in $Z_2$, because $Y\subseteq Z_2$; then
+$h(Z_2+i-y)\ge c_i=a_1$. If $f_1=f_2=1$ and $x_2\in Z_2\setminus Z_1$, then
+$j=x_2$ gives $a(Z_1-i+j)\ge a_2$ and $a(Z_2+i-j)\ge a_1$, and $f$ does not
+change. Otherwise $x_2\in Z_1-i$ or $Z_2\cap X=\emptyset$, and
+$a(Z_1-i)\ge a_2$, $a(Z_2+i)\ge a_1$.
+
+Let $i\in Y$ (interior sectors only). Then $f(Z_1-i)=1$ and
+$a(Z_1-i)=a_1$, so $h(Z_1-i)+h(Z_2+i)=a_1+a_2f(Z_2+i)$, which suffices
+unless $f_2=1$ and $Y\setminus Z_2=\{i\}$. In that case, if $f_1=0$, either
+$x_2\in Z_2\setminus Z_1$ and $j=x_2$ gives $h(Z_1-i+j)\ge a_2$, or
+$a_1\ge a_2$. If $f_1=1$, some $y\in Y\setminus Z_1$ differs from $i$ and
+lies in $Z_2$, and $j=y$ gives $a_1+a_2$.
+
+(b) If every player is on an allowed set, the trades form disjoint chains
+from sector~$1$ to sector~$K$, that is complete teams, and the total value
+is the worth of this matching. Otherwise some player has value at least $P$
+below its largest value, which is its largest pair value or $0$, and every
+other player has at most its largest value, so the total is at most $W-P$.
+Since $v(C)\ge0$, the largest total among players of $C$ is attained on a
+matching and equals $v(C)$.
+\end{proof}
+
+\emph{Application of Proposition~C.2.} Let $P>W$ and $L>W$, and give each
+player $j$ the two valuations $u_j$ and $\bar u_j(\Psi)=-L|\Psi_j|$, where
+$\Psi_j$ is the set of trades of $j$ in $\Psi$. Both vanish on the empty set,
+and $\bar u_j$ is additive, hence fully substitutable. Every valuation of a
+player is at most its largest pair value, and $\bar u_j\le0$. Hence, whatever
+the valuations of the others, a set of trades in which a player with
+valuation $\bar u_i$ trades has negative total value, which is the inactive
+valuation assumed in Online Appendix~C of
+\citet{HatfieldKojimaKominers2026}; and a set in which a player $s$ of
+sector~$1$ makes two or more trades has negative total value, so $s$, which
+has no purchases, is a unit-supply seller. The type sets are finite. By
+Lemma~\ref{lem:network}(b), when $s$ has the inactive valuation no efficient
+set of trades involves $s$, and the surpluses with $s$ active and inactive
+are $v(N)$ and $v(N\setminus\{s\})$. Since $s$ receives $0$ when inactive,
+Proposition~C.2 gives $s$ the payoff $v(N)-v(N\setminus\{s\})$ at the
+seller-optimal stable outcome. For sector~$K$, reverse every trade; by
+Lemma~\ref{lem:network}(a) the valuations stay fully substitutable, and the
+rest of the argument is unchanged, because a player of sector~$K$ with two or
+more trades has value at most its largest pair value minus $P$.
+
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{1.5pt plus 0.5pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

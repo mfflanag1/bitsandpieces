@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "symbolic": {
+    "repeated_label_team_patterns": 27,
+    "per_label_polynomial_identities": 4,
+    "global_slack_identities": 2,
+    "symbolic_corruptions_rejected": 28
+  },
+  "rational_packing_cases": 48,
+  "enriched_points": 4,
+  "construction": {
+    "status": "PASS",
+    "arithmetic": "integer",
+    "q_range": [
+      1,
+      12
+    ],
+    "full_triple_checks": 3603804,
+    "negative_controls": 12
+  }
+}
+real 1.13
+user 1.10
+sys 0.02
