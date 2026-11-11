@@ -1,0 +1,663 @@
+% Appendix A: a proof of [GS, Proposition 8.3]  (input from structured_prime_summands.tex)
+\section{A proof of Proposition 8.3 of Green--Sawhney}\label{app:prop83}
+
+\paragraph{Status of this appendix.}
+\cite[Proposition 8.3]{GS} is input (GS6) of the main text. The source
+gives only a sketch: it cites \cite[Lemma 4.5]{May20} for an ``essentially
+identical statement'', says that a proof can be assembled from
+\cite[Theorem 5.13]{IK} and zero-free regions in papers of Mitsui and
+Fogels, and announces a complete expository proof by the first-named
+author \cite{GreHecke}. A search on 26 November 2026 (arXiv versions of
+\cite{GS}; the arXiv listings of both authors; the first author's
+preprint and notes pages) found that exposition unpublished, and found
+no later version of \cite{GS} with a full proof. \cite[Lemma 4.5]{May20}
+is proved there by a citation of \cite[Theorem 1.9]{Wei83}. We have not
+checked whether that theorem covers characters of infinite order. The
+notes \cite{Kai} prove a related prime number theorem for Hecke
+characters with Siegel zeros. They are not refereed, and their zero-free
+region is stated without dependence on the frequency.
+
+We therefore give a complete proof, from classical inputs that we list
+below. The argument is the one for Dirichlet characters in
+\cite[Chapters 12--21]{Dav}, carried out for Hecke $L$-functions of
+degree two, with the frequency $l$ kept in the analytic conductor
+throughout. This appendix was written by an AI system and refereed only by
+the same system (Section~\ref{app:review}). No human specialist has read
+it.
+
+Throughout this appendix $K$ is a fixed imaginary quadratic field with
+discriminant $d_K$. Constants $A_0,A_1,\dots$, $B,c_0,c_1,\dots$ are
+positive and depend only on $K$, unless a dependence is shown. We do not
+use the notation $L=\log X$ or $\ell=\log L$ of the main text here.
+
+\begin{theorem}[{\cite[Proposition 8.3]{GS}}]\label{thm:A-main}
+There is $c>0$, depending only on $K$, with the following property. Let
+$X>1$. There is at most one primitive Gr\"o\ss encharakter
+$\chi^*$, of some modulus $\fd^*$, and a real $\beta\in(\frac12,1)$, such
+that uniformly for all Gr\"o\ss encharaktere $\psi$ on $K$ of modulus
+$\mathfrak m$ and frequency $l$ with $\Nm\mathfrak m,|l|\le
+e^{\sqrt{\log X}}$,
+\begin{equation}\label{eq:A-main}
+ \sum_{\Nm\fa\le X}\Lambda_K(\fa)\psi(\fa)
+ =X\one_{\psi=\psi_0,\,l=0}
+  -\frac{X^\beta}\beta\one_{\psi\sim\chi^*,\,l=0}
+  +O\big(Xe^{-c\sqrt{\log X}}\big).
+\end{equation}
+If $\chi^*$ exists, it is quadratic, $\beta$ is a zero of $L(s,\chi^*)$,
+and for every $\varepsilon>0$
+\begin{equation}\label{eq:A-siegel}
+ 1-\beta\ge c(\varepsilon)(\Nm\fd^*)^{-\varepsilon},
+\end{equation}
+where $c(\varepsilon)>0$ depends only on $K$ and $\varepsilon$ and is
+ineffective. The implied constant in \eqref{eq:A-main} depends only on
+$K$.
+\end{theorem}
+
+Here $\psi_0$ is the principal character modulo $\mathfrak m$, the sum is
+over ideals coprime to $\mathfrak m$ (where $\psi$ is defined), and
+$\psi\sim\chi^*$ means that $\psi$ is induced from $\chi^*$. These are the
+conventions of \cite[\S8.1]{GS}. As there, $\chi^*$ and $\beta$ depend on
+$X$.
+
+\subsection{Conventions and classical inputs}\label{app:inputs}
+
+A Gr\"o\ss encharakter modulo $\mathfrak m$ with frequency $l\in\Z$ is a
+homomorphism $\psi:I_{\mathfrak m}\to\C^*$ with
+$\psi((\alpha))=(\alpha/|\alpha|)^l\chi(\alpha)$ for $\alpha\in K^*$
+coprime to $\mathfrak m$, where $\chi$ is a character of
+$(\OO_K/\mathfrak m)^*$ \cite[Definition 8.1]{GS}. Its values lie on the
+unit circle, since $I_{\mathfrak m}$ modulo principal ideals is finite.
+Every such $\psi$ is induced from a unique primitive character $\psi^*$,
+whose modulus $\mathfrak f$ (the conductor) divides $\mathfrak m$, and
+$\psi^*$ has the same frequency $l$. We call $\psi$ \emph{trivial} if
+$\psi^*\equiv1$, that is, $\mathfrak f=(1)$, $l=0$ and $\psi^*$ is not a
+non-trivial class group character. We call $\psi$ \emph{real} if all its
+values are $\pm1$. For primitive $\psi$ write
+\[
+ q_\psi=|d_K|\Nm\mathfrak f\ \ (\ge3),\qquad
+ q_\psi(t)=q_\psi\,(|t|+|l|+3)^2,\qquad
+ \Gamma_{\mathbf C}(s)=2(2\pi)^{-s}\Gamma(s),
+\]
+and $L(s,\psi)=\sum_\fa\psi(\fa)\Nm\fa^{-s}=\prod_\fp(1-\psi(\fp)\Nm\fp^{-s})^{-1}$
+for $\sigma>1$. Write $\zeta_K=L(\cdot,1)$.
+
+We use the following classical facts. Everything else in this appendix
+is proved here.
+\begin{itemize}
+\item[(H1)] (Hecke.) Let $\psi$ be primitive and put
+$\Lambda(s,\psi)=q_\psi^{s/2}\Gamma_{\mathbf C}(s+|l|/2)L(s,\psi)$. If
+$\psi$ is non-trivial, $\Lambda(s,\psi)$ extends to an entire function of
+order $1$ and satisfies $\Lambda(s,\psi)=W(\psi)\Lambda(1-s,\bar\psi)$
+with $|W(\psi)|=1$. If $\psi$ is trivial, $\xi_K(s)=s(s-1)\Lambda(s,1)$
+is entire of order $1$, $\xi_K(s)=\xi_K(1-s)$, and $\Lambda(s,1)$ has a
+simple pole at $s=1$ with positive residue. The archimedean factor
+$\Gamma_{\mathbf C}(s+|l|/2)$ is the local factor at the complex place of
+the character $z\mapsto(z/|z|)^l$. See \cite{Hec20},
+\cite[Ch.~VII, \S\S6--8]{Neu} and \cite[\S3.8]{IK}.
+\item[(H2)] Hadamard's factorization theorem for entire functions of
+order $1$ \cite[Ch.~11]{Dav}; Stirling's formula in the forms
+$\frac{\Gamma'}{\Gamma}(w)=\log w+O(|w|^{-1})$ and
+$|\Gamma(x+it)|\asymp(1+|t|)^{x-1/2}e^{-\pi|t|/2}$, uniformly for
+$\operatorname{Re}w\ge\frac12$ and $x\in[\frac12,\frac32]$; and
+$|(\Gamma'/\Gamma)'(w)|=|\sum_{k\ge0}(w+k)^{-2}|\le\pi^2/2$ for
+$\operatorname{Re}w\ge\frac12$.
+\item[(H3)] The truncated Perron formula: for $y>0$, $\kappa>0$,
+$T>0$, $\big|\frac1{2\pi i}\int_{\kappa-iT}^{\kappa+iT}y^s\frac{ds}s
+-\one_{y>1}-\frac12\one_{y=1}\big|\le y^\kappa\min(1,(T|\log y|)^{-1})$
+for $y\ne1$, and $\le\kappa/T$ for $y=1$ \cite[Ch.~17]{Dav}.
+\item[(H4)] Landau's theorem: a Dirichlet series with non-negative
+coefficients has a singularity at the real point of its abscissa of
+convergence \cite{MV07}.
+\item[(H5)] The Phragm\'en--Lindel\"of principle in Rademacher's form
+\cite{Rad59}: if $f$ is holomorphic and of finite order in
+$a\le\sigma\le b$, $|f(a+it)|\le M_a|s+2|^{\alpha}$ and
+$|f(b+it)|\le M_b|s+2|^{\beta}$ with $\alpha\ge\beta$ and $a>-2$, then
+$|f(s)|\le(M_a|s+2|^\alpha)^{(b-\sigma)/(b-a)}(M_b|s+2|^\beta)^{(\sigma-a)/(b-a)}$
+in the strip.
+\end{itemize}
+We also use three standard algebraic facts: the class group of $K$ is
+finite; every Gr\"o\ss encharakter is induced from a unique primitive one
+with the same frequency, whose conductor divides the modulus
+\cite[Ch.~VII, \S6]{Neu}; and the divisor bound
+$2^{\omega(\mathfrak f)}\le\tau_K(\mathfrak f)\ll_\varepsilon(\Nm\mathfrak f)^\varepsilon$
+for ideals. For fixed $K$ we also use that $-\frac{\zeta_K'}{\zeta_K}(\sigma)\le
+\frac1{\sigma-1}+A_0$ and $\zeta_K(\sigma)\le A_0/(\sigma-1)$ for
+$1<\sigma\le2$, which follow from (H1).
+
+The coefficients satisfy
+\begin{equation}\label{eq:A-coeff}
+ \sum_{\Nm\fa=n}\Lambda_K(\fa)\le2\Lambda(n)\qquad(n\ge1).
+\end{equation}
+Indeed only $n=p^k$ contributes. If $p$ splits, the ideals are
+$\fp^k,\bar\fp^k$, each with $\Lambda_K=\log p$. If $p$ is inert, the
+only one is $(p)^{k/2}$, with $\Lambda_K=2\log p$. If $p$ ramifies, the
+only one is $\fp^k$, with $\Lambda_K=\log p$.
+
+\subsection{Elementary properties}
+
+\begin{lemma}\label{lem:A-real}
+\textup{(a)} If $\psi$ is real then $l=0$.
+\textup{(b)} Let $\psi$ be primitive of conductor $\mathfrak f$. The
+character $\psi^2$, viewed modulo $\mathfrak f$, is induced from the
+trivial character if and only if $\psi$ is real.
+\end{lemma}
+\begin{proof}
+(a) Let $D\in\mathfrak m\cap\Z$, $D\ge1$. For $\gamma\in\OO_K$ with $1+D\gamma\ne0$ the
+number $\alpha=1+D\gamma$ is coprime to $\mathfrak m$ and $\chi(\alpha)=1$.
+So $\psi((\alpha))^2=(\alpha/|\alpha|)^{2l}$. As $\gamma$ runs over the
+lattice $\OO_K$, the directions $\alpha/|\alpha|$ are dense in the unit
+circle. If $\psi^2\equiv1$, this forces $l=0$.
+(b) $\psi^2$ is induced from the trivial character exactly when
+$\psi(\fa)^2=1$ for every $\fa$ coprime to $\mathfrak f$.
+\end{proof}
+
+\begin{lemma}\label{lem:A-one}
+If $\psi$ is primitive and non-trivial, then $L(1,\psi)\ne0$.
+\end{lemma}
+\begin{proof}
+If $\psi$ is not real, let $\psi_2$ be $\psi^2$ modulo $\mathfrak f$. Its
+$L$-function is that of the non-trivial primitive character $\psi_2^*$
+(Lemma~\ref{lem:A-real}(b)) times finitely many factors
+$1-\psi_2^*(\fp)\Nm\fp^{-s}$, so it is entire. For $\sigma>1$, taking
+logarithms of Euler products and using
+$3+4\cos\theta+\cos2\theta\ge0$ gives
+$|\zeta_K(\sigma)^3L(\sigma,\psi)^4L(\sigma,\psi_2)|\ge1$. If
+$L(1,\psi)=0$ the left side tends to $0$ as $\sigma\to1^+$, since
+$\zeta_K$ has a simple pole. If $\psi$ is real, $F=\zeta_KL(\cdot,\psi)$
+has Euler factors
+$\prod_{j\ge0}\Nm\fp^{-js}\cdot\prod_{j\ge0}\psi(\fp)^j\Nm\fp^{-js}$
+whose coefficient at $\fp^k$ is $\sum_{j\le k}\psi(\fp)^j\ge0$, and is
+$\ge1$ when $k$ is even. If $L(1,\psi)=0$, $F$ is entire, so by (H4) its
+Dirichlet series converges for all real $s$. But at $s=\frac12$ its
+terms with $\fa=\fb^2$ alone give $\sum_\fb\Nm\fb^{-1}=\infty$.
+\end{proof}
+
+\begin{lemma}\label{lem:A-explicit}
+Let $\psi$ be primitive and non-trivial. The zeros $\rho=\beta+i\gamma$
+of $\Lambda(s,\psi)$ satisfy $0\le\beta\le1$. For $\sigma>1$,
+\begin{equation}\label{eq:A-re}
+ -\operatorname{Re}\frac{L'}L(s,\psi)
+ =\tfrac12\log q_\psi
+ +\operatorname{Re}\frac{\Gamma_{\mathbf C}'}{\Gamma_{\mathbf C}}\big(s+\tfrac{|l|}2\big)
+ -\sum_\rho\operatorname{Re}\frac1{s-\rho},
+\end{equation}
+where every term of the sum is positive. Hence, for $1<\sigma\le2$,
+\begin{equation}\label{eq:A-upper}
+ -\operatorname{Re}\frac{L'}L(s,\psi)\le\tfrac12\log q_\psi(t)+A_0
+ -\sum_\rho\operatorname{Re}\frac1{s-\rho}.
+\end{equation}
+For $\zeta_K$ the same holds with the zeros of $\xi_K$, with $\log q_\psi$
+replaced by $\log|d_K|$, $l=0$, and the extra term
+$\operatorname{Re}(\frac1{s-1}+\frac1s)$ on the right of \eqref{eq:A-re}.
+\end{lemma}
+\begin{proof}
+For $\sigma>1$ the Euler product and $\Gamma_{\mathbf C}$ do not vanish,
+and by the functional equation neither does $\Lambda$ for $\sigma<0$.
+Also $\Lambda(0,\psi)=W(\psi)\Lambda(1,\bar\psi)\ne0$ by
+Lemma~\ref{lem:A-one}. By (H1) and (H2),
+$\Lambda(s,\psi)=e^{a+bs}\prod_\rho(1-s/\rho)e^{s/\rho}$, with
+$\sum|\rho|^{-2}<\infty$. Since
+$\overline{\Lambda(\bar s,\psi)}=\Lambda(s,\bar\psi)$, the zeros of
+$\Lambda(\cdot,\bar\psi)$ are the $\bar\rho$ and $b(\bar\psi)=\overline{b(\psi)}$.
+The functional equation shows that $\rho\mapsto1-\bar\rho$ permutes the
+zeros of $\Lambda(\cdot,\psi)$, and gives
+$\frac{\Lambda'}{\Lambda}(s,\psi)=-\frac{\Lambda'}{\Lambda}(1-s,\bar\psi)$.
+At $s=0$ this reads
+$b(\psi)=-\overline{b(\psi)}-\sum_\rho\big(\frac1{1-\bar\rho}+\frac1{\bar\rho}\big)$.
+Take real parts. The series $\sum\operatorname{Re}\frac1\rho
+=\sum\beta|\rho|^{-2}$ and
+$\sum\operatorname{Re}\frac1{1-\bar\rho}=\sum(1-\beta)|1-\rho|^{-2}$ have
+non-negative terms and converge. The second is a rearrangement of the
+first under the permutation $\rho\mapsto1-\bar\rho$. Hence
+$\operatorname{Re}b(\psi)=-\sum_\rho\operatorname{Re}\frac1\rho$. Now
+\eqref{eq:A-re} follows from
+$\frac{\Lambda'}{\Lambda}=\frac12\log q_\psi+\frac{\Gamma_{\mathbf C}'}{\Gamma_{\mathbf C}}(s+\frac{|l|}2)+\frac{L'}L$
+and $\frac{\Lambda'}{\Lambda}(s)=b+\sum_\rho(\frac1{s-\rho}+\frac1\rho)$.
+For \eqref{eq:A-upper} use (H2):
+$\operatorname{Re}\frac{\Gamma'_{\mathbf C}}{\Gamma_{\mathbf C}}(w)
+\le\log|w|+O(1)$ with $|w|\le|t|+|l|+3$.
+For $\zeta_K$ apply the same argument to $\xi_K$, which satisfies
+$\xi_K(0)=\xi_K(1)\ne0$.
+\end{proof}
+
+\begin{lemma}\label{lem:A-local}
+Let $\psi$ be primitive and $t\in\R$.
+\textup{(a)} The number of zeros $\rho$ of $\Lambda(\cdot,\psi)$ with
+$|\gamma-t|\le1$ is at most $A_1\log q_\psi(t)$.
+\textup{(b)} For $\frac12\le\sigma\le2$,
+\[
+ \frac{L'}L(s,\psi)+\frac{\one_{\psi\ {\rm trivial}}}{s-1}
+ =\sum_{|\gamma-t|\le1}\frac1{s-\rho}+O\big(\log q_\psi(t)\big).
+\]
+\end{lemma}
+\begin{proof}
+(a) Apply \eqref{eq:A-re} at $s=2+it$. There
+$|\frac{L'}L(s,\psi)|\le|\frac{\zeta_K'}{\zeta_K}(2)|$, so the sum over
+zeros is at most $\frac12\log q_\psi(t)+O(1)$. Each term is
+non-negative, and is at least $\frac15$ when $|\gamma-t|\le1$, because
+$1\le2-\beta\le2$. (For trivial $\psi$ the extra terms are $O(1)$.)
+(b) Subtract the partial-fraction expansion at $s'=2+it$ from that at
+$s$. The constant $b$ cancels. The difference of the
+$\Gamma_{\mathbf C}$ terms is $O(1)$ by the bound for
+$(\Gamma'/\Gamma)'$ in (H2), since both arguments have real part at
+least $\frac12$ and differ by $2-\sigma\le\frac32$. Also
+$\frac{L'}L(s',\psi)=O(1)$. For zeros with $|\gamma-t|>1$,
+$|\frac1{s-\rho}-\frac1{s'-\rho}|\le\frac2{|\gamma-t|^2}$. By (a)
+applied at the heights $t\pm k$, and since
+$\log q_\psi(t\pm k)\le\log q_\psi(t)+2\log(k+1)$, these contribute
+$O(\sum_k k^{-2}\log(q_\psi(t)(k+1)^2))=O(\log q_\psi(t))$. For zeros with
+$|\gamma-t|\le1$, the terms $\frac1{s'-\rho}$ have modulus at most $1$,
+and by (a) there are $O(\log q_\psi(t))$ of them. For trivial $\psi$
+the term $\frac1s$ is $O(1)$, and $\frac1{s-1}$ is moved to the left.
+\end{proof}
+
+\subsection{The zero-free region}
+
+\begin{lemma}\label{lem:A-zfr}
+Let $\psi$ be primitive and non-trivial, and let $\rho_0=\beta_0+i\gamma_0$
+be a zero of $L(s,\psi)$ with $\beta_0>\frac12$. Put
+$a=\log\big(q_\psi(2|\gamma_0|+2|l|+3)^2\big)$. Then
+$1-\beta_0\ge c_0/a$, with $c_0=1/(310B)$ and $B$ as below, except in one
+case: $\psi$ is real and $\rho_0$ is real. A real $\psi$ has at most one
+real zero, counted with multiplicity, in $[1-c_0/\log(9q_\psi),1)$.
+\end{lemma}
+\begin{proof}
+Note $a\ge\log27>1$. Let $\psi_2$ be $\psi^2$ modulo $\mathfrak f$. For
+$\fa$ coprime to $\mathfrak f$ we have
+$3+4\operatorname{Re}(\psi(\fa)\Nm\fa^{-i\gamma_0})
+ +\operatorname{Re}(\psi_2(\fa)\Nm\fa^{-2i\gamma_0})\ge0$, and for other
+$\fa$ only the first term survives. Hence, for $\sigma>1$,
+\begin{equation}\label{eq:A-341}
+ 0\le-3\frac{\zeta_K'}{\zeta_K}(\sigma)
+ -4\operatorname{Re}\frac{L'}L(\sigma+i\gamma_0,\psi)
+ -\operatorname{Re}\frac{L'}L(\sigma+2i\gamma_0,\psi_2).
+\end{equation}
+The Dirichlet series of $-\frac{L'}L(\cdot,\psi_2)$ and of
+$-\frac{L'}L(\cdot,\psi_2^*)$ differ only at powers of primes
+$\fp\mid\mathfrak f$, by at most
+$\sum_{\fp\mid\mathfrak f}\log\Nm\fp/(\Nm\fp-1)\le\log\Nm\mathfrak f\le a$.
+The conductor of $\psi_2^*$ divides $\mathfrak f$ and its frequency is
+$2l$, so $q_{\psi_2^*}(2\gamma_0)\le e^a$, and also
+$q_\psi(\gamma_0)\le e^a$. Take $1<\sigma\le2$ and write $u=\sigma-1$.
+Below, $B=8A_0+4$; since $a\ge1$, every bounded term below is at most a constant multiple of $a$, and $B$ absorbs them.
+
+\emph{Case 1: $\psi$ not real.} Then $\psi_2^*$ is non-trivial. By
+\eqref{eq:A-upper}, keeping only $\rho_0$ in the second term and no zero
+in the third,
+$0\le\frac3u-\frac4{\sigma-\beta_0}+Ba$. With $u=\delta/a$ and
+$\delta=1/(2B)$ this gives $\frac4{\sigma-\beta_0}\le7Ba$, so
+$1-\beta_0\ge\frac4{7Ba}-\frac1{2Ba}=\frac1{14Ba}$.
+
+\emph{Case 2: $\psi$ real and $|\gamma_0|\ge g:=1/(20Ba)$.} Here $l=0$
+and $\psi_2^*$ is trivial. Lemma~\ref{lem:A-explicit} for $\zeta_K$ at
+$\sigma+2i\gamma_0$ gives the extra term
+$\frac u{u^2+4\gamma_0^2}\le\frac u{4g^2}=100B^2a^2u$, and
+$\operatorname{Re}\frac1{\sigma+2i\gamma_0}\le1$. With $u=\delta/a$ and
+$\delta=1/(100B)$, the inequality becomes
+$0\le\frac3u-\frac4{\sigma-\beta_0}+2Ba$, so
+$\frac4{\sigma-\beta_0}\le302Ba$ and
+$1-\beta_0\ge\frac4{302Ba}-\frac1{100Ba}>\frac1{310Ba}$.
+
+\emph{Case 3: $\psi$ real, $\rho_0$ not real, $|\gamma_0|<g$.} The
+coefficients of $-\frac{\zeta_K'}{\zeta_K}-\frac{L'}L(\cdot,\psi)$ are
+$\Lambda_K(\fa)(1+\psi(\fa))\ge0$. Since $\psi$ is real, $\bar\rho_0$ is
+also a zero. By Lemma~\ref{lem:A-explicit} at real $\sigma$,
+\[
+ 0\le\frac1u+Ba-\frac{2x}{x^2+\gamma_0^2},\qquad x=\sigma-\beta_0.
+\]
+Put $\lambda=1/(2B)$, $\varepsilon=\frac1{10}$, $u=\lambda/a$, and
+suppose $1-\beta_0\le\varepsilon\lambda/a$. Then
+$\lambda/a\le x\le(1+\varepsilon)\lambda/a$ and
+$|\gamma_0|<g=\varepsilon\lambda/a\le x$. The function
+$x\mapsto x/(x^2+\gamma_0^2)$ decreases for $x\ge|\gamma_0|$, so
+$\frac{2x}{x^2+\gamma_0^2}\ge\frac{2a}\lambda\cdot
+\frac{1+\varepsilon}{(1+\varepsilon)^2+\varepsilon^2}>1.80\frac a\lambda$,
+while $\frac1u+Ba=1.5\frac a\lambda$. This is a contradiction. So
+$1-\beta_0>\varepsilon\lambda/a=1/(20Ba)$.
+
+\emph{At most one real zero.} If $\psi$ is real and $\beta_1\ge\beta_2$
+are real zeros in $[1-\varepsilon\lambda/a,1)$, counted with
+multiplicity, where now $a=\log(9q_\psi)$, the same inequality with both
+zeros gives $0\le\frac a\lambda(1.5-\frac2{1+\varepsilon})<0$.
+
+In Cases 1--3 the bound is at least $1/(310Ba)$. In the last step,
+$c_0/\log(9q_\psi)\le\varepsilon\lambda/\log(9q_\psi)$.
+\end{proof}
+
+\begin{lemma}\label{lem:A-zeta}
+There are $\beta_K<1$ and $c_0'>0$, depending only on $K$, such that
+every zero $\rho_0=\beta_0+i\gamma_0$ of $\zeta_K$ with $\beta_0>\frac12$
+satisfies $\beta_0\le\beta_K$ if $|\gamma_0|<1$, and
+$1-\beta_0\ge c_0'/\log(|d_K|(2|\gamma_0|+3)^2)$ if $|\gamma_0|\ge1$.
+\end{lemma}
+\begin{proof}
+The inequality $|\zeta_K(\sigma)^3\zeta_K(\sigma+it)^4\zeta_K(\sigma+2it)|\ge1$
+of Lemma~\ref{lem:A-one} shows $\zeta_K(1+it)\ne0$ for $t\ne0$, and
+$\zeta_K$ has a pole at $1$. So the finitely many zeros with
+$|\gamma_0|\le1$ have real part $<1$; let $\beta_K$ be the largest. For
+$|\gamma_0|\ge1$ use \eqref{eq:A-341} with $\psi=\psi_2=1$. Compared with
+Case 1 of Lemma~\ref{lem:A-zfr}, Lemma~\ref{lem:A-explicit} adds the
+terms $4\operatorname{Re}\frac1{u+i\gamma_0}+\operatorname{Re}\frac1{u+2i\gamma_0}
+\le5u\le5$ and $4\operatorname{Re}\frac1{\sigma+i\gamma_0}+\operatorname{Re}\frac1{\sigma+2i\gamma_0}\le5$. So
+$0\le\frac3u-\frac4{\sigma-\beta_0}+(B+12)a$ with
+$a=\log(|d_K|(2|\gamma_0|+3)^2)\ge1$, and Case 1 gives
+$1-\beta_0\ge1/(14(B+12)a)$.
+\end{proof}
+
+\begin{lemma}[Landau--Page]\label{lem:A-page}
+Let $Q\ge3$. Among the real primitive non-trivial characters $\chi$ with
+$q_\chi\le Q$, at most one has a real zero in $[1-c_1/\log Q,1)$, where
+$c_1>0$ depends only on $K$.
+\end{lemma}
+\begin{proof}
+Let $\chi_1\ne\chi_2$ be two such characters with real zeros $\beta_1$,
+$\beta_2$, and let $\chi_{12}$ be $\chi_1\chi_2$ modulo
+$\mathfrak f_1\mathfrak f_2$. It is not induced from the trivial
+character, since otherwise $\chi_1=\chi_2$ on ideals coprime to
+$\mathfrak f_1\mathfrak f_2$, and the two primitive characters would
+coincide. Let
+$F=\zeta_KL(\cdot,\chi_1)L(\cdot,\chi_2)L(\cdot,\chi_{12})$. The
+coefficient of $-F'/F$ at $\fp^k$ is
+$\log\Nm\fp\,(1+x)(1+y)\ge0$ if $\fp\nmid\mathfrak f_1\mathfrak f_2$,
+where $x=\chi_1(\fp)^k$ and $y=\chi_2(\fp)^k$, and is
+$\log\Nm\fp\,(1+x)$ or $\log\Nm\fp\,(1+y)$ or $\log\Nm\fp$ otherwise.
+So $-F'/F(\sigma)\ge0$ for $\sigma>1$. As in the proof of
+Lemma~\ref{lem:A-zfr}, passing from $\chi_{12}$ to $\chi_{12}^*$ costs at
+most $\log\Nm(\mathfrak f_1\mathfrak f_2)\le2\log Q$, and
+$q_{\chi_{12}^*}\le Q^2$. By \eqref{eq:A-upper},
+\[
+ 0\le\frac1u-\frac1{\sigma-\beta_1}-\frac1{\sigma-\beta_2}+B'\log Q,
+ \qquad u=\sigma-1\in(0,1],
+\]
+with $B'$ depending only on $K$. If $\beta_1,\beta_2\ge1-\varepsilon\lambda/\log Q$
+with $\lambda=1/(2B')$, $\varepsilon=\frac1{10}$ and $u=\lambda/\log Q$,
+this gives $0\le\frac{\log Q}\lambda(1.5-\frac2{1.1})<0$. Take
+$c_1=\varepsilon\lambda$.
+\end{proof}
+
+\subsection{Siegel's bound}
+
+\begin{lemma}\label{lem:A-convex}
+Let $\chi$ be primitive, non-trivial, of frequency $0$, with $q=q_\chi$.
+Then
+\textup{(i)} $|L(s,\chi)|\le A_2\log q$ for $|\sigma-1|\le1/\log q$,
+$|t|\le2$;
+\textup{(ii)} $|L'(\sigma,\chi)|\le2A_2\log^2q$ for
+$1-\frac1{2\log q}\le\sigma\le1$;
+\textup{(iii)} $|L(s,\chi)|\le A_2q^{1/2}$ for $\frac12\le\sigma\le4$,
+$|t|\le2$.
+\end{lemma}
+\begin{proof}
+$L(s,\chi)=\Lambda(s,\chi)q^{-s/2}/\Gamma_{\mathbf C}(s)$ is entire of
+finite order, since $1/\Gamma$ is entire of order $1$. Let
+$0<\delta\le\frac12$. On $\sigma=1+\delta$,
+$|L|\le\zeta_K(1+\delta)\le A_0/\delta$. On $\sigma=-\delta$, the
+functional equation gives
+$|L(s,\chi)|=q^{1/2+\delta}|\Gamma_{\mathbf C}(1-s)/\Gamma_{\mathbf C}(s)|
+\,|L(1-s,\bar\chi)|$. Here $|(2\pi)^{2s-1}|\le1$ and
+$|\Gamma(1-s)/\Gamma(s)|=|s|\,|\Gamma(1+\delta+it)|/|\Gamma(1-\delta+it)|
+\ll(1+|t|)^{1+2\delta}$ by (H2). As $(1+|t|)\le2|s+2|$ there, (H5) gives
+\[
+ |L(s,\chi)|\le\frac{A}{\delta}\big(q^{1/2+\delta}|s+2|^{1+2\delta}\big)^{\theta},
+ \qquad\theta=\frac{1+\delta-\sigma}{1+2\delta},
+ \qquad -\delta\le\sigma\le1+\delta.
+\]
+(i) Take $\delta=1/\log q$. This is at most $\frac12$, because
+$q\ge8>e^2$: if $\mathfrak f=(1)$ then $\chi$ is a non-trivial class group
+character, so $h_K\ge2$ and $|d_K|\ge15$; if $\Nm\mathfrak f\ge2$ then
+$q\ge8$ when $|d_K|\ge4$, while for $|d_K|=3$ there is no prime ideal of
+norm $2$, so $\Nm\mathfrak f\ge3$. For $\sigma\ge1-\delta$ we have
+$\theta\le2\delta$, so $q^{(1/2+\delta)\theta}\le e^{3}$ and
+$|s+2|^{(1+2\delta)\theta}\le5^{4\delta}\le25$.
+(ii) For real $\sigma_0$ in the range, the disc of radius
+$\delta/2=1/(2\log q)$ about $\sigma_0$ lies in the region of (i). Use
+Cauchy's estimate.
+(iii) Take $\delta=\frac12$. For $\frac12\le\sigma\le\frac32$, $\theta\le\frac12$.
+For $\sigma\ge\frac32$, $|L|\le\zeta_K(\frac32)$.
+\end{proof}
+
+\begin{lemma}\label{lem:A-estermann}
+Let $\chi_1\ne\chi_2$ be real primitive non-trivial characters,
+$Q=q_{\chi_1}q_{\chi_2}$, and let $F$ be as in the proof of
+Lemma~\ref{lem:A-page}, with residue $\lambda>0$ at $s=1$. Then for
+$\frac78\le\sigma<1$,
+\[
+ F(\sigma)\ge\frac12-\frac{A_3\lambda}{1-\sigma}Q^{A_3(1-\sigma)}.
+\]
+\end{lemma}
+\begin{proof}
+$F$ is a Dirichlet series over ideals with non-negative coefficients and
+constant term $1$, by the computation in Lemma~\ref{lem:A-page} (the
+logarithm of $F$ has non-negative coefficients). The factors
+$L(\cdot,\chi_1)$, $L(\cdot,\chi_2)$ and $L(\cdot,\chi_{12})$ are entire
+(the last is $L(\cdot,\chi_{12}^*)$ times finitely many entire Euler
+factors), so $F(s)-\lambda/(s-1)$ is entire. Write
+$F(s)=\sum_mb_m(2-s)^m$ near $s=2$. Then
+$b_m=\frac1{m!}\sum_\fa c_\fa(\log\Nm\fa)^m\Nm\fa^{-2}\ge0$ and
+$b_0=F(2)\ge1$. Since $\frac1{s-1}=\sum_m(2-s)^m$,
+$F(s)-\frac\lambda{s-1}=\sum_m(b_m-\lambda)(2-s)^m$ for all $s$.
+
+On the circle $|s-2|=\frac32$ we have $\sigma\ge\frac12$, $|t|\le\frac32$
+and $|s-1|\ge\frac12$. There $\zeta_K=O(1)$, Lemma~\ref{lem:A-convex}(iii)
+bounds $L(s,\chi_i)$ by $A_2q_{\chi_i}^{1/2}$ and $L(s,\chi_{12}^*)$ by
+$A_2Q^{1/2}$, and the extra Euler factors of $\chi_{12}$ have modulus at
+most $\prod_{\fp\mid\mathfrak f_1\mathfrak f_2}(1+\Nm\fp^{-1/2})\le
+2^{\omega(\mathfrak f_1\mathfrak f_2)}\le Q$. Also
+$\lambda\ll\log^3Q\cdot Q$ by Lemma~\ref{lem:A-convex}(i). So
+$|F(s)-\frac\lambda{s-1}|\le\mathcal M:=A_4Q^{3}$ on the circle, and
+Cauchy's estimate gives $|b_m-\lambda|\le\mathcal M(\frac23)^m$.
+
+Let $x=2-\sigma\in(1,\frac98]$ and let $m_0\ge1$. Since $b_m\ge0$ and
+$b_0\ge1$,
+\[
+ F(\sigma)=\frac\lambda{\sigma-1}+\sum_{m<m_0}(b_m-\lambda)x^m
+   +\sum_{m\ge m_0}(b_m-\lambda)x^m
+ \ge\frac\lambda{\sigma-1}+1-\lambda\frac{x^{m_0}-1}{x-1}
+   -\mathcal M\sum_{m\ge m_0}(\tfrac34)^m .
+\]
+As $x-1=1-\sigma$, the first and third terms combine to
+$-\lambda x^{m_0}/(1-\sigma)$. Choose
+$m_0=\lceil\log(8\mathcal M)/\log\frac43\rceil\le A_3\log Q$, so that
+the last sum is at most $\frac12$. Finally
+$x^{m_0}\le e^{m_0(1-\sigma)}\le Q^{A_3(1-\sigma)}$.
+\end{proof}
+
+\begin{lemma}[Siegel]\label{lem:A-siegel}
+For every $\varepsilon>0$ there is $c(\varepsilon)>0$ such that every
+real zero $\beta$ of $L(s,\chi)$, for every real primitive non-trivial
+$\chi$, satisfies $1-\beta\ge c(\varepsilon)q_\chi^{-\varepsilon}$. The
+constant $c(\varepsilon)$ is ineffective.
+\end{lemma}
+\begin{proof}
+Let $0<\varepsilon\le\frac18$. If no real primitive $\chi$ has a real
+zero in $(1-\varepsilon,1)$, then $1-\beta\ge\varepsilon$ for all of
+them. Otherwise fix one such character $\chi_1$, with zero $\beta_1$; it
+depends only on $\varepsilon$. Let $\chi\ne\chi_1$ be real primitive with
+$q=q_\chi$, and apply Lemma~\ref{lem:A-estermann} to $(\chi_1,\chi)$ at
+$\sigma=\beta_1$, where $F(\beta_1)=0$. With $Q=q_{\chi_1}q$ this gives
+$\lambda\ge(1-\beta_1)Q^{-A_3\varepsilon}/(2A_3)$. Now
+$\lambda=\operatorname{Res}_{s=1}\zeta_K\cdot L(1,\chi_1)L(1,\chi)L(1,\chi_{12})$.
+The factor $L(1,\chi_1)$ depends only on $\varepsilon$, and
+$L(1,\chi_{12})\le A_2\log Q\cdot2^{\omega(\mathfrak f_1\mathfrak f)}
+\ll_\varepsilon Q^{\varepsilon}$ by Lemma~\ref{lem:A-convex}(i) and the
+divisor bound for ideals. Hence
+$L(1,\chi)\ge c'(\varepsilon)q^{-(A_3+1)\varepsilon}$. Here $L(\sigma,\chi)$
+is real, positive for $\sigma>1$, and non-zero at $\sigma=1$
+(Lemma~\ref{lem:A-one}), so $L(1,\chi)>0$. If
+$\beta\ge1-\frac1{2\log q}$, the mean value theorem and
+Lemma~\ref{lem:A-convex}(ii) give
+$L(1,\chi)=L(1,\chi)-L(\beta,\chi)\le(1-\beta)\,2A_2\log^2q$. In either
+case $1-\beta\ge c''(\varepsilon)q^{-(A_3+2)\varepsilon}$. For
+$\chi=\chi_1$ the bound holds with a constant depending only on
+$\varepsilon$. Replace $\varepsilon$ by $\varepsilon/(A_3+2)$.
+\end{proof}
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:A-main}}{Proof of Theorem A.1}}
+
+We may take $X\ge X_0(K)$, since otherwise \eqref{eq:A-main} holds
+trivially with no exceptional character, because the left side is
+$O(X)$ by \eqref{eq:A-coeff}. Put
+\[
+ \mathcal L=\log X,\qquad T_0=e^{\sqrt{\mathcal L}},\qquad
+ c=\min\big(c_0/4,\ c_0'/4,\ c_1/2\big),\qquad
+ \sigma_1=1-\frac c{2\sqrt{\mathcal L}},\qquad
+ \kappa=1+\frac1{\mathcal L}.
+\]
+
+\emph{The exceptional character.} By Lemma~\ref{lem:A-page} with
+$Q=|d_K|T_0$, for which $\log Q\le2\sqrt{\mathcal L}$, at most one real
+primitive non-trivial $\chi^*$ with $\Nm\fd^*\le T_0$ has a real zero in
+$[1-c/\sqrt{\mathcal L},1)$. If it exists, call it exceptional, and let
+$\beta$ be that zero. It is unique and simple by Lemma~\ref{lem:A-zfr},
+since $c/\sqrt{\mathcal L}\le c_0/\log(9q_{\chi^*})$. Also $\chi^*$ is
+quadratic and $\beta>\frac12$. Lemma~\ref{lem:A-siegel} gives
+\eqref{eq:A-siegel}.
+
+\emph{Zeros near the line $\sigma=1$.} Let $\psi$ be primitive with
+$\Nm\mathfrak f,|l|\le T_0$, and let $\rho$ be a zero with
+$|\gamma|\le T_0+2$. Then
+$\log(q_\psi(2|\gamma|+2|l|+3)^2)\le\log|d_K|+\sqrt{\mathcal L}
++2\log(5T_0+7)\le4\sqrt{\mathcal L}$. By Lemma~\ref{lem:A-zfr} and the
+choice of $c$, either $\beta_\rho<1-c/\sqrt{\mathcal L}$, or $\psi$ is
+real and $\rho$ is its unique real zero in $[1-c/\sqrt{\mathcal L},1)$.
+In the second case $\psi=\chi^*$, by the definition of the exceptional
+character. For trivial $\psi$, Lemma~\ref{lem:A-zeta} gives
+$\beta_\rho<1-c/\sqrt{\mathcal L}$ for all such zeros once $X_0(K)$ is so
+large that $c/\sqrt{\mathcal L}<1-\beta_K$.
+
+\emph{Reduction to primitive characters.} Let $\psi$ be as in the theorem,
+with primitive $\psi^*$ of conductor $\mathfrak f\mid\mathfrak m$. The
+two sums $\sum_{\Nm\fa\le X}\Lambda_K\psi$ and
+$\sum_{\Nm\fa\le X}\Lambda_K\psi^*$ differ only at powers of the at most
+$\log_2\Nm\mathfrak m\le2\sqrt{\mathcal L}$ prime ideals dividing
+$\mathfrak m$. Each such $\fp$ contributes at most $\mathcal L$. Also
+$\psi=\psi_0$ with $l=0$ if and only if $\psi^*$ is trivial, and
+$\psi\sim\chi^*$ if and only if $\psi^*=\chi^*$. So we may assume that
+$\psi$ is primitive.
+
+\emph{Perron's formula.} By Lemma~\ref{lem:A-local}(a) there are
+$O(\sqrt{\mathcal L})$ ordinates of zeros of $L(\cdot,\psi)$ in
+$[T_0,T_0+1]$, and likewise in $[-T_0-1,-T_0]$. Split each interval into
+$A_5\sqrt{\mathcal L}$ equal parts, with $A_5$ larger than the implied constant. One part contains no ordinate; let
+$T_1$, respectively $-T_2$, be its midpoint. Then $T_1,T_2\in[T_0,T_0+1]$,
+and every zero has $|\gamma-T_1|,|\gamma+T_2|\ge1/(2A_5\sqrt{\mathcal L})$.
+By (H3) and \eqref{eq:A-coeff}, exactly as in \cite[Ch.~17]{Dav},
+\[
+ \sum_{\Nm\fa\le X}\Lambda_K(\fa)\psi(\fa)
+ =\frac1{2\pi i}\int_{\kappa-iT_2}^{\kappa+iT_1}
+   \Big(-\frac{L'}L(s,\psi)\Big)\frac{X^s}s\,ds
+   +O\Big(\frac{X\mathcal L^2}{T_0}+\mathcal L\Big).
+\]
+(The unequal heights cost $O(X\mathcal L/T_0)$, since
+$|\frac{L'}L(\kappa+it,\psi)|\le-\frac{\zeta_K'}{\zeta_K}(\kappa)\le2\mathcal L$.)
+Write
+\[
+ -\frac{L'}L(s,\psi)=\frac{\one_{\psi\ {\rm trivial}}}{s-1}
+ -\frac{\one_{\psi=\chi^*}}{s-\beta}+G(s).
+\]
+For $\theta\in\{1,\beta\}$ and $X>1$, closing the contour to the left
+gives
+$\frac1{2\pi i}\int_{(\kappa)}\frac{X^s}{s(s-\theta)}ds
+=\frac{X^\theta-1}\theta$, and the parts with $t>T_1$ or $t<-T_2$ are
+$O(X/T_0)$. So the two explicit terms give
+$X\one_{\psi\,\rm trivial}-\frac{X^\beta}\beta\one_{\psi=\chi^*}+O(X/T_0+1)$.
+
+\emph{The remainder.} The function $G$ is holomorphic in the rectangle
+$\sigma_1\le\sigma\le\kappa$, $-T_2\le t\le T_1$: in it, $L(\cdot,\psi)$
+has no zero other than $\beta$ (when $\psi=\chi^*$ and $\beta\ge\sigma_1$;
+$\beta$ may also lie to the left of $\sigma_1$), and $\zeta_K$ has its
+only pole at $1$; both singular terms are removed exactly. By Lemma~\ref{lem:A-local}(b), whose sum includes $\beta$
+when $\psi=\chi^*$ and $|t|\le1$, the terms $\pm1/(s-1)$ and
+$\pm1/(s-\beta)$ cancel exactly, and for $s$ in the rectangle
+\[
+ G(s)=-\sum_{|\gamma-t|\le1,\ \rho\ne\beta}\frac1{s-\rho}
+ +O\big(\sqrt{\mathcal L}\big),
+\]
+with $O(\sqrt{\mathcal L})$ terms in the sum. (For $|t|>1$ the term
+$1/(s-\beta)$ is $O(1)$.) On the left edge every zero in the sum has
+$\beta_\rho<1-c/\sqrt{\mathcal L}$, so $|s-\rho|\ge c/(2\sqrt{\mathcal L})$
+and $G=O(\mathcal L)$. On the horizontal edges
+$|s-\rho|\ge1/(2A_5\sqrt{\mathcal L})$, so again $G=O(\mathcal L)$. By
+Cauchy's theorem,
+\[
+ \Big|\frac1{2\pi i}\int_{\kappa-iT_2}^{\kappa+iT_1}G(s)\frac{X^s}s\,ds\Big|
+ \ll\mathcal LX^{\sigma_1}\int_{-T_0-1}^{T_0+1}\frac{dt}{|\sigma_1+it|}
+   +\frac{\mathcal L}{T_0}\int_{\sigma_1}^{\kappa}X^\sigma d\sigma
+ \ll X\mathcal L^{3/2}e^{-\frac c2\sqrt{\mathcal L}}+\frac X{T_0},
+\]
+since $\int_{\sigma_1}^{\kappa}X^\sigma d\sigma\le eX/\mathcal L$.
+Collecting terms gives \eqref{eq:A-main} with $c/3$ in place of $c$, for
+$X\ge X_0(K)$. \qed
+
+\paragraph{Remark on the range used in the main text.}
+The main text applies Theorem~\ref{thm:A-main} only with
+$\Nm\mathfrak m\le\exp(O(\mathcal L^{1/10}\log\mathcal L))$ and
+$|l|\le\mathcal L^{O(1)}$, and at every scale $Y\in[X/5,X]$ separately,
+with $\chi^*$ and $\beta$ depending on $Y$
+(Proposition~\ref{prop:model}(b), item 3). The constant $c(\varepsilon)$
+in \eqref{eq:A-siegel} does not depend on $Y$, which is what item 3 uses.
+
+\subsection{Adversarial self-review}\label{app:review}
+
+The drafting system re-read this appendix as a hostile referee. This
+is not an independent review. The points examined, and the findings,
+were as follows.
+\begin{enumerate}
+\item \emph{Uniformity in the frequency.} The frequency enters only
+through $\Gamma_{\mathbf C}(s+|l|/2)$. It is kept in $q_\psi(t)$ in
+\eqref{eq:A-upper}, and the difference of $\Gamma$ terms in
+Lemma~\ref{lem:A-local}(b) is bounded uniformly in $l$. Every later
+step uses only these two lemmas. In particular the constants $c_0$,
+$c_1$ and $c$ do not depend on $l$. No gap found.
+\item \emph{Exceptional zero close to the contour.} An exceptional zero
+may lie on either side of $\sigma_1$, or on it, so no bound for
+$1/|s-\beta|$ on the left edge is available. This is why the term
+$1/(s-\beta)$ is removed from $-L'/L$ before the contour is moved and
+evaluated exactly. A first draft of the remainder estimate carried an
+$O(1/|s-\beta|)$ term on the left edge; it was removed after checking
+that the two $1/(s-\beta)$ terms cancel exactly.
+\item \emph{Zeros of $\zeta_K$.} Lemma~\ref{lem:A-zfr} is stated for
+non-trivial $\psi$, but the contour argument for trivial $\psi$ needs a
+zero-free region for $\zeta_K$. A first draft omitted this. It is now
+Lemma~\ref{lem:A-zeta}.
+\item \emph{Real characters have frequency $0$.} Needed to say that only
+$l=0$ characters can be exceptional, and that $\psi_2^*$ is trivial only
+for real $\psi$. Proved in Lemma~\ref{lem:A-real}.
+\item \emph{The identity $\operatorname{Re}b=-\sum\operatorname{Re}1/\rho$.}
+It needs $\Lambda(0,\psi)\ne0$, which is $L(1,\psi)\ne0$. This is proved
+in Lemma~\ref{lem:A-one}, separately for real and non-real $\psi$. The
+rearrangement is of a series of non-negative terms.
+\item \emph{Gap between Cases 2 and 3 of Lemma~\ref{lem:A-zfr}.} The
+first draft used $|\gamma_0|\ge\delta/a$ in Case 2 and
+$|\gamma_0|<\varepsilon\lambda/a$ in Case 3, with
+$\delta/a>\varepsilon\lambda/a$, which leaves ordinates in between
+uncovered. Case 2 now uses the threshold $g=\varepsilon\lambda/a$ of
+Case 3, at the cost of a smaller constant. The numerical inequalities
+in Lemmas~\ref{lem:A-zfr} and~\ref{lem:A-page} are re-checked exactly
+by \texttt{checks/appendix\_constants\_check.py}.
+\item \emph{Page across different moduli.} $\chi_{12}$ is not principal
+because the two primitive characters differ. The non-negativity of the
+coefficients of $-F'/F$ was checked at primes dividing either conductor.
+\item \emph{Siegel.} The auxiliary $F$ uses $\chi_{12}$ modulo
+$\mathfrak f_1\mathfrak f_2$, not its primitive version, so that the
+coefficients are non-negative; its entirety and the bounds on the circle
+were checked. The proof is ineffective only through the choice of
+$\chi_1$, as in the classical case.
+\item \emph{Citations.} (H1)--(H5) are classical. The section and
+chapter numbers given for \cite{Neu}, \cite{IK} and \cite{Dav} were
+checked on 26 November 2026 against published tables of contents and,
+for \cite[\S3.8]{IK}, against its citation in \cite{GS}, not against the
+books themselves. No theorem number is given for \cite{MV07} or
+\cite{Rad59}; the statements themselves are standard. The only non-elementary input
+specific to Gr\"o\ss encharaktere is (H1), Hecke's functional equation
+with the stated gamma factor.
+\item \emph{Fresh-model read.} A separate model run, given only this
+appendix and the source, found no fatal point and no gap, and seven minor
+points: $\delta\le\frac12$ in Lemma~\ref{lem:A-convex}; the weights of the
+$1/s$ terms in Lemma~\ref{lem:A-zeta}; the constant in (H3); the wording
+on where $\beta$ lies; a weaker-than-necessary horizontal-edge bound;
+three unnamed standard facts; and $\alpha\ne0$ in
+Lemma~\ref{lem:A-real}. All seven were corrected.
+\end{enumerate}
+Verdict of this self-review: no remaining gap was found. The proof is
+classical in every step, but a human specialist has not checked it.

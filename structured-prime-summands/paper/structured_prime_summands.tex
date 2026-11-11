@@ -1,0 +1,1387 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\TT}{\mathbf T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ee}[1]{e\!\left(#1\right)}
+\newcommand{\lam}{\Lambda'}
+\newcommand{\cz}{c_z}
+\newcommand{\sfC}{\mathcal C_{\mathrm{sf}}}
+\newcommand{\Sing}{\mathfrak S}
+\newcommand{\MM}{\mathfrak M}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\fb}{\mathfrak b}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\fq}{\mathfrak q}
+\newcommand{\fd}{\mathfrak d}
+\DeclareMathOperator{\rad}{rad}
+\setlength{\emergencystretch}{3em}
+\title{Primes \texorpdfstring{$x^2+ny^2$}{x2+ny2} with \texorpdfstring{$x,y$}{x,y}
+prime as summands in binary additive problems}
+\author{Maxwell Flanagan}
+\date{November 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+Not submitted and not refereed. It was produced with
+substantial assistance from AI systems (Anthropic Claude, OpenAI Codex),
+which drafted the arguments and the checking scripts. All review to date
+is by AI systems; no human specialist has checked any of it. The results
+rely on the inputs from Green--Sawhney \cite{GS} listed in
+Section~\ref{sec:inputs}. Their Proposition~8.3, which the source proves
+only in sketch, is proved here in Appendix~\ref{app:prop83} from
+classical facts about Hecke $L$-functions; that proof too has been
+checked only by AI systems. Novelty is not established. Nothing here
+proves the binary Goldbach conjecture.}}
+\end{center}
+
+\begin{abstract}
+Green and Sawhney proved an asymptotic formula for the number of primes of
+the form $x^2+ny^2$ with $x$ and $y$ prime, for $n\equiv0,4\pmod 6$. We
+derive two consequences for binary additive problems. Let $n(H)=6$ if
+$H\equiv2\pmod3$ and $n(H)=4$ otherwise. First, for every $A>0$, all but
+$O_A(N/\log^AN)$ even integers $H\le N$ can be written as
+$H=p+x^2+n(H)y^2$, where $p$, $x$, $y$ and $x^2+n(H)y^2$ are all prime.
+Second, uniformly for even $H\in[X,2X]$, we give an asymptotic formula
+for the weighted number of primes $r=x^2+4y^2\le X$ with $x$, $y$ prime
+and $H-r$ squarefree. In particular every sufficiently large even integer is such a
+prime plus a squarefree number. Both results use a form of the
+Green--Sawhney coordinate transfer that is uniform in an additive
+frequency. The first also uses their Cram\'er model evaluated in
+arithmetic progressions to moduli of polylogarithmic size; the second
+needs only fixed moduli. The uniform transfer follows from
+their Propositions 4.2--4.4, because a quadratic phase does not change a
+Gowers $U^k$ norm when $k\ge3$. The exceptional-set result also uses a
+form of the transfer restricted to residue classes modulo $d$, with a
+saving of $g(d)/\phi(d)$ for an explicit, slowly growing $g$. All
+constants are ineffective.
+\end{abstract}
+
+\section{Introduction and results}
+
+Write $\PP$ for the set of primes, $\Lambda$ for the von Mangoldt
+function, and $Q_n(x,y)=x^2+ny^2$. Green and Sawhney \cite[Theorem
+1.1]{GS} proved that for $n\equiv0$ or $4\pmod6$ and
+$W\in C_0^\infty(\R^2)$,
+\[
+ \sum_{x,y\in\Z}\Lambda(x)\Lambda(y)\Lambda(x^2+ny^2)
+   W\Big(\frac xN,\frac yN\Big)
+ =\kappa_nN^2\int_{\R^2}W
+   +O_{W,n}\Big(\frac{N^2(\log\log N)^2}{\log N}\Big),
+\]
+where $\kappa_n$ is the prime-ordered Euler product \cite[(1.1)]{GS}.
+We use only $n\in\{4,6\}$.
+
+For even $H$ put $n(H)=6$ if $H\equiv2\pmod3$ and $n(H)=4$ otherwise.
+Some branch is needed: if $x,y>3$ are prime then $x^2+4y^2\equiv2\pmod3$,
+so for $H\equiv2\pmod 3$ the number $H-x^2-4y^2$ is divisible by $3$.
+With the stated choice, $H-x^2-n(H)y^2$ is coprime to $6$ whenever $x,y>3$
+are prime.
+
+\begin{theorem}\label{thm:almost-all}
+Let $A>0$. For all sufficiently large $N$, in terms of $A$ and
+ineffectively, the number of even $H\in(N,2N]$ that cannot be written as
+\[
+ H=p+x^2+n(H)y^2,\qquad p,\ x,\ y,\ x^2+n(H)y^2\in\PP,
+\]
+is at most $N/(\log N)^A$.
+\end{theorem}
+
+Theorem~\ref{thm:almost-all} is deduced from a weighted lower bound,
+Theorem~\ref{thm:weighted}, which holds at every $H$ outside the
+exceptional set.
+
+For the second result take $n=4$ and $\chi_p=(\frac{-1}p)$. Then
+\begin{equation}\label{eq:kappa4}
+ \kappa_4=2\prod_{p>2}\frac{p(p-\chi_p-2)}{(p-1)^2},
+\end{equation}
+in the prime-ordered sense of \cite[(1.1)]{GS}. For even $H$ set
+$\rho_2(H)=0$, and for odd primes $p$ set
+\begin{equation}\label{eq:rho}
+ \rho_p(H)=
+ \begin{cases}
+ 0,&p\mid H,\\[2pt]
+ \dfrac{p-\chi_p-2-2(\frac Hp)}{p(p-1)(p-\chi_p-2)},&p\nmid H,
+ \end{cases}
+ \qquad
+ \sfC(H)=\prod_p(1-\rho_p(H)).
+\end{equation}
+Here $\rho_p(H)$ is the probability that $x^2+4y^2\equiv H\pmod{p^2}$
+when $(x,y)$ is uniform modulo $p^2$, subject to $p\nmid xy(x^2+4y^2)$
+(Lemma~\ref{lem:local-p2}).
+
+\begin{theorem}\label{thm:squarefree}
+As $X\to\infty$, uniformly over even integers $H\in[X,2X]$,
+\begin{equation}\label{eq:sf-main}
+ S_H(X):=\sum_{\substack{x,y\in\PP\\ x^2+4y^2\le X,\ x^2+4y^2\in\PP}}
+ \log x\,\log y\;\mu^2\big(H-x^2-4y^2\big)
+ =\frac{\pi\kappa_4}8\,\sfC(H)\frac X{\log X}
+   +o\Big(\frac X{\log X}\Big).
+\end{equation}
+The product $\sfC(H)$ converges absolutely and uniformly in $H$, and
+$\sfC(H)\ge2/5$. The rate of convergence in \eqref{eq:sf-main} is
+ineffective.
+\end{theorem}
+
+\begin{corollary}\label{cor:squarefree}
+Uniformly for even $H\in[X,2X]$, the number of pairs of primes $(x,y)$
+with $r=x^2+4y^2\le X$ prime and $H-r$ squarefree is
+$(\frac{\pi\kappa_4}2\sfC(H)+o(1))X/\log^3X$. In particular every
+sufficiently large even $H$ has at least
+$(\pi\kappa_4/5-o(1))H/\log^3H$ representations $H=r+s$ with
+$r=x^2+4y^2$, all of $r,x,y$ prime, and $s>1$ squarefree.
+\end{corollary}
+
+\begin{remark}
+(i) Montgomery and Vaughan \cite{MV75} proved that, for ordinary primes,
+the Goldbach exceptional set is smaller than $N^{1-\delta}$.
+Theorem~\ref{thm:almost-all} saves only an arbitrary power of $\log N$.
+The reason is that our major arcs have denominators bounded by a power of
+$\log N$: the model has to be evaluated in progressions, and the actual
+sequence has to be compared with the model in residue classes. The
+error in the second comparison is $N(\log\log N)^4/(\log N)^2$
+(Proposition~\ref{prop:pointwise-major}). This beats the main term
+$N/\log N$ only by the factor $(\log\log N)^4/\log N$.
+
+(ii) Theorem~\ref{thm:squarefree} needs no branch: $9\mid H-r$ occurs
+with probability $\rho_3(H)\le1/3$. The squarefree condition is detected
+by an upper-bound sieve for large square divisors, and does not meet the
+parity problem. A prime second summand at every large $H$ is out of
+reach of these methods.
+
+(iii) For unrestricted primes, Estermann \cite{Est} obtained an asymptotic
+formula for representations as a prime plus a squarefree number, Dudek
+\cite{Dud} proved that every integer greater than two is such a sum, and
+Francis and Lee \cite[Theorem 2]{FL} that every even integer greater than
+three is a prime plus an odd squarefree number. Binary problems with one
+prime summand from a thin set have been studied by Matom\"aki
+\cite{Mat08} and Ter\"av\"ainen \cite{Ter18} (primes $k^2+l^2+1$), and by
+Grimmelt and Ter\"av\"ainen \cite{GT25} (Chen primes). The present results
+are close to the method of \cite{GS}, and a specialist may regard them as
+routine corollaries of it. See Section~\ref{sec:status} for the extent of
+our search of the literature.
+\end{remark}
+
+\paragraph{Plan.}
+Section~\ref{sec:inputs} fixes notation and lists the statements of
+\cite{GS} that we use. Section~\ref{sec:transfer} proves the
+frequency-uniform transfer, and Section~\ref{sec:classes} its
+residue-class form. Section~\ref{sec:model} evaluates the Cram\'er model
+in progressions. Sections~\ref{sec:proof-aa} and~\ref{sec:proof-sf} prove
+Theorems~\ref{thm:almost-all} and~\ref{thm:squarefree}.
+Section~\ref{sec:status} lists the dependencies and the checks made.
+
+\section{Notation and inputs}\label{sec:inputs}
+
+Throughout, $n\in\{4,6\}$, $K=\Q(\sqrt{-n})$, and ideals are nonzero ideals
+of $\OO_K$. For $n=4$ we have $\OO_K=\Z[i]$ and
+$x+y\sqrt{-4}=x+2iy$. The large parameter is $X$; we write $L=\log X$
+and $\ell=\log L$. As usual $e(u)=e^{2\pi iu}$, and
+$\widehat f(\alpha)=\sum_mf(m)e(\alpha m)$ for finitely supported
+$f:\Z\to\C$, while $\widehat f(\beta)=\int_\R f(r)e(\beta r)\,dr$ for
+integrable $f$ on $\R$. For $t\in\Z$ put $\lam(t)=\log|t|$ if $|t|\in\PP$ and
+$\lam(t)=0$ otherwise. For odd $p\nmid n$ put $\chi_p=(\frac{-n}p)$. Let
+\[
+ z=\exp\big((\log X^{1/2})^{1/10}\big),\qquad
+ a_X=\prod_{p\le z}(1-1/p)^{-1},\qquad
+ \cz(m)=a_X\one_{(m,\prod_{p\le z}p)=1}\quad(m\in\Z),
+\]
+and $\cz=0$ off $\Z$. These are the quantities $Q$ and
+$\Lambda_{\rm Cram\acute er}$ of \cite[(1.6)--(1.7)]{GS} when their
+global parameter equals $X$. Note that $\cz(0)=0$ and
+$a_X\ll\log z=o(L)$. Hence $\lam(m),\cz(m)\le L/2$ for
+$0<|m|\le X^{1/2}$ and $X$ large.
+
+\subsection{Statements used from Green--Sawhney}
+Numbering refers to arXiv:2410.04189v3 \cite{GS}. Everything below is
+used as printed, apart from the normalization in
+Remark~\ref{rem:anchor} and the modified proofs of
+Lemma~\ref{lem:semiprime-class} and Proposition~\ref{prop:model}.
+
+\begin{itemize}
+\item[(GS0)] \cite[Theorem 1.1]{GS}, quoted in Section 1. It is used
+only as an upper bound, in Lemma~\ref{lem:energy}.
+\item[(GS1)] \cite[Definition 2.2]{GS}. For $f,f':\Q\to\C$ supported on
+$\Z$ and $l\in\Z$,
+$(f\boxtimes_lf')(\fa)=\sum_{(x+y\sqrt{-n})=\fa}
+ \chi_\infty^{(l)}(x+y\sqrt{-n})f(x)f'(y)$, where $x,y\in\Z$ and
+$\chi_\infty^{(l)}(\zeta)=(\zeta/|\zeta|)^l$. Except in
+Proposition~\ref{prop:model}(b), only $l=0$ occurs.
+\item[(GS2)] \cite[Definition 3.1, Lemma 3.2]{GS}. A weight $w$ on
+ideals satisfies Type~I with saving $(\log X)^{-B}$ at $L_1$ if
+$\sum_{\Nm\fd\sim S}|\sum_{\fd\mid\fa}w(\fa)|
+ \ll_BX(\log X)^{-B}\|w\|_\infty$ for all $S\le L_1$. It satisfies
+Type~II between $[L_1,L_2]$ if
+$\sum_{\Nm\fa\sim S}\alpha_\fa\beta_\fb w(\fa\fb)
+ \ll_BX(\log X)^{-B}\|w\|_\infty$ for all $S\in[L_1,L_2]$ and all
+$1$-bounded $\alpha,\beta$. Lemma~3.2: let $A,C>1$, $B=2A+4$, $C\ge B$,
+and let $w$ be supported on $\Nm\fa\le X$ and satisfy Type~I at
+$X^{1/2}(\log X)^{-C}$ and Type~II between $[(\log X)^C,X^{3/8}]$, both
+with saving $(\log X)^{-B}$. Then
+$\sum_\fp w(\fp)+\sum_{\fp_1,\fp_2}w(\fp_1\fp_2)
+ \ll_{A,C}X(\log X)^{-A}\|w\|_\infty$, where the second sum is over
+prime ideals with
+$\Nm\fp_i\ge X^{1/2}e^{-(\log\log X)^2}$. The weight $w$ is arbitrary;
+product form is not required.
+\item[(GS3)] \cite[Lemma 3.3]{GS}. If $w=f\boxtimes_lf'$ with
+$|f|,|f'|\le\Lambda_{\rm Cram\acute er}+\lam$ and
+$\eta\in[X^{-1/10},1/2)$, then
+$\sum_{\Nm(\fp_1\fp_2)\le X,\ \Nm\fp_i\ge\eta X^{1/2}}|w(\fp_1\fp_2)|
+ \ll X\log(1/\eta)/(\log X)^2$.
+\item[(GS4)] \cite[Propositions 4.2, 4.3]{GS}. There are absolute
+constants $C_{4.2},C_{4.3}$ and an integer $k\ge3$ such that the
+following holds. Let $w=f\boxtimes_lf'$, where $f,f'$ are $1$-bounded and
+supported on $[\pm2nX^{1/2}]$, and let $\delta\in(0,1)$. If
+$S\le\delta^{C_{4.2}}X^{1/2}$ and
+$\sum_{\Nm\fd\sim S}|\sum_{\fd\mid\fa,\Nm\fa\le X}w(\fa)|\ge\delta X$,
+then $\|f\|_{U^3[X^{1/2}]},\|f'\|_{U^3[X^{1/2}]}
+\gg(\delta/((|l|+1)\log X))^{O(1)}$. If
+$\delta^{-C_{4.3}}\ll S\le X^{3/8}$ and
+$|\sum_{\Nm\fa\sim S,\Nm\fa\fb\le X}\alpha_\fa\beta_\fb w(\fa\fb)|
+ \ge\delta X$ for some $1$-bounded $\alpha,\beta$, then the same holds
+with $U^k$ in place of $U^3$. The source says only that $k$ is a large
+positive integer. Taking $k\ge3$ costs nothing, since the norms increase
+with $k$ up to constants \cite[(4.14)]{GS}.
+\item[(GS5)] \cite[Proposition 4.4]{GS}. For fixed $A\ge1$ and $k\ge2$,
+$\|(\lam-\Lambda_{\rm Cram\acute er})\one_{[X^{1/2}]}
+ \|_{U^k[X^{1/2}]}^{2^k}\ll_A(\log X)^{-A}$. This bound is ineffective.
+\item[(GS6)] \cite[Proposition 8.3]{GS}. There is at most one
+exceptional primitive Gr\"o\ss encharakter $\chi_{\fd^*}$, which is
+quadratic, with a real number $\beta\in(\frac12,1)$, such that
+uniformly for Gr\"o\ss encharaktere $\psi$ of modulus $\mathfrak m$ and
+frequency $l$ with $\Nm\mathfrak m,|l|\le e^{\sqrt{\log X}}$,
+\[
+ \sum_{\Nm\fa\le X}\Lambda_K(\fa)\psi(\fa)
+ =X\one_{\psi=\psi_0,l=0}
+  -\frac{X^\beta}\beta\one_{\psi\sim\chi_{\fd^*},l=0}
+  +O(Xe^{-c\sqrt{\log X}}),
+\]
+and $1-\beta\gg_\varepsilon(\Nm\fd^*)^{-\varepsilon}$. \emph{The
+source gives only a sketch of the proof} and announces a complete
+treatment elsewhere. A complete proof is given in
+Appendix~\ref{app:prop83}.
+\item[(GS7)] \cite[Lemma 8.4]{GS}. With $t=20\log\log X$ and the
+truncated inclusion--exclusion $\Lambda^\sharp_{\rm Cram\acute er}$ of
+\cite[(8.6)]{GS} and its remainder $\Lambda^\flat_{\rm Cram\acute er}$:
+$\sum_{x\le X^{1/2}}|\Lambda^\flat_{\rm Cram\acute er}(x)|
+ \ll X^{1/2}(\log X)^{-8}$ and
+$\sum_{x\le X^{1/2}}|\Lambda^\sharp_{\rm Cram\acute er}(x)|
+ \ll X^{1/2}(\log X)^2$.
+\item[(GS8)] \cite[Lemma C.3]{GS}. If $\Omega_p\subseteq(\Z/p\Z)^k$
+has density $\alpha_p$, then
+$\#\{|x_i|\le M:(x\bmod p)\notin\Omega_p\ \forall p\}
+ \le(2M)^k(\sum_{q\le M^{1/2}}\mu^2(q)h(q))^{-1}$, where $h$ is
+multiplicative with $h(p)=\alpha_p/(1-\alpha_p)$. \emph{The source proves
+this by citation and ``routine generalisation''} of the one-dimensional
+case. We need only the weaker form of Lemma~\ref{lem:C-weak}
+(Appendix~\ref{app:c3}), which follows from Selberg's sieve.
+\end{itemize}
+Classical inputs:
+\begin{itemize}
+\item[(C1)] Siegel--Walfisz, in the form: for fixed $B,D>0$, uniformly for
+$q\le(\log2N)^B$, $(a,q)=1$ and $|\beta|\le(\log2N)^B/N$,
+$\sum_{s\le2N}\Lambda(s)e((a/q+\beta)s)
+ =\frac{\mu(q)}{\phi(q)}\int_0^{2N}e(\beta u)\,du+O_{B,D}(N(\log N)^{-D})$
+\cite[Ch.~3]{Vau}. Ineffective.
+\item[(C2)] If $(a,q)=1$ and $|\alpha-a/q|\le q^{-2}$ then
+$\sum_{s\le x}\Lambda(s)e(\alpha s)
+ \ll(xq^{-1/2}+x^{4/5}+(xq)^{1/2})(\log x)^4$ \cite[Ch.~25]{Dav}.
+\end{itemize}
+
+\begin{remark}[The sup-norm convention in (GS2)]\label{rem:anchor}
+In (GS2) both the hypotheses and the conclusion are measured against
+$\|w\|_\infty$, and some of our weights may have small sup norm. The
+following variant suffices. \emph{Let $w$ be supported on
+$\Nm\fa\le X$ with $|w|\le M_0$, where $M_0\ge1$. Suppose the Type~I and
+Type~II sums of $w$ are at most $X(\log X)^{-B}$ in absolute value, in
+the ranges of (GS2). Then
+$\sum_\fp w(\fp)+\sum_{\fp_1,\fp_2}w(\fp_1\fp_2)
+ \ll_{A,C}M_0X(\log X)^{-A}$.} To prove this, apply (GS2) to
+$w^\natural=w+2M_0\one_{\fa=(4)}$. Then
+$M_0\le\|w^\natural\|_\infty\le3M_0$. The ideal $(4)$ has five ideal
+divisors in both fields, so the Type~I and II sums change by at most
+$10M_0$, and the hypotheses of (GS2) hold for $w^\natural$. Since $(4)$ is
+neither prime nor a product of two prime ideals of large norm, the two
+sums in the conclusion are the same for $w^\natural$ as for $w$, and
+$\|w^\natural\|_\infty\le3M_0$ gives the stated bound. (Alternatively, the proof of
+\cite[Lemma 3.2]{GS} normalizes $w$ to be $1$-bounded at its start and
+uses the hypotheses only as absolute bounds.)
+\end{remark}
+
+\begin{lemma}[Prime ideals and prime norms]\label{lem:ideals-norms}
+Let $F,F':\Z\to\C$ be supported on $[-X^{1/2},X^{1/2}]$ and bounded by
+$L$. Then
+\[
+ \sum_{\substack{(x,y)\in\Z^2\\ Q_n(x,y)\le X,\ Q_n(x,y)\in\PP}}F(x)F'(y)
+ =\sum_{\Nm\fp\le X}(F\boxtimes_0F')(\fp)+O(X^{1/2}L^2).
+\]
+\end{lemma}
+\begin{proof}
+If $Q_n(x,y)=r$ is prime then $(x+y\sqrt{-n})$ has prime norm and is a
+prime ideal, and $(x,y)$ is one of its generators. Every prime ideal of
+prime norm arises in this way from all of its generators of the form
+$x+y\sqrt{-n}$, or has none. The other prime ideals of norm at most $X$
+are $(p)$ with $p$ inert and $p\le X^{1/2}$. There are $O(X^{1/2})$ of
+them, each with $O(1)$ generators, and each term is at most $L^2$. This
+is \cite[Lemma 4.6]{GS} at frequency $0$, with arbitrary coordinate
+functions.
+\end{proof}
+
+\section{A frequency-uniform coordinate transfer}\label{sec:transfer}
+
+\begin{lemma}\label{lem:phase}
+Let $g:\Z\to\C$ be finitely supported, let $a,b\in\R$ and $k\ge3$. Then
+$\|g(x)e(ax^2+bx)\|_{U^k(\Z)}=\|g\|_{U^k(\Z)}$ and
+$\|g(-\,\cdot)\|_{U^k(\Z)}=\|g\|_{U^k(\Z)}$. The same holds for the
+interval norms $U^k[M]$, which differ from $U^k(\Z)$ by a factor
+independent of $g$.
+\end{lemma}
+\begin{proof}
+With $\Delta_hf(x)=f(x)\overline{f(x+h)}$ and $P(x)=ax^2+bx$, we have
+$\Delta_h(ge(P))=\Delta_hg\cdot e(P(x)-P(x+h))$, and $P(x)-P(x+h)$ is
+linear in $x$. A second difference leaves a phase independent of $x$,
+and a third leaves $1$. Thus $\Delta_{h_1}\cdots\Delta_{h_k}(ge(P))=
+\Delta_{h_1}\cdots\Delta_{h_k}g$ for $k\ge3$, and the defining sums of the
+norms agree. Reflection invariance is clear from the definition.
+\end{proof}
+
+For $j\in\{1,2\}$ let
+\[
+ (f_1,f_1')=(\lam,\ \lam-\cz),\qquad (f_2,f_2')=(\lam-\cz,\ \cz),
+\]
+all multiplied by $\one_{|m|\le X^{1/2}}$. Then
+$\lam(x)\lam(y)-\cz(x)\cz(y)=f_1(x)f_1'(y)+f_2(x)f_2'(y)$ for
+$|x|,|y|\le X^{1/2}$. For real $\alpha,\beta,\beta'$ put
+\[
+ w_j^{\alpha,\beta,\beta'}
+ =\big(f_j(x)e(\alpha x^2+\beta x)\big)\boxtimes_0
+  \big(f_j'(y)e(n\alpha y^2+\beta'y)\big).
+\]
+Every generator of $\fa$ has $x^2+ny^2=\Nm\fa$, so
+\begin{equation}\label{eq:twist}
+ w_j^{\alpha,\beta,\beta'}(\fa)=e(\alpha\Nm\fa)
+ \sum_{(x+y\sqrt{-n})=\fa}f_j(x)f_j'(y)e(\beta x+\beta'y).
+\end{equation}
+
+\begin{proposition}\label{prop:twisted}
+\textup{(i)} For $B_s\ge1$ put
+$C_s=(B_s+2)\max(C_{4.2},C_{4.3})+B_s+1$. If $X\ge X_0(n,B_s)$, then
+every weight
+\[
+ w=\one_{\Nm\fa\le X}\sum_kc_kw_{j_k}^{\alpha_k,\beta_k,\beta_k'},
+ \qquad\textstyle\sum_k|c_k|\le1\quad\text{(a finite sum)},
+\]
+satisfies
+$\sum_{\Nm\fd\sim S}|\sum_{\fd\mid\fa}w(\fa)|\le XL^{-B_s}$ for all
+$S\le X^{1/2}L^{-C_s}$, and
+$|\sum_{\Nm\fa\sim S}\alpha_\fa\beta_\fb w(\fa\fb)|\le XL^{-B_s}$ for
+all $L^{C_s}\le S\le X^{3/8}$ and all $1$-bounded $\alpha,\beta$.
+
+\textup{(ii)} There is $C_n$ such that for $X\ge X_0(n)$, $j\in\{1,2\}$
+and all real $\alpha,\beta,\beta'$,
+$\big|\sum_{\Nm\fp\le X}w_j^{\alpha,\beta,\beta'}(\fp)\big|
+ \le C_nX\ell^2/L^2$.
+\end{proposition}
+\begin{proof}
+(i) By the triangle inequality it suffices to treat a single
+$w=w_j^{\alpha,\beta,\beta'}$. Put $F=f_je(\alpha x^2+\beta x)/L$ and
+$F'=f_j'e(n\alpha y^2+\beta'y)/L$. These are $1$-bounded, supported on
+$[-X^{1/2},X^{1/2}]$, and $F\boxtimes_0F'=w/L^2$. Let
+$\delta=L^{-B_s-2}$. If the Type~I bound failed at some
+$S\le X^{1/2}L^{-C_s}\le\delta^{C_{4.2}}X^{1/2}$, then (GS4) would give
+$\|F\|_{U^3[X^{1/2}]},\|F'\|_{U^3[X^{1/2}]}\gg L^{-O(B_s+3)}$. One of
+$F,F'$ equals $L^{-1}g\,e(\text{quadratic})$ with
+$g=(\lam-\cz)\one_{|m|\le X^{1/2}}$. Since $\lam$ and $\cz$ are even and
+vanish at $0$, $g=g_++g_+(-\,\cdot)$ with
+$g_+=(\lam-\Lambda_{\rm Cram\acute er})\one_{[X^{1/2}]}$. By
+Lemma~\ref{lem:phase}, the triangle inequality and (GS5), this norm is
+at most $2L^{-1}\|g_+\|_{U^3[X^{1/2}]}\ll_AL^{-1-A/8}$. Taking $A$ large
+in terms of $B_s$ gives a contradiction for large $X$. The constants in
+(GS4) do not depend on $f,f'$, so neither $A$ nor $X_0$ depends on the
+phases. Type~II is the same with the second half of (GS4) and $U^k$; the
+range $L^{C_s}\le S$ covers $\delta^{-C_{4.3}}\ll S$.
+
+(ii) The weight $w=w_j^{\alpha,\beta,\beta'}\one_{\Nm\fa\le X}$ satisfies
+$|w|\le4L^2$. By (i) with $B_s=12$ and Remark~\ref{rem:anchor} (with
+$A=4$, $B=12$, $C=C_s(12)\ge B$, $M_0=4L^2$),
+$\sum_\fp w(\fp)+\sum_{\fp_1,\fp_2}w(\fp_1\fp_2)\ll XL^{-2}$, the second
+sum taken over $\Nm\fp_i\ge\eta X^{1/2}$ with $\eta=e^{-\ell^2}$. By
+(GS1), $w$ has product form with coordinate functions bounded pointwise
+by $\Lambda_{\rm Cram\acute er}+\lam$. So (GS3) bounds the second sum by
+$\ll X\ell^2/L^2$.
+\end{proof}
+
+\begin{corollary}[Sharp coordinate sums]\label{cor:sharp}
+For $X\ge X_0(n)$ and all real $\alpha,\beta,\beta'$,
+\[
+ \Big|\sum_{\substack{(x,y)\in\Z^2\\ Q_n(x,y)\le X,\ Q_n(x,y)\in\PP}}
+ \big(\lam(x)\lam(y)-\cz(x)\cz(y)\big)
+ e\big(\alpha Q_n(x,y)+\beta x+\beta'y\big)\Big|
+ \le3C_n\frac{X\ell^2}{L^2}.
+\]
+Consequently, for every integer $q\ge1$ and every $h\in\Z$, the same bound
+holds for the sum with $\alpha=\beta=\beta'=0$ restricted to
+$Q_n(x,y)\equiv h\pmod q$.
+\end{corollary}
+\begin{proof}
+Combine Lemma~\ref{lem:ideals-norms} with
+Proposition~\ref{prop:twisted}(ii) for $j=1,2$. For the class
+restriction, write $\one_{m\equiv h\,(q)}=q^{-1}\sum_{k\bmod q}e(k(m-h)/q)$.
+Its coefficients have $\ell^1$ mass $1$, and each term is a radial twist
+with $\alpha=k/q$.
+\end{proof}
+
+Fix a nonzero nonnegative $W\in C_c^\infty((1/5,1/4)^2)$. For
+$1\le t\le2$ let $V_t(u,v)=W(u/\sqrt t,v/\sqrt t)$ and put
+\begin{align*}
+ A_t(r)&=\one_\PP(r)\sum_{Q_n(x,y)=r}\lam(x)\lam(y)V_t\Big(\frac x{\sqrt X},
+   \frac y{\sqrt X}\Big),\\
+ B_t(r)&=\one_\PP(r)\sum_{Q_n(x,y)=r}\cz(x)\cz(y)V_t\Big(\frac x{\sqrt X},
+   \frac y{\sqrt X}\Big),
+\end{align*}
+with $D_t=A_t-B_t$. The sums run over $\Z^2$. On the support of $V_t$
+we have $\sqrt{tX}/5<x,y<\sqrt{tX}/4$, so the coordinates are positive
+and $X/5<r<7X/8$. Write $E=u\partial_u+v\partial_v$.
+
+\begin{corollary}[Smooth weights]\label{cor:adapter}
+For $j=0,1$,
+$\sup_{1\le t\le2,\ \alpha\in\R}|\partial_t^j\widehat D_t(\alpha)|
+ \le3C_n(\|\widehat W\|_1+\|\widehat{EW}\|_1)X\ell^2/L^2$.
+\end{corollary}
+\begin{proof}
+Fourier inversion gives
+$V_t(x/\sqrt X,y/\sqrt X)=\iint\widehat V_t(\xi,\eta)
+ e((\xi x+\eta y)/\sqrt X)\,d\xi\,d\eta$, and
+$\|\widehat V_t\|_1=\|\widehat W\|_1$. Since the support lies inside
+$Q_n<X$, $\widehat D_t(\alpha)$ is the integral against
+$\widehat V_t(\xi,\eta)$ of the sums of Corollary~\ref{cor:sharp} with
+$\beta=\xi/\sqrt X$ and $\beta'=\eta/\sqrt X$. For $j=1$ use
+$\partial_tV_t=-(2t)^{-1}(EW)(u/\sqrt t,v/\sqrt t)$, which has the same
+form; $z$ does not depend on $t$.
+\end{proof}
+
+\section{The transfer in residue classes}\label{sec:classes}
+
+Let $\PP_n$ be the finite set of primes dividing $2n$, together with the
+primes dividing a numerator or a denominator of one of the rationals
+$\gamma_g$, $\Nm\mathfrak c_g$ and $\Nm\mathfrak c'_g$ attached to the
+fixed class representatives of \cite[Lemma 2.1]{GS}, for every class $g$. Define a
+multiplicative function $g$ on squarefree integers by
+\[
+ g(p)=p-1\quad(p\in\PP_n),\qquad
+ g(p)=\frac{p-\chi_p}{p-2-\chi_p}\quad(p\notin\PP_n).
+\]
+For $p\notin\PP_n$ we have $p-2-\chi_p\ge2$, so $1<g(p)\le2$ and
+$g(p)=1+O(1/p)$. Hence
+$\sum_{d\le D}\mu^2(d)g(d)/\phi(d)\le\prod_{p\le D}(1+g(p)/(p-1))
+ \ll_n\log2D$.
+
+\begin{lemma}[Semiprimes in a residue class]\label{lem:semiprime-class}
+Fix $B_0\ge0$. Let $w=f\boxtimes_0f'$ with
+$|f|,|f'|\le\Lambda_{\rm Cram\acute er}+\lam$. Let $d\le(2L)^{B_0}$ be
+squarefree, let $(b,d)=1$, and let $\eta\in[X^{-1/10},1/2)$. Then, for
+$X\ge X_1(n,B_0)$,
+\[
+ \sum_{\substack{\Nm(\fp_1\fp_2)\le X,\ \Nm\fp_i\ge\eta X^{1/2}\\
+       \Nm(\fp_1\fp_2)\equiv b\ (d)}}|w(\fp_1\fp_2)|
+ \le C(n)\frac{g(d)}{\phi(d)}\frac{X\log(1/\eta)}{L^2}.
+\]
+\end{lemma}
+\begin{proof}
+We follow the proof of \cite[Lemma 3.3]{GS}, with their $X$, and list
+the changes.
+
+(1) Pairs in which $\fp_1$ or $\fp_2$ is generated by a rational prime
+contribute $\ll(X^{1/2}/\eta)^{3/2}L^2\le X^{9/10}L^2$, as in the
+source; we drop the congruence for them. By symmetry we may take
+$\Nm\fp_1\le\Nm\fp_2$. Then $\fp=\fp_1$ satisfies
+$\eta X^{1/2}\le\Nm\fp\le X^{1/2}$, and $\Nm\fp$ is a rational prime
+greater than $d$.
+
+(2) Summation over $\fp$ by \cite[Lemma D.4]{GS}, exactly as in the
+source, reduces the claim to the congruence form of \cite[(3.22)]{GS}:
+\begin{equation}\label{eq:322d}
+ \sum_{\Nm\fq\le X/\Nm\fp,\ \Nm(\fp\fq)\equiv b\,(d)}|w(\fp\fq)|
+ \le C(n)\frac{g(d)}{\phi(d)}\frac X{\Nm\fp\,\log X}.
+\end{equation}
+
+(3) Write $\fp=(a_0+b_0\sqrt{-n})\mathfrak c$ and
+$\fq=(x+y\sqrt{-n})\mathfrak c'$, with the class representatives of
+\cite[Lemma 2.1]{GS}, $\mathfrak c\mathfrak c'=(\gamma)$ and
+$\gamma'=\Nm\mathfrak c'$. Then
+$\Nm(\fp\fq)=\Nm\fp\cdot\gamma'(x^2+ny^2)$. Let $d'$ be the largest
+divisor of $d$ coprime to $\PP_n$. A prime $\varpi\mid d'$ is not $\Nm\fp$
+and does not divide $\gamma'$, and $a_0^2+nb_0^2=\Nm\fp/\Nm\mathfrak c$.
+So $\varpi$ is not in the set $\PP_*$ of \cite{GS}, and
+$\kappa=\Nm\fp\cdot\gamma'$ is a unit modulo $d'$. The congruence
+therefore forces $(x,y)\bmod d'$ to lie in
+$\mathrm{Cl}=\{(u,v)\bmod d':u^2+nv^2\equiv b\kappa^{-1}\}$, and
+$|\mathrm{Cl}|=\prod_{\varpi\mid d'}(\varpi-\chi_\varpi)$. At the primes of $d$
+in $\PP_n$ the congruence is dropped.
+
+(4) The pointwise bounds \cite[(3.23)--(3.25)]{GS} and the reduction to
+\cite[(3.26)]{GS} are unchanged, and so is the treatment of exceptional
+small values of the linear forms, which saves a power of $X$. Put
+$N_\fp=(X/\Nm\fp)^{1/2}\ge X^{1/4}$, as in \cite[(3.27)]{GS}, and let
+$W'=X^{1/100}$ be the sieve level called $W$ in the source. It remains to
+count the $(x,y)$ with $|x|,|y|\ll_nN_\fp$,
+$(x,y)\bmod d'\in\mathrm{Cl}$ and $(x,y)\bmod p\notin\Omega_p$ for all
+$p\le W'$, where $\Omega_p$ are the sets of the source.
+
+(5) For $(u,v)\in\mathrm{Cl}$ write $x=u+d'x'$, $y=v+d'y'$, so that
+$|x'|,|y'|\le N'=C_nN_\fp/d'+1$. For $p\nmid d'$ the sieve condition
+becomes $(x',y')\bmod p\notin\Omega_p'$, where $\Omega_p'$ is an affine
+image of $\Omega_p$ of the same density $\alpha_p$. At $p\mid d'$ no
+condition is imposed. Applying (GS8) once for each class bounds the count
+by $|\mathrm{Cl}|(2N')^2/G'$, where
+$G'=\sum_{q\le N'^{1/2},(q,d')=1}\mu^2(q)h(q)$.
+
+(6) The probabilistic Rankin argument of \cite[(3.31)--(3.32)]{GS}, with
+the primes of $d'$ omitted, gives
+$G'\ge\frac12\prod_{p\le W',p\nmid d'}(1-\alpha_p)^{-1}$. Indeed
+$\mathbb E\log Z'\le4\sum_{p\le W'}(\log p)/p=\frac1{25}\log X+O(1)$,
+while $\frac14\log N'\ge\frac1{16}\log X-\frac{B_0}4\log(2L)-O_n(1)$.
+
+(7) For $\varpi\mid d'$ we have $\varpi\le d<z$, so $\varpi$ lies below every
+sieving level. Thus $\Omega_\varpi$ is the zero set of
+$(u^2+nv^2)(a_1u+b_1v)(a_2u+b_2v)$, whose two linear factors are distinct
+and non-isotropic by \cite[(3.29)]{GS}. Hence
+$\varpi^2(1-\alpha_\varpi)=(\varpi-1)(\varpi-2-\chi_\varpi)$, compare
+\cite[(3.30)]{GS}. Collecting (5)--(7),
+\[
+ \#\le2|\mathrm{Cl}|(2N')^2\prod_{p\le W'}(1-\alpha_p)
+       \prod_{\varpi\mid d'}(1-\alpha_\varpi)^{-1}
+ \ll_nN_\fp^2\prod_{p\le W'}(1-\alpha_p)\cdot\frac{g(d')}{\phi(d')},
+\]
+and $g(d')/\phi(d')=g(d)/\phi(d)$ by the definition of $g$ on $\PP_n$.
+The remaining steps of the source are unchanged: the evaluation of
+$\prod(1-\alpha_p)$ via \cite[(3.33)]{GS}, read with bounded factors at
+$p\le3$, and \cite[(3.28)]{GS}. They give \eqref{eq:322d}.
+\end{proof}
+
+\begin{proposition}[Transfer in residue classes]\label{prop:classes}
+Fix $B_0\ge0$. For $X\ge X_1(n,B_0)$, all squarefree $d\le(2L)^{B_0}$,
+all $b$ with $(b,d)=1$, $j\in\{1,2\}$ and all real
+$\alpha,\beta,\beta'$,
+\begin{equation}\label{eq:class-ideal}
+ \Big|\sum_{\Nm\fp\le X,\ \Nm\fp\equiv b\,(d)}
+   w_j^{\alpha,\beta,\beta'}(\fp)\Big|
+ \le C(n)\frac{g(d)}{\phi(d)}\frac{X\ell^2}{L^2}.
+\end{equation}
+Consequently, for $j=0,1$, $t\in[1,2]$ and $\theta\in\R$,
+\[
+ \Big|\sum_{r\equiv b\,(d)}\partial_t^jD_t(r)e(\theta r)\Big|
+ \le C(n)\big(\|\widehat W\|_1+\|\widehat{EW}\|_1\big)
+     \frac{g(d)}{\phi(d)}\frac{X\ell^2}{L^2},
+\]
+and this sum vanishes when $(b,d)>1$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:twist},
+\[
+ \one_{\Nm\fa\equiv b\,(d)}w_j^{\alpha,\beta,\beta'}(\fa)
+ =\frac1d\sum_{k\bmod d}e(-kb/d)\,w_j^{\alpha+k/d,\beta,\beta'}(\fa).
+\]
+This is an average of the kind allowed in
+Proposition~\ref{prop:twisted}(i), so the restricted weight satisfies
+Type~I and~II with saving $L^{-B_s}$ for every $B_s$, with no loss in
+$d$. Apply Remark~\ref{rem:anchor} with $A=B_0+5$, $B=2A+4$,
+$C=C_s(B)$ and $M_0=4L^2$:
+the sum over $\fp$ plus the sum over pairs with
+$\Nm\fp_i\ge X^{1/2}e^{-\ell^2}$ is $O(XL^{-B_0-3})$.
+Lemma~\ref{lem:semiprime-class} with $\eta=e^{-\ell^2}$ bounds the pair sum by
+$C(g(d)/\phi(d))X\ell^2/L^2$. Since $g(d)/\phi(d)\ge1/d\ge(2L)^{-B_0}$,
+the term $XL^{-B_0-3}$ is absorbed, which proves \eqref{eq:class-ideal}.
+
+For the second assertion, use Fourier inversion as in
+Corollary~\ref{cor:adapter} and put $\alpha=\theta$. Pass from prime
+ideals to prime norms by Lemma~\ref{lem:ideals-norms}, whose error does
+not see the congruence. If $(b,d)>1$, every $r\equiv b\pmod d$ with
+$D_t(r)\ne0$ would be a prime greater than $X/5>d$ sharing a factor with
+$d$, which is impossible.
+\end{proof}
+
+\begin{remark}\label{rem:bias}
+The factor $g(d)$ cannot be removed by this method, and it reflects a
+real bias. For $n=4$ and $p=7$, the residues $r\bmod 7$ of
+$r=x^2+4y^2$ with $7\nmid xyr$ take each non-residue class with
+probability $2/9$ and each residue class with probability $1/9$, instead
+of $1/6$; note $g(7)/6=2/9$. A numerical sample of prime $r=x^2+4y^2$
+with $x,y$ prime agrees with this.
+\end{remark}
+
+\section{The Cram\'er model in progressions}\label{sec:model}
+
+For $q\ge1$ and $b\in\Z$ let
+\[
+ \Omega_n(q)=\{(u,v)\in(\Z/q\Z)^2:(uvQ_n(u,v),q)=1\},\qquad
+ \rho_n(q,b)=\frac{\#\{(u,v)\in\Omega_n(q):Q_n(u,v)\equiv b\}}
+                  {|\Omega_n(q)|}.
+\]
+By the Chinese remainder theorem $\rho_n(q,b)$ is multiplicative in $q$
+for fixed $b$.
+
+\begin{lemma}\label{lem:local-p2}
+For odd $p$ and every $h$, $\rho_4(p^2,h)=\rho_p(h)$ with $\rho_p$ as in
+\eqref{eq:rho}, and $\rho_4(4,h)=0$ for even $h$. Hence
+$\rho_4(d^2,h)=\prod_{p\mid d}\rho_p(h)$ for squarefree $d$ and even $h$.
+For odd $p\nmid n$ and $p\nmid b$,
+$\rho_n(p,b)=\frac{p-2-\chi_p-(1+(\frac np))(\frac bp)}{(p-1)(p-2-\chi_p)}$,
+and $\rho_n(p,b)=0$ for $p\mid b$.
+\end{lemma}
+\begin{proof}
+Modulo $p$ there are $(p-1)(p-2-\chi_p)$ pairs with $p\nmid uvQ_n$. For
+$p\nmid b$ the conic $Q_n=b$ has $p-\chi_p$ points, of which
+$(1+(\frac bp))+(1+(\frac{nb}p))$ lie on the axes. Every such point is
+smooth, so it has exactly $p$ lifts to a solution modulo $p^2$ among its
+$p^2$ lifts. For $n=4$, $(\frac{4b}p)=(\frac bp)$, and dividing by
+$p^2(p-1)(p-2-\chi_p)$ gives \eqref{eq:rho}. If $p\mid b$, a unit norm
+cannot be $\equiv b$. At $p=2$, $Q_4(u,v)$ is odd whenever $uv$ is odd.
+\end{proof}
+
+Let $F_t(v)=\frac1{2\sqrt n}\int_0^{2\pi}
+V_t(\sqrt v\cos\theta,\sqrt{v/n}\sin\theta)\,d\theta$ be the pushforward
+density of $V_t\,du\,dv$ under $Q_n$, and put
+$J_t(r)=\kappa_nF_t(r/X)/\log r$ on its compact support in $(X/5,7X/8)$,
+and $J_t=0$ elsewhere.
+
+\begin{proposition}\label{prop:model}
+\textup{(a)} Let $n=4$. For fixed squarefree $d$, uniformly in even $h$,
+\[
+ B^\sharp_{d,h}(X):=\sum_{\substack{(x,y)\in\Z^2\\Q_4(x,y)\le X\ {\rm prime}\\
+   Q_4(x,y)\equiv h\ (d^2)}}\cz(x)\cz(y)
+ =\frac{\pi\kappa_4}2\rho_4(d^2,h)\frac X{\log X}+o_d\Big(\frac X{\log X}\Big).
+\]
+\textup{(b)} Let $n\in\{4,6\}$. For fixed $A,b>0$, uniformly in
+$q\le L^b$, $c\in\Z$, $Z\in\R$ and $t\in[1,2]$,
+\[
+ \sum_{r\le Z,\ r\equiv c\,(q)}B_t(r)
+ =\rho_n(q,c)\int_{r\le Z}J_t(r)\,dr+O_{A,b,W}(XL^{-A}).
+\]
+The same holds for $\partial_tB_t$, with $J_t$ replaced by $\partial_tJ_t$.
+\end{proposition}
+
+\begin{proof}[Proof of \textup{(a)}]
+This adapts \cite[\S8]{GS} to a fixed congruence. Constants may depend
+on $d$.
+
+\emph{Truncation.} Let $\cz^\sharp$ be the truncation of the
+inclusion--exclusion for $\cz$ at $t_0=\lfloor20\log\log X\rfloor$ prime
+factors. By (GS7) at coordinate scale $X^{1/2}$,
+$\sum_{0<|u|\le X^{1/2}}|\cz-\cz^\sharp|(u)\ll X^{1/2}L^{-8}$ and
+$\sum_{0<|u|\le X^{1/2}}(|\cz^\sharp|+\cz)(u)\ll X^{1/2}L^2$, while
+$\cz^\sharp(0)=X^{o(1)}$. So replacing $\cz(x)\cz(y)$ by
+$\cz^\sharp(x)\cz^\sharp(y)$ in a sum weighted by $\log\Nm$ costs
+$O(XL^{-5})+X^{1/2+o(1)}$, even after an arbitrary $0/1$ condition.
+
+\emph{Characters.} For a pair of subsets $S_1,S_2$ of the primes up to
+$z$, let $P_j=\prod_{p\in S_j}p$ and $M=4d^2P_1P_2$. On
+$G_M=(\Z[i]/M\Z[i])^\times$ let $F_h(v)$ be the indicator of the
+conditions $\operatorname{Im}v\equiv0\ (2)$, $P_1\mid\operatorname{Re}v$,
+$P_2\mid\frac12\operatorname{Im}v$ and $\Nm v\equiv h\ (d^2)$. Its unit
+sum $F_h^u(v)=\sum_{u\in\{\pm1,\pm i\}}F_h(uv)$ expands in characters of
+$G_M$ that are trivial on units. Since $\Z[i]$ has class number one,
+these are frequency-zero Hecke characters on ideals coprime to $(M)$,
+with coefficients
+$c_\psi=\frac4{|G_M|}\sum_vF_h(v)\overline{\psi(v)}$. Since $F_h\ge0$,
+$|c_\psi|\le c_{\psi_0}$, the coefficient of the principal character.
+We have $\Nm(M)=M^2\le\exp(O_d(L^{1/10}\log L))$, and the numbers of
+subset pairs and of characters obey the same bound. So the error terms
+of (GS6), whose modulus range is $e^{\sqrt L}$, add up to
+$O(Xe^{-c\sqrt L})$. Ideals not coprime to $(M)$ contribute
+$X^{o(1)}$.
+
+\emph{Principal coefficient.} Complete the principal coefficients to
+all subsets as finite densities. At an odd prime $p$, one coordinate
+divisibility has density $1/(p-\chi_p)$ among units, and two are
+incompatible. With $s_z=\sum_{3\le p\le z}(p-\chi_p)^{-1}$, the
+completion costs $O(a_X^2e^{2s_z}(es_z/t_0)^{t_0})=O(L^{-10})$. Among the
+$U_p=(p-1)(p-\chi_p)$ units modulo $p$, exactly $D_p=(p-1)(p-\chi_p-2)$
+have both coordinates nonzero. By Lemma~\ref{lem:local-p2} the norm
+condition at $p\mid d$ contributes the factor $\rho_p(h)$. At $2$, even
+$d$ gives zero, and for odd $d$ the parity condition, the four
+associates and the two Cram\'er factors at $2$ give the factor $4$. The
+completed coefficient is therefore
+$4\prod_{3\le p\le z}h_p\cdot\rho_4(d^2,h)$, where
+$h_p=(\frac p{p-1})^2\frac{p-\chi_p-2}{p-\chi_p}=1+O(p^{-2})$. Using a
+common cutoff, together with \eqref{eq:kappa4} and
+$L(1,\chi_{-4})=\pi/4$ (both products converge in prime order),
+$4\prod_{3\le p\le z}h_p\to4\cdot\frac{\kappa_4}2\cdot\frac\pi4
+ =\frac{\pi\kappa_4}2$.
+
+\emph{Exceptional character.} Let $\mathfrak f_*$ be the possible
+exceptional conductor, $s_*=\Nm\mathfrak f_*$, and $\beta$ its real
+zero. An induced character occurs only if $\mathfrak f_*\mid(M)$, so
+$s_*\mid16d^4P_1^2P_2^2$. Comparing valuations prime by prime, the
+numbers $d_j=\gcd(\rad s_*,P_j)$ divide $s_*$ and satisfy
+$d_1d_2\ge\sqrt{s_*}/(4d^2)$. Dropping the norm condition gives
+$c_{\psi_0}\ll(\log z)/(P_1P_2)$. Summing over the supersets $P_j$ of $d_j$
+costs $O((\log z)^2/(d_1d_2))$, and there are at most $\tau(s_*)^2$
+choices of $(d_1,d_2)$. Including $a_X^2$, the exceptional contribution
+is
+\[
+ \ll_dX^\beta(\log z)^5\tau(s_*)^2s_*^{-1/2}
+ \ll_{d,\eta}XL\,s_*^{-1/2+2\eta}\exp(-c_\varepsilon Ls_*^{-\varepsilon}),
+\]
+using $1-\beta\gg_\varepsilon s_*^{-\varepsilon}$. With
+$\eta=\varepsilon=1/16$, the maximum over $s\ge1$ of
+$s^{-3/8}\exp(-cLs^{-1/16})$ is $O(L^{-6})$. So the contribution is
+$O_d(XL^{-5})$.
+
+\emph{Return to prime norms.} Proper prime powers, inert prime ideals
+and the axes cost $X^{1/2+o(1)}$. Undo the truncation, which leaves a
+nonnegative model. Norms below $X/L^4$ contribute $O(XL^{1/5-4})$ to
+the unweighted sum. On the remaining range,
+$\log r=L(1+O(\log L/L))$, which removes the logarithmic weight. Since
+$B^\sharp_{d,h}$ depends only on $h\bmod d^2$, the estimate is uniform in
+$h$.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(b)}]
+The argument is that of (a), with the following changes. A complete
+derivation from \cite[\S8]{GS} in this form is recorded in the companion
+notes (Section~\ref{sec:status}).
+\begin{enumerate}
+\item \emph{Modulus.} Replace $4d^2$ by $2nq$, so that $M=2nqP_1P_2$,
+and impose $\Nm v\equiv c\pmod q$ on the generator. For $n=6$ (class
+number $2$), expand in characters of $(\OO_K/M)^\times$, followed by the
+unit average and the class-group projector, as in
+\cite[(8.20)--(8.22)]{GS}; the details are in Appendix~\ref{app:q4}. Truncate the inclusion--exclusion for $\cz$
+at $T=\lceil C\log L\rceil$ prime factors instead of $t_0$. The omitted
+terms live on integers with at least $T$ distinct prime factors below
+$z$, so they are $O(L\,2^{-T}\tau(|x|)^2)$. With the first and second
+divisor moments this costs $O(XL^{7-C\log2})$ in the log-weighted sum,
+which is $O(XL^{-A})$ for $C$ large in terms of $A$. The norm of $M$ and
+the number of terms are then $\exp(O_{A,b}(L^{1/10}\log L))$, still
+inside the range of (GS6). For $n=6$, the class-group projector
+multiplies each $\psi$ by characters of conductor $(1)$. The products
+are again Gr\"o\ss encharaktere of modulus dividing $(M)$, so (GS6) and
+item 3 apply to them unchanged.
+\item \emph{Angular modes.} On its support, $V_t(x/\sqrt X,y/\sqrt X)$ is
+a smooth function of $\Nm\gamma/X$ and $\arg\gamma$, where
+$\gamma=x+y\sqrt{-n}$. Expand it as
+$\sum_lb_{l,t}(\Nm\gamma/X)\chi_\infty^{(l)}(\gamma)$, with radial
+coefficients supported in a fixed compact subset of $(0,1)$ and
+decaying rapidly in $l$, uniformly in $t$. Truncate at
+$|l|\le L^{A+4}$. Each retained mode is a sum of Hecke characters of
+frequency $l$, inside the range of (GS6). Only $l=0$ has a principal or
+an exceptional term.
+\item \emph{Exceptional character, at every cutoff.} The partial
+summation in item 5 needs the prime-ideal sums
+$\sum_{\Nm\fa\le Y}\Lambda_K(\fa)\psi(\fa)$ at every $Y\in[X/5,X]$.
+Apply (GS6) with $X$ replaced by $Y$, separately for each $Y$. The
+exceptional character $\chi_Y$ and its zero $\beta_Y$ may depend on $Y$,
+but (8.3) holds for each of them with the same constant $c_\varepsilon$.
+For a fixed $Y$, the argument of (a) with $4d^2$ replaced by $2nq$ gives
+$s_*\mid(2nqP_1P_2)^2$ and $d_1d_2\ge\sqrt{s_*}/(2nq)$. So the
+exceptional term at cutoff $Y$ is
+\[
+ \ll qY^{\beta_Y}(\log z)^5\tau(s_*)^2s_*^{-1/2}
+ \ll_{\varepsilon,\eta}qXL\,s_*^{-1/2+2\eta}
+   \exp\big(-\tfrac12c_\varepsilon Ls_*^{-\varepsilon}\big)
+ \ll_{\varepsilon,\eta}qXL^{1-(1/2-2\eta)/\varepsilon},
+\]
+uniformly in $s_*$ and $Y$. Choosing $\varepsilon$ small in terms of
+$A$ and $b$ makes this $O(XL^{-A-1})$ for every $Y$.
+\item \emph{Principal density.} Once $L^b<z$, every prime factor of $q$
+is at most $z$. After completing the inclusion--exclusion, the principal
+coefficient is a finite density. Up to a factor independent of $q$ and
+$c$, it is the proportion of pairs $(x,y)$ modulo
+$D=2nq\prod_{p\le z}p^2$ such that:
+$p\nmid xy$ for all $p\le z$; $v=x+y\sqrt{-n}$ is a unit modulo $D$;
+and $Q_n(x,y)\equiv c\pmod q$. The modulus $D$ is used only for this
+finite count, never in (GS6). For every prime $p$, $v$ is a unit at $p$
+if and only if $p\nmid\Nm v=Q_n(x,y)$. This holds at split, inert and
+ramified primes alike; for $n=4$ at $p=2$, where $v\in\Z[2i]\subset\Z[i]$,
+it says that $x$ is odd. So the conditions are $p\nmid xyQ_n(x,y)$ for
+$p\le z$, together with $Q_n\equiv c\pmod q$. They factor over primes by
+the Chinese remainder theorem. For $p^a\,\|\,q$, the set $\Omega_n(p^a)$
+consists of all $p^{2(a-1)}$ lifts of the points of $\Omega_n(p)$, so the
+local factor at $p$ is $|\Omega_n(p)|p^{-2}\rho_n(p^a,c)$. Hence the
+principal coefficient is $\rho_n(q,c)\,d_n(z)$, where $d_n(z)$ is the
+coefficient without the norm condition. By \cite[(8.44)--(8.48)]{GS}
+(with the misprint in (8.46) noted in Section~\ref{sec:status}),
+$d_n(z)=(\pi/\sqrt n)\kappa_n+O_n(1/z)$. For $n=4$ this agrees with
+$4\prod_{3\le p\le z}h_p$ in (a). The frequency-zero radial coefficient
+satisfies $F_t(v)=(\pi/\sqrt n)\,b_{0,t}(v)$. (The source obtains its
+constant through Lemmas 8.7--8.8 rather than by this density count. The
+two agree: the pairs $(S_1,S_2)$ excluded by \cite[Lemma 8.7]{GS} are
+exactly those for which our local count vanishes. Summing
+\cite[(8.31)]{GS} over $S_1,S_2$ with M\"obius weights gives the local
+factor $1-2/(p-(\frac{\Delta}{p}))$ at $p\nmid n$ and
+$(p-1)/(p-(\frac{\Delta}{p}))$ at $p\mid n$. Both coincide with the
+direct count, as checked exactly for $p<200$ and $n\in\{4,6\}$.)
+\item \emph{Radial partial summation.} For each retained mode, the
+Stieltjes integral of the prime-ideal sums against
+$b_{l,t}(Y/X)\one_{Y\le Z}/\log Y$ over $Y\in[X/5,X]$ converts them into
+sums over prime norms with the exact factor $1/\log r$. This function has
+total variation $O(1)$, uniformly in $t$ and $Z$, so the errors of
+item 3 and of (GS6) contribute $O(XL^{-A})$. Proper prime powers and
+inert prime ideals cost $X^{1/2+o(1)}$. By item 4 the main term is
+$\rho_n(q,c)\,d_n(z)\int_{Y\le Z}b_{0,t}(Y/X)\,dY/\log Y
+ =\rho_n(q,c)\int_{r\le Z}J_t(r)\,dr+O(X/z)$. For $\partial_t$, replace
+$W$ by $-\frac1{2t}EW$, so that $F_t$ becomes $\partial_tF_t$.
+\end{enumerate}
+The error is absolute, not relative to the main term, and the implied
+constant is ineffective.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:almost-all}}\label{sec:proof-aa}
+
+Take $X=N$, so that $L=\log N$ and $\ell=\log L$, and keep the notation
+of Sections~\ref{sec:transfer}--\ref{sec:model} for a fixed
+$n\in\{4,6\}$. Put $\lambda_N(s)=\Lambda(s)\one_{1\le s\le2N}$ and
+$V_N(\beta)=\int_0^{2N}e(\beta u)\,du$. For even $H\in(N,2N]$ with
+$n(H)=n$, let $t=H/N$ and
+\[
+ R_H=\sum_{\substack{x,y\in\PP,\ r=Q_n(x,y)\in\PP}}\log x\log y\,
+   W\Big(\frac x{\sqrt H},\frac y{\sqrt H}\Big)\Lambda(H-r)
+ =(A_t*\lambda_N)(H)=\int_\TT\widehat A_t\widehat\lambda_N
+   e(-H\alpha)\,d\alpha.
+\]
+Since $X/5<r<7X/8$ on the support, $N/8<H-r<9N/5$.
+
+\subsection{The singular series}
+Let $g_H(p)=\rho_n(p,H)$, $s_H(p)=(1-pg_H(p))/(p-1)$, and extend
+$s_H$ multiplicatively to squarefree integers, with $s_H=0$ on
+non-squarefree integers. Put $\Sing_H=\prod_p(1+s_H(p))$ and
+\[
+ M_H=\kappa_nH\Sing_H\Big(\int W\Big)\Big/\log H.
+\]
+
+\begin{proposition}\label{prop:tail}
+If $H$ is even, $n=n(H)$ and $\log\log H\ge2$, then
+$\sum_{q>(\log H)^B}|s_H(q)|\le e^{32-B}\Sing_H$ for every $B>0$.
+Moreover $\Sing_H\ge3e^{-6/5}$, so $M_H\gg_WN/L$.
+\end{proposition}
+\begin{proof}
+At $p=2,3$ the branch gives $g_H(p)=0$, and also $g_H(p)=0$ at every
+$p\mid H$. Thus $s_H(p)=1/(p-1)$ at these primes. For $p\ge5$,
+$p\nmid H$, Lemma~\ref{lem:local-p2} gives, with $a=p-2-\chi_p$ and
+$\sigma=(1+(\frac np))(\frac Hp)$,
+\[
+ s_H(p)=\frac{p\sigma-a}{(p-1)^2a},\qquad
+ |s_H(p)|\le\frac3{(p-1)(p-3)}\le\frac{10}{p^2},\qquad
+ 1+s_H(p)\ge\frac58 .
+\]
+Put $\mathcal L=\log H$ and $\alpha=1/\log\mathcal L\le1/2$. By
+multiplicativity,
+$\sum_qq^\alpha|s_H(q)|/\Sing_H
+ =\prod_p(1+p^\alpha|s_H(p)|)/(1+s_H(p))$.
+The factors at $2$ and $3$ multiply to less than $2$. For the other
+non-dividing primes, the logarithm of the factor is at most
+$p^\alpha|s_H(p)|+\frac85|s_H(p)|\le10p^{-3/2}+16p^{-2}$, and these sum
+to at most $14$. For a dividing prime $p\ge5$ the factor is
+$1+(p^\alpha-1)/p$. Over $p\le\mathcal L$, the bound
+$\sum_{p\le x}(\log p)/p\le3+3\log x$ gives a total of less than $14$.
+Over $p>\mathcal L$, the monotonicity of $x^{\alpha-1}/\log x$ and
+$\sum_{p\mid H}\log p\le\mathcal L$ give less than $e/\log\mathcal L<2$.
+Rankin's inequality now gives the factor
+$\mathcal L^{-B\alpha}=e^{-B}$. For the lower bound, the factors at
+$2,3$ multiply to $3$, the other dividing primes give factors at least
+$1$, and
+$\sum_{p\ge5,\,p\nmid H}|s_H(p)|\le\sum_{j\ge2}\frac3{2j(2j-2)}=\frac34$.
+Now use $\log(1+s)\ge-\frac85|s|$ for $|s|\le\frac38$.
+\end{proof}
+
+\subsection{Model major arcs at every centre}
+For $B\ge34$ put $P=(\log2N)^B$, let $\MM$ be the union over $q\le P$,
+$(a,q)=1$, of the arcs $|\alpha-a/q|\le P/N$ in $\TT$, and let
+$\mm=\TT\setminus\MM$. These arcs are disjoint once $2P^3<N$, and
+$|\MM|\le2P^3/N$. Put
+$a_n(q,a)=\sum_{c\bmod q}\rho_n(q,c)e(ac/q)$, so $|a_n(q,a)|\le1$, and
+$m_t=\int J_t$.
+
+\begin{proposition}\label{prop:model-major}
+Uniformly for even $H\in(N,2N]$ with $n(H)=n$ and $t=H/N$,
+\[
+ \mathcal A(H):=\int_\MM\widehat B_t\widehat\lambda_Ne(-H\alpha)\,d\alpha
+ =m_t\sum_{q\le P}s_H(q)+O_{B,W}(NL^{-5})\ \ge\ \tfrac12M_H
+\]
+for $N\ge N_0(B,W)$.
+\end{proposition}
+\begin{proof}
+Apply Proposition~\ref{prop:model}(b) with $b=B+1$ and $A=5B+12$.
+Partial summation in $r$ against $e(\beta r)$ costs a factor
+$q(1+N|\beta|)\ll L^{2B+2}$, so on $\MM$ we have
+$\widehat B_t(a/q+\beta)=a_n(q,a)\widehat J_t(\beta)+O(NL^{-3B-10})$.
+(C1) gives $\widehat\lambda_N(a/q+\beta)=\frac{\mu(q)}{\phi(q)}V_N(\beta)
++O(NL^{-3B-10})$. The principal terms are $O(N)$, so the product error
+integrates to $O(NL^{-9})$ over $\MM$. Since
+$|\widehat J_t(\beta)|\ll_{R,W}(N/L)(1+N|\beta|)^{-R}$ and the
+coefficients $\mu(q)a_n(q,a)/\phi(q)$ have total mass at most $P$,
+extending the $\beta$-integrals to $\R$ costs $O((N/L)P^{-3})$ in total
+(take $R=4$). Fourier inversion
+gives $\int_\R\widehat J_tV_Ne(-H\beta)\,d\beta=m_t$, because
+$0<H-r<2N$ on the support. By the Chinese remainder theorem and the
+prime case $\sum_c\rho_n(p,c)c_p(c-H)=pg_H(p)-1$, where $c_p$ is the
+Ramanujan sum,
+$\frac{\mu(q)}{\phi(q)}\sum_{(a,q)=1}a_n(q,a)e(-aH/q)=s_H(q)$. This proves
+the formula. Since $P\ge(\log H)^{34}$, Proposition~\ref{prop:tail} gives
+$\sum_{q\le P}s_H(q)\ge(1-e^{-2})\Sing_H\ge\frac34\Sing_H$. The change of
+variables $r=HQ_n(u,v)$ gives
+$m_{H/N}=\kappa_nH\int W(u,v)/\log(HQ_n(u,v))\,du\,dv\ge\kappa_nH\int W/\log H$,
+since $Q_n<1$ on the support of $W$. Hence
+$m_{H/N}\Sing_H\ge M_H$, and $M_H\gg N/L$ absorbs the error.
+\end{proof}
+
+\subsection{The coordinate transfer on the major arcs}
+
+\begin{proposition}\label{prop:pointwise-major}
+Let $B\ge4$. For $N\ge N_0(B,W)$, all $t\in[1,2]$ and all integers
+$H\in[N,2N]$,
+\[
+ \mathcal E(t,H):=\Big|\int_\MM\widehat D_t\widehat\lambda_Ne(-H\alpha)\,d\alpha\Big|
+ \le C(n,B,W)\frac{N\ell^4}{L^2}.
+\]
+\end{proposition}
+\begin{proof}
+By (C1) with $D=3B+6$, Corollary~\ref{cor:adapter} and $|\MM|\le2P^3/N$,
+replacing $\widehat\lambda_N$ by its principal approximation costs
+$O(NL^{-3})$. Inserting $\widehat D_t(a/q+\beta)=\sum_rD_t(r)e(ar/q)e(\beta r)$
+and summing over the numerators first, the principal part becomes
+\[
+ \sum_rD_t(r)\,S_P(H-r)\,J(H-r),\qquad
+ S_P(m)=\sum_{q\le P}\frac{\mu(q)}{\phi(q)}c_q(m),\qquad
+ J(m)=\int_{|\beta|\le P/N}V_N(\beta)e(-\beta m)\,d\beta.
+\]
+For $0<m<2N$, $J(m)=1-\vartheta(m)$ with
+$|\vartheta(m)|\le\frac N{\pi^2P}(\frac1m+\frac1{2N-m})$, so
+$|\vartheta(H-r)|\le2/P$ on the support. Writing $c_q(m)=\sum_{d\mid(q,m)}d\mu(q/d)$ and
+$q=de$,
+\[
+ S_P(m)=\sum_{d\mid m,\ d\le P}w_P(d),\qquad
+ w_P(d)=\mu(d)\frac d{\phi(d)}\sum_{e\le P/d,\ (e,d)=1}\frac{\mu^2(e)}{\phi(e)},
+\]
+and, since $d/\phi(d)=\sum_{k\mid d}\mu^2(k)/\phi(k)$ for squarefree $d$,
+$|w_P(d)|\le\sum_{j\le P}\mu^2(j)/\phi(j)\ll\log2P$. The principal part
+is therefore $\sum_{d\le P}\mu^2(d)w_P(d)(T_1(d)-T_2(d))$, where
+$T_1(d)=\sum_{r\equiv H\,(d)}D_t(r)$ and
+$T_2(d)=\sum_{r\equiv H\,(d)}D_t(r)\vartheta(H-r)$.
+
+By Proposition~\ref{prop:classes} with $B_0=B$ and $\theta=0$,
+$T_1(d)=0$ if $(d,H)>1$, and otherwise
+$|T_1(d)|\ll(g(d)/\phi(d))N\ell^2/L^2$. Summing over $d$ gives
+$\ll(\log2P)^2N\ell^2/L^2\ll B^2N\ell^4/L^2$. Trivially,
+$|D_t(r)|\le\|W\|_\infty L^2\#\{(x,y):Q_n(x,y)=r\}$, and the number of
+$(x,y)\in[1,\sqrt N]^2$ with $Q_n(x,y)\equiv H\pmod d$ is
+$\ll_n2^{\omega(d)}N/d$. Hence
+$|T_2(d)|\ll P^{-1}L^22^{\omega(d)}N/d$, and the $T_2$ part is
+$\ll NL^2(\log2P)^3/P\ll N\ell^3/L^2$ for $B\ge4$.
+\end{proof}
+
+\subsection{Minor arcs}
+
+\begin{lemma}\label{lem:energy}
+For $j=0,1$ and $t\in[1,2]$, $\sum_r|\partial_t^jA_t(r)|^2\ll_WNL$.
+\end{lemma}
+\begin{proof}
+A prime has at most one representation $x^2+ny^2$ with $x,y>0$, for
+$n=4$ and for $n=6$. So $|\partial_t^jA_t(r)|\ll_WL^2$. Dominate
+$|\partial_t^jV_t|$ by a fixed nonnegative smooth envelope supported in
+$Q_n<1$. Then \cite[Theorem 1.1]{GS} and
+$\one_\PP(r)\le\Lambda(r)/\log(N/5)$ give $\sum_r|\partial_t^jA_t(r)|\ll N/L$.
+\end{proof}
+
+\begin{proposition}\label{prop:minor}
+With $\mathcal F(t,h)=\int_\mm\widehat A_t\widehat\lambda_Ne(-h\alpha)\,d\alpha$,
+\[
+ \sum_{h\in\Z}\sup_{1\le t\le2}|\mathcal F(t,h)|^2
+ \ll_WN^3L^{9-B}+N^{13/5}L^9 .
+\]
+\end{proposition}
+\begin{proof}
+Let $\alpha\in\mm$. Dirichlet's theorem with $Q=\lceil N/P\rceil$ gives
+$(a,q)=1$, $q\le Q$, with $|q\alpha-a|\le1/Q$. If $q\le P$ then
+$\alpha\in\MM$, so $P<q\le2N/P$ and $|\alpha-a/q|\le q^{-2}$, and (C2)
+gives $|\widehat\lambda_N(\alpha)|\ll NL^4(P^{-1/2}+N^{-1/5})$. By Bessel's
+inequality and Lemma~\ref{lem:energy},
+$\sum_h|\partial_t^j\mathcal F(t,h)|^2
+ \le\sup_\mm|\widehat\lambda_N|^2\sum_r|\partial_t^jA_t(r)|^2$. The
+elementary bound
+$\sup_{[1,2]}|f|^2\ll\int_1^2(|f|^2+|f'|^2)$, applied to each $h$ and
+then summed, finishes the proof.
+\end{proof}
+
+\subsection{Conclusion}
+
+\begin{theorem}\label{thm:weighted}
+For every $A>0$ there are $N_0$ and $C$, depending on $A$ and $W$
+(ineffectively), such that for $N\ge N_0$
+\[
+ \#\{H\in(N,2N]\ \text{even}:R_H<M_H/4\}\le CN/(\log N)^A,
+\]
+where $R_H$ and $M_H$ are formed with $n=n(H)$.
+\end{theorem}
+\begin{proof}
+Fix $n$ and $B=\max(34,A+11)$. For $t=H/N$ the circle method gives the
+exact identity $R_H=\mathcal A(H)+\int_\MM\widehat D_t\widehat\lambda_N
+e(-H\alpha)+\mathcal F(t,H)$. By
+Propositions~\ref{prop:model-major} and~\ref{prop:pointwise-major},
+$R_H\ge M_H/2-o(M_H)-|\mathcal F(H/N,H)|$. So $R_H<M_H/4$ forces
+$|\mathcal F(H/N,H)|\ge M_H/8\gg N/L$. By Chebyshev's inequality and
+Proposition~\ref{prop:minor}, the number of such $H$ is
+$\ll N L^{11-B}+N^{3/5}L^{11}\ll NL^{-A}$. Adding the bounds for $n=4$
+and $n=6$, each restricted to its own residue classes of $H$, proves the
+theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:almost-all}]
+In $R_H$, the terms in which $H-r$ is a proper prime power contribute
+$O_W(\sqrt H\log^3H)$. There are $O(\sqrt N)$ such values, and each
+carries weight at most $\|W\|_\infty\log^2H$ by uniqueness of
+representation. This is $o(M_H)$. So $R_H\ge M_H/4$ forces some $H-r$ to
+be prime, with $r=x^2+n(H)y^2$ and $r,x,y$ prime. Apply
+Theorem~\ref{thm:weighted} with $A+1$, and absorb its constant for large
+$N$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:squarefree}}\label{sec:proof-sf}
+
+Here $n=4$, $H\in[X,2X]$ is even, and all coordinates range over $\Z$.
+For squarefree $d$ and even $h$ put
+\[
+ A^\sharp_{d,h}(X)=\sum_{\substack{(x,y)\in\Z^2\\Q_4(x,y)\le X\ {\rm prime}\\
+   Q_4(x,y)\equiv h\ (d^2)}}\lam(x)\lam(y).
+\]
+By Corollary~\ref{cor:sharp} with $q=d^2$, and by
+Proposition~\ref{prop:model}(a),
+\begin{equation}\label{eq:fixed-d}
+ A^\sharp_{d,h}(X)=\frac{\pi\kappa_4}2\rho_4(d^2,h)\frac X{\log X}
+ +o_d\Big(\frac X{\log X}\Big),
+\end{equation}
+uniformly in even $h$.
+
+\begin{lemma}[Large square divisors]\label{lem:tail}
+For $Y\ge5$, let $T_{H,Y}(X)$ be the sum of $\log x\log y$ over pairs of
+primes $x,y$ with $r=x^2+4y^2\le X$ prime such that $\varpi^2\mid H-r$ for
+some prime $\varpi>Y$. Uniformly for even $H\in[X,2X]$,
+\[
+ T_{H,Y}(X)\ll\frac X{Y\log X}+o\Big(\frac X{\log X}\Big),
+\]
+with an absolute implied constant and a little-$o$ independent of $H$
+and $Y$.
+\end{lemma}
+\begin{proof}
+Let $\delta=1/100$, $\eta=1/1000$ and $U=X^\eta$. Deleting the pairs
+with $x\le U$ or $y\le U$ costs $O(X^{1/2+\eta}L^2)$. Next delete the
+pairs with $r\mid H$. A prime has at most one representation
+$x^2+4y^2$ with $x,y>0$, so this costs $O(\omega(H)L^2)=O(L^3)$. After
+this deletion, a prime $\varpi\mid H$ cannot satisfy $\varpi^2\mid H-r$,
+since that would force $r=\varpi$.
+
+For $Y<\varpi\le X^\delta$ with $\varpi\nmid H$, the congruence
+$x^2+4y^2\equiv H\pmod{\varpi^2}$ has $\varpi(\varpi-\chi_\varpi)$ solutions.
+In each coset write $x=a+\varpi^2u$, $y=b+\varpi^2v$, with $(u,v)$ in a box of
+radius $R\asymp\sqrt X/\varpi^2$. For $p\le U$, $p\ne\varpi$, the forbidden
+density of $p\mid xy(x^2+4y^2)$ is independent of the coset and equals
+$\alpha_2=3/4$, $\alpha_p=(4p-3)/p^2$ for $p\equiv1\pmod 4$ and
+$\alpha_p=(2p-1)/p^2$ for $p\equiv3\pmod4$. The retained $x$, $y$ and $r$
+are primes greater than $U$. Since $\alpha_p=(3+\chi_p)/p+O(p^{-2})$,
+$\prod_{p\le U,p\ne\varpi}(1-\alpha_p)\asymp(\log U)^{-3}$, uniformly in
+$\varpi$. Apply (GS8) to each coset; translation preserves the densities.
+Let $Z$ be a product of independent primes $p\le U$, $p\ne\varpi$, each
+included with probability $\alpha_p$. Then the sieve denominator
+$G(\sqrt R)$ equals $\prod(1-\alpha_p)^{-1}\mathbb P(Z\le\sqrt R)$, with
+$\mathbb E\log Z\le(4\eta+o(1))L$ and $\log\sqrt R\ge(1/4-\delta+o(1))L$.
+So Markov's inequality gives $\mathbb P(Z\le\sqrt R)\ge1/2$. Each coset
+therefore contains $O(R^2/L^3)$ survivors. Multiplying by the
+$O(\varpi^2)$ cosets and the weight $L^2$ gives $O(X/(\varpi^2L))$, and the
+sum over $\varpi>Y$ is $O(X/(YL))$.
+
+For $\varpi>X^\delta$ use instead that there are at most $X/\varpi^2+1$
+integers $r\in[1,X]$ with $r\equiv H\pmod{\varpi^2}$, each with at most
+one positive pair. Since $1\le H-r\le2X$, we have $\varpi\le\sqrt{2X}$,
+and this part is $O((X^{1-\delta}+\sqrt X)L^2)=o(X/L)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:squarefree}]
+Fix $Y\ge5$ and let $S_{H,Y}(X)$ be the sum in \eqref{eq:sf-main} with
+$\mu^2(H-r)$ replaced by the indicator that $p^2\nmid H-r$ for all
+$p\le Y$. By inclusion--exclusion and the symmetry of $\lam$ under sign
+changes,
+$S_{H,Y}(X)=\frac14\sum_{d\mid\prod_{p\le Y}p}\mu(d)A^\sharp_{d,H}(X)$.
+Since only finitely many moduli occur, \eqref{eq:fixed-d} and
+Lemma~\ref{lem:local-p2} give, uniformly in even $H$,
+\[
+ \frac{S_{H,Y}(X)}{X/\log X}=\frac{\pi\kappa_4}8\prod_{p\le Y}(1-\rho_p(H))+o_Y(1).
+\]
+By Lemma~\ref{lem:local-p2}, $0\le\rho_p(H)<1$, with $\rho_3(H)\le1/3$
+and $\rho_5(H)\le1/10$. For $p\ge7$ the maximum is $1/(p(p-3))$ at
+split primes and $(p+1)/(p(p-1)^2)$ at inert primes, both at most
+$2/p^2$. Hence $\prod_{p>Y}(1-\rho_p(H))=1+O(1/Y)$ uniformly in $H$, and
+\[
+ \sfC(H)\ge\frac23\cdot\frac9{10}\Big(1-2\sum_{m\ge7}m^{-2}\Big)
+ \ge\frac23\cdot\frac9{10}\cdot\frac23=\frac25 .
+\]
+Choosing the worst residue of $H$ at each prime independently (allowed
+by the Chinese remainder theorem) shows numerically that
+$\inf_H\sfC(H)\approx0.560$; the bound $2/5$ is all we use.
+Finally $0\le S_{H,Y}(X)-S_H(X)\le T_{H,Y}(X)$. Let $X\to\infty$ with $Y$
+fixed, and then $Y\to\infty$, using Lemma~\ref{lem:tail}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:squarefree}]
+Remove the pairs with $x\le\sqrt X/L^5$ or $y\le\sqrt X/L^5$. There are
+$O(X/L^5)$ of them, with weighted mass $O(X/L^3)$. On the remaining
+pairs $\log x\log y=\frac14L^2(1+O(\ell/L))$. The value $H-r=1$ occurs
+for at most one pair. Take $X=H$ and use $\sfC(H)\ge2/5$.
+\end{proof}
+
+\section{Dependencies, checks and status}\label{sec:status}
+
+\paragraph{Inputs used as stated.}
+\begin{itemize}
+\item From \cite{GS}: Theorem 1.1, used only as an upper bound in
+Lemma~\ref{lem:energy}. Lemma 3.2, used through Remark~\ref{rem:anchor}
+with $A$ growing linearly in the major-arc exponent $B$, not with
+$A=4$ as in their Proposition 3.4; Appendix~\ref{app:q2} checks that its
+proof allows any fixed $A$. Lemma 3.3, together with its proof,
+which is reused in Lemma~\ref{lem:semiprime-class}. Propositions 4.2
+and 4.3, proved in their Sections 5--7 and Appendix B, which we have
+not checked. Proposition 4.4, which is ineffective. Lemmas 2.1, 4.6
+(reproved as Lemma~\ref{lem:ideals-norms}), 8.4 and D.4.
+Proposition 8.3, which is proved in the source \emph{only as a sketch};
+we prove it in Appendix~\ref{app:prop83}. Lemma C.3, whose proof
+in the source is a citation plus a routine generalisation; we use only
+the weaker form proved in Appendix~\ref{app:c3}.
+\item Classical: Siegel--Walfisz in the form (C1), and the
+prime exponential-sum bound (C2). For Appendix~\ref{app:prop83}: Hecke's
+functional equation for Gr\"o\ss encharaktere, Hadamard factorization,
+Stirling's formula, the truncated Perron formula, Landau's theorem and
+the Phragm\'en--Lindel\"of principle. For Appendix~\ref{app:c3}:
+Selberg's upper-bound sieve.
+\end{itemize}
+
+\paragraph{New relative to \cite{GS}.}
+The frequency-uniform transfer (Lemma~\ref{lem:phase},
+Proposition~\ref{prop:twisted}, Corollaries~\ref{cor:sharp}
+and~\ref{cor:adapter}). Its residue-class form with the factor
+$g(d)/\phi(d)$ (Lemma~\ref{lem:semiprime-class},
+Proposition~\ref{prop:classes}). The model in progressions
+(Proposition~\ref{prop:model}, an adaptation of \cite[\S8]{GS}). The
+circle-method assembly of Section~\ref{sec:proof-aa}, and the
+squarefree argument of Section~\ref{sec:proof-sf}. Each is an
+application of the source's statements to other functions or weights,
+or a routine modification of one of its proofs.
+
+\paragraph{How this draft was checked.}
+All checking was done by language models. The companion notes named
+below are in the author's working archive and are not part of this
+release.
+\begin{itemize}
+\item The transfer was re-derived from the source before the earlier
+drafts were read (\texttt{GS\_ADAPTER\_REDERIVATION.txt},
+\texttt{GS\_ADAPTER\_COMPARISON.txt}).
+\item Proposition~\ref{prop:model}(b) was derived by a separate run that
+saw only the statement and the source
+(\texttt{MODEL\_AP\_BLIND\_DERIVATION.txt},
+\texttt{MODEL\_AP\_COMPARISON.txt}).
+\item Proposition~\ref{prop:pointwise-major} and
+Lemma~\ref{lem:semiprime-class} were derived twice independently and
+compared with the earlier drafts (\texttt{R10\_*}).
+\item Theorem~\ref{thm:weighted} is in
+\texttt{GENERAL\_B\_EXCEPTION\_BOUND.txt}.
+\item Section~\ref{sec:proof-sf} and Proposition~\ref{prop:model}(a)
+are in \texttt{SQUAREFREE\_AUDIT.txt}.
+\item The notes were reviewed by a model of another family; its
+findings were all minor, and each was checked against the source
+(\texttt{CODEX\_REVIEW\_ADJUDICATION.txt}).
+\item A numerical check at $X=5\cdot10^7$ (16 values of $H$, $50{,}165$
+prime pairs) agrees with $\sfC(H)$ to within sampling error. It tests
+the local factors only.
+\item Statement-level check: up to $2\cdot10^6$, the even $H$ not of the
+form in Theorem~\ref{thm:almost-all} are $34$ values, the largest $248$.
+Those not of the form in Corollary~\ref{cor:squarefree} are $22$
+values, the largest $86$.
+\item A fresh model run that saw only this draft and the source found
+nothing fatal. It found one gap, the sketched proof of
+Proposition~\ref{prop:model}(b), now written out, and twelve minor
+points, all corrected (\texttt{DRAFT\_READ\_ADJUDICATION.txt}).
+\item The drafting model then read the whole draft as a referee
+(\texttt{SPECIALIST\_READ\_SELF.txt}). This read is not independent.
+\item Appendices~\ref{app:prop83}--\ref{app:c3} were added on 26 November
+2026. Appendix~\ref{app:prop83} was refereed adversarially by the model
+that wrote it (Section~\ref{app:review}); the outcome of a separate
+fresh-model read is recorded in the release notes.
+\end{itemize}
+
+\paragraph{Notes on the source text.}
+\begin{itemize}
+\item For $n=4$ and $n=6$, the prefactor in \cite[(8.46)]{GS} is
+printed as the reciprocal of the one given by (8.31), (8.44) and (8.45).
+For other $n$ the discrepancy can involve a further factor. The final
+(8.48) is correct.
+\item A reference is missing before (8.44).
+\item As printed, \cite[(3.33)]{GS} has a vanishing factor at $p=3$ and
+a negative factor at $p=2$ (where $d(2)=3$). It must be read up to
+bounded factors at small primes.
+\item The claim ``$W<N^{1/30}$'' after (3.27) does not follow from the
+stated exponents, but the inequality actually used,
+$\mathbb E\log Z<\frac14\log N$, holds.
+\item The relative sup-norm convention of Definition 3.1 is handled by
+Remark~\ref{rem:anchor}.
+\end{itemize}
+
+\paragraph{Literature.}
+A search on 9 November 2026 covered arXiv metadata, OpenAlex, Crossref,
+zbMATH, works citing \cite{GS}, and the authors' pages. It found no
+statement of Theorems~\ref{thm:almost-all} or~\ref{thm:squarefree}, or
+of Corollary~\ref{cor:adapter} or Proposition~\ref{prop:model}(b). Its
+coverage has gaps: there was no Google Scholar or MathSciNet citation
+search. Follow-ups announced in \cite{GS} may contain general versions
+of these statements. A check of the authors' pages on 11 November 2026
+found none of them posted. On 26 November 2026 the arXiv listings of both
+authors, the arXiv version history of \cite{GS} (latest v3) and the first
+author's preprint and notes pages still showed no complete proof of
+\cite[Proposition 8.3]{GS} and no exposition \cite{GreHecke}. The search must be repeated before any
+circulation.
+
+\paragraph{Recent claims, not used here.}
+In October 2026 OpenAI released two preprints. One claims that every
+Dirichlet $L$-function, and every finite-order Hecke $L$-function over
+$\Q(\sqrt{-3})$, is zero-free in $\operatorname{Re}s>7/8$
+\cite{OAI-QRH}. The other claims that Landau--Siegel zeros do not exist
+\cite{OAI-LS}. A Lean formalization of the Dirichlet statement is listed
+with the release. We ran its official comparator check (Lean v4.34.1,
+November 2026): the Lean kernel accepted the proof of the challenge
+statement, which is stated with Mathlib's Dirichlet $L$-functions and
+allows only the axioms \texttt{propext}, \texttt{Quot.sound} and
+\texttt{Classical.choice}. The run was not sandboxed. This checks the
+Dirichlet statement only, and only to the extent that Mathlib and the
+Lean kernel are trusted. Independent follow-ups include an extension to
+finite-order Hecke $L$-functions over all number fields \cite{Liu26}, and
+detailed or shorter accounts of the Siegel-zero argument
+\cite{Ban26,Ker26,Gre26}. None of this is refereed, and apart from the
+Lean check we have not verified it. If these claims stand, two things
+change.
+(i) The exceptional terms in (GS6) and (C1) disappear, so the
+ineffectivity statements in this draft should be revisited; the
+source's Proposition 4.4 is ineffective through Siegel's theorem.
+(ii) Li and Liu \cite{LL26} prove that all but
+$O(N^{1/2}(\log N)^{100})$ even integers up to $N$ are sums of two
+primes, under a zero-free half-plane $\operatorname{Re}s>\Theta$ for
+Dirichlet $L$-functions with $\Theta<11/12$. At $\Theta=7/8$ that
+hypothesis is the Lean-checked statement above, so the bound would
+become unconditional. Their preprint is not refereed. We audited it in
+full in November 2026, using language models only and no human expert
+read, and found no substantive gap.
+Theorem~\ref{thm:almost-all} concerns a much thinner set of summands and
+is not implied by it; its exceptional set, $O_A(N/\log^A N)$, is also
+far larger.
+
+\paragraph{Not claimed.}
+Binary Goldbach. A prime second summand at every large $H$. A power
+saving in Theorem~\ref{thm:almost-all}. Effective constants.
+
+\appendix
+\input{appendix_prop83}
+\input{appendix_inputs}
+
+\begin{thebibliography}{99}
+\bibitem{Ban26}
+W. D. Banks, On the OpenAI proof that Landau--Siegel zeros do not exist,
+arXiv:2610.15483 (2026).
+\bibitem{Dav}
+H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by
+H. L. Montgomery, Graduate Texts in Mathematics 74, Springer, 2000.
+\bibitem{GreHecke}
+B. Green, Classical analytic theory of Hecke Gr\"o\ss encharaktere,
+expository paper in preparation, cited as [15] in \cite{GS}.
+\bibitem{HR}
+H. Halberstam and H.-E. Richert, \emph{Sieve Methods}, London Math. Soc.
+Monographs 4, Academic Press, London, 1974.
+\bibitem{Hec20}
+E. Hecke, Eine neue Art von Zetafunktionen und ihre Beziehungen zur
+Verteilung der Primzahlen. Zweite Mitteilung, \emph{Math. Z.} \textbf{6}
+(1920), 11--51.
+\bibitem{IK}
+H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS
+Colloquium Publications 53, 2004.
+\bibitem{Kai}
+W. Kai, Notes on Mitsui's prime number theorem with Siegel zeros,
+arXiv:2209.11816v3 (2026).
+\bibitem{May20}
+J. Maynard, Primes represented by incomplete norm forms, \emph{Forum
+Math. Pi} \textbf{8} (2020), e3.
+\bibitem{MV07}
+H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory
+I. Classical Theory}, Cambridge Studies in Advanced Mathematics 97,
+Cambridge University Press, 2007.
+\bibitem{Neu}
+J. Neukirch, \emph{Algebraic Number Theory}, Grundlehren 322, Springer,
+1999.
+\bibitem{Rad59}
+H. Rademacher, On the Phragm\'en--Lindel\"of theorem and some
+applications, \emph{Math. Z.} \textbf{72} (1959), 192--204.
+\bibitem{Wei83}
+A. Weiss, The least prime ideal, \emph{J. Reine Angew. Math.}
+\textbf{338} (1983), 56--94.
+\bibitem{Dud}
+A. W. Dudek, On the sum of a prime and a square-free number,
+\emph{Ramanujan J.} \textbf{42} (2017), no.~1, 233--240.
+\bibitem{Est}
+T. Estermann, Einige S\"atze \"uber quadratfreie Zahlen,
+\emph{Math. Ann.} \textbf{105} (1931), 653--662.
+\bibitem{FL}
+F. J. Francis and E. S. Lee, Additive representations of natural numbers,
+\emph{Integers} \textbf{22} (2022), \#A14.
+\bibitem{Gre26}
+B. Green, On Landau--Siegel zeros, Hexagon preprint
+\href{https://hexagonmath.org/2610.00311v2}{hexagon:2610.00311v2} (2026).
+\bibitem{GS}
+B. Green and M. Sawhney, Primes of the form $p^2+nq^2$,
+\href{https://arxiv.org/abs/2410.04189v3}{arXiv:2410.04189v3} (6 June
+2026), accepted for publication in \emph{Acta Math.} Numbering refers to
+this version.
+\bibitem{GT25}
+L. Grimmelt and J. Ter\"av\"ainen, The exceptional set in Goldbach's
+problem with two Chen primes, arXiv:2508.16400 (2025).
+\bibitem{Ker26}
+B. Kerr, A simpler proof that there are no Landau--Siegel zeros,
+arXiv:2610.21099 (2026).
+\bibitem{LL26}
+H. Li and Z. Liu, Fourth moments of prime exponential sums and
+exceptional sets for sums and differences of primes, arXiv:2610.26756
+(2026).
+\bibitem{Liu26}
+B. Liu, Zero-free half-planes for Hecke $L$-functions over number fields
+and quasi-Riemann hypothesis, arXiv:2610.26835 (2026).
+\bibitem{Mat08}
+K. Matom\"aki, The binary Goldbach problem with one prime of the form
+$p=k^2+l^2+1$, \emph{J. Number Theory} \textbf{128} (2008), no.~5, 1195--1210.
+\bibitem{MV75}
+H. L. Montgomery and R. C. Vaughan, The exceptional set of Goldbach's
+problem, \emph{Acta Arith.} \textbf{27} (1975), 353--370.
+\bibitem{OAI-LS}
+OpenAI, Uniform exclusion of Landau--Siegel zeros, preprint dated
+1 October 2026, \url{https://github.com/openai/math}.
+\bibitem{OAI-QRH}
+OpenAI, The quasi-Riemann hypothesis: a zero-free half-plane
+$\operatorname{Re}s>7/8$, preprint dated 30 September 2026,
+\url{https://github.com/openai/math}.
+\bibitem{Ter18}
+J. Ter\"av\"ainen, The Goldbach problem for primes that are sums of two
+squares plus one, \emph{Mathematika} \textbf{64} (2018), 20--70.
+\bibitem{Vau}
+R. C. Vaughan, \emph{The Hardy--Littlewood Method}, 2nd ed., Cambridge
+Tracts in Mathematics 125, Cambridge University Press, 1997.
+\end{thebibliography}
+\end{document}

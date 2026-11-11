@@ -1,0 +1,156 @@
+% Appendices B and C (input from structured_prime_summands.tex)
+\section{Two checks on inputs from Green--Sawhney}\label{app:checks}
+
+These are the open questions Q2 and Q4 of the earlier review notes. Both
+were settled by reading the source. The reading was done by an AI system
+and is not a specialist's confirmation.
+
+\subsection{\texorpdfstring{Lemma 3.2 of \cite{GS}}{Lemma 3.2 of Green-Sawhney} with a large exponent}\label{app:q2}
+We use \cite[Lemma 3.2]{GS}, through Remark~\ref{rem:anchor}, with
+$A=4$ in Proposition~\ref{prop:twisted}(ii) and with $A=B_0+5$ in
+Proposition~\ref{prop:classes}. In Section~\ref{sec:proof-aa},
+$B_0=B=\max(34,A_*+11)$, where $A_*$ is the exponent in
+Theorem~\ref{thm:weighted}. So $A$ is large but fixed for each target
+exponent. The lemma is stated for arbitrary $A,C>1$ with $B=2A+4$ and
+$C\ge B$. We checked where $A$ enters its proof.
+\begin{itemize}
+\item (3.8): Type I information at the $O(\log X)$ dyadic scales below
+$D=X^{1/2}(\log X)^{-C}$ gives $X(\log X)^{1-B}$. No restriction on $A$.
+\item (3.9)--(3.10): with $u=(\log X)^C$ and $z=X^{1/2}e^{-(\log\log X)^2}$,
+the number of small prime factors is
+$t=\lfloor\log(D/z)/\log u\rfloor=(\frac1C+o(1))\log\log X$. The bound
+needed is $(2\log\log u)^t/t!\ll(\log X)^{-A-1}$. Since
+$(2\log\log u)^t/t!\le(2e\log\log u/t)^t
+=(\log X)^{-(1+o(1))\log\log\log X/C}$, this holds as soon as
+$\log\log\log X\ge(1+o(1))C(A+1)$. So the threshold $X_0$ grows very
+fast with $A$ and $C$, but the bound holds for every fixed $A$.
+\item (3.13): $z^2=Xe^{-2(\log\log X)^2}\ll_AX(\log X)^{-A}$ for every
+$A$.
+\item (3.15)--(3.20): $M=\lfloor(\log X)^{1+B/2}\rfloor$ makes
+$y_m/y_{m+1}<2$. The sums $E^{(1)}_m,E^{(3)}_m$ give
+$X(\log X)^3/M$ in total. Here Lemma D.3 of the source is used on
+intervals $[y_{m+1},y_m)$ with $y_{m+1}\ge u$, and its error term
+$u^{-1/2}=(\log X)^{-C/2}$ is at most $(\log X)^{-B/2}$ because $C\ge B$.
+The sums $E^{(2)}_m$ give $MX(\log X)^{2-B}$ in total, the extra $\log X$
+coming from $|\beta_\fb|\ll\log X$. With $B=2A+4$ both totals are
+$X(\log X)^{-A}$.
+\end{itemize}
+Nothing else in the proof depends on $A$. So the lemma holds for each
+fixed $A$, with $X_0$ and the implied constant depending on $A$ and $C$,
+and nothing caps $A$. In our applications $C=C_s(B)\ge B$ by the formula
+in Proposition~\ref{prop:twisted}(i), and the Type I and II ranges of
+that proposition are exactly those required.
+
+\subsection{The case \texorpdfstring{$n=6$}{n=6}: class number two}\label{app:q4}
+Proposition~\ref{prop:model}(b), item 1, imposes the condition
+$\Nm v\equiv c\pmod q$ on the generator and refers to
+\cite[(8.19)--(8.22)]{GS} for the expansion in Gr\"o\ss encharaktere when
+$h_K=2$. Here are the details. Let $M=2nqP_1P_2$ and let
+$\Gamma(S_1,S_2)$ be as in \cite[(8.17)]{GS}. Put
+\[
+ \Gamma_{q,c}=\{\gamma\in\Gamma(S_1,S_2):\Nm\gamma\equiv c\pmod q\}.
+\]
+\begin{enumerate}
+\item $\Gamma_{q,c}$ is a union of classes modulo $(M)$. The source
+shows this for $\Gamma(S_1,S_2)$ modulo $(2nP_1P_2)$, hence modulo
+$(M)$. If $\gamma'=\gamma+M\beta$ with $\beta\in\OO_K$, then
+$\Nm\gamma'=\Nm\gamma+M\operatorname{Tr}(\bar\gamma\beta)+M^2\Nm\beta
+\equiv\Nm\gamma\pmod q$, since $\operatorname{Tr}(\bar\gamma\beta)\in\Z$.
+\item Since $\Nm(u\gamma)=\Nm\gamma$ for units $u$, the restricted weight
+is given by the unit sum \cite[(8.18)]{GS} with $\one_{\Gamma(S_1,S_2)}$
+replaced by $\one_{\Gamma_{q,c}}$.
+\item The rest of \cite[(8.20)--(8.22)]{GS} uses only these two
+properties. Expanding $\one_{\Gamma_{q,c}}$ on $(\OO_K/M)^*$ in
+Dirichlet characters gives coefficients $c_\chi$ that are averages of
+$\one_{\Gamma_{q,c}}\bar\chi$, so $|c_\chi|\le c_{\chi_0}$, as in
+\cite[(8.23)]{GS}. The unit-consistency step and Lemma 8.2 of the
+source are unchanged. The projection to principal ideals by the class
+group characters \cite[(8.19)]{GS} is unchanged, because it concerns
+the ideal $\fa$, not the coefficients. The result is
+\cite[(8.22)]{GS} with the new coefficients: a combination, with
+coefficients bounded by $|\OO_K^*|h_K^{-1}c_{\psi_0}$, of all
+Gr\"o\ss encharaktere modulo $(M)$ of frequency $l$.
+\item In \cite[(8.22)]{GS} the class group twists $\psi\xi$ of a
+character $\psi$ appear as separate characters modulo $(M)$, each with
+the coefficient of $\psi$. For $l=0$, the twists of the principal
+character by non-trivial class group characters are non-trivial
+characters of conductor $(1)$. Theorem~\ref{thm:A-main} gives them no
+main term. So the main term is
+$|\OO_K^*|h_K^{-1}c_{\psi_0}$ times $X$, which is the coefficient
+computed in Proposition~\ref{prop:model}(b), item 4, up to the factor
+$|\OO_K^*|h_K^{-1}$ that does not depend on $q$ or $c$.
+\item An exceptional character may itself be a class group character,
+of conductor $(1)$. Item 3 of Proposition~\ref{prop:model}(b) covers
+this case: then $s_*=1$, and the bound there is
+$\ll qXL\exp(-\frac12c_\varepsilon L)$.
+\end{enumerate}
+So the treatment for $n=6$ is that of \cite[\S8.4]{GS} with a modified
+coefficient function, and items 2--5 of Proposition~\ref{prop:model}(b)
+apply unchanged.
+
+\section{A form of Lemma C.3 of Green--Sawhney}\label{app:c3}
+
+The source proves \cite[Lemma C.3]{GS} by reference to the
+one-dimensional large sieve and a ``routine generalisation''. The main
+text uses it, through (GS3) and Lemmas~\ref{lem:semiprime-class}
+and~\ref{lem:tail}, only in dimension $2$, only for sets with
+$|\Omega_p|\le4p$, and only as an upper bound up to a constant factor.
+The following weaker form, deduced from Selberg's upper-bound sieve,
+suffices for all of these uses.
+
+\begin{lemma}\label{lem:C-weak}
+Let $M\ge2$ and $2\le W<M^{1/4}$. For each prime $p\le W$ let
+$\Omega_p\subseteq(\Z/p\Z)^2$ with $|\Omega_p|\le4p$ and
+$\alpha_p=|\Omega_p|/p^2<1$. Let $h$ be multiplicative on squarefree
+integers with $h(p)=\alpha_p/(1-\alpha_p)$, and
+$G(y)=\sum_{q<y,\,q\mid P(W)}\mu^2(q)h(q)$, where $P(W)=\prod_{p\le W}p$.
+Then
+\[
+ \#\{x\in\Z^2:|x_1|,|x_2|\le M,\ x\bmod p\notin\Omega_p\ \forall p\le W\}
+ \le\frac{(2M+1)^2}{G(M^{1/4})}+O\big(M^{3/2}(\log M)^{11}\big),
+\]
+with an absolute implied constant.
+\end{lemma}
+\begin{proof}
+For $x$ in the box let $a(x)=\prod_{p\le W,\ x\bmod p\in\Omega_p}p$. The
+points counted are those with $(a(x),P(W))=1$, and for squarefree
+$d\mid P(W)$ we have $d\mid a(x)$ exactly when $x\bmod p\in\Omega_p$ for
+all $p\mid d$. So this is the sifting function $S(\mathcal A,\mathcal P,z)$
+of the finite sequence $\mathcal A=(a(x))_x$, sifted by the primes
+$p\le W$, with $z=M^{1/4}>W$. By the Chinese remainder theorem,
+$\#\mathcal A_d=\sum_{\omega\in\Omega_d}\#\{x:x\equiv\omega\ (d)\}$, where
+$\Omega_d=\prod_{p\mid d}\Omega_p$ has $\prod_{p\mid d}|\Omega_p|\le
+4^{\omega(d)}d$ elements. Each class contains
+$((2M+1)/d+\theta_1)((2M+1)/d+\theta_2)$ points with $|\theta_i|\le1$.
+Hence $\#\mathcal A_d=g(d)(2M+1)^2+r_d$ with $g(d)=\prod_{p\mid d}\alpha_p$
+and $|r_d|\le4^{\omega(d)}(3(2M+1)+d)$. Selberg's upper bound
+\cite[Ch.~3]{HR} gives
+\[
+ S(\mathcal A,\mathcal P,z)\le\frac{(2M+1)^2}{G(z)}
+ +\sum_{d<z^2,\ d\mid P(W)}3^{\omega(d)}|r_d|,
+\]
+and the last sum is at most
+$(7M+z^2)\sum_{d<M^{1/2}}12^{\omega(d)}\ll M^{3/2}(\log M)^{11}$.
+\end{proof}
+
+\paragraph{Use in the main text.}
+In each application the additive error is negligible, and the lower bound
+for the denominator still holds up to a constant.
+\begin{itemize}
+\item In \cite[(3.31)--(3.32)]{GS}, which underlies (GS3), and in steps
+(5)--(6) of Lemma~\ref{lem:semiprime-class}: the box has side
+$N\ge X^{1/4-o(1)}$ and $W=X^{1/100}<N^{1/4}$. The main term is
+$\gg N^2\prod_{p\le W}(1-\alpha_p)\gg N^2(\log X)^{-4}$, and the error is
+$O(N^{3/2+o(1)})$. In the probabilistic form of Rankin's trick,
+$G(N^{1/4})=\prod_{p\le W}(1-\alpha_p)^{-1}\,\mathbb P(Z<N^{1/4})$ and
+$\mathbb E\log Z\le\frac1{25}\log X+O(1)$, while
+$\frac14\log N\ge\frac1{16}\log X-O_{B_0}(\log\log X)$. Markov's
+inequality gives $\mathbb P(Z<N^{1/4})\ge1-\frac{16}{25}-o(1)\ge\frac13$.
+This replaces the factor $\frac12$ in \cite[(3.32)]{GS} and in step (6)
+by $\frac13$.
+\item In Lemma~\ref{lem:tail}: the box has side $R\ge X^{1/2-2\delta}$,
+$U=X^{\eta}<R^{1/4}$, $\mathbb E\log Z\le(4\eta+o(1))\log X$ and
+$\frac14\log R\ge(\frac18-\frac\delta2)\log X$. So
+$\mathbb P(Z<R^{1/4})\ge1-\frac{0.004}{0.12}-o(1)\ge\frac12$, and the
+additive error $O(R^{3/2+o(1)})$ is negligible against $R^2L^{-3}$.
+\end{itemize}
