@@ -1,0 +1,21 @@
+alias,runs_in_panel,share_cost_positive
+Claude 3 Opus (Inspect),844,0.0
+Claude 3.5 Sonnet (New) (Inspect),844,0.0
+Claude 3.5 Sonnet (Old) (Inspect),840,0.0
+Claude 3.7 Sonnet (Inspect),892,0.0
+Claude 4 Opus (Inspect),912,0.0
+Claude 4.1 Opus (Inspect),908,0.0
+Claude Opus 4.5 (Inspect),912,0.0
+Claude Opus 4.6 (Inspect),912,0.0
+GPT-4 0314,852,1.0
+GPT-4 1106 (Inspect),868,0.0
+GPT-4 Turbo (Inspect),872,0.0
+GPT-4o (Inspect),912,0.0
+GPT-5 (Inspect),912,0.0
+GPT-5.1-Codex-Max (Inspect),912,0.0
+GPT-5.2,912,0.0
+GPT-5.3-Codex,912,0.0
+Gemini 3 Pro,912,0.0
+o1 (Inspect),912,0.0
+o1-preview,840,1.0
+o3 (Inspect),904,0.0

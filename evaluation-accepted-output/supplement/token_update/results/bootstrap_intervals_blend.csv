@@ -1,0 +1,163 @@
+alias,policy,low,high
+Claude 3 Opus (Inspect),human_only,1.0,1.0
+Claude 3 Opus (Inspect),source_success_contingent,0.8895232647572794,0.9716947602213648
+Claude 3 Opus (Inspect),perfect_outcome_information,0.8892888471963942,0.9716951850248334
+Claude 3 Opus (Inspect),deploy_all_then_fallback,0.9246314175529385,1.0080861360853322
+Claude 3 Opus (Inspect),human_benchmark_only,0.9257373135438647,1.0090752951453639
+Claude 3 Opus (Inspect),repeated_task_plugin,0.909828539876851,0.9842212141506196
+Claude 3 Opus (Inspect),repeated_task_lcb90,0.9098501550227747,0.9836449377142523
+Claude 3 Opus (Inspect),human_benchmark_only_oracle_realization,-0.2796319150526659,0.7067551231246265
+Claude 3 Opus (Inspect),repeated_task_plugin_oracle_realization,0.46439470221063667,0.8774425264902174
+Claude 3.5 Sonnet (New) (Inspect),human_only,1.0,1.0
+Claude 3.5 Sonnet (New) (Inspect),source_success_contingent,0.7707785422690413,0.9234337373967784
+Claude 3.5 Sonnet (New) (Inspect),perfect_outcome_information,0.7701644125960492,0.9231983915861297
+Claude 3.5 Sonnet (New) (Inspect),deploy_all_then_fallback,0.7906910812185112,0.9404115683654556
+Claude 3.5 Sonnet (New) (Inspect),human_benchmark_only,0.7921716039046806,0.9413679987347956
+Claude 3.5 Sonnet (New) (Inspect),repeated_task_plugin,0.781605476843776,0.9306466765108959
+Claude 3.5 Sonnet (New) (Inspect),repeated_task_lcb90,0.7964219954309781,0.937979011099214
+Claude 3.5 Sonnet (New) (Inspect),human_benchmark_only_oracle_realization,0.7418483125106429,0.9291787551311829
+Claude 3.5 Sonnet (New) (Inspect),repeated_task_plugin_oracle_realization,0.8609085175973162,0.9795962377862224
+Claude 3.5 Sonnet (Old) (Inspect),human_only,1.0,1.0
+Claude 3.5 Sonnet (Old) (Inspect),source_success_contingent,0.7465367713745352,0.9135645674150988
+Claude 3.5 Sonnet (Old) (Inspect),perfect_outcome_information,0.7459112665398235,0.9131598968990259
+Claude 3.5 Sonnet (Old) (Inspect),deploy_all_then_fallback,0.7588611505549032,0.924685441369821
+Claude 3.5 Sonnet (Old) (Inspect),human_benchmark_only,0.7601510736140377,0.9256219947009033
+Claude 3.5 Sonnet (Old) (Inspect),repeated_task_plugin,0.8186577923342548,0.9624372379262184
+Claude 3.5 Sonnet (Old) (Inspect),repeated_task_lcb90,0.8207345696114106,0.9637874008762887
+Claude 3.5 Sonnet (Old) (Inspect),human_benchmark_only_oracle_realization,0.8378448892620659,0.9563494020216157
+Claude 3.5 Sonnet (Old) (Inspect),repeated_task_plugin_oracle_realization,0.30193586427513025,0.8474249188521592
+Claude 3.7 Sonnet (Inspect),human_only,1.0,1.0
+Claude 3.7 Sonnet (Inspect),source_success_contingent,0.662656070051838,0.8785026417380232
+Claude 3.7 Sonnet (Inspect),perfect_outcome_information,0.6623158362491844,0.8783553020655764
+Claude 3.7 Sonnet (Inspect),deploy_all_then_fallback,0.66837443517849,0.8837876223111393
+Claude 3.7 Sonnet (Inspect),human_benchmark_only,0.6692322995669543,0.8842374220971803
+Claude 3.7 Sonnet (Inspect),repeated_task_plugin,0.6870652679335528,0.8971220841731158
+Claude 3.7 Sonnet (Inspect),repeated_task_lcb90,0.6909566149537495,0.89933823350392
+Claude 3.7 Sonnet (Inspect),human_benchmark_only_oracle_realization,0.9422633349085707,0.9831125702158187
+Claude 3.7 Sonnet (Inspect),repeated_task_plugin_oracle_realization,0.7301689980746369,0.9964837306104816
+Claude 4 Opus (Inspect),human_only,1.0,1.0
+Claude 4 Opus (Inspect),source_success_contingent,0.5377460568645501,0.805170553978326
+Claude 4 Opus (Inspect),perfect_outcome_information,0.5320047213960847,0.8018890476146233
+Claude 4 Opus (Inspect),deploy_all_then_fallback,0.5706767480849422,0.8420826874952946
+Claude 4 Opus (Inspect),human_benchmark_only,0.569325956222625,0.8405243390562853
+Claude 4 Opus (Inspect),repeated_task_plugin,0.5838776327469385,0.8502005161989793
+Claude 4 Opus (Inspect),repeated_task_lcb90,0.5973007213701557,0.8552508896163626
+Claude 4 Opus (Inspect),human_benchmark_only_oracle_realization,0.7784815787209091,0.9356613094338017
+Claude 4 Opus (Inspect),repeated_task_plugin_oracle_realization,0.6787343430120192,0.9521903285766145
+Claude 4.1 Opus (Inspect),human_only,1.0,1.0
+Claude 4.1 Opus (Inspect),source_success_contingent,0.5292089422892987,0.7941947126428753
+Claude 4.1 Opus (Inspect),perfect_outcome_information,0.5265358025453996,0.7925799081296668
+Claude 4.1 Opus (Inspect),deploy_all_then_fallback,0.5658221676643974,0.8283276743847883
+Claude 4.1 Opus (Inspect),human_benchmark_only,0.5657630354835098,0.8283462956858894
+Claude 4.1 Opus (Inspect),repeated_task_plugin,0.5546085499746233,0.8350748176909383
+Claude 4.1 Opus (Inspect),repeated_task_lcb90,0.6007851008117668,0.8599799529647922
+Claude 4.1 Opus (Inspect),human_benchmark_only_oracle_realization,0.7922851836326741,0.9446719728564632
+Claude 4.1 Opus (Inspect),repeated_task_plugin_oracle_realization,0.6921310621094803,0.9914973130738115
+Claude Opus 4.5 (Inspect),human_only,1.0,1.0
+Claude Opus 4.5 (Inspect),source_success_contingent,0.22116222512821807,0.593898828108594
+Claude Opus 4.5 (Inspect),perfect_outcome_information,0.2206432632128721,0.5936496656403345
+Claude Opus 4.5 (Inspect),deploy_all_then_fallback,0.2277142648252082,0.605594437296579
+Claude Opus 4.5 (Inspect),human_benchmark_only,0.2288357162139928,0.606590380592722
+Claude Opus 4.5 (Inspect),repeated_task_plugin,0.2411302883694383,0.640427887910775
+Claude Opus 4.5 (Inspect),repeated_task_lcb90,0.24877340390955072,0.646616315835597
+Claude Opus 4.5 (Inspect),human_benchmark_only_oracle_realization,0.9626886060107648,0.9931926223998307
+Claude Opus 4.5 (Inspect),repeated_task_plugin_oracle_realization,0.8535013047415806,0.9991785264694885
+Claude Opus 4.6 (Inspect),human_only,1.0,1.0
+Claude Opus 4.6 (Inspect),source_success_contingent,0.15394178300432684,0.4577719483470215
+Claude Opus 4.6 (Inspect),perfect_outcome_information,0.15301887188936317,0.45708384560549853
+Claude Opus 4.6 (Inspect),deploy_all_then_fallback,0.15723852109050312,0.46497401670274374
+Claude Opus 4.6 (Inspect),human_benchmark_only,0.15870382918320142,0.46583798755695777
+Claude Opus 4.6 (Inspect),repeated_task_plugin,0.1573275696543572,0.4635804541452034
+Claude Opus 4.6 (Inspect),repeated_task_lcb90,0.17144511694750125,0.55348170346922
+Claude Opus 4.6 (Inspect),human_benchmark_only_oracle_realization,0.980902107009198,0.9955544583783811
+Claude Opus 4.6 (Inspect),repeated_task_plugin_oracle_realization,0.9840446026067244,0.9976111137267047
+GPT-4 1106 (Inspect),human_only,1.0,1.0
+GPT-4 1106 (Inspect),source_success_contingent,0.9298211490771696,0.9783934856174649
+GPT-4 1106 (Inspect),perfect_outcome_information,0.9274390357588294,0.9771753427514659
+GPT-4 1106 (Inspect),deploy_all_then_fallback,0.9608934293722518,1.007236214686227
+GPT-4 1106 (Inspect),human_benchmark_only,0.9615599526984377,1.0071018484297845
+GPT-4 1106 (Inspect),repeated_task_plugin,0.9441191231651208,0.9855107788849917
+GPT-4 1106 (Inspect),repeated_task_lcb90,0.954808442820305,0.9910191506583723
+GPT-4 1106 (Inspect),human_benchmark_only_oracle_realization,-0.26313083439097323,0.6028385680644811
+GPT-4 1106 (Inspect),repeated_task_plugin_oracle_realization,0.5298915732217131,0.8705770854036706
+GPT-4 Turbo (Inspect),human_only,1.0,1.0
+GPT-4 Turbo (Inspect),source_success_contingent,0.9520741160736034,0.9870400452888627
+GPT-4 Turbo (Inspect),perfect_outcome_information,0.947242037621011,0.9846100084538871
+GPT-4 Turbo (Inspect),deploy_all_then_fallback,0.9686645264059555,1.002367393204478
+GPT-4 Turbo (Inspect),human_benchmark_only,0.9686619358892243,1.0017411756521084
+GPT-4 Turbo (Inspect),repeated_task_plugin,0.9692239557476517,0.9964010348201251
+GPT-4 Turbo (Inspect),repeated_task_lcb90,0.9735345310039556,0.9972303923957136
+GPT-4 Turbo (Inspect),human_benchmark_only_oracle_realization,-0.08867463682477066,0.7038561050313533
+GPT-4 Turbo (Inspect),repeated_task_plugin_oracle_realization,0.1670455250278938,0.7289156979661229
+GPT-4o (Inspect),human_only,1.0,1.0
+GPT-4o (Inspect),source_success_contingent,0.8874184245141683,0.9659303175181685
+GPT-4o (Inspect),perfect_outcome_information,0.8873763919718772,0.965901315300703
+GPT-4o (Inspect),deploy_all_then_fallback,0.8916102925117785,0.9700741899024661
+GPT-4o (Inspect),human_benchmark_only,0.8923982703310229,0.9705230245694119
+GPT-4o (Inspect),repeated_task_plugin,0.9092111195446712,0.9750206159622788
+GPT-4o (Inspect),repeated_task_lcb90,0.9096587880568804,0.97533889493353
+GPT-4o (Inspect),human_benchmark_only_oracle_realization,0.8596681351003839,0.9605338501137368
+GPT-4o (Inspect),repeated_task_plugin_oracle_realization,0.5325315085050292,0.9440088564298494
+GPT-5 (Inspect),human_only,1.0,1.0
+GPT-5 (Inspect),source_success_contingent,0.28570177069066116,0.6772385565469257
+GPT-5 (Inspect),perfect_outcome_information,0.2854215350612046,0.6770658075584246
+GPT-5 (Inspect),deploy_all_then_fallback,0.29145918174579843,0.6862033501905368
+GPT-5 (Inspect),human_benchmark_only,0.2922480449495352,0.6869469266170677
+GPT-5 (Inspect),repeated_task_plugin,0.3049755194454974,0.7018990254772645
+GPT-5 (Inspect),repeated_task_lcb90,0.3158410329313697,0.7143178282493036
+GPT-5 (Inspect),human_benchmark_only_oracle_realization,0.9666717521679178,0.9938284105076824
+GPT-5 (Inspect),repeated_task_plugin_oracle_realization,0.8818420239905099,0.9950089400237376
+GPT-5.1-Codex-Max (Inspect),human_only,1.0,1.0
+GPT-5.1-Codex-Max (Inspect),source_success_contingent,0.28101288547089304,0.6302182961782918
+GPT-5.1-Codex-Max (Inspect),perfect_outcome_information,0.27953588492503584,0.6293047543039774
+GPT-5.1-Codex-Max (Inspect),deploy_all_then_fallback,0.2885114689048328,0.6438931924111843
+GPT-5.1-Codex-Max (Inspect),human_benchmark_only,0.28985550194335874,0.6448972454678396
+GPT-5.1-Codex-Max (Inspect),repeated_task_plugin,0.28685476411004596,0.6432803520648666
+GPT-5.1-Codex-Max (Inspect),repeated_task_lcb90,0.3010929275006357,0.6669981856284609
+GPT-5.1-Codex-Max (Inspect),human_benchmark_only_oracle_realization,0.9540375083523281,0.9872119405319146
+GPT-5.1-Codex-Max (Inspect),repeated_task_plugin_oracle_realization,0.9335642796306859,0.9962528412901142
+GPT-5.2,human_only,1.0,1.0
+GPT-5.2,source_success_contingent,0.18988413541128077,0.5649373973896636
+GPT-5.2,perfect_outcome_information,0.18959981937000867,0.5648227657613959
+GPT-5.2,deploy_all_then_fallback,0.1968713945455664,0.5787813983214982
+GPT-5.2,human_benchmark_only,0.19792730364667646,0.5795813304369539
+GPT-5.2,repeated_task_plugin,0.20228078404012445,0.5894239361012324
+GPT-5.2,repeated_task_lcb90,0.20567062495977234,0.5899778600745892
+GPT-5.2,human_benchmark_only_oracle_realization,0.9597736772659854,0.9919158286878844
+GPT-5.2,repeated_task_plugin_oracle_realization,0.9028141310315833,0.9988698972244502
+GPT-5.3-Codex,human_only,1.0,1.0
+GPT-5.3-Codex,source_success_contingent,0.20989220547846746,0.520713650443317
+GPT-5.3-Codex,perfect_outcome_information,0.20988467160643118,0.5208126307175532
+GPT-5.3-Codex,deploy_all_then_fallback,0.21333352714234352,0.5282432387719784
+GPT-5.3-Codex,human_benchmark_only,0.2143588578095193,0.5288071871504395
+GPT-5.3-Codex,repeated_task_plugin,0.21844069958793683,0.5394203733882603
+GPT-5.3-Codex,repeated_task_lcb90,0.22680449748478107,0.5591172056662734
+GPT-5.3-Codex,human_benchmark_only_oracle_realization,0.9805786502018032,0.9962277697340337
+GPT-5.3-Codex,repeated_task_plugin_oracle_realization,0.9423021655507061,0.9983257148608781
+Gemini 3 Pro,human_only,1.0,1.0
+Gemini 3 Pro,source_success_contingent,0.3865989315283718,0.7227253841338676
+Gemini 3 Pro,perfect_outcome_information,0.3864964463558029,0.7225430877009018
+Gemini 3 Pro,deploy_all_then_fallback,0.38955728824303376,0.7274643244753788
+Gemini 3 Pro,human_benchmark_only,0.3904826017476899,0.7279198291732658
+Gemini 3 Pro,repeated_task_plugin,0.4028318851960574,0.7527421272741499
+Gemini 3 Pro,repeated_task_lcb90,0.4025956357519137,0.7524692613197679
+Gemini 3 Pro,human_benchmark_only_oracle_realization,0.9791333001211244,0.9955194045134346
+Gemini 3 Pro,repeated_task_plugin_oracle_realization,0.8056141304513544,0.9989082711719299
+o1 (Inspect),human_only,1.0,1.0
+o1 (Inspect),source_success_contingent,0.7351988019158581,0.9024921827674147
+o1 (Inspect),perfect_outcome_information,0.7141492103396669,0.8902423503949393
+o1 (Inspect),deploy_all_then_fallback,0.8176871861253353,1.0078035983269897
+o1 (Inspect),human_benchmark_only,0.8224823724438395,1.0096814380199863
+o1 (Inspect),repeated_task_plugin,0.769669049581976,0.9289238112224681
+o1 (Inspect),repeated_task_lcb90,0.8100896686272205,0.9477058578818581
+o1 (Inspect),human_benchmark_only_oracle_realization,-0.07621901258592043,0.6637054773374682
+o1 (Inspect),repeated_task_plugin_oracle_realization,0.5527284827400968,0.8989890482260442
+o3 (Inspect),human_only,1.0,1.0
+o3 (Inspect),source_success_contingent,0.5077702376372268,0.7647725294669256
+o3 (Inspect),perfect_outcome_information,0.5065860226546778,0.7637911801619843
+o3 (Inspect),deploy_all_then_fallback,0.5252894213322156,0.7872269822729429
+o3 (Inspect),human_benchmark_only,0.5263594111080895,0.7882982139247338
+o3 (Inspect),repeated_task_plugin,0.5630343012737818,0.8321243214988486
+o3 (Inspect),repeated_task_lcb90,0.5912131213789176,0.8484053444097608
+o3 (Inspect),human_benchmark_only_oracle_realization,0.8895783632484556,0.9628642239727201
+o3 (Inspect),repeated_task_plugin_oracle_realization,0.6342771835841297,0.9475486734162298

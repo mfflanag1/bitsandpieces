@@ -1,0 +1,611 @@
+alias,weighting,policy,cost_ratio,saving_share,verification_share
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9721025791850428,0.027897420814957163,0.0
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.0660076592439238,-0.06600765924392382,0.0
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.9955843009204577,0.004415699079542312,0.0
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.993626372716833,0.006373627283167038,0.0
+o1-preview,equal_task_weight,perfect_outcome_information,0.8961546546632505,0.1038453453367495,0.0
+o1-preview,equal_task_weight,human_benchmark_only,0.9935148208105723,0.006485179189427703,0.0
+o1-preview,equal_task_weight,repeated_task_plugin,0.928936260649151,0.07106373935084898,0.0
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9364220879660188,0.06357791203398122,0.0
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.0804529141556716,-0.08045291415567157,0.0
+o1-preview,equal_task_weight,deploy_all_then_fallback,0.9890481189374468,0.010951881062553182,0.0
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9722654607531579,0.027734539246842105,0.005
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.0709340440265176,-0.0709340440265176,0.005
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.9967965741167714,0.003203425883228639,0.005
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9936915785513328,0.0063084214486671675,0.005
+o1-preview,equal_task_weight,perfect_outcome_information,0.8967674447282953,0.10323255527170472,0.005
+o1-preview,equal_task_weight,human_benchmark_only,0.9984510684196146,0.001548931580385382,0.005
+o1-preview,equal_task_weight,repeated_task_plugin,0.92994018741699,0.07005981258300997,0.005
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9372958631235472,0.06270413687645282,0.005
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.0854529141556717,-0.08545291415567169,0.005
+o1-preview,equal_task_weight,deploy_all_then_fallback,0.9940481189374466,0.005951881062553399,0.005
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9724283423212733,0.027571657678726713,0.01
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.0758604288091114,-0.07586042880911137,0.01
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.9979752970692903,0.0020247029307096653,0.01
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9937567843858326,0.006243215614167408,0.01
+o1-preview,equal_task_weight,perfect_outcome_information,0.8973802347933402,0.10261976520665983,0.01
+o1-preview,equal_task_weight,human_benchmark_only,1.003387316028657,-0.0033873160286570503,0.01
+o1-preview,equal_task_weight,repeated_task_plugin,0.9309285693454662,0.0690714306545338,0.01
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9376702667612296,0.062329733238770446,0.01
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.0904529141556716,-0.09045291415567158,0.01
+o1-preview,equal_task_weight,deploy_all_then_fallback,0.9990481189374467,0.0009518810625532836,0.01
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9725912238893886,0.027408776110611432,0.015
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.0807868135917051,-0.08078681359170514,0.015
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.9977821197831438,0.002217880216856205,0.015
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9938219902203322,0.006178009779667759,0.015
+o1-preview,equal_task_weight,perfect_outcome_information,0.8979930248583852,0.10200697514161483,0.015
+o1-preview,equal_task_weight,human_benchmark_only,1.0083235636376995,-0.008323563637699483,0.015
+o1-preview,equal_task_weight,repeated_task_plugin,0.9318045030663146,0.06819549693368543,0.015
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9382434861928804,0.06175651380711955,0.015
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.0954529141556715,-0.09545291415567148,0.015
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.0040481189374466,-0.00404811893744661,0.015
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9727541054575038,0.027245894542496152,0.02
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.085713198374299,-0.08571319837429892,0.02
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.9979583364305399,0.002041663569460117,0.02
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.993887196054832,0.006112803945167999,0.02
+o1-preview,equal_task_weight,perfect_outcome_information,0.8986057151267488,0.1013942848732512,0.02
+o1-preview,equal_task_weight,human_benchmark_only,1.013259811246742,-0.013259811246741915,0.02
+o1-preview,equal_task_weight,repeated_task_plugin,0.9323799291819631,0.06762007081803689,0.02
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9385454954328605,0.06145450456713952,0.02
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.1004529141556716,-0.10045291415567159,0.02
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.0090481189374467,-0.009048118937446725,0.02
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9729169870256191,0.02708301297438087,0.025
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.0906395831568925,-0.09063958315689247,0.025
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.9973431921625251,0.002656807837474906,0.025
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9942099455102011,0.005790054489798857,0.025
+o1-preview,equal_task_weight,perfect_outcome_information,0.899218355176811,0.10078164482318896,0.025
+o1-preview,equal_task_weight,human_benchmark_only,1.0181960588557846,-0.01819605885578457,0.025
+o1-preview,equal_task_weight,repeated_task_plugin,0.9332239078377427,0.06677609216225733,0.025
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9391108633575351,0.06088913664246487,0.025
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.1054529141556717,-0.1054529141556717,0.025
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.0140481189374468,-0.01404811893744684,0.025
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9730798685937342,0.026920131406265813,0.03
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.0938196395755329,-0.09381963957553285,0.03
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.9975142353790071,0.002485764620992925,0.03
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9942737840538729,0.0057262159461271,0.03
+o1-preview,equal_task_weight,perfect_outcome_information,0.8998309952268733,0.10016900477312674,0.03
+o1-preview,equal_task_weight,human_benchmark_only,1.0236890648876336,-0.02368906488763356,0.03
+o1-preview,equal_task_weight,repeated_task_plugin,0.934475307945951,0.06552469205404898,0.03
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9396741335404779,0.06032586645952209,0.03
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.1104529141556716,-0.1104529141556716,0.03
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.0190481189374465,-0.019048118937446512,0.03
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9732427501618495,0.026757249838150532,0.035
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.0987407277682482,-0.09874072776824816,0.035
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.9976852785954888,0.0023147214045111664,0.035
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9945813872017648,0.0054186127982351895,0.035
+o1-preview,equal_task_weight,perfect_outcome_information,0.9004436033300606,0.09955639666993943,0.035
+o1-preview,equal_task_weight,human_benchmark_only,1.028620211279311,-0.028620211279311025,0.035
+o1-preview,equal_task_weight,repeated_task_plugin,0.9351343495368488,0.06486565046315118,0.035
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9402088561948396,0.059791143805160374,0.035
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.1154529141556715,-0.1154529141556715,0.035
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.0240481189374466,-0.024048118937446628,0.035
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9734056317299647,0.02659436827003525,0.04
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.1036618159609632,-0.10366181596096324,0.04
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.9978563218119707,0.0021436781880292965,0.04
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9946438584546086,0.005356141545391435,0.04
+o1-preview,equal_task_weight,perfect_outcome_information,0.9010560297367348,0.09894397026326518,0.04
+o1-preview,equal_task_weight,human_benchmark_only,1.033551357670988,-0.03355135767098805,0.04
+o1-preview,equal_task_weight,repeated_task_plugin,0.9360525256056408,0.06394747439435922,0.04
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9407556063463,0.059244393653700045,0.04
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.1204529141556716,-0.12045291415567161,0.04
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.0290481189374467,-0.029048118937446743,0.04
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9735685132980799,0.02643148670192008,0.045
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.1085829041536788,-0.10858290415367877,0.045
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.9980273650284527,0.0019726349715473157,0.045
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9949334322057856,0.005066567794214438,0.045
+o1-preview,equal_task_weight,perfect_outcome_information,0.9016676012043763,0.09833239879562372,0.045
+o1-preview,equal_task_weight,human_benchmark_only,1.0384825040626655,-0.03848250406266551,0.045
+o1-preview,equal_task_weight,repeated_task_plugin,0.9364019930239522,0.06359800697604778,0.045
+o1-preview,equal_task_weight,repeated_task_lcb90,0.941290187764281,0.05870981223571903,0.045
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.1254529141556717,-0.12545291415567172,0.045
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.0340481189374466,-0.034048118937446636,0.045
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9737313948661953,0.02626860513380469,0.05
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.113503992346394,-0.11350399234639408,0.05
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.9978722970386341,0.002127702961365885,0.05
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.994994536167801,0.00500546383219902,0.05
+o1-preview,equal_task_weight,perfect_outcome_information,0.9022791273594061,0.09772087264059393,0.05
+o1-preview,equal_task_weight,human_benchmark_only,1.0434136504543423,-0.04341365045434231,0.05
+o1-preview,equal_task_weight,repeated_task_plugin,0.9375090928320639,0.06249090716793615,0.05
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9418247691822623,0.05817523081773768,0.05
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.1304529141556716,-0.13045291415567162,0.05
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.0390481189374468,-0.03904811893744675,0.05
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9738942764343107,0.0261057235656893,0.055
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.116052301030296,-0.11605230103029607,0.055
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.9978676635134602,0.0021323364865397654,0.055
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9952151000624335,0.004784899937566478,0.055
+o1-preview,equal_task_weight,perfect_outcome_information,0.9028903490536717,0.09710965094632829,0.055
+o1-preview,equal_task_weight,human_benchmark_only,1.0483447968460198,-0.04834479684601978,0.055
+o1-preview,equal_task_weight,repeated_task_plugin,0.9385545737221711,0.061445426277828896,0.055
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9423593506002432,0.05764064939975677,0.055
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.1354529141556717,-0.13545291415567173,0.055
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.0440481189374464,-0.04404811893744642,0.055
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9740571580024259,0.02594284199757413,0.06
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.120967878189424,-0.1209678781894239,0.06
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.9980119824600792,0.001988017539920839,0.06
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9952749089692771,0.004725091030722939,0.06
+o1-preview,equal_task_weight,perfect_outcome_information,0.903501563855205,0.09649843614479503,0.06
+o1-preview,equal_task_weight,human_benchmark_only,1.053275943237697,-0.05327594323769702,0.06
+o1-preview,equal_task_weight,repeated_task_plugin,0.9381648507427798,0.06183514925722022,0.06
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9428939320182245,0.05710606798177553,0.06
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.1404529141556716,-0.14045291415567163,0.06
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.0490481189374465,-0.04904811893744654,0.06
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9742200395705409,0.02577996042945907,0.065
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.1258834553485515,-0.1258834553485515,0.065
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.998180765474171,0.0018192345258289944,0.065
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9953347178761206,0.0046652821238793996,0.065
+o1-preview,equal_task_weight,perfect_outcome_information,0.9041125698220097,0.09588743017799028,0.065
+o1-preview,equal_task_weight,human_benchmark_only,1.0582070896293743,-0.058207089629374265,0.065
+o1-preview,equal_task_weight,repeated_task_plugin,0.9391932565640679,0.060806743435932065,0.065
+o1-preview,equal_task_weight,repeated_task_lcb90,0.943132933745028,0.056867066254971954,0.065
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.145452914155672,-0.14545291415567196,0.065
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.0540481189374467,-0.054048118937446654,0.065
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9743829211386564,0.025617078861343567,0.07
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.130759683234487,-0.13075968323448706,0.07
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.9983108750866225,0.001689124913377471,0.07
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.995394526782964,0.004605473217035971,0.07
+o1-preview,equal_task_weight,perfect_outcome_information,0.9047235485182517,0.09527645148174835,0.07
+o1-preview,equal_task_weight,human_benchmark_only,1.0631382360210515,-0.06313823602105151,0.07
+o1-preview,equal_task_weight,repeated_task_plugin,0.939291191195297,0.060708808804702974,0.07
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9432269478542548,0.05677305214574524,0.07
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.1504529141556716,-0.15045291415567164,0.07
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.0590481189374465,-0.05904811893744655,0.07
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9745458027067717,0.025454197293228287,0.075
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.1356695156786234,-0.1356695156786234,0.075
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.9984762509160995,0.0015237490839005163,0.075
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9954543356898076,0.004545664310192432,0.075
+o1-preview,equal_task_weight,perfect_outcome_information,0.9053343362832698,0.09466566371673024,0.075
+o1-preview,equal_task_weight,human_benchmark_only,1.065596779849971,-0.06559677984997103,0.075
+o1-preview,equal_task_weight,repeated_task_plugin,0.940312839475229,0.059687160524770966,0.075
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9434788335583274,0.0565211664416726,0.075
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.1554529141556718,-0.15545291415567175,0.075
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.0640481189374467,-0.06404811893744666,0.075
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9747086842748869,0.025291315725113117,0.08
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.1405793481227593,-0.1405793481227593,0.08
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.9991326471113835,0.0008673528886165016,0.08
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9984902350220692,0.001509764977930761,0.08
+o1-preview,equal_task_weight,perfect_outcome_information,0.9059451240482878,0.09405487595171225,0.08
+o1-preview,equal_task_weight,human_benchmark_only,1.0705226245323385,-0.07052262453233848,0.08
+o1-preview,equal_task_weight,repeated_task_plugin,0.9413344877551614,0.058665512244838625,0.08
+o1-preview,equal_task_weight,repeated_task_lcb90,0.959699661223189,0.04030033877681105,0.08
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.1604529141556714,-0.16045291415567142,0.08
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.0690481189374468,-0.06904811893744678,0.08
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9748715658430022,0.025128434156997836,0.085
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.1454891805668954,-0.14548918056689542,0.085
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.99938860145701,0.0006113985429899715,0.085
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9985335500579571,0.0014664499420429244,0.085
+o1-preview,equal_task_weight,perfect_outcome_information,0.9065559118133056,0.09344408818669436,0.085
+o1-preview,equal_task_weight,human_benchmark_only,1.0754484692147055,-0.0754484692147055,0.085
+o1-preview,equal_task_weight,repeated_task_plugin,0.9441214705137155,0.05587852948628447,0.085
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9601141864079845,0.039885813592015484,0.085
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.1654529141556715,-0.16545291415567154,0.085
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.0740481189374467,-0.07404811893744667,0.085
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9750344474111173,0.024965552588882667,0.09
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.1503990130110315,-0.15039901301103153,0.09
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.9991878553769129,0.0008121446230870966,0.09
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9985768650938451,0.001423134906154866,0.09
+o1-preview,equal_task_weight,perfect_outcome_information,0.9071666995783236,0.09283330042167637,0.09
+o1-preview,equal_task_weight,human_benchmark_only,1.0800150750457447,-0.08001507504574468,0.09
+o1-preview,equal_task_weight,repeated_task_plugin,0.9451946039444037,0.05480539605559631,0.09
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9605287115927796,0.03947128840722036,0.09
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.1704529141556717,-0.17045291415567165,0.09
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.0790481189374468,-0.07904811893744679,0.09
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9751973289792326,0.024802671020767386,0.095
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.1553088454551674,-0.15530884545516743,0.095
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0000600898975747,-6.008989757466665e-05,0.095
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9986201801297329,0.0013798198702671405,0.095
+o1-preview,equal_task_weight,perfect_outcome_information,0.9077774873433416,0.09222251265665837,0.095
+o1-preview,equal_task_weight,human_benchmark_only,1.0849354033678211,-0.08493540336782113,0.095
+o1-preview,equal_task_weight,repeated_task_plugin,0.9486531068395413,0.051346893160458706,0.095
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9609432367775754,0.03905676322242457,0.095
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.1754529141556715,-0.17545291415567155,0.095
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.0840481189374465,-0.08404811893744646,0.095
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9753601991329528,0.0246398008670472,0.1
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.1602186778993036,-0.16021867789930355,0.1
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0002981264502617,-0.00029812645026172646,0.1
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.998663495165621,0.001336504834378971,0.1
+o1-preview,equal_task_weight,perfect_outcome_information,0.9083882751083596,0.09161172489164038,0.1
+o1-preview,equal_task_weight,human_benchmark_only,1.0898557316898978,-0.0898557316898978,0.1
+o1-preview,equal_task_weight,repeated_task_plugin,0.950690149108982,0.049309850891018026,0.1
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9612863542480121,0.03871364575198788,0.1
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.1804529141556714,-0.18045291415567144,0.1
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.0890481189374466,-0.08904811893744657,0.1
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9755227729922623,0.02447722700773769,0.105
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.1651285103434397,-0.16512851034343967,0.105
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0001302736822946,-0.00013027368229456826,0.105
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9987347826933056,0.0012652173066943773,0.105
+o1-preview,equal_task_weight,perfect_outcome_information,0.9089990628733775,0.0910009371266225,0.105
+o1-preview,equal_task_weight,human_benchmark_only,1.0947760600119745,-0.09477606001197447,0.105
+o1-preview,equal_task_weight,repeated_task_plugin,0.9516784370827387,0.04832156291726131,0.105
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9617004863071825,0.03829951369281748,0.105
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.1854529141556718,-0.18545291415567178,0.105
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.0940481189374467,-0.09404811893744669,0.105
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.975685346851572,0.024314653148427956,0.11
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.1700383427875758,-0.1700383427875758,0.11
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.000264297728291,-0.000264297728290952,0.11
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9987779178001708,0.001222082199829222,0.11
+o1-preview,equal_task_weight,perfect_outcome_information,0.9096098506383955,0.0903901493616045,0.11
+o1-preview,equal_task_weight,human_benchmark_only,1.099696388334051,-0.09969638833405092,0.11
+o1-preview,equal_task_weight,repeated_task_plugin,0.9531910751336783,0.04680892486632171,0.11
+o1-preview,equal_task_weight,repeated_task_lcb90,0.962114618366353,0.037885381633646964,0.11
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.1904529141556717,-0.19045291415567167,0.11
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.0990481189374468,-0.0990481189374468,0.11
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9758479207108817,0.024152079289118333,0.115
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.1749481752317117,-0.1749481752317117,0.115
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0003983217742873,-0.00039832177428733573,0.115
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9988339464978092,0.0011660535021907892,0.115
+o1-preview,equal_task_weight,perfect_outcome_information,0.9102203076218829,0.08977969237811712,0.115
+o1-preview,equal_task_weight,human_benchmark_only,1.1044623967701166,-0.1044623967701166,0.115
+o1-preview,equal_task_weight,repeated_task_plugin,0.9540273743407557,0.045972625659244315,0.115
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9625287504255237,0.03747124957447634,0.115
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.1954529141556716,-0.19545291415567156,0.115
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.1040481189374467,-0.1040481189374467,0.115
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9760104945701914,0.0239895054298086,0.12
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.1797900427879568,-0.17979004278795685,0.12
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0006149081196243,-0.00061490811962428,0.12
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9988769916401632,0.001123008359836808,0.12
+o1-preview,equal_task_weight,perfect_outcome_information,0.9108307022612763,0.08916929773872373,0.12
+o1-preview,equal_task_weight,human_benchmark_only,1.1093769748246336,-0.1093769748246336,0.12
+o1-preview,equal_task_weight,repeated_task_plugin,0.9539965955296295,0.046003404470370546,0.12
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9629428824846943,0.037057117515305715,0.12
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.2004529141556715,-0.20045291415567146,0.12
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.1090481189374468,-0.10904811893744681,0.12
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.976173002967919,0.02382699703208102,0.125
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.1846935188715872,-0.18469351887158725,0.125
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0007483403236153,-0.0007483403236152597,0.125
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9989200367825168,0.0010799632174831597,0.125
+o1-preview,equal_task_weight,perfect_outcome_information,0.9114409479449965,0.08855905205500347,0.125
+o1-preview,equal_task_weight,human_benchmark_only,1.1142915528791504,-0.11429155287915038,0.125
+o1-preview,equal_task_weight,repeated_task_plugin,0.9547632002758667,0.0452367997241333,0.125
+o1-preview,equal_task_weight,repeated_task_lcb90,0.963455528354826,0.03654447164517405,0.125
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.2054529141556716,-0.20545291415567157,0.125
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.1140481189374467,-0.11404811893744671,0.125
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9763353515387408,0.023664648461259152,0.13
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.1895969949552176,-0.18959699495521765,0.13
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0008817725276062,-0.0008817725276062394,0.13
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9989630819248708,0.0010369180751291784,0.13
+o1-preview,equal_task_weight,perfect_outcome_information,0.912050806594095,0.08794919340590501,0.13
+o1-preview,equal_task_weight,human_benchmark_only,1.1192061309336672,-0.11920613093366716,0.13
+o1-preview,equal_task_weight,repeated_task_plugin,0.9554254269743495,0.04457457302565049,0.13
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9639641594486479,0.036035840551352116,0.13
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.2104529141556717,-0.2104529141556717,0.13
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.1190481189374468,-0.11904811893744682,0.13
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9764977001095625,0.023502299890437506,0.135
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.194500471038848,-0.19450047103884804,0.135
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0010152047315972,-0.001015204731597219,0.135
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9988769678577192,0.001123032142280822,0.135
+o1-preview,equal_task_weight,perfect_outcome_information,0.9126606652431932,0.08733933475680677,0.135
+o1-preview,equal_task_weight,human_benchmark_only,1.1241207089881842,-0.12412070898818417,0.135
+o1-preview,equal_task_weight,repeated_task_plugin,0.9570667874994476,0.042933212500552376,0.135
+o1-preview,equal_task_weight,repeated_task_lcb90,0.964350959638989,0.03564904036101102,0.135
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.2154529141556718,-0.2154529141556718,0.135
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.124048118937447,-0.12404811893744694,0.135
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9766600486803841,0.02333995131961586,0.14
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.1994039471224782,-0.19940394712247822,0.14
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0011046668731507,-0.0011046668731506948,0.14
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9989260240283175,0.0010739759716824615,0.14
+o1-preview,equal_task_weight,perfect_outcome_information,0.9132704707026481,0.08672952929735189,0.14
+o1-preview,equal_task_weight,human_benchmark_only,1.1290352870427012,-0.12903528704270117,0.14
+o1-preview,equal_task_weight,repeated_task_plugin,0.9527037977114677,0.04729620228853226,0.14
+o1-preview,equal_task_weight,repeated_task_lcb90,0.96476313010536,0.03523686989464003,0.14
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.2204529141556717,-0.2204529141556717,0.14
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.1290481189374466,-0.1290481189374466,0.14
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9768223972512058,0.023177602748794213,0.145
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.2043074232061084,-0.2043074232061084,0.145
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0011361634433562,-0.0011361634433562084,0.145
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.998964877333676,0.0010351226663239954,0.145
+o1-preview,equal_task_weight,perfect_outcome_information,0.9138799383934124,0.08612006160658758,0.145
+o1-preview,equal_task_weight,human_benchmark_only,1.1339498650972182,-0.13394986509721818,0.145
+o1-preview,equal_task_weight,repeated_task_plugin,0.9534006251220801,0.046599374877919875,0.145
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9651753005717312,0.034824699428268824,0.145
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.2254529141556716,-0.2254529141556716,0.145
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.1340481189374465,-0.1340481189374465,0.145
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9769847458220274,0.023015254177972566,0.15
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.209210899289739,-0.20921089928973902,0.15
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0012092939151653,-0.0012092939151653326,0.15
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9990037306390345,0.0009962693609655293,0.15
+o1-preview,equal_task_weight,perfect_outcome_information,0.9144891245118318,0.08551087548816816,0.15
+o1-preview,equal_task_weight,human_benchmark_only,1.138864443151735,-0.13886444315173496,0.15
+o1-preview,equal_task_weight,repeated_task_plugin,0.953905449648017,0.046094550351982955,0.15
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9655874710381023,0.034412528961897726,0.15
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.2304529141556715,-0.23045291415567148,0.15
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.1390481189374466,-0.13904811893744662,0.15
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.977147094392849,0.02285290560715103,0.155
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.2141143753733692,-0.2141143753733692,0.155
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0013371536003888,-0.001337153600388774,0.155
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9990425839443932,0.0009574160556068412,0.155
+o1-preview,equal_task_weight,perfect_outcome_information,0.9150982572979676,0.08490174270203243,0.155
+o1-preview,equal_task_weight,human_benchmark_only,1.1437790212062517,-0.14377902120625174,0.155
+o1-preview,equal_task_weight,repeated_task_plugin,0.954229791284549,0.04577020871545101,0.155
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9660984142972554,0.0339015857027446,0.155
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.2354529141556716,-0.2354529141556716,0.155
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.1440481189374467,-0.14404811893744673,0.155
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9773094429636707,0.022690557036329273,0.16
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.2186291185284306,-0.2186291185284306,0.16
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0008602022174915,-0.0008602022174915014,0.16
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9990814372497514,0.0009185627502485971,0.16
+o1-preview,equal_task_weight,perfect_outcome_information,0.9157072778604207,0.08429272213957928,0.16
+o1-preview,equal_task_weight,human_benchmark_only,1.148693599260769,-0.14869359926076897,0.16
+o1-preview,equal_task_weight,repeated_task_plugin,0.9549221780069227,0.045077821993077305,0.16
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9667989595389879,0.03320104046101213,0.16
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.2404529141556717,-0.24045291415567172,0.16
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.1490481189374468,-0.14904811893744685,0.16
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9774717915344923,0.022528208465507737,0.165
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.2232502446222349,-0.22325024462223486,0.165
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.000982014571249,-0.0009820145712489126,0.165
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9991202905551101,0.000879709444889909,0.165
+o1-preview,equal_task_weight,perfect_outcome_information,0.9163162783303682,0.08368372166963178,0.165
+o1-preview,equal_task_weight,human_benchmark_only,1.1536081773152855,-0.15360817731528553,0.165
+o1-preview,equal_task_weight,repeated_task_plugin,0.9556145647292965,0.04438543527070349,0.165
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9674123592014385,0.03258764079856147,0.165
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.2454529141556714,-0.2454529141556714,0.165
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.1540481189374465,-0.15404811893744652,0.165
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.977634140105314,0.02236585989468598,0.17
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.2259108436962642,-0.22591084369626424,0.17
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0013630720175803,-0.0013630720175803468,0.17
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9991591438604686,0.0008408561395314429,0.17
+o1-preview,equal_task_weight,perfect_outcome_information,0.9169252788003157,0.08307472119968429,0.17
+o1-preview,equal_task_weight,human_benchmark_only,1.1585227553698025,-0.15852275536980254,0.17
+o1-preview,equal_task_weight,repeated_task_plugin,0.9566989823704384,0.04330101762956162,0.17
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9678419723872399,0.0321580276127601,0.17
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.2504529141556717,-0.2504529141556717,0.17
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.1590481189374466,-0.15904811893744664,0.17
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9777964886761356,0.022203511323864444,0.175
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.2307867283998257,-0.23078672839982572,0.175
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0014811919599735,-0.001481191959973538,0.175
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.999197997165827,0.0008020028341729768,0.175
+o1-preview,equal_task_weight,perfect_outcome_information,0.9175342792702632,0.08246572072973679,0.175
+o1-preview,equal_task_weight,human_benchmark_only,1.1634373334243195,-0.16343733342431954,0.175
+o1-preview,equal_task_weight,repeated_task_plugin,0.9581157761126998,0.041884223887300176,0.175
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9664715124606669,0.03352848753933313,0.175
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.2554529141556716,-0.2554529141556716,0.175
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.1640481189374468,-0.16404811893744675,0.175
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9779588372469574,0.022041162753042576,0.18
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.2356626131033863,-0.23566261310338632,0.18
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0015993119023665,-0.001599311902366507,0.18
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9992368504711854,0.0007631495288146217,0.18
+o1-preview,equal_task_weight,perfect_outcome_information,0.9181432797402106,0.0818567202597894,0.18
+o1-preview,equal_task_weight,human_benchmark_only,1.1670151889632039,-0.1670151889632039,0.18
+o1-preview,equal_task_weight,repeated_task_plugin,0.9588003642506212,0.041199635749378793,0.18
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9658098687697312,0.034190131230268817,0.18
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.2604529141556715,-0.2604529141556715,0.18
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.1690481189374466,-0.16904811893744665,0.18
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9781211858177788,0.02187881418222115,0.185
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.2401941828665681,-0.24019418286656813,0.185
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0012677656590039,-0.0012677656590038833,0.185
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9992757037765442,0.0007242962234558226,0.185
+o1-preview,equal_task_weight,perfect_outcome_information,0.9187522802101581,0.08124771978984191,0.185
+o1-preview,equal_task_weight,human_benchmark_only,1.1719234045134594,-0.17192340451345944,0.185
+o1-preview,equal_task_weight,repeated_task_plugin,0.9593046424421455,0.04069535755785447,0.185
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9662064681524478,0.03379353184755218,0.185
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.2654529141556714,-0.2654529141556714,0.185
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.1740481189374468,-0.17404811893744676,0.185
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9782835343886005,0.021716465611399505,0.19
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.2450628194859135,-0.24506281948591346,0.19
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.9999751875555069,2.4812444493149677e-05,0.19
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9993145570819026,0.0006854429180973565,0.19
+o1-preview,equal_task_weight,perfect_outcome_information,0.9193612806801054,0.08063871931989464,0.19
+o1-preview,equal_task_weight,human_benchmark_only,1.176831620063715,-0.176831620063715,0.19
+o1-preview,equal_task_weight,repeated_task_plugin,0.9599874505870134,0.0400125494129866,0.19
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9666587776361469,0.03334122236385306,0.19
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.2704529141556715,-0.2704529141556715,0.19
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.1790481189374467,-0.17904811893744665,0.19
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9784458829594221,0.021554117040577858,0.195
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.2499314561052588,-0.2499314561052588,0.195
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0000847298438253,-8.472984382534854e-05,0.195
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.999353410387261,0.0006465896127390014,0.195
+o1-preview,equal_task_weight,perfect_outcome_information,0.9199701546374127,0.08002984536258728,0.195
+o1-preview,equal_task_weight,human_benchmark_only,1.1817398356139708,-0.18173983561397078,0.195
+o1-preview,equal_task_weight,repeated_task_plugin,0.9606702587318812,0.039329741268118834,0.195
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9654314798847929,0.03456852011520706,0.195
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.2754529141556716,-0.27545291415567164,0.195
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.1840481189374468,-0.18404811893744677,0.195
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.978608231530244,0.02139176846975599,0.2
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.2548000927246044,-0.25480009272460435,0.2
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.000194272132144,-0.00019427213214395778,0.2
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9993922636926196,0.0006077363073804243,0.2
+o1-preview,equal_task_weight,perfect_outcome_information,0.9205786937351836,0.07942130626481636,0.2
+o1-preview,equal_task_weight,human_benchmark_only,1.1866480511642263,-0.18664805116422634,0.2
+o1-preview,equal_task_weight,repeated_task_plugin,0.961353066876749,0.03864693312325096,0.2
+o1-preview,equal_task_weight,repeated_task_lcb90,0.965902349230674,0.03409765076932603,0.2
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.2804529141556718,-0.28045291415567175,0.2
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.1890481189374464,-0.18904811893744644,0.2
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9787705801010655,0.021229419898934454,0.205
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.2596687293439495,-0.25966872934394947,0.205
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0003038144204623,-0.00030381442046234497,0.205
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9994340705506872,0.0005659294493127742,0.205
+o1-preview,equal_task_weight,perfect_outcome_information,0.9211867105752826,0.07881328942471744,0.205
+o1-preview,equal_task_weight,human_benchmark_only,1.1915562667144821,-0.19155626671448212,0.205
+o1-preview,equal_task_weight,repeated_task_plugin,0.9620437399202691,0.03795626007973085,0.205
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9662539029712903,0.033746097028709676,0.205
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.2854529141556716,-0.28545291415567164,0.205
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.1940481189374466,-0.19404811893744656,0.205
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9789329286718873,0.021067071328112696,0.21
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.2650425442097828,-0.2650425442097828,0.21
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.000413356708781,-0.0004133567087809542,0.21
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9994728338915345,0.0005271661084654822,0.21
+o1-preview,equal_task_weight,perfect_outcome_information,0.9217933077613133,0.0782066922386867,0.21
+o1-preview,equal_task_weight,human_benchmark_only,1.1969391767101574,-0.19693917671015737,0.21
+o1-preview,equal_task_weight,repeated_task_plugin,0.9627263992536724,0.03727360074632757,0.21
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9672414684574798,0.032758531542520175,0.21
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.2904529141556715,-0.29045291415567154,0.21
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.1990481189374467,-0.19904811893744667,0.21
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9790952772427088,0.02090472275729116,0.215
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.269903410498095,-0.2699034104980951,0.215
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0004448473756196,-0.00044484737561956145,0.215
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9990957617789529,0.0009042382210471267,0.215
+o1-preview,equal_task_weight,perfect_outcome_information,0.9223998953049286,0.07760010469507139,0.215
+o1-preview,equal_task_weight,human_benchmark_only,1.2014568151090514,-0.20145681510905145,0.215
+o1-preview,equal_task_weight,repeated_task_plugin,0.9631628641896862,0.03683713581031378,0.215
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9673529012515361,0.03264709874846394,0.215
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.2954529141556714,-0.29545291415567143,0.215
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.2040481189374466,-0.20404811893744657,0.215
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9792576258135305,0.020742374186469514,0.22
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.2747642767864076,-0.2747642767864076,0.22
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0005536478810804,-0.0005536478810803658,0.22
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9991337833369425,0.0008662166630575285,0.22
+o1-preview,equal_task_weight,perfect_outcome_information,0.923005245008354,0.07699475499164599,0.22
+o1-preview,equal_task_weight,human_benchmark_only,1.20635135076542,-0.20635135076542,0.22
+o1-preview,equal_task_weight,repeated_task_plugin,0.9664170718317647,0.03358292816823527,0.22
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9681957751774759,0.031804224822524096,0.22
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.3004529141556718,-0.30045291415567177,0.22
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.2090481189374467,-0.20904811893744668,0.22
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9794199743843521,0.020580025615647868,0.225
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.2796251430747199,-0.27962514307471986,0.225
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0006624483865414,-0.0006624483865413922,0.225
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.999171804894932,0.0008281951050680414,0.225
+o1-preview,equal_task_weight,perfect_outcome_information,0.9236105188909126,0.07638948110908739,0.225
+o1-preview,equal_task_weight,human_benchmark_only,1.2118852927777624,-0.21188529277776236,0.225
+o1-preview,equal_task_weight,repeated_task_plugin,0.9667323548938869,0.03326764510611313,0.225
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9687362802883206,0.031263719711679405,0.225
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.3054529141556714,-0.30545291415567144,0.225
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.2140481189374468,-0.2140481189374468,0.225
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.979582322955174,0.020417677044826,0.23
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.284486009363032,-0.2844860093630319,0.23
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0003417417824452,-0.00034174178244517073,0.23
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9992098264529216,0.0007901735470784432,0.23
+o1-preview,equal_task_weight,perfect_outcome_information,0.9242157927734712,0.07578420722652879,0.23
+o1-preview,equal_task_weight,human_benchmark_only,1.2145791136499515,-0.21457911364995153,0.23
+o1-preview,equal_task_weight,repeated_task_plugin,0.9668590131914113,0.03314098680858868,0.23
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9685433554770658,0.031456644522934174,0.23
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.3104529141556716,-0.31045291415567156,0.23
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.2190481189374467,-0.2190481189374467,0.23
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9797446715259954,0.020255328474004575,0.235
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.2897000148162174,-0.28970001481621743,0.235
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0002353403207143,-0.00023534032071426125,0.235
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9994756045933899,0.0005243954066100898,0.235
+o1-preview,equal_task_weight,perfect_outcome_information,0.9248210494871859,0.07517895051281409,0.235
+o1-preview,equal_task_weight,human_benchmark_only,1.2194597111516228,-0.21945971115162277,0.235
+o1-preview,equal_task_weight,repeated_task_plugin,0.9666448167213224,0.03335518327867759,0.235
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9705174084703275,0.029482591529672475,0.235
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.3154529141556717,-0.31545291415567167,0.235
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.2240481189374466,-0.22404811893744658,0.235
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9799070200968171,0.020092979903182928,0.24
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.2945526773595617,-0.2945526773595617,0.24
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0004589514588742,-0.00045895145887420163,0.24
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9993999204431476,0.0006000795568523731,0.24
+o1-preview,equal_task_weight,perfect_outcome_information,0.9254255604162459,0.07457443958375409,0.24
+o1-preview,equal_task_weight,human_benchmark_only,1.2253231885271583,-0.22532318852715827,0.24
+o1-preview,equal_task_weight,repeated_task_plugin,0.9664786380829992,0.033521361917000836,0.24
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9718421350286142,0.028157864971385838,0.24
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.3204529141556716,-0.32045291415567156,0.24
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.2290481189374467,-0.2290481189374467,0.24
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9800693686676388,0.01993063133236117,0.245
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.2987261998303834,-0.2987261998303834,0.245
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0002263028519693,-0.00022630285196933997,0.245
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9995351680943314,0.00046483190566859456,0.245
+o1-preview,equal_task_weight,perfect_outcome_information,0.9260293122024718,0.07397068779752825,0.245
+o1-preview,equal_task_weight,human_benchmark_only,1.2301965309389606,-0.23019653093896064,0.245
+o1-preview,equal_task_weight,repeated_task_plugin,0.966654545416012,0.033345454583987966,0.245
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9721719211653435,0.027828078834656544,0.245
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.3254529141556717,-0.3254529141556717,0.245
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.2340481189374466,-0.2340481189374466,0.245
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9802317172384605,0.019768282761539524,0.25
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.3035621651867484,-0.3035621651867484,0.25
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0004384352940547,-0.0004384352940547398,0.25
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9995659911711797,0.0004340088288202759,0.25
+o1-preview,equal_task_weight,perfect_outcome_information,0.9266317567750306,0.07336824322496938,0.25
+o1-preview,equal_task_weight,human_benchmark_only,1.2350698733507632,-0.23506987335076324,0.25
+o1-preview,equal_task_weight,repeated_task_plugin,0.9672650728112356,0.03273492718876436,0.25
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9727819702831045,0.027218029716895464,0.25
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.3304529141556716,-0.3304529141556716,0.25
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.2390481189374467,-0.2390481189374467,0.25
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9803940658092821,0.019605934190717877,0.255
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.3083981305431138,-0.3083981305431138,0.255
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0005408487907228,-0.0005408487907228032,0.255
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.999596814248028,0.0004031857519719573,0.255
+o1-preview,equal_task_weight,perfect_outcome_information,0.9272331028270606,0.07276689717293938,0.255
+o1-preview,equal_task_weight,human_benchmark_only,1.2399432157625658,-0.23994321576256583,0.255
+o1-preview,equal_task_weight,repeated_task_plugin,0.9679164914550633,0.03208350854493669,0.255
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9734560777822135,0.026543922217786453,0.255
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.3354529141556717,-0.3354529141556717,0.255
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.2440481189374466,-0.2440481189374466,0.255
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9805564143801038,0.01944358561989623,0.26
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.313234095899479,-0.31323409589947904,0.26
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0006432622873904,-0.0006432622873904226,0.26
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9996276373248764,0.00037236267512363863,0.26
+o1-preview,equal_task_weight,perfect_outcome_information,0.9278333195976501,0.07216668040234986,0.26
+o1-preview,equal_task_weight,human_benchmark_only,1.2448165581743682,-0.2448165581743682,0.26
+o1-preview,equal_task_weight,repeated_task_plugin,0.9686001054567107,0.031399894543289286,0.26
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9739289225717197,0.026071077428280298,0.26
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.3404529141556716,-0.3404529141556716,0.26
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.2490481189374467,-0.24904811893744672,0.26
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9807187629509252,0.019281237049074806,0.265
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.3180700612558438,-0.3180700612558438,0.265
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.000472346467169,-0.00047234646716898254,0.265
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9996584604017247,0.00034153959827532,0.265
+o1-preview,equal_task_weight,perfect_outcome_information,0.9284335363682397,0.07156646363176034,0.265
+o1-preview,equal_task_weight,human_benchmark_only,1.2496899005861708,-0.2496899005861708,0.265
+o1-preview,equal_task_weight,repeated_task_plugin,0.9692125925487336,0.030787407451266402,0.265
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9743316910182833,0.02566830898171668,0.265
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.3454529141556715,-0.3454529141556715,0.265
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.2540481189374468,-0.25404811893744683,0.265
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9808810732223556,0.019118926777644374,0.27
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.322906026612209,-0.322906026612209,0.27
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0005382921737431,-0.0005382921737431268,0.27
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9993690849549097,0.0006309150450902745,0.27
+o1-preview,equal_task_weight,perfect_outcome_information,0.9290322885328121,0.07096771146718794,0.27
+o1-preview,equal_task_weight,human_benchmark_only,1.254563242997973,-0.25456324299797295,0.27
+o1-preview,equal_task_weight,repeated_task_plugin,0.9691724580331822,0.030827541966817806,0.27
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9768662804553576,0.023133719544642384,0.27
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.3504529141556716,-0.3504529141556716,0.27
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.2590481189374465,-0.2590481189374465,0.27
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9810432455419491,0.018956754458050895,0.275
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.327741991968574,-0.327741991968574,0.275
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0005118349184792,-0.0005118349184791704,0.275
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9993996003229524,0.0006003996770476139,0.275
+o1-preview,equal_task_weight,perfect_outcome_information,0.9296307253103478,0.07036927468965215,0.275
+o1-preview,equal_task_weight,human_benchmark_only,1.260336070262015,-0.260336070262015,0.275
+o1-preview,equal_task_weight,repeated_task_plugin,0.9694653685529107,0.030534631447089344,0.275
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9785764331636744,0.021423566836325625,0.275
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.3554529141556715,-0.3554529141556715,0.275
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.2640481189374468,-0.26404811893744684,0.275
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9812054178615425,0.018794582138457527,0.28
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.3297537639799688,-0.3297537639799688,0.28
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0005854716831488,-0.0005854716831488194,0.28
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9994301156909953,0.0005698843090047312,0.28
+o1-preview,equal_task_weight,perfect_outcome_information,0.9302291136694832,0.06977088633051676,0.28
+o1-preview,equal_task_weight,human_benchmark_only,1.265201634832352,-0.26520163483235204,0.28
+o1-preview,equal_task_weight,repeated_task_plugin,0.9700572538425862,0.02994274615741377,0.28
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9790003896378552,0.020999610362144816,0.28
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.3604529141556716,-0.3604529141556716,0.28
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.2690481189374467,-0.26904811893744673,0.28
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.981367590181136,0.01863240981886405,0.285
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.3345806842251495,-0.3345806842251495,0.285
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0006764390723666,-0.0006764390723665858,0.285
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9995226757561481,0.00047732424385193983,0.285
+o1-preview,equal_task_weight,perfect_outcome_information,0.9308273300616292,0.06917266993837079,0.285
+o1-preview,equal_task_weight,human_benchmark_only,1.2700671994026895,-0.27006719940268953,0.285
+o1-preview,equal_task_weight,repeated_task_plugin,0.9702583488097857,0.029741651190214324,0.285
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9800952317615141,0.01990476823848586,0.285
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.3654529141556717,-0.3654529141556717,0.285
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.2740481189374466,-0.2740481189374466,0.285
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9815297625007294,0.01847023749927057,0.29
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.3377235615120069,-0.3377235615120069,0.29
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0007674064615846,-0.0007674064615845744,0.29
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.999552332406329,0.0004476675936709862,0.29
+o1-preview,equal_task_weight,perfect_outcome_information,0.9314255464537751,0.06857445354622493,0.29
+o1-preview,equal_task_weight,human_benchmark_only,1.2749327639730268,-0.2749327639730268,0.29
+o1-preview,equal_task_weight,repeated_task_plugin,0.9704520259809848,0.02954797401901521,0.29
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9805626926063363,0.019437307393663672,0.29
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.3704529141556716,-0.3704529141556716,0.29
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.2790481189374467,-0.27904811893744674,0.29
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9816919348203229,0.01830806517967709,0.295
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.3425410564186349,-0.34254105641863486,0.295
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.0008583738508023,-0.0008583738508023409,0.295
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9995819890565099,0.00041801094349014356,0.295
+o1-preview,equal_task_weight,perfect_outcome_information,0.932023471697297,0.06797652830270295,0.295
+o1-preview,equal_task_weight,human_benchmark_only,1.279798328543364,-0.27979832854336406,0.295
+o1-preview,equal_task_weight,repeated_task_plugin,0.9696735983121425,0.030326401687857496,0.295
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9810864139001623,0.01891358609983773,0.295
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.3754529141556715,-0.3754529141556715,0.295
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.2840481189374464,-0.2840481189374464,0.295
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9818540553423357,0.01814594465766428,0.3
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.3473585513252626,-0.3473585513252626,0.3
+GPT-4 0314,equal_task_weight,repeated_task_plugin,1.00094934124002,-0.0009493412400201073,0.3
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9996116457066906,0.00038835429330941196,0.3
+o1-preview,equal_task_weight,perfect_outcome_information,0.9326177883764758,0.0673822116235242,0.3
+o1-preview,equal_task_weight,human_benchmark_only,1.2855310683332264,-0.2855310683332264,0.3
+o1-preview,equal_task_weight,repeated_task_plugin,0.9693189978292627,0.030681002170737326,0.3
+o1-preview,equal_task_weight,repeated_task_lcb90,0.981546100405862,0.018453899594138012,0.3
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.3804529141556716,-0.3804529141556716,0.3
+o1-preview,equal_task_weight,deploy_all_then_fallback,1.2890481189374465,-0.28904811893744653,0.3

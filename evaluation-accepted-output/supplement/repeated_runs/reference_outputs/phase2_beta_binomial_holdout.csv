@@ -1,0 +1,2 @@
+development_cells,holdout_cells,binomial_p,beta_alpha,beta_beta,beta_binomial_rho,holdout_binomial_log_loss_per_cell,holdout_beta_binomial_log_loss_per_cell,relative_improvement,fit_success
+3819,627,0.6787117046347211,0.1475054800485141,0.06969541610583177,0.821557068483456,2.7274024287674514,1.30621798900341,0.5210761803150161,True

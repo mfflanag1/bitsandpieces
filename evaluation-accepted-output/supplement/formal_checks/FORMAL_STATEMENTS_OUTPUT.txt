@@ -1,0 +1,27 @@
+PASS  Proposition 5: distribution of Q given sum 0 is {3: Fraction(1, 1)}
+PASS  Proposition 5: distribution of Q given sum 1 is {2: Fraction(1, 2), 1: Fraction(1, 2)}
+PASS  Proposition 5: distribution of Q given sum 2 is {2: Fraction(1, 3), 0: Fraction(1, 3), 1: Fraction(1, 3)}
+PASS  Proposition 5: distribution of Q given sum 3 is {2: Fraction(1, 2), 1: Fraction(1, 2)}
+PASS  Proposition 5: distribution of Q given sum 4 is {3: Fraction(1, 1)}
+PASS  source exact_order_test equals brute force for sum 0
+PASS  source exact_order_test equals brute force for sum 1
+PASS  source exact_order_test equals brute force for sum 2
+PASS  source exact_order_test equals brute force for sum 3
+PASS  source exact_order_test equals brute force for sum 4
+PASS  Proposition 1: sup over I1-measurable policies equals E[(E[Delta|I1])_+]
+PASS  Proposition 2: V(I1) <= V(I2) <= E[Delta_+]
+PASS  Proposition 3: V is smallest at (v_max, alpha_min) and largest at (v_min, alpha_max) on the grid
+PASS  Proposition 3: V is weakly decreasing in v and weakly increasing in alpha on the grid
+PASS  Lemma 1: regret identity for all 64 I2-measurable policies
+PASS  Proposition 4: finite difference 0.164064 vs formula 0.164064
+PASS  Proposition 4: g increasing, so mu'(lam) >= 0
+PASS  Corollary 2: finite difference -0.199702 vs -g f = -0.199702
+PASS  Corollary 3: entrant success 0.6753 (manuscript: 67.5%)
+PASS  Corollary 3: mu1 - mu0 = (A1 - A0)(pE - mu0)/A1
+PASS  Lemma 3: entrant upper bound 0.8157 (manuscript: 81.6%)
+PASS  Lemma 3: grid search over exit mass gives the same upper bound
+PASS  Lemma 2: exchangeable form gives lower bound 0.6933 <= observed 0.7294
+PASS  Lemma 2: empirical-moment bound in the re-run output is 0.6872 (manuscript: 68.72%)
+PASS  share of first-run failures with no success in the next three = 0.8004 (manuscript: 80%)
+PASS  second run: pooled rate implies 22.4 points
+PASS  gap between success-conditioned and attempt-every-task ratios: 9.8 and 8.5 points

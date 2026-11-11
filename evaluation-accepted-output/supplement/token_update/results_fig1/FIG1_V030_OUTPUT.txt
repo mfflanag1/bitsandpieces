@@ -1,0 +1,20 @@
+grid points: 61 (0 to 0.30 step 0.005)
+(a) first 51 points vs shipped verification_frontier.csv: rows 408 vs 408; max |saving difference| = 9.974659986866641e-17
+(b) plug-in curve vs shipped joint_workflow_frontier.csv at salvage 0: 122 matched points; max |saving difference| = 9.021e-16
+
+saving (%) at selected v:
+  v=0.00 GPT-4 0314: deploy_all_then_fallback=-8.05 human_benchmark_only=-6.60 perfect_outcome_information=+2.79 repeated_task_lcb90=+0.64 repeated_task_plugin=+0.44
+  v=0.00 o1-preview: deploy_all_then_fallback=+1.10 human_benchmark_only=+0.65 perfect_outcome_information=+10.38 repeated_task_lcb90=+6.36 repeated_task_plugin=+7.11
+  v=0.20 GPT-4 0314: deploy_all_then_fallback=-28.05 human_benchmark_only=-25.48 perfect_outcome_information=+2.14 repeated_task_lcb90=+0.06 repeated_task_plugin=-0.02
+  v=0.20 o1-preview: deploy_all_then_fallback=-18.90 human_benchmark_only=-18.66 perfect_outcome_information=+7.94 repeated_task_lcb90=+3.41 repeated_task_plugin=+3.86
+  v=0.24 GPT-4 0314: deploy_all_then_fallback=-32.05 human_benchmark_only=-29.46 perfect_outcome_information=+2.01 repeated_task_lcb90=+0.06 repeated_task_plugin=-0.05
+  v=0.24 o1-preview: deploy_all_then_fallback=-22.90 human_benchmark_only=-22.53 perfect_outcome_information=+7.46 repeated_task_lcb90=+2.82 repeated_task_plugin=+3.35
+  v=0.25 GPT-4 0314: deploy_all_then_fallback=-33.05 human_benchmark_only=-30.36 perfect_outcome_information=+1.98 repeated_task_lcb90=+0.04 repeated_task_plugin=-0.04
+  v=0.25 o1-preview: deploy_all_then_fallback=-23.90 human_benchmark_only=-23.51 perfect_outcome_information=+7.34 repeated_task_lcb90=+2.72 repeated_task_plugin=+3.27
+  v=0.27 GPT-4 0314: deploy_all_then_fallback=-35.05 human_benchmark_only=-32.29 perfect_outcome_information=+1.91 repeated_task_lcb90=+0.06 repeated_task_plugin=-0.05
+  v=0.27 o1-preview: deploy_all_then_fallback=-25.90 human_benchmark_only=-25.46 perfect_outcome_information=+7.10 repeated_task_lcb90=+2.31 repeated_task_plugin=+3.08
+  v=0.28 GPT-4 0314: deploy_all_then_fallback=-36.05 human_benchmark_only=-32.98 perfect_outcome_information=+1.88 repeated_task_lcb90=+0.06 repeated_task_plugin=-0.06
+  v=0.28 o1-preview: deploy_all_then_fallback=-26.90 human_benchmark_only=-26.52 perfect_outcome_information=+6.98 repeated_task_lcb90=+2.10 repeated_task_plugin=+2.99
+  v=0.30 GPT-4 0314: deploy_all_then_fallback=-38.05 human_benchmark_only=-34.74 perfect_outcome_information=+1.81 repeated_task_lcb90=+0.04 repeated_task_plugin=-0.09
+  v=0.30 o1-preview: deploy_all_then_fallback=-28.90 human_benchmark_only=-28.55 perfect_outcome_information=+6.74 repeated_task_lcb90=+1.85 repeated_task_plugin=+3.07
+o1-preview plug-in saving positive at every grid point up to 0.300: True

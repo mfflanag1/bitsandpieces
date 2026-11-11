@@ -1,0 +1,43 @@
+input sha256 609f904f4b6ae32129388da89d036e00bac511ad94223d2be1e58fc2b45b55cd
+analysis rows 2278
+numpy 2.5.2 pandas 3.0.5
+seed 20260729 bootstraps 5000
+
+q=0.20 GPT-4 0314: direct call -0.0001942721; shipped verification grid -0.0001942721; shipped joint grid (salvage 0) -0.0001942721
+q=0.20 o1-preview: direct call 0.0386469331; shipped verification grid 0.0386469331; shipped joint grid (salvage 0) 0.0386469331
+q=0.24 GPT-4 0314: direct call -0.0004589515; shipped verification grid -0.0004589515; shipped joint grid (salvage 0) -0.0004589515
+q=0.24 o1-preview: direct call 0.0335213619; shipped verification grid 0.0335213619; shipped joint grid (salvage 0) 0.0335213619
+max |direct - shipped grid| = 3.02e-16
+
+check q=0.00 GPT-4 0314 repeated_task_plugin: 0.9955843009 vs verify_release.py constant 0.9955843009 MATCH
+check q=0.00 o1-preview repeated_task_plugin: 0.9289362606 vs verify_release.py constant 0.9289362606 MATCH
+check q=0.00 GPT-4 0314 deploy_all_then_fallback: 1.0804529142 vs verify_release.py constant 1.0804529142 MATCH
+check q=0.00 o1-preview deploy_all_then_fallback: 0.9890481189 vs verify_release.py constant 0.9890481189 MATCH
+
+ verification_share      alias                      policy  cost_ratio  saving_share  cost_ratio_boot_low  cost_ratio_boot_high  saving_boot_low  saving_boot_high  mean_share_of_runs_routed_to_ai
+           0.000000 GPT-4 0314    deploy_all_then_fallback    1.080453     -0.080453             1.056551              1.121048        -0.121048         -0.056551                              NaN
+           0.000000 GPT-4 0314 perfect_outcome_information    0.972103      0.027897             0.949853              0.984534         0.015466          0.050147                              NaN
+           0.000000 GPT-4 0314        repeated_task_plugin    0.995584      0.004416             0.984930              1.003573        -0.003573          0.015070                         0.548817
+           0.000000 GPT-4 0314         repeated_task_lcb90    0.993626      0.006374             0.983897              0.999424         0.000576          0.016103                              NaN
+           0.000000 o1-preview    deploy_all_then_fallback    0.989048      0.010952             0.926606              1.036484        -0.036484          0.073394                              NaN
+           0.000000 o1-preview perfect_outcome_information    0.896155      0.103845             0.822992              0.939861         0.060139          0.177008                              NaN
+           0.000000 o1-preview        repeated_task_plugin    0.928936      0.071064             0.866801              0.965223         0.034777          0.133199                         0.732955
+           0.000000 o1-preview         repeated_task_lcb90    0.936422      0.063578             0.877331              0.970952         0.029048          0.122669                              NaN
+           0.200000 GPT-4 0314    deploy_all_then_fallback    1.280453     -0.280453             1.256551              1.321048        -0.321048         -0.256551                              NaN
+           0.200000 GPT-4 0314 perfect_outcome_information    0.978608      0.021392             0.961271              0.988205         0.011795          0.038729                              NaN
+           0.200000 GPT-4 0314        repeated_task_plugin    1.000194     -0.000194             0.992538              1.007731        -0.007731          0.007462                         0.507312
+           0.200000 GPT-4 0314         repeated_task_lcb90    0.999392      0.000608             0.995210              1.003138        -0.003138          0.004790                              NaN
+           0.200000 o1-preview    deploy_all_then_fallback    1.189048     -0.189048             1.126606              1.236484        -0.236484         -0.126606                              NaN
+           0.200000 o1-preview perfect_outcome_information    0.920579      0.079421             0.864080              0.954456         0.045544          0.135920                              NaN
+           0.200000 o1-preview        repeated_task_plugin    0.961353      0.038647             0.923244              0.984957         0.015043          0.076756                         0.679499
+           0.200000 o1-preview         repeated_task_lcb90    0.965902      0.034098             0.934703              0.983296         0.016704          0.065297                              NaN
+           0.240000 GPT-4 0314    deploy_all_then_fallback    1.320453     -0.320453             1.296551              1.361048        -0.361048         -0.296551                              NaN
+           0.240000 GPT-4 0314 perfect_outcome_information    0.979907      0.020093             0.963516              0.988980         0.011020          0.036484                              NaN
+           0.240000 GPT-4 0314        repeated_task_plugin    1.000459     -0.000459             0.993378              1.007968        -0.007968          0.006622                         0.503011
+           0.240000 GPT-4 0314         repeated_task_lcb90    0.999400      0.000600             0.995626              1.002706        -0.002706          0.004374                              NaN
+           0.240000 o1-preview    deploy_all_then_fallback    1.229048     -0.229048             1.166606              1.276484        -0.276484         -0.166606                              NaN
+           0.240000 o1-preview perfect_outcome_information    0.925426      0.074574             0.872122              0.957395         0.042605          0.127878                              NaN
+           0.240000 o1-preview        repeated_task_plugin    0.966479      0.033521             0.932812              0.988488         0.011512          0.067188                         0.662338
+           0.240000 o1-preview         repeated_task_lcb90    0.971842      0.028158             0.944897              0.986541         0.013459          0.055103                              NaN
+
+human_cost / human baseline hours in the analysis sample: min 143.610000 max 143.610000 (dollars per hour)

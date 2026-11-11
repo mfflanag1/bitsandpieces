@@ -1,0 +1,597 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{natbib}
+\setcitestyle{authoryear,round,citesep={;},aysep={,},yysep={;}}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{url}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\I}{\mathcal{I}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\ind}{\mathbf{1}}
+
+\title{The Cost of an Accepted Output:\\ Failed Attempts, Repeated Runs and Selected Success\\ in AI Agent Evaluations}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Agent evaluations report success rates and, increasingly, the cost of successful runs. A producer who must deliver an accepted output also pays for failed attempts, for review, and for a person to finish the work when an attempt fails, and must decide whether to use the agent before the outcome is known. We evaluate GDPval's ``try once, then fix'' cost run by run on the public METR Time Horizon 1.1 release, under policies that decide before the attempt. For GPT-4 0314 and o1-preview (2023 and 2024), the two with recorded cost, the accounting matters even without review: attempting every task with human fallback costs 1.080 and 0.989 of human-only cost, against 0.982 and 0.904 under a success-conditioned calculation, and routing on a task's other runs gives 0.996 and 0.929. For the other eighteen configurations, with attempt cost estimated from token counts, attempts are cheap: without review, routing does worse than attempting every task for eleven of them, but with review priced at 24\% of human cost it beats the better constant policy for sixteen and saves 26\% to 44\% of human cost for GPT-5 and later. Repeated-run outcomes persist within a task, as earlier and concurrent work finds, which makes a prior run informative for routing. Routing also fixes which tasks an agent is used on, so success among selected tasks can move either way while fixed-task success rises. Token counts are priced at list rates, the other configurations ran on a different scaffold, and human fallback is assumed.
+\end{abstract}
+
+\section{Introduction}
+
+An agent evaluation records whether a run passed. Someone who needs the output has a different problem. They must decide whether to use the agent before knowing whether it will succeed; a failed attempt has already been paid for; someone must notice that it failed; and a person must then produce the output. What matters to them is the expected cost of one accepted output under a policy they could actually follow.
+
+For a single task the arithmetic is short. Let $p$ be the probability that an attempt is accepted, $c$ its expected cost, and $h$ the cost of having a person do the task. Charging the agent's cost on successes and the human cost on failures gives $pc+(1-p)h$. This is the cost of a policy that learns the outcome before paying for the attempt. If the attempt must be run first and a person completes the failures, the cost is $c+(1-p)h$, which is higher by $(1-p)c$. If every attempted output is also reviewed at cost $d$, the cost is $c+d+(1-p)h$.
+
+None of this is new. The last expression is the ``try once, then fix'' cost in the GDPval study \citep[Appendix A.2.1]{patwardhan2025gdpval}, which also measured the review term: on its 220 professional tasks the mean expert review cost was \$86 against a mean human completion cost of \$361, a ratio of 0.24 (0.27 on time: 109 against 404 minutes). Cost-of-pass \citep{erol2026costofpass} prices the alternative in which the agent retries until it passes. GDPval attempts every task and evaluates the formula at mean success, review and completion costs. This paper carries out the calculation at the level of individual runs on public data, lets the producer choose task by task with information available before the attempt, and reports three sets of measurements.
+
+\paragraph{Cost under feasible policies (Section~\ref{sec:cost}).} METR's Time Horizon 1.1 release \citep{metr2026repo,metr2026th11} links, run by run, a binary acceptance outcome, the agent's generation cost and a measured human baseline for two configurations, GPT-4 0314 and o1-preview. The repository's cost code applies the success-conditioned formula. On the 2,278 qualifying runs it gives 0.982 and 0.904 of human-only cost. Attempting every task and falling back to a human gives 1.080 and 0.989: an apparent 1.8\% saving for GPT-4 0314 is an 8.0\% cost increase. A policy that routes each task using only its other runs gives 0.996 and 0.929. One prior run per task gives o1-preview a 5.0\% saving before the cost of that run, 3.9 points more than attempting every task, and repays its cost after 2.9 repetitions of the task set. With review priced at 24\% of human cost, routing still saves 3.4\% for o1-preview, and attempting every task costs 1.229 times human-only production. These are ratios of summed costs, in which each task's success rate is weighted by its human cost. Evaluated instead at mean success, as GDPval's ratios are, the same attempt-every-task cost at the same review share is 0.620 of human-only cost for o1-preview, cheaper than GDPval's try-once ratios imply for its models. The sign of the contrast with GDPval comes from the difference between the two aggregations; it is not evidence about task domains or model generations.
+
+\paragraph{Other configurations (Appendix~\ref{app:tokens}).} The release records a token count for every run of all twenty configurations. Pricing the runs of the other eighteen at list prices, with a blend of input and output prices calibrated on o1-preview's recorded cost, gives a different picture without review and the same one once review is priced. Seventeen of the eighteen cost under \$7 a run on average, against \$13.63 and \$15.28 for the two configurations with recorded cost, whose attempts cost about 11\% of human cost in aggregate, so failed attempts cost little: the attempt-every-task ratio exceeds the success-conditioned ratio by 0.4 to 3.5 points (9.3 for o1, which has o1-preview's prices). Attempting every task is then close to the perfect-information policy, routing on other runs of a task does worse than attempting every task for eleven configurations, and a validation run does not pay for itself for any configuration released in 2025 or 2026. With review priced at $v=0.24$, routing beats the better constant policy for sixteen of the eighteen, by 6.1 points of human cost at the median, and saves 26\% to 44\% of human cost for GPT-5 and the six configurations released after it. These costs are estimates: the release gives one token count per run, with no split into input, output and cached tokens, and the eighteen ran on a different scaffold from the two with recorded cost.
+
+\paragraph{Repeated runs (Section~\ref{sec:repeat}).} Outcomes of repeated runs of a task are persistent. That repeated-attempt success is governed by the distribution of per-task success rates is established \citep{schaeffer2025monkeys}, within-task consistency of agents has been measured on other benchmarks \citep{rabanser2026reliability}, and a concurrent preprint \citep{merlet2026reliability} measures within-task correlation on the same METR release and the same four-run cells used here, and already draws the two implications for retries and single-run audits that we use. We add an exact test of run order within a cell, which does not reject exchangeability, and the link to cost: persistence is why one prior run is a useful routing signal, and why a retry formula evaluated at a pooled success rate overstates what retries deliver (a second run adds 3.6 points of success, against 22.4 under independence at the pooled rate).
+
+\paragraph{Selection (Section~\ref{sec:selection}).} A cost-minimizing rule sends some tasks to the agent and not others, so ``success on the tasks where the agent is used'' is a statistic of the rule as well as of the agent. On 154 tasks common to the two configurations, o1-preview raises equal-task success by 15.69 points. Under a rule that uses the agent where fitted success times human cost covers attempt cost, success among selected tasks changes by $-0.32$ points at a \$200 hourly wage: a 7.56-point gain on the tasks already selected for GPT-4 0314 is offset by a $-7.89$-point composition term. The offset depends on the signal the rule uses. With selection on one half of each task's runs and evaluation on the other, the composition term is $-6.87$ points under raw success rates and $+0.72$ under Laplace-smoothed rates, for which the net change in selected success is $+11.64$ points.
+
+The three parts form one argument. A success rate becomes a cost only after a policy is specified. When failed attempts or review are costly, the policy that minimizes cost routes on task-level information. That information is valuable because outcomes are persistent within task. And the same routing determines which tasks enter any statistic that conditions on use.
+
+\paragraph{Limits.} Recorded cost overlaps measured human baselines for two configurations only, released in 2023 and 2024 (Section~\ref{sec:limits}); for the other eighteen configurations the cost is estimated from token counts and list prices (Appendix~\ref{app:tokens}). Human fallback is assumed to cost the measured human baseline, the routing policy is for the next run of the same benchmark task, none of the analyses was preregistered, and nothing here estimates productivity in a workplace.
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Cost of a deliverable with review and fallback.} GDPval \citep{patwardhan2025gdpval} defines, for task $i$ with human completion cost $H_{C,i}$, expert review cost $R_{C,i}$, model cost $M_{C,i}$ and win rate $w_i$ (how often expert graders rate the model deliverable better than the human one), the try-once cost $M_{C,i}+R_{C,i}+(1-w_i)H_{C,i}$ and a try-$n$ cost, in which a failed attempt is followed by up to $n-1$ further independent attempts before the human completes the task, with limit $(M_{C,i}+R_{C,i})/w_i$. It reports plug-in ratios of human cost to these quantities at mean values: for the four models with cost data, 0.90$\times$ to 1.18$\times$ for try-once and 0.53$\times$ to 1.63$\times$ for try-$n$ (their Table~2). The reported ratios are returned to within 0.01 by these expressions at the published means, the try-$n$ column by the limit. Two features matter for what follows: every task is attempted, with no routing, and the reported try-$n$ ratio treats each further attempt as an independent draw at the aggregate win rate. GDPval notes that this may understate later attempts, since a professional would revise the prompt between attempts. \citet{erol2026costofpass} define cost-of-pass for a problem as the expected cost of one attempt divided by its success probability, assuming independent trials, and a frontier that takes, problem by problem, the minimum of this and the cost of a human expert. The frontier therefore already lets a person take a problem, with the choice made at the problem's own estimated success rate; it has no review term and no human completion after a failed attempt. \citet{kapoor2024agents} argue that agent benchmarks should report cost with accuracy, and \citet{cunningham2026expenditure} define the budget at which human and agent effort achieve the same progress on an optimization problem.
+
+\paragraph{Repeated attempts.} \citet{chen2021codex} report that sampling a code model 100 times per problem raises the share of problems solved from 28.8\% to 70.2\%; \citet{yao2024taubench} introduce success on all of $k$ trials (pass\textasciicircum$k$) as a measure of reliability. \citet{schaeffer2025monkeys} show that the failure rate on each problem falls exponentially in the number of independent attempts, and that the slower aggregate scaling observed on mathematics problems and jailbreak prompts arises because the distribution of single-attempt success rates across problems has a heavy left tail; aggregate success after $k$ attempts is $1-\E[(1-p_i)^k]$ over that distribution. \citet{stroebl2024limits} show that resampling until a verifier passes has bounded accuracy when the verifier produces false positives, because resampling cannot reduce their probability. \citet{rabanser2026reliability} run 15 models five times per task on GAIA and $\tau$-bench, define outcome consistency as the task average of $(2\hat p_t-1)^2$, find it low for all models, and find small improvement over 24 months of releases. \citet{merlet2026reliability}, a preprint posted in October 2026 and not yet peer reviewed, analyzes the same METR release and commit that we use. It estimates the task duration at which all four attempts succeed with probability one half, finds it shorter than the 50\% horizon for every model, by a geometric-mean factor of 2.39 in Time Horizon 1.1, and reports within-task intraclass correlations of 0.68 to 0.87 by model, concluding that failures are ``mostly task-determined rather than stochastic''. Its analysis sample in Time Horizon 1.1 is the same 4,446 cells with at least four attempts that Section~\ref{sec:repeat} uses (its Table~2); it stratifies cells by task difficulty relative to each model's horizon and finds mixed outcomes concentrated near that horizon, with consistent failure far beyond it (its Table~5); and it states the implications for retries and audits: ``Retrying a failed task is a weak safeguard, because a task that fails once is likely to fail again; and an audit that runs each task only once already captures most of the reliability risk.'' The persistence finding, its stratification and these two implications are Merlet's. The analysis reported here was carried out independently; Section~\ref{sec:repeat} adds an exact test of run order within a cell, which Merlet's estimators assume rather than test, and the quantitative link between persistence and the cost results of Section~\ref{sec:cost}.
+
+\paragraph{Routing and deferral.} Choosing which instances to give to an algorithm and which to a person is the subject of learning to defer \citep{madras2018defer,mao2025routing} and of algorithmic triage \citep{raghu2019triage}. For language models, \citet{mahmood2026routing} studies a provider routing between two models when users can re-prompt or abandon, and \citet{son2026swerouter} route software-engineering tasks after observing a partial trajectory and prove that conditioning on it cannot hurt. The value-of-information statements in Section~\ref{sec:framework} are the standard ones \citep{blackwell1953}; we use them to organize the measurements and do not present them as contributions.
+
+\paragraph{Selection and reported performance.} Selective classification trades accuracy against coverage when a classifier may abstain \citep[e.g.][]{gangrade2021selective}. \citet{gans2026jagged} models the gap between a benchmark's task mix and an organization's and recommends reporting performance by task category. \citet{caplin2026tests} show that a single test score cannot separate executing tasks from recognizing which tasks to attempt. Section~\ref{sec:selection} gives a benchmark example in which an explicit cost rule changes the selected set between two configurations; it has no design that identifies the rule users follow.
+
+\paragraph{Review.} \citet{catalini2026agi} argue that human verification capacity becomes the binding constraint as execution cost falls, and \citet{he2026review} report that review load per reviewer doubled in one enterprise deployment of coding tools. We do not measure review; we price it at GDPval's ratio as a sensitivity.
+
+\section{Accounting for an accepted output}
+\label{sec:framework}
+
+\subsection{Episodes and the saving from using the agent}
+
+An episode must deliver one output that satisfies a fixed acceptance rule. Let $H\ge 0$ be the cost of producing the accepted output directly with a person; $Y\in\{0,1\}$ indicate that the agent's attempt is accepted; $C\ge 0$ be the cost of the attempt, incurred whether or not it succeeds; $D\ge 0$ be the cost of review and handoff incurred whenever the agent is tried; and $\alpha\in[0,1]$ be the share of the human cost that a failed attempt saves the person who completes the work. All costs are assumed to have finite expectation. Trying the agent first and falling back to a person costs
+\begin{equation}
+K^A=C+D+(1-Y)(1-\alpha)H, \label{eq:ai-cost}
+\end{equation}
+and the saving relative to direct human production is
+\begin{equation}
+\Delta=H-K^A=\{Y+(1-Y)\alpha\}H-C-D. \label{eq:delta}
+\end{equation}
+A failed attempt with no salvage contributes $-C-D$, not zero. With $A\in\{0,1\}$ indicating that the agent is tried, the cost of the episode is
+\begin{equation}
+K(A)=H-A\Delta. \label{eq:policy-cost}
+\end{equation}
+Both branches deliver an accepted output, so equation~\eqref{eq:policy-cost} compares like with like. With $\alpha=0$ and acceptance probability $p$, the expectation of \eqref{eq:ai-cost} is $c+d+(1-p)h$, the GDPval try-once cost with $(M_C,R_C,H_C,w)$ written as $(c,d,h,p)$.
+
+Three calculations that are often conflated answer different questions. With $D=\alpha=0$,
+\begin{align}
+K^{SC} &= pc+(1-p)h && \text{success-conditioned,} \label{eq:sc}\\
+K^{F} &= c+(1-p)h && \text{attempt, then human fallback,} \label{eq:fallback}\\
+K^{R} &= c/p && \text{retry until success, independent attempts.} \label{eq:retry}
+\end{align}
+$K^{SC}$ is the expected cost $\E[YC+(1-Y)H]$ of a policy that tries the agent exactly when $Y=1$, when $C$ is mean-independent of $Y$. Such a policy is measurable with respect to the realized outcome and is feasible only if a costless signal reveals the outcome without running the attempt. $K^F-K^{SC}=(1-p)c$ is the cost of the failed attempts that the success-conditioned calculation omits. $K^R$ is cost-of-pass; with review it is $(c+d)/p$, the limiting try-$n$ cost in GDPval. It assumes independent attempts with a stable success probability and is infinite when $p=0$.
+
+\subsection{Routing on information available before the attempt}
+
+Let $\I$ be the information available when the route is chosen. A feasible policy $a(\I)\in\{0,1\}$ is measurable with respect to $\I$, and its expected saving is $\E[a(\I)\Delta]$.
+
+\begin{proposition}[Value of routing information]\label{prop:value}
+Among binary policies measurable with respect to $\I$, the maximum expected saving is
+\begin{equation}
+V(\I)=\sup_{a}\E[a(\I)\Delta]=\E\bigl[(\E[\Delta\mid\I])_+\bigr], \label{eq:value}
+\end{equation}
+attained by trying the agent if and only if $\E[\Delta\mid\I]\ge 0$, with arbitrary tie-breaking.
+\end{proposition}
+
+\begin{proposition}[Monotonicity in information]\label{prop:information}
+If $\I_1\subseteq\I_2$, then $V(\I_1)\le V(\I_2)\le V(\F)=\E[\Delta_+]$, where $\F$ contains the realized state. The first inequality is an equality if the sign of $\E[\Delta\mid\I_2]$ is almost surely determined by $\I_1$, apart from cases where it is zero.
+\end{proposition}
+
+\begin{corollary}[Validation and recurrence]\label{cor:validation}
+Suppose an experiment $e$ costs $G_e$, changes the information available before the attempt from $\I_0$ to $\I_e$, and is used for $N$ future episodes that are identically distributed. Acquiring $e$ weakly lowers expected total cost if and only if $N\{V(\I_e)-V(\I_0)\}\ge G_e$, and among a set of experiments the best one maximizes $NV(\I_e)-G_e$.
+\end{corollary}
+
+\begin{proposition}[Bounds for unobserved review and salvage]\label{prop:bounds}
+Suppose $D=vH$ and that all that is known about the review share $v$ and the salvage share $\alpha$ is $v\in[\underline v,\overline v]$ and $\alpha\in[\underline\alpha,\overline\alpha]$. For a fixed information set $\I$, the set of values of the minimum expected cost $\E[H]-V(\I;v,\alpha)$ consistent with these restrictions is the interval
+\[
+\bigl[\E[H]-V(\I;\underline v,\overline\alpha),\ \E[H]-V(\I;\overline v,\underline\alpha)\bigr].
+\]
+\end{proposition}
+
+Proofs are in Appendix~\ref{app:proofs}. All four statements are standard decision theory applied to equation~\eqref{eq:delta}; Proposition~\ref{prop:information} covers nested information sets and not the general ordering of experiments in \citet{blackwell1953}. The gap $V(\F)-V(\I)$ is the most that a routing signal could be worth before it is acquired. Corollary~\ref{cor:validation} separates the value of a validation run from its cost: a predictive experiment can have negative net value when a task rarely recurs. Proposition~\ref{prop:bounds} maps two unobserved workflow quantities into an interval of costs with endpoints at opposite corners; more success observations do not narrow it, and measuring review and post-failure completion does.
+
+With task information $X$ and $D=\alpha=0$, the optimal rule is
+\begin{equation}
+a^*(X)=\ind\{\E[YH-C\mid X]\ge 0\}, \label{eq:route}
+\end{equation}
+which is $p(X)h(X)\ge c(X)$ when $H=h(X)$ is known, with $c(X)=\E[C\mid X]$. With review share $v$ and salvage $\alpha<1$ the rule is $p(X)\ge\{c(X)/h(X)+v-\alpha\}/(1-\alpha)$ (Appendix~\ref{app:more}). A threshold on the success rate alone is not the cost-minimizing rule: the boundary depends on the human cost and on the cost of the attempt.
+
+\section{Data}
+\label{sec:data}
+
+METR's Time Horizon evaluations run software agents on self-contained software-engineering, machine-learning and cybersecurity tasks with automatic graders, and time human experts on most of the same tasks \citep{kwa2025horizon,metr2026th11}. We use the run file of the Time Horizon 1.1 report at commit \texttt{52cb829c} of the public repository \citep{metr2026repo}: 24,008 rows, each with task and run identifiers, a binary score, the agent's generation cost, human completion time and cost, task family, token count, scaffold and evaluation weights. Acceptance throughout means the released binary score. Table~\ref{tab:samples} in Appendix~\ref{app:repro} lists the samples.
+
+\paragraph{Cost sample.} Recorded generation cost is positive for two of the twenty agent configurations, GPT-4 0314 and o1-preview; for the other eighteen it is recorded as zero, and Appendix~\ref{app:tokens} estimates it from token counts. METR notes that its estimates for o1-preview and for GPT-4 0314 (named GPT-4-32k-0314 in that note) were made on the revised task suite with its earlier evaluation infrastructure before the models were deprecated \citep{metr2026th11}. Requiring in addition a binary score and a human time that comes from measured human attempts and not from an estimate leaves 1,057 GPT-4 0314 runs on 155 tasks and 1,221 o1-preview runs on 154 tasks, 309 configuration--task cells with five to eight runs each. The human cost field equals \$143.61 per hour of human baseline time on every row of this sample. Human baselines range from 0.02 to 1,112 minutes.
+
+\paragraph{The repository's cost calculation.} The repository's cost module computes, for each configuration and task, the mean score times the mean generation cost plus one minus the mean score times the human cost, and reports the ratio of its sum to the sum of human cost. This is equation~\eqref{eq:sc}. METR does not present it as a deployment policy and we do not treat it as an error; it is a capability counterfactual.
+
+\paragraph{What is assumed.} The task is the episode. The human baseline $H_t$ is constant within a cell; attempt cost $C_{tr}$ and acceptance $Y_{tr}$ vary across runs $r$. After a failed attempt the person is \emph{assumed} to produce the accepted output at cost $H_t$. The file contains no post-failure human completion, so every cost below is implied by this convention and is not a measured end-to-end cost. The main specification sets $D=0$, which favors the agent, and $\alpha=0$, which can disfavor it. In 26 of the 309 cells the recorded human score is below one; Appendix~\ref{app:repro} reports results without them.
+
+\paragraph{Four-run panel.} A cell is a task, configuration and scaffold, with runs ordered by start time. The 4,446 cells with at least four agent runs contribute their first four runs. The earlier Time Horizon 1.0 file at the same commit gives 5,386 such cells; the two panels share 528 run identifiers, 155 tasks and 43 task families, so the earlier file is an overlapping release and not an independent replication.
+
+\paragraph{Order of analysis.} The sample definition and the comparison between the success-conditioned and attempt-every-task ratios were fixed first. The routing policies, validation depths and review-cost sensitivity of Section~\ref{sec:cost} were specified after that comparison had been seen. In Section~\ref{sec:selection} the decomposition was specified after the cost analysis of the same data, and the half-split and alternative-signal analyses after the decomposition. The review share of 0.24 was taken from GDPval's published means. The breakdown by task length and GDPval's mean-based aggregation applied to these data (Section~\ref{sec:review}) were added after all other results had been seen. The token-priced extension of Appendix~\ref{app:tokens} and the extension of Figure~\ref{fig:verification} to $v=0.30$ were added after that. All intervals are descriptive.
+
+\section{The cost of an accepted output under feasible policies}
+\label{sec:cost}
+
+\subsection{Policies and estimand}
+
+For policy $a$, let $\widehat K_t(a)$ be the mean cost of task $t$ over its runs. The estimand is the ratio of equal-task-weighted cost totals,
+\begin{equation}
+\widehat R_a=\frac{\sum_t\widehat K_t(a)}{\sum_tH_t}, \label{eq:ratio}
+\end{equation}
+so $1-\widehat R_a$ is the saving relative to human-only production. Each task enters once and expensive tasks carry more weight in the ratio. Intervals are 95\% percentile intervals from 5,000 bootstrap draws that resample whole tasks.
+
+The weighting is strong. Tasks with a human baseline of one hour or more are 25 of the 155 GPT-4 0314 tasks and 25 of the 154 o1-preview tasks, and carry 87\% of $\sum_tH_t$ in each sample; the 13 tasks of four hours or more carry 73\%. GPT-4 0314 succeeds on none of the 25, and o1-preview's mean success on them is low (0.18 between one and four hours, 0.05 above four). Weighted by human cost, the success rate is 3.4\% for GPT-4 0314 and 12.5\% for o1-preview, against unweighted means of 57.4\% and 73.5\%. Each ratio below is therefore close to the ratio on the long tasks; the short tasks move it by at most six points.
+
+Table~\ref{tab:main} lists the policies with the information each uses; Figure~\ref{fig:policy} in Appendix~\ref{app:repro} plots the same values. The success-conditioned row applies the repository formula, $\hat p_t\hat c_t+(1-\hat p_t)H_t$ with cell means $\hat p_t,\hat c_t$. The perfect-information row charges $\min\{H_t,K^A_{tr}\}$ run by run, so it uses the person even for a successful run whose attempt cost exceeds $H_t$. The remaining rows decide before the evaluated outcome is known. The same-task plug-in policy holds out run $r$, estimates $\hat p_{t,-r}$ and $\hat c_{t,-r}$ from the other runs of the task, tries the agent if $\hat p_{t,-r}H_t\ge\hat c_{t,-r}$, and then charges the held-out attempt and the fallback if it fails. The lower-bound variant replaces $\hat p_{t,-r}$ with the lower endpoint of a two-sided 90\% Clopper--Pearson interval \citep{clopper1934}. The human-cost-only policy removes same-task information: for each task it estimates one success rate and one mean attempt cost from all other tasks and applies rule~\eqref{eq:route} with the task's own $H_t$.
+
+\begin{table}[t]
+\caption{Cost per accepted output relative to human-only production, by policy. Brackets are 95\% task-bootstrap intervals. Human fallback at the measured baseline is assumed; $D=0$, $\alpha=0$.}
+\label{tab:main}
+\begin{center}
+\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Policy & Information used to route & GPT-4 0314 & o1-preview \\
+\midrule
+Human only & & 1.000 & 1.000 \\
+Success-conditioned & Realized success share of the cell & 0.982 [0.966, 0.992] & 0.904 [0.834, 0.946] \\
+Perfect information & Outcome and cost of the run & 0.972 [0.950, 0.985] & 0.896 [0.823, 0.940] \\
+Attempt every task & None & 1.080 [1.057, 1.121] & 0.989 [0.927, 1.036] \\
+Human cost only & Other tasks' pooled rates; own $H_t$ & 1.066 [1.047, 1.098] & 0.994 [0.931, 1.041] \\
+Same-task, plug-in & Other runs of the same task & 0.996 [0.985, 1.004] & 0.929 [0.867, 0.965] \\
+Same-task, lower bound & 5\% lower bound on same-task success & 0.994 [0.984, 0.999] & 0.936 [0.877, 0.971] \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\subsection{Results}
+
+For GPT-4 0314 the success-conditioned calculation shows a 1.8\% saving. Attempting every task and completing failures with a person gives an 8.0\% cost increase. Routing on the human cost alone does not repair this (a 6.6\% increase). Routing on the task's other runs returns the ratio to about one: the plug-in interval includes one and the lower-bound interval ends just below it.
+
+For o1-preview the success-conditioned saving is 9.6\%. Attempting every task leaves 1.1\%, with an interval that spans zero. Routing on same-task runs recovers a 7.1\% saving, 6.4\% with the lower-bound rule. Most of the feasible saving comes from knowing which tasks to attempt; for the other configurations, whose attempts cost much less, this holds only once review is priced (Appendix~\ref{app:tokens}). By task length, tasks under an hour contribute 5.1 points of the routed saving and tasks of an hour or more 2.0 points; attempting every task gains 3.4 points on the short tasks and loses 2.3 on the long ones. For GPT-4 0314, attempting every task loses 3.7 points on tasks under an hour and 4.3 on longer ones, all of whose attempts fail; the same-task rule never attempts the long tasks.
+
+The perfect-information saving is 2.8\% for GPT-4 0314 and 10.4\% for o1-preview. Same-task routing realizes 15.8\% of it for GPT-4 0314, with a bootstrap interval from $-14.2\%$ to 40.0\%, and 68.4\% for o1-preview, with interval 47.2\% to 83.4\%. The remainder, 84\% and 32\% of the perfect-information saving, is at most $V(\F)-V(\I)$ in the notation of Section~\ref{sec:framework}. By Lemma~\ref{lem:regret} it is the sum of $V(\F)-V(\I)$, the information the router does not have, and the regret of the plug-in rule relative to the best rule with the same information, which comes from estimating a task's success rate from four to seven runs. The data do not separate the two terms; neither term is a difference in what the agent can do.
+
+The human-cost-only policy fails because the human cost does not locate a task relative to the boundary $p_t=c_t/H_t$: two tasks with the same human baseline can differ in success rate and attempt cost. This is not evidence that richer pre-attempt features would fail; it shows that the one feature the release provides for every task is not sufficient.
+
+The conclusions are unchanged under the release's task-family weights, without the 26 cells whose human score is below one, and under a bootstrap that also resamples the prior runs (Appendix~\ref{app:repro}).
+
+\subsection{Paying for the routing information}
+\label{sec:validation}
+
+The leave-one-run-out policy takes prior runs as given. To price them, we evaluate policies trained on every subset of $k\in\{1,2,3,4\}$ other runs of the task and charge the $k$ validation attempts, $G_k=k\sum_t\hat c_t$. Corollary~\ref{cor:validation} compares $G_k$ with the gain over the best policy available without the experiment. Without task-level information a policy is constant, so that comparator is the cheaper of human-only production and attempting every task: human-only for GPT-4 0314, and attempting every task for o1-preview, which saves 1.1\% (Table~\ref{tab:main}). The break-even number of repetitions of the task set is $G_k$ divided by the gain from one repetition, $\sum_t\{H_t-\widehat K_t(k)\}-\max\{0,\sum_t(H_t-\widehat K_t^{F})\}$ with $\widehat K_t^{F}$ the attempt-every-task cost, and infinite when that gain is not positive. The saving of the plug-in rule estimates what that rule achieves, which is at most $V(\I_k)$, so its break-even is at least that of the best rule with the same information. The human-cost-only rule, which uses no prior runs, does worse than attempting every task here (Table~\ref{tab:main}), so it does not change the comparator. The calculation omits the cost of graders, human baselines and drift, and gives no credit for an accepted output produced by a validation run.
+
+\begin{table}[t]
+\caption{Routing on $k$ prior runs of the same task: cost ratio, and break-even repetitions of the task set after charging the $k$ validation attempts, measured against the better constant policy (human-only for GPT-4 0314, attempt every task for o1-preview).}
+\label{tab:validation}
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+& \multicolumn{2}{c}{GPT-4 0314} & \multicolumn{2}{c}{o1-preview} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Prior runs per task & Cost ratio & Break-even & Cost ratio & Break-even \\
+\midrule
+1 & 1.000 & $\infty$ & 0.950 & 2.9 \\
+2 & 0.998 & 143.5 & 0.941 & 4.8 \\
+3 & 0.998 & 168.9 & 0.933 & 6.1 \\
+4 & 0.996 & 110.5 & 0.930 & 7.7 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+For o1-preview one prior run per task lowers the cost ratio to 0.950, 3.9 points below attempting every task, and repays its cost after 2.9 repetitions (Table~\ref{tab:validation}). Further runs improve the policy and delay payback. Over $N$ repetitions of the task set, net saving is largest with no validation for $N\le 2$, with one run per task for $N$ from 3 to 13, with two runs at $N=14$ only, with three runs for $N$ from 15 to 32, and with four runs from $N=33$ (the grid ends at 256). For GPT-4 0314 one run has no gross value; four runs need 110.5 repetitions and are the best choice from $N=111$.
+
+\subsection{Review cost and salvage}
+\label{sec:review}
+
+Let review and handoff cost a share $v$ of the human cost, $D_t=vH_t$, charged on every task that is attempted, and let each policy re-optimize: the same-task rule tries the agent when $\hat p_{t,-r}H_t-\hat c_{t,-r}-vH_t\ge 0$. Figure~\ref{fig:verification} shows the saving for $v$ from 0 to 0.30. Table~\ref{tab:review} gives three values.
+
+\begin{table}[t]
+\caption{Review cost as a share $v$ of human cost. Left: cost ratio when every task is attempted. Right: saving under re-optimized same-task routing. Brackets are 95\% task-bootstrap intervals, computed for the row at the GDPval ratio.}
+\label{tab:review}
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+& \multicolumn{2}{c}{Attempt every task (cost ratio)} & \multicolumn{2}{c}{Same-task routing (saving, \%)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$v$ & GPT-4 0314 & o1-preview & GPT-4 0314 & o1-preview \\
+\midrule
+0 & 1.080 & 0.989 & 0.44 & 7.11 \\
+0.20 & 1.280 & 1.189 & $-0.02$ & 3.86 \\
+0.24 & 1.320 & 1.229 & $-0.05$ [$-0.80$, 0.66] & 3.35 [1.15, 6.72] \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=0.68\textwidth]{figures/fig_verification_frontier.pdf}
+\end{center}
+\caption{Saving relative to human-only production as the review share $v$ rises from 0 to 30\% of the human baseline (horizontal axis, labelled ``verification and handoff cost''), each policy re-optimized at each value, zero salvage. The four curves are the policies of Table~\ref{tab:main}: ``perfect outcome information'' is the perfect-information policy, ``human-cost signal only'' the human-cost-only policy, ``repeated-task validation'' the same-task plug-in policy and ``success-LCB routing'' its lower-bound variant. The attempt-every-task policy is not plotted; its saving is $-0.080-v$ for GPT-4 0314 and $0.011-v$ for o1-preview.}
+\label{fig:verification}
+\end{figure}
+
+At $v=0.20$ same-task routing saves 3.9\% for o1-preview and nothing for GPT-4 0314. At $v=0.24$, the ratio of GDPval's mean review cost to its mean human completion cost, it saves 3.4\% for o1-preview (task-bootstrap interval 1.2\% to 6.7\%) and again nothing for GPT-4 0314. The routed saving falls by much less than $v$ because the rule stops attempting tasks whose margin no longer covers review. A policy that attempts every task has no such margin: its ratio rises one for one with $v$, to 1.229 for o1-preview and 1.320 for GPT-4 0314 at $v=0.24$.
+
+GDPval's try-once ratio also attempts every task, and finds it cheaper than the unaided expert for three of four models, by factors of 1.06 to 1.18. The attempt-every-task ratios above are not directly comparable with those figures, because the two aggregate differently. GDPval evaluates the formula at means, $\bar H_C/(\bar M_C+\bar R_C+(1-\bar w)\bar H_C)$ with the unweighted mean win rate \citep[Appendix A.2.1]{patwardhan2025gdpval}. Equation~\eqref{eq:ratio} sums task costs, which weights each task's success rate by its human cost. On METR the long tasks, which carry most of the human cost, are the ones that fail (Section~\ref{sec:cost}), so the two aggregations differ sharply. Evaluated at METR's means, as GDPval evaluates its data, the attempt-every-task cost at $v=0.24$ is 0.780 of human-only cost for GPT-4 0314 and 0.620 for o1-preview (0.540 and 0.380 at $v=0$): human-only production would be 1.28 and 1.61 times as expensive, a more favourable figure for the agent than any of GDPval's try-once ratios. The sign of the contrast between our 1.320 and 1.229 and GDPval's figures therefore comes from aggregation; it is not evidence about task domains or model generations. GDPval reports that its win rates decline as completion time increases (its Appendix A.2.5), the same direction as on METR, so a task-level aggregation of GDPval's data would also be less favourable to the model than its published ratios; we have not computed it. We report the summed-cost ratio because it is the cost of delivering a fixed set of outputs, in which a long task's failure costs what it costs; the ratio at means answers a question about an average task.
+
+Two further features of GDPval's figures bear on the comparison. Its win rate $w$ is how often graders rate the model deliverable better than the human one, so a tie is not a success; this makes its try-once ratios conservative for the model and does not explain the contrast either. And its review time is estimated from the time expert graders took the first time they graded a task, in blinded pairwise comparisons of deliverables \citep[Section 2.5 and Appendix A.2.1]{patwardhan2025gdpval}, not from a review of one deliverable; since $v$ here is taken from GDPval, this affects both sets of figures alike. Measured on time rather than cost, GDPval's review ratio is $109/404=0.27$; since every hour of METR human time is priced at the same rate, the time ratio is an equally defensible calibration. At $v=0.27$ the attempt-every-task ratios are 1.350 and 1.259 (0.810 and 0.650 at means), and the routed saving for o1-preview is 3.08\%, and it stays above 2.9\% up to $v=0.30$ (Figure~\ref{fig:verification}). Either value is a calibration: review time was not measured on METR tasks, which include tasks that take a person less than a minute.
+
+Review and salvage are both unobserved. If a failed attempt saved 25\% of the human cost ($\alpha=0.25$), the routed saving at $v=0.20$ would be 7.2\% for o1-preview and 1.2\% for GPT-4 0314. Proposition~\ref{prop:bounds} maps any rectangle of values for $(v,\alpha)$ into an interval of minimum costs with endpoints at opposite corners. It concerns the optimal policy and not the learned plug-in rule: because the route is learned from few prior runs and evaluated out of sample, the estimated surface need not be monotone, as the small reversals in Figure~\ref{fig:verification} show, and the extremes of the plug-in rule's cost over a rectangle need not be at its corners.
+
+\section{Repeated runs: persistence within task}
+\label{sec:repeat}
+
+Outcomes of repeated runs of a task are persistent, and on these data this is not our finding. \citet{merlet2026reliability} analyzes the same release, commit and 4,446 cells with at least four runs; reports within-task intraclass correlations of 0.68 to 0.87 by model, 0.74 for GPT-4 0314 and 0.73 for o1-preview; shows that mixed outcomes concentrate near each model's horizon and that cells far beyond it fail consistently; and draws the two implications this paper uses, that a retry is a weak safeguard and that a single run per task captures most of the reliability risk (Section~\ref{sec:related}). This section adds an exact test of the order of runs within a cell, which Merlet's estimators assume rather than test, and the quantitative link between persistence and the cost results of Section~\ref{sec:cost}. Pooled any-of-$k$ figures, a control for task identity and a mixture fit, which restate the within-task correlation in pooled form, are in Appendix~\ref{app:pooled}.
+
+\subsection{Order within a cell}
+
+For cell $i$ (a task, configuration and scaffold) let $Y_{i1},\dots,Y_{i4}$ be the outcomes of its first four runs in order of start time.
+
+\begin{proposition}[Conditional-order reference distribution]\label{prop:order}
+Let four binary outcomes be exchangeable conditional on their sum $s$, and let $Q$ be the number of indices $j\in\{1,2,3\}$ with $Y_j=Y_{j+1}$. Then $Q=3$ if $s\in\{0,4\}$; $Q\in\{1,2\}$ with probability $1/2$ each if $s\in\{1,3\}$; and $Q\in\{0,1,2\}$ with probability $1/3$ each if $s=2$. Across independent cells the distribution of $\sum_iQ_i$ given the sums is the convolution of these distributions.
+\end{proposition}
+
+The proof is in Appendix~\ref{app:proofs}. The distribution involves no estimated success probability, so the sum of $Q_i$ over cells gives an exact test for clustering of equal outcomes in run order. In the Time Horizon 1.1 panel the observed total is 12,255 against a null mean of 12,264.5, with exact upper-tail probability 0.742: no excess clustering of equal outcomes in run order. In the overlapping Time Horizon 1.0 panel the total is 14,971 against a null mean of 14,946.5, with upper-tail probability 0.075. Neither rejects at the 5\% level. Failure to reject does not establish that runs are serially independent.
+
+\begin{remark}[Latent difficulty and common shocks]\label{rem:latent}
+Counts of successes per cell cannot distinguish a fixed success probability specific to each cell from a shock common to the four runs of a cell, drawn for each cell from the same distribution: both give exchangeable outcomes within a cell with the same mixing distribution, and hence the same distribution of counts. The data support the word \emph{persistent} and not, by themselves, a causal reading of \emph{correlated}.
+\end{remark}
+
+\subsection{Persistence and cost}
+
+Pooled over twenty configurations, 66.19\% of cells succeed on the first run and 72.94\% on at least one of four (Table~\ref{tab:retry}). A second run adds 3.64 points, where independent draws at the pooled first-run rate would add 22.38. That is the calculation behind retry costs evaluated at an aggregate success rate, including the limiting try-$n$ ratio $(M_C+R_C)/w$ at GDPval's mean values; GDPval's setting differs, since a professional may revise the prompt between attempts. The per-problem cost-of-pass of \citet{erol2026costofpass} does not pool; for a cell with no successes it is infinite.
+
+Persistence explains two results of Section~\ref{sec:cost}. One prior run lowers the o1-preview cost ratio from 0.989, with no task-level information, to 0.950, a saving of 5.0\% against 7.0\% with four prior runs (Table~\ref{tab:validation}): a single observation says a great deal about which side of the boundary a task is on. A retry is worth little for the same reason, as \citet{merlet2026reliability} notes. The link is an interpretation of two separately measured facts: the pooled figures cover twenty configurations and the cost results two, for which \citet{merlet2026reliability} reports the intraclass correlations above.
+
+\section{Selection: success among the tasks an agent is used on}
+\label{sec:selection}
+
+\subsection{Accounting}
+
+Rule~\eqref{eq:route} selects tasks. Write the human cost of task $t$ as $wh_t$, with $h_t$ the human time and $w$ a wage, let $p_t$ be its success probability and $c_t$ its attempt cost, and let $\lambda>0$ scale all attempt costs. The agent is used on task $t$ when $p_twh_t\ge\lambda c_t$, that is, when $Z_t=p_twh_t/c_t\ge\lambda$. Let $A(\lambda)=\Pr(Z\ge\lambda)$ be the selected share, $\mu(\lambda)=\E[p\mid Z\ge\lambda]$ the success rate among selected tasks, and $g(z)=\E[p\mid Z=z]$.
+
+\begin{proposition}[Selection gradient]\label{prop:gradient}
+Suppose $Z$ has a density $f$, $A(\lambda)>0$, and $f$ and $g$ are continuous at $\lambda$. Then
+\[
+\mu'(\lambda)=\frac{f(\lambda)}{A(\lambda)}\{\mu(\lambda)-g(\lambda)\}.
+\]
+If $g$ is weakly increasing, a proportional fall in all attempt costs weakly lowers selected success.
+\end{proposition}
+
+\begin{corollary}[Successful coverage]\label{cor:coverage}
+Let $\kappa(\lambda)=A(\lambda)\mu(\lambda)$ be the share of all tasks that are selected and succeed. Under the conditions of Proposition~\ref{prop:gradient}, $\kappa'(\lambda)=-g(\lambda)f(\lambda)\le 0$: cheaper attempts weakly raise successful coverage even where they lower selected success.
+\end{corollary}
+
+For two configurations $m\in\{0,1\}$ on common tasks, with selection indicators $d_{tm}$, weights $\omega_{tm}=d_{tm}/\sum_sd_{sm}$ and $\mu_m=\sum_t\omega_{tm}p_{tm}$,
+\begin{equation}
+\mu_1-\mu_0=\underbrace{\sum_t\omega_{t0}(p_{t1}-p_{t0})}_{\text{old selected set}}+\underbrace{\sum_t(\omega_{t1}-\omega_{t0})p_{t1}}_{\text{composition}}. \label{eq:crossmodel}
+\end{equation}
+The identity is exact for any selected sets, nested or not. These statements are standard: Proposition~\ref{prop:gradient} is the derivative of a truncated mean, equation~\eqref{eq:crossmodel} is a shift-share identity, and the relation between selected success and selected share is the risk--coverage trade-off of selective classification with an economic threshold in place of a confidence score. In an application the indicators depend on a signal $b_{tm}$ of success, $d_{tm}=\ind\{b_{tm}wh_t\ge\lambda c_{tm}\}$, and the components of \eqref{eq:crossmodel} can change with the signal.
+
+\subsection{Two configurations on common tasks}
+
+On the 154 tasks common to both configurations, o1-preview's equal-task mean success is 15.69 points higher than GPT-4 0314's, with a two-stage bootstrap interval, resampling runs within cells and then tasks, of 11.20 to 20.46. In the task-cell estimates 37.7\% of tasks improve, 56.5\% are unchanged and 5.8\% worsen.
+
+\begin{table}[t]
+\caption{GPT-4 0314 to o1-preview on 154 common tasks: change in selected share and decomposition~\eqref{eq:crossmodel} of the change in selected success, percentage points. Panel A selects and evaluates on fitted success. Panel B selects on one half of each cell's runs and evaluates on the other (mean of 2,000 random partitions). Components may not sum because of rounding.}
+\label{tab:selection}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& $\Delta$ selected share & Old selected set & Composition & $\Delta$ selected success \\
+\midrule
+\multicolumn{5}{l}{\emph{A. Fitted success, same sample, by hourly wage}} \\
+\$20 & 2.60 & 0.41 & $-1.47$ & $-1.06$ \\
+\$50 & 13.64 & 1.66 & $-5.01$ & $-3.36$ \\
+\$100 & 17.53 & 4.86 & $-6.78$ & $-1.92$ \\
+\$200 & 18.18 & 7.56 & $-7.89$ & $-0.32$ \\
+\midrule
+\multicolumn{5}{l}{\emph{B. Held-out evaluation at \$200}} \\
+Raw success rate of the selection half & 17.48 & 8.17 & $-6.87$ & 1.30 \\
+Laplace-smoothed rate $(s+1)/(n+2)$ & 9.29 & 10.92 & 0.72 & 11.64 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+Panel A of Table~\ref{tab:selection} applies rule~\eqref{eq:route} with each configuration's fitted success and mean cost at four hourly wages. The rule selects more tasks for o1-preview at every wage, and the point estimate of selected success is lower at every wage. At \$200 the rule selects 92 tasks for GPT-4 0314 and 120 for o1-preview; 31 tasks enter and three leave. Mean o1-preview success is 62.6\% on the entrants and 98.2\% on the retained tasks. The two-stage intervals at \$200 are 1.40 to 8.62 for the old-selected-set term, $-9.79$ to $-1.63$ for composition, and $-6.14$ to 4.45 for the net change. No wage gives a net change whose interval excludes zero. A bootstrap that resamples the 46 task families as blocks gives composition intervals of $-10.35$ to $-0.88$ at \$100 and $-11.86$ to $-1.34$ at \$200. The result under this rule is two opposing components of similar size, not a fall in selected success.
+
+\subsection{The selection signal matters}
+
+Panel B keeps the tasks and runs and changes the signal. Each cell's five to eight runs are split at random into complementary halves; selection uses one half and success is measured on the other; the halves are reversed and averaged. With the raw success rate of the selection half as the signal, the composition term remains negative ($-6.87$), so reuse of the same runs for selection and evaluation does not explain Panel A. With the Laplace-smoothed rate, the mean composition term is $+0.72$ and the net change in selected success is $+11.64$. The percentile ranges of the composition term across partitions, $-8.13$ to $-5.62$ and $-0.22$ to 1.62, measure sensitivity to the split and are not sampling intervals. With two to four runs in the selection half, cells with no success there are excluded by the raw rule and may be admitted by the smoothed one. The analysis does not decompose the sign change further.
+
+Four signals applied on the full sample give net changes at \$200 of $-0.32$ (each configuration's fitted success, as in Panel A), $+8.27$ (GPT-4 0314 success used for both configurations), $+13.07$ (success signal set to one, so that selection is on cost alone) and $-14.20$ (o1-preview success forecast from other task families). These are constructed cases, not bounds over a defined class of beliefs.
+
+The fixed-task gain and successful coverage are stable across signals. Under the fitted rule at \$200, the share of all 154 tasks that are selected and succeed rises from 53.35\% to 69.34\%, with a two-stage interval for the change of 10.33 to 21.25 points; under the two held-out rules the mean changes are 16.42 and 16.36 points. A statistic that conditions on selection can move in either direction while coverage and fixed-task success both rise. Appendix~\ref{app:frontiers} reports the analogous within-configuration frontiers, including one for a 2025 model on a different benchmark.
+
+
+\section{Reporting}
+\label{sec:reporting}
+
+The measurements suggest four practices for evaluations meant to support statements about cost. \emph{State the policy.} A cost per successful run is the cost of a policy that knows outcomes in advance; report cost per accepted output under a policy that decides before the attempt, with every attempted run in the cost. \emph{Release the rows the calculation needs.} For each attempted run: a stable task identifier; the acceptance outcome; the complete cost of the attempt; a matched human baseline for the same output and acceptance rule; review, repair and fallback time where measured; any signal available before the attempt; and the model, scaffold, budget and date. \emph{Report repeated runs per task.} Any-of-$k$ and all-of-$k$ success computed per task show what a retry or a consistency requirement delivers; a retry cost computed from a pooled success rate does not. \emph{Report selected statistics with their denominators.} When success is reported on the tasks where an agent was used or deemed eligible, report with it the change on a fixed task set, the selection rule and its signal, the selected share, and successful coverage on the common denominator.
+
+\section{Limitations}
+\label{sec:limits}
+
+\paragraph{The configurations are old.} Recorded cost and measured human baselines overlap only for GPT-4 0314, released in March 2023, and o1-preview, released in September 2024. The same release contains runs of eighteen other configurations, the most recent released in 2026, with token counts and no recorded cost. Every recorded-cost ratio in Section~\ref{sec:cost} and every number in Section~\ref{sec:selection} is therefore a statement about two superseded systems, and their levels should not be read as describing current agents. What the two configurations do support is the comparison between accounting conventions on the same runs: the gap between the success-conditioned and attempt-every-task ratios is the cost of failed attempts, $(1-p)c$ per task, whatever the model. The estimands of Sections~\ref{sec:cost}--\ref{sec:selection} are defined for any configuration with run-level outcomes, an attempt cost and a human baseline. Appendix~\ref{app:tokens} applies those of Section~\ref{sec:cost} to the other eighteen configurations with attempt costs estimated from token counts and list prices: for most of them attempts cost a few dollars, the failed-attempt gap is a few points, routing on prior runs adds nothing without review cost, and review cost restores its value. Those costs are estimates from one token count per run, with no split into input, output and cached tokens, at list prices for standard API use; the eighteen ran on a different scaffold, between September 2025 and February 2026, so differences from the two configurations with recorded cost mix model, scaffold, price and date. The composition effect of Section~\ref{sec:selection} is not estimated for them, and Section~\ref{sec:repeat} covers them only in pooled form. A second benchmark with repeated runs per task and measured human baselines is not analyzed here.
+
+\paragraph{Fallback, detection, review and the human baseline.} The person who completes a failed task is assumed to do so at the standalone baseline cost, and the grader is assumed to reveal failure at no cost. In practice a plausible but wrong output can be expensive to detect, and a failed attempt can make completion harder as well as easier; the former would be a negative $\alpha$, outside the range considered. Review is calibrated, not measured: $v=0.24$ comes from professional knowledge-work tasks with a mean human time of 404 minutes, and its transfer to software tasks of seconds to hours is an assumption. METR's baselines come from human experts working under evaluation conditions and are not a wage bill or a firm's opportunity cost.
+
+\paragraph{Same-task routing.} The leave-one-run-out policy treats the runs of a task as exchangeable and measures the return to validating a task that recurs under the same agent and scaffold. It is not a router for new tasks and says nothing about stability after a model or scaffold change.
+
+\paragraph{Exploratory sequence.} The analyses were specified in sequence on the same data (Section~\ref{sec:data}). Intervals describe variation across benchmark tasks; they do not adjust for the choice of policies or cover uncertainty about fallback, review, baselines or drift.
+
+\paragraph{Persistence.} The figures of Section~\ref{sec:repeat} and Appendix~\ref{app:pooled} pool configurations and task lengths, the two releases overlap, and counts cannot separate task difficulty from shocks common to a cell (Remark~\ref{rem:latent}). The runs are identical re-runs scored by an automatic grader; they say nothing about attempts revised with feedback or about a reviewer's ability to detect failures.
+
+\paragraph{Selection and transport.} The rules of Section~\ref{sec:selection} are stipulated. No field in the data records what a user of these agents knew or chose, wages and cost multipliers are accounting parameters and not randomized prices, and a change of configuration bundles model, scaffold and price. Equal-task and task-family weights are evaluation weights: nothing here supplies the share of any organization's work that these tasks represent, and we report no productivity effect.
+
+\section{Conclusion}
+
+On the same public runs, a success-conditioned cost and the cost of attempting every task with human fallback differ by 9.8 points of human cost for GPT-4 0314 and 8.5 for o1-preview, whose attempts cost about 11\% of human cost. For the other eighteen configurations, priced from token counts, attempts are cheaper, the gap is 0.4 to 3.5 points except for o1, and routing on prior runs pays only once review is priced, where it beats the better constant policy for sixteen of them. The accounting that separates these quantities is GDPval's. The measurements added here are the size of the gap on run-level data, how much of it a feasible router recovers and at what price, what remains at GDPval's review share, how far the comparison with GDPval's ratios depends on aggregating over tasks rather than at means, how little a retry adds when outcomes are persistent within task, and how far a statistic that conditions on use can move while fixed-task success and coverage rise. The recorded costs concern two configurations that are no longer current, the later costs are estimates from token counts and list prices, and all of them assume a fallback. They show what run-level cost, human baselines and repeated runs allow one to compute, and why policies and denominators belong with success rates.
+
+\subsubsection*{Use of AI tools}
+Prepared with AI assistance (Claude Code, Anthropic; Codex, OpenAI); not independently refereed.
+
+\bibliography{manuscript}
+\bibliographystyle{plainnat}
+
+\appendix
+
+\section{Proofs}
+\label{app:proofs}
+
+\begin{proof}[Proof of Proposition~\ref{prop:value}]
+By iterated expectations, $\E[a(\I)\Delta]=\E[a(\I)\E[\Delta\mid\I]]$. The integrand is maximized pointwise by $a=1$ when the conditional mean is nonnegative and $a=0$ otherwise.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:information}]
+Let $m_2=\E[\Delta\mid\I_2]$. Conditional Jensen for the convex function $x\mapsto x_+$ gives $(\E[m_2\mid\I_1])_+\le\E[(m_2)_+\mid\I_1]$. Taking expectations and using the tower property, $\E[m_2\mid\I_1]=\E[\Delta\mid\I_1]$, gives $V(\I_1)\le V(\I_2)$. The second inequality is the same argument with $\E[\Delta\mid\F]=\Delta$. Equality in Jensen for $x_+$ holds when $m_2$ does not change sign conditional on $\I_1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:validation}]
+The experiment changes the maximum expected saving by $V(\I_e)-V(\I_0)$ in each episode. Summing over $N$ episodes and subtracting $G_e$ gives the comparison.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:bounds}]
+By equation~\eqref{eq:delta} with $D=vH$, $\Delta$ is weakly decreasing in $v$ and weakly increasing in $\alpha$ in every state. Conditional expectation and the positive part preserve both orderings, so $V(\I;v,\alpha)$ is smallest at $(\overline v,\underline\alpha)$ and largest at $(\underline v,\overline\alpha)$. $\Delta$ is linear in $(v,\alpha)$ with coefficients bounded by $H$, which is integrable, so $V$ is continuous on the rectangle, and every value between the two extremes is attained.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:order}]
+Conditional on the sum, all arrangements of the four outcomes are equally likely. For $s\in\{0,4\}$ all outcomes are equal and $Q=3$. For $s=1$ the single success is at position 1 or 4, giving $Q=2$, or at position 2 or 3, giving $Q=1$; $s=3$ is symmetric. For $s=2$ the six arrangements $1100,0011$ give $Q=2$, $1001,0110$ give $Q=1$, and $1010,0101$ give $Q=0$. Independence across cells gives the convolution.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:gradient} and Corollary~\ref{cor:coverage}]
+Let $M(\lambda)=\E[p\,\ind\{Z\ge\lambda\}]=\int_\lambda^\infty g(z)f(z)\,dz$. Then $M'(\lambda)=-g(\lambda)f(\lambda)$ and $A'(\lambda)=-f(\lambda)$, and differentiating $\mu=M/A$ gives the identity. If $g$ is weakly increasing, $\mu(\lambda)=\E[g(Z)\mid Z\ge\lambda]\ge g(\lambda)$, so $\mu'(\lambda)\ge 0$ and selected success weakly falls as $\lambda$ falls. For the corollary, $\kappa=M$ and $g\ge 0$.
+\end{proof}
+
+\section{Further derivations}
+\label{app:more}
+
+\paragraph{Routing threshold with review and salvage.} Conditional on $X$, let $H=h(X)$, $D=v(X)h(X)$, salvage $\alpha(X)$, mean attempt cost $c(X)$ and $p(X)=\Pr(Y=1\mid X)$. Equation~\eqref{eq:delta} gives $\E[\Delta\mid X]=\{p(X)+(1-p(X))\alpha(X)-v(X)\}h(X)-c(X)$, which is nonnegative exactly when, for $\alpha(X)<1$,
+\begin{equation}
+p(X)\ge\frac{c(X)/h(X)+v(X)-\alpha(X)}{1-\alpha(X)}. \label{eq:threshold}
+\end{equation}
+Review raises the required success rate and salvage lowers it. At $\alpha=0$ the threshold is $p\ge c/h+v$.
+
+\begin{lemma}[Routing regret]\label{lem:regret}
+Let $m(\I)=\E[\Delta\mid\I]$ and let $a(\I)$ be any feasible policy. Then
+\[
+V(\I)-\E[a(\I)\Delta]=\E\bigl[|m(\I)|\,\ind\{a(\I)\ne\ind\{m(\I)\ge 0\}\}\bigr].
+\]
+\end{lemma}
+\begin{proof}
+$V(\I)-\E[a\Delta]=\E[m_+-am]$. The integrand is zero when $a$ agrees with the optimal rule, equals $-m=|m|$ when $a=1$ and $m<0$, and equals $m=|m|$ when $a=0$ and $m\ge 0$.
+\end{proof}
+Routing errors are weighted by the size of the conditional saving, not counted. A classifier of success that is optimal for accuracy need not be optimal for cost.
+
+\begin{lemma}[Second-moment bound for any-of-$k$ success]\label{lem:pz}
+For a count $S_k\ge 0$ with finite second moment, $\Pr(S_k>0)\ge(\E S_k)^2/\E[S_k^2]$. If the $k$ outcomes have common success probability $p$ and common pairwise correlation $\rho$, then $\E[S_k^2]=kp+k(k-1)\{p^2+\rho p(1-p)\}$ and
+\[
+\frac{(kp)^2}{kp+k(k-1)\{p^2+\rho p(1-p)\}}\le\Pr(S_k>0)\le\min(kp,1).
+\]
+\end{lemma}
+\begin{proof}
+The first inequality is Cauchy--Schwarz applied to $S_k=S_k\ind\{S_k>0\}$. The second moment follows from $\E[Y_jY_l]=p^2+\rho p(1-p)$ for $j\ne l$, and the upper bound is the union bound.
+\end{proof}
+At the empirical first two moments of $S_{i4}$ in the Time Horizon 1.1 panel the lower bound is 68.72\%, against the observed 72.94\%. Pairwise information alone does not identify $U_4$ without exchangeability or restrictions on higher moments.
+
+\section{Pooled any-of-$k$ success}
+\label{app:pooled}
+
+This appendix reports pooled descriptives of the four-run panel. They restate, in pooled form, the within-task correlation that \citet{merlet2026reliability} reports model by model on the same cells.
+
+With $Y_{i1},\dots,Y_{i4}$ as in Section~\ref{sec:repeat}, let $S_{ik}=\sum_{j\le k}Y_{ij}$, $p_1$ the share of cells with $Y_{i1}=1$, and $U_k$ the share with $S_{ik}>0$. If runs were independent draws at the pooled rate $p_1$, the any-of-$k$ share would be $1-(1-p_1)^k$. Define the number of such draws that reproduces the observed share,
+\begin{equation}
+m_{\mathrm{eff}}(k)=\frac{\log(1-U_k)}{\log(1-p_1)}. \label{eq:meff}
+\end{equation}
+This is a re-expression of $U_k$ and $p_1$, not a count of independent agents.
+
+\begin{table}[t]
+\caption{Any-of-$k$ success in 4,446 task--configuration cells (twenty configurations), percent.}
+\label{tab:retry}
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+Runs $k$ & Observed $U_k$ & $1-(1-p_1)^k$ & Gain from run $k$ & $m_{\mathrm{eff}}(k)$ \\
+\midrule
+1 & 66.19 & 66.19 & 66.19 & 1.00 \\
+2 & 69.84 & 88.57 & 3.64 & 1.11 \\
+3 & 71.86 & 96.14 & 2.02 & 1.17 \\
+4 & 72.94 & 98.69 & 1.08 & 1.21 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+Table~\ref{tab:retry} gives the result. The second, third and fourth runs add 3.64, 2.02 and 1.08 points. After four runs the share of cells with no success exceeds the pooled-independence value by 25.75 points, with a task-family bootstrap interval of 18.50 to 33.41 points, and $m_{\mathrm{eff}}(4)=1.205$: four runs are worth 0.301 of four pooled-independent draws (interval 0.288 to 0.321). Of the cells that fail on the first run, 80\% have no success in the next three. The mean pairwise correlation of failure indicators across the six pairs of runs is 0.822. In the overlapping Time Horizon 1.0 panel the corresponding figures are 71.56\% observed against 98.48\%, an excess of 26.92 points, and $m_{\mathrm{eff}}(4)=1.202$.
+
+\paragraph{Task identity and a mixture over cells.} Shuffling outcomes across tasks within each configuration and scaffold, and regrouping them into pseudo-cells of four, removes task identity while keeping each configuration's success rate. The shortfall of any-of-four success relative to pooled independence falls from 25.75 to 8.39 points. Task identity accounts for most of it. By construction, what remains reflects differences in success rates between configuration--scaffold blocks, which the shuffle preserves.
+
+A beta-binomial model, in which each cell has its own success probability drawn from a beta distribution, was fitted to the 3,819 cells of about four-fifths of task families. On the 627 cells of the held-out families its log loss for the count of successes is 52.1\% lower than that of a binomial with one common probability. The fitted intra-cell correlation is 0.822.
+
+That aggregate repeated-attempt success depends on the distribution of per-task success rates, and not on their mean, is the result of \citet{schaeffer2025monkeys}; Table~\ref{tab:retry} is an instance of it on agentic tasks with an automatic grader, and no one should expect the pooled-independence column to hold. The four-run panel pools twenty configurations and tasks whose human time ranges from seconds to hours, is not stratified by task length, and includes cells in which a task is far beyond the configuration's capability; \citet{merlet2026reliability} reports model-by-model figures. No cell in either release has more than one distinct time limit, so the data contain no within-cell variation in assigned budget, and Table~\ref{tab:retry} is not a causal return to additional attempts or resources.
+
+\section{Within-configuration frontiers and two further panels}
+\label{app:frontiers}
+
+\begin{corollary}[Entrant success]\label{cor:entrant}
+Consider two points on a nested path, with selected shares $0<A_0<A_1$ and selected success rates $\mu_0,\mu_1$ on a fixed population with unchanged outcomes. The mean success of the tasks that enter is $p_E=(A_1\mu_1-A_0\mu_0)/(A_1-A_0)$, and $\mu_1<\mu_0$ if and only if $p_E<\mu_0$.
+\end{corollary}
+
+\begin{proof}
+The mass of selected successes changes from $A_0\mu_0$ to $A_1\mu_1$ and the entering mass is $A_1-A_0$; $p_E$ is the implied average. Rearranging $A_1\mu_1=A_0\mu_0+(A_1-A_0)p_E$ gives $\mu_1-\mu_0=(A_1-A_0)(p_E-\mu_0)/A_1$.
+\end{proof}
+
+\begin{lemma}[Entrant success with limited exit and drift]\label{lem:exit}
+In the setting of Corollary~\ref{cor:entrant}, suppose instead that a mass $x\le\varepsilon$ of selected tasks may leave between the two points and that the success mass of the tasks that stay changes by at most $\delta$ times their mass. Let $\Delta A=A_1-A_0>0$, $\Delta T=A_1\mu_1-A_0\mu_0$ and $\bar x=\min\{\varepsilon,A_0,1-A_1\}$. Then, with $[\cdot]_{[0,1]}$ denoting truncation to the unit interval,
+\[
+p_E\in\Bigl[\min\{L(0),L(\bar x)\},\ \max\{U(0),U(\bar x)\}\Bigr],\quad
+L(x)=\Bigl[\tfrac{\Delta T-\delta(A_0-x)}{\Delta A+x}\Bigr]_{[0,1]},\quad
+U(x)=\Bigl[\tfrac{\Delta T+\delta(A_0-x)+x}{\Delta A+x}\Bigr]_{[0,1]}.
+\]
+\end{lemma}
+\begin{proof}
+The entering mass is $\Delta A+x$. The success mass of the tasks that stay is $A_0\mu_0-s$ at the first point, where $s\in[0,x]$ is the success mass of those that leave, and changes by $r$ with $|r|\le\delta(A_0-x)$. Hence $(\Delta A+x)p_E=\Delta T+s-r$, which lies between the numerators of $L(x)$ and $U(x)$. Each ratio is linear-fractional in $x$ with positive denominator and therefore monotone on $[0,\bar x]$, and truncation preserves monotonicity, so the extremes over $x$ are at the endpoints.
+\end{proof}
+
+For a single configuration, raising the wage or lowering the cost multiplier traces nested selected sets, so Proposition~\ref{prop:gradient} and Corollary~\ref{cor:entrant} apply directly. The figures in this appendix are the largest changes found over grids of wages and multipliers that were fixed before the search. They answer whether a decline of selected success along a frontier occurs, they are maxima and not adjusted for the search, and they were not re-computed for this paper.
+
+\paragraph{METR configurations.} For o1-preview, over the widest wage interval on the grid, the selected share rises from 11.0\% to 77.9\% and selected success falls from 100\% to 89.0\%; on held-out runs the fall is 11.5 points. Between wages of \$2 and \$20 the fall is 2.0 points, with a task-bootstrap interval of 0.0 to 5.1. For GPT-4 0314 the largest interval raises the selected share by 56.1 points and lowers selected success by 10.7 points, 9.6 on held-out runs. The effect depends on how much heterogeneous support the change in wage traverses.
+
+\paragraph{GPT-5 on SWE-bench Verified.} The trajectories analyzed by \citet{bai2026tokens} include four attempts by GPT-5 on each of 500 SWE-bench Verified tasks, with a logged cost for 1,999 of the 2,000 attempts. Human time is taken as the lower endpoint, 0, 15, 60 or 240 minutes, of the benchmark's four difficulty bins (194, 261, 42 and 3 tasks). At a \$50 wage, lowering the cost multiplier raises the selected share from 28.4\% to 39.4\% and lowers selected success from 92.6\% to 82.0\%. Between wages of \$1.87 and \$20.38 the selected share rises from 22.0\% to 39.4\% and selected success falls from 93.41\% to 81.98\%; by Corollary~\ref{cor:entrant} the entering tasks have mean success 67.5\%, against 93.4\% for the incumbents, and by Lemma~\ref{lem:exit} with $\varepsilon=0.10$ and $\delta=0.05$ the entrant mean is at most 81.6\%. Two caveats apply. The logged charges are not invoices, and the human times are coarse lower bounds.
+
+\paragraph{BRIDGE atomic actions.} In the processed run file released with \citet{liu2026bridge}, fourteen configurations have balanced runs on the same 66 short software tasks, whose human baselines are 0.020 to 0.720 minutes. None shows a fall in selected success of five points along the wage grid; the largest is 1.46 points, 1.23 on held-out runs. Recent models are close to saturated on these tasks, so there is little variation in success for a threshold to traverse. We have not verified how the cost field in that file was constructed or how far its runs overlap with METR's, and the result should be read as a description of that file.
+
+\section{Token-priced cost for the other eighteen configurations}
+\label{app:tokens}
+
+The run file records a token count for every run of all twenty configurations and a positive generation cost for two. On the 1,222 runs of GPT-4 0314 and o1-preview that have both and a measured human baseline, recorded cost per million tokens is never below the model's cheapest listed token price nor above its output price; for GPT-4 0314 it lies between \$60.04 and \$72.53, against list prices of \$60 for input and \$120 for output tokens, so the count is of input and output tokens together. We price each run of the other eighteen configurations as its token count times a blended list price, the input price plus 0.1387 times the difference between the output and input prices; 0.1387 is the output-token share implied by o1-preview's aggregate recorded cost. On these runs of o1-preview the blend reproduces the recorded attempt-every-task ratio (0.991 against 0.990), and gives break-evens of 2.6 to 7.0 repetitions for one to four validation runs against 2.9 to 7.7 with recorded cost; on GPT-4 0314 it overstates the attempt-every-task ratio by 1.4 points. Prices are list prices for standard API use, from archived provider pricing pages where available (September 2025 for Anthropic, November 2025 for Google, June 2024 for the older OpenAI models) and otherwise from OpenAI and Anthropic model pages read in November 2026, for models whose prices we found no record of changing; the price table, with its sources, archive dates and file hashes, is in the supplementary material. The sample filters are those of the cost sample with token count in place of recorded cost: 14,829 runs on 160 to 162 tasks per configuration, including all 155 tasks of the cost sample. Table~\ref{tab:tokens} applies the estimands of Table~\ref{tab:main} and Section~\ref{sec:review}.
+
+\begin{table}[ht]
+\caption{Token-priced cost per accepted output relative to human-only production, eighteen configurations of the Time Horizon 1.1 release, by release month. ``H-wtd success'' is success weighted by human cost; ``\$/run'' the mean token-priced attempt cost. Right: review share $v=0.24$, attempt every task (cost ratio) and re-optimized same-task routing (saving, \%). The costs of the eighteen are estimates from token counts and list prices; the last two rows use recorded cost.}
+\label{tab:tokens}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcrrccccrr@{}}
+\toprule
+& & H-wtd & & Success- & Attempt & Same-task & Perfect & \multicolumn{2}{c}{$v=0.24$} \\
+\cmidrule(lr){9-10}
+Configuration & Released & success & \$/run & conditioned & every task & plug-in & information & Attempt & Routed (\%) \\
+\midrule
+GPT-4 1106 & 2023-11 & 0.04 & 3.43 & 0.961 & 0.988 & 0.971 & 0.960 & 1.228 & 1.0 \\
+Claude 3 Opus & 2024-03 & 0.06 & 4.20 & 0.942 & 0.976 & 0.958 & 0.942 & 1.216 & 1.7 \\
+GPT-4 Turbo & 2024-04 & 0.03 & 2.07 & 0.975 & 0.988 & 0.986 & 0.971 & 1.228 & 0.3 \\
+GPT-4o & 2024-05 & 0.06 & 0.49 & 0.937 & 0.941 & 0.952 & 0.937 & 1.181 & 2.3 \\
+Claude 3.5 Sonnet (Old) & 2024-06 & 0.16 & 1.42 & 0.846 & 0.858 & 0.912 & 0.846 & 1.098 & 1.5 \\
+Claude 3.5 Sonnet (New) & 2024-10 & 0.14 & 2.09 & 0.864 & 0.881 & 0.873 & 0.864 & 1.121 & 7.9 \\
+o1 & 2024-12 & 0.20 & 15.10 & 0.836 & 0.929 & 0.865 & 0.821 & 1.169 & 5.9 \\
+Claude 3.7 Sonnet & 2025-02 & 0.20 & 0.79 & 0.796 & 0.802 & 0.819 & 0.796 & 1.042 & 11.5 \\
+o3 & 2025-04 & 0.35 & 3.57 & 0.659 & 0.680 & 0.727 & 0.658 & 0.920 & 14.3 \\
+Claude 4 Opus & 2025-05 & 0.31 & 6.90 & 0.700 & 0.735 & 0.746 & 0.696 & 0.975 & 13.9 \\
+Claude 4.1 Opus & 2025-08 & 0.33 & 5.34 & 0.682 & 0.717 & 0.720 & 0.680 & 0.957 & 16.6 \\
+GPT-5 & 2025-08 & 0.51 & 1.29 & 0.494 & 0.501 & 0.516 & 0.494 & 0.741 & 34.5 \\
+Gemini 3 Pro & 2025-11 & 0.43 & 0.67 & 0.576 & 0.580 & 0.604 & 0.576 & 0.820 & 26.2 \\
+GPT-5.1-Codex-Max & 2025-11 & 0.54 & 2.80 & 0.467 & 0.479 & 0.479 & 0.466 & 0.719 & 34.6 \\
+Claude Opus 4.5 & 2025-11 & 0.59 & 2.01 & 0.419 & 0.428 & 0.451 & 0.418 & 0.668 & 38.6 \\
+GPT-5.2 & 2025-12 & 0.63 & 3.08 & 0.383 & 0.394 & 0.403 & 0.383 & 0.634 & 43.0 \\
+GPT-5.3-Codex & 2026-02 & 0.63 & 2.41 & 0.378 & 0.383 & 0.392 & 0.378 & 0.623 & 37.7 \\
+Claude Opus 4.6 & 2026-02 & 0.71 & 3.68 & 0.311 & 0.316 & 0.316 & 0.310 & 0.556 & 44.0 \\
+\midrule
+\emph{Recorded cost:} GPT-4 0314 & 2023-03 & 0.03 & 13.63 & 0.982 & 1.080 & 0.996 & 0.972 & 1.320 & $-0.05$ \\
+\emph{Recorded cost:} o1-preview & 2024-09 & 0.13 & 15.28 & 0.904 & 0.989 & 0.929 & 0.896 & 1.229 & 3.35 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+Three results differ from those for the two configurations with recorded cost. First, attempts are cheap relative to the human baseline: the mean attempt costs \$0.49 to \$6.90 for seventeen configurations, against \$13.63 and \$15.28, so the failed-attempt term $(1-p)c$ is small, and the attempt-every-task ratio exceeds the success-conditioned ratio by 0.4 to 3.5 points, against 9.8 and 8.5. The exception, o1, has o1-preview's prices and a gap of 9.3 points. The levels of all ratios are set by human-cost-weighted success. Second, with review cost zero, attempting every task is within 1.3 points of the perfect-information ratio for ten configurations and within 4 points for all but o1, and the same-task plug-in rule does worse than attempting every task for eleven of the eighteen. With two to eight runs per cell and attempts that cost almost nothing, the rule declines a task only when every other run failed, so in a cell with exactly one success the successful run is always routed away. Validation runs then have no value at $v=0$: the break-even of Table~\ref{tab:validation} is infinite for every configuration released in 2025 or 2026. Third, review cost restores the role of routing. At $v=0.24$ same-task routing saves more than the better constant policy for sixteen of the eighteen configurations, by 6.1 points at the median, and saves 26\% to 44\% of human cost for GPT-5 and the six configurations released after it; attempting every task is cheaper than human-only production for ten configurations and costs up to 23\% more for the others.
+
+The calculation rests on list prices and a single blended rate, since the release gives no split of tokens into input, output and cached input. Pricing every token at the input price, which matches GPT-4 0314 but understates o1-preview, changes the ratios in Table~\ref{tab:tokens} by at most 0.04 and the routed savings by at most 1.7 points. Pricing every token at the cache-read price makes the first two results stronger and leaves the third in place: routing still beats the better constant policy for sixteen configurations, by 4.9 points at the median. Pricing every token at the output price, which the calibration rules out, raises the gap to 11 to 26 points for o1, Claude 3 Opus and Claude 4 and 4.1 Opus. These configurations ran on a different scaffold from the two with recorded cost, from September 2025 to February 2026, so differences between the two groups mix model, scaffold, price and date. The bootstrap intervals are wide, for instance 0.157 to 0.465 for the attempt-every-task ratio of Claude Opus 4.6, because tasks of an hour or more carry 86\% to 87\% of human cost in every configuration.
+
+\section{Reproducibility}
+\label{app:repro}
+
+\paragraph{Inputs.} Repository \texttt{METR/eval-analysis-public} at commit {\small\texttt{52cb829c7a2efb2d659285c4b1768d191d97f8d2}}.\\
+Time Horizon 1.1 run file: 15,008,064 bytes, 24,008 rows, SHA-256\\
+{\small\texttt{609f904f4b6ae32129388da89d036e00bac511ad94223d2be1e58fc2b45b55cd}}.\\
+Time Horizon 1.0 run file: 41,629 rows, SHA-256\\
+{\small\texttt{f489d11728909937dad99ba1ed2d7c40efe12a766891e67dbc7c2486a3311236}}. The repository has no license file at this commit, so the run files are not redistributed; the code reads a locally supplied copy and checks or records its digest before any computation.
+
+\begin{table}[ht]
+\caption{Samples drawn from the Time Horizon 1.1 run file.}
+\label{tab:samples}
+\begin{center}
+\begin{tabular}{lrrrl}
+\toprule
+Sample & Runs & Tasks & Configurations & Used in \\
+\midrule
+Released file (21 aliases, one of them human) & 24,008 & 228 & 21 & \\
+Agent runs (human runs excluded) & 23,235 & 228 & 20 & \\
+First four runs of cells with at least four runs & 17,784 & & 20 & Section~\ref{sec:repeat} \\
+Positive recorded generation cost & 3,062 & 215 & 2 & \\
+\quad and measured human baseline & 2,278 & 155 & 2 & Section~\ref{sec:cost} \\
+\quad and task common to both configurations & 2,273 & 154 & 2 & Section~\ref{sec:selection} \\
+Other 18: positive token count, measured baseline & 14,829 & 162 & 18 & Appendix~\ref{app:tokens} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\paragraph{Procedures.} Section~\ref{sec:cost}: equal-task ratios~\eqref{eq:ratio}; 5,000 task-bootstrap draws, seed 20260729; validation depths use every subset of $k$ other runs. Section~\ref{sec:repeat} and Appendix~\ref{app:pooled}: first four runs per cell ordered by start time, missing start times last, ties by run identifier; 2,000 task-family bootstrap draws, seed 20260825 (1,000 for Time Horizon 1.0); the held-out families for the beta-binomial comparison are about one fifth of families, chosen by a hash of the family name. Section~\ref{sec:selection}: two-stage bootstrap with 2,000 draws; 2,000 complementary half-splits per cell, seed 20260729; family-block bootstrap with 5,000 draws. Appendix~\ref{app:tokens}: the code of Section~\ref{sec:cost} unchanged, with recorded cost replaced by token count times price; validation depths $k=1,2,3$ on cells with at least four runs, and $k=4$ only for configurations whose every cell has at least five.
+
+\begin{figure}[ht]
+\begin{center}
+\includegraphics[width=0.9\textwidth]{figures/fig_policy_costs.pdf}
+\end{center}
+\caption{Cost per accepted output by policy (human-only cost $=1$), with 95\% task-bootstrap intervals. Values are those of Table~\ref{tab:main}; ``deploy + fallback'' is the attempt-every-task policy and ``repeated-task'' the same-task plug-in policy.}
+\label{fig:policy}
+\end{figure}
+
+\paragraph{Sensitivity of the cost ratios.}\label{sec:cost-robust} With the release's inverse-square-root task-family weights in place of equal task weights, the same-task plug-in ratio is 1.001 for GPT-4 0314 and 0.946 for o1-preview, and the lower-bound ratios are 0.997 and 0.948. Excluding the 26 cells whose recorded human score is below one (13 per configuration) gives plug-in ratios of 0.993 and 0.920, against 0.996 and 0.929. The exclusion does not uniformly favor the agent: the GPT-4 0314 attempt-every-task ratio rises from 1.080 to 1.104. It is a diagnostic and does not supply an observed human fallback. A second bootstrap that resamples tasks and, for each held-out run, the other runs that serve as its prior evidence gives percentile ranges for the plug-in policy of 0.987--1.007 and 0.867--0.967, and for the lower-bound policy of 0.988--1.003 and 0.884--0.971; these perturb the finite validation evidence and are not calibrated hierarchical intervals.
+
+\paragraph{Scope of re-computation.} Every number in Sections~\ref{sec:cost} and~\ref{sec:repeat} and Appendix~\ref{app:pooled}, and the \$200 point estimates and half-split means of Table~\ref{tab:selection}, were regenerated from the pinned files for this paper. The other rows of Table~\ref{tab:selection}, the bootstrap intervals of Section~\ref{sec:selection} and the figures of Appendix~\ref{app:frontiers} are carried from saved outputs of the earlier analyses without re-computation. Every number in Appendix~\ref{app:tokens} was computed for this paper from the pinned file and the price table. The supplementary material contains the code, the price table with its sources, and the aggregate outputs.
+
+\end{document}

@@ -1,0 +1,5 @@
+# Tested for repeated_runs/ and formal_checks/ (Python 3.10.14)
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2

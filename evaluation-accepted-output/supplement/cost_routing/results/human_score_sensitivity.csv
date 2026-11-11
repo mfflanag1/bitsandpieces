@@ -1,0 +1,15 @@
+alias,weighting,policy,cost_ratio,saving_share,sample,tasks,excluded_cells
+GPT-4 0314,equal_task_weight,human_only,1.0,0.0,human_score_ge_1,142,13
+GPT-4 0314,equal_task_weight,source_success_contingent,0.972359349538292,0.02764065046170805,human_score_ge_1,142,13
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9565627387436773,0.043437261256322746,human_score_ge_1,142,13
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.1042762710576295,-0.10427627105762949,human_score_ge_1,142,13
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.0846584575701448,-0.08465845757014479,human_score_ge_1,142,13
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.9932238351583814,0.006776164841618582,human_score_ge_1,142,13
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.9901669982085636,0.009833001791436424,human_score_ge_1,142,13
+o1-preview,equal_task_weight,human_only,1.0,0.0,human_score_ge_1,141,13
+o1-preview,equal_task_weight,source_success_contingent,0.8824679868507628,0.11753201314923722,human_score_ge_1,141,13
+o1-preview,equal_task_weight,perfect_outcome_information,0.8710719865408048,0.12892801345919525,human_score_ge_1,141,13
+o1-preview,equal_task_weight,deploy_all_then_fallback,0.9950646318218366,0.004935368178163424,human_score_ge_1,141,13
+o1-preview,equal_task_weight,human_benchmark_only,1.0000737481914808,-7.374819148076028e-05,human_score_ge_1,141,13
+o1-preview,equal_task_weight,repeated_task_plugin,0.9199145221401362,0.08008547785986375,human_score_ge_1,141,13
+o1-preview,equal_task_weight,repeated_task_lcb90,0.931608196080488,0.06839180391951205,human_score_ge_1,141,13

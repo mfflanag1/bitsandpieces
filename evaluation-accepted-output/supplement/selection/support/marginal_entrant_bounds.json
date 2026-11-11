@@ -1,0 +1,10 @@
+{
+  "before_wage": 1.86658875908844,
+  "after_wage": 20.375453832123792,
+  "before_adoption": 0.22,
+  "after_adoption": 0.394,
+  "before_selected_success": 0.9340909090909092,
+  "after_selected_success": 0.8197969543147208,
+  "exact_entrant_success": 0.675287356321839,
+  "all_registered_sensitivity_upper_bounds_below_incumbent_mean": true
+}

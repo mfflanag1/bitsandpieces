@@ -1,0 +1,7 @@
+stage,attempt_rows,unique_tasks,configurations
+Raw release,24008,228,21
+Nonhuman runs,23235,228,20
+Positive generation cost,3062,215,2
+Binary objective score,3062,215,2
+Measured human baseline,2278,155,2
+Exact common task support,2273,154,2

@@ -1,0 +1,22 @@
+{
+  "status": "IID_PARALLELISM_TESTED; CAUSAL_ETA_NOT_IDENTIFIED; MACRO_CONTRACTION_REQUIRES_TRANSPORT",
+  "frozen_primary_source": "data/phase2_sources/metr_eval_analysis_public/reports/time-horizon-1-1/data/raw/runs.jsonl",
+  "raw_sha256": "609f904f4b6ae32129388da89d036e00bac511ad94223d2be1e58fc2b45b55cd",
+  "seed": 20260825,
+  "cluster_bootstraps": 2000,
+  "released_rows": 24008,
+  "ai_rows": 23235,
+  "four_attempt_cells": 4446,
+  "first_attempt_success": 0.6619433198380567,
+  "four_attempt_union": 0.7294197031039136,
+  "four_attempt_iid_union": 0.986939551563499,
+  "all_fail_excess": 0.25751984845958537,
+  "effective_attempts_at_four": 1.2052891768005107,
+  "effective_attempt_ratio": 0.3013222942001277,
+  "mean_pairwise_failure_correlation": 0.8218529382859449,
+  "order_test_p": 0.7417229349520192,
+  "beta_binomial_holdout_relative_improvement": 0.5210761803150161,
+  "resource_predictor_promoted": true,
+  "within_cell_assigned_budget_variation": 0,
+  "causal_eta": "NOT_IDENTIFIED"
+}

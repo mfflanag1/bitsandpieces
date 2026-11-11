@@ -1,0 +1,21 @@
+alias,price_model,input_usd_per_m,output_usd_per_m,cache_read_usd_per_m,long_input_usd_per_m,long_output_usd_per_m,source,source_date,role
+GPT-4 0314,gpt-4-32k(-0314),60,120,,,,Wayback 2024-06 capture of openai.com/api/pricing (ARCHIVED_PAGE_EXCERPTS.txt),2024-06,calibration
+o1-preview,o1-preview-2024-09-12,15,60,7.5,,,https://developers.openai.com/api/docs/models/o1-preview.md,accessed 2026-11-11,calibration
+Claude 3 Opus (Inspect),Claude Opus 3,15,75,1.5,,,Wayback 2025-09-16 capture of docs.anthropic.com/en/docs/about-claude/pricing,2025-09-16,priced
+Claude 3.5 Sonnet (Old) (Inspect),Claude Sonnet 3.5,3,15,0.3,,,Wayback 2025-09-16 capture of docs.anthropic.com/en/docs/about-claude/pricing,2025-09-16,priced
+Claude 3.5 Sonnet (New) (Inspect),Claude Sonnet 3.5,3,15,0.3,,,Wayback 2025-09-16 capture of docs.anthropic.com/en/docs/about-claude/pricing,2025-09-16,priced
+Claude 3.7 Sonnet (Inspect),Claude Sonnet 3.7,3,15,0.3,,,Wayback 2025-09-16 capture of docs.anthropic.com/en/docs/about-claude/pricing,2025-09-16,priced
+Claude 4 Opus (Inspect),Claude Opus 4,15,75,1.5,,,Wayback 2025-09-16 capture of docs.anthropic.com/en/docs/about-claude/pricing,2025-09-16,priced
+Claude 4.1 Opus (Inspect),Claude Opus 4.1,15,75,1.5,,,Wayback 2025-09-16 capture of docs.anthropic.com/en/docs/about-claude/pricing,2025-09-16,priced
+Claude Opus 4.5 (Inspect),Claude Opus 4.5,5,25,0.5,,,https://platform.claude.com/docs/en/about-claude/pricing.md,accessed 2026-11-11,priced
+Claude Opus 4.6 (Inspect),Claude Opus 4.6,5,25,0.5,,,https://platform.claude.com/docs/en/about-claude/pricing.md,accessed 2026-11-11,priced
+GPT-4 1106 (Inspect),gpt-4-1106-preview,10,30,,,,Wayback 2024-06 capture of openai.com/api/pricing (ARCHIVED_PAGE_EXCERPTS.txt),2024-06,priced
+GPT-4 Turbo (Inspect),gpt-4-turbo-2024-04-09,10,30,,,,https://developers.openai.com/api/docs/models/gpt-4-turbo.md; Wayback 2024-06 capture,accessed 2026-11-11,priced
+GPT-4o (Inspect),gpt-4o (alias; 2024-08-06 snapshot at run date),2.5,10,1.25,,,https://developers.openai.com/api/docs/models/gpt-4o.md,accessed 2026-11-11,priced
+GPT-5 (Inspect),gpt-5-2025-08-07,1.25,10,0.125,,,https://developers.openai.com/api/docs/models/gpt-5.md,accessed 2026-11-11,priced
+GPT-5.1-Codex-Max (Inspect),gpt-5.1-codex-max,1.25,10,0.125,,,https://developers.openai.com/api/docs/models/gpt-5.1-codex-max.md,accessed 2026-11-11,priced
+GPT-5.2,gpt-5.2-2025-12-11,1.75,14,0.175,,,https://developers.openai.com/api/docs/models/gpt-5.2.md,accessed 2026-11-11,priced
+GPT-5.3-Codex,gpt-5.3-codex,1.75,14,0.175,,,https://developers.openai.com/api/docs/models/gpt-5.3-codex.md,accessed 2026-11-11,priced
+Gemini 3 Pro,gemini-3-pro-preview,2,12,0.2,4,18,Wayback 2025-11-29 capture of ai.google.dev/gemini-api/docs/pricing,2025-11-29,priced
+o1 (Inspect),o1-2024-12-17,15,60,7.5,,,https://developers.openai.com/api/docs/models/o1.md,accessed 2026-11-11,priced
+o3 (Inspect),o3-2025-04-16,2,8,0.5,,,https://developers.openai.com/api/docs/models/o3.md,accessed 2026-11-11,priced

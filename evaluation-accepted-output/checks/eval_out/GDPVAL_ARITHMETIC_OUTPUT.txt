@@ -1,0 +1,6 @@
+R_C / H_C = 0.2382
+gpt-4o   M_C=$0.070  (M_C+R_C)/H_C=0.2384  try-1x plug-in 0.898 (published 0.90)  try-n-x plug-in 0.524 (published 0.53)  within 0.01
+o4-mini  M_C=$0.285  (M_C+R_C)/H_C=0.2390  try-1x plug-in 1.055 (published 1.06)  try-n-x plug-in 1.217 (published 1.22)  within 0.01
+o3       M_C=$0.752  (M_C+R_C)/H_C=0.2403  try-1x plug-in 1.126 (published 1.13)  try-n-x plug-in 1.465 (published 1.47)  within 0.01
+gpt-5    M_C=$0.762  (M_C+R_C)/H_C=0.2403  try-1x plug-in 1.176 (published 1.18)  try-n-x plug-in 1.623 (published 1.63)  within 0.01
+ALL ROWS WITHIN 0.01 OF THE PUBLISHED RATIOS (largest gap: gpt-5 try-n-x, 1.623 vs 1.63)

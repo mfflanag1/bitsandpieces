@@ -1,0 +1,34 @@
+input v1.1 sha256 609f904f4b6ae32129388da89d036e00bac511ad94223d2be1e58fc2b45b55cd
+input v1.0 sha256 f489d11728909937dad99ba1ed2d7c40efe12a766891e67dbc7c2486a3311236
+numpy 2.2.6 pandas 2.3.3
+IDENTICAL BYTES  phase2_retry_curve_v1_1.csv
+IDENTICAL BYTES  phase2_retry_curve_v1_0.csv
+IDENTICAL BYTES  phase2_order_test_v1_1.csv
+IDENTICAL BYTES  phase2_order_test_v1_0.csv
+IDENTICAL BYTES  phase2_failure_dependence_v1_1.csv
+IDENTICAL BYTES  phase2_failure_dependence_v1_0.csv
+IDENTICAL BYTES  phase2_dependence_tests.csv
+IDENTICAL BYTES  phase2_exchangeable_union_bounds.csv
+IDENTICAL BYTES  phase2_beta_binomial_holdout.csv
+IDENTICAL BYTES  phase2_pseudo_group_control.csv
+IDENTICAL BYTES  phase2_within_cell_resource_slope.csv
+V1_1: cells with more than one distinct time_limit = 0
+V1_0: cells with more than one distinct time_limit = 0
+overlap of four-attempt panels: run IDs 528, task IDs 155, task families 43
+four-attempt panel v1.1: runs 17784, cost not null 1.0000, cost > 0 0.0951, cost == 0 0.9049
+aliases in panel: 20; aliases with any positive recorded cost: 2
+cells whose four runs all have positive recorded cost: 423 of 4446
+summary four_attempt_cells: rerun 4446 saved 4446 MATCH
+summary first_attempt_success: rerun 0.6619433198380567 saved 0.6619433198380567 MATCH
+summary four_attempt_union: rerun 0.7294197031039136 saved 0.7294197031039136 MATCH
+summary four_attempt_iid_union: rerun 0.986939551563499 saved 0.986939551563499 MATCH
+summary all_fail_excess: rerun 0.25751984845958537 saved 0.25751984845958537 MATCH
+summary effective_attempts_at_four: rerun 1.2052891768005107 saved 1.2052891768005107 MATCH
+summary effective_attempt_ratio: rerun 0.3013222942001277 saved 0.3013222942001277 MATCH
+summary mean_pairwise_failure_correlation: rerun 0.8218529382859449 saved 0.8218529382859449 MATCH
+summary order_test_p: rerun 0.7417229349520192 saved 0.7417229349520192 MATCH
+summary beta_binomial_holdout_relative_improvement: rerun 0.5210761803150161 saved 0.5210761803150161 MATCH
+
+real 2.66
+user 2.24
+sys 0.18

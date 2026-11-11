@@ -1,0 +1,41 @@
+{
+  "input_sha256": "609f904f4b6ae32129388da89d036e00bac511ad94223d2be1e58fc2b45b55cd",
+  "repeated_task_plugin": {
+    "0.00": {
+      "GPT-4 0314": {
+        "saving_share": 0.004415699079542312,
+        "saving_boot_low": -0.003572809763261464,
+        "saving_boot_high": 0.015069974735726688
+      },
+      "o1-preview": {
+        "saving_share": 0.07106373935084898,
+        "saving_boot_low": 0.03477701830124058,
+        "saving_boot_high": 0.13319888218979126
+      }
+    },
+    "0.20": {
+      "GPT-4 0314": {
+        "saving_share": -0.00019427213214395778,
+        "saving_boot_low": -0.007730989124877796,
+        "saving_boot_high": 0.00746249901555418
+      },
+      "o1-preview": {
+        "saving_share": 0.03864693312325096,
+        "saving_boot_low": 0.015043489965700374,
+        "saving_boot_high": 0.07675613200003684
+      }
+    },
+    "0.24": {
+      "GPT-4 0314": {
+        "saving_share": -0.00045895145887420163,
+        "saving_boot_low": -0.007967718647688304,
+        "saving_boot_high": 0.006621643198383653
+      },
+      "o1-preview": {
+        "saving_share": 0.033521361917000836,
+        "saving_boot_low": 0.01151201414944203,
+        "saving_boot_high": 0.0671876958426334
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+== E1. Two aggregations of the attempt-every (try-once) cost on METR
+GDPval review share by cost 86/361 = 0.2382; by time 109/404 = 0.2698
+GPT-4 0314: tasks=155 mean p=0.5742 human-cost-weighted p=0.0340 sum c/sum H=0.1145
+   v=0.00: per-task ratio 1.0805 (human/agent 0.926x) | plug-in at means 0.5403 (human/agent 1.851x)
+   v=0.24: per-task ratio 1.3205 (human/agent 0.757x) | plug-in at means 0.7803 (human/agent 1.282x)
+   v=0.27: per-task ratio 1.3505 (human/agent 0.740x) | plug-in at means 0.8103 (human/agent 1.234x)
+o1-preview: tasks=154 mean p=0.7348 human-cost-weighted p=0.1253 sum c/sum H=0.1143
+   v=0.00: per-task ratio 0.9890 (human/agent 1.011x) | plug-in at means 0.3795 (human/agent 2.635x)
+   v=0.24: per-task ratio 1.2290 (human/agent 0.814x) | plug-in at means 0.6195 (human/agent 1.614x)
+   v=0.27: per-task ratio 1.2590 (human/agent 0.794x) | plug-in at means 0.6495 (human/agent 1.540x)
+
+== Concentration on long tasks (human time from human_cost / $143.61 per hour)
+GPT-4 0314: share of sum H from tasks >= 1 h: 0.8686 (25 of 155 tasks); >= 4 h: 0.7260 (13 tasks)
+      <1 min: n= 67 shareH=0.0010 mean p=0.985 source_succe=0.088 deploy_all_t=0.088 repeated_tas=0.088 perfect_outc=0.087
+    1-15 min: n= 37 shareH=0.0318 mean p=0.494 source_succe=0.814 deploy_all_t=1.617 repeated_tas=0.954 perfect_outc=0.602
+   15-60 min: n= 26 shareH=0.0986 mean p=0.182 source_succe=0.889 deploy_all_t=1.188 repeated_tas=0.979 perfect_outc=0.855
+       1-4 h: n= 12 shareH=0.1426 mean p=0.000 source_succe=1.000 deploy_all_t=1.138 repeated_tas=1.000 perfect_outc=1.000
+       >=4 h: n= 13 shareH=0.7260 mean p=0.000 source_succe=1.000 deploy_all_t=1.032 repeated_tas=1.000 perfect_outc=1.000
+     <1 h: n=130 ratios source_succe=0.8647 deploy_all_t=1.2833 repeated_tas=0.9664 perfect_outc=0.7876 | contribution to total saving (share of total H): source_succe=+0.0178 deploy_all_t=-0.0372 repeated_tas=+0.0044 perfect_outc=+0.0279
+    >=1 h: n=25 ratios source_succe=1.0000 deploy_all_t=1.0498 repeated_tas=1.0000 perfect_outc=1.0000 | contribution to total saving (share of total H): source_succe=+0.0000 deploy_all_t=-0.0432 repeated_tas=-0.0000 perfect_outc=-0.0000
+o1-preview: share of sum H from tasks >= 1 h: 0.8695 (25 of 154 tasks); >= 4 h: 0.7267 (13 tasks)
+      <1 min: n= 67 shareH=0.0010 mean p=1.000 source_succe=0.181 deploy_all_t=0.181 repeated_tas=0.112 perfect_outc=0.112
+    1-15 min: n= 36 shareH=0.0309 mean p=0.781 source_succe=0.596 deploy_all_t=0.788 repeated_tas=0.617 perfect_outc=0.493
+   15-60 min: n= 26 shareH=0.0987 mean p=0.588 source_succe=0.552 deploy_all_t=0.730 repeated_tas=0.614 perfect_outc=0.529
+       1-4 h: n= 12 shareH=0.1428 mean p=0.177 source_succe=0.893 deploy_all_t=1.067 repeated_tas=0.968 perfect_outc=0.880
+       >=4 h: n= 13 shareH=0.7267 mean p=0.048 source_succe=0.968 deploy_all_t=1.019 repeated_tas=0.978 perfect_outc=0.967
+     <1 h: n=129 ratios source_succe=0.5596 deploy_all_t=0.7395 repeated_tas=0.6108 perfect_outc=0.5173 | contribution to total saving (share of total H): source_succe=+0.0575 deploy_all_t=+0.0340 repeated_tas=+0.0508 perfect_outc=+0.0630
+    >=1 h: n=25 ratios source_succe=0.9557 deploy_all_t=1.0265 repeated_tas=0.9767 perfect_outc=0.9530 | contribution to total saving (share of total H): source_succe=+0.0386 deploy_all_t=-0.0231 repeated_tas=+0.0203 perfect_outc=+0.0408
+
+== E2. Break-even against the best policy with no task-level information
+GPT-4 0314: attempt-every saving -0.0805; V(I_0) used = 0.0000
+   k=1: cost ratio 1.0005 gross saving -0.0005 increment over V(I_0) -0.0005; break-even vs human-only inf, vs V(I_0) inf
+   k=2: cost ratio 0.9984 gross saving 0.0016 increment over V(I_0) 0.0016; break-even vs human-only 143.50, vs V(I_0) 143.50
+   k=3: cost ratio 0.9980 gross saving 0.0020 increment over V(I_0) 0.0020; break-even vs human-only 168.89, vs V(I_0) 168.89
+   k=4: cost ratio 0.9959 gross saving 0.0041 increment over V(I_0) 0.0041; break-even vs human-only 110.52, vs V(I_0) 110.52
+o1-preview: attempt-every saving +0.0110; V(I_0) used = 0.0110
+   k=1: cost ratio 0.9499 gross saving 0.0501 increment over V(I_0) 0.0391; break-even vs human-only 2.28, vs V(I_0) 2.92
+   k=2: cost ratio 0.9412 gross saving 0.0588 increment over V(I_0) 0.0478; break-even vs human-only 3.89, vs V(I_0) 4.78
+   k=3: cost ratio 0.9332 gross saving 0.0668 increment over V(I_0) 0.0558; break-even vs human-only 5.14, vs V(I_0) 6.14
+   k=4: cost ratio 0.9297 gross saving 0.0703 increment over V(I_0) 0.0594; break-even vs human-only 6.50, vs V(I_0) 7.70
+GPT-4 0314 optimal k by N (k=0 is the better constant policy), N=1..256: k=0: N=1-110; k=4: N=111-256
+o1-preview optimal k by N (k=0 is the better constant policy), N=1..256: k=0: N=1-2; k=1: N=3-13; k=2: N=14-14; k=3: N=15-32; k=4: N=33-256
+
+== Table 3 entries (routed saving, %) and the end of the Figure 1 grid
+v=0.0: GPT-4 0314=0.44 o1-preview=7.11
+v=0.2: GPT-4 0314=-0.02 o1-preview=3.86
+v=0.24: GPT-4 0314=-0.05 o1-preview=3.35
+v=0.25: GPT-4 0314=-0.04 o1-preview=3.27
+grid max v = 0.25

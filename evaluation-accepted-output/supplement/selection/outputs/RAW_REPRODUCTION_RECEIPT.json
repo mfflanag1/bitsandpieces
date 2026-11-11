@@ -1,0 +1,124 @@
+{
+  "status": "PASS",
+  "date": "2026-10-21",
+  "runtime_seconds": 6.6113263750012266,
+  "project_path": "reference_outputs",
+  "input": {
+    "path": "runs.jsonl",
+    "sha256": "609f904f4b6ae32129388da89d036e00bac511ad94223d2be1e58fc2b45b55cd",
+    "bytes": 15008064,
+    "rows": 24008
+  },
+  "runtime": {
+    "executable": "python",
+    "python": "3.13.5",
+    "numpy": "2.5.2",
+    "dependencies": [
+      "Python standard library",
+      "numpy"
+    ]
+  },
+  "script_sha256": "746b4e630a9b2034c5b616a202b51df2edf02d6d5bacb86ff458114463bdc52a",
+  "independence": "Direct JSONL parsing and own array implementation; no original analysis code imported or executed. Same pinned sample, seed, sorted-cell/input-row ordering and split design deliberately retained.",
+  "sample_flow": [
+    {
+      "stage": "Raw release",
+      "attempt_rows": 24008,
+      "unique_tasks": 228,
+      "configurations": 21
+    },
+    {
+      "stage": "Nonhuman runs",
+      "attempt_rows": 23235,
+      "unique_tasks": 228,
+      "configurations": 20
+    },
+    {
+      "stage": "Positive generation cost",
+      "attempt_rows": 3062,
+      "unique_tasks": 215,
+      "configurations": 2
+    },
+    {
+      "stage": "Binary objective score",
+      "attempt_rows": 3062,
+      "unique_tasks": 215,
+      "configurations": 2
+    },
+    {
+      "stage": "Measured human baseline",
+      "attempt_rows": 2278,
+      "unique_tasks": 155,
+      "configurations": 2
+    },
+    {
+      "stage": "Exact common task support",
+      "attempt_rows": 2273,
+      "unique_tasks": 154,
+      "configurations": 2
+    }
+  ],
+  "common_tasks": 154,
+  "common_attempts": 2273,
+  "cell_attempt_range": [
+    5,
+    8
+  ],
+  "wage_200_point": {
+    "eligibility_share_change": 0.18181818181818182,
+    "within_old_basket": 0.07563405797101463,
+    "composition": -0.07886904761904767,
+    "selected_success_change": -0.0032349896480330376,
+    "successful_coverage_change": 0.1598639455782313,
+    "common_support_success_change": 0.15688775510204078,
+    "old_deployed_tasks": 92,
+    "new_deployed_tasks": 120,
+    "entrant_tasks": 31,
+    "exit_tasks": 3
+  },
+  "point_max_abs_error_vs_saved": 1.3877787807814457e-16,
+  "all_common_cell_max_abs_error_vs_saved": 1.4210854715202004e-14,
+  "crossfit": {
+    "repetitions": 2000,
+    "seed": 20260729,
+    "wage": 200.0,
+    "split_design": "Complementary halves inside every task/configuration; reverse halves; average both folds; same stream for raw/Laplace",
+    "means": {
+      "raw": {
+        "eligibility_share_change": 0.17481006493506493,
+        "within_old_basket": 0.08165859713742193,
+        "composition": -0.06865665270169652,
+        "selected_success_change": 0.013001944435725431,
+        "successful_coverage_change": 0.1641992694805195
+      },
+      "laplace": {
+        "eligibility_share_change": 0.09291558441558442,
+        "within_old_basket": 0.1092104585404889,
+        "composition": 0.007223280339906511,
+        "selected_success_change": 0.11643373888039542,
+        "successful_coverage_change": 0.16355208333333338
+      }
+    },
+    "matched_saved_draw_rows": 4000,
+    "matched_draw_fields": 20000,
+    "max_abs_draw_error": 3.885780586188048e-16,
+    "max_abs_mean_error": 6.418476861114186e-17,
+    "raw_composition_negative_laplace_composition_positive": true
+  },
+  "comparison_file_hashes": {
+    "common_task_cells.csv": "fbb47622f95ca2979fdefa87e53aff091ba23826656b9bf89a2674937d0c00a3",
+    "decomposition.csv": "91284a214a0f29659d02dc1f3be6aa2a4f268a2a89e32deb722e3c55b92a85b6",
+    "crossfit_attempt_splits.csv": "7560650ff9f49d63a8b6fcb72181fa107e140db8a41edc193b46f2be7bc0afd4",
+    "crossfit_attempt_splits_summary.csv": "0143f805a5fed9438a99f2323db834f9c661bf7f5e12a813f3bca7e18c3ca569",
+    "table_sample_flow.csv": "65fe72d53a22984ca324af4d86129aecd95f39e48bab7c52b19113d3a0353d97"
+  },
+  "source_and_original_outputs_unchanged": true,
+  "network_used": false,
+  "limits": [
+    "Focal METR point decomposition and wage200 half-split audit only.",
+    "No new confidence intervals, specifications, data collection or cost reconstruction.",
+    "Task/attempt bootstrap intervals, other wages, BRIDGE and GPT-5 not independently reproduced in this check.",
+    "Partition percentiles are not sampling confidence intervals; eligibility is stipulated, not observed adoption.",
+    "Raw reproduction does not establish novelty, causal effects or journal readiness."
+  ]
+}

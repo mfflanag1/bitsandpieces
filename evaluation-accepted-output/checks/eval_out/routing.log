@@ -1,0 +1,119 @@
+{
+  "source_url": "https://raw.githubusercontent.com/METR/eval-analysis-public/52cb829c7a2efb2d659285c4b1768d191d97f8d2/reports/time-horizon-1-1/data/raw/runs.jsonl",
+  "source_commit": "52cb829c7a2efb2d659285c4b1768d191d97f8d2",
+  "source_sha256": "609f904f4b6ae32129388da89d036e00bac511ad94223d2be1e58fc2b45b55cd",
+  "source_bytes": 15008064,
+  "source_rows": 24008,
+  "analysis_rows": 2278,
+  "analysis_tasks": {
+    "GPT-4 0314": 155,
+    "o1-preview": 154
+  },
+  "cost_ratios": {
+    "GPT-4 0314": {
+      "deploy_all_then_fallback": 1.0804529141556716,
+      "human_benchmark_only": 1.0660076592439238,
+      "human_only": 1.0,
+      "perfect_outcome_information": 0.9721025791850428,
+      "repeated_task_lcb90": 0.993626372716833,
+      "repeated_task_plugin": 0.9955843009204577,
+      "source_success_contingent": 0.9822204331315227
+    },
+    "o1-preview": {
+      "deploy_all_then_fallback": 0.9890481189374468,
+      "human_benchmark_only": 0.9935148208105723,
+      "human_only": 1.0,
+      "perfect_outcome_information": 0.8961546546632505,
+      "repeated_task_lcb90": 0.9364220879660188,
+      "repeated_task_plugin": 0.928936260649151,
+      "source_success_contingent": 0.9039621100734878
+    }
+  },
+  "oracle_saving_realization": {
+    "GPT-4 0314": {
+      "human_benchmark_only": -2.366084652834068,
+      "repeated_task_plugin": 0.1582834165506383
+    },
+    "o1-preview": {
+      "human_benchmark_only": 0.062450359892372416,
+      "repeated_task_plugin": 0.684322817940502
+    }
+  },
+  "validation_depths": [
+    {
+      "alias": "GPT-4 0314",
+      "validation_attempts_per_task": 1,
+      "cost_ratio": 1.0004754316729838,
+      "gross_saving_share": -0.00047543167298389236,
+      "route_share": 0.5621505376344086,
+      "validation_cost": 2420.76204,
+      "break_even_future_cycles": null
+    },
+    {
+      "alias": "GPT-4 0314",
+      "validation_attempts_per_task": 2,
+      "cost_ratio": 0.9984049017979465,
+      "gross_saving_share": 0.001595098202053507,
+      "route_share": 0.5591397849462366,
+      "validation_cost": 4841.52408,
+      "break_even_future_cycles": 143.50443911304288
+    },
+    {
+      "alias": "GPT-4 0314",
+      "validation_attempts_per_task": 3,
+      "cost_ratio": 0.9979670098558203,
+      "gross_saving_share": 0.002032990144179729,
+      "route_share": 0.5603225806451614,
+      "validation_cost": 7262.286120000001,
+      "break_even_future_cycles": 168.89187102400072
+    },
+    {
+      "alias": "GPT-4 0314",
+      "validation_attempts_per_task": 4,
+      "cost_ratio": 0.9958578052905066,
+      "gross_saving_share": 0.004142194709493375,
+      "route_share": 0.5531182795698926,
+      "validation_cost": 9683.04816,
+      "break_even_future_cycles": 110.52289371684726
+    },
+    {
+      "alias": "o1-preview",
+      "validation_attempts_per_task": 1,
+      "cost_ratio": 0.9499112632846756,
+      "gross_saving_share": 0.05008873671532442,
+      "route_share": 0.7014146567717996,
+      "validation_cost": 2415.873735178571,
+      "break_even_future_cycles": 2.2825714678978333
+    },
+    {
+      "alias": "o1-preview",
+      "validation_attempts_per_task": 2,
+      "cost_ratio": 0.9412185108203416,
+      "gross_saving_share": 0.058781489179658385,
+      "route_share": 0.7192331478045764,
+      "validation_cost": 4831.747470357142,
+      "break_even_future_cycles": 3.89003827174256
+    },
+    {
+      "alias": "o1-preview",
+      "validation_attempts_per_task": 3,
+      "cost_ratio": 0.9332089956678542,
+      "gross_saving_share": 0.06679100433214574,
+      "route_share": 0.7216836734693877,
+      "validation_cost": 7247.6212055357155,
+      "break_even_future_cycles": 5.135322747396684
+    },
+    {
+      "alias": "o1-preview",
+      "validation_attempts_per_task": 4,
+      "cost_ratio": 0.9296663859002324,
+      "gross_saving_share": 0.07033361409976756,
+      "route_share": 0.7273654916512059,
+      "validation_cost": 9663.494940714285,
+      "break_even_future_cycles": 6.502217908340017
+    }
+  ]
+}
+real 17.40
+user 16.77
+sys 0.31

@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "runtime_seconds": 7.542333874851465,
+  "common_tasks": 154,
+  "common_attempts": 2273,
+  "wage_200_point": {
+    "eligibility_share_change": 0.18181818181818182,
+    "within_old_basket": 0.07563405797101463,
+    "composition": -0.07886904761904767,
+    "selected_success_change": -0.0032349896480330376,
+    "successful_coverage_change": 0.1598639455782313,
+    "common_support_success_change": 0.15688775510204078,
+    "old_deployed_tasks": 92,
+    "new_deployed_tasks": 120,
+    "entrant_tasks": 31,
+    "exit_tasks": 3
+  },
+  "crossfit": {
+    "repetitions": 2000,
+    "seed": 20260729,
+    "wage": 200.0,
+    "split_design": "Complementary halves inside every task/configuration; reverse halves; average both folds; same stream for raw/Laplace",
+    "means": {
+      "raw": {
+        "eligibility_share_change": 0.17481006493506493,
+        "within_old_basket": 0.08165859713742193,
+        "composition": -0.06865665270169652,
+        "selected_success_change": 0.013001944435725431,
+        "successful_coverage_change": 0.1641992694805195
+      },
+      "laplace": {
+        "eligibility_share_change": 0.09291558441558442,
+        "within_old_basket": 0.1092104585404889,
+        "composition": 0.007223280339906511,
+        "selected_success_change": 0.11643373888039542,
+        "successful_coverage_change": 0.16355208333333338
+      }
+    },
+    "matched_saved_draw_rows": 4000,
+    "matched_draw_fields": 20000,
+    "max_abs_draw_error": 3.885780586188048e-16,
+    "max_abs_mean_error": 6.418476861114186e-17,
+    "raw_composition_negative_laplace_composition_positive": true
+  }
+}
+real 7.62
+user 7.55
+sys 0.05

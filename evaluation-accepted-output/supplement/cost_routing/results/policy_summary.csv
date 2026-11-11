@@ -1,0 +1,29 @@
+alias,weighting,policy,cost_ratio,saving_share
+GPT-4 0314,equal_task_weight,human_only,1.0,0.0
+GPT-4 0314,equal_task_weight,source_success_contingent,0.9822204331315227,0.01777956686847726
+GPT-4 0314,equal_task_weight,perfect_outcome_information,0.9721025791850428,0.027897420814957163
+GPT-4 0314,equal_task_weight,deploy_all_then_fallback,1.0804529141556716,-0.08045291415567157
+GPT-4 0314,equal_task_weight,human_benchmark_only,1.0660076592439238,-0.06600765924392382
+GPT-4 0314,equal_task_weight,repeated_task_plugin,0.9955843009204577,0.004415699079542312
+GPT-4 0314,equal_task_weight,repeated_task_lcb90,0.993626372716833,0.006373627283167038
+GPT-4 0314,invsqrt_task_weight,human_only,1.0,0.0
+GPT-4 0314,invsqrt_task_weight,source_success_contingent,0.9876604717463905,0.01233952825360951
+GPT-4 0314,invsqrt_task_weight,perfect_outcome_information,0.9791160737151992,0.020883926284800847
+GPT-4 0314,invsqrt_task_weight,deploy_all_then_fallback,1.0789301431560685,-0.0789301431560685
+GPT-4 0314,invsqrt_task_weight,human_benchmark_only,1.0647969845242018,-0.0647969845242018
+GPT-4 0314,invsqrt_task_weight,repeated_task_plugin,1.000623102153965,-0.0006231021539651049
+GPT-4 0314,invsqrt_task_weight,repeated_task_lcb90,0.9969544634009452,0.003045536599054821
+o1-preview,equal_task_weight,human_only,1.0,0.0
+o1-preview,equal_task_weight,source_success_contingent,0.9039621100734878,0.09603788992651219
+o1-preview,equal_task_weight,perfect_outcome_information,0.8961546546632505,0.1038453453367495
+o1-preview,equal_task_weight,deploy_all_then_fallback,0.9890481189374468,0.010951881062553182
+o1-preview,equal_task_weight,human_benchmark_only,0.9935148208105723,0.006485179189427703
+o1-preview,equal_task_weight,repeated_task_plugin,0.928936260649151,0.07106373935084898
+o1-preview,equal_task_weight,repeated_task_lcb90,0.9364220879660188,0.06357791203398122
+o1-preview,invsqrt_task_weight,human_only,1.0,0.0
+o1-preview,invsqrt_task_weight,source_success_contingent,0.9238191359144187,0.07618086408558133
+o1-preview,invsqrt_task_weight,perfect_outcome_information,0.9172669298571681,0.08273307014283193
+o1-preview,invsqrt_task_weight,deploy_all_then_fallback,1.0109491105679864,-0.01094911056798642
+o1-preview,invsqrt_task_weight,human_benchmark_only,1.0145780840889567,-0.014578084088956667
+o1-preview,invsqrt_task_weight,repeated_task_plugin,0.9457888211640105,0.05421117883598947
+o1-preview,invsqrt_task_weight,repeated_task_lcb90,0.948413253835021,0.05158674616497905
