@@ -1,0 +1,170 @@
+\section{Pair loads and variance}\label{sec:variance}
+
+The gradient of each optimal value records the loads it assigns to the underlying
+pairs. We use this identity to bound the fluctuations of both the fractional cost
+and the gap. Appendix~\ref{sec:variance-localization} obtains smaller absolute
+fluctuations by showing that the pairs in use have small deficits.
+
+\subsection{Expected assignment cost}\label{sec:variance-statement}
+
+We use the following bound for a complete assignment with independent uniform pair costs.
+
+\begin{proposition}[Frieze, Pegden and Tkocz {\cite[Theorem~2(b)]{FPT20}}]\label{prop:variance-fpt}
+There is a finite constant $C_0$ such that the minimum integer deficit in a market with
+$n$ agents per sector satisfies
+\begin{equation}\label{eq:variance-C0}
+C_0:=\sup_{n\ge1}\frac{\E\Phi_n}{n^{1/3}}<\infty .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In the authors' version of \cite{FPT20}, Theorem~2(b) bounds the expected cost of their
+greedy procedure with $n-n^{1/4}$ greedy steps by $c_2 n^{1/3}$ and permits arbitrary
+completion. Even if charged separately, the last $\lceil n^{1/4}\rceil$ teams add at
+most $3\lceil n^{1/4}\rceil$. The optimum is bounded above by this completed assignment.
+\end{proof}
+
+\begin{remark}\label{rem:variance-fpt}
+The uniform bound on $\E\Phi_n/n^{1/3}$ also controls the expected cost of patching a
+partial assignment on a random residual set in Section~\ref{sec:lp}.
+\end{remark}
+
+\subsection{Pair loads}
+Let $\mathcal P$ be the polytope of fractional assignments: the vectors $x\ge0$ indexed by
+the $q^3$ teams with $\sum_{e\ni i}x_e=1$ for each agent $i$. Thus
+$\LPq=\max_{x\in\mathcal P}\sum_ev(e)x_e$, and the \emph{support} of $x$ is
+$\{e:x_e>0\}$. The \emph{load} of a pair $p$ under $x$ is
+\[
+\ell_p(x):=\sum_{e\supset p}x_e ,
+\]
+the sum over the teams containing both agents of $p$. Since every team contains three
+pairs and $\sum_ex_e=q$,
+\begin{equation}\label{eq:variance-loads}
+\begin{gathered}
+0\le\ell_p(x)\le1,\qquad \sum_p\ell_p(x)=3q,\\
+\sum_ev(e)x_e=\sum_p\ell_p(x)\bigl(1-\defi(p)\bigr),\qquad
+\sum_p\ell_p(x)\,\defi(p)=3q-\sum_ev(e)x_e .
+\end{gathered}
+\end{equation}
+
+\subsection{A Poincar\'e inequality for the exponential measure}\label{sec:variance-poincare}
+
+The inequality of the next lemma, with the constant $4$, is classical
+\cite{BobkovLedoux97}. The short proof is included to keep the section self-contained and
+to make the regularity hypotheses explicit.
+
+\begin{lemma}[Poincar\'e inequality]\label{lem:variance-poincare}
+Let $\mu$ be the law of $m$ independent exponential variables of rate $1$ on
+$[0,\infty)^m$. Let $f\colon[0,\infty)^m\to\R$ be continuous, bounded, and Lipschitz in each
+coordinate separately. Then each partial derivative $\partial_if$ exists $\mu$-almost
+everywhere, and
+\[
+\Var_\mu(f)\le4\,\E_\mu\Bigl[\sum_{i=1}^m(\partial_if)^2\Bigr].
+\]
+\end{lemma}
+
+\begin{proof}
+Consider one dimension first. Let $g\colon[0,\infty)\to\R$ be bounded and Lipschitz. It is
+absolutely continuous, and $g'$ exists almost everywhere and is bounded. Put $h:=g-g(0)$.
+Since $h^2$ is absolutely continuous and $h(0)=0$, integration by parts on $[0,R]$ gives
+\[
+\int_0^Rh(x)^2e^{-x}\dd x=-h(R)^2e^{-R}+2\int_0^Rh(x)h'(x)e^{-x}\dd x .
+\]
+Let $R\to\infty$. Since $h$ is bounded the boundary term vanishes, and the Cauchy--Schwarz
+inequality gives
+\[
+\E h^2=2\,\E[hh']\le2\,(\E h^2)^{1/2}(\E h'^2)^{1/2},
+\]
+that is, $\E h^2\le4\,\E h'^2$, expectations being with respect to the exponential law of
+rate $1$. Hence
+\[
+\Var g\le\E\bigl(g-g(0)\bigr)^2\le4\,\E g'^2 .
+\]
+
+Now let $f$ be as in the statement. For every value of the other coordinates, the function
+$t\mapsto f(\dots,t,\dots)$ of the $i$-th coordinate is bounded and Lipschitz, so by the
+one-dimensional case $\Var_if\le4\,\E_i(\partial_if)^2$, where $\E_i$ is the expectation
+in the $i$-th coordinate alone and the derivative exists for almost every $t$. The set
+where $\partial_if$ fails to exist is measurable and meets every line parallel to the
+$i$-th axis in a null set, so it is $\mu$-null by Fubini's theorem. Taking expectations,
+summing over $i$ and using the Efron--Stein inequality $\Var f\le\sum_i\E[\Var_i f]$ gives the claim.
+\end{proof}
+
+\subsection{Gradients}\label{sec:variance-gradient}
+
+Write each pair deficit as
+\[
+\defi(p)=e^{-E_p},
+\]
+with $(E_p)$ independent exponential variables of rate $1$ indexed by the $m:=3q^2$ pairs.
+Then the deficits are independent and uniform on $[0,1]$, as required, and the value of the
+pair $p$ is $1-e^{-E_p}$. Regard $\Tq$, $\LPq$ and $\Dq$ as functions of
+$E=(E_p)\in[0,\infty)^m$, and write $\nabla$ for the gradient in these coordinates. For a
+perfect assignment $\mathcal M$ we write $p\in\mathcal M$ when $\mathcal M$ uses the pair
+$p$.
+
+\begin{lemma}[Gradients and uniqueness of the loads]\label{lem:variance-gradient}
+\begin{enumerate}
+\item[\textup{(1)}] The functions $\Tq$, $\LPq$ and $\Dq$ are continuous and bounded by
+$3q$. Each is Lipschitz in each coordinate, with constant $1$ for $\Tq$ and $\LPq$ and
+constant $2$ for $\Dq$.
+\item[\textup{(2)}] Almost surely the optimal assignment $\Mopt$ is unique, and for every
+pair $p$,
+\[
+\partial\Tq/\partial E_p=\ind\{p\in\Mopt\}\,\defi(p).
+\]
+\item[\textup{(3)}] Optimal solutions $x$ of the fractional relaxation need not be unique,
+but almost surely all of them have the same load vector $\ell^*=(\ell^*_p)$, and for every
+pair $p$,
+\[
+\partial\LPq/\partial E_p=\ell^*_p\,\defi(p).
+\]
+\item[\textup{(4)}] Consequently, almost surely,
+\begin{align*}
+|\nabla\Tq|^2&=\sum_{p\in\Mopt}\defi(p)^2\le3q,\\
+|\nabla\LPq|^2&=\sum_p(\ell^*_p)^2\,\defi(p)^2\le\sum_p\ell^*_p=3q,\\
+|\nabla\Dq|^2&\le2\,|\nabla\Tq|^2+2\,|\nabla\LPq|^2 .
+\end{align*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For a point $\ell\in\R^m$ write
+\[
+\varphi_\ell(E):=\sum_p\ell_p\bigl(1-e^{-E_p}\bigr);
+\]
+it is smooth, with $\partial\varphi_\ell/\partial E_p=\ell_pe^{-E_p}=\ell_p\,\defi(p)$. The
+function $\Tq$ is the maximum of $\varphi_\ell$ over the finitely many indicator vectors
+$\ell$ of the sets of pairs used by perfect assignments. By \eqref{eq:variance-loads},
+$\LPq$ is the maximum of $\sum_ev(e)x_e=\varphi_{\ell(x)}(E)$ over $x\in\mathcal P$, that
+is, the maximum of $\varphi_\ell$ over the \emph{load polytope}
+$\mathcal L:=\{\ell(x):x\in\mathcal P\}$, a polytope in $[0,1]^m$ (the linear image of
+$\mathcal P$). Since $\ell\mapsto\varphi_\ell(E)$ is linear, $\LPq$ is the maximum of
+$\varphi_\ell$ over the finitely many vertices of $\mathcal L$.
+
+(1) If $0\le\ell_p\le1$ for all $p$ and $\sum_p\ell_p=3q$, then $\varphi_\ell$ is
+$1$-Lipschitz in each coordinate and takes values in $[0,3q]$. A maximum of finitely many
+such functions is continuous and has the same two properties; and $\Dq$ is the difference
+of two of them, with $0\le\Dq\le3q$.
+
+(2), (3) Let $V$ be a finite set of points of $\R^m$ (the indicator vectors of the
+assignments, or the vertices of $\mathcal L$). In the coordinates $X_p:=1-\defi(p)$ we
+have $\varphi_\ell=\langle X,\ell\rangle$. If the maximiser of $\varphi_\ell$ over $V$ is
+not unique at $X$, then $\langle X,\ell-\ell'\rangle=0$ for two distinct
+$\ell,\ell'\in V$; such $X$ form a finite union of hyperplanes, which is Lebesgue-null.
+The map $E\mapsto X$ is a diffeomorphism of $(0,\infty)^m$ onto $(0,1)^m$, so the
+exceptional set is null in the coordinates $E$ as well, hence of probability zero. Where
+the maximiser $\ell^*$ over $V$ is unique, it remains the unique maximiser on a
+neighbourhood (finitely many strict inequalities), so the maximum equals
+$\varphi_{\ell^*}$ there, and its partial derivatives are $\ell^*_p\,\defi(p)$. For $\Tq$,
+the vector $\ell^*$ is the indicator of the pairs used by $\Mopt$, and distinct perfect
+assignments use distinct sets of pairs, so $\Mopt$ is unique. For $\LPq$, uniqueness of the
+maximising vertex of $\mathcal L$ means that the set of optimal loads is the single point
+$\ell^*$ (the optimal face of $\mathcal L$ is the convex hull of the optimal vertices),
+that is, every optimal $x$ has $\ell(x)=\ell^*$. Non-uniqueness of $x$ itself is possible,
+because the linear map $x\mapsto\ell(x)$ from $\R^{q^3}$ to $\R^{3q^2}$ is not injective;
+it is harmless, since the objective and the gradient depend on $x$ only through $\ell(x)$.
+
+(4) follows from (2) and (3), from $\defi(p)\le1$, $0\le\ell^*_p\le1$ and
+$\sum_p\ell^*_p=3q$, and from $(u-w)^2\le2u^2+2w^2$.
+\end{proof}

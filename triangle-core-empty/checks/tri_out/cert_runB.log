@@ -1,0 +1,17 @@
+cert.py HEXP=12 h=2^-12 N1=4000 N2=8000 levels [1e-06,32] EPS=1e-09 prec=120
+stage 0: lattice cells 0 (support width <= 0.0000), mesh 11995 points, levels [1.06e-06, 32], sum p_lo = 1.000000000000, sum nu_hi = 1.000000000000, E Q~ upper 0.000000000, E T(Q~) upper 1.622651507, c* upper endpoint (stage 0, nearest 6 decimals) 4.867955   [4s]
+stage 1: lattice cells 23561 (support width <= 5.7522), mesh 12000 points, levels [1e-06, 32], sum p_lo = 1.000000000000, sum nu_hi = 1.000000000000, E Q~ upper -4.142753255, E T(Q~) upper 9.424171782, c* upper endpoint (stage 1, nearest 6 decimals) 3.415996   [15s]
+stage 2: lattice cells 36336 (support width <= 8.8711), mesh 11999 points, levels [1e-06, 32], sum p_lo = 1.000000000000, sum nu_hi = 1.000000000000, E Q~ upper -4.505187498, E T(Q~) upper 9.897628227, c* upper endpoint (stage 2, nearest 6 decimals) 2.661760   [24s]
+stage 3: lattice cells 38287 (support width <= 9.3472), mesh 11998 points, levels [1e-06, 32], sum p_lo = 1.000000000000, sum nu_hi = 1.000000000000, E Q~ upper -4.670960466, E T(Q~) upper 10.141928062, c* upper endpoint (stage 3, nearest 6 decimals) 2.400021   [42s]
+stage 4: lattice cells 39104 (support width <= 9.5467), mesh 12000 points, levels [1e-06, 32], sum p_lo = 1.000000000000, sum nu_hi = 1.000000000000, E Q~ upper -4.728626799, E T(Q~) upper 10.225192017, c* upper endpoint (stage 4, nearest 6 decimals) 2.303815   [43s]
+stage 5: lattice cells 39386 (support width <= 9.6156), mesh 11999 points, levels [1e-06, 32], sum p_lo = 1.000000000000, sum nu_hi = 1.000000000000, E Q~ upper -4.749393425, E T(Q~) upper 10.255471285, c* upper endpoint (stage 5, nearest 6 decimals) 2.270053   [32s]
+stage 6: lattice cells 39486 (support width <= 9.6401), mesh 12000 points, levels [1e-06, 32], sum p_lo = 1.000000000000, sum nu_hi = 1.000000000000, E Q~ upper -4.756671689, E T(Q~) upper 10.266071814, c* upper endpoint (stage 6, nearest 6 decimals) 2.258185   [29s]
+stage 7: lattice cells 39521 (support width <= 9.6486), mesh 11998 points, levels [1e-06, 32], sum p_lo = 1.000000000000, sum nu_hi = 1.000000000000, E Q~ upper -4.759225357, E T(Q~) upper 10.269793808, c* upper endpoint (stage 7, nearest 6 decimals) 2.254029   [35s]
+stage 8: lattice cells 39534 (support width <= 9.6516), mesh 11999 points, levels [1e-06, 32], sum p_lo = 1.000000000000, sum nu_hi = 1.000000000000, E Q~ upper -4.760119148, E T(Q~) upper 10.271096390, c* upper endpoint (stage 8, nearest 6 decimals) 2.252574   [27s]
+stage 9: lattice cells 39538 (support width <= 9.6527), mesh 11998 points, levels [1e-06, 32], sum p_lo = 1.000000000000, sum nu_hi = 1.000000000000, E Q~ upper -4.760431759, E T(Q~) upper 10.271551876, c* upper endpoint (stage 9, nearest 6 decimals) 2.252065   [26s]
+stage 10: lattice cells 39539 (support width <= 9.6530), mesh 11999 points, levels [1e-06, 32], sum p_lo = 1.000000000000, sum nu_hi = 1.000000000000, E Q~ upper -4.760541683, E T(Q~) upper 10.271712326, c* upper endpoint (stage 10, nearest 6 decimals) 2.251887   [19s]
+certified final bound: c* <= 5070798458058397/2251799813685248 <= 22519/10000
+total time 504s
+real 504.06
+user 284.15
+sys 13.66

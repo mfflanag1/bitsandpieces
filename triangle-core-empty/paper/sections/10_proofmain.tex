@@ -1,0 +1,257 @@
+\section{Proof of the main theorem}\label{sec:proofmain}
+
+The separation of the integer and fractional deficits gives both a growing mean gap
+and an upper bound on the probability of a nonempty core. For the latter we apply
+Gaussian concentration to the square root of each optimum. The complementary
+probability bound comes from an event on which a prescribed assignment uniquely
+minimises the fractional cost. We then derive consequences for matchings on
+the limiting tree and for the number of agents who split their weight across teams
+in the finite market.
+
+\subsection{The derivation}\label{sec:proofmain-derivation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{The fractional deficit.} By Theorem~\ref{thm:existence} the map $\RDE$ has a fixed
+point $\mu$, and $9\,\E X\le\alphalp$ for $X\sim\mu$. By Theorem~\ref{thm:process} there is
+an invariant perfect matching $m$ on $\tree$ with cost $c(m)=9\,\E X\le\alphalp$. By
+Theorem~\ref{thm:lp},
+\[
+\E\PhiLP\le(\alphalp+o(1))\,q^{1/3}.
+\]
+
+\emph{The integer deficit.} By Theorem~\ref{thm:integer},
+$\P(\Phiq\ge\betaint q^{1/3})\to1$. Since $\Phiq\ge0$,
+\[
+\E\Phiq\ \ge\ \betaint\,q^{1/3}\,\P\bigl(\Phiq\ge\betaint q^{1/3}\bigr)
+=(\betaint-o(1))\,q^{1/3}.
+\]
+
+\emph{Part \textup{(i)}.} By \eqref{eq:model-gap}, $\Dq=\Phiq-\PhiLP$, so
+\[
+\E\Dq=\E\Phiq-\E\PhiLP\ \ge\ (\betaint-\alphalp-o(1))\,q^{1/3},
+\]
+and $\betaint-\alphalp=2.302-2.2519=0.0501$. In particular $\E\Dq\to\infty$.
+
+\emph{Part \textup{(ii)}.} In the exponential coordinates of
+Lemma~\ref{lem:variance-gradient}, let $I_p$ indicate that pair $p$ occurs in the
+optimal assignment and let $\ell_p$ be its optimal fractional load. Almost surely,
+\[
+\lVert\nabla\Dq\rVert_2^2
+=\sum_p \defi(p)^2(\ell_p-I_p)^2
+\le \sum_p \defi(p)(\ell_p+I_p)=\PhiLP+\Phiq .
+\]
+Here $\defi(p),I_p,\ell_p\in[0,1]$. Lemma~\ref{lem:variance-poincare} and
+Proposition~\ref{prop:variance-fpt} give
+$\Var\Dq\le 4\,\E(\PhiLP+\Phiq)\le 8\,\E\Phiq=O(q^{1/3})$.
+By part~(i), $(\E\Dq)^2$ is bounded below by a positive multiple of $q^{2/3}$ for
+large $q$. Chebyshev's inequality proves $\Dq/\E\Dq\to 1$ in probability.
+Theorem~\ref{thm:variance} gives the stronger conclusion that the \emph{absolute}
+variance tends to zero.
+
+\emph{Part \textup{(iii)}, upper bound.} For each pair $p$, take an independent
+standard Gaussian vector $G_p\in\R^2$ and set
+\[
+r_p=\exp(-\lVert G_p\rVert_2^2/4),\qquad \defi(p)=r_p^2 .
+\]
+The variable $\lVert G_p\rVert_2^2/2$ is exponential of mean one, so the
+$\defi(p)$ are independent and uniform on $[0,1]$. The Euclidean norm of the
+gradient of $g\mapsto\exp(-\lVert g\rVert_2^2/4)$ has supremum
+$1/\sqrt{2\mathrm e}$. Summing the squared Lipschitz inequalities over the
+pairs gives the same Lipschitz constant for the map $G\mapsto r$.
+
+For either optimum $F\in\{\Phiq,\PhiLP\}$, write $\mathcal L_F$ for the set of
+pair-load vectors of its feasible assignments. Then
+\[
+\sqrt F=\inf_{\ell\in\mathcal L_F}
+  \bigl\lVert(\sqrt{\ell_p}\,r_p)_p\bigr\rVert_2 .
+\]
+Each norm on the right is $1$-Lipschitz in $r$ since $0\le\ell_p\le 1$.
+The infimum has the same Lipschitz bound. Thus $\sqrt F$ is
+$1/\sqrt{2\mathrm e}$-Lipschitz in $G$, and Gaussian concentration
+\cite[\S5.4]{BLM13} gives, for $t>0$,
+\begin{equation}\label{eq:proofmain-gaussian}
+\max\left\{\P\bigl(\sqrt F-\E\sqrt F\ge t\bigr),
+            \P\bigl(\E\sqrt F-\sqrt F\ge t\bigr)\right\}
+\le \exp(-\mathrm e\,t^2).
+\end{equation}
+Theorem~\ref{thm:integer} gives
+$\E\sqrt{\Phiq}\ge\sqrt{\betaint}\,q^{1/6}\P(\Phiq\ge\betaint q^{1/3})$.
+Jensen's inequality and the fractional bound give
+$\E\sqrt{\PhiLP}\le\sqrt{\E\PhiLP}\le(\sqrt{\alphalp}+o(1))q^{1/6}$.
+Consequently the difference $b_q:=\E\sqrt{\Phiq}-\E\sqrt{\PhiLP}$ satisfies
+\[
+b_q\ge (\sqrt{\betaint}-\sqrt{\alphalp}-o(1))q^{1/6}.
+\]
+On $\{\Dq=0\}$ the two square roots coincide. Their common value is
+at most the midpoint of their means or at least that midpoint. By
+\eqref{eq:proofmain-gaussian}, for all large $q$,
+$\P(\Dq=0)\le 2\exp(-\mathrm e\,b_q^2/4)$.
+In particular $\P(\Dq=0)\le \exp(-c q^{1/3})$ eventually for every
+$0<c<\tfrac{\mathrm e}{4}(\sqrt{\betaint}-\sqrt{\alphalp})^2$.
+
+\emph{Part \textup{(iii)}, lower bound.} Fix a perfect assignment $M$ and put
+$s=q^{-2/3}$. Let $A_M$ be the event that all $3q$ pairs of $M$ have deficit
+at most $s/3$ and every team outside $M$ has deficit greater than $s$.
+The pair restrictions alone have probability $(s/3)^{3q}$. Conditional on
+the values of those pairs, the remaining pair deficits are independent uniforms.
+An outside team can use at most one pair of $M$, since two such pairs would share
+an agent and hence belong to that agent's unique team in $M$. The $3q(q-1)$ outside
+teams using one such pair each have conditional probability at most $s^2/2$ of
+costing at most $s$. For a team using none this probability is $s^3/6$.
+These are the simplex volumes for two and three independent uniforms, with
+$s\le1$. Requiring each outside team to cost more than $s$ gives a family of
+increasing events in the remaining coordinates. Harris's inequality
+\cite{Harris60}, applied successively, yields
+\[
+\P(A_M)\ge (s/3)^{3q}
+  (1-s^2/2)^{3q(q-1)}(1-s^3/6)^{q^3}.
+\]
+
+On $A_M$ the teams of $M$ are precisely those of cost at most $s$. Every
+different fractional assignment puts positive mass on outside teams and
+removes the same total mass from teams of $M$, because its total weight is $q$
+and each team has weight at most one. Hence $M$ is the unique fractional optimum
+and $\Dq=0$. The events $A_M$ for different assignments are disjoint. Summing over the
+$(q!)^2$ perfect assignments gives
+\begin{equation}\label{eq:proofmain-planted}
+\P(\Dq=0)\ge (q!)^2(s/3)^{3q}
+  (1-s^2/2)^{3q(q-1)}(1-s^3/6)^{q^3}.
+\end{equation}
+Since $q!\ge(q/\mathrm e)^q$, the first two factors have product at least
+$\exp[-(2+3\log 3)q]$. For the remaining factors use $\log(1-u)\ge-2u$
+on $[0,1/2]$. Their product is at least $\exp(-3q^{2/3}-q/3)$.
+This proves $\P(\Dq=0)\ge \exp(-Cq)$ for an absolute $C$.
+Proposition~\ref{prop:model-core} identifies $\{\Dq=0\}$ with core nonemptiness.
+\end{proof}
+
+\subsection{The matching is not a function of the tree}\label{sec:proofmain-endogeny}
+
+The proof of Theorem~\ref{thm:lp} transfers to the market only the conditional expectation
+of the matching given the tree and its costs, and for that reason it bounds $\PhiLP$ and
+not $\Phiq$. If the matching were a function of the tree, the same construction would
+produce assignments, and Theorem~\ref{thm:integer} forbids this at cost below $\betaint$.
+
+\begin{corollary}\label{cor:proofmain-endogeny}
+Let $m$ be an invariant perfect matching on $\tree$ with $c(m)<\betaint$. Then $m$ is not a
+measurable function of the marked tree: with $\ell_1,\ell_2,\dots$ the teams at the root in
+increasing order of cost, there are no measurable functions $h_j$ with values in $\{0,1\}$
+such that $m_{\ell_j}=h_j(\tree,o,\xi)$ almost surely for every $j$. In particular the
+invariant perfect matching of Theorem~\ref{thm:process} built from a fixed point of $\RDE$,
+whose cost is at most $\alphalp<\betaint$ by Theorem~\ref{thm:existence}, uses randomness
+beyond the tree and its costs.
+\end{corollary}
+
+\begin{proof}
+Suppose that $m_{\ell_j}=h_j(\tree,o,\xi)$ almost surely with measurable $h_j$ with values in
+$\{0,1\}$, and that $c(m)<\infty$. We show $c(m)\ge\betaint$. We use the notation of
+Section~\ref{sec:lp}; the functions $h_j$ may be taken as the functions of
+Section~\ref{sec:lp-conditional}, since $\E[m_{\ell_j}\mid\tree,o,\xi]=h_j$.
+
+\emph{A thresholded rule.} Let $g_r$ be the rule of Lemma~\ref{lem:lp-condrule} and put
+\[
+\tilde g_{r,j}=\ind\{g_{r,j}>\tfrac12\},\qquad j\ge1 .
+\]
+Since $\sum_jg_{r,j}\le1$, at most one $\tilde g_{r,j}(B)$ equals $1$ for each ball $B$, and
+$\tilde g_{r,j}$ vanishes where $g_{r,j}$ does. So $\tilde g_r$ is a rule of range $r$ at
+level $r$ in the sense of Definition~\ref{def:lp-rule}, with values in $\{0,1\}$, and the
+weights $x^{\tilde g_r}$ of \eqref{eq:lp-minpacking} take values in $\{0,1\}$: a team is
+kept when its conditional probability exceeds $1/2$ from the point of view of each of its
+three agents.
+
+\emph{On the tree.} Write $G_{r,j}=g_{r,j}(B_r(\tree_r,o))$ and
+$\tilde G_{r,j}=\ind\{G_{r,j}>\tfrac12\}$. Almost surely exactly one $h_j$ equals $1$; let
+$J$ be its index, so that $\cost_{\ell_J}$ is the cost of the team of the root in $m$ and
+$\E\,\cost_{\ell_J}=c(m)$. By Lemma~\ref{lem:lp-condrule}(b), $G_{r,J}\to h_J=1$ almost
+surely. So almost surely, for all large $r$, $\tilde G_{r,J}=1$, hence $\tilde G_{r,j}=0$
+for $j\ne J$, that is, $\tilde G_{r,j}=h_j$ for every $j$. Two consequences follow.
+
+First, by Lemma~\ref{lem:lp-tree},
+\[
+\tilde\eps_r:=\E\,S^{\tilde g_r}\bigl(B_{r+1}(\tree_r,o)\bigr)
+\le3\,\E\sum_{j\ge1}\bigl(h_j-\tilde G_{r,j}\bigr)_+\longrightarrow0,
+\]
+by bounded convergence: the sum is at most $1$ and vanishes for large $r$.
+
+Secondly, by Lemma~\ref{lem:lp-tree},
+$\tilde c_r:=\E\,C^{\tilde g_r}(B_{r+1}(\tree_r,o))\le\E\,Y_r$ with
+$Y_r=\sum_j\cost_{\ell_j}\tilde G_{r,j}$, and $Y_r=\cost_{\ell_J}$ for all large $r$, almost
+surely. Moreover $\tilde G_{r,j}\le2G_{r,j}$, and by \eqref{eq:lp-condrule}, since
+$\cost_{\ell_j}\ind\{\cost_{\ell_j}\le r\}$ is nonnegative and $\mathcal F_r$-measurable,
+\[
+Y_r\le2\sum_{j\ge1}\cost_{\ell_j}G_{r,j}
+=2\,\E\Bigl[\sum_{j\ge1}\cost_{\ell_j}\ind\{\cost_{\ell_j}\le r\}\,m_{\ell_j}\Bigm|
+\mathcal F_r\Bigr]\le2\,\E\bigl[\cost_{\ell_J}\bigm|\mathcal F_r\bigr].
+\]
+The conditional expectations of the integrable variable $\cost_{\ell_J}$ form a uniformly
+integrable family. Hence $(Y_r)_r$ is uniformly integrable, and
+$\E\,Y_r\to\E\,\cost_{\ell_J}=c(m)$. So $\limsup_r\tilde c_r\le c(m)$.
+
+\emph{In the market.} Fix $r\ge1$, $\eta\in(0,1)$ and $q\ge r^{3/2}$, and repeat the proof
+of Theorem~\ref{thm:lp} with the rule $\tilde g_r$ in place of $g_r$. The vector
+$x=x^{\tilde g_r}$, computed in the market $u$, takes values in $\{0,1\}$, so the last
+statement of Lemma~\ref{lem:lp-patch} applies, and with Lemma~\ref{lem:lp-market} it gives
+\[
+\frac{\E\Phiq}{q^{1/3}}\le\frac{\tilde c_r+r\,\eps_1(q,r,r+1)}{1-\eta}
++\frac{C_0}{\eta}\bigl(\tilde\eps_r+\eps_1(q,r,r+1)\bigr)^{1/3}.
+\]
+Let $q\to\infty$, then $r\to\infty$, then $\eta\to0$:
+$\limsup_q\E\Phiq/q^{1/3}\le c(m)$.
+
+\emph{Conclusion.} By Theorem~\ref{thm:integer} and $\Phiq\ge0$, as in the proof of
+Theorem~\ref{thm:main}, $\liminf_q\E\Phiq/q^{1/3}\ge\betaint$. Hence $c(m)\ge\betaint$.
+\end{proof}
+
+\begin{remark}\label{rem:proofmain-endogeny}
+The matching of Theorem~\ref{thm:process} is a function of the tree, the costs and a family
+of messages that solve the recursion on the tree (Remark~\ref{rem:tree-factor}). By
+Corollary~\ref{cor:proofmain-endogeny} the messages cannot all be measurable functions of
+the marked tree: in the usual terminology, the recursive tree process attached to a fixed
+point of $\RDE$ is not endogenous. No statement in this paper relies on endogeny.
+\end{remark}
+
+\subsection{Fractional participation in each sector}\label{sec:proofmain-participation}
+
+\begin{corollary}\label{cor:proofmain-participation}
+There is a constant $\rho>0$ such that, with probability tending to one, every optimal
+fractional assignment has at least $\rho q$ agents in each sector for whom every
+incident team has weight strictly below $0.99$.
+
+More generally, fix $1/2<t<1$ and $0<b<t\betaint$. There exists $\rho=\rho(b,t)>0$
+such that, with probability tending to one, every fractional assignment of total
+deficit at most $bq^{1/3}$ has at least $\rho q$ agents in each sector with every
+incident team weight strictly below $t$.
+\end{corollary}
+
+\begin{proof}
+Choose $\eta\in(0,1)$ small enough that $b<t(1-\eta)\betaint$. With $C_0$ from
+\eqref{eq:variance-C0}, choose $\rho\in(0,1)$ sufficiently small that
+\[
+  \frac{b}{t(1-\eta)}+\frac{2C_0\rho^{1/3}}{\eta}<\betaint .
+\]
+Take independent uniform pair-deficit arrays $u,w$ and form the uniform array $d$
+of Lemma~\ref{lem:lp-split}. In market $u$ choose a minimum-cost collection of
+$k=\lceil(1-\rho)q\rceil$ disjoint teams, breaking ties in a fixed order. Let $A$
+be the event that this collection has total deficit at most $(b/t)q^{1/3}$.
+
+Conditional on $u$, the remaining $N=q-k\le\rho q$ agents in each sector form a
+fresh uniform market under $w$. Its expected optimal assignment cost is at most
+$C_0 N^{1/3}$, with cost zero for $N=0$. By Markov's inequality the completion
+costs at most $2C_0(\rho q)^{1/3}$ with conditional probability at least $1/2$.
+On $A$, whenever this bound holds, the two collections together give an integer
+assignment in $d$ of deficit strictly below $\betaint q^{1/3}$. Indeed,
+Lemma~\ref{lem:lp-split} bounds its cost by the $u$-cost of the first collection
+divided by $1-\eta$ plus the $w$-cost of the completion divided by $\eta$.
+Consequently $\P(A)\le2\,\P(\Phi_q(d)<\betaint q^{1/3})\to0$ by
+Theorem~\ref{thm:integer}.
+
+In any fractional assignment the teams of weight at least $t$ are disjoint, since
+$t>1/2$ and the load at each agent is one. If the total deficit is at most
+$bq^{1/3}$, those teams have total unweighted deficit at most $(b/t)q^{1/3}$.
+On $A^c$ there can be at most $k-1$ of them. Each covers one agent in each
+sector, leaving at least $q-k+1>\rho q$ agents in each sector with every team
+weight below $t$. This holds simultaneously for all the stated assignments.
+
+For optimal assignments take $t=0.99$ and $b=2.26$. Then
+$\alphalp<b<t\betaint$, and Theorem~\ref{thm:lp-limit} gives
+$\P(\PhiLP\le bq^{1/3})\to1$.
+\end{proof}

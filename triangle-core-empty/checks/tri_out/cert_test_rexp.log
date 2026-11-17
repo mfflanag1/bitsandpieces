@@ -1,0 +1,5 @@
+rexp: 0 failures of 40000; max relative width 4.97e-31; 139 us per call
+iv + - * /: 0 failures of 160000 against exact rational arithmetic
+real 9.33
+user 9.03
+sys 0.04

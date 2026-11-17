@@ -1,0 +1,19 @@
+Build and axiom report (26 Nov 2026)
+
+Toolchain: leanprover/lean4:v4.32.1; Mathlib tag v4.32.1.
+Modules: ResultsWave4.TriangleCore (Lean library ResultsWave4 of the staging project).
+Command: lake build
+Result: Build completed successfully (8661 jobs).
+Errors: 0. Warnings: linter style warnings only (unused section variables, tactic-sequencing hints).
+Search for sorry / admit / native_decide / axiom declarations in the sources: none found.
+
+#print axioms for every exported theorem:
+'TriangleCore.extend_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCore.packing_le_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCore.core_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCore.lp_le_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCore.lp_le_T_of_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCore.core_empty_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCore.exists_blocking_team' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCore.normalise_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCore.core_nonempty_iff_dual' depends on axioms: [propext, Classical.choice, Quot.sound]

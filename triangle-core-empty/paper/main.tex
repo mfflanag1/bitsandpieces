@@ -1,0 +1,208 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Asymptotic core emptiness in a random three-sided assignment market}}
+% Allow long mathematical displays a little more room on the letter page.
+\addtolength{\textwidth}{3pc}
+\addtolength{\oddsidemargin}{-1.5pc}
+\addtolength{\evensidemargin}{-1.5pc}
+\setlength{\emergencystretch}{1em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\input{macros}
+
+% Section files are written separately; a missing file leaves a visible placeholder.
+\newcommand{\inputsection}[1]{%
+  \IfFileExists{sections/#1.tex}{\input{sections/#1}}{%
+    \section*{[Section file \texttt{\detokenize{#1}} not yet written]}}}
+
+\title[Asymptotic core emptiness]{Asymptotic core emptiness in a random three-sided assignment market}
+\date{17 November 2026}
+
+\begin{document}
+
+\begin{abstract}
+In a market with three sectors of $q$ agents each, cross-sector pairs have independent
+uniform values on $[0,1]$. A team earns the sum of its three pair values. The minimum subsidy that makes the grand coalition
+stable equals the gap $\Dq$ between the fractional and integral assignment optima.
+Its expectation is at least $(0.0501-o(1))q^{1/3}$, and $\Dq/\E\Dq$ converges to one
+in probability. The probability of a nonempty core lies between $e^{-Cq}$ and
+$e^{-c q^{1/3}}$ for some $c,C>0$ and all sufficiently large $q$. Thus the expected
+total subsidy grows, while the expected subsidy per agent vanishes.
+We also identify the mean-square limit of the fractional deficit divided by $q^{1/3}$.
+It is the minimum expected root cost of an invariant perfect matching on the limiting
+Poisson hypertree. A recursive matching gives an upper bound of $2.2519$ for this
+minimum. A first moment conditioned on the teams incident to each agent gives an
+integer deficit of at least $2.302q^{1/3}$ with high probability. Two interval computations
+certify the separation.
+\end{abstract}
+
+\maketitle
+
+
+\inputsection{01_intro}
+\inputsection{02_model}
+\inputsection{03_variance}
+\inputsection{04_iid}
+\inputsection{05_transfer}
+\inputsection{06_tree}
+\inputsection{07_existence}
+\inputsection{08_localconv}
+\inputsection{09_lp}
+\inputsection{10_proofmain}
+\inputsection{11_certificates}
+\inputsection{12_discussion}
+
+\appendix
+\inputsection{a_support}
+\inputsection{b_certificates}
+
+\begin{thebibliography}{99}
+
+\bibitem{Aldous92}
+D.~Aldous, \emph{Asymptotics in the random assignment problem}, Probab.\ Theory Related
+Fields \textbf{93} (1992), 507--534. doi:10.1007/BF01192719.
+
+\bibitem{Aldous01}
+D.~J. Aldous, \emph{The $\zeta(2)$ limit in the random assignment problem}, Random
+Structures Algorithms \textbf{18} (2001), 381--418. doi:10.1002/rsa.1015.
+
+\bibitem{AldousLyons07}
+D.~Aldous and R.~Lyons, \emph{Processes on unimodular random networks}, Electron.\ J.\
+Probab.\ \textbf{12} (2007), 1454--1508. doi:10.1214/EJP.v12-463.
+
+\bibitem{AldousSteele04}
+D.~Aldous and J.~M. Steele, \emph{The objective method: probabilistic combinatorial
+optimization and local weak convergence}, in: Probability on Discrete Structures,
+Encyclopaedia Math.\ Sci., Springer, 2004, pp.~1--72. doi:10.1007/978-3-662-09444-0\_1.
+
+\bibitem{AtayNunez19}
+A.~Atay and M.~N\'u\~nez, \emph{Multi-sided assignment games on $m$-partite graphs},
+Ann.\ Oper.\ Res.\ \textbf{279} (2019), 271--290. doi:10.1007/s10479-019-03256-5.
+
+\bibitem{BobkovLedoux97}
+S.~Bobkov and M.~Ledoux, \emph{Poincar\'e's inequalities and Talagrand's concentration
+phenomenon for the exponential distribution}, Probab.\ Theory Related Fields \textbf{107}
+(1997), 383--400. doi:10.1007/s004400050090. The Poincar\'e inequality for the exponential
+measure with constant $4$ is inequality (1.7) there.
+
+\bibitem{BoppanaSpencer89}
+R.~Boppana and J.~Spencer, \emph{A useful elementary correlation inequality}, J.\ Combin.\
+Theory Ser.~A \textbf{50} (1989), 305--307. doi:10.1016/0097-3165(89)90022-8.
+
+\bibitem{BLM13}
+S.~Boucheron, G.~Lugosi and P.~Massart, \emph{Concentration Inequalities: A Nonasymptotic
+Theory of Independence}, Oxford University Press, 2013.
+doi:10.1093/acprof:oso/9780199535255.001.0001.
+
+\bibitem{DanielssonFederico25}
+J.~L. Danielsson and L.~Federico, \emph{Minimal $H$-factors and covers},
+J.\ Appl.\ Probab.\ \textbf{62} (2025), 136--152. doi:10.1017/jpr.2024.72.
+
+\bibitem{DevlinKahn17}
+P.~Devlin and J.~Kahn, \emph{Perfect fractional matchings in $k$-out hypergraphs}, Electron.\
+J.\ Combin.\ \textbf{24}(3) (2017), P3.60. arXiv:1703.03513.
+
+\bibitem{FKNP21}
+K.~Frankston, J.~Kahn, B.~Narayanan and J.~Park,
+\emph{Thresholds versus fractional expectation-thresholds},
+Ann.\ of Math.\ \textbf{194} (2021), 475--495. doi:10.4007/annals.2021.194.2.2.
+
+\bibitem{FPT20}
+A.~Frieze, W.~Pegden and T.~Tkocz, \emph{On random multi-dimensional assignment problems},
+Discrete Appl.\ Math.\ \textbf{287} (2020), 1--9. doi:10.1016/j.dam.2020.07.013.
+Theorem numbers refer to the authors' version, arXiv:1901.07167v1.
+
+\bibitem{FriezeSorkin15}
+A.~Frieze and G.~B. Sorkin, \emph{Efficient algorithms for three-dimensional axial and planar
+random assignment problems}, Random Structures Algorithms \textbf{46} (2015), 160--196.
+doi:10.1002/rsa.20525. arXiv:1008.0390.
+
+\bibitem{FHO74}
+D.~R. Fulkerson, A.~J. Hoffman and R.~Oppenheim, \emph{On balanced matrices}, Math.\
+Programming Stud.\ \textbf{1} (1974), 120--132. doi:10.1007/BFb0121244.
+
+\bibitem{Harris60}
+T.~E. Harris, \emph{A lower bound for the critical probability in a certain percolation
+process}, Proc.\ Cambridge Philos.\ Soc.\ \textbf{56} (1960), 13--20.
+doi:10.1017/S0305004100034241.
+
+\bibitem{HassidimRomm15}
+A.~Hassidim and A.~Romm, \emph{An approximate ``law of one price'' in random assignment
+games}, arXiv:1404.6103 (2014); abstract in Proc.\ 16th ACM Conf.\ on Economics and
+Computation (EC'15), pp.~279--280. doi:10.1145/2764468.2764531.
+
+\bibitem{HesslerWastlund08}
+M.~Hessler and J.~W\"astlund, \emph{Concentration of the cost of a random matching problem},
+preprint dated 20 August 2008, \url{https://www.math.chalmers.se/~wastlund/martingale.pdf}.
+
+
+\bibitem{Kahn19}
+J.~Kahn, \emph{Asymptotics for Shamir's problem}, Adv.\ Math.\ \textbf{422} (2023), 109019.
+doi:10.1016/j.aim.2023.109019. arXiv:1909.06834.
+
+\bibitem{Kallenberg21}
+O.~Kallenberg, \emph{Foundations of Modern Probability}, 3rd ed., Springer, 2021.
+doi:10.1007/978-3-030-61871-1. Theorems~8.23, 8.24 and 9.24.
+
+\bibitem{KanekoWooders82}
+M.~Kaneko and M.~H. Wooders, \emph{Cores of partitioning games}, Math.\ Social Sci.\
+\textbf{3} (1982), 313--327. doi:10.1016/0165-4896(82)90015-4.
+
+\bibitem{KSS18}
+Y.~Kanoria, D.~Saban and J.~Sethuraman, \emph{Convergence of the core in assignment
+markets}, Oper.\ Res.\ \textbf{66} (2018), 620--636. doi:10.1287/opre.2017.1691. Conference
+version: \emph{The size of the core in assignment markets}, Proc.\ SODA 2015,
+pp.~1916--1924. arXiv:1407.2576.
+
+\bibitem{LastPenrose17}
+G.~Last and M.~Penrose, \emph{Lectures on the Poisson Process}, Cambridge University Press,
+2017. doi:10.1017/9781316104477. Theorems~4.1, 5.1, 5.2 and 5.6, and Proposition~6.9.
+
+\bibitem{Lucas95}
+W.~F. Lucas, \emph{Core theory for multiple-sided assignment games}, Duke Math.\ J.\
+\textbf{81} (1995), 55--65. doi:10.1215/S0012-7094-95-08106-X.
+
+\bibitem{MMR05}
+O.~C. Martin, M.~M\'ezard and O.~Rivoire, \emph{Random multi-index matching problems}, J.\
+Stat.\ Mech.\ (2005), P09006. doi:10.1088/1742-5468/2005/09/P09006. arXiv:cond-mat/0507180.
+See also the same authors, \emph{Frozen glass phase in the multi-index matching problem},
+Phys.\ Rev.\ Lett.\ \textbf{93} (2004), 217205. doi:10.1103/PhysRevLett.93.217205.
+arXiv:cond-mat/0407623.
+
+\bibitem{Prekopa73}
+A.~Pr\'ekopa, \emph{On logarithmic concave measures and functions}, Acta Sci.\ Math.\
+(Szeged) \textbf{34} (1973), 335--343.
+
+\bibitem{Quint91}
+T.~Quint, \emph{The core of an $m$-sided assignment game}, Games Econom.\ Behav.\ \textbf{3}
+(1991), 487--503. doi:10.1016/0899-8256(91)90017-9.
+
+\bibitem{ShakedShanthikumar07}
+M.~Shaked and J.~G. Shanthikumar, \emph{Stochastic Orders}, Springer Series in Statistics,
+Springer, 2007. doi:10.1007/978-0-387-34675-5.
+
+\bibitem{ShapleyShubik71}
+L.~S. Shapley and M.~Shubik, \emph{The assignment game I: the core}, Internat.\ J.\ Game
+Theory \textbf{1} (1971), 111--130. doi:10.1007/BF01753437.
+
+\bibitem{Stuart97}
+H.~W. Stuart, Jr., \emph{The supplier--firm--buyer game and its $m$-sided
+generalization}, Math.\ Social Sci.\ \textbf{34} (1997), 21--27.
+doi:10.1016/S0165-4896(96)00830-X.
+
+\end{thebibliography}
+
+\end{document}

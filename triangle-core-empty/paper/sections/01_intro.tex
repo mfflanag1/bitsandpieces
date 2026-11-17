@@ -1,0 +1,257 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}\label{sec:intro-problem}
+
+In the two-sided assignment game, an integral optimal assignment and its dual prices
+support a core allocation \cite{ShapleyShubik71}. With three sectors the answer depends
+on how the sectors interact. In Stuart's supplier--firm--buyer game, a team earns a
+supplier--firm value plus a firm--buyer value \cite{Stuart97}. Two optimal bilateral
+assignments can be joined through the firm in each team. Adding a supplier--buyer
+interaction couples all three bilateral assignments around a cycle. How often can the
+gains in such a market be divided so that every coalition receives at least what it
+could earn on its own?
+
+We study three sectors of $q$ agents each. The $3q^2$ cross-sector pair values are
+independent and uniform on $[0,1]$. A team contains one agent from each sector and earns
+the sum of its three pair values. A coalition can form any collection of disjoint teams.
+Let $\Tq$ denote the greatest total value of an assignment and $\LPq$ its fractional
+relaxation. An outside subsidy augments the grand coalition's budget. A coalition that
+leaves can earn only what its own teams produce. The smallest subsidy that permits a
+stable division is $\Dq=\LPq-\Tq$ (Proposition~\ref{prop:model-core}).
+When $\Dq>0$, every division of $\Tq$ leaves a team that could pay all three members
+more by forming on its own.
+
+\newpage
+\subsection{The main results}\label{sec:intro-main}
+
+Write $\Phiq=3q-\Tq$ and $\PhiLP=3q-\LPq$ for the integer and fractional deficits.
+Throughout, $\betaint=2.302$ and $\alphalp=2.2519$.
+
+\begin{theorem}\label{thm:main}
+In the random three-sided market with independent uniform pair values, the following hold.
+\begin{enumerate}
+\item[(i)] $\E\Dq\ge(\betaint-\alphalp-o(1))\,q^{1/3}=(0.0501-o(1))\,q^{1/3}$.
+\item[(ii)] $\Dq/\E\Dq\to1$ in probability as $q\to\infty$.
+\item[(iii)] There are constants $c,C>0$ such that, for all sufficiently large $q$,
+\[
+ e^{-Cq}\ \le\ \P(\text{the core is nonempty})=\P(\Dq=0)\ \le\ e^{-c q^{1/3}} .
+\]
+\end{enumerate}
+\end{theorem}
+
+Since $\Dq\le\Phiq$ and $\E\Phiq=O(q^{1/3})$ by Frieze, Pegden and Tkocz
+\cite{FPT20}, the expected aggregate subsidy is of order $q^{1/3}$. Dividing by the
+$3q$ agents gives an expected subsidy per agent of order $q^{-2/3}$. The core is
+therefore empty with probability tending to one even as the per-agent cost of
+stability vanishes.
+
+The fractional deficit also has a limit on this scale. The teams with rescaled cost
+$q^{2/3}\Defi(e)$ below a fixed level converge locally around a uniform agent to
+a Poisson hypertree $\tree$. For an invariant random perfect matching $m$ on $\tree$,
+let $c(m)$ be the expected cost of the team covering its root. Invariance under
+re-rooting is made precise in Definition~\ref{def:tree-invariant}. We prove in
+Theorem~\ref{thm:lp-limit} that
+\[
+  \frac{\PhiLP}{q^{1/3}}\ \xrightarrow{L^2}
+  \gamma_{\mathrm{LP}}=\min_m c(m),\qquad
+  6^{1/3}\Gamma(4/3)\le\gamma_{\mathrm{LP}}\le2.2519.
+\]
+The minimum is attained. Identifying its value more precisely would require recognising
+or constructing a cheapest invariant matching.
+
+\subsection{How the two optima separate}\label{sec:intro-ingredients}
+
+\emph{Lower bound for the integer optimum.}
+With high probability every perfect assignment has deficit at least $\betaint q^{1/3}$
+(Theorem~\ref{thm:integer}). We first condition a count of cheap assignments on the
+local costs seen by the agents in an independent-team model (Theorem~\ref{thm:iid}).
+The comparison inequality of Theorem~\ref{thm:transfer} transfers the bound to the
+market with shared pair values.
+
+\emph{An invariant matching of small cost.}
+Let $(\xi_k)$ be a Poisson process with intensity $\tfrac12\xi^2\dd\xi$ on $[0,\infty)$.
+For a fixed point $\mu$ of the distributional recursion $\RDE$, we have
+\begin{equation}\label{eq:intro-rde}
+ X\ \overset{d}{=}\ \min_k(\xi_k-X'_k-X''_k),
+\end{equation}
+where the inputs $X'_k,X''_k$ are independent with law $\mu$, independent of
+$(\xi_k)$, and $X$ has law $\mu$. A fixed point exists. Each fixed point defines
+an invariant perfect matching of cost $9\E X\le\alphalp$
+(Theorems~\ref{thm:process} and~\ref{thm:existence}).
+
+\emph{The fractional optimum.} Theorem~\ref{thm:lp} transports any finite-cost invariant
+matching to finite fractional allocations, giving $\limsup_q\E\PhiLP/q^{1/3}\le c(m)$.
+For the reverse direction, mark each team in a finite market with its weight under an
+optimal fractional allocation. The expected mass at the root on teams costing more
+than $K$ rescaled units is at most $\E\PhiLP/(Kq^{1/3})$. This tends uniformly to zero
+as $K$ grows, so a subsequential limit retains full coverage. On a tree such a
+fractional allocation is the marginal of an invariant perfect matching of the same
+cost (Theorem~\ref{thm:decomp}). Together these arguments give Theorem~\ref{thm:lp-limit}.
+
+\emph{Probability of a nonempty core.} Subtracting the fractional cost bound from the
+integer lower bound gives the positive gap in mean. A Poincar\'e inequality for the
+pair loads gives $\Var\Dq\le8\E\Phiq$, enough for relative concentration. For the
+probability bound in Theorem~\ref{thm:main}(iii), the square root of each optimum
+deficit is a Lipschitz function of independent Gaussian variables, with a Lipschitz
+constant independent of $q$. Their means are separated by order $q^{1/6}$. Gaussian
+concentration makes equality unlikely. A complementary construction forces a given
+perfect assignment to be the unique fractional optimum. Summing over the disjoint events
+for all such assignments gives the lower bound (Section~\ref{sec:proofmain}).
+
+The separate support estimates of Theorem~\ref{thm:variance} yield absolute
+concentration, $\Var\Dq=O(q^{-1/6+\eps})$. They also show that with high probability
+every used integer pair and every team supporting an optimal fractional allocation
+have deficit $O_\eps(q^{-1/2+\eps})$ for each fixed $\eps\in(0,1/2)$.
+
+\subsection{Overview of the proof}\label{sec:intro-overview}
+
+The difficulty is that $\Phiq$ and $\PhiLP$ have the same order $q^{1/3}$ and, as far as the
+numerical evidence goes, constants that differ by a few per cent. Three natural approaches
+fail, each for a reason that shaped the proof.
+
+\emph{The plain first moment is too weak.} There are $(q!)^2$ perfect assignments, and the
+total deficit of a fixed one is a sum of $3q$ independent uniform variables. The expected
+number of assignments with deficit at most $\beta q^{1/3}$ is therefore at most
+$(q!)^2(\beta q^{1/3})^{3q}/(3q)!=(\beta^3e/27+o(1))^q$, which tends to zero only for
+$\beta<3e^{-1/3}=2.1496\ldots$ This is a valid lower bound for $\Phiq/q^{1/3}$, but it lies
+below $2.2495$, the cost of the matching on the tree constructed below, and below the
+fractional optimum as measured numerically in the independent-team model (about $2.20$,
+floating point). So it cannot separate the two optima.
+
+\emph{No bounded structure carries the gap.} One might look for a local obstruction: a short
+odd cycle in the support of the fractional optimum, a block of agents with a positive gap, a
+local repair that rounds the fractional solution. But the neighbourhood of a typical agent in
+the hypergraph of near-tight teams is a tree, and on the limiting tree the two problems have
+the same value: every invariant fractional perfect matching on $\tree$ is the marginal of an
+invariant random integral perfect matching of the same cost (Theorem~\ref{thm:decomp}). The
+difference between $\LPq$ and $\Tq$ is that the finite market cannot realise the cheap
+integral matchings of the tree, and this is not visible in any neighbourhood of bounded size.
+Corollary~\ref{cor:proofmain-participation} shows that, with high probability, every optimal
+fractional assignment has a positive fraction of agents in each sector who assign less
+than $99\%$ of their weight to any one team.
+
+\emph{The recursion is unstable under shifts.} The fixed-point equation \eqref{eq:intro-rde}
+is the three-sided analogue of the recursion behind the limit of the random two-sided
+assignment problem \cite{Aldous01}. Here, shifting the input law by a constant $c$ shifts
+the output by $-2c$. A perturbation in the shift direction therefore doubles at every step,
+plain iteration is unstable, and no narrow order interval of laws is invariant under $\RDE$.
+Existence of a fixed point is not routine, and a numerical solution is not a proof: the
+difference $\betaint-\alphalp$ is about $0.05$, and the cost $9\,\E X$ moves by $9c$ under a
+shift by $c$.
+
+The proof gets round these obstacles with three ideas.
+
+\emph{A first moment conditioned on local stars} (Section~\ref{sec:iid}). In the
+independent-team model, fix a truncation level $K$ and a partition of $[0,K]$ into bins, and
+condition on the \emph{star} of every agent: the number of its teams in each bin. Given the
+stars, the hypergraph of near-tight teams is uniform among simple hypergraphs with those
+stars, which is bounded through the configuration model, and the expected number of
+perfect assignments with a prescribed number of teams in each bin can be written down
+exactly. When the stars are typical, its exponential rate is a concave functional of the usage
+profile, and a tangent bound reduces the question to the sign of one explicit number
+$\theta\beta+\Psi_0$. That number is negative for $\beta=2.30224$; this is the first
+computer-assisted step. Conditioning matters because the unconditioned count is taken over all
+star configurations at once, while the conditioned count is needed only for typical ones. The
+bound is carried to the market by a comparison inequality (Section~\ref{sec:transfer}): the
+expected number of cheap assignments in the market, restricted to a good event of the
+near-tight hypergraph, is at most $e^{o(q)}$ times the same expectation in the
+independent-team model on a slightly larger event, plus a negligible term. The comparison is
+made for the conditional law of the near-tight teams outside a candidate assignment, given
+the pair values of that assignment, on the event that few near-tight teams share a pair. The probability that a family of teams
+contains no near-tight team is bounded by the argument of Boppana and Spencer
+\cite{BoppanaSpencer89} for Janson's inequality, which uses Harris's inequality
+\cite{Harris60} once.
+
+\emph{Fractional solutions as conditional expectations of a tree process, with patching}
+(Sections~\ref{sec:tree}, \ref{sec:localconv}, \ref{sec:lp}). A fixed point of
+\eqref{eq:intro-rde} gives a family of messages on $\tree$, and with them an invariant random
+perfect matching $m$ whose cost per team is $9\,\E X$ (Theorem~\ref{thm:process}). The
+matching is not a function of the tree and its costs; it uses further randomness. What can be
+computed from a finite neighbourhood is the conditional probability, given the ball of radius
+$r$ around an agent, that a given team at that agent belongs to $m$. These conditional
+probabilities are a fractional solution with small slack: their cost is $c(m)$ by the tower
+property, and by martingale convergence the slack tends to zero as $r\to\infty$. Convergence
+of marked balls in total variation (Theorem~\ref{thm:localconv}) carries the rule to the
+finite market. The remaining slack is patched with an independent part of the randomness,
+obtained by writing each pair deficit as the minimum of two independent variables; this
+splitting device is Aldous's, from his work on the two-sided problem
+\cite{Aldous92,Aldous01}. The cost of the patch is controlled by the upper bound of
+\cite{FPT20}, Theorem~2(b), for the integer problem on the set of unserved agents. Averaging
+over the patches gives an exact fractional assignment of cost
+$(c(m)+o(1))q^{1/3}$. Fractionality enters at one place only, the conditional expectation.
+The same construction would give an \emph{integral} assignment if $m$ were a measurable
+function of the marked tree, and by the integer lower bound it cannot be one when
+$c(m)<\betaint$ (Section~\ref{sec:discussion}).
+
+\emph{The dispersive order} (Section~\ref{sec:existence}). Write a law as the law of $Q(E)$,
+with $E$ a standard exponential variable and $Q$ nondecreasing, and say that
+$Q_0\disp Q_1$ if $Q_1-Q_0$ is nondecreasing. This order ignores shifts, which removes the
+unstable direction. On laws with increasing failure rate, the map $\RDE$ is monotone in this
+order (Theorem~\ref{thm:mono}); the proof uses the theorem of Pr\'ekopa \cite{Prekopa73} that
+integrals of log-concave functions are log-concave, and every image of $\RDE$ has increasing
+failure rate. The iterates $\RDE^n(\delta_0)$ increase in the dispersive order, which
+ignores shifts; normalised at a fixed level they converge, and the limit is a fixed point of
+$\RDE$ after a shift that the shift law determines (Theorem~\ref{thm:existence}). A functional that equals the cost at a fixed point is antitone, so every fixed
+point costs at most $c_n=3\bigl(\E\,\RDE(Q_n)+2\,\E\,Q_n\bigr)$ for every $n$, where $Q_n$ is
+the $n$th iterate and $\E\,Q$ denotes the mean of the law $Q$. Monotonicity also makes a
+one-sided numerical evaluation legitimate: replacing an iterate by a less dispersed law can
+only increase the bound. Ten rounded iterations in interval arithmetic give
+$9\,\E X\le\alphalp=2.2519$; this is the second computer-assisted step. In floating point the
+cost of the fixed point is $2.2495456$.
+
+\subsection{Related work}\label{sec:intro-related}
+
+\emph{Assignment markets.} Core existence in partitioning and multi-sided assignment
+games is studied by Kaneko and Wooders \cite{KanekoWooders82} and Quint \cite{Quint91}.
+Stuart \cite{Stuart97} proves nonemptiness under local additivity, which includes the
+three-sector path with full-team production. Atay and N\'u\~nez \cite{AtayNunez19}
+prove balancedness on a tree of sectors in a related game in which smaller connected
+coalitions may also produce. Lucas \cite{Lucas95} reports small-market probabilities
+and unbalanced-market results for independent triple values. In two-sided random
+markets, work on price dispersion and the size of the core includes
+\cite{HassidimRomm15,KSS18}. Our question concerns exact core existence in a balanced
+market with three pair interactions.
+
+\emph{Random assignment costs.} Frieze, Pegden and Tkocz \cite{FPT20} study the same
+pair-additive array in minimisation form. Their Theorem~2 gives the order $q^{1/3}$ of
+the expected integer cost. Its greedy upper bound in expectation is the input used in
+Proposition~\ref{prop:variance-fpt}. For minimum-weight factors in the complete graph,
+Danielsson and Federico \cite{DanielssonFederico25} establish concentration
+for factors containing a cycle. For costs independent across teams, Martin, M\'ezard
+and Rivoire \cite{MMR05} study multi-index matching by the cavity method.
+Frieze and Sorkin \cite{FriezeSorkin15} give algorithmic bounds for independent
+exponential costs. Frankston, Kahn, Narayanan and Park \cite[Corollary~1.8]{FKNP21}
+establish that the expected axial assignment cost in dimension $d$ is
+$\Theta(q^{-(d-2)})$ in that model. The shared-pair dependence in our market changes
+the cost scale. We compare the fractional and integer constants on that scale.
+
+\emph{Fractional matching and the local limit.} Kahn \cite{Kahn19} studies perfect
+matching thresholds in random uniform hypergraphs, and Devlin and Kahn
+\cite{DevlinKahn17} study fractional perfect matchings in random $k$-out hypergraphs.
+Our separation concerns the weights of perfect assignments. In a two-dimensional
+weighted problem Hessler and W\"astlund \cite{HesslerWastlund08} bound the expected
+difference between the relaxed and integral random matching costs. The passage
+between finite networks and invariant processes on their local limits follows the
+objective method \cite{Aldous92,Aldous01,AldousSteele04,AldousLyons07}. Here it gives
+an exact variational formula for the fractional limit and an obstruction to constructing
+cheap integral matchings as measurable functions of the marked tree.
+
+\subsection{What is computer-assisted}\label{sec:intro-computer}
+
+Two inequalities between explicit real numbers are established by computation.
+
+The first is $\Psi_0\le-3.84751328322$ for an explicit functional $\Psi_0$ of finitely many
+parameters, which gives the constant $2.30224586\ge\betaint$ in Theorem~\ref{thm:iid} and,
+with an explicit error budget, in Theorem~\ref{thm:integer}. The second is the bound
+$9\,\E X\le2.2519$ of Theorem~\ref{thm:existence}, obtained by ten rounded iterations of the
+map $\RDE$.
+
+Both computations use interval arithmetic with outward rounding, and the second also uses
+floating-point sums with a proved error bound. Their trusted base is the four basic
+operations of the interval library and, for the second, IEEE arithmetic in the summations.
+During the work the library's interval exponential and logarithm were found not to be strict
+enclosures; neither certificate uses them. Appendix~\ref{sec:certificates-detail} states exactly what
+each program certifies, how to reproduce it, and which independent recomputations were made.
+Everything else in the paper is a written proof. All numerical values labelled as floating
+point, in remarks and in Section~\ref{sec:discussion}, are evidence and are not used in any
+proof.
