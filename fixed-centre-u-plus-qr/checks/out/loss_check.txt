@@ -1,0 +1,4 @@
+Certified switched loss <= 79151623/1000000000
+Coarse multisets 30668; positive, possibly contributing multisets 8905
+By factor count, 3 through 25: [68381544, 1692, 2680225, 2052011, 5327239, 141458, 301623, 176762, 71456, 15895, 1589, 93, 8, 6, 5, 5, 4, 3, 2, 1, 1, 1, 0]
+exit=0

@@ -1,0 +1,595 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Sing}{\mathfrak S}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\fb}{\bar f}
+\newcommand{\Fb}{\bar F}
+\DeclareMathOperator{\lpf}{lpf}
+
+\title[A fixed-centre representation $N=u+qr$]{A fixed-centre representation $N=u+qr$\\ with two prescribed prime factors}
+\author{Maxwell Flanagan}
+\date{November 2026}
+
+
+\begin{document}
+\begin{abstract}\sloppy
+We show that for every sufficiently large even $N$ there are at least
+$10^{-3}\Sing(N)N/(\log N)^3$ distinct integers $u$ with $N=u+qr$, where $q,r$ are
+primes with $q\in[\tfrac54N^{1/3},\tfrac32N^{1/3}]$ and
+$r\in[\tfrac25N^{2/3},\tfrac12N^{2/3}]$, and $u$ is a prime or a product of two distinct
+primes, all exceeding $N^{41/1000}$. The proof is a weighted linear sieve on $N-qr$,
+using the bilinear Bombieri--Vinogradov theorem of Bombieri, Friedlander and Iwaniec at level
+$N^{1/2}(\log N)^{-B}$, together with an upper sieve after switching the roles of $u$ and
+$qr$. The numerical input is a frozen table of $132$ rational weights; two limiting
+constants are enclosed by exact integer computations, which are published with the note.
+The constant is asymptotic and ineffective.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Throughout, $N$ is a large even integer, $L=\log N$, and
+\[
+ \Sing(N)=2\prod_{p>2}\Bigl(1-\frac1{(p-1)^2}\Bigr)\prod_{\substack{p\mid N\\ p>2}}\frac{p-1}{p-2}
+\]
+is the binary Goldbach singular series (with the factor $2$ at the prime $2$). Letters
+$p,q,r,\ell$ denote primes. We write $\lpf(u)$ for the least prime factor of $u$.
+
+\begin{theorem}\label{thm:main}
+For every sufficiently large even $N$ there are at least
+\[
+ 10^{-3}\,\Sing(N)\,\frac{N}{(\log N)^3}
+\]
+distinct integers $u$ for which $N=u+qr$ with primes $q,r$ satisfying
+\begin{equation}\label{eq:boxes}
+ \tfrac54N^{1/3}\le q\le\tfrac32N^{1/3},\qquad
+ \tfrac25N^{2/3}\le r\le\tfrac12N^{2/3},
+\end{equation}
+and such that $N/4\le u\le N/2$, $u$ is a prime or a product of two distinct primes, and
+$\lpf(u)>N^{41/1000}$. In each such representation the three or four primes involved are
+pairwise distinct.
+\end{theorem}
+
+More precisely the proof gives the lower bound $(c_0-o(1))\Sing(N)N/L^3$ with
+$c_0=10948380627\cdot10^{-13}$. The $o(1)$ depends on the Siegel--Walfisz theorem
+and is ineffective; no numerical threshold for ``sufficiently large'' is given.
+
+\begin{corollary}\label{cor:wide}
+For every sufficiently large even $N$ there are $\gg\Sing(N)N/(\log N)^2$ distinct $u$ with
+$N=u+qr$, $q,r$ prime, $N^{1/3}<q<2N^{67/200}$, $r\asymp N/q$, $N/4\le u\le N/2$, $u$ a prime
+or a product of two distinct primes, and $\lpf(u)>N^{41/1000}$.
+\end{corollary}
+
+\begin{corollary}\label{cor:disjoint}
+For every sufficiently large even $N$ one can choose $\gg\Sing(N)N^{41/1000}/\log N$ of the
+representations in Corollary~\ref{cor:wide} such that no prime occurs in two of the chosen
+representations.
+\end{corollary}
+
+The summand $u$ may be composite: the theorem does \emph{not} assert that any $u$ is prime.
+The method is subject to the parity phenomenon (Remark~\ref{rem:parity}).
+
+\subsection*{Method in one paragraph}
+Put $X=N^{1/3}$, $Y=N^{2/3}$ and consider the sequence $u=N-qr$ over the box
+\eqref{eq:boxes}. We sift $u$ by primes below $z=N^{1/25}$ and attach a weight
+$W(u)=1-\sum w(\cdot)$, which subtracts a rational coefficient for every set of at most
+four prime factors of $u$ lying in prescribed logarithmic bins. The product $qr$ is a
+convolution of two prime sequences, so Theorem~0(b) of Bombieri--Friedlander--Iwaniec
+\cite{BFI} gives level of distribution $N^{1/2}L^{-B}$ for $u$, uniformly with the residue
+$N$. The linear sieve then gives a lower bound $4H(K_0-o(1))$ for $\sum W(u)$, with $K_0$ an
+explicit integral (Proposition~\ref{prop:direct}). The weight is at most $1$ on integers with
+at most two prime factors, so the only loss comes from $u$ with three or more prime factors.
+We bound their positive weight from above by switching: for fixed $q$ and fixed prime
+factors of $u$ we impose $u\equiv N\pmod q$ and sieve $(N-u)/q=r$ from above, again using
+\cite{BFI}, now with $u$ as the bilinear variable (Proposition~\ref{prop:switch}). Exact
+integer computations certify $K_0\ge0.169436740306$ and that the switched loss is at most
+$2\cdot0.079151623$ in the same units, leaving a positive margin.
+
+\section{Inputs}
+
+\subsection{The bilinear Bombieri--Vinogradov theorem}
+Let $\alpha=(\alpha_m)$ and $\beta=(\beta_n)$ be complex sequences supported on
+$M<m\le2M$ and $N_1<n\le 2N_1$, and put $x=MN_1$. Following \cite[\S1]{BFI}, consider:
+\begin{enumerate}[label=(A\arabic*)]
+\item $M=x^{1-\theta}$, $N_1=x^\theta$ with $\varepsilon\le\theta\le1-\varepsilon$;
+\item for all $d\ge1$, $k\ge1$, $l$ with $(k,l)=1$ and all $A>0$,
+\[
+ \Bigl|\sum_{\substack{n\equiv l\,(k)\\(n,d)=1}}\beta_n-\frac1{\varphi(k)}
+  \sum_{(n,dk)=1}\beta_n\Bigr|\ll_A\|\beta\|N_1^{1/2}\tau(d)^{B_0}(\log N_1)^{-A}.
+\]
+\end{enumerate}
+Write
+\[
+ \Delta_{\alpha*\beta}(c;a)=\sum_{mn\equiv a\,(c)}\alpha_m\beta_n-\frac1{\varphi(c)}\sum_{(mn,c)=1}\alpha_m\beta_n .
+\]
+
+\begin{lemma}[{\cite[Theorem 0(b)]{BFI}}]\label{lem:BFI}
+Assume \textup{(A1)} and \textup{(A2)}. For every $A>0$ there is $B_1=B_1(A,B_0)$ such that
+\[
+ \sum_{c\le x^{1/2}(\log x)^{-B_1}}\ \max_{(a,c)=1}\bigl|\Delta_{\alpha*\beta}(c;a)\bigr|
+   \ll \|\alpha\|\,\|\beta\|\,x^{1/2}(\log x)^{-A},
+\]
+the implied constant depending on $A$, $B_0$ and $\varepsilon$.
+\end{lemma}
+
+Note that the maximum over the residue is \emph{inside} the sum over moduli, and that no
+condition is placed on $\alpha$. We use the lemma only with $a=N$. If $\beta$ is the
+indicator of the primes in an interval $I\subset(N_1,2N_1]$ of length $\gg N_1$, then (A2)
+follows from the Siegel--Walfisz theorem \cite{Wa36} for $k\le(\log N_1)^{C}$ (the condition $(n,d)=1$
+removes at most $\omega(d)\le\tau(d)$ primes), and from the trivial bound
+$\ll N_1/k+1$ for larger $k$. The implied constants are ineffective.
+
+\subsection{The linear sieve}
+Let $\cA=(a_n)$ be a finite nonnegative sequence, $\mathcal P$ a set of primes,
+$P(z)=\prod_{p<z,\,p\in\mathcal P}p$ and $S(\cA,z)=\sum_{(n,P(z))=1}a_n$. Suppose that for
+squarefree $d\mid P(z)$,
+$\cA_d:=\sum_{d\mid n}a_n=g(d)\cX+r_d$ with $g$ multiplicative, $0\le g(p)<1$ and
+\begin{equation}\label{eq:dim1}
+ \prod_{w\le p<w'}(1-g(p))^{-1}\le\frac{\log w'}{\log w}\Bigl(1+\frac{K}{\log w}\Bigr)
+ \qquad(2\le w<w').
+\end{equation}
+Put $V(z)=\prod_{p\mid P(z)}(1-g(p))$ and $s=\log D/\log z$. Let $F,f$ be the functions
+of the linear sieve: $sF(s)=2e^\gamma$ for $0<s\le3$, $f(s)=0$ for $0<s\le2$, and
+$(sF(s))'=f(s-1)$ for $s>3$, $(sf(s))'=F(s-1)$ for $s>2$.
+
+\begin{lemma}[Linear sieve; see {\cite{Iw80,JR65}}, {\cite[Ch.~8]{HR}}, {\cite[Chs.~11--12]{FI}}]\label{lem:sieve}
+Under \eqref{eq:dim1}, for $z\le D$,
+\[
+ \cX V(z)\bigl(f(s)-o(1)\bigr)-R\ \le\ S(\cA,z)\ \le\ \cX V(z)\bigl(F(s)+o(1)\bigr)+R,
+ \qquad R=\sum_{\substack{d<D\\ d\mid P(z)}}|r_d|,
+\]
+where $o(1)\to0$ as $D\to\infty$, uniformly in $s\ge1$ and depending only on $K$.
+\end{lemma}
+
+If $D<z$ the upper bound remains true with $F(s)=2e^\gamma/s$: indeed
+$S(\cA,z)\le S(\cA,D^{1/2})$, and the lemma at sifting limit $D^{1/2}$ gives
+$\cX V(D^{1/2})(e^\gamma+o(1))+R$, while $V(D^{1/2})/V(z)\sim\log z/\log D^{1/2}=2/s$ by
+\eqref{eq:dim1} and Mertens. The lower bound $S\ge0$ is trivial for $s\le2$.
+
+We use the normalized functions
+\[
+ \Fb(s)=\frac{sF(s)}{2e^\gamma},\qquad \fb(s)=\frac{sf(s)}{2e^\gamma}.
+\]
+Then $\Fb=1$ on $(0,3]$, $\fb=0$ on $(0,2]$, both are continuous and nondecreasing, and
+$\Fb'(s)=\fb(s-1)/(s-1)$ for $s>3$, $\fb'(s)=\Fb(s-1)/(s-1)$ for $s>2$.
+
+\subsection{The local factor}
+For $\ell$ prime put $g(\ell)=1/(\ell-1)$ if $\ell\nmid N$ and $g(\ell)=0$ if $\ell\mid N$
+(in particular $g(2)=0$). Condition \eqref{eq:dim1} holds with an absolute $K$, and by
+Mertens' theorem, uniformly in even $N$,
+\begin{equation}\label{eq:Vz}
+ V(w):=\prod_{\ell<w}(1-g(\ell))=(1+o(1))\,\Sing(N)\,\frac{e^{-\gamma}}{\log w}\qquad(w=N^{c},\ c>0\text{ fixed}),
+\end{equation}
+since $(1-\frac1{\ell-1})(1-\frac1\ell)^{-1}=1-\frac1{(\ell-1)^2}$ for $\ell\nmid N$,
+$(1-\frac1\ell)^{-1}=(1-\frac1{(\ell-1)^2})\frac{\ell-1}{\ell-2}$ for odd $\ell\mid N$, the
+factor at $2$ is $2$, and the primes $\ell\mid N$ with $\ell\ge w$ number $O_c(1)$.
+
+\section{The weight and the frozen table}\label{sec:weights}
+
+Put $a=1/25$, $d=1/2$, $h=23/800$ and, for $0\le j\le14$, the bins
+$\mathcal I_j=[a+jh,\,a+(j+1)h)=[\frac{32+23j}{800},\frac{55+23j}{800})$. All
+remaining exponents in $[377/800,1]$ form an unmarked range carrying no weight. For a
+prime $p$ write $x_p=\log p/\log N$.
+
+The table (file \texttt{checks/frozen/weights.txt}) lists $132$ nonzero rational numbers
+$w(\mathbf b)\in10^{-5}\mathbb Z$ indexed by nondecreasing tuples $\mathbf b=(b_1\le\dots\le
+b_k)$ of bin indices, $1\le k\le4$ ($14$ singletons, $37$ pairs, $53$ triples, $28$
+quadruples). Every listed tuple satisfies $\sum_i (55+23b_i)<400$, i.e.\ the right
+endpoints of its bins sum to less than $d$; the least gap is $19/800$. Unlisted tuples have
+weight $0$. For an integer $n$ let
+\[
+ W(n)=1-\sum_{e}w(\mathbf b(e)),
+\]
+where $e$ runs over the squarefree divisors of $n$ that are products of $1$ to $4$ distinct
+primes $\ge z:=N^{a}$ with all $x_p$ in marked bins, and $\mathbf b(e)$ is the sorted
+tuple of their bin indices. For squarefree $n$ this subtracts the weight of every subset of
+at most four prime factors of $n$ (two factors in the same bin give a tuple with a
+repeated index). Since every $z$-rough $n<N$ has $\Omega(n)\le24$, $|W(n)|\le C_W$ on
+$z$-rough $n<N$ for an absolute $C_W$.
+
+\begin{lemma}\label{lem:Wle1}
+If $n\in[N/4,N/2]$ is squarefree, $z$-rough, and $\Omega(n)\le2$, then $W(n)\le1$.
+\end{lemma}
+\begin{proof}
+If $n=p$ then $x_p>1-2/L$ is unmarked and $W=1$. If $n=p_1p_2$, $p_1<p_2$, then
+$p_2>\sqrt{N/4}$, so $x_{p_2}$ is unmarked and $W(n)=1-w(b(p_1))$ if $x_{p_1}$ is marked
+($W=1$ otherwise). The verifier checks $w(b)\ge0$ for every singleton, and in fact
+$w(i)+w(j)+w(i,j)\ge0$ for all pairs of bins including the unmarked range.
+\end{proof}
+
+For real $x=(x_1,\dots,x_k)$ with $x_i\ge a$, let $W(x)$ be defined by the same rule
+(subsets of positions; positions in the unmarked range carry no weight), and
+$W_+=\max(W,0)$. On the simplex $\Delta_k=\{x\in[a,1]^k:\sum x_i=1\}$ put
+\[
+ I_k(\psi)=\frac1{k!}\int_{\Delta_k}\frac{\psi(x)}{x_1\cdots x_k}\,dx_1\cdots dx_{k-1},
+ \qquad I=\sum_{k=3}^{24}I_k(W_+).
+\]
+(The face $k=25$ of $\Delta_k$ has zero volume.) For a tuple $\mathbf b$ of order $k$ with
+multiplicities $c_j$ and $t=\sum x_i$, put
+\[
+ C_{\mathbf b}(G)=\frac1{\prod_j c_j!}\int_{\mathcal I_{b_1}\times\cdots\times\mathcal I_{b_k}}
+  \frac{G((d-t)/a)}{1-t/d}\ \frac{dx_1\cdots dx_k}{x_1\cdots x_k},
+\]
+and
+\[
+ K_0=\fb(d/a)-\sum_{w(\mathbf b)>0}w(\mathbf b)\,C_{\mathbf b}(\Fb)+\sum_{w(\mathbf b)<0}|w(\mathbf b)|\,C_{\mathbf b}(\fb).
+\]
+Here $d/a=12.5$, and on each box $(d-t)/a\ge 19/32$.
+
+\begin{proposition}[Integer certificates]\label{prop:cert}
+\[
+ 0.169436740306\le K_0\le 0.175340168998,\qquad I\le 0.079151623 .
+\]
+\end{proposition}
+The proof is a finite exact computation, described in Section~\ref{sec:cert}.
+
+\section{The direct lower bound}
+
+Fix $\kappa\in[1/3,67/200]$ and put $X=N^\kappa$, $Y=N^{1-\kappa}$,
+$\mathcal Q=\{q\text{ prime}:\tfrac54X\le q\le\tfrac32X,\ q\nmid N\}$,
+$\mathcal R=\{r\text{ prime}:\tfrac25Y\le r\le\tfrac12Y,\ r\nmid N\}$. (Primes dividing
+$N$ remove $O(X+Y)$ pairs, which is negligible below.) Put
+\[
+ H=H_\kappa(N)=\Sing(N)\,\frac{|\mathcal Q|\,|\mathcal R|}{L}
+  \sim\frac{\Sing(N)N}{40\kappa(1-\kappa)L^3}.
+\]
+For $(q,r)\in\mathcal Q\times\mathcal R$ put $u=N-qr\in[N/4,N/2]$. Since $q,r\nmid N$,
+$(u,N)=1$ and neither $q$ nor $r$ divides $u$; and $u$ determines $(q,r)$, since $qr=N-u$
+and $\mathcal Q,\mathcal R$ lie in disjoint ranges. All statements below are uniform in
+$\kappa\in[1/3,67/200]$.
+
+\begin{proposition}\label{prop:direct}
+Let $\cA=(a_n)$, $a_n=\#\{(q,r)\in\mathcal Q\times\mathcal R:N-qr=n\}$. Then
+\[
+ \sum_{(n,P(z))=1}a_n\,W(n)\ \ge\ 4H\,(K_0-o(1)),
+\]
+where $P(z)=\prod_{\ell<z,\ \ell\nmid N}\ell$.
+\end{proposition}
+
+\begin{proof}
+\emph{Level of distribution.} Let $m$ be squarefree. If $(m,N)>1$ then $\cA_m=0$, since a
+common prime would divide $qr$. If $(m,N)=1$, then
+$\cA_m=\#\{(q,r):qr\equiv N\ (m)\}$. Apply Lemma~\ref{lem:BFI} with
+$\alpha=\mathbf 1_{\mathcal Q}$, $\beta=\mathbf 1_{\mathcal R}$ (supports inside dyadic
+ranges, $x\asymp N$, $\theta=1-\kappa\in[\frac{133}{200},\frac23]$) and $a=N$:
+with $D=N^{1/2}L^{-B}$ and $B$ large in terms of $A$,
+\[
+ \sum_{m\le D,\ (m,N)=1}\Bigl|\cA_m-\frac{\#\{(q,r):(qr,m)=1\}}{\varphi(m)}\Bigr|\ll N L^{-A}.
+\]
+Replacing $\#\{(q,r):(qr,m)=1\}$ by $\cX:=|\mathcal Q||\mathcal R|$ costs at most
+$(\omega_{\mathcal Q}(m)|\mathcal R|+\omega_{\mathcal R}(m)|\mathcal Q|)/\varphi(m)$, where
+$\omega_{\mathcal Q}(m)$ counts prime factors of $m$ in $\mathcal Q$; summed over $m\le D$
+this is $\ll|\mathcal R|\sum_{\ell\in\mathcal Q}\frac{L}{\ell-1}+|\mathcal Q|\sum_{\ell\in\mathcal R}\frac{L}{\ell-1}\ll X+Y$,
+using $\sum_{m\le D,\ \ell\mid m}1/\varphi(m)\ll\log D/(\ell-1)$. Hence
+$\cA_m=g(m)\cX+r_m$ with $g$ as in \eqref{eq:Vz} and
+$\sum_{m\le D}\mu^2(m)|r_m|\ll NL^{-A}+X+Y$.
+
+\emph{Sieve identity.} For every $n$,
+\[
+ \mathbf 1_{(n,P(z))=1}W(n)=\mathbf 1_{(n,P(z))=1}-\sum_e w(\mathbf b(e))\,\mathbf 1_{e\mid n}\mathbf 1_{(n,P(z))=1},
+\]
+with $e$ as in Section~\ref{sec:weights}, so
+\[
+ \sum_{(n,P(z))=1}a_nW(n)=S(\cA,z)-\sum_e w(\mathbf b(e))\,S(\cA_e,z),
+\]
+where $\cA_e=(a_n\mathbf 1_{e\mid n})$. Since the prime factors of $e$ are $\ge z$, for
+$d\mid P(z)$ we have $(\cA_e)_d=\cA_{ed}=g(e)g(d)\cX+r_{ed}$. Apply the lower bound of
+Lemma~\ref{lem:sieve} to $S(\cA,z)$ (level $D$, $s=\log D/\log z=12.5-o(1)$), the upper
+bound to $S(\cA_e,z)$ when $w(\mathbf b(e))>0$, and the lower bound when $w(\mathbf b(e))<0$,
+each at level $D_e=D/e$ with $s_e=\log D_e/\log z=(d-t_e)/a-o(1)$, $t_e=\log e/L$. Since
+the bins of every tuple have right endpoints summing to at most $d-19/800$, $D_e\ge
+N^{19/800}L^{-B}\to\infty$ uniformly, so the $o(1)$ of the sieve is uniform. (For
+$s_e<1$ use the extended upper bound; for $s_e\le2$ the lower bound is $0$.)
+
+\emph{Remainders.} Each $m=ed$ with $d\mid P(z)$ determines $e$ as its $z$-rough part, the
+sieve coefficients are bounded by $1$ in absolute value, and the weights are bounded, so
+all remainders together are $\ll\sum_{m\le D}\mu^2(m)|r_m|\ll NL^{-A}+X+Y=o(H)$.
+
+\emph{Main terms.} By \eqref{eq:Vz}, $\cX V(z)=(1+o(1))\,25e^{-\gamma}H$. For $G\in\{F,f\}$
+we have $25e^{-\gamma}G(s)=4\bar G(s)/(1-t/d)$ when $s=(d-t)/a$, because $25a=1$ and
+$2d=1$. Further, for fixed $k$ and a fixed box of bins with multiplicities $c_j$, and any
+continuous $\Phi$,
+\[
+ \sum_{e}g(e)\,\Phi(t_e)=\frac1{\prod_jc_j!}\int\Phi(x_1+\dots+x_k)\frac{dx_1\cdots dx_k}{x_1\cdots x_k}+o(1)
+\]
+by the prime number theorem and partial summation; the $e$ with $(e,N)>1$ (for which
+$g(e)=0$) and the coincidences $p_i=p_j$ omitted from ordered tuples cost
+$O(\sum_{p\ge z}p^{-2}+\sum_{p\mid N,p\ge z}p^{-1})=o(1)$. The kernels $\bar G((d-t)/a)/(1-t/d)$ are continuous and bounded on each box, and the passage from $s_e$ to $(d-t_e)/a$
+is handled by continuity of $\Fb,\fb$. Collecting terms gives
+$S(\cA,z)-\sum_e w\,S(\cA_e,z)\ge4H(K_0-o(1))$.
+\end{proof}
+
+The sifted $n$ with $\ell^2\mid n$ for some $\ell\ge z$ contribute
+$\ll C_W\sum_{\ell\ge z}N/\ell^2\ll N/z=o(H)$ (each $n$ comes from at most one pair), so
+the same lower bound holds for the sum restricted to squarefree $n$.
+
+\section{The switched upper bound}
+
+\begin{proposition}\label{prop:switch}
+Let $2\le k\le24$ and let $\psi\ge0$ be a bounded symmetric function on $\Delta_k$ which is
+constant on each cell of a fixed finite partition of $[a,1]^k$ into products of intervals.
+Then, uniformly in $\kappa\in[1/3,67/200]$,
+\[
+ \sum_{\substack{(q,r)\in\mathcal Q\times\mathcal R\\ u=N-qr\ \text{squarefree},\ \lpf(u)\ge z,\ \Omega(u)=k}}\psi(x_{p_1},\dots,x_{p_k})
+ \ \le\ \bigl(C_\kappa I_k(\psi)+o(1)\bigr)H,
+ \qquad C_\kappa=\frac{2(1-\kappa)}{1/2-\kappa},
+\]
+where $p_1,\dots,p_k$ are the prime factors of $u$. In particular $C_{1/3}=8$ and
+$C_\kappa\le C_{67/200}=532/66$.
+\end{proposition}
+
+\begin{proof}
+Fix $\xi\in(0,1/(100k))$. Partition $[z,N]$ into intervals $(P,P']$ with
+$1+\xi/2\le P'/P\le1+\xi$, refining the points $N^{c}$ for every endpoint $c$ of the
+given partition (and $z$). This is possible because consecutive such points differ by a
+fixed power of $N$. A \emph{box} $\mathfrak b=I_1\times\dots\times I_k$ is a product of
+these intervals; there are $O_{\xi}(L^k)$ boxes, and $\psi$ is constant on each, say
+$\psi(\mathfrak b)$ (cells meeting the simplex only in a boundary set can be assigned
+either value: they have vanishing limiting measure, see Step~4).
+
+\emph{Step 1: majorant.} Write each relevant $u$ as an ordered product $p_1\cdots p_k$ in
+$k!$ ways and divide by $k!$. Allowing also tuples with repeated primes only increases the
+(nonnegative) sum. For $q\in\mathcal Q$ put $J_q=N-q[\frac25Y,\frac12Y]$, an interval of
+length $qY/10$, and call $\mathfrak b$ admitted for $q$ if its product range
+$[\prod\min I_i,\prod\max I_i]$ meets $J_q$. Then
+\[
+ \text{LHS}\le\frac1{k!}\sum_{q\in\mathcal Q}\sum_{\mathfrak b\text{ adm.}}\psi(\mathfrak b)\,
+ \#\Bigl\{(p_1,\dots,p_k)\in\mathfrak b:\ p_1\cdots p_k\equiv N\ (q),\
+ \frac{N-p_1\cdots p_k}{q}\in\mathcal R\Bigr\}.
+\]
+Every admitted product lies in $J_q^+$, the interval $J_q$ enlarged by
+$O(k\xi N)$ at each end; this stays inside $[N/8,3N/4]$.
+
+\emph{Step 2: switching and the upper sieve.} For fixed $q$ and $\mathfrak b$ let
+$\cB=\cB_{q,\mathfrak b}$ be the sequence of $v=(N-p_1\cdots p_k)/q$ over tuples in
+$\mathfrak b$ with $p_1\cdots p_k\equiv N\ (q)$. Each $r\in\mathcal R$ is a prime exceeding
+$z_r:=D_r^{1/2}$, where $D_r=N^{1/2}/(2XL^{b})$, and $r\nmid N$, so the count in Step~1 is at
+most $S(\cB,z_r)$ with sifting set $\{\ell\nmid N\}$. For squarefree $d\mid P(z_r)$,
+\[
+ \cB_d=\#\{(p_1,\dots,p_k)\in\mathfrak b:\ p_1\cdots p_k\equiv N\ (qd)\},
+\]
+because $d\mid v$ and $q\mid N-p_1\cdots p_k$ together mean $qd\mid N-p_1\cdots p_k$. Here
+$d<D_r<q$, so $(q,d)=1$, $(qd,N)=1$, and
+$qd\le\tfrac32X D_r<N^{1/2}L^{-b}$. Moreover $qd$ determines $q$: two elements of
+$\mathcal Q$ have product $>N^{2/3}>N^{1/2}$.
+
+Write the tuples as $mn$ with $\beta=\mathbf 1_{\text{primes in }I_k}$ and $\alpha$ the
+$(k-1)$-fold convolution of the prime indicators of $I_1,\dots,I_{k-1}$ (so
+$0\le\alpha_m\le(k-1)!$). The scale of $n$ is $N^{\theta}$ with
+$\theta\in[a,1-(k-1)a]\subset[\frac1{25},\frac{24}{25}]$ (up to $O(1/L)$), so (A1)
+holds with $\varepsilon=1/26$; (A2) holds for $\beta$ because $I_k$ has length
+$\ge(\xi/2)\min I_k$; supports lie in $O(1)$ dyadic ranges. Lemma~\ref{lem:BFI} with
+$a=N$ and modulus $c=qd$ gives
+\[
+ \cB_d=\frac{Z_{\mathfrak b}}{(q-1)\varphi(d)}+r_{q,\mathfrak b}(d),\qquad
+ Z_{\mathfrak b}=\sum_{n}(\alpha*\beta)(n),
+\]
+where $r_{q,\mathfrak b}(d)=\Delta_{\alpha*\beta}(qd;N)-E_{\mathfrak b}(qd)$ and
+$E_{\mathfrak b}(c)=\varphi(c)^{-1}\sum_{(n,c)>1}(\alpha*\beta)(n)$ is the cost of replacing the
+coprime mass by $Z_{\mathfrak b}$. Thus $\cB$ has $\cX=Z_{\mathfrak b}/(q-1)$ and local
+density $g$ as in \eqref{eq:Vz}. The upper bound of Lemma~\ref{lem:sieve} at $s=2$
+($F(2)=e^\gamma$) and \eqref{eq:Vz} give
+\[
+ S(\cB,z_r)\le\frac{Z_{\mathfrak b}}{q-1}\,\Sing(N)\,\frac{1+o(1)}{\log z_r}+\sum_{d<D_r,\ d\mid P(z_r)}|r_{q,\mathfrak b}(d)|,
+ \qquad \log z_r=\tfrac12(\tfrac12-\kappa)L+O(\log L).
+\]
+
+\emph{Step 3: remainders.} Since $c=qd$ determines $(q,d)$,
+\[
+ \sum_{q}\sum_{d}|r_{q,\mathfrak b}(d)|\le\sum_{c\le N^{1/2}L^{-b}}\max_{(a,c)=1}|\Delta_{\alpha*\beta}(c;a)|+\sum_{c\le N^{1/2}}E_{\mathfrak b}(c).
+\]
+The first sum is $\ll_\xi NL^{-A}$ by Lemma~\ref{lem:BFI}. For the second, every prime
+factor $\ell$ of a tuple product is $\ge z$, so
+$\sum_{c}E_{\mathfrak b}(c)\le\sum_n(\alpha*\beta)(n)\sum_{\ell\mid n}\sum_{c\le N^{1/2},\ \ell\mid c}\varphi(c)^{-1}\ll kZ_{\mathfrak b}L/z$.
+Since $\sum_{\mathfrak b}Z_{\mathfrak b}\le k!\,N$, all remainders over the
+$O_\xi(L^k)$ boxes total $\ll_\xi NL^{k-A}+NL/z=o(H)$ for $A$ large.
+
+\emph{Step 4: the product masses.} For each $q$,
+\[
+ \frac1{k!}\sum_{\mathfrak b\text{ adm.}}\psi(\mathfrak b)Z_{\mathfrak b}
+ \le\frac{|J_q|}{L}\bigl(I_k(\psi)+O_\psi(\xi)+o(1)\bigr).
+\]
+Indeed the left side is at most $\frac1{k!}\sum\psi(p_1,\dots,p_k)$ over ordered tuples of
+primes $\ge z$ with product in $J_q^+$, and $|J_q^+|=|J_q|+O(k\xi N)=|J_q|(1+O(\xi))$
+uniformly. Fix $p_1,\dots,p_{k-1}$ with product $P$; the last prime runs over an interval
+whose endpoints are fixed multiples of $N/P\ge N^{a}$, intersected with a cell of the
+partition, and the prime number theorem counts it with relative error $o(1)$ uniformly.
+Partial summation over $p_1,\dots,p_{k-1}$ then yields the integral $I_k(\psi)$, since
+$\log(p_1\cdots p_k)/L=1+O(1/L)$ on $J_q^+$. Boundary faces of the cells have zero limiting
+measure: one first removes a neighbourhood of width $\eta$ around them, at cost
+$O_\psi(\eta)$, and lets $\eta\to0$.
+
+\emph{Step 5: summation over $q$.} Combining Steps 2--4 and summing over $q$,
+\[
+ \text{LHS}\le\frac{2\Sing(N)(1+o(1))}{(\frac12-\kappa)L^2}\bigl(I_k(\psi)+O(\xi)\bigr)\sum_{q\in\mathcal Q}\frac{|J_q|}{q-1}+o(H).
+\]
+Here $\sum_q|J_q|/(q-1)=(1+o(1))|\mathcal Q|Y/10$ and
+$|\mathcal R|=(1+o(1))(Y/10)/((1-\kappa)L)$, so the main term is
+$C_\kappa(I_k(\psi)+O(\xi))H(1+o(1))$. Let $N\to\infty$ and then $\xi\to0$.
+All inputs (Lemma~\ref{lem:BFI} with $\varepsilon=1/26$, Lemma~\ref{lem:sieve}, the prime
+number theorem on intervals of fixed relative shape) are uniform for $\kappa$ in the compact
+range, so the $o(1)$ is uniform in $\kappa$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main} and the corollaries}
+
+Let $\kappa\in[1/3,67/200]$ and classify the pairs $(q,r)$ with $u=N-qr$ squarefree and
+$z$-rough:
+$\mathcal G$, those with $\Omega(u)\le2$ and $\lpf(u)>N^{41/1000}$;
+$\mathcal S$, those with $u=p_1p_2$, $N^{1/25}\le p_1\le N^{41/1000}$;
+$\mathcal B$, those with $\Omega(u)\ge3$. By Proposition~\ref{prop:direct} and the
+remark following it,
+\[
+ 4H(K_0-o(1))\le\sum_{\mathcal G}W+\sum_{\mathcal S}W+\sum_{\mathcal B}W .
+\]
+By Lemma~\ref{lem:Wle1}, $\sum_{\mathcal G}W\le|\mathcal G|$. On $\mathcal B$,
+$W\le W_+$, and Proposition~\ref{prop:switch} with $\psi=W_+$ (which is constant on products
+of bins) gives $\sum_{\mathcal B}W\le(C_\kappa I+o(1))H$. On $\mathcal S$ the smaller factor
+lies in bin $\mathcal I_0=[0.04,0.06875)$ and the larger in the unmarked range, so
+$W=1-w(0)=0.16705$; Proposition~\ref{prop:switch} with $k=2$ and $\psi=\mathbf 1[\min x_i\le0.041]$
+gives
+\[
+ \sum_{\mathcal S}W\le0.16705\,\bigl(C_\kappa I_2(\psi)+o(1)\bigr)H,\qquad
+ I_2(\psi)=\int_{0.04}^{0.041}\frac{dx}{x(1-x)}\le\frac{0.001}{0.04\cdot0.96}.
+\]
+Put $J_0=0.16705\cdot0.001/(0.04\cdot0.96)$. Therefore
+\begin{equation}\label{eq:final}
+ |\mathcal G|\ \ge\ 4H\Bigl(K_0-\frac{C_\kappa}{4}(I+J_0)-o(1)\Bigr).
+\end{equation}
+Distinct pairs give distinct $u$, and $u\in\mathcal G$ has all the properties in the
+theorem; its prime factors differ from $q,r$ because $q,r\nmid N$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $\kappa=1/3$, so $C_\kappa/4=2$ and $4H\sim\frac{9}{20}\Sing(N)N/L^3$. By
+Proposition~\ref{prop:cert},
+\[
+ K_0-2(I+J_0)\ge0.169436740306-2\cdot0.079151623-\tfrac{3341}{384000}
+ =\frac{3649460209}{1500000000000},
+\]
+and $\frac9{20}\cdot\frac{3649460209}{1500000000000}=\frac{10948380627}{10^{13}}>10^{-3}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:wide}]
+For $0\le i\le\frac{L}{600\log2}-1$ take $X_i=2^iN^{1/3}$, so $\kappa_i\in[1/3,67/200]$. The
+$q$-ranges $[\frac54X_i,\frac32X_i]$ are disjoint. Since $C_\kappa/4\le133/66$,
+\eqref{eq:final} and Proposition~\ref{prop:cert} give at least
+\[
+ 4H_{\kappa_i}\bigl(0.169436740306-\tfrac{133}{66}(0.079151623+J_0)-o(1)\bigr)\ge 0.0011\cdot 4H_{\kappa_i}
+\]
+values of $u$ for each $i$, with $o(1)$ uniform in $i$. In every representation $q$ is the
+smaller prime factor of $N-u$, so the sets for different $i$ are disjoint. Summing
+$\gg\Sing(N)N/L^3$ over $\gg L$ indices gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:disjoint}]
+Regard each representation from Corollary~\ref{cor:wide} as the set of its primes (three or
+four). A marker $q$ lies in $O(N^{2/3})$ representations, a prime $r$ in $O(N^{0.335})$.
+A prime $\ell\mid u$ either equals $u$ (one representation) or $u=\ell s$ with
+$s>N^{0.041}$ prime and $s\le N/\ell$, so $\ell$ lies in $\ll N/(\ell\log N)\ll N^{0.959}/L$
+representations. A greedy choice therefore keeps $\gg(\Sing(N)N/L^2)/(N^{0.959}/L)$
+pairwise prime-disjoint representations.
+\end{proof}
+
+If at some large even $N$ none of the $u$ produced is prime, then every representation
+selected in Corollary~\ref{cor:disjoint} consists of four distinct primes,
+$N=p_1p_2+qr$.
+
+\section{The integer certificates}\label{sec:cert}
+
+All three verifiers use only the Python standard library and integer arithmetic, with
+outward rounding at every step.
+
+\subsection{The direct coefficient}
+\texttt{direct\_check.py} (mesh $M=512$) encloses $\Fb,\fb$ on the grid $s=i/R$,
+$R=32M$, by integers with denominator $10^{14}$. Starting from $\Fb=1$ on $(0,3]$ and
+$\fb=0$ on $(0,2]$, the increment of $\fb$ (resp.\ $\Fb$) on $[(i-1)/R,i/R]$ is enclosed,
+by monotonicity, between $\bar G_{\rm lo}((j-1)/R)/j$ and $\bar G_{\rm hi}(j/R)/(j-1)$, $j=i-R$,
+where $\bar G$ is the opposite function. Each bin is split into $M$ cells of width $23$ in
+units $1/(800M)$; on a cell $[l,r]$, $\int dx/x$ lies between $2(r-l)/(l+r)$ and
+$(r-l)(l+r)/(2lr)$ by convexity. Products of cell masses are computed by exact
+polynomial multiplication (packed into base-$2^{256}$ digits; since every mass vector sums
+to at most $10^{14}$ and $(10^{14})^4<2^{256}$, there are no carries). For a product cell with
+total index $i$ the parameter $(d-t)/a$ lies between two grid points, and the kernel is
+bounded below by $G(s_{\rm lo})\cdot 400M/s_{\rm hi}$ and above by
+$G(s_{\rm hi})\cdot400M/s_{\rm lo}$ (both $\bar G$ nondecreasing). The output is
+$169436740306\le10^{12}K_0\le175340168998$. The verifier also checks the table format,
+$\sum(55+23b_i)<400$, and the pair inequalities used in Lemma~\ref{lem:Wle1}.
+
+\subsection{The loss integral}
+\texttt{loss\_check.py} uses a fine grid of width $1/800$ aligned with the bins. On a
+fine cell with lower indices $n_i$ (so $\sum n_i=800-e$, $1\le e\le k-1$), $1/x_i\le
+800/n_i$, and the $(k-1)$-dimensional volume of the simplex slice is
+$800^{1-k}A(k-1,e-1)/(k-1)!$ with $A$ the Eulerian numbers. Grouping ordered tuples by
+the sorted multiset of their bins removes the $1/k!$ up to the factor $1/\prod r_b!$,
+where $r_b$ are the bin multiplicities. The coefficients of
+$\prod_b(\sum_{i\in b}t^i/i)^{r_b}/\prod r_b!$ are bounded above by integers in units
+$10^{-17}$, rounding up at each step. The verifier visits all $30{,}668$ sorted multisets
+(pruning when the lower indices already reach $800$), of which $8{,}905$ have positive
+weight and can meet the simplex, and returns $I\le79151623/10^9$.
+
+\subsection{Arithmetic of the margin}
+\texttt{consequences\_check.py} verifies in exact rationals that $1-w(0)=16705/10^5$, the
+strip charge $2J_0=3341/384000$, the margin $3649460209/(1.5\cdot10^{12})$, the final
+coefficient $10948380627/10^{13}$, and $K_0^{\rm lo}-\frac{133}{66}(I+J_0)>0.0011$. It also
+recomputes the finite control counts at $N=65536$ and $N=10^6$ ($7$ and $81$ prime $u$,
+$12$ and $203$ semiprime $u$ in the boxes \eqref{eq:boxes} with $\lpf(u)>N^{41/1000}$).
+These finite counts illustrate the definitions only and play no role in the proof.
+
+\subsection{Independent re-implementation}
+A separate engine, written from the definitions without the code above, encloses $K_0$
+and $I$ by exact piecewise-polynomial densities and Taylor models of $\Fb,\fb$ in
+interval arithmetic (\texttt{mpmath.iv}). It gives
+$K_0\in[0.1723885677312,\,0.1723885677347]$ and
+$I\in[0.0781098453629,\,0.0781098453631]$, inside the certified enclosures. The proof uses
+only the certified integer bounds.
+
+\section{Limitations and remarks}
+
+\begin{remark}[Parity]\label{rem:parity}
+The argument cannot force $u$ prime. For this table, even an upper sieve charging
+semiprimes at exactly their expected density would overspend the lower estimate: on the
+two-factor simplex the positive weight has mass $I_2>1.3685$, while
+$4\cdot0.175340168998<0.702$, so the scalar upper coefficient on two-factor rows would
+have to be below $0.513$ (checked exactly by \texttt{consequences\_check.py}). This is the
+classical parity obstruction in this normalization; it says nothing about the actual
+primes.
+\end{remark}
+
+\begin{remark}[What is not claimed]
+No numerical value of $N_0$ is given; the Siegel--Walfisz input makes the $o(1)$
+ineffective. No claim of optimality of the weights is made. No priority or novelty claim
+is made beyond the fact that the statement was not found in the sources checked: Chen's
+theorem and its variants \cite{Chen,Wu}, the two-almost-prime result of Togashi and
+Uchiyama \cite{TU}, and the weighted sieve with switching of Matom\"aki and Zuniga Alterman
+\cite{MZA}. Those statements do not prescribe these size boxes, but a broader search has
+not been done, and a simpler choice of weights might give the same result. A separate
+addendum (with exponent $896/249$) that relies on a moving-residue distribution input of
+Lichtman is excluded from this note and is not claimed here.
+\end{remark}
+
+\section*{Status and use of AI}
+This note was produced with substantial assistance from AI systems (Anthropic Claude,
+OpenAI Codex), which drafted the proofs, the weight table and the verifiers. All review to
+date is by AI systems; no human specialist has refereed this work. There is no
+proof-assistant formalization: the analytic argument is a written proof only, and the
+finite certificates are exact integer computations whose source code is published with the
+note.
+
+\begin{thebibliography}{99}
+\bibitem{BFI} E. Bombieri, J. B. Friedlander and H. Iwaniec, \emph{Primes in arithmetic
+progressions to large moduli}, Acta Math.\ \textbf{156} (1986), 203--251.
+\bibitem{Chen} J. R. Chen, \emph{On the representation of a larger even integer as the sum
+of a prime and the product of at most two primes}, Sci.\ Sinica \textbf{16} (1973), 157--176.
+\bibitem{FI} J. Friedlander and H. Iwaniec, \emph{Opera de Cribro}, Amer.\ Math.\ Soc.\
+Colloq.\ Publ.\ \textbf{57}, Amer.\ Math.\ Soc., Providence, RI, 2010.
+\bibitem{HR} H. Halberstam and H.-E. Richert, \emph{Sieve Methods}, Academic Press,
+London, 1974.
+\bibitem{Iw80} H. Iwaniec, \emph{Rosser's sieve}, Acta Arith.\ \textbf{36} (1980), 171--202.
+\bibitem{JR65} W. B. Jurkat and H.-E. Richert, \emph{An improvement of Selberg's sieve
+method I}, Acta Arith.\ \textbf{11} (1965), 217--240.
+\bibitem{MZA} K. Matom\"aki and S. Zuniga Alterman, \emph{Weighted sieves with switching}, Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{179} (2025), no.~2, 351--372; doi:10.1017/S0305004125000258.
+\bibitem{TU} A. Togashi and S. Uchiyama, \emph{On the representation of large even
+integers as sums of two almost primes.\ I}, J. Fac.\ Sci.\ Hokkaido Univ.\ Ser.\ I
+\textbf{18} (1964), 60--68. % unverified: issue number (no. 1--2) removed
+\bibitem{Wa36} A. Walfisz, \emph{Zur additiven Zahlentheorie.\ II}, Math.\ Z.\
+\textbf{40} (1936), 592--607.
+\bibitem{Wu} J. Wu, \emph{Chen's double sieve, Goldbach's conjecture and the twin prime
+problem, 2}, Acta Arith.\ \textbf{131} (2008), no.~4, 367--387; doi:10.4064/aa131-4-5; arXiv:0709.3764.
+\end{thebibliography}
+
+\end{document}

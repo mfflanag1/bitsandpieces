@@ -1,0 +1,3 @@
+Base numerator bounds 3509031817641 3509211731459
+Direct numerator bounds 169436740306 175340168998 denominator 1000000000000
+exit=0

@@ -1,0 +1,24 @@
+PASS T1 exact vanishing beyond support and exact mass, bins (0,) 
+PASS T1 exact vanishing beyond support and exact mass, bins (0, 0) 
+PASS T1 exact vanishing beyond support and exact mass, bins (0, 3, 7) 
+PASS T1 exact vanishing beyond support and exact mass, bins (1, 1, 1, 4) 
+PASS T1 exact vanishing beyond support and exact mass, bins (0, 0, 0, 0, 2, 5) 
+PASS T1 exact vanishing beyond support and exact mass, bins (0, 15) 
+PASS T1 exact vanishing beyond support and exact mass, bins (2, 2, 15) 
+PASS T1 exact vanishing beyond support and exact mass, bins (0, 0, 0, 0, 0, 0, 1, 1) 
+PASS T2 W_c binomial formula equals brute-force subset sum on 3000 random multisets 
+PASS T3 fbar enclosures meet log(s-1) at the 64 grid points of (2,4], widths < 1e-24 
+PASS T3 Fbar(5) vs quadrature 1.40609163349502223801718129782
+PASS T3 fbar(6) vs nested quadrature 1.68420169205483911629230523987
+PASS T3 Fbar, fbar nondecreasing and Fbar >= fbar >= 0 on the grid 
+PASS T4 box (0,) F vs quadrature [1.90053081560546, 1.90053081560583] quad 1.90053081560547
+PASS T4 box (13,) F vs quadrature [0.472643645864876, 0.472643645864877] quad 0.472643645864876
+PASS T4 box (0, 3) f vs quadrature [0.389914543835086, 0.389914543835167] quad 0.38991454383509
+PASS T4 box (5, 5) f vs quadrature [0.0449283335507985, 0.0449283335508005] quad 0.0449283335507987
+PASS T4 three-factor density at sum 1, bins (0, 5, 15) 0.105119366095 vs 0.105119366107
+PASS T4 three-factor density at sum 1, bins (0, 0, 15) 0.32822485153 vs 0.328224851553
+PASS T4 three-factor density at sum 1, bins (0, 15, 15) 0.0147838525361 vs 0.0147838525401
+PASS T4 three-factor density at sum 1, bins (2, 12, 14) 0.00269616266015 vs 0.00269616266097
+ALL SELF-TESTS PASSED
+python3 -I -B independent/m2_selftest_breakpoints.py frozen/weights.txt  1153.62s user 6.26s system 54% cpu 35:23.74 total
+exit=0

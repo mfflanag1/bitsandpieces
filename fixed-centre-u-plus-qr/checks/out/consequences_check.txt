@@ -1,0 +1,5 @@
+Baseline margin, strip charge, final count coefficient 5566747153/500000000000 3341/384000 10948380627/10000000000000
+Semiprime mass > 1.3685; break-even upper coefficient < 0.513
+Centre, prime rows, semiprime rows, greedy disjoint count 65536 7 12 2
+Centre, prime rows, semiprime rows, greedy disjoint count 1000000 81 203 5
+exit=0
