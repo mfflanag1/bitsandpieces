@@ -1,0 +1,26 @@
+{
+  "0.45": {
+    "scale": 0.00557882788272483,
+    "local_flux_fraction": 0.9991948912112368,
+    "peak_snr_ref": 44.82671355128328,
+    "shape": [
+      33,
+      86,
+      87
+    ],
+    "peak_snr_axisymmetric": 33.890153220572884,
+    "peak_snr_brightness_matched": 40.51844411238712
+  },
+  "0.55": {
+    "scale": 0.005578827913779139,
+    "local_flux_fraction": 0.9991948940139013,
+    "peak_snr_ref": 44.8031612802936,
+    "shape": [
+      33,
+      86,
+      87
+    ],
+    "peak_snr_axisymmetric": 33.88049049987938,
+    "peak_snr_brightness_matched": 40.50427512560248
+  }
+}

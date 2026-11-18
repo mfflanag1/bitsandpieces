@@ -1,0 +1,53 @@
+{
+  "aperture_native_arcsec": 165.0,
+  "inner_speed_kms": 35.3125,
+  "input_dispersion_range_kms": [
+    7.73,
+    13.52
+  ],
+  "brightness_pixels": 9357,
+  "side_offset_at_165_kms": 5.296875,
+  "native_beam_major_minor_pa": [
+    12.55428,
+    11.14524,
+    63.21
+  ],
+  "mock_beam_native_arcsec": 60.0,
+  "native_template_flux_jy_kms": 55.097996695894764,
+  "compressed_flux_jy_kms": 13.77449986140384,
+  "approaching_brightness_fraction_in_30_arcsec_annulus": {
+    "82.5": 0.45464839768917603,
+    "165.0": 0.5597050367729015
+  },
+  "max_observed_integrated_map_difference_over_peak": 8.315263987961996e-09,
+  "noiseless_checks": [
+    {
+      "geometry_case": "circular",
+      "true_rise": 0.45,
+      "max_fractional_intrinsic_flux_error": 1.1102230246251565e-15,
+      "rms_intrinsic_centroid_error_kms": 3.697871227838478e-06,
+      "observed_flux_map_sum_jy_beam_kms": 693.6776789865254
+    },
+    {
+      "geometry_case": "circular",
+      "true_rise": 0.55,
+      "max_fractional_intrinsic_flux_error": 1.1102230246251565e-15,
+      "rms_intrinsic_centroid_error_kms": 3.6978700151380642e-06,
+      "observed_flux_map_sum_jy_beam_kms": 693.6776753924631
+    },
+    {
+      "geometry_case": "asymmetric",
+      "true_rise": 0.45,
+      "max_fractional_intrinsic_flux_error": 1.1102230246251565e-15,
+      "rms_intrinsic_centroid_error_kms": 3.6978525085231113e-06,
+      "observed_flux_map_sum_jy_beam_kms": 693.6776813358115
+    },
+    {
+      "geometry_case": "asymmetric",
+      "true_rise": 0.55,
+      "max_fractional_intrinsic_flux_error": 1.1102230246251565e-15,
+      "rms_intrinsic_centroid_error_kms": 3.6978512941076345e-06,
+      "observed_flux_map_sum_jy_beam_kms": 693.6776873043777
+    }
+  ]
+}

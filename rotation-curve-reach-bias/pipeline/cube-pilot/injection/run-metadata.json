@@ -1,0 +1,59 @@
+{
+  "target": "DDO168",
+  "radius_native_arcsec": 165.0,
+  "scale": 2.0,
+  "target_rms_jy": 0.0015890277213598855,
+  "asymmetric_side_fits": "3DBarolo SIDE A and SIDE R; all seeds and noiseless controls",
+  "geometry_cases": [
+    "circular",
+    "asymmetric"
+  ],
+  "true_rises": [
+    0.45,
+    0.55
+  ],
+  "seed_min": 0,
+  "seed_count": 128,
+  "noiseless_included": true,
+  "seed_rule": "numpy.default_rng(71000 + seed); identical field across all four cases and both methods",
+  "noiseless_mask": "No thermal field; centroid uses nominal RMS for its integrated-S/N cut; both methods retain their internal source-finding rules.",
+  "support": "Pilot connected centroid interval must cover 82.5 and 165 arcsec. Spectral estimates additionally require positive finite speeds on the three bracketing input rings.",
+  "centroid_radii_native_arcsec": [
+    15.0,
+    45.0,
+    75.0,
+    105.0,
+    135.0,
+    165.0,
+    195.0,
+    225.0,
+    255.0,
+    285.0,
+    315.0,
+    345.0
+  ],
+  "spectral_radii_native_arcsec": [
+    15.0,
+    45.0,
+    75.0,
+    105.0,
+    135.0,
+    165.0,
+    195.0,
+    225.0
+  ],
+  "noiseless_signal_f4_sha256": {
+    "circular_0.45": "d08f0d2a702fff846ab2fd029b85c38e408a78fa1a2ca43774cb58ae31a4938d",
+    "circular_0.55": "a59a5627761d7c33c4f0439ae54551c9cf72c1874ec9a6980d34d0517a78e8d9",
+    "asymmetric_0.45": "2d9f50ecaa80c8d1cf55df1644c2bb9b197f9fd9f01cf66933f2aba28318981a",
+    "asymmetric_0.55": "f39af61f9abca8ab0dce0e8aa4abd6036365ba6b5695dbda51e969d90fac243c"
+  },
+  "barolo_binary_sha256": "d10c21ba51515993deebcbb850316a0f2e4b5d12ffbf52cdf47083e8defc01c7",
+  "code_sha256": {
+    "fit.py": "ec7a8493461ee218ab58777f39b4c00faf85fba08bf80140cab70fedf0b8300b",
+    "observe.py": "197e9ae5a1eb9524af8423a534f744a843020c098fc45aefebf0bd9b46fe518e",
+    "spectral_check.py": "8da6733413774e1c856d9fe6be96e894d1ac0d46e91e4cf6e583efede4a82908",
+    "injection/run.py": "2c327aa41ae42c89d2bc9b13f7703f72e5a99215af2c9f7ed616f0623d3034e1",
+    "injection/model.py": "8ccbac44d8a13be6175a302995cb1b5c9a0df0a5ebcde2d77d0b9acf25c93e2c"
+  }
+}

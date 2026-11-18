@@ -1,0 +1,13 @@
+geometry,true_rise,comparison,paired,p16_diff_pp,median_diff_pp,p84_diff_pp,positive_diff,below_to_above,above_to_below,method
+circular,0.45000000,spectral minus centroid,128,13.96439035,25.22826051,35.08138937,123,32,0,
+circular,0.55000000,spectral minus centroid,128,10.49492745,23.99005161,34.49735226,121,18,0,
+asymmetric,0.45000000,spectral minus centroid,128,6.00155466,20.73858836,31.93165235,119,17,0,
+asymmetric,0.55000000,spectral minus centroid,128,4.82371771,18.36664377,33.62398974,116,9,0,
+circular,,55% minus 45% input,128,4.27445594,5.46684623,7.10831830,128,14,0,centroid
+circular,,55% minus 45% input,128,-0.19699468,3.87771476,8.45577892,105,0,0,3DBarolo
+asymmetric,,55% minus 45% input,128,4.30870814,5.64572081,6.83669965,128,8,0,centroid
+asymmetric,,55% minus 45% input,128,-0.65788015,2.63068694,11.16407511,102,0,0,3DBarolo
+,0.45000000,asymmetric minus circular,128,5.26693315,7.62278491,10.23490535,128,15,0,centroid
+,0.45000000,asymmetric minus circular,128,-0.60595658,3.04095281,7.56575658,100,0,0,3DBarolo
+,0.55000000,asymmetric minus circular,128,5.09996024,7.30802075,10.53623662,128,9,0,centroid
+,0.55000000,asymmetric minus circular,128,-1.60863546,2.30465042,8.69977068,95,0,0,3DBarolo

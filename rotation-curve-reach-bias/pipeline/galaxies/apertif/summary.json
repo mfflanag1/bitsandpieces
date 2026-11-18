@@ -1,0 +1,43 @@
+{
+  "cut_flow": {
+    "release": 568,
+    "noninteracting_standard_fit": 508,
+    "inclination": 424,
+    "speed": 175,
+    "five_rings": 37,
+    "bracketed": 37
+  },
+  "measurements": {
+    "dq": {
+      "median": 0.0592949829340661,
+      "galaxy_bootstrap_95": [
+        0.015145978707003849,
+        0.11146261880152597
+      ],
+      "positive": 29
+    },
+    "dq_rotation_uncorrected": {
+      "median": 0.026696416957250557,
+      "galaxy_bootstrap_95": [
+        0.0010876581098693272,
+        0.06812068766640222
+      ],
+      "positive": 25
+    },
+    "paired_pressure_effect_on_dq": {
+      "median": 0.0012784807122354636,
+      "galaxy_bootstrap_95": [
+        -0.0010818245835617635,
+        0.02346167256301479
+      ]
+    }
+  },
+  "strongly_rising_full": 3,
+  "strongly_rising_short": 2,
+  "median_radius_ratio": 0.6363636363636364,
+  "eight_or_more_rings": 8,
+  "sample_full_rings": 246,
+  "sample_short_rings": 164,
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": 20261117
+}

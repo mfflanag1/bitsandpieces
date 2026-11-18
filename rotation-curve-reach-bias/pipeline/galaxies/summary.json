@@ -1,0 +1,72 @@
+{
+  "cut_flow_cumulative": {
+    "galaxies": 175,
+    "quality_at_most_2": 163,
+    "inclination_35_to_80_deg": 121,
+    "full_vmax_40_to_100_kms": 49,
+    "eight_or_more_velocity_rows": 41,
+    "both_half_radii_bracketed": 41
+  },
+  "input_velocity_rows": 3391,
+  "cohort_velocity_rows": 656,
+  "retained_short_rows": 493,
+  "retained_thin_rows": 361,
+  "positive_short_minus_full": 35,
+  "strongly_rising_full": 4,
+  "strongly_rising_short": 7,
+  "median_realized_short_over_full_radius": 0.7223851417399804,
+  "bootstrap_unit": "galaxy, with paired measurements kept together",
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": 42017,
+  "measurements": {
+    "full_rise_fraction": {
+      "median": 0.13070378963650406,
+      "galaxy_bootstrap_percentile_95": [
+        0.09632446134347267,
+        0.18181818181818182
+      ]
+    },
+    "short_rise_fraction": {
+      "median": 0.2588028169014085,
+      "galaxy_bootstrap_percentile_95": [
+        0.22233309143686483,
+        0.3287671232876712
+      ]
+    },
+    "thin_rise_fraction": {
+      "median": 0.1375975263366052,
+      "galaxy_bootstrap_percentile_95": [
+        0.10519591141396935,
+        0.18181818181818182
+      ]
+    },
+    "short_minus_full_rise_fraction": {
+      "median": 0.12151466133646527,
+      "galaxy_bootstrap_percentile_95": [
+        0.06876701219878081,
+        0.15574197080211497
+      ]
+    },
+    "short_minus_full_rise_kms": {
+      "median": 4.81747899159663,
+      "galaxy_bootstrap_percentile_95": [
+        2.4218309859155056,
+        7.226139817629182
+      ]
+    },
+    "thin_minus_full_rise_fraction": {
+      "median": 0.0011200328746016341,
+      "galaxy_bootstrap_percentile_95": [
+        0.0,
+        0.005032913154986884
+      ]
+    },
+    "thin_minus_full_rise_kms": {
+      "median": 0.07051282051283181,
+      "galaxy_bootstrap_percentile_95": [
+        0.0,
+        0.2574908568443135
+      ]
+    }
+  }
+}

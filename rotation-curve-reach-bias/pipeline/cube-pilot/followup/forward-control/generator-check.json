@@ -1,0 +1,7 @@
+{
+  "beam_sigma_pixels": 2.8310725987750445,
+  "relative_cube_l2_after_independent_smoothing": 2.1558056143851737e-05,
+  "relative_cube_l2_unsmoothed": 0.40610616872894334,
+  "input_profile_rms_about_vsys_kms": 28.24623644625502,
+  "zero_rotation_profile_rms_about_vsys_kms": 10.397074540121732
+}
