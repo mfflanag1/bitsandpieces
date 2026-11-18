@@ -1,0 +1,33 @@
+{
+  "n": 6,
+  "group_sizes": [
+    3,
+    3
+  ],
+  "m": 17,
+  "grid": [
+    "9/4",
+    "11/4",
+    "7/2",
+    "9/2",
+    "11/2",
+    "13/2",
+    "15/2",
+    "17/2",
+    "19/2",
+    "21/2",
+    "12"
+  ],
+  "compositions": 1140,
+  "covered_finite_selectors": 12540,
+  "compositions_covered_continuously_for_all_r_ge_2": 1140,
+  "witness_rows": 2699,
+  "master": "UNSAT",
+  "drat_trim": "s VERIFIED",
+  "hashes": {
+    "witnesses.tsv": "8de2386f1f16af949e98d1df7fde46e6de30f1729021da3b947bcb305b371b99",
+    "master.cnf": "bc1fac8dcafeaf65b3dcc8cb65f684ea4adec5783a95d5ee85c9ad79d7e12533",
+    "master.drat": "ce825ca7c5def7c3befc9c68f8dd833f1c3060addc9cb4f1fae668d06e757892",
+    "drat-trim.log": "f2c3b833bbaf97a57bea7dccbcfda7ee5c0d5bb54788cbc0c29bd03005d78bd4"
+  }
+}

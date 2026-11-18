@@ -1,0 +1,51 @@
+{
+ "coverage": "All 5-agent additive chore instances with common palette {1,r}, r>=2, and m=11,12,13,14. Every cell directly verified by explicit allocations.",
+ "domains": [
+  {
+   "m": 11,
+   "cost_multisets": 4280561376,
+   "representatives": 41015846,
+   "one_all_ratio_witness": 36163587,
+   "ratio_intervals": 11,
+   "manifest": "all11_manifest.json",
+   "manifest_sha256": "a146feb571b62bbf44bfd2edd772e9b1ef276e2bc900b2653a7bd861f91a886d",
+   "terminal": "all11_terminal.json",
+   "terminal_sha256": "32282ad2bc4f7fe8717d2c57d0c967e69de2e6eb5c338ea12dbce57742e57a23"
+  },
+  {
+   "m": 12,
+   "cost_multisets": 15338678264,
+   "representatives": 143665037,
+   "one_all_ratio_witness": 143381541,
+   "ratio_intervals": 14,
+   "manifest": "m12/all_manifest.json",
+   "manifest_sha256": "83efa8ea9642bd23300263db1136cbaa87aeb9793f54b6d494831312b7794b2d",
+   "terminal": "m12/all12_terminal.json",
+   "terminal_sha256": "c34dbda322712a9a7351ffe2be469c058049effba94f0f27f8fc5cfc079bd5ea"
+  },
+  {
+   "m": 13,
+   "cost_multisets": 51915526432,
+   "representatives": 477967750,
+   "one_all_ratio_witness": 477463074,
+   "ratio_intervals": 15,
+   "manifest": "m13/all_manifest.json",
+   "manifest_sha256": "eff074b686c5737ad8962eb7a39bac3c6fce96cade898781d624b40abd1d030e",
+   "terminal": "m13/all13_terminal.json",
+   "terminal_sha256": "570b0b7ac3580a837bc380921ebe849b9e770db3e900f76cdb86cb76a77ca797"
+  },
+  {
+   "m": 14,
+   "cost_multisets": 166871334960,
+   "representatives": 1516219286,
+   "one_all_ratio_witness": 1515340949,
+   "ratio_intervals": 19,
+   "manifest": "m14/all_manifest.json",
+   "manifest_sha256": "3b31ce4f02118f8dbe835e43632fd89586f16ec503466cddefd5a4c212b4a2f0",
+   "terminal": "m14/all14_terminal.json",
+   "terminal_sha256": "2d21ca10745936313b9aedea29bfb3e5472389bef9e7c6122cb253dc255b6f5d"
+  }
+ ],
+ "cost_multisets": 238406101032,
+ "representatives": 2178867919
+}

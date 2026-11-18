@@ -1,0 +1,17 @@
+{
+  "labelled_allocations": 1048576,
+  "optimum": "15/14",
+  "labelled_optima": 432,
+  "first_owners": [
+    3,
+    2,
+    1,
+    1,
+    1,
+    0,
+    3,
+    2,
+    0,
+    0
+  ]
+}

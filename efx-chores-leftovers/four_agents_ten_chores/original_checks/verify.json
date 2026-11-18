@@ -1,0 +1,21 @@
+{
+  "efx0_exists": false,
+  "efx0_labeled_count": 0,
+  "efx0_orbit_count": 0,
+  "efxplus_exists": false,
+  "efxplus_labeled_count": 0,
+  "efxplus_orbit_count": 0,
+  "equal_column_class_sizes": [
+    3,
+    3,
+    3,
+    1
+  ],
+  "example_efx0": null,
+  "example_efxplus": null,
+  "labeled_allocations_covered": 1048576,
+  "m": 10,
+  "n": 4,
+  "orbit_profiles_checked": 32000,
+  "verifier": "verify.py recursive-composition/subset-statistics"
+}

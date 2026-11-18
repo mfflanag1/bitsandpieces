@@ -1,0 +1,14 @@
+{
+  "seed": 514031,
+  "checks": {
+    "insertions": 7799,
+    "with_reassigned_bundles": 2072,
+    "profiles": 1024
+  },
+  "m_range": [
+    11,
+    18
+  ],
+  "n": 5,
+  "result": "every inserted allocation passed literal EFX"
+}

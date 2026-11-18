@@ -1,0 +1,30 @@
+import ResultsEfx
+
+open ResultsEfx in
+#print axioms chores410_no_EFX
+open ResultsEfx in
+#print axioms chores410_no_alphaEFX_below
+open ResultsEfx in
+#print axioms chores410_alphaEFX_attained
+open ResultsEfx in
+#print axioms chores410_costs
+#print axioms EFXBoundary.active_boundary_chore_count
+#print axioms TriValCert.bundle_nonempty
+#print axioms TriValCert.card_le_one_of_bundle_eq_empty
+#print axioms TriValCert.card_two_bundles_le_card_sub_one
+#print axioms TriValCert.coeff_l1_le_card_add_card
+#print axioms TriValCert.coeff_l1_le_card_sub_one
+#print axioms TriValCert.coeff_l1_le_card_sub_two
+#print axioms TriValCert.coeff_l1_le_nine_of_card_eq_eleven
+#print axioms TriValCert.isClosed_efxLadders
+#print axioms TriValCert.isEFXAt_of_mem_closure
+#print axioms TriValCert.exists_isEFXAt_of_mem_closure
+#print axioms TriValCert.sum_card_bundle
+#print axioms TriValCert.card_bundle_add_card_bundle_le
+#print axioms TriValCert.card_bundle_add_card_bundle_add_card_bundle_le
+#print axioms TriValCert.sum_levelCount
+#print axioms TriValCert.isEFX_relabel
+#print axioms TriValCert.exists_isEFX_relabel
+#print axioms TriValCert.exists_isEFX_of_sorted_row
+#print axioms TriValCert.cost_relabel
+#print axioms TriValCert.image_bundle_comp

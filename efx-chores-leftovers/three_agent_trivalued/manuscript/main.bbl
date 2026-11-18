@@ -1,0 +1,136 @@
+\begin{thebibliography}{10}
+
+\bibitem{Akrami2026repair}
+Hannaneh Akrami, Arash Ashuri, Bhaskar~Ray Chaudhury, Kurt Mehlhorn, and Maksim
+  Soldatov.
+\newblock A simple polynomial-time {EFX} repair for cancelable valuations,
+  2026.
+\newblock arXiv:2608.08864, v1, 9 August 2026.
+
+\bibitem{Akrami2026sat}
+Hannaneh Akrami, Alexander Mayorov, Kurt Mehlhorn, Shreyas Srinivas, and
+  Christoph Weidenbach.
+\newblock A counterexample to {EFX} $n \ge 3$ agents, $m \ge n+5$ items,
+  submodular valuations via {SAT}-solving, 2026.
+\newblock arXiv:2604.18216, v3, 14 May 2026.
+
+\bibitem{AlkassarFouzMehlhorn2026}
+Eyad Alkassar, Mahmoud Fouz, and Kurt Mehlhorn.
+\newblock Complete {EFX} allocations exist for four additive agents and up to
+  nine goods, 2026.
+\newblock arXiv:2608.08590, v1, 9 August 2026.
+
+\bibitem{Aziz2023}
+Haris Aziz, Jeremy Lindsay, Angus Ritossa, and Mashbat Suzuki.
+\newblock Fair allocation of two types of chores.
+\newblock In {\em Proceedings of the 2023 International Conference on
+  Autonomous Agents and Multiagent Systems (AAMAS 2023)}, pages 143--151, 2023.
+\newblock Preprint arXiv:2211.00879.
+
+\bibitem{Biere2024cadical}
+Armin Biere, Tobias Faller, Katalin Fazekas, Mathias Fleury, Nils Froleyks, and
+  Florian Pollitt.
+\newblock {CaDiCaL}, {G}imsatul, {IsaSAT} and {K}issat entering the {SAT}
+  competition 2024.
+\newblock In {\em Proceedings of SAT Competition 2024 -- Solver, Benchmark and
+  Proof Checker Descriptions}, volume B-2024-1 of {\em Department of Computer
+  Science Report Series B}, pages 8--10. University of Helsinki, 2024.
+
+\bibitem{CGM2024}
+Bhaskar~Ray Chaudhury, Jugal Garg, and Kurt Mehlhorn.
+\newblock {EFX} exists for three agents.
+\newblock {\em Journal of the ACM}, 71(1):4:1--4:27, 2024.
+\newblock Conference version: EC '20, pp.~1--19, doi:10.1145/3391403.3399511.
+
+\bibitem{Christoforidis2026}
+Vasilis Christoforidis.
+\newblock A note on {EFX} inapproximability for chores, 2026.
+\newblock arXiv:2605.21448, v1, 20 May 2026.
+
+\bibitem{Moura2015lean}
+Leonardo de~Moura, Soonho Kong, Jeremy Avigad, Floris van Doorn, and Jakob von
+  Raumer.
+\newblock The {L}ean theorem prover (system description).
+\newblock In {\em Automated Deduction (CADE-25)}, volume 9195 of {\em LNCS},
+  pages 378--388, 2015.
+
+\bibitem{GargMurhekar2026}
+Jugal Garg and Aniket Murhekar.
+\newblock Existence of 2-{EFX} allocations of chores.
+\newblock In {\em Proceedings of the AAAI Conference on Artificial Intelligence
+  (AAAI 2026)}, pages 16922--16929, 2026.
+\newblock Volume 40, number 20; preprint arXiv:2507.19461.
+
+\bibitem{HeTao2026}
+Wentao He and Biaoshuai Tao.
+\newblock {EFX} for additive chores: Nonexistence, {P}areto incompatibility,
+  and bi-valued existence, 2026.
+\newblock arXiv:2606.08872, v2, 9 July 2026.
+
+\bibitem{Hosseini2026}
+Hadi Hosseini, Payas Khurana, Shraddha Pathak, and Rohit Vaish.
+\newblock To {EFX} {OR} to {MMS}, that is the question, 2026.
+\newblock arXiv:2608.10397, v2, 15 September 2026.
+
+\bibitem{KMS2025}
+Yusuke Kobayashi, Ryoga Mahara, and Souta Sakamoto.
+\newblock {EFX} allocations for indivisible chores: Matching-based approach.
+\newblock {\em Theoretical Computer Science}, 1026:115010, 2025.
+\newblock Conference version: SAGT 2023, LNCS 14238, pp.~257--270; preprint
+  arXiv:2305.04168.
+
+\bibitem{LinLiuTaoZhou2026}
+Zehan Lin, Shengxin Liu, Biaoshuai Tao, and Shengwei Zhou.
+\newblock Non-existence of {EFX} chore allocations for monotone cost functions
+  with binary marginals, 2026.
+\newblock arXiv:2608.10572, v1, 11 August 2026.
+
+\bibitem{LinWuZhou2026}
+Zehan Lin, Xiaowei Wu, and Shengwei Zhou.
+\newblock Allocating chores with restricted additive costs: Achieving {EFX},
+  {MMS}, and efficiency simultaneously.
+\newblock In {\em Proceedings of the ACM Web Conference 2026 (WWW '26)}, pages
+  146--156, 2026.
+\newblock Preprint arXiv:2603.17270.
+
+\bibitem{MackenzieSuzuki2026}
+Simon Mackenzie and Mashbat Suzuki.
+\newblock Counterexamples to {EFX} for submodular and subadditive valuations,
+  2026.
+\newblock arXiv:2605.06451, v1, 7 May 2026.
+
+\bibitem{Perron2024cpsat}
+Laurent Perron, Fr{\'e}d{\'e}ric Didier, and Steven Gay.
+\newblock The {CP}-{SAT}-{LP} solver (invited talk).
+\newblock In {\em 29th International Conference on Principles and Practice of
+  Constraint Programming (CP 2023)}, volume 280 of {\em LIPIcs}, pages
+  3:1--3:2, 2023.
+
+\bibitem{Schwerdtfeger2026}
+Christoph Schwerdtfeger.
+\newblock 1-out-of-5 maximin-share allocations always exist for four agents,
+  2026.
+\newblock arXiv:2607.18139, v1, 20 July 2026; Lean 4 formalization in the
+  ancillary files.
+
+\bibitem{TaoWuYuZhou2025}
+Biaoshuai Tao, Xiaowei Wu, Ziqi Yu, and Shengwei Zhou.
+\newblock On the existence of {EFX} (and {P}areto-optimal) allocations for
+  binary chores.
+\newblock {\em Theoretical Computer Science}, 1042:115248, 2025.
+\newblock Conference version: IJTCS-FAW 2024, pp.~33--52; preprint
+  arXiv:2308.12177.
+
+\bibitem{Wetzler2014drat}
+Nathan Wetzler, Marijn J.~H. Heule, and Warren A.~Hunt Jr.
+\newblock {DRAT}-trim: Efficient checking and trimming using expressive clausal
+  proofs.
+\newblock In {\em Theory and Applications of Satisfiability Testing (SAT
+  2014)}, volume 8561 of {\em LNCS}, pages 422--429, 2014.
+
+\bibitem{Zhang2026}
+Xinkai Zhang.
+\newblock {EFX} allocations for three agents and seven or eight chores, 2026.
+\newblock arXiv:2609.10585, v1, 6 September 2026; computer-assisted preprint.
+
+\end{thebibliography}

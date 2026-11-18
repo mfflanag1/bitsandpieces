@@ -1,0 +1,58 @@
+6 1 13 witnesses 846 finite selectors 3360 fallback additions 0 seconds 0.1
+6 2 13 witnesses 836 finite selectors 3360 fallback additions 0 seconds 0.1
+6 3 13 witnesses 868 finite selectors 3360 fallback additions 0 seconds 0.11
+6 1 14 witnesses 1092 finite selectors 4760 fallback additions 0 seconds 0.14
+6 2 14 witnesses 1107 finite selectors 4760 fallback additions 0 seconds 0.14
+6 3 14 witnesses 1016 finite selectors 4760 fallback additions 0 seconds 0.13
+6 1 15 witnesses 1374 finite selectors 6528 fallback additions 0 seconds 0.16
+6 2 15 witnesses 1450 finite selectors 6528 fallback additions 0 seconds 0.17
+6 3 15 witnesses 1592 finite selectors 6528 fallback additions 0 seconds 0.18
+Traceback (most recent call last):
+  File "work/g2d_run.py", line 111, in <module>
+    main()
+  File "work/g2d_run.py", line 92, in main
+    results=[run(*cell,root) for cell in cells]
+  File "work/g2d_run.py", line 92, in <listcomp>
+    results=[run(*cell,root) for cell in cells]
+  File "work/g2d_run.py", line 73, in run
+    result=check(n,first,m,folder)
+  File "work/g2d_verify.py", line 126, in check
+    raise RuntimeError("Master proof failed independent drat-trim check")
+RuntimeError: Master proof failed independent drat-trim check
+6 1 13 witnesses 846 finite selectors 3360 fallback additions 0 seconds 0.08
+6 2 13 witnesses 836 finite selectors 3360 fallback additions 0 seconds 0.08
+6 3 13 witnesses 868 finite selectors 3360 fallback additions 0 seconds 0.09
+6 1 14 witnesses 1092 finite selectors 4760 fallback additions 0 seconds 0.1
+6 2 14 witnesses 1107 finite selectors 4760 fallback additions 0 seconds 0.1
+6 3 14 witnesses 1016 finite selectors 4760 fallback additions 0 seconds 0.1
+6 1 15 witnesses 1374 finite selectors 6528 fallback additions 0 seconds 0.13
+6 2 15 witnesses 1450 finite selectors 6528 fallback additions 0 seconds 0.14
+6 3 15 witnesses 1592 finite selectors 6528 fallback additions 0 seconds 0.14
+6 1 16 witnesses 1656 finite selectors 9690 fallback additions 0 seconds 0.15
+6 2 16 witnesses 1805 finite selectors 9690 fallback additions 0 seconds 0.21
+6 3 16 witnesses 1903 finite selectors 9690 fallback additions 0 seconds 0.24
+6 1 17 witnesses 1870 finite selectors 12540 fallback additions 0 seconds 0.23
+6 2 17 witnesses 2390 finite selectors 12540 fallback additions 0 seconds 0.28
+6 3 17 witnesses 2699 finite selectors 12540 fallback additions 0 seconds 0.32
+6 1 18 witnesses 2392 finite selectors 17290 fallback additions 0 seconds 0.31
+6 2 18 witnesses 2637 finite selectors 17290 fallback additions 0 seconds 0.37
+6 3 18 witnesses 2926 finite selectors 17290 fallback additions 0 seconds 0.41
+7 1 15 witnesses 1343 finite selectors 5712 fallback additions 0 seconds 0.16
+7 2 15 witnesses 1225 finite selectors 5712 fallback additions 0 seconds 0.15
+7 3 15 witnesses 1280 finite selectors 5712 fallback additions 0 seconds 0.15
+7 1 16 witnesses 1663 finite selectors 7752 fallback additions 0 seconds 0.2
+7 2 16 witnesses 1711 finite selectors 7752 fallback additions 0 seconds 0.23
+7 3 16 witnesses 1615 finite selectors 7752 fallback additions 0 seconds 0.22
+7 1 17 witnesses 1994 finite selectors 10260 fallback additions 0 seconds 0.27
+7 2 17 witnesses 2063 finite selectors 10260 fallback additions 0 seconds 0.26
+7 3 17 witnesses 2226 finite selectors 10260 fallback additions 0 seconds 0.28
+7 1 18 witnesses 2566 finite selectors 14630 fallback additions 0 seconds 0.33
+7 2 18 witnesses 2469 finite selectors 14630 fallback additions 0 seconds 0.34
+7 3 18 witnesses 2743 finite selectors 14630 fallback additions 0 seconds 0.37
+7 1 19 witnesses 2636 finite selectors 18480 fallback additions 0 seconds 0.39
+7 2 19 witnesses 3147 finite selectors 18480 fallback additions 0 seconds 0.5
+7 3 19 witnesses 3590 finite selectors 18480 fallback additions 0 seconds 0.58
+7 1 20 witnesses 3055 finite selectors 24794 fallback additions 0 seconds 0.45
+7 2 20 witnesses 4022 finite selectors 24794 fallback additions 0 seconds 0.63
+7 3 20 witnesses 4713 finite selectors 24794 fallback additions 0 seconds 0.95
+Verification complete

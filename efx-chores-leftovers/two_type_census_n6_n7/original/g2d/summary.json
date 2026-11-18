@@ -1,0 +1,1164 @@
+{
+  "mode": "search",
+  "group_sweeps": 36,
+  "compositions": 39183,
+  "selectors": 407388,
+  "continuous_coverage": 39183,
+  "witnesses": 74520,
+  "drat_verified": 36,
+  "hashes": {
+    "g2d_generate.cpp": "8b752d91ca99299148864f31628dcd7744af11891a3dbe3849beb151529a38b4",
+    "g2d_generate": "bf87e821c98de3c2cc4720f1f56787bf7c141bcf744cc99cee2a5182cea9e7be",
+    "g2d_verify.py": "8b2b4cbc7b43915f1a7064b742d512afbbe26bdffb2dceaf2ab215cb0871af67",
+    "g2d_run.py": "604363e2d473dd9e0429b0bd703f9be8f1bf41fbf043817fc7a0639d20aa02fd",
+    "cadical": "a4a58aad793135ea6ba525f42a3adcab447b6c356704379a5cc52c58f8357165",
+    "drat-trim": "a46c0c717f702206a7fe345de5bcdc0b10112bca6bdbf04dd42cd9848ff08e37"
+  },
+  "runtime": {
+    "python": "3.10.14 | packaged by conda-forge | (main, Mar 20 2024, 12:51:49) [Clang 16.0.6 ]",
+    "clang": "Apple clang version 17.0.0 (clang-1700.3.19.1)",
+    "cadical": "2.1.2"
+  },
+  "cells": [
+    {
+      "n": 6,
+      "group_sizes": [
+        1,
+        5
+      ],
+      "m": 13,
+      "grid": [
+        "5/2",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "8"
+      ],
+      "compositions": 560,
+      "covered_finite_selectors": 3360,
+      "compositions_covered_continuously_for_all_r_ge_2": 560,
+      "witness_rows": 846,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "611e1f2df68b8bf40817150fbc65685ffbaebd171b7ad1c6a22fbf91e8983b03",
+        "master.cnf": "d92aedbc83e6f71299246ad1ac6cdac3e20a58bea39bdfa5369efd8ab844c283",
+        "master.drat": "9d5fe39aa6ab592e44550efe3eb328d2ad06076a7f69d1f03eba289ac375b9ac",
+        "drat-trim.log": "9cac3eb811fb28f969f7e36d3547c776d0c052aff847c957a219deea37a7c626"
+      }
+    },
+    {
+      "n": 6,
+      "group_sizes": [
+        2,
+        4
+      ],
+      "m": 13,
+      "grid": [
+        "5/2",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "8"
+      ],
+      "compositions": 560,
+      "covered_finite_selectors": 3360,
+      "compositions_covered_continuously_for_all_r_ge_2": 560,
+      "witness_rows": 836,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "9af85603704737b89f684b63e398a74c641c328f1f900157f35975ff4ce27645",
+        "master.cnf": "d92aedbc83e6f71299246ad1ac6cdac3e20a58bea39bdfa5369efd8ab844c283",
+        "master.drat": "9d5fe39aa6ab592e44550efe3eb328d2ad06076a7f69d1f03eba289ac375b9ac",
+        "drat-trim.log": "9cac3eb811fb28f969f7e36d3547c776d0c052aff847c957a219deea37a7c626"
+      }
+    },
+    {
+      "n": 6,
+      "group_sizes": [
+        3,
+        3
+      ],
+      "m": 13,
+      "grid": [
+        "5/2",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "8"
+      ],
+      "compositions": 560,
+      "covered_finite_selectors": 3360,
+      "compositions_covered_continuously_for_all_r_ge_2": 560,
+      "witness_rows": 868,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "13679da587e9d143f511e44c6897627065066370c126eb01ebff2cb5725ef492",
+        "master.cnf": "d92aedbc83e6f71299246ad1ac6cdac3e20a58bea39bdfa5369efd8ab844c283",
+        "master.drat": "9d5fe39aa6ab592e44550efe3eb328d2ad06076a7f69d1f03eba289ac375b9ac",
+        "drat-trim.log": "fafa12e185fe730ae40a467548ece61f2b992712b9fc20414af49ed8fdb179a4"
+      }
+    },
+    {
+      "n": 6,
+      "group_sizes": [
+        1,
+        5
+      ],
+      "m": 14,
+      "grid": [
+        "5/2",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "9"
+      ],
+      "compositions": 680,
+      "covered_finite_selectors": 4760,
+      "compositions_covered_continuously_for_all_r_ge_2": 680,
+      "witness_rows": 1092,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "9c94623397ed7c7a0c489c52e7869b293e25f6001a9676476b2a50a5c30feecf",
+        "master.cnf": "5381ea21c042e606d5c16bf85e6a46f1ef48f8edbff20eb8f637cd38db32d559",
+        "master.drat": "aacd2afae9fe84c649757fbf4e2172488ed628c30ac2a62611ccdf3df07ddcc7",
+        "drat-trim.log": "c6858525057378106e2894c1c1a6fdc6f8ecb9f0903d385a2e686e6628b0001d"
+      }
+    },
+    {
+      "n": 6,
+      "group_sizes": [
+        2,
+        4
+      ],
+      "m": 14,
+      "grid": [
+        "5/2",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "9"
+      ],
+      "compositions": 680,
+      "covered_finite_selectors": 4760,
+      "compositions_covered_continuously_for_all_r_ge_2": 680,
+      "witness_rows": 1107,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "5ba1de99ea28051797e5a861c0d8ba2ada015699fe0a3c5820047261d6ac7498",
+        "master.cnf": "5381ea21c042e606d5c16bf85e6a46f1ef48f8edbff20eb8f637cd38db32d559",
+        "master.drat": "aacd2afae9fe84c649757fbf4e2172488ed628c30ac2a62611ccdf3df07ddcc7",
+        "drat-trim.log": "b05f25408d4ca1601191c238fe7b48abe27df1a743b9291d4b1e11bc425d797b"
+      }
+    },
+    {
+      "n": 6,
+      "group_sizes": [
+        3,
+        3
+      ],
+      "m": 14,
+      "grid": [
+        "5/2",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "9"
+      ],
+      "compositions": 680,
+      "covered_finite_selectors": 4760,
+      "compositions_covered_continuously_for_all_r_ge_2": 680,
+      "witness_rows": 1016,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "02a73d3416176119d1f2e502581e7c6ab2a923773ac9183d575e8e1dbe266a95",
+        "master.cnf": "5381ea21c042e606d5c16bf85e6a46f1ef48f8edbff20eb8f637cd38db32d559",
+        "master.drat": "aacd2afae9fe84c649757fbf4e2172488ed628c30ac2a62611ccdf3df07ddcc7",
+        "drat-trim.log": "b05f25408d4ca1601191c238fe7b48abe27df1a743b9291d4b1e11bc425d797b"
+      }
+    },
+    {
+      "n": 6,
+      "group_sizes": [
+        1,
+        5
+      ],
+      "m": 15,
+      "grid": [
+        "5/2",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "10"
+      ],
+      "compositions": 816,
+      "covered_finite_selectors": 6528,
+      "compositions_covered_continuously_for_all_r_ge_2": 816,
+      "witness_rows": 1374,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "c912fca4ec10fc7a99a1dc033dfe756265695168ca1e49ad9486dc9ca84ebea6",
+        "master.cnf": "b35977eb316e02cc15f4983554de2c7a8ffb15c1eb6e5ebc47bd5e7df671782b",
+        "master.drat": "8f54754d418297020f17f15a81f6b5ab37c7653cf7510612451f73e6ec01cb3e",
+        "drat-trim.log": "4a460db4dd042f5b806419a44dd3f80c8bb918cc26becd67d979cdcd5425ae5c"
+      }
+    },
+    {
+      "n": 6,
+      "group_sizes": [
+        2,
+        4
+      ],
+      "m": 15,
+      "grid": [
+        "5/2",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "10"
+      ],
+      "compositions": 816,
+      "covered_finite_selectors": 6528,
+      "compositions_covered_continuously_for_all_r_ge_2": 816,
+      "witness_rows": 1450,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "3ce613e7f2bf48154f64b351b654941f747e05c2e7e3bb5c47a435bd9733fb1d",
+        "master.cnf": "b35977eb316e02cc15f4983554de2c7a8ffb15c1eb6e5ebc47bd5e7df671782b",
+        "master.drat": "8f54754d418297020f17f15a81f6b5ab37c7653cf7510612451f73e6ec01cb3e",
+        "drat-trim.log": "4a460db4dd042f5b806419a44dd3f80c8bb918cc26becd67d979cdcd5425ae5c"
+      }
+    },
+    {
+      "n": 6,
+      "group_sizes": [
+        3,
+        3
+      ],
+      "m": 15,
+      "grid": [
+        "5/2",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "10"
+      ],
+      "compositions": 816,
+      "covered_finite_selectors": 6528,
+      "compositions_covered_continuously_for_all_r_ge_2": 816,
+      "witness_rows": 1592,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "d866fa82d338c89ff9df417e3d93b8f4014e8c9ecd96dcce5ba8c87a8a604f6a",
+        "master.cnf": "b35977eb316e02cc15f4983554de2c7a8ffb15c1eb6e5ebc47bd5e7df671782b",
+        "master.drat": "8f54754d418297020f17f15a81f6b5ab37c7653cf7510612451f73e6ec01cb3e",
+        "drat-trim.log": "4a460db4dd042f5b806419a44dd3f80c8bb918cc26becd67d979cdcd5425ae5c"
+      }
+    },
+    {
+      "n": 6,
+      "group_sizes": [
+        1,
+        5
+      ],
+      "m": 16,
+      "grid": [
+        "9/4",
+        "11/4",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "19/2",
+        "11"
+      ],
+      "compositions": 969,
+      "covered_finite_selectors": 9690,
+      "compositions_covered_continuously_for_all_r_ge_2": 969,
+      "witness_rows": 1656,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "ac4f3f0b63cc17e9b6c97776549e0c3c9008b3dbee1e724e2a93e8ab6251157e",
+        "master.cnf": "8279167ca55ad7563ae80529ebc255aaf319abdf3bf751f9a847b11ffc34ce45",
+        "master.drat": "0eeec1121549b80ad7224f48675642a29bfcc8412d65b7fc3e4a6b15c75876a5",
+        "drat-trim.log": "0ee8af91e7cc2c84d01ab71c9315df5ec455bc0a9fe5edaf9825bf710a647555"
+      }
+    },
+    {
+      "n": 6,
+      "group_sizes": [
+        2,
+        4
+      ],
+      "m": 16,
+      "grid": [
+        "9/4",
+        "11/4",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "19/2",
+        "11"
+      ],
+      "compositions": 969,
+      "covered_finite_selectors": 9690,
+      "compositions_covered_continuously_for_all_r_ge_2": 969,
+      "witness_rows": 1805,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "7829ba14610722c103bd78aabf3110804b9d9f53bf47ffe798b3297dc2f5e66c",
+        "master.cnf": "8279167ca55ad7563ae80529ebc255aaf319abdf3bf751f9a847b11ffc34ce45",
+        "master.drat": "0eeec1121549b80ad7224f48675642a29bfcc8412d65b7fc3e4a6b15c75876a5",
+        "drat-trim.log": "0ee8af91e7cc2c84d01ab71c9315df5ec455bc0a9fe5edaf9825bf710a647555"
+      }
+    },
+    {
+      "n": 6,
+      "group_sizes": [
+        3,
+        3
+      ],
+      "m": 16,
+      "grid": [
+        "9/4",
+        "11/4",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "19/2",
+        "11"
+      ],
+      "compositions": 969,
+      "covered_finite_selectors": 9690,
+      "compositions_covered_continuously_for_all_r_ge_2": 969,
+      "witness_rows": 1903,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "0162fa39aa434c60abf1862722ecb33f0e90537c1d2fc1e2bf30d48a5c5fd563",
+        "master.cnf": "8279167ca55ad7563ae80529ebc255aaf319abdf3bf751f9a847b11ffc34ce45",
+        "master.drat": "0eeec1121549b80ad7224f48675642a29bfcc8412d65b7fc3e4a6b15c75876a5",
+        "drat-trim.log": "0ee8af91e7cc2c84d01ab71c9315df5ec455bc0a9fe5edaf9825bf710a647555"
+      }
+    },
+    {
+      "n": 6,
+      "group_sizes": [
+        1,
+        5
+      ],
+      "m": 17,
+      "grid": [
+        "9/4",
+        "11/4",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "19/2",
+        "21/2",
+        "12"
+      ],
+      "compositions": 1140,
+      "covered_finite_selectors": 12540,
+      "compositions_covered_continuously_for_all_r_ge_2": 1140,
+      "witness_rows": 1870,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "a5c0f07854c7432612dff56904b59fbbce0eccc8dd99cfb73883eda6a8062bfd",
+        "master.cnf": "bc1fac8dcafeaf65b3dcc8cb65f684ea4adec5783a95d5ee85c9ad79d7e12533",
+        "master.drat": "ce825ca7c5def7c3befc9c68f8dd833f1c3060addc9cb4f1fae668d06e757892",
+        "drat-trim.log": "46e61c08678aed172bab114b63adc9f535f117dd1ba8556d62ce40fb68662933"
+      }
+    },
+    {
+      "n": 6,
+      "group_sizes": [
+        2,
+        4
+      ],
+      "m": 17,
+      "grid": [
+        "9/4",
+        "11/4",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "19/2",
+        "21/2",
+        "12"
+      ],
+      "compositions": 1140,
+      "covered_finite_selectors": 12540,
+      "compositions_covered_continuously_for_all_r_ge_2": 1140,
+      "witness_rows": 2390,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "877ec5406f21848b07e45520e2b040290499cf46224f2717bd702a3f94931d9d",
+        "master.cnf": "bc1fac8dcafeaf65b3dcc8cb65f684ea4adec5783a95d5ee85c9ad79d7e12533",
+        "master.drat": "ce825ca7c5def7c3befc9c68f8dd833f1c3060addc9cb4f1fae668d06e757892",
+        "drat-trim.log": "46e61c08678aed172bab114b63adc9f535f117dd1ba8556d62ce40fb68662933"
+      }
+    },
+    {
+      "n": 6,
+      "group_sizes": [
+        3,
+        3
+      ],
+      "m": 17,
+      "grid": [
+        "9/4",
+        "11/4",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "19/2",
+        "21/2",
+        "12"
+      ],
+      "compositions": 1140,
+      "covered_finite_selectors": 12540,
+      "compositions_covered_continuously_for_all_r_ge_2": 1140,
+      "witness_rows": 2699,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "8de2386f1f16af949e98d1df7fde46e6de30f1729021da3b947bcb305b371b99",
+        "master.cnf": "bc1fac8dcafeaf65b3dcc8cb65f684ea4adec5783a95d5ee85c9ad79d7e12533",
+        "master.drat": "ce825ca7c5def7c3befc9c68f8dd833f1c3060addc9cb4f1fae668d06e757892",
+        "drat-trim.log": "f2c3b833bbaf97a57bea7dccbcfda7ee5c0d5bb54788cbc0c29bd03005d78bd4"
+      }
+    },
+    {
+      "n": 6,
+      "group_sizes": [
+        1,
+        5
+      ],
+      "m": 18,
+      "grid": [
+        "9/4",
+        "11/4",
+        "13/4",
+        "15/4",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "19/2",
+        "21/2",
+        "23/2",
+        "13"
+      ],
+      "compositions": 1330,
+      "covered_finite_selectors": 17290,
+      "compositions_covered_continuously_for_all_r_ge_2": 1330,
+      "witness_rows": 2392,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "2b9e83f1707adbde0394e378a0456b453531a44ed808da5ba5633389df7a7dae",
+        "master.cnf": "bade0e380bf9ddec53f2cc2be3c034068367deb75c5f1099dfa19c4a9c58ce20",
+        "master.drat": "6df8659c512ae36f23843a0fb66d4e47f81bcf6d1de05d3e2a7c4de2a7ec7200",
+        "drat-trim.log": "0174998b71c02d3cf80808cea3a2b06b33270f3896f5725ea7042071d2c20567"
+      }
+    },
+    {
+      "n": 6,
+      "group_sizes": [
+        2,
+        4
+      ],
+      "m": 18,
+      "grid": [
+        "9/4",
+        "11/4",
+        "13/4",
+        "15/4",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "19/2",
+        "21/2",
+        "23/2",
+        "13"
+      ],
+      "compositions": 1330,
+      "covered_finite_selectors": 17290,
+      "compositions_covered_continuously_for_all_r_ge_2": 1330,
+      "witness_rows": 2637,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "d2085d4c35719fed0a9965756a1774b5d1481832c27d60677db26787cf8257c3",
+        "master.cnf": "bade0e380bf9ddec53f2cc2be3c034068367deb75c5f1099dfa19c4a9c58ce20",
+        "master.drat": "6df8659c512ae36f23843a0fb66d4e47f81bcf6d1de05d3e2a7c4de2a7ec7200",
+        "drat-trim.log": "fb2e888b8adfb18f2fe4edd7247e6163dbf5c2c93d1dc567006d819a706fb4b4"
+      }
+    },
+    {
+      "n": 6,
+      "group_sizes": [
+        3,
+        3
+      ],
+      "m": 18,
+      "grid": [
+        "9/4",
+        "11/4",
+        "13/4",
+        "15/4",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "19/2",
+        "21/2",
+        "23/2",
+        "13"
+      ],
+      "compositions": 1330,
+      "covered_finite_selectors": 17290,
+      "compositions_covered_continuously_for_all_r_ge_2": 1330,
+      "witness_rows": 2926,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "f17f4671aef794ccd50ff54354fcf062bc8114fe80321b6b5e4d8b8371ec590d",
+        "master.cnf": "bade0e380bf9ddec53f2cc2be3c034068367deb75c5f1099dfa19c4a9c58ce20",
+        "master.drat": "6df8659c512ae36f23843a0fb66d4e47f81bcf6d1de05d3e2a7c4de2a7ec7200",
+        "drat-trim.log": "52930f53e7c4846b5e3838fc6ede0b8314e36e5bd71e0c897a388da9115ecad9"
+      }
+    },
+    {
+      "n": 7,
+      "group_sizes": [
+        1,
+        6
+      ],
+      "m": 15,
+      "grid": [
+        "5/2",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "9"
+      ],
+      "compositions": 816,
+      "covered_finite_selectors": 5712,
+      "compositions_covered_continuously_for_all_r_ge_2": 816,
+      "witness_rows": 1343,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "2c1101d82964cc3e35a1d1d89e3f69ca42f755d26df6dd1f887aff2cbf754878",
+        "master.cnf": "d1391cc1221558ed0142e8720155d89dd5bccfa5e94bfae68d455994266257e6",
+        "master.drat": "f6af84e13e28a15db0aacde28d61eff609834f2ef4ccac933f0655dd48ffca55",
+        "drat-trim.log": "3ef63b096fd3f074f90161b43311f6d48682b7d630332af052785f8a2e237daa"
+      }
+    },
+    {
+      "n": 7,
+      "group_sizes": [
+        2,
+        5
+      ],
+      "m": 15,
+      "grid": [
+        "5/2",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "9"
+      ],
+      "compositions": 816,
+      "covered_finite_selectors": 5712,
+      "compositions_covered_continuously_for_all_r_ge_2": 816,
+      "witness_rows": 1225,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "aaec09b9d5331562f9e9d40ba5b9501be93a35c4280d513826f11c53d3d04564",
+        "master.cnf": "d1391cc1221558ed0142e8720155d89dd5bccfa5e94bfae68d455994266257e6",
+        "master.drat": "f6af84e13e28a15db0aacde28d61eff609834f2ef4ccac933f0655dd48ffca55",
+        "drat-trim.log": "6c2fc473e4f8f27f419d2b540ac1012c413045de9f8ce2285e923700a6923743"
+      }
+    },
+    {
+      "n": 7,
+      "group_sizes": [
+        3,
+        4
+      ],
+      "m": 15,
+      "grid": [
+        "5/2",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "9"
+      ],
+      "compositions": 816,
+      "covered_finite_selectors": 5712,
+      "compositions_covered_continuously_for_all_r_ge_2": 816,
+      "witness_rows": 1280,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "bf241696fd29c2e9e790a89982479a4fa7267b07147011114e1d88ac3933f2bd",
+        "master.cnf": "d1391cc1221558ed0142e8720155d89dd5bccfa5e94bfae68d455994266257e6",
+        "master.drat": "f6af84e13e28a15db0aacde28d61eff609834f2ef4ccac933f0655dd48ffca55",
+        "drat-trim.log": "3ef63b096fd3f074f90161b43311f6d48682b7d630332af052785f8a2e237daa"
+      }
+    },
+    {
+      "n": 7,
+      "group_sizes": [
+        1,
+        6
+      ],
+      "m": 16,
+      "grid": [
+        "5/2",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "10"
+      ],
+      "compositions": 969,
+      "covered_finite_selectors": 7752,
+      "compositions_covered_continuously_for_all_r_ge_2": 969,
+      "witness_rows": 1663,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "7f71af6a8fc45882cc33754f6bc8b9043d850c3de78fd26e88aca78db6e31ccf",
+        "master.cnf": "5d3c5d71b45362d1c025a4853447fdb7c93407efab66d3d523001fe2753cc86b",
+        "master.drat": "c5cf4f8636dc199c0109fcd3336508789b219678f2342e3c7cc45afd61c6d53e",
+        "drat-trim.log": "349d6a808eeeffe4a06373ec1d2c2af443b8be26351590ef3f9a757d5f7af5bc"
+      }
+    },
+    {
+      "n": 7,
+      "group_sizes": [
+        2,
+        5
+      ],
+      "m": 16,
+      "grid": [
+        "5/2",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "10"
+      ],
+      "compositions": 969,
+      "covered_finite_selectors": 7752,
+      "compositions_covered_continuously_for_all_r_ge_2": 969,
+      "witness_rows": 1711,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "c1197d917c696b1203ee80f97ecc43e46a75802c12ad392fda28fe4fefb187b6",
+        "master.cnf": "5d3c5d71b45362d1c025a4853447fdb7c93407efab66d3d523001fe2753cc86b",
+        "master.drat": "c5cf4f8636dc199c0109fcd3336508789b219678f2342e3c7cc45afd61c6d53e",
+        "drat-trim.log": "f876b8f71c527c02638d4497c7a2c50166ea8b5611863405cb06e09b42f27c49"
+      }
+    },
+    {
+      "n": 7,
+      "group_sizes": [
+        3,
+        4
+      ],
+      "m": 16,
+      "grid": [
+        "5/2",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "10"
+      ],
+      "compositions": 969,
+      "covered_finite_selectors": 7752,
+      "compositions_covered_continuously_for_all_r_ge_2": 969,
+      "witness_rows": 1615,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "a85c49c87519a979854f8f7f3db99b62be2520b7c00a4611e40b2899a2ab22c6",
+        "master.cnf": "5d3c5d71b45362d1c025a4853447fdb7c93407efab66d3d523001fe2753cc86b",
+        "master.drat": "c5cf4f8636dc199c0109fcd3336508789b219678f2342e3c7cc45afd61c6d53e",
+        "drat-trim.log": "f876b8f71c527c02638d4497c7a2c50166ea8b5611863405cb06e09b42f27c49"
+      }
+    },
+    {
+      "n": 7,
+      "group_sizes": [
+        1,
+        6
+      ],
+      "m": 17,
+      "grid": [
+        "5/2",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "19/2",
+        "11"
+      ],
+      "compositions": 1140,
+      "covered_finite_selectors": 10260,
+      "compositions_covered_continuously_for_all_r_ge_2": 1140,
+      "witness_rows": 1994,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "3bae216888076030072cd03368283baafa7e1ea117408f0e6bfd9d521ff3a829",
+        "master.cnf": "5515ddbd88841207229788af75dae7aaa2c6a6e5b325c51e6c5334f83b81027c",
+        "master.drat": "9af17d52501a28d26336c72d375399081ea1ae0434a8ffd712f68f85200f97e3",
+        "drat-trim.log": "72b0e7dce9988c09b75423089d5a00e4e6fc2cadb0efe347bf1010e7f6e4053e"
+      }
+    },
+    {
+      "n": 7,
+      "group_sizes": [
+        2,
+        5
+      ],
+      "m": 17,
+      "grid": [
+        "5/2",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "19/2",
+        "11"
+      ],
+      "compositions": 1140,
+      "covered_finite_selectors": 10260,
+      "compositions_covered_continuously_for_all_r_ge_2": 1140,
+      "witness_rows": 2063,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "63ce39f5bf935393a5ff172d9016a2fb8dfd1bf5ea09d7f97489e8ac38a28d8f",
+        "master.cnf": "5515ddbd88841207229788af75dae7aaa2c6a6e5b325c51e6c5334f83b81027c",
+        "master.drat": "9af17d52501a28d26336c72d375399081ea1ae0434a8ffd712f68f85200f97e3",
+        "drat-trim.log": "ee876fb1527a0b016e51fb18a757a045fdc08935178687703d7e5aee4b47e16c"
+      }
+    },
+    {
+      "n": 7,
+      "group_sizes": [
+        3,
+        4
+      ],
+      "m": 17,
+      "grid": [
+        "5/2",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "19/2",
+        "11"
+      ],
+      "compositions": 1140,
+      "covered_finite_selectors": 10260,
+      "compositions_covered_continuously_for_all_r_ge_2": 1140,
+      "witness_rows": 2226,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "a539012e25b41a98a233ec463fb5bd02cfe7d3c6661cb48c325a9dfbd74ffa18",
+        "master.cnf": "5515ddbd88841207229788af75dae7aaa2c6a6e5b325c51e6c5334f83b81027c",
+        "master.drat": "9af17d52501a28d26336c72d375399081ea1ae0434a8ffd712f68f85200f97e3",
+        "drat-trim.log": "1029d5d81c84e3c28b1c7a77f12281770974bf14802da45355e96e8ccb76054d"
+      }
+    },
+    {
+      "n": 7,
+      "group_sizes": [
+        1,
+        6
+      ],
+      "m": 18,
+      "grid": [
+        "9/4",
+        "11/4",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "19/2",
+        "21/2",
+        "12"
+      ],
+      "compositions": 1330,
+      "covered_finite_selectors": 14630,
+      "compositions_covered_continuously_for_all_r_ge_2": 1330,
+      "witness_rows": 2566,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "6fa0a94677fa3f93727f741f063ab95625ee92193ea38f7ffd6e0f0d3b2e8ddf",
+        "master.cnf": "2b63086a25e970cc8a00e88ad1296da8172d1193b1d96b2c621008f7574de5ea",
+        "master.drat": "f018a0014bede41065de4bffd3092604f67b84bdfdcd46d8921258124631806a",
+        "drat-trim.log": "d22ef016a9d2740b531f18b6d274ebb18582dc6092dbac849ea099c60dfd341e"
+      }
+    },
+    {
+      "n": 7,
+      "group_sizes": [
+        2,
+        5
+      ],
+      "m": 18,
+      "grid": [
+        "9/4",
+        "11/4",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "19/2",
+        "21/2",
+        "12"
+      ],
+      "compositions": 1330,
+      "covered_finite_selectors": 14630,
+      "compositions_covered_continuously_for_all_r_ge_2": 1330,
+      "witness_rows": 2469,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "8fbabaf90780309384c2ac329751fd62f8b27ebfc50fd5cf978edece8c102cc1",
+        "master.cnf": "2b63086a25e970cc8a00e88ad1296da8172d1193b1d96b2c621008f7574de5ea",
+        "master.drat": "f018a0014bede41065de4bffd3092604f67b84bdfdcd46d8921258124631806a",
+        "drat-trim.log": "d22ef016a9d2740b531f18b6d274ebb18582dc6092dbac849ea099c60dfd341e"
+      }
+    },
+    {
+      "n": 7,
+      "group_sizes": [
+        3,
+        4
+      ],
+      "m": 18,
+      "grid": [
+        "9/4",
+        "11/4",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "19/2",
+        "21/2",
+        "12"
+      ],
+      "compositions": 1330,
+      "covered_finite_selectors": 14630,
+      "compositions_covered_continuously_for_all_r_ge_2": 1330,
+      "witness_rows": 2743,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "c440ffaead61f2180cb4d1a64b5635a6925b8422538c89fed1bdc5c747977d49",
+        "master.cnf": "2b63086a25e970cc8a00e88ad1296da8172d1193b1d96b2c621008f7574de5ea",
+        "master.drat": "f018a0014bede41065de4bffd3092604f67b84bdfdcd46d8921258124631806a",
+        "drat-trim.log": "d22ef016a9d2740b531f18b6d274ebb18582dc6092dbac849ea099c60dfd341e"
+      }
+    },
+    {
+      "n": 7,
+      "group_sizes": [
+        1,
+        6
+      ],
+      "m": 19,
+      "grid": [
+        "9/4",
+        "11/4",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "19/2",
+        "21/2",
+        "23/2",
+        "13"
+      ],
+      "compositions": 1540,
+      "covered_finite_selectors": 18480,
+      "compositions_covered_continuously_for_all_r_ge_2": 1540,
+      "witness_rows": 2636,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "5f3e6c5588fbdb6e32e7f9134fef967b860e618bb4b530055793af25e2708e13",
+        "master.cnf": "e8372b17a0fef35b9964bc0a580b0a9cd256a140b03751026e1ac63f35f6dd65",
+        "master.drat": "56b2ab7f49dc762d9be847b4690983814a485478f20d00fed9411b42d46f6b07",
+        "drat-trim.log": "bc4229aa007d834113d1954d70d776e0e1395b6fa66d173c188b998adbc4d245"
+      }
+    },
+    {
+      "n": 7,
+      "group_sizes": [
+        2,
+        5
+      ],
+      "m": 19,
+      "grid": [
+        "9/4",
+        "11/4",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "19/2",
+        "21/2",
+        "23/2",
+        "13"
+      ],
+      "compositions": 1540,
+      "covered_finite_selectors": 18480,
+      "compositions_covered_continuously_for_all_r_ge_2": 1540,
+      "witness_rows": 3147,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "ac11bfd31babc33ca13fa80f5203003729c143fd04ee32e06f6d54418bb742ed",
+        "master.cnf": "e8372b17a0fef35b9964bc0a580b0a9cd256a140b03751026e1ac63f35f6dd65",
+        "master.drat": "56b2ab7f49dc762d9be847b4690983814a485478f20d00fed9411b42d46f6b07",
+        "drat-trim.log": "31748df891cd0bb3c933e49a60055a90ade1e620342bee481689b391c65ecf63"
+      }
+    },
+    {
+      "n": 7,
+      "group_sizes": [
+        3,
+        4
+      ],
+      "m": 19,
+      "grid": [
+        "9/4",
+        "11/4",
+        "7/2",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "19/2",
+        "21/2",
+        "23/2",
+        "13"
+      ],
+      "compositions": 1540,
+      "covered_finite_selectors": 18480,
+      "compositions_covered_continuously_for_all_r_ge_2": 1540,
+      "witness_rows": 3590,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "953857d89165f0b7ed6c84ae4e5ad87dfde2b8ac7b2edf024374191f906f9724",
+        "master.cnf": "e8372b17a0fef35b9964bc0a580b0a9cd256a140b03751026e1ac63f35f6dd65",
+        "master.drat": "56b2ab7f49dc762d9be847b4690983814a485478f20d00fed9411b42d46f6b07",
+        "drat-trim.log": "a3311db224fb462a0fd188c3cbbaf9194de8bd16570581009facb87ff60659c8"
+      }
+    },
+    {
+      "n": 7,
+      "group_sizes": [
+        1,
+        6
+      ],
+      "m": 20,
+      "grid": [
+        "9/4",
+        "11/4",
+        "13/4",
+        "15/4",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "19/2",
+        "21/2",
+        "23/2",
+        "25/2",
+        "14"
+      ],
+      "compositions": 1771,
+      "covered_finite_selectors": 24794,
+      "compositions_covered_continuously_for_all_r_ge_2": 1771,
+      "witness_rows": 3055,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "3cb9a08775023416f859eff03aa1ed37fab7df4a229d6df0f3484edbdc73cb7c",
+        "master.cnf": "8cf102b2113f6d5edebac0e336739c28f836da9cd13181cd00dd1847c389515e",
+        "master.drat": "1ddd8aeb534c8477a1a39e520c9a7964cf8fb20f75240d6b947980e91028383b",
+        "drat-trim.log": "0f392f6348a98024a08936989acf81d3adde4211f09f95307f3210348d29deb2"
+      }
+    },
+    {
+      "n": 7,
+      "group_sizes": [
+        2,
+        5
+      ],
+      "m": 20,
+      "grid": [
+        "9/4",
+        "11/4",
+        "13/4",
+        "15/4",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "19/2",
+        "21/2",
+        "23/2",
+        "25/2",
+        "14"
+      ],
+      "compositions": 1771,
+      "covered_finite_selectors": 24794,
+      "compositions_covered_continuously_for_all_r_ge_2": 1771,
+      "witness_rows": 4022,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "487befc70430d59b14a4f9ea25612aaa1fdef1dd8cbb70b5182cc8dbb8d5f817",
+        "master.cnf": "8cf102b2113f6d5edebac0e336739c28f836da9cd13181cd00dd1847c389515e",
+        "master.drat": "1ddd8aeb534c8477a1a39e520c9a7964cf8fb20f75240d6b947980e91028383b",
+        "drat-trim.log": "9afb24142804f7975dabd1ee615a77a9421b9d62ca066f30ee70f18513e75534"
+      }
+    },
+    {
+      "n": 7,
+      "group_sizes": [
+        3,
+        4
+      ],
+      "m": 20,
+      "grid": [
+        "9/4",
+        "11/4",
+        "13/4",
+        "15/4",
+        "9/2",
+        "11/2",
+        "13/2",
+        "15/2",
+        "17/2",
+        "19/2",
+        "21/2",
+        "23/2",
+        "25/2",
+        "14"
+      ],
+      "compositions": 1771,
+      "covered_finite_selectors": 24794,
+      "compositions_covered_continuously_for_all_r_ge_2": 1771,
+      "witness_rows": 4713,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "dd026396b384b3b6a6d83d1439957bc15eb5f6e274002c76d08278ead7f3f86b",
+        "master.cnf": "8cf102b2113f6d5edebac0e336739c28f836da9cd13181cd00dd1847c389515e",
+        "master.drat": "1ddd8aeb534c8477a1a39e520c9a7964cf8fb20f75240d6b947980e91028383b",
+        "drat-trim.log": "0f392f6348a98024a08936989acf81d3adde4211f09f95307f3210348d29deb2"
+      }
+    }
+  ]
+}

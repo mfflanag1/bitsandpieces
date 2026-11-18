@@ -1,0 +1,73 @@
+{
+  "mode": "calibrate",
+  "group_sweeps": 2,
+  "compositions": 249,
+  "selectors": 663,
+  "continuous_coverage": 249,
+  "witnesses": 284,
+  "drat_verified": 2,
+  "hashes": {
+    "g2d_generate.cpp": "8b752d91ca99299148864f31628dcd7744af11891a3dbe3849beb151529a38b4",
+    "g2d_generate": "bf87e821c98de3c2cc4720f1f56787bf7c141bcf744cc99cee2a5182cea9e7be",
+    "g2d_verify.py": "8b2b4cbc7b43915f1a7064b742d512afbbe26bdffb2dceaf2ab215cb0871af67",
+    "g2d_run.py": "604363e2d473dd9e0429b0bd703f9be8f1bf41fbf043817fc7a0639d20aa02fd",
+    "cadical": "a4a58aad793135ea6ba525f42a3adcab447b6c356704379a5cc52c58f8357165",
+    "drat-trim": "a46c0c717f702206a7fe345de5bcdc0b10112bca6bdbf04dd42cd9848ff08e37"
+  },
+  "runtime": {
+    "python": "3.10.14 | packaged by conda-forge | (main, Mar 20 2024, 12:51:49) [Clang 16.0.6 ]",
+    "clang": "Apple clang version 17.0.0 (clang-1700.3.19.1)",
+    "cadical": "2.1.2"
+  },
+  "cells": [
+    {
+      "n": 3,
+      "group_sizes": [
+        1,
+        2
+      ],
+      "m": 6,
+      "grid": [
+        "5/2",
+        "4"
+      ],
+      "compositions": 84,
+      "covered_finite_selectors": 168,
+      "compositions_covered_continuously_for_all_r_ge_2": 84,
+      "witness_rows": 91,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "dd8705c5ba12fd9812dc48fd380326b05e459b3c218cf290cd534d9b397470a6",
+        "master.cnf": "800a412310e019e2b633398c2f47c1f455460e7819d87b3f7508fe755dab6088",
+        "master.drat": "03d70bd0fccc88ca5d1d38e376591a3925006df8fdfbb8c9026fb7fa861947d3",
+        "drat-trim.log": "f1792daa47a53c48424c5db2b3cee1637f8896f4b4169b4e8ef22f7c5a390d36"
+      }
+    },
+    {
+      "n": 4,
+      "group_sizes": [
+        2,
+        2
+      ],
+      "m": 8,
+      "grid": [
+        "5/2",
+        "7/2",
+        "5"
+      ],
+      "compositions": 165,
+      "covered_finite_selectors": 495,
+      "compositions_covered_continuously_for_all_r_ge_2": 165,
+      "witness_rows": 193,
+      "master": "UNSAT",
+      "drat_trim": "s VERIFIED",
+      "hashes": {
+        "witnesses.tsv": "648212eeda8261eeb7aee73c44561f714ee791b85fea74dc33191e39b21327d3",
+        "master.cnf": "692a4415ae97abf81b607d57c070b99d34113ba42093a353a4f413f0b4b7fd97",
+        "master.drat": "67770639cea86561cd9432592b28d712f81ac48bd6c92d9ba22257f14e9f6093",
+        "drat-trim.log": "1b5a2948c087132c0eab6105008690ff6e19d82559ef8430006ccbf7c7caa124"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "description": "Four agents (two of type I: agents 0,1; two of type II: agents 2,3), ten chores in four classes: H x3 (g0-g2) cost 12 to all; B x3 (g3-g5) cost 1 to type I, 8 to type II; C x3 (g6-g8) cost 8 to type I, 1 to type II; D x1 (g9) cost 7 to all.",
+  "agents": 4,
+  "chores": 10,
+  "costs": [
+    [12, 12, 12, 1, 1, 1, 8, 8, 8, 7],
+    [12, 12, 12, 1, 1, 1, 8, 8, 8, 7],
+    [12, 12, 12, 8, 8, 8, 1, 1, 1, 7],
+    [12, 12, 12, 8, 8, 8, 1, 1, 1, 7]
+  ]
+}

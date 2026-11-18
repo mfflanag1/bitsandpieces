@@ -1,0 +1,1165 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={EFX for Common Three-Valued Chores through Eleven Items},
+  pdfsubject={Dated specialist-review copy; exact scope and certification tiers stated}}
+
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\EFXz}{\ensuremath{\mathrm{EFX}_0}}
+\newcommand{\EFXp}{\ensuremath{\mathrm{EFX}^{+}}}
+
+\title{EFX for Common Three-Valued Chores\\through Eleven Items}
+
+\author{Maxwell Flanagan}
+
+\date{27 September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For three agents and at most eleven indivisible chores, if there are three common positive
+reals $\alpha<\beta<\gamma$ such that every singleton cost $c_i(g)$ lies in
+$\{\alpha,\beta,\gamma\}$, then a complete EFX allocation exists --- on prior work for
+$m\le 6$, on exact hash-audited computation for $m=7,8,9$ with historical records of
+machine-checked refutations additionally covering every $m=7$ chamber, and for $m=10,11$ on the same
+together with three cited existence theorems used to excise part of the profile space. Agents assign the three
+levels to chores arbitrarily and independently of one another, the levels need not all occur,
+and the two free ratios range over the entire open parameter wedge --- the statement is a
+continuum result over the whole ratio space, not a finite grid check. The $m\le 2n$ theorem
+of Kobayashi, Mahara and Sakamoto already settles $m\le 6$ at $n=3$, and three-agent
+personalized bi-valued costs are settled by the same paper for every $m$.
+Zhang's September 2026 preprint additionally covers seven and eight chores with
+arbitrary nonnegative additive costs. Against that stronger frontier, the
+potentially new existence window here is $m\in\{9,10,11\}$ under the common
+three-value restriction; specialist review of novelty and the computation remains pending.
+It sits directly beneath He and Tao's tri-valued nonexistence theorem, which kills every
+$n\ge 4$ and explicitly leaves $n=3$ open. The proof rests on two elementary structural
+lemmas --- with strictly positive costs and $m>2$ every EFX bundle is nonempty, and consequently every
+EFX comparison at three agents has coefficient $\ell_1$-norm at most $m-2$ rather than $m-1$
+--- which reduce eleven chores to an exact arrangement of $146$ primitive ratio lines with
+$2{,}498$ open sign chambers, the same geometry already audited at ten chores. Inside each
+chamber a finite learned allocation menu of $4{,}248$ labeled allocations covers every
+canonical profile orbit, and boundary ratios follow by closure of weak linear inequalities.
+We report certification in three tiers. At $m=7$ both sweeps are complete over all $227$
+chambers: the exact one, and a CaDiCaL-produced, drat-trim-verified refutation for every
+chamber individually, $11.8$\,GB of proof in $3.58$ CPU-hours, assuming only an
+item-relabeling quotient that is itself a Lean theorem --- though the checker is unverified and
+the full proof corpus was deleted, retaining hashes and verdicts. One chamber's
+proof has been regenerated, hash-matched and retained; replaying the rest remains
+an external reproducibility task. At $m=8,9$ the sweep is
+exact and
+hash-audited, with an independent arithmetic replay at three representative chambers each, but
+it is not proof-producing. At $m=10,11$ it is exact and menu-certified, with a single
+representative-chamber replay and a trust boundary we state in full. The two structural
+lemmas and the boundary-continuity lemma carry machine-checked Lean 4 proofs, and the ratio
+geometry has been re-derived in exact arithmetic by a second implementation sharing no code
+with the generator, though written within the same campaign.
+\end{abstract}
+
+\section{Introduction}
+
+An allocation of indivisible chores is \emph{EFX} if no agent, after discarding any single
+chore from her own bundle, still finds her remaining load strictly heavier than some other
+agent's entire bundle. Whether an EFX allocation always exists is the central open problem of
+discrete fair division, and for chores it has recently been resolved in the negative for four
+or more agents. He and Tao~\cite{HeTao2026} exhibit, for every $n\ge 4$, an additive instance
+with no EFX allocation; strikingly, their construction is \emph{tri-valued}, using only three
+distinct cost levels, three types of chores and two types of agents. Their Section~6 states
+the residual question verbatim: ``It is open whether an EFX allocation always exists for three
+agents.''
+
+The three-agent chores cell is therefore the sharpest surviving frontier: one agent below a
+proved impossibility, and --- unlike the goods side, where Chaudhury, Garg and
+Mehlhorn~\cite{CGM2024} settled three agents outright --- with no unrestricted
+all-item-count existence theorem known. Kobayashi, Mahara and Sakamoto~\cite{KMS2025}
+cover $m\le 6$ for arbitrary additive costs. Zhang~\cite{Zhang2026} now claims
+seven and eight chores for arbitrary nonnegative additive costs in a
+computer-assisted preprint. That stronger result subsumes our seven- and
+eight-chore existence statements; our computations there remain corroborating evidence.
+
+\subsection{Result}
+
+\begin{theorem}[Main]\label{thm:main}
+Let $n=3$ and $m\le 11$. Suppose there exist three common positive reals
+$\alpha<\beta<\gamma$ such that $c_i(g)\in\{\alpha,\beta,\gamma\}$ for every agent $i$ and
+every chore $g$. Then the instance admits a complete EFX allocation.
+\end{theorem}
+
+The evidence behind this statement is not uniform in $m$, and we annotate it rather than let
+the reader assume otherwise:
+
+\begin{center}
+\begin{tabular}{@{}l@{\quad}p{0.72\textwidth}@{}}
+\toprule
+$m\le 6$  & prior work: the $m\le 2n$ theorem of Kobayashi et al.~\cite{KMS2025}; no
+             computation of ours \\
+$m=7$     & exact hash-audited C++ over the full profile domain (complete), plus a
+             historical records of a checked refutation for all $227$ chambers
+             (\texttt{sorted\_row0}, its item-relabeling WLOG a Lean theorem), plus
+             hash-class supplementary unreduced evidence covering $49$ of them; checker
+             unverified \\
+$m=8,9$   & exact hash-audited C++ over the full profile domain, with a stronger
+             canonicalization at $m=8$ and the Burnside quotient at $m=9$; not
+             proof-producing \\
+$m=10,11$ & the same, plus the learned menu and three cited existence theorems excising a
+             safe complement \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The full historical proof corpus is not retained: only digests and verdicts plus
+one regenerated proof accompany this review copy. Zhang~\cite{Zhang2026} gives
+an independent, stronger existence claim for $m=7,8$; the surviving novelty
+therefore rests on the weaker computational tiers at $m=9,10,11$.
+Section~\ref{sec:cert} states each of these tiers precisely, together with what it assumes and
+what remains unverified. The reader who wants a single summary should take the weakest tier
+that the range touches, which for the full statement is $m=10,11$.
+
+Three features of the hypothesis deserve emphasis, because weaker readings of ``three-valued''
+are much easier. First, the palette $\{\alpha,\beta,\gamma\}$ is common to all agents, but the
+\emph{assignment} of levels to chores is personalized and completely unconstrained: the cost
+matrix ranges over all $27^m$ level patterns, so agents may disagree about every chore.
+Second, the three levels are arbitrary positive reals; we do not fix them, sample them, or
+restrict them to rationals of bounded height. The result quantifies over the entire
+two-dimensional space of ratios. Third, the levels need not all occur, so bi-valued and
+identical-cost instances are special cases rather than excluded ones.
+
+\subsection{What is new, stated precisely}
+
+Prior results already cover part of the range in Theorem~\ref{thm:main}, and we want the
+increment to be unmistakable.
+
+\begin{itemize}
+\item Kobayashi, Mahara and Sakamoto~\cite{KMS2025} prove that EFX chore allocations exist
+whenever $m\le 2n$, for arbitrary additive costs. At $n=3$ this settles $m\le 6$ --- with no
+restriction on the cost values at all. Everything in Theorem~\ref{thm:main} with $m\le 6$ is
+theirs, not ours.
+\item The same paper proves existence for three agents with \emph{personalized bi-valued}
+costs, for every $m$. So a two-level palette at $n=3$ is settled outright, at any number of
+chores, and again the credit is theirs.
+\item Zhang~\cite{Zhang2026}, posted 6 September 2026, claims existence at
+$m=7,8$ for arbitrary nonnegative additive costs, including zero-cost chores
+in the EFX trim. Its scope strictly contains our positive common-palette cases.
+We treat this as a current preprint result, not as independently verified here.
+\end{itemize}
+
+The potentially new increment is the window $m\in\{9,10,11\}$ under a common
+three-level palette, rather than the earlier review copy's $7$--$11$ claim.
+Even at $m=9$, shared-minimum cases follow by applying Zhang's eight-chore theorem
+and the cited matching insertion lemma; our claim is the entire common-palette cell,
+not novelty for every subclass. Its interest is
+positional: three levels is exactly the width at which He and Tao's counterexample machinery
+switches on for $n\ge 4$, so a three-valued existence theorem at $n=3$ probes the boundary of
+their impossibility from directly underneath. We do \emph{not} claim the whole range $m\le 11$
+as new, and we do not claim any progress on unrestricted additive costs.
+
+\subsection{The chores-EFX frontier}\label{sec:frontier}
+
+It is worth laying out what is currently known, because the cell in Theorem~\ref{thm:main} is
+hemmed in tightly on several sides.
+
+\paragraph{Impossibility, above and beside us.}
+He and Tao~\cite{HeTao2026} kill $n\ge 4$ with tri-valued additive costs, and additionally show
+EFX is incompatible with Pareto optimality for four agents while proving existence for
+bi-valued instances with up to four agents. Leaving additivity, Lin, Liu, Tao and
+Zhou~\cite{LinLiuTaoZhou2026} give a monotone counterexample with binary marginals at
+$18$ agents and $53$ chores; Christoforidis~\cite{Christoforidis2026} shows that already at
+three agents and six chores there are subadditive instances admitting no $\alpha$-EFX
+allocation for $\alpha<2^{1/3}$. The last of these is worth pausing on: it is a hardness
+statement at essentially our own parameters --- three agents, six chores --- and it is a
+lower bound on approximation, not merely on exact existence. What separates it from
+Theorem~\ref{thm:main} is additivity. Our instances at $m=6$ are covered by $m\le 2n$; the
+Christoforidis instances at $m=6$ are subadditive and admit no good approximation. Additivity
+is thus carrying real weight in this regime, and a reader should not read our positive result
+as evidence about complement-free costs.
+
+\paragraph{Existence, below and beside us.}
+Zhang~\cite{Zhang2026} covers all nonnegative additive costs for seven and
+eight chores. Its proof uses hand reductions and two exact SMT implementations,
+without an exported kernel-checked proof of the full theorem.
+Beyond $m\le 2n$ and personalized bi-valued at $n=3$, Kobayashi et al.~\cite{KMS2025} also
+prove existence when all but one agent share a common ordering of the chores (the
+``all-but-one-IDO'' theorem). Aziz, Lindsay, Ritossa and Suzuki~\cite{Aziz2023} prove
+existence for two types of chores --- meaning two objective item classes on which every agent
+is constant, not two numerical values. Tao, Wu, Yu and Zhou~\cite{TaoWuYuZhou2025} settle
+binary costs, with Pareto optimality. Lin, Wu and Zhou~\cite{LinWuZhou2026} settle
+\emph{restricted additive} costs together with MMS and efficiency; their model must not be
+confused with ours. In theirs, each chore $e$ carries an inherent cost $c(e)$ and each agent
+incurs either $0$ or $c(e)$ for it, so the cost of an item is fixed up to opting out and the
+number of distinct values in the matrix can be as large as $m+1$. In ours, three values are
+fixed globally and each agent picks one of them per chore, freely and independently, so the
+matrix has at most three distinct entries but arbitrary disagreement. Neither model contains
+the other: theirs allows unboundedly many item costs but only a binary personal choice per
+item; ours allows a ternary personal choice per item but only three item costs in total.
+
+\paragraph{Approximation and repair.}
+Garg and Murhekar~\cite{GargMurhekar2026} prove that $2$-EFX chore allocations always exist,
+by a swap procedure. We used their framework as a source of no-go structure rather than as a
+tool: exhaustive testing inside our cell refutes the natural factor-one strengthenings of
+their starting potential, so a proof of Theorem~\ref{thm:main} by tightening their argument to
+$1$-EFX does not appear to be available. On the goods side, Akrami, Ashuri, Chaudhury,
+Mehlhorn and Soldatov~\cite{Akrami2026repair} give a simple polynomial-time EFX repair for
+cancelable valuations; that is the nearest available machinery for converting a partial
+certificate into an existence proof, and it is the tool we would reach for first if the
+approach of this paper were to be replaced by a human argument.
+
+\paragraph{Concurrent activity.}
+The cell is being actively worked. Hosseini, Khurana, Pathak and Vaish~\cite{Hosseini2026},
+revised 15 September 2026, study the EFX-or-MMS relaxation and obtain approximation schemes for
+additive goods-only and chores-only instances; their impossibilities are for submodular
+valuations. We cite them as independent evidence that the three-agent chores cell is under
+concurrent attention, not as an attestation that it is open --- the explicit statement of
+openness is He and Tao's, quoted above.
+
+\paragraph{Machine-assisted fair division.}
+The methodology here belongs to a visible 2026 trend. Akrami, Mayorov, Mehlhorn, Srinivas and
+Weidenbach~\cite{Akrami2026sat} found the first EFX counterexample for monotone valuations by
+SAT solving, with a Lean-checked encoding; Mackenzie and Suzuki~\cite{MackenzieSuzuki2026}
+gave compact submodular and subadditive counterexamples; Alkassar, Fouz and
+Mehlhorn~\cite{AlkassarFouzMehlhorn2026} proved complete EFX for four additive agents and up
+to nine goods with a hand reduction plus an SMT certificate corpus; and
+Schwerdtfeger~\cite{Schwerdtfeger2026} machine-checked a maximin-share theorem in Lean 4. We
+take from this literature the standard that a computer-assisted existence claim should ship
+with an explicit trust boundary, and we state ours in Section~\ref{sec:cert}.
+
+\subsection{Proof outline}
+
+Section~\ref{sec:prelim} fixes definitions. Section~\ref{sec:reduction} contains the
+mathematical content: normalizing the palette to $\{1,q,r\}$ turns every EFX comparison into a
+linear inequality $a+bq+cr\le 0$ with integer coefficients, and the truth value of every such
+comparison is constant on each open chamber of the arrangement of primitive lines
+$a+bq+cr=0$ meeting the wedge $1<q<r$. Two lemmas control which lines can occur. The
+nonempty-bundle lemma (Lemma~\ref{lem:nonempty}) says that with strictly positive costs no EFX
+bundle is empty; at three agents this forces the two bundles in any comparison to miss at least
+one chore, sharpening the coefficient bound from $m-1$ to $m-2$
+(Lemma~\ref{lem:coeff}). At $m=11$ the sharpened bound is $9$, which collapses a
+$192$-line, $4{,}216$-chamber arrangement to the $146$-line, $2{,}498$-chamber arrangement
+already audited at $m=10$ --- a $40.75\%$ reduction obtained before any search.
+Section~\ref{sec:computation} describes the finite check inside each chamber: a Burnside
+quotient of the profile space, an excision of a complement covered by cited existence theorems
+at $m=10,11$, and a learned menu of allocations that certifies coverage positively rather than
+by failed search. Section~\ref{sec:cert} states, tier by tier, what each part of the range
+rests on and what remains unverified.
+Section~\ref{sec:discussion} explains why $m=12$ is not a matter of more compute.
+
+\section{Preliminaries}\label{sec:prelim}
+
+There are $n$ agents $N=[n]$ and $m$ indivisible chores $M$. Each agent $i$ has an additive
+cost function $c_i:2^M\to\mathbb{R}_{\ge 0}$, so $c_i(S)=\sum_{g\in S}c_i(g)$. An
+\emph{allocation} is an ordered partition $X=(X_1,\dots,X_n)$ of $M$; it is \emph{complete}
+because every chore is assigned, and all allocations in this paper are complete.
+
+The literature is not consistent about whether zero-cost own chores may be removed, and the
+distinction is not vacuous, so we name both variants.
+
+\begin{definition}[\EFXz\ and \EFXp]\label{def:efx}
+A complete allocation $X$ is
+\begin{itemize}
+\item $\EFXz$ if for all $i\ne j$ and \emph{every} $g\in X_i$,
+$\;c_i(X_i\setminus\{g\})\le c_i(X_j)$;
+\item $\EFXp$ if the same inequality holds for every $g\in X_i$ \emph{with $c_i(g)>0$}.
+\end{itemize}
+In both cases the removal is from the potentially envious agent's own bundle, and an agent
+holding an empty bundle is vacuously satisfied.
+\end{definition}
+
+Thus $\EFXz$ implies $\EFXp$, and the implication is strict: for two agents and two chores with
+cost matrix $\bigl(\begin{smallmatrix}0&1\\0&1\end{smallmatrix}\bigr)$ there are strictly more
+$\EFXp$ than $\EFXz$ allocations. The two notions coincide as soon as all singleton costs are
+strictly positive, since the qualifier $c_i(g)>0$ is then vacuous.
+
+\begin{remark}
+Theorem~\ref{thm:main} assumes $0<\alpha<\beta<\gamma$, so $\EFXz$ and $\EFXp$ coincide
+throughout and we simply write EFX. This matters when invoking prior work, because the cited
+theorems do not all use the same variant. Aziz et al.~\cite{Aziz2023} state $\EFXp$; Kobayashi
+et al.~\cite{KMS2025}, Tao et al.~\cite{TaoWuYuZhou2025} and Lin et al.~\cite{LinWuZhou2026}
+quantify over every own item and so state $\EFXz$; He and Tao's~\cite{HeTao2026} construction
+has strictly positive levels, so their nonexistence is variant-independent on its own domain.
+Every appeal we make to a prior theorem is on a strictly positive domain, where all of these
+agree.
+\end{remark}
+
+\begin{definition}[Common tri-valued costs]
+An instance is \emph{common tri-valued} if there are reals $0<\alpha<\beta<\gamma$ with
+$c_i(g)\in\{\alpha,\beta,\gamma\}$ for all $i,g$. The \emph{level matrix} of the instance is
+the map $M\times N\to\{1,2,3\}$ recording which of the three values each entry takes.
+\end{definition}
+
+Scaling all costs by $1/\alpha$ preserves EFX, so we may and do normalize to the ladder
+$\{1,q,r\}$ with $1<q<r$; the pair $(q,r)$ ranges over the open wedge
+$W=\{(q,r)\in\mathbb{R}^2 : 1<q<r\}$. An instance is then a point of
+$W\times\{1,2,3\}^{N\times M}$: a ratio and a level matrix. Since a common tri-valued instance
+in which some level is unused is a common bi- or uni-valued instance, and those are limits of
+the general case inside the same finite level-matrix domain, no generality is lost by treating
+the level matrix as arbitrary.
+
+We write a \emph{row} for one agent's level assignment, an element of $\{1,2,3\}^M$, encoded as
+a base-$3$ index in $[3^m]$; a \emph{profile} is an ordered triple of rows. A \emph{column} is
+one chore's level vector across the three agents, an element of $\{1,2,3\}^N$, of which there
+are $27$ at $n=3$.
+
+\section{The reduction to a finite ratio geometry}\label{sec:reduction}
+
+\subsection{Comparisons are integer linear forms}
+
+Fix a ladder $\{1,q,r\}$ and an agent $i$. For $S\subseteq M$ let $\nu_k(S)$ be the number of
+chores in $S$ that agent $i$ costs at level $k$. Additivity gives
+$c_i(S)=\nu_1(S)+\nu_2(S)\,q+\nu_3(S)\,r$. Hence the EFX condition for agent $i$ against agent
+$j$ with removed chore $g\in X_i$ is
+\begin{equation}\label{eq:comparison}
+a + b\,q + c\,r \;\le\; 0,
+\qquad
+(a,b,c)=\bigl(\nu_k(X_i\setminus\{g\})-\nu_k(X_j)\bigr)_{k=1,2,3},
+\end{equation}
+an inequality with integer coefficients depending only on the level matrix and the allocation,
+not on the ratio. The truth value of \eqref{eq:comparison} at a point of $W$ can change only
+across the zero set of the form. Dividing by the greatest common divisor, it suffices to
+consider primitive integer triples.
+
+\begin{definition}[Relevant lines]
+A primitive triple $(a,b,c)\in\mathbb{Z}^3\setminus\{0\}$ with $\gcd(|a|,|b|,|c|)=1$ is
+\emph{relevant at bound $B$} if $|a|+|b|+|c|\le B$ and the line $\{a+bq+cr=0\}$ meets the open
+wedge $W$.
+\end{definition}
+
+Membership is decidable in exact integer arithmetic. Substituting $q=1+x$ and $r=1+x+y$ maps
+$W$ to the open positive quadrant $\{x,y>0\}$, and homogenizing with a third coordinate turns
+the form into $(b+c)\,x + c\,y + (a+b+c)\,z$ on the open simplex $\{x,y,z>0\}$. Such a form
+changes sign on the open simplex exactly when
+$\min\{b+c,\;c,\;a+b+c\}<0<\max\{b+c,\;c,\;a+b+c\}$, a finite test on three integers. Brute
+force over all triples within the bound therefore produces the complete relevant list --- not
+merely a list that happens to suffice.
+
+\subsection{Two structural lemmas}
+
+The bound $B$ is the only thing standing between us and an intractable arrangement, so it is
+worth sharpening. The naive bound is immediate.
+
+\begin{lemma}[Naive coefficient bound]\label{lem:naive}
+In \eqref{eq:comparison}, $|a|+|b|+|c|\le |X_i\setminus\{g\}| + |X_j| \le m-1$.
+\end{lemma}
+
+\begin{proof}
+Each of the three coordinates is a difference of counts over the two disjoint sets
+$X_i\setminus\{g\}$ and $X_j$, so $\sum_k|a_k| \le \sum_k \nu_k(X_i\setminus\{g\}) + \sum_k
+\nu_k(X_j) = |X_i|-1+|X_j|$. Disjointness and completeness give $|X_i|+|X_j|\le m$.
+\end{proof}
+
+The improvement comes from an observation about positive costs that appears not to have been
+exploited before in this setting.
+
+\begin{lemma}[Nonempty bundles]\label{lem:nonempty}
+Let $X$ be a complete EFX allocation for $n$ agents with strictly positive singleton costs and
+$m>n-1$. Then every bundle $X_j$ is nonempty.
+\end{lemma}
+
+\begin{proof}
+Suppose $X_j=\emptyset$, and let $i\ne j$. The EFX condition of $i$ against $j$ requires
+$c_i(X_i\setminus\{g\})\le c_i(X_j)=0$ for every $g\in X_i$. Since all singleton costs are
+strictly positive, $c_i(S)=0$ forces $S=\emptyset$, so $X_i\setminus\{g\}=\emptyset$ for every
+$g\in X_i$, whence $|X_i|\le 1$. This holds for every $i\ne j$, so the other $n-1$ bundles hold
+at most $n-1$ chores in total. Completeness then gives $m\le n-1$, contradicting the
+hypothesis.
+\end{proof}
+
+\begin{lemma}[Sharpened coefficient bound at three agents]\label{lem:coeff}
+Let $n=3$, let all singleton costs be strictly positive, and let $m>2$. In any comparison
+\eqref{eq:comparison} arising from a complete EFX allocation, $|a|+|b|+|c|\le m-2$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:nonempty} the third bundle $X_k$, $k\notin\{i,j\}$, is nonempty, so
+$|X_i|+|X_j|\le m-1$. Substituting into Lemma~\ref{lem:naive} gives
+$|a|+|b|+|c|\le |X_i|-1+|X_j|\le m-2$.
+\end{proof}
+
+Lemma~\ref{lem:coeff} is used contrapositively. To prove that \emph{some} allocation is EFX we
+never need to reason about allocations that cannot be EFX, and every allocation that could be
+EFX generates only comparisons within the sharpened bound. It follows that the arrangement of
+relevant lines at bound $m-2$ already refines $W$ finely enough that EFX-existence is constant
+on each of its open chambers. Note also that Lemma~\ref{lem:nonempty} fails as soon as
+zero costs are permitted, since a nonempty remainder may then cost nothing; this is one of
+several places where strict positivity is doing work.
+
+\subsection{The arrangement}
+
+Table~\ref{tab:arrangement} records the resulting geometry. All figures are exact rational
+computations.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+$m$ & naive bound $m-1$ & bound used & relevant lines & open chambers \\
+\midrule
+7  & 6  & 6 & 38  & 227 \\
+8  & 7  & 7 & 68  & 628 \\
+9  & 8  & 8 & 98  & 1{,}227 \\
+10 & 9  & 9 & 146 & 2{,}498 \\
+11 & 10 & 10 (naive) & 192 & 4{,}216 \\
+11 & 10 & \textbf{9} (Lemma~\ref{lem:coeff}) & \textbf{146} & \textbf{2{,}498} \\
+\bottomrule
+\end{tabular}
+\caption{Exact line and chamber counts. At $m\le 10$ the naive bound is already what the
+campaign used. At $m=11$ Lemma~\ref{lem:coeff} replaces bound $10$ by bound $9$, removing
+$1{,}718$ of $4{,}216$ chambers ($40.75\%$) before any search --- and landing exactly on the
+geometry already audited at $m=10$.}
+\label{tab:arrangement}
+\end{table}
+
+The last two rows agree because the relevant-line definition depends on $m$ only through the
+bound, and Lemma~\ref{lem:coeff} sends $m=11$ to the same bound $9$ that $m=10$ reaches
+through Lemma~\ref{lem:naive}. So the agreement is definitional, not a discovered coincidence,
+and the content of the reduction is entirely in the lemma that lowers the bound. We
+nevertheless record that the two derived line lists have the same SHA-256 digest,
+\begin{center}
+\texttt{03de35272032902f14fbb345c5a01e44d31f3fd1a0e55331f58c99dfc9de8bfa},
+\end{center}
+because it is a cheap reproducibility check on the generator --- not because it is evidence of
+anything mathematical. The practical consequence is that the $m=11$ theorem inherits, rather
+than re-establishes, the ten-chore geometry.
+
+Chamber counts are certified twice by independent bookkeeping. Euler's formula on the exact
+planar subdivision of the closed wedge triangle gives, at bound $9$, $V=1{,}495$ vertices,
+$E=3{,}992$ edges and $F=2{,}499$ faces, hence $2{,}498$ bounded faces. The arrangement
+identity gives the same number from the interior-intersection multiplicity histogram
+\[
+2\!:\!904,\quad 3\!:\!342,\quad 4\!:\!130,\quad 5\!:\!40,\quad 6\!:\!22,\quad
+7\!:\!8,\quad 8\!:\!3,\quad 9\!:\!2,\quad 10\!:\!2,
+\]
+via
+$1 + L + \sum_{p}\bigl(\mathrm{mult}(p)-1\bigr) = 1 + 146 + 2{,}351 = 2{,}498$.
+Each chamber is represented by an integer ladder in its interior, and every representative
+realizes a distinct nonzero $146$-bit sign vector. Distinctness plus interiority plus a
+matching count forces the representatives to be a complete transversal of the chambers, with no
+linear programming required.
+
+\subsection{Boundary ratios}
+
+The chambers are open, so a separate argument is needed on the lines themselves.
+
+\begin{lemma}[Boundary continuity]\label{lem:boundary}
+Fix a level matrix and a finite set $\mathcal{A}$ of allocations. The set of ladders at which a
+given allocation is EFX is closed, hence so is the set of ladders at which \emph{some}
+allocation of $\mathcal{A}$ is EFX. In particular, if every ladder in an open chamber admits an
+EFX allocation from $\mathcal{A}$, so does every ladder in its closure.
+\end{lemma}
+
+\begin{proof}
+For a fixed allocation, each EFX constraint is an inequality $\le$ between two continuous
+(indeed linear) functions of $(q,r)$, so the set where all of them hold is an intersection of
+closed sets. A finite union of closed sets is closed, and $T\subseteq U$ with $U$ closed implies
+$\overline{T}\subseteq U$.
+\end{proof}
+
+The equivalent sequential formulation --- approach the boundary from an adjacent open chamber,
+extract a constant-allocation subsequence by finiteness of the menu, and pass to the limit in
+weak inequalities --- is the one used in the campaign's internal notes; finiteness of the menu
+is exactly the finiteness of the union above, so no content is lost.
+
+Lemmas~\ref{lem:nonempty}, \ref{lem:naive}, \ref{lem:coeff} and~\ref{lem:boundary}
+all carry machine-checked Lean~4 proofs; see Section~\ref{sec:cert}.
+
+\section{The finite check inside a chamber}\label{sec:computation}
+
+Fix an open chamber with representative ladder $(q,r)$. What remains is a purely finite claim:
+every level matrix in $\{1,2,3\}^{3\times m}$ admits an EFX allocation at that ladder. Naively
+this is $3^{3m}$ profiles times $3^m$ allocations --- about $5.6\times 10^{15}$ profiles at
+$m=11$ --- so three reductions are needed.
+
+\subsection{The profile quotient}
+
+Relabeling chores and relabeling agents both preserve EFX. Modulo chore relabeling a profile is
+a multiset of $m$ columns drawn from the $27$ possible columns; the symmetric group $S_3$ acts
+on the columns by permuting agent coordinates. Burnside's lemma counts the orbits exactly.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+$m$ & fixed by identity & by a transposition & by a $3$-cycle & profile orbits \\
+\midrule
+9  & 70{,}607{,}460  & 171{,}820 & 759   & 11{,}854{,}073 \\
+10 & 254{,}186{,}856 & 399{,}960 & 1{,}254 & 42{,}564{,}874 \\
+11 & 854{,}992{,}152 & 889{,}560 & 1{,}914 & 142{,}944{,}110 \\
+\bottomrule
+\end{tabular}
+\caption{Burnside census of common tri-valued profiles modulo chore and agent relabeling. For
+example $(854{,}992{,}152 + 3\cdot 889{,}560 + 2\cdot 1{,}914)/6 = 142{,}944{,}110$.}
+\label{tab:burnside}
+\end{table}
+
+\subsection{A safe complement, at \texorpdfstring{$m=10$ and $m=11$}{m=10 and m=11} only}
+
+At $m=10$ and $m=11$ a further reduction is used: profiles already covered by a published
+existence theorem are excised. Three filters apply, each an exact combinatorial predicate on
+the level matrix.
+
+\begin{enumerate}
+\item \emph{At most two distinct full columns.} Then there are at most two objective chore
+types, and Aziz et al.~\cite{Aziz2023} apply. We stress that this is a condition on item
+classes, not on the number of numerical values.
+\item \emph{Every agent personally uses at most two of the three levels.} Then the instance is
+personalized bi-valued at three agents, and Kobayashi et al.~\cite{KMS2025} apply.
+\item \emph{Some pair of agents admits a common nonincreasing chore order.} At $n=3$ such a
+pair is the $n-1$ identically-ordered block of the all-but-one-IDO theorem of Kobayashi et
+al.~\cite{KMS2025}. A pair fails this exactly when it has a strict inversion: chores $g,h$ with
+$c_i(g)<c_i(h)$ and $c_j(g)>c_j(h)$.
+\end{enumerate}
+
+The exact union of the three filters contains $4{,}484{,}038$ orbits at $m=10$ and
+$10{,}595{,}972$ at $m=11$, leaving live complements of $38{,}080{,}836$ and $132{,}348{,}138$
+orbits respectively. A ratio-independent binary table stores the three base-$3$ row indices of
+every canonical live profile; at $m=11$ its $48$-byte header plus $132{,}348{,}138$ twelve-byte
+records occupy $1{,}588{,}177{,}704$ bytes, and at $m=10$, $456{,}970{,}080$ bytes. Both tables
+were validated against an independent small-$m$ enumeration and against the Burnside census.
+
+At $m=7$, $8$ and $9$ no such excision was used: those sweeps run over the full profile domain,
+so they do not depend on any prior existence theorem. This distinction is carried into the
+certification tiers of Section~\ref{sec:cert}.
+
+\subsection{Allocation menus, and why a closed chamber says something positive}
+
+For a single agent, a single row and a single labeled allocation, the EFX condition with
+positive costs collapses to a single comparison per rival, because the worst removable chore is
+the cheapest one:
+\begin{equation}\label{eq:accept}
+c_i(X_i) - \min_{g\in X_i} c_i(g) \;\le\; c_i(X_j)\quad\text{for every } j\ne i .
+\end{equation}
+The solver precomputes, for each of the three agent roles, each row, and each allocation in a
+fixed menu $\mathcal{A}$, whether \eqref{eq:accept} holds; the results are packed into
+bitsets. A profile $(\rho_0,\rho_1,\rho_2)$ is then \emph{covered} precisely when the three
+role-acceptance bitsets intersect, and the witness is any allocation in the intersection.
+
+This is the reason a closed chamber is a positive statement and not a failed search. The output
+is not ``no counterexample was found''; it is ``every canonical live profile in this chamber has
+an EFX allocation belonging to the published menu $\mathcal{A}$,'' and $\mathcal{A}$ is a
+concrete artifact of $4{,}248$ allocations that a reader can check independently. Every
+allocation in the final menu has three nonempty bundles, as Lemma~\ref{lem:nonempty} requires.
+
+\subsection{Learning the menu, and the chamber-265 event}
+
+The menu at $m=11$ was learned monotonically by counterexample-guided refinement, always by
+union, so no allocation is ever removed and coverage is monotone in the menu.
+
+\begin{enumerate}
+\item Three anchor chambers produced a $3{,}666$-allocation union.
+\item A stride-$64$ mesh over the chambers enlarged it to $4{,}212$.
+\item A stride-$16$ mesh enlarged it to $4{,}242$.
+\item The exact sweep over all $2{,}498$ chambers then exposed a single residual gap: chamber
+$265$, representative ladder $\{65,784,792\}$, contained one live profile orbit that the
+$4{,}242$-allocation menu did not cover.
+\item An auxiliary repair bank of $7{,}314$ allocations, built to be a generous superset, also
+failed to cover that profile. An independent full oracle over all $3^{11}=177{,}147$ labeled
+allocations found exactly one repair; its six owner permutations were added, giving the final
+$4{,}248$-allocation menu. The new orbit has bundle-size pattern $(8,2,1)$.
+\item An exhaustive table-CEGAR pass over all $2{,}498$ chambers then required zero further
+refinement rounds, and a separate uniform replay with refinement disabled closed every chamber
+under the single frozen menu.
+\end{enumerate}
+
+We report step 5 in full because it is the most informative event in the computation, and it
+would be easy to omit. Read correctly, it is a verification success rather than a near miss.
+A menu gap is not a counterexample: it is the certificate failing to cover a profile, which is
+exactly what the refinement loop exists to detect, and the profile in question does have an EFX
+allocation. But the event carries two lessons. First, the stride meshes were genuinely
+undersampling: a stride-$16$ mesh over $2{,}498$ chambers missed a cell that the exhaustive
+sweep caught, so had we stopped at mesh coverage plus spot checks we would have published a
+menu that does not do what we claim it does. Second, the auxiliary repair bank --- which was
+nearly twice the size of the menu it was meant to repair --- also missed it, which is evidence
+that the residual profile is genuinely atypical rather than a bookkeeping artifact, and that
+menu size is a poor proxy for coverage. The fix came from the one component that shares no
+heuristics with the others, the exhaustive $3^{11}$ oracle. The final theorem rests on the
+uniform replay with the frozen $4{,}248$-allocation menu, not on any of the intermediate
+learning passes.
+
+\subsection{Engines and cross-checks}\label{sec:engines}
+
+Three decision procedures were used across the campaign, sharing no generator code.
+
+\begin{itemize}
+\item A compiled C++ bitset sweeper implementing \eqref{eq:accept} directly over the packed
+row and menu tables. This is the engine of record for the theorem sweeps.
+\item An arithmetic OR-Tools CP-SAT~\cite{Perron2024cpsat} model that encodes cost arithmetic
+and all $3^m$ labeled allocations literally, with no menu and no live filter. It is
+\emph{not} free of symmetry reduction: it sorts agent $0$'s row, which is the same
+item-relabeling quotient that the bitset engine uses, so on that one axis the two engines
+share an assumption rather than testing it independently. What they do test independently is
+everything else --- cost arithmetic, the EFX predicate, the allocation enumeration, and the
+search. At $m=10$ chamber $0$ (ladder $\{52,53,60\}$) it encodes $59{,}049$ allocations and
+$1{,}180{,}980$ literal own-bundle-removal violation indicators and returns \texttt{INFEASIBLE}
+in $85.96$ seconds; at $m=11$, same chamber and ladder, it encodes $177{,}147$ allocations and
+$3{,}897{,}234$ violation indicators and returns \texttt{INFEASIBLE} in $162.42$ seconds.
+\item A CNF encoding checked by CaDiCaL~\cite{Biere2024cadical} with DRAT proofs validated by
+drat-trim~\cite{Wetzler2014drat}, described in Section~\ref{sec:cert}.
+\end{itemize}
+
+Table~\ref{tab:sweeps} records the terminal sweeps.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{rlrrr}
+\toprule
+$m$ & domain per chamber & units/chamber & chambers & total units checked \\
+\midrule
+7  & row triples, sorted-row quotient    & 86{,}132{,}808  & 227     & 19{,}552{,}147{,}416 \\
+8  & row triples, agent-minimum quotient & 359{,}643{,}225 & 628     & 225{,}855{,}945{,}300 \\
+9  & profile orbits (Burnside)           & 11{,}854{,}073  & 1{,}227 & 14{,}544{,}947{,}571 \\
+10 & live profile orbits                 & 38{,}080{,}836  & 2{,}498 & 95{,}125{,}928{,}328 \\
+11 & live profile orbits                 & 132{,}348{,}138 & 2{,}498 & 330{,}605{,}648{,}724 \\
+\bottomrule
+\end{tabular}
+\caption{Terminal sweeps. \emph{The unit differs by row and the totals are not comparable
+across rows.} Rows $7$--$9$ cover the full profile domain; rows $10$--$11$ cover the live
+complement, with the excised part handled by the cited theorems. Including that complement,
+$m=10$ covers $2{,}498\times 42{,}564{,}874 = 106{,}327{,}055{,}252$ and $m=11$ covers
+$2{,}498\times 142{,}944{,}110 = 357{,}074{,}386{,}780$ profile/chamber pairs.}
+\label{tab:sweeps}
+\end{table}
+
+The three unit kinds must not be summed or compared. At $m=7$ the unit is a row triple modulo
+sorting agent $0$'s row and exchange-ordering agents $1$ and $2$. At $m=8$ it is a row triple
+under a \emph{strictly stronger} canonicalization, applied by a different binary
+(\texttt{decide\_fixed\_ladder\_bitset\_agentmin}) that additionally requires agent $0$ to hold
+the minimum sorted row type; this is why the $m=8$ figure is $359{,}643{,}225$ rather than the
+$968{,}698{,}845$ the $m=7$ convention would give, a factor of $2.69$. The same binary at $m=7$
+reports $31{,}980{,}402$ triples against the baseline $86{,}132{,}808$, which is how the two
+conventions were calibrated against each other. At $m=9$ and above the unit is a profile orbit
+under the full multiset-and-$S_3$ quotient of Table~\ref{tab:burnside}, a coarser object again.
+The stronger canonicalization is sound --- EFX is invariant under permuting agents, and the
+representative chosen is a canonical form for that action --- but it is an additional
+assumption at $m=8$ that is not present at $m=7$, and it belongs in the trust boundary rather
+than buried in a binary name.
+
+The $m=11$ uniform replay used $35{,}130.62$ aggregate solver-seconds and $2{,}961.69$ seconds
+of wall time on $12$ workers; the $m=10$ replay used $11{,}291.38$ and $956.30$ respectively.
+Both terminated with status \texttt{ALL\_SELECTED\_CHAMBERS\_CLOSED} and an empty gap list.
+
+\subsection{Independent re-derivation of the geometry}\label{sec:indep}
+
+Because the arrangement is the load-bearing reduction, it was re-derived from scratch by a
+separate exact-arithmetic program that imports nothing from the campaign source tree, uses no
+SMT solver, and works only in Python integers and \texttt{Fraction}s. It re-derives the
+primitive line list by brute force over all integer triples within the bound, re-derives the
+chamber count twice (Euler's formula and the arrangement identity), and re-evaluates every
+published representative against every line. The verdict is \texttt{PASS} on all five manifests
+($m=7,8,9,10,11$) with no mismatch of any kind: every published \texttt{line\_list\_sha256} is
+reproduced bit for bit, every multiplicity histogram matches, and all $7{,}078$ representatives
+($227+628+1{,}227+2{,}498+2{,}498$) lie strictly inside an open chamber with pairwise distinct
+sign vectors.
+
+We should be precise about what this independence is worth. The verifier shares no code, no
+libraries beyond the Python standard library, and no intermediate files with the generator,
+and it was written from the mathematical definitions rather than from the generator's source.
+But it was written within the same campaign, and a shared misreading of the problem would
+survive both implementations. It catches implementation defects, of which it found one (below);
+it does not catch a wrong specification. Genuine independence here would require a
+reimplementation by someone who had not read this paper.
+
+One latent hazard was found and did not fire. The campaign's chamber generator computes a
+representative's sign vector with the rule \texttt{1 if value > 0 else -1}, which silently maps
+an exact zero to $-1$; a representative lying exactly on a line could therefore have passed its
+own self-check. The independent verifier tests for zero explicitly, and none of the $7{,}078$
+representatives lies on a line. We report this because it is the kind of defect that a
+same-codebase check cannot find, and it is the concrete argument for having written the second
+implementation.
+
+\section{Certification status}\label{sec:cert}
+
+We distinguish three tiers, and we do not claim the strongest one for the headline range.
+
+\subsection{Tier (a): \texorpdfstring{$m=7$}{m=7}, machine-checked refutation objects}
+
+At seven chores each chamber refutation is produced by a proof-producing SAT solver and
+checked by an independent proof checker. The claim for one chamber is negated and encoded in
+CNF, so \texttt{UNSAT} is the certificate. Variables are $x_{k,i}$ (``agent in role $k$ uses
+row $i$'') and $\mathit{acc}_{k,a}$ (``role $k$ accepts allocation $a$''), with one
+at-least-one clause per role, forcing clauses $x_{k,i}\to \mathit{acc}_{k,a}$ for each
+accepting pair, and one blocking clause
+$\neg \mathit{acc}_{0,a}\vee\neg \mathit{acc}_{1,a}\vee\neg \mathit{acc}_{2,a}$ per allocation.
+
+Two features of the encoding deserve comment. First, there is no at-most-one constraint on the
+row variables and only the forcing direction of $\mathit{acc}$. This looks like a monotone
+relaxation, and soundness would follow from that alone --- extra selected rows only force extra
+$\mathit{acc}$ literals true, which only tightens the blocking clauses. In fact it is an exact
+equivalence: from any satisfying assignment, picking one selected row per agent yields a genuine
+counterexample triple, because each agent's forced $\mathit{acc}$ set contains that row's
+acceptance set; and a counterexample triple gives a satisfying assignment directly. So the
+formula is satisfiable if and only if a counterexample exists. Every clause is binary or ternary
+apart from the three at-least-one clauses, which have width $36$, $2{,}187$ and $2{,}187$.
+
+Second, agent $0$'s rows are restricted to the $36$ nondecreasing ones. This is an
+item-relabeling quotient --- the same quotient the tier-(b) engines use, and the same one the
+CP-SAT model uses (Section~\ref{sec:engines}) --- and it is the one symmetry assumption the
+$m=7$ certificates make. It is not asserted in prose. \texttt{TriValCert/Relabel.lean} proves
+\texttt{isEFX\_relabel} (permuting the chores of every cost row together with the allocation
+preserves chores-EFX), \texttt{exists\_isEFX\_relabel} (so EFX existence is
+relabeling-invariant), and \texttt{exists\_isEFX\_of\_sorted\_row} (if every profile whose
+chosen agent's row is nondecreasing admits a complete EFX allocation, then so does every
+profile). Agents $1$ and $2$ keep all $2{,}187$ rows, and no agent-swap symmetry is assumed
+anywhere.
+
+So the accurate statement is that tier (a) assumes item relabeling and \emph{discharges that
+assumption by machine-checked proof}, rather than assuming nothing. Forty-nine of the $227$
+chambers additionally carry a certificate under the unreduced encoding, which fixes no agent's
+row universe and therefore assumes no symmetry of any kind; we return to those below. Either
+way, tier (a) depends on neither the Burnside quotient nor the three cited existence theorems,
+and it does not need Lemma~\ref{lem:coeff}, since at $m=7$ the arrangement uses the naive bound
+$6=m-1$ of Lemma~\ref{lem:naive}.
+
+The encoder was validated against direct enumeration on small instances, including
+envy-freeness positive controls that must come out \texttt{SAT}, so both branches of the
+pipeline are exercised rather than only the \texttt{UNSAT} one; the sorted and unreduced
+encodings were separately checked to agree on eight cases, four of them such positive controls,
+which rules out the sorted encoding being trivially unsatisfiable. As an illustration of the
+unreduced tier, chamber $0$ (ladder $\{22,23,26\}$) has $2{,}187$ rows per agent, $2{,}187$
+allocations, $13{,}122$ variables, $7{,}616{,}766$ clauses and $7{,}614{,}576$ accepting
+(role, row, allocation) triples at density $0.530673$, giving a $101.5$\,MB CNF; CaDiCaL~2.1.0
+returns \texttt{UNSAT} in $3.83$ seconds and drat-trim reports \texttt{s VERIFIED} in $7.50$
+seconds over the $52.4$\,MB proof, with $2{,}772$ of $8{,}063$ lemmas in the core and $0$ RAT
+lemmas. The campaign's arithmetic CP-SAT model for the same cell separately reports
+\texttt{INFEASIBLE} in $8.24$ seconds, subject to the shared item-relabeling quotient noted in
+Section~\ref{sec:engines}.
+
+\paragraph{Two distinct sweeps, both complete.}
+\begin{sloppypar}
+The exact bitset sweep at $m=7$ reports \texttt{ALL\_CHAMBERS\_CLOSED} over all $227$ chambers
+at $86{,}132{,}808$ row triples each, audited over the resulting $19{,}552{,}147{,}416$
+triples --- the same grade of evidence tier (b) supplies at $m=8,9$. The DRAT sweep is a
+second, strictly additional layer on top of it, and it too is now complete: the sweep summary
+reports status \texttt{COMPLETE\_ALL\_DISCHARGED}, with all $227$ of $227$ chambers solved
+and verified directly, none discharged by inheritance. Table~\ref{tab:m7sweep} gives the cost.
+\end{sloppypar}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lr}
+\toprule
+chambers discharged, each solved and verified on its own & $227$ of $227$ \\
+rows per agent (agent $0$ / $1$ / $2$) & $36$ / $2{,}187$ / $2{,}187$ \\
+allocations encoded & $2{,}187$ \\
+CaDiCaL solve time, total & $3{,}810.49$\,s \\
+drat-trim verify time, total & $3{,}253.98$\,s \\
+core time including encoding & $12{,}887.08$\,s ($3.58$ CPU-hours) \\
+total DRAT produced and verified & $11{,}798{,}222{,}603$ bytes ($11.80$\,GB) \\
+largest single proof & $163{,}568{,}630$ bytes ($163.6$\,MB) \\
+proof-size spread across chambers & $18{,}370\times$ \\
+solve-time spread across chambers & $38\times$ \\
+\bottomrule
+\end{tabular}
+\caption{The completed $m=7$ DRAT sweep, \texttt{sorted\_row0} encoding with binary DRAT. No
+chamber returned \texttt{SAT}; no proof failed to check in the archived records.
+Aggregate per-chamber timings are retained; the prior wall-time figure is
+withdrawn because the summary's per-invocation clock does not measure the resumed
+campaign's total duration.}
+\label{tab:m7sweep}
+\end{table}
+
+\paragraph{Retention, and what re-checkability actually means here.}
+The runner is generate--verify--delete, so the proofs themselves are not archived: individual
+proofs reach hundreds of megabytes and the naive-encoding phase twice exhausted the disk. What
+is banked per chamber is the CNF digest, the DRAT digest, the byte count and the drat-trim
+verdict. We are explicit about this because ``$227$ verified proofs'' could be misread as
+``$227$ proofs you can download.'' What makes the certificate re-checkable by a third party is
+instead determinism: the encoder is pinned by \texttt{encoder\_sha256}, CaDiCaL runs
+single-threaded with fixed flags. The September review replay regenerated chamber
+$0$ and matched its banked \texttt{drat\_sha256} bit for bit. Matching all other
+proofs has not been newly demonstrated. The pinned encoder and solver provide
+regeneration instructions, not a guarantee that a fresh environment will reproduce
+every byte. A full retained proof archive requires rerunning with deletion disabled;
+no fresh full-sweep runtime is claimed here.
+
+\paragraph{Distinct formulas.}
+The $227$ chambers do not give $227$ distinct SAT instances. Hashing the DIMACS body of each
+gives $63$ distinct formulas, with class sizes $13, 12, 10^2, 8^3, 7^3, 6^4, 4^7, 3^{10},
+2^{23}, 1^9$. The reason is structural: the arrangement separates chambers by the sign of
+\emph{every} relevant line, but comparisons that never bind in any acceptance test leave the
+encoded formula unchanged, so chambers differing only in non-binding signs induce the same
+clause set. The arrangement is thus finer than the finite check requires, which is the safe
+direction --- a coarser arrangement could merge chambers that genuinely differ, whereas a finer
+one merely repeats work.
+
+A byte-identical body means an identical clause set, so one refutation would discharge an
+entire class. \emph{We deliberately do not use that shortcut.} Every one of the $227$ chambers
+was solved and verified on its own, so no chamber's certificate depends on another's;
+\texttt{dedup\_load\_bearing} is \texttt{false} in the summary, and all $63$ distinct bodies
+were verified. Two further checks are worth recording: the body-hash map was built by a
+separate encode-only pass and agrees with the sweep's own independently computed hashes on all
+$227$ chambers with zero mismatches, and the partition into $63$ classes is identical under
+both encodings, so restricting agent $0$ to sorted rows does not change which chambers induce
+the same formula. Maps are never mixed across encodings --- a sorted-row formula is a different
+formula from its unreduced counterpart, and the two families keep separate maps, separate
+progress files and an encoding filter in the runner.
+
+\paragraph{The unreduced tier.}
+Forty-nine chambers have supplementary historical evidence under the unreduced encoding, which fixes no
+agent's row universe and so assumes no symmetry whatsoever, not even item relabeling. These are
+the members of the six unreduced body classes verified before the encoding switch. Here the
+asymmetry must be stated plainly: for these $49$, dedup \emph{is} load-bearing.
+The progress file records $26$ direct verified runs (IDs $0$--$25$), covering
+six distinct body hashes; the summary selects six representative IDs for those
+classes. Thus six \emph{distinct formulas}, not only six actual runs, supply the
+class-level evidence. No unreduced proof corpus is retained. The unreduced tier is
+therefore supplementary evidence, and the primary certificate for all $227$ chambers remains
+the \texttt{sorted\_row0} one, in which every chamber was solved directly.
+
+\subsection{Tier (a): what it rests on}
+
+Tier (a) is the strongest tier in this paper, and for that reason its trust boundary deserves
+the same explicit statement we give tier (c) in Section~\ref{sec:tierc}. It is not a proof in
+the sense that a Lean development is a proof.
+
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{The proof checker is unverified.} drat-trim is a C program; we built it from source
+and retain its digest, but nothing checks that it correctly implements DRAT semantics. A bug
+in it would silently accept an invalid proof. Verified LRAT checkers exist, and
+\texttt{CERTIFICATE\_PLAN.md} requires formalizing one --- though as part of its separate
+finite-ladder programme, not the continuum programme this paper follows. Either way it is not
+done here, so ``DRAT-verified'' means an unverified checker accepted the proof.
+\item \emph{The solver is unverified}, though this matters much less: CaDiCaL's answer is
+believed only through the proof it emits, which is the point of the pipeline.
+\item \emph{The encoder is Python and only self-tested.} Its correctness argument (the exact
+equivalence above) is short and human-checkable, and it was validated against brute-force
+enumeration on small instances including positive controls, and cross-checked against the
+unreduced encoding on eight cases. That is a real test but a light one; the encoder has no
+second implementation, and that the CNF faithfully expresses the row-type claim is established
+by testing rather than by proof. Formalizing the encoding semantics in Lean is the natural
+hardening step alongside a verified checker.
+\item \emph{The transversal step is Python.} That every chamber has exactly one representative,
+and that each lies strictly inside its chamber, is established by the independent verifier of
+Section~\ref{sec:indep} --- exact arithmetic, but unverified code, and same-campaign in the
+sense discussed there.
+\item \emph{The proofs are not archived}, only their digests, so re-checking means
+regenerating them from the pinned encoder and solver. That is sound because the pipeline is
+deterministic, but it does place the burden of reproduction on the reader rather than handing
+over an archive.
+\item \emph{Item relabeling is assumed} by the primary certificate for all $227$ chambers.
+Unlike the other entries in this list, this one is discharged rather than merely flagged: the
+sorted-row WLOG is a Lean theorem, not a prose assertion. The $49$ chambers of the unreduced
+tier do not even assume that much.
+\item \emph{The chamber-to-representative step} --- that a certificate at a chamber's
+representative ladder extends to the whole chamber --- follows from sign constancy, which is
+machine-checked and independently recomputed; but the link from those lemmas to this specific
+encoded predicate is human reasoning, not a formal derivation.
+\end{itemize}
+
+What tier (a) does buy, and what no other tier in this paper buys, is that the per-chamber
+claim is discharged by a checkable artifact rather than by trusting a search. In the terms of
+\texttt{CERTIFICATE\_PLAN.md}'s continuum programme, this sweep is the DRAT half of
+obligation~3, the complete per-chamber certificate, which is the one obligation of the four
+that remains open; obligations 1, 2 and 4 --- the coefficient bounds, the arrangement
+verification and boundary continuity --- are discharged in Section~\ref{sec:machinechecked}
+and Section~\ref{sec:indep}.
+
+\subsection{Tier (b): \texorpdfstring{$m=8,9$}{m=8,9}, exact and hash-audited, not proof-producing}
+
+At eight and nine chores the sweeps are exact and cover the full profile domain, with no
+appeal to any prior existence theorem, and each has independent arithmetic CP-SAT replays at
+three representative chambers. The manifest audits
+(\texttt{trival\_m8\_theorem\_audit.json}, \texttt{trival\_m9\_columnorbit\_theorem\_audit.json})
+bind chamber manifests, generator and solver source digests, the compiled binary digest, the
+Burnside identity at $m=9$, and per-cell result hashes; both report \texttt{AUDIT\_PASSED}. What is
+missing is a machine-checkable refutation object: the C++ bitset loop is exact but does not
+emit a proof, the cost of the CNF route at $m=8$ is not known to within an order of magnitude,
+and beyond $m=8$ that route is infeasible (Section~\ref{sec:discussion}). Tier (b) also assumes
+the stronger $m=8$ canonicalization recorded in Section~\ref{sec:engines}, which tier (a) does
+not use.
+
+\subsection{Tier (c): \texorpdfstring{$m=10,11$}{m=10,11}, exact, menu-certified, with a stated trust boundary}\label{sec:tierc}
+
+At ten and eleven chores the result is exact and menu-certified --- the sweep establishes that
+every live profile orbit has an EFX allocation in the published menu --- and manifest-audited,
+with \texttt{trival\_m11\_menu\_theorem\_audit.json} reporting \texttt{AUDIT\_PASSED} over all
+$2{,}498$ cell result hashes, the menu, the row table, the geometry, the source and binary
+digests, and the CP-SAT cross-check. It is not proof-producing. We quote the trust boundary
+from the campaign's canonical statement without softening it:
+
+\begin{quote}
+The result is exact, but it is not yet an LRAT or Lean certificate. The trust boundary includes
+the rational arrangement generator, C++ bitset semantics, the multiset/$S_3$ quotient, compiled
+execution, and the three cited safe-complement theorems.
+\end{quote}
+
+The last item is the one a referee should press hardest on, and it applies only at $m=10,11$.
+The audit checks the exact combinatorial predicates defining the three filters and the resulting
+census; it does not check the published proofs of Aziz et al.\ and Kobayashi et al. A formal
+bridge to those three theorems would be needed for a fully machine-checked statement at
+$m=10,11$.
+
+\subsection{What is machine-checked}\label{sec:machinechecked}
+
+A Lean~4~\cite{Moura2015lean} development (\texttt{lean4} v4.32.1, \texttt{mathlib} v4.32.1)
+proves, with zero \texttt{sorry}, \texttt{admit} or \texttt{native\_decide}: the nonempty-bundle
+lemma (Lemma~\ref{lem:nonempty}) and its intermediate step; the naive coefficient bound
+(Lemma~\ref{lem:naive}), stated for arbitrary $n$; the sharpened three-agent bound
+(Lemma~\ref{lem:coeff}) and its specialization to bound $9$ at $m=11$; boundary continuity
+(Lemma~\ref{lem:boundary}) for one allocation and for a finite \texttt{Finset} of allocations;
+and, in \texttt{TriValCert/Relabel.lean}, the item-relabeling invariance of chores-EFX and of
+EFX existence, together with the sorted-row WLOG that licenses the $m=7$ encoding.
+Agents are \texttt{Fin n}, items an arbitrary \texttt{Fintype}, and an allocation is a total
+function from items to agents, so completeness and the partition property are definitional
+rather than hypotheses; costs are real and additive. An axiom audit reports that all nineteen
+exported statements depend only on \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}.
+
+The Lean development deliberately stops there. It does \emph{not} contain the chamber
+enumeration, the row-type claim, the profile quotient, or the headline statement. In
+particular, the step from ``every EFX-capable allocation has coefficient norm $\le m-2$'' to
+``the arrangement needs only bound-$(m-2)$ lines'' is the line-list containment checked
+computationally by the independent verifier, not in Lean.
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Resource projections for \texorpdfstring{$m=12$}{m=12}}
+
+The next cell was not completed in this campaign. Lemma~\ref{lem:coeff} at $m=12$ gives
+bound $10$, hence the $192$-line, $4{,}216$-chamber arrangement --- a manageable $69\%$
+increase over $m=11$. The obstruction is the profile side: Burnside already yields
+$452{,}197{,}071$ profile orbits per chamber. At the twelve-byte record size used at $m=11$, a
+table over all of them would occupy $5{,}426{,}364{,}900$ bytes. No live census has been
+computed at $m=12$, so the live table's size is not known; applying the $m=11$ live fraction
+of $0.9259$ as a guess gives roughly $5.0$\,GB. Both figures sit just above five gigabytes,
+which is uncomfortable rather than prohibitive on its own --- the real cost is the sweep over
+those orbits in $4{,}216$ chambers, not the table.
+
+Certificate size alone is not a reliable predictor of replay cost, as the
+completed $m=7$ sweep illustrates.
+
+Our original cost model scaled solve time and proof size linearly in clause count. Measurement
+refutes it twice over, and the two refutations point in opposite directions.
+
+The first is that hardness, not size, drives cost. Under the naive encoding the clause count
+across chambers varies by a factor of $1.03$ --- essentially constant --- while the DRAT proofs
+vary by a factor of $478$, from $52.2$\,MB (chamber $14$, ladder $\{17,20,22\}$) to $24.97$\,GB
+(chamber $24$, ladder $\{6,13,17\}$). The reduced encoding does not remove that spread; it
+widens it, to $18{,}370\times$ in proof size, from $8{,}904$ bytes to $163.6$\,MB. Chamber
+hardness was not reliably predicted by clause count alone.
+Consequently the clause-count model badly understated the naive sweep: it projected $34.9$\,GB
+and $8{,}115$ core-seconds for all $227$ chambers, whereas the first $25$ alone consumed
+$115.05$\,GB and $15{,}369$ seconds, and straight-line extrapolation put the full run near
+$1.0$\,TB and $39$ CPU-hours. That run twice filled the disk and was abandoned.
+
+The second is that the encoding mattered far more than the compute budget. Restricting agent
+$0$ to its $36$ nondecreasing rows and emitting binary rather than text DRAT took the full
+$227$-chamber sweep to $12{,}887$ core-seconds and $11.8$\,GB --- about a $78\times$ end-to-end
+gain, turning an abandoned run into a $3.58$ CPU-hour one. On chamber $24$, the worst case
+under the old encoding, the comparison is stark:
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+chamber $24$ & unreduced, text DRAT & \texttt{sorted\_row0}, binary DRAT & factor \\
+\midrule
+solve  & $1{,}959.1$\,s & $7.794$\,s  & $251\times$ \\
+verify & $1{,}524.1$\,s & $13.159$\,s & $116\times$ \\
+proof  & $24.97$\,GB   & $21.6$\,MB  & $1{,}156\times$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These timings and decimal byte units use the final per-chamber ledgers.
+The clause count barely moved, from $7.62$ to $4.95$ million, a factor of $1.5$. The win is the
+search space: $2187^3$ row triples become $36\cdot 2187^2$, sixty times fewer. This is the
+sharpest form we have of the first point --- a $1{,}156\times$ change in proof size at
+essentially constant formula size. Two cautions on reading chamber $24$ as typical: its
+$21.6$\,MB proof is well below the $52.0$\,MB mean, so a projection anchored on it
+underestimates the total by about $2.4\times$; and the per-chamber spread remains enormous
+under the reduced encoding.
+
+Table~\ref{tab:extrap} therefore reports $m=7$ as measured and treats every larger row as an
+\emph{optimistic model-based projection}, not a rigorous computational lower bound.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{rlrrr}
+\toprule
+$m$ & encoding & clauses per chamber & proof bytes & core-seconds \\
+\midrule
+\multicolumn{5}{l}{$m=7$: complete measurement versus abandoned-run extrapolation}\\
+7  & \texttt{sorted\_row0} & $4.95\times 10^{6}$        & $11.8$\,GB      & $12{,}887$ \\
+7  & unreduced (abandoned) & $7.36$--$7.62\times 10^{6}$ & $\approx 1.0$\,TB & $\approx 1.4\times 10^{5}$ \\
+\midrule
+\multicolumn{5}{l}{\emph{Model-based projections} under the \emph{unreduced} encoding (linear in
+clause count)}\\
+8  & full & $6.60\times 10^{7}$  & $\approx 837$\,GB   & $\approx 1.95\times 10^{5}$ \\
+9  & full & $5.84\times 10^{8}$  & $\approx 14.5$\,TB  & $\approx 3.37\times 10^{6}$ \\
+10 & full & $5.12\times 10^{9}$  & $\approx 258$\,TB   & $\approx 6.00\times 10^{7}$ \\
+11 & full & $4.51\times 10^{10}$ & $\approx 2.28$\,PB  & $\approx 5.29\times 10^{8}$ \\
+10 & menu ($1{,}894$) & $1.64\times 10^{8}$ & $\approx 8.29$\,TB  & $\approx 1.93\times 10^{6}$ \\
+11 & menu ($4{,}248$) & $1.08\times 10^{9}$ & $\approx 54.6$\,TB  & $\approx 1.27\times 10^{7}$ \\
+\bottomrule
+\end{tabular}
+\caption{Cost of the tier-(a) DRAT pipeline. Only the sorted-row $m=7$ total is a
+complete measurement. The abandoned unreduced total is extrapolated; the larger
+rows scale from the naive prototype. They are not rigorous lower bounds or
+measurements of the reduced encoding. Clause count alone poorly predicted
+observed costs. Peak storage must account for the worst chamber and concurrency,
+not just average proof size.}
+\label{tab:extrap}
+\end{table}
+
+These projections suggest substantial costs, but the observed encoding gains
+prevent a computational-impossibility conclusion at any larger $m$.
+In particular, $m=8$ merits remeasurement under the reduced encoding. No such
+full measurement is claimed here, and the theorem does not depend on its outcome.
+
+Replacing the one-hot-over-$3^m$-rows representation by per-item level variables with
+Tseitin-encoded pseudo-Boolean comparisons --- polynomial in $m$ rather than exponential ---
+has not been benchmarked at scale; a rough estimate assigns on the order of $10^3$
+clauses, landing $m=11$ near $10^8$--$10^9$ clauses per chamber, the same order as the
+menu-restricted encoding. The estimate is unmeasured, but the conclusion does not depend on its
+constant. The real obstruction is that the per-chamber claim is a universal quantification over
+roughly $5.6\times 10^{15}$ row triples at $m=11$, and any resolution proof must account for
+all of them.
+
+Kernel reflection in Lean is not a smaller problem. The $m=11$ sweep is
+$2{,}498\times 132{,}348{,}138 \approx 3.3\times 10^{11}$ profile/chamber pairs and cost
+$35{,}131$ solver-seconds in optimized C++; Lean's kernel evaluator is orders of magnitude
+slower, and \texttt{native\_decide} would pull the Lean compiler and the whole reflection stack
+into the trust base, buying little over the already hash-audited C++ binary.
+
+What is needed at $m\ge 9$ is proof compression: some structural lemma that collapses the
+row-triple space the way Lemma~\ref{lem:nonempty} collapsed the arrangement from $192$ lines
+and $4{,}216$ chambers to $146$ and $2{,}498$. Lemma~\ref{lem:nonempty} is worth studying as a
+model here --- it is three lines long, uses nothing but strict positivity and counting, and
+removed $40.75\%$ of the geometry at a stroke. We would expect its analogue on the profile side
+to be similarly elementary once found.
+
+\subsection{Open cells}
+
+\paragraph{Unrestricted three-agent additive chores.} The headline question of He and
+Tao~\cite{HeTao2026} remains open for unbounded item counts; Zhang~\cite{Zhang2026}
+covers counts through eight, making nine the next unrestricted cardinality.
+Our common-palette reduction does not settle that unrestricted question: it is
+built on the finiteness of the level palette, and the whole ratio-arrangement device
+disintegrates when costs are unconstrained reals. We note only that no counterexample turned up
+anywhere in the $3.31\times 10^{11}$ live profile/chamber pairs actually searched at $m=11$
+(the remaining $2.65\times 10^{10}$ were excised by the cited theorems rather than searched),
+which is weak evidence for existence in the tri-valued class and no evidence at all outside it.
+
+\paragraph{Personalized three-value ladders.} The natural next cell, and in our view the most
+informative one, is to let each agent have her own three-value palette
+$\{\alpha_i,\beta_i,\gamma_i\}$. This is the exact three-valued analogue of the personalized
+bi-valued theorem of Kobayashi et al.~\cite{KMS2025} and would separate ``three levels'' from
+``three \emph{common} levels'' --- currently we do not know whether the commonality of the
+palette or its width is what makes the cell tractable. The ratio space becomes six-dimensional
+rather than two-dimensional, so the arrangement device does not port unchanged, but the
+nonempty-bundle lemma and the menu certificate both do.
+
+\paragraph{Four or more common levels.} Also open at $n=3$, and structurally closer: the
+arrangement lives in $\mathbb{R}^3$ rather than $\mathbb{R}^2$, and the profile space grows
+from $27$ to $64$ columns per chore, but no step of the argument is specific to three levels.
+Whether this extension is computationally feasible without further structural
+compression remains to be established.
+
+\subsection{A note on novelty discipline}
+
+A targeted primary-source update on 27 September 2026 identified
+Zhang~\cite{Zhang2026}, which subsumes our $m=7,8$ existence statements.
+We found no theorem covering the entire common-three-valued window
+$m=9,10,11$ at three agents.
+He and Tao~\cite{HeTao2026} give nonexistence for four or more agents;
+Lin, Wu and Zhou~\cite{LinWuZhou2026} concern the different cost model
+described in Section~\ref{sec:frontier}.  This is a qualified negative
+literature search, not an exhaustive priority determination.  Specialist
+review should check this claimed increment, including concurrent work.
+
+\section{Conclusion}
+
+At three agents, EFX chore allocations exist for every common three-valued cost palette through
+eleven chores, over the whole continuum of ratios. Measured against the
+current eight-chore preprint frontier, the potential increment is three chore
+counts, $m\in\{9,10,11\}$; measured against the shape of the
+problem, it provides evidence that the common tri-valued class --- a class in which
+existence fails for every $n\ge 4$ --- admits EFX at three further finite
+item counts under the common-palette restriction.
+
+The mathematical content is small and the computational content is large, and we think the
+ratio is itself informative. One three-line lemma about strictly positive costs removed
+$40.75\%$ of the ratio geometry at eleven chores; nothing else in the argument compressed the
+problem at all. That asymmetry is the clearest signal we have about where to look next. The
+$m=12$ cell was not completed: the profile-space projections in
+Section~\ref{sec:discussion} indicate a substantial resource cost.  They do
+not prove computational impossibility.  A promising next step is a second
+structural lemma acting on profiles rather than on ratio lines.
+
+We have tried to be exact about what is proved and by what means, including where the answer is
+unflattering: the strongest tier covers only $m=7$, its proof checker is not
+formally verified, and its complete $227$-chamber proof sweep retained hashes
+and verdicts rather than the full proof corpus.  Those proof objects must be
+regenerated for a full fresh replay.  The headline range also leans on three
+cited theorems and compiled exhaustive checks. We
+would rather the reader discount the result correctly than accept it for the wrong reasons.
+
+\section*{Review status and disclosure}
+This is a specialist-review draft, not a claim of external acceptance.  Prepared with AI assistance (Anthropic Claude: Claude Fable 5, Claude Fable 5.1, Claude Opus
+5.5; OpenAI Codex: gpt-5.6-sol, gpt-6-astra) under the author's direction; not independently refereed. Internal computational audits
+are not substitutes for independent mathematical review.  The accompanying
+review brief identifies the encoding, symmetry, safe-complement and
+proof-retention obligations.  No Lean theorem in the artifact asserts the
+full eleven-item conclusion.
+
+\section*{Reproducibility}
+
+Every numerical claim in this paper traces to an artifact in the campaign repository. Paths
+below are relative to \texttt{efx2/results/} unless stated otherwise.
+The repository retains the 5 September review records and standalone-package
+manifest under \texttt{efx2/review/2026-09-05}; that historical manifest does
+not describe later repository edits. The current review status and fresh checks
+are under \texttt{efx2/review/2026-09-27}. Large live-row
+tables and the historical full DRAT corpus are not enclosed; the review brief
+distinguishes regeneration instructions from freshly rerun checks.
+
+\begin{sloppypar}\raggedright
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Arrangements: \texttt{trival\_ratio\_chambers\_m7.json},
+  \texttt{...\_m8.json}, \texttt{...\_m9\_polygon.json},\\
+  \texttt{...\_m10\_polygon.json}, \texttt{...\_m11\_final.json}.
+\item Burnside and safe/live census: \texttt{trival\_live\_profile\_orbit\_census\_m7..m11.json};
+  canonical live-row tables \texttt{trival\_live\_profile\_rows\_m10.bin} and
+  \texttt{...\_m11.bin}.
+\item Certificate menu: \texttt{trival\_m11\_global\_menu\_final.json} ($4{,}248$ allocations);
+  terminal replays \texttt{trival\_m11\_final\_full\_sweep.json} and\\
+  \texttt{trival\_m10\_global\_menu\_v3\_full\_sweep.json}.
+\item Manifest audits: \texttt{trival\_m7\_theorem\_audit.json},
+  \texttt{trival\_m8\_theorem\_audit.json},\\
+  \texttt{trival\_m9\_columnorbit\_theorem\_audit.json},
+  \texttt{trival\_m10\_menu\_theorem\_audit.json},\\
+  \texttt{trival\_m11\_menu\_theorem\_audit.json}.
+\item Independent geometry: \texttt{independent\_ratio\_arrangement\_verification.json}.
+\item CP-SAT cross-checks: \texttt{cpsat\_m10\_cell000\_52\_53\_60\_full.json} and
+  \texttt{cpsat\_m11\_...}.
+\item Tier-(a) sweep, canonical statement \texttt{TRIVAL\_M7\_DRAT\_THEOREM.md}:
+  \texttt{trival\_m7\_drat\_sweep\_summary.json} holds the per-chamber discharge table,
+  aggregates, class structure and both evidence tiers; per-chamber records are in
+  \texttt{...\_progress\_sorted\_row0.jsonl} ($227$ records) and
+  \texttt{...\_progress.jsonl} (the $49$-chamber unreduced tier); body-hash maps are
+  \texttt{trival\_m7\_chamber\_body\_hashes\_sorted\_row0.json} and
+  \texttt{...\_body\_hashes.json}.
+\item Lean development: \texttt{efx2/formal/trivalcert/}. Independent verifier and CNF encoder:
+  \texttt{efx2/formal/independent/}. Certification work log with every command and digest:
+  \texttt{efx2/results/CERTIFICATION\_LOG\_20260816.md}.
+\end{itemize}
+\end{sloppypar}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

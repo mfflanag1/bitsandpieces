@@ -1,0 +1,818 @@
+{
+  "direct_manifests": {
+    "11": {
+      "file": "work/g2cover/all11_manifest.json",
+      "sha256": "a146feb571b62bbf44bfd2edd772e9b1ef276e2bc900b2653a7bd861f91a886d",
+      "profiles": 4280561376
+    },
+    "12": {
+      "file": "work/g2cover/m12/all_manifest.json",
+      "sha256": "83efa8ea9642bd23300263db1136cbaa87aeb9793f54b6d494831312b7794b2d",
+      "profiles": 15338678264
+    },
+    "13": {
+      "file": "work/g2cover/m13/all_manifest.json",
+      "sha256": "eff074b686c5737ad8962eb7a39bac3c6fce96cade898781d624b40abd1d030e",
+      "profiles": 51915526432
+    },
+    "14": {
+      "file": "work/g2cover/m14/all_manifest.json",
+      "sha256": "3b31ce4f02118f8dbe835e43632fd89586f16ec503466cddefd5a4c212b4a2f0",
+      "profiles": 166871334960
+    },
+    "15": {
+      "file": "work/logs/g2_b15_manifest.json",
+      "sha256": "9fc60a5be5126c53ebdeb7bc790077e2570b1400530a1604afb39b1e09a76f8c",
+      "profiles": 40225345056
+    },
+    "16": {
+      "file": "work/logs/g2_b16_manifest.json",
+      "sha256": "c069ad55e4cc8ade21fa16331b7e037b1419d4ef5cbbd6db581e1ac3929342fd",
+      "profiles": 103077446706
+    },
+    "17": {
+      "file": "work/logs/g2_b17_manifest.json",
+      "sha256": "780f8ef244c5633b4b672926ca54f6338d3ee4b21a3adcbdeeb0d2a1fb060d1a",
+      "profiles": 254661927156
+    },
+    "18": {
+      "file": "work/logs/g2_b18_manifest.json",
+      "sha256": "8c1592aa85cd2ecc18d2cdd483c297178c010b0bb80a1186efaf203f994c94b1",
+      "profiles": 608359048206
+    }
+  },
+  "derived_coverage": {
+    "method": "Kobayashi\u2013Mahara\u2013Sakamoto Lemma 4.2, induction using the direct restricted censuses",
+    "lemma": "work/g2_run/final_insertion_lemma.md",
+    "lemma_sha256": "5035ca64052b1f7ef8e568d681fa68fc3202299cdcd4ed784a9a87aa7f874e35",
+    "primary_source_sha256": "6b7cb91112ce406267edc86620c2b9246f033f903cb8cb1a0dc4ee0727c50f8f",
+    "base": {
+      "file": "work/g2cover/m14/all_manifest.json",
+      "sha256": "3b31ce4f02118f8dbe835e43632fd89586f16ec503466cddefd5a4c212b4a2f0",
+      "profiles": 166871334960
+    },
+    "restricted": [
+      {
+        "file": "work/logs/g2_b15_manifest.json",
+        "sha256": "9fc60a5be5126c53ebdeb7bc790077e2570b1400530a1604afb39b1e09a76f8c",
+        "profiles": 40225345056
+      },
+      {
+        "file": "work/logs/g2_b16_manifest.json",
+        "sha256": "c069ad55e4cc8ade21fa16331b7e037b1419d4ef5cbbd6db581e1ac3929342fd",
+        "profiles": 103077446706
+      },
+      {
+        "file": "work/logs/g2_b17_manifest.json",
+        "sha256": "780f8ef244c5633b4b672926ca54f6338d3ee4b21a3adcbdeeb0d2a1fb060d1a",
+        "profiles": 254661927156
+      },
+      {
+        "file": "work/logs/g2_b18_manifest.json",
+        "sha256": "8c1592aa85cd2ecc18d2cdd483c297178c010b0bb80a1186efaf203f994c94b1",
+        "profiles": 608359048206
+      }
+    ]
+  },
+  "cell_status_counts": {
+    "certified_exhausted": 8,
+    "covered_by_KMS_insertion": 50,
+    "externally_covered": 123
+  },
+  "master_calls": {
+    "SAT": 12999,
+    "UNKNOWN": 2994,
+    "UNSAT": 8
+  },
+  "independently_witnessed_matrix_calls": 12999,
+  "checkpoint_backup": "work/g2_run/final_checkpoints.sqlite",
+  "checkpoint_backup_sha256": "5ece0427a642e4115f2db1d8c597fad0a5b8981f7a40e9d771c5b2bac635b0fa",
+  "closed_at_epoch": 1795063279.365802,
+  "remaining_active_cells": 0,
+  "cells": [
+    {
+      "cell": "a_m11_r5q2",
+      "status": "certified_exhausted"
+    },
+    {
+      "cell": "b_m11_r5q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m11_r5q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m11_r7q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m11_r7q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m11_r7q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m11_r9q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m11_r9q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m11_r9q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m11_r11q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m11_r11q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m11_r11q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m11_r7q1",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m11_r7q1",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m11_r7q1",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m12_r5q2",
+      "status": "certified_exhausted"
+    },
+    {
+      "cell": "b_m12_r5q2",
+      "status": "certified_exhausted"
+    },
+    {
+      "cell": "c_m12_r5q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m12_r7q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m12_r7q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m12_r7q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m12_r9q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m12_r9q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m12_r9q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m12_r11q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m12_r11q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m12_r11q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m12_r13q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m12_r13q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m12_r13q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m12_r8q1",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m12_r8q1",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m12_r8q1",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m13_r5q2",
+      "status": "certified_exhausted"
+    },
+    {
+      "cell": "b_m13_r5q2",
+      "status": "certified_exhausted"
+    },
+    {
+      "cell": "c_m13_r5q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m13_r7q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m13_r7q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m13_r7q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m13_r9q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m13_r9q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m13_r9q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m13_r11q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m13_r11q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m13_r11q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m13_r13q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m13_r13q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m13_r13q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m13_r15q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m13_r15q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m13_r15q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m13_r9q1",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m13_r9q1",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m13_r9q1",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m14_r9q4",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m14_r9q4",
+      "status": "certified_exhausted"
+    },
+    {
+      "cell": "c_m14_r9q4",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m14_r11q4",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m14_r11q4",
+      "status": "certified_exhausted"
+    },
+    {
+      "cell": "c_m14_r11q4",
+      "status": "certified_exhausted"
+    },
+    {
+      "cell": "a_m14_r7q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m14_r7q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m14_r7q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m14_r9q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m14_r9q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m14_r9q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m14_r11q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m14_r11q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m14_r11q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m14_r13q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m14_r13q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m14_r13q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m14_r15q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m14_r15q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m14_r15q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m14_r17q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m14_r17q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m14_r17q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m14_r10q1",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "b_m14_r10q1",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "c_m14_r10q1",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m15_r9q4",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m15_r9q4",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m15_r11q4",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m15_r11q4",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m15_r7q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m15_r7q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m15_r9q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m15_r9q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m15_r11q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m15_r11q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m15_r13q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m15_r13q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m15_r15q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m15_r15q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m15_r17q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m15_r17q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m15_r19q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m15_r19q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m15_r11q1",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m15_r11q1",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m16_r9q4",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m16_r9q4",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m16_r11q4",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m16_r11q4",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m16_r13q4",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m16_r13q4",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m16_r15q4",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m16_r15q4",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m16_r9q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m16_r9q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m16_r11q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m16_r11q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m16_r13q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m16_r13q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m16_r15q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m16_r15q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m16_r17q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m16_r17q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m16_r19q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m16_r19q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m16_r21q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m16_r21q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m16_r12q1",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m16_r12q1",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m17_r9q4",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m17_r9q4",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m17_r11q4",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m17_r11q4",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m17_r13q4",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m17_r13q4",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m17_r15q4",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m17_r15q4",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m17_r9q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m17_r9q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m17_r11q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m17_r11q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m17_r13q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m17_r13q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m17_r15q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m17_r15q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m17_r17q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m17_r17q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m17_r19q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m17_r19q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m17_r21q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m17_r21q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m17_r23q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m17_r23q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m17_r13q1",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m17_r13q1",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m18_r9q4",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m18_r9q4",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m18_r11q4",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m18_r11q4",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m18_r13q4",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m18_r13q4",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m18_r15q4",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m18_r15q4",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m18_r17q4",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m18_r17q4",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m18_r19q4",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m18_r19q4",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m18_r11q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m18_r11q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m18_r13q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m18_r13q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m18_r15q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m18_r15q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m18_r17q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m18_r17q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m18_r19q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m18_r19q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m18_r21q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m18_r21q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m18_r23q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m18_r23q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m18_r25q2",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m18_r25q2",
+      "status": "externally_covered"
+    },
+    {
+      "cell": "a_m18_r14q1",
+      "status": "covered_by_KMS_insertion"
+    },
+    {
+      "cell": "b_m18_r14q1",
+      "status": "externally_covered"
+    }
+  ]
+}
