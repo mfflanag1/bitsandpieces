@@ -1,0 +1,641 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{tt}
+\makeatletter\g@addto@macro{\UrlBreaks}{\do\_\do\.}\makeatother
+\emergencystretch=1.5em
+
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[todo: #1]}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\core}{C}
+\newcommand{\E}{\underline{E}}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{example}[proposition]{Example}
+\newtheorem{remark}[proposition]{Remark}
+
+\title{Monotone core selection on totally balanced and exact games:\\
+a padding impossibility and five-player $K_{2,3}$ families}
+\author{Maxwell Flanagan}
+\date{Draft, 17 November 2026\thanks{Prepared with AI assistance (Anthropic Claude: Claude Fable 5.2, Claude Opus 5.5; OpenAI Codex: model not recorded) under the author's direction; not independently refereed.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A core selection is one-coalition monotone on a class of games if, whenever a single
+coalition's worth rises and both games lie in the class, no member of that coalition
+receives less. On balanced games such selections fail for four or more players
+(Young; Housman and Clark). On exact games with at most four players they exist. We show
+that the impossibility already holds on totally balanced games for every $n\ge 4$, by
+padding the Housman--Clark family with null players that join the raised coalition. For
+exact games with five players, where the question is open, we study the smallest flow
+pattern not covered by the known cycle arguments, the bipartite pattern $K_{2,3}$. We prove
+a sufficient condition for such a family to admit monotone core points (a shifted-envelope
+balancedness condition), and we show by a computer-assisted proof with exact rational
+Farkas certificates that this condition holds for every family of exact games in each of
+the twenty sharp $K_{2,3}$ symmetry classes, with arbitrary grand worths. This rules out a
+$K_{2,3}$ obstruction in those classes. It does not settle whether a monotone core selection
+exists on all five-player exact games.
+\end{abstract}
+
+\section{Introduction}
+
+Let $N$ be a finite player set. A TU game is a map $v:2^N\to\mathbb R$ with $v(\emptyset)=0$;
+its core is $\core(v)=\{x\in\mathbb R^N: x(N)=v(N),\ x(S)\ge v(S)\text{ for all }S\subseteq N\}$,
+where $x(S)=\sum_{i\in S}x_i$. A game is \emph{balanced} if its core is nonempty,
+\emph{totally balanced} if every subgame $v|_U$ ($U\neq\emptyset$) is balanced, and
+\emph{exact} \cite{Schmeidler1972} if for every $S\subseteq N$ some $x\in\core(v)$ has
+$x(S)=v(S)$. Exact games are totally balanced: if $x\in\core(v)$ is tight at $U$, then
+$x|_U\in\core(v|_U)$.
+
+\begin{definition}\label{def:mono}
+Let $\mathcal D$ be a class of balanced games on $N$. A \emph{core selection} on $\mathcal D$ is a
+map $\sigma$ with $\sigma(v)\in\core(v)$ for every $v\in\mathcal D$. It is \emph{one-coalition
+monotone} on $\mathcal D$ if, whenever $v,w\in\mathcal D$ and $w=v+d\,\one_S$ for some nonempty
+$S\subseteq N$ and $d>0$ (so $w(S)=v(S)+d$ and $w(U)=v(U)$ for $U\ne S$; $S=N$ is allowed),
+then $\sigma_i(w)\ge\sigma_i(v)$ for every $i\in S$.
+\end{definition}
+
+Only pairs with both games in $\mathcal D$ are constrained. This is the member-wise form used
+by Housman and Clark \cite{HousmanClark1998}. Arin \cite{Arin2013} and Arin and Feltkamp
+\cite{ArinFeltkamp2012} use a player-wise form (all coalitions containing $i$ may rise at
+once, the others are fixed, and $i$ must not lose). As Arin and Feltkamp note
+\cite[p.~209]{ArinFeltkamp2012}, the two forms agree on domains closed under one-coalition
+changes. Exact games are not closed under such changes, so on the exact domain the
+player-wise form is the stronger axiom and a separate question. We use the one-coalition form
+throughout.
+
+\paragraph{Known results.}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{Balanced games, $n\ge4$: no.} Housman and Clark \cite[Theorem~1]{HousmanClark1998}
+prove that no core allocation method on four-player games is monotone in the sense of
+Definition~\ref{def:mono}, using an explicit five-game family; for $n\ge5$ Young
+\cite[Theorem~1]{Young1985} had shown that no core allocation rule is coalitionally monotonic,
+in the same one-coalition sense \cite[p.~68, (4)]{Young1985}.
+Arin and Feltkamp \cite[Theorem~11]{ArinFeltkamp2012} show that a weaker, restricted form of
+coalitional monotonicity also fails on balanced games, with the same family scaled by 12.
+\item \emph{Exact games, $n\le4$: yes.} Every exact game with at most four players has a large
+core \cite[Theorem~3]{BiswasEtAl1999}, every
+large-core game is egalitarian stable \cite[Theorem~3.5]{Dietzenbacher2020}, and the Lmax
+solution is a coalitionally monotonic core selection on egalitarian-stable games
+\cite[Theorem~3.3]{Dietzenbacher2020}. Theorem numbers refer to the working-paper version
+\cite{Dietzenbacher2020}; the published version is \cite{Dietzenbacher2021}.
+\item \emph{Stronger and weaker axioms on exact games.} Cs\'oka and Pint\'er
+\cite[Theorems~3.4 and~3.7]{CsokaPinter2016} show that no core-compatible rule on exact games
+satisfies strong monotonicity (Young's marginality-based axiom), for $n\ge5$ via Rabie's five-player exact game whose Shapley value lies outside the
+core \cite{Rabie1981}; equal treatment is not needed in Theorem~3.7. Strong monotonicity implies
+one-coalition monotonicity and is strictly stronger, so this does not settle the present
+question.
+\item \emph{The open program.} Arin \cite[p.~336]{Arin2013} asks for the largest class of games
+on which core stability and monotonicity are compatible. His notion is player-wise and exact
+games are not mentioned. The question below is an instance of that program for the
+one-coalition notion.
+\end{itemize}
+A prior-art sweep (journal enumeration from 2024, forward citations, zbMATH, arXiv; recorded
+with the data of this note) found no result on one-coalition monotone core selection on exact
+games with $n\ge5$.
+
+\paragraph{The question.} For $n\ge5$ (first $n=5$): is there a one-coalition monotone core
+selection on the class of all exact games on $N$?
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Theorem~\ref{thm:A}} (padding). For every $n\ge4$ there is no one-coalition monotone
+core selection on totally balanced games on $n$ players. The family consists of the printed
+Housman--Clark games padded with null players; the null players must be placed inside the
+raised coalitions. The centre game is exact and its neighbours are not, so exact games lie
+strictly between the positive class (large-core games) and this negative one.
+\item \textbf{Theorems~\ref{thm:C} and~\ref{thm:Cstar}.} For a family of games joined by protected
+block arcs (Section~\ref{sec:flows}), balancedness of an envelope game, or of a shifted
+envelope game, yields core points that rise on every block. Neither needs exactness, and grand
+worths are arbitrary.
+\item \textbf{Theorem~\ref{thm:B}} (computer-assisted). In each of the twenty sharp five-player
+$K_{2,3}$ symmetry classes, every family of five exact games satisfying the protected relations
+satisfies the shifted-envelope condition, with arbitrary grand worths. Hence no family in these
+classes is an obstruction. The proof consists of 146{,}894 exact rational Farkas certificates,
+checked by a verifier that shares no code with the generator.
+\end{enumerate}
+Section~\ref{sec:scope} states what this does not show.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Write $G_v=v(N)$ and, for $z\in\mathbb R^N$, $\E_v(z)=\min_{x\in\core(v)}z\cdot x$. Cores of
+balanced games are compact (each $x_i$ lies between $v(\{i\})$ and $v(N)-v(N\setminus i)$).
+
+\begin{lemma}\label{lem:exact}
+If $v$ is exact and $S\subseteq N$, then $\min_{x\in\core(v)}x(S)=v(S)$ and
+$\max_{x\in\core(v)}x(S)=G_v-v(N\setminus S)$.
+\end{lemma}
+\begin{proof}
+The first is the definition. For the second, $x(S)=G_v-x(N\setminus S)\le G_v-v(N\setminus S)$
+for every core point, with equality at a core point tight at $N\setminus S$.
+\end{proof}
+
+\paragraph{Balancedness.} Let $\Lambda=\{\lambda\in\mathbb R_{\ge0}^{2^N\setminus\{\emptyset,N\}}:
+\sum_S\lambda_S\one_S=\one_N\}$, a polytope (each $\lambda_S\le1$). By the Bondareva--Shapley
+theorem \cite{Bondareva1963,Shapley1967} a game $v$ is balanced if and only if
+$\sum_S\lambda_S v(S)\le v(N)$ for all $\lambda\in\Lambda$, and it suffices to check the vertices
+of $\Lambda$. For $|N|=5$ the polytope $\Lambda$ has exactly 1{,}291 vertices, each with support
+of size at most five (enumerated independently in the project repository and again by the
+verifier of Section~\ref{sec:B}).
+
+\section{\texorpdfstring{Theorem A: totally balanced games, every $n\ge4$}{Theorem A: totally balanced games, every n >= 4}}\label{sec:A}
+
+Let $n\ge4$ and $N=\{1,2,3,4\}\cup Z$ with $Z=\{5,\dots,n\}$ ($Z=\emptyset$ if $n=4$). Let $h$ be
+the four-player game printed by Housman and Clark \cite{HousmanClark1998}:
+$h(i)=0$; $h(12)=h(34)=0$; $h(13)=h(14)=h(23)=h(24)=1$; $h(T)=1$ for $|T|=3$; $h(1234)=2$.
+Define the base game and four raised games by
+\[
+v(S)=h(S\cap\{1,2,3,4\}),\qquad
+w_l=v+\one_{R_l},\quad R_l=T_l\cup Z,\quad T_l=\{1,2,3,4\}\setminus\{l\}\quad(l=1,\dots,4).
+\]
+So the players of $Z$ are null in $v$, $w_l(R_l)=2$, and $w_l=v$ elsewhere ($v(R_l)=h(T_l)=1$).
+
+\begin{theorem}\label{thm:A}
+For every $n\ge4$:
+\begin{enumerate}[label=(\arabic*),itemsep=1pt]
+\item $\core(v)=\{x_a:=(a,a,1-a,1-a,0,\dots,0): a\in[0,1]\}$, and $v$ is exact.
+\item $\core(w_l)=\{p_l\}$ with $p_1=p_2=(0,0,1,1,0,\dots,0)$ and $p_3=p_4=(1,1,0,0,0,\dots,0)$.
+\item Each $w_l$ is totally balanced and not exact.
+\item No class $\mathcal D$ of games on $N$ that contains $v$, $w_2$ and $w_4$ admits a one-coalition
+monotone core selection. In particular there is none on the totally balanced games on $N$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $x\in\core(v)$. For $j\in Z$, $x_j\ge v(j)=0$ and $x(N\setminus j)\ge v(N\setminus j)=h(1234)=2=x(N)$,
+so $x_j=0$. Hence $x(1234)=2$. The cross pairs give $x_1+x_3\ge1$ and $x_2+x_4\ge1$, which sum to
+$x(1234)=2$, so both hold with equality; likewise $x_1+x_4=x_2+x_3=1$. Thus $x_3=x_4=1-a$ and
+$x_1=x_2=a$ for some $a$, and $x_i\ge0$ forces $a\in[0,1]$. Conversely each $x_a$ with
+$a\in[0,1]$ is in $\core(v)$: singletons and the pairs $12$, $34$ get at least $0$; cross pairs get
+exactly $1$; the triple missing $l$ gets $2-(x_a)_l\ge1$; adding null players changes neither
+worth nor payoff. For exactness, it suffices (by the same remark about null players) to name a
+tight point for each $S'\subseteq\{1,2,3,4\}$: $a=0$ for $1,2,12,123,124$; $a=1$ for $3,4,34,134,234$;
+any $a$ for $\emptyset$, the cross pairs and $1234$.
+
+(2) Since $w_l\ge v$ with equality off $R_l$, $\core(w_l)=\core(v)\cap\{x(R_l)\ge2\}$. As
+$N\setminus R_l=\{l\}$, the constraint reads $x_l\le0$, so $x_l=0$ on the segment: $a=0$ if $l\in\{1,2\}$
+and $a=1$ if $l\in\{3,4\}$. The resulting point satisfies $x(R_l)=2$.
+
+(3) Let $U\ne\emptyset$. If $U\not\supseteq R_l$, then $w_l|_U=v|_U$, which is balanced because $v$ is
+exact. Otherwise $U\in\{R_l,N\}$. For $U=N$ use (2). For $U=R_l$, the restriction of $p_l$ to $R_l$
+has total $p_l(R_l)=2=w_l(R_l)$ and gives each $S\subsetneq R_l$ at least $v(S)=w_l(S)$, since
+$p_l\in\core(v)$. Non-exactness: $\core(w_l)$ is one point, and for $l\in\{1,2\}$ the coalition
+$\{3\}$ has $w_l(3)=0<1=(p_l)_3$, for $l\in\{3,4\}$ the coalition $\{1\}$ has $0<1=(p_l)_1$.
+
+(4) The pairs $(v,w_2)$ and $(v,w_4)$ are one-coalition raises with $d=1$ on $R_2=\{1,3,4\}\cup Z$ and
+$R_4=\{1,2,3\}\cup Z$. If $\sigma$ were monotone and $\sigma(v)=x_a$, then player $1\in R_2$ gives
+$a\le\sigma_1(w_2)=0$ and player $3\in R_4$ gives $1-a\le\sigma_3(w_4)=0$. So $a\le0$ and $a\ge1$.
+\end{proof}
+
+\begin{remark}
+(i) With all four raised games, every player $i$ lies in some $R_l$ with $(p_l)_i=0$, so a
+monotone selection would give $\sigma(v)(N)\le0<2=v(N)$.
+(ii) The null players must join the raised coalition. Raising $T_l$ alone keeps the game balanced,
+but for $n\ge5$ its subgame on $T_l\cup Z$ has empty core: the balanced collection
+$\{T_l\}\cup\{\{j\}:j\in Z\}$ with unit weights has weighted worth $2>1=v(T_l\cup Z)$. That game is
+not totally balanced.
+(iii) For $n=4$ the family is Housman and Clark's; what is added is that their games are totally
+balanced and that the padding works for every $n$. Since no $w_l$ is exact, the theorem says
+nothing about the exact domain.
+(iv) The statements (1)--(4) were also checked in exact rational arithmetic for $n=4,\dots,8$,
+including the empty-core certificate in (ii) (script \nolinkurl{padding_check.py}).
+\end{remark}
+
+\begin{remark}[a second five-player route; computer-assisted]
+Young's five-player games \cite[proof of Theorem~1]{Young1985} (also \cite[Table~3]{CsokaPinter2016}),
+give a direct totally balanced failure at $n=5$. With players $1,\dots,5$, the two games $v,w$ differ
+only at $\{1,2,4,5\}$ ($9\to12$) and $N$ ($11\to12$). In exact arithmetic: $v$, $w$ and
+$v_1=v+\one_N$ are totally balanced and not exact; $\core(v)=\{(0,1,2,7,1)\}$ and
+$\core(w)=\{(3,0,0,6,3)\}$. The path $v\to v_1\to w$ raises $N$ and then $\{1,2,4,5\}$, both
+containing player $2$, so a monotone selection would give $1=\sigma_2(v)\le\sigma_2(v_1)\le\sigma_2(w)=0$.
+(Raising $\{1,2,4,5\}$ first gives a game with empty core.) The game data were transcribed from the
+printed table (script \nolinkurl{check_cp_example38.py}); the exact check is
+\nolinkurl{step1_recheck.py}.
+\end{remark}
+
+\section{\texorpdfstring{Protected block flows and the $K_{2,3}$ pattern}{Protected block flows and the K(2,3) pattern}}\label{sec:flows}
+
+\subsection{Arcs, safety and obstructions}
+
+\begin{definition}\label{def:family}
+A \emph{block family} is a finite digraph with a balanced game $v^k$ at each node $k$ and a nonempty
+coalition $B_e$ on each arc $e=(s\to t)$, such that
+\begin{itemize}[itemsep=1pt]
+\item[(P1)] $v^s(U)\le v^t(U)$ for every $U\supseteq B_e$ (in particular $G_s\le G_t$, writing $G_k=v^k(N)$);
+\item[(P2)] $v^s(U)=v^t(U)$ for every $U\not\supseteq B_e$.
+\end{itemize}
+It is \emph{safe} if there are $x^k\in\core(v^k)$ with $x^t_i\ge x^s_i$ for every arc $e=(s\to t)$ and
+every $i\in B_e$.
+\end{definition}
+
+\begin{lemma}[obstructions]\label{lem:obstruction}
+Let $\mathcal D$ be a class of balanced games and $\sigma$ a one-coalition monotone core selection on
+$\mathcal D$. Consider games $v^k\in\mathcal D$ and arcs $e=(s\to t)$ with coalitions $B_e$ such that
+$v^t$ is reached from $v^s$ by a chain $v^s=u_0,u_1,\dots,u_m=v^t$ in $\mathcal D$ with
+$u_l=u_{l-1}+d_l\one_{S_l}$, $d_l>0$, $S_l\supseteq B_e$. Then (P1) and (P2) hold, and $x^k=\sigma(v^k)$
+shows that the family is safe. Hence an unsafe family realised by such chains in $\mathcal D$ proves
+that no one-coalition monotone core selection exists on $\mathcal D$.
+\end{lemma}
+\begin{proof}
+Each step raises one coalition containing $B_e$, which gives (P1) and (P2). For $i\in B_e$ and each
+step, $i\in S_l$, so $\sigma_i(u_l)\ge\sigma_i(u_{l-1})$.
+\end{proof}
+
+For per-player arc weights $\mu_{e,i}\ge0$ supported on $B_e$, the divergence at node $k$ is
+$d_k=\sum_{e\text{ out of }k}\mu_e-\sum_{e\text{ into }k}\mu_e$.
+
+\begin{lemma}[duality]\label{lem:duality}
+A block family is safe if and only if $\sum_k\E_{v^k}(d_k)\le0$ for every choice of weights
+$\mu_{e,i}\ge0$ supported on $B_e$.
+\end{lemma}
+\begin{proof}
+Let $X=\prod_k\core(v^k)$ (compact, convex, nonempty) and let $\Delta$ be the simplex of weights with
+$\sum_{e,i}\mu_{e,i}=1$. The family is safe iff $\min_{x\in X}\max_{\mu\in\Delta}\Phi(x,\mu)\le0$, where
+\[
+\Phi(x,\mu)=\sum_{e=(s\to t)}\sum_{i\in B_e}\mu_{e,i}(x^s_i-x^t_i).
+\]
+$\Phi$ is bilinear, so by the
+minimax theorem the left side equals $\max_{\mu\in\Delta}\min_{x\in X}\Phi(x,\mu)$, and
+\[
+\min_{x\in X}\Phi(x,\mu)=\sum_k\min_{x^k\in\core(v^k)}d_k\cdot x^k=\sum_k\E_{v^k}(d_k).
+\]
+The condition is homogeneous in $\mu$.
+\end{proof}
+
+We call a family \emph{block-harmless} if the inequality of Lemma~\ref{lem:duality} holds for weights
+that are constant on each block, $\mu_e=a_e\one_{B_e}$ with $a_e>0$. Safe implies block-harmless.
+The project repository proves that forks, joins and alternating cycles of exact games are
+block-harmless for any $n$, arbitrary block weights and arbitrary grand worths, so every block family
+whose underlying graph is a pseudoforest is block-harmless (files
+\nolinkurl{COMPLEMENTARY_FLOW_NO_GO.md}, \nolinkurl{ALTERNATING_CYCLE_NO_GO_RESULT.md}). Corollary~\ref{cor:pf}
+below recovers this. The smallest pattern not covered has cycle rank two and, after leaves are removed,
+a node of degree at least three; the complete bipartite graph $K_{2,3}$ is the minimal example.
+
+\subsection{A cover argument and its limit}
+
+For an arc $e=(s\to t)$ between exact games put
+$\mathrm{gap}_e=\max_{\core(v^s)}x(B_e)-\min_{\core(v^t)}x(B_e)=G_s-v^s(N\setminus B_e)-v^t(B_e)$
+(Lemma~\ref{lem:exact}). Given core points $x^k$, node $s$ \emph{serves} an outgoing arc $e$ if
+$x^s(B_e)=v^s(B_e)$, and node $t$ serves an incoming arc $e$ if $x^t(N\setminus B_e)=v^t(N\setminus B_e)$.
+
+\begin{proposition}[cover]\label{prop:cover}
+Let a block family consist of exact games, and suppose core points $x^k$ can be chosen so that every
+arc with $\mathrm{gap}_e>0$ is served by at least one endpoint. Then the family is block-harmless.
+\end{proposition}
+\begin{proof}
+$\sum_k\E_{v^k}(d_k)\le\sum_kd_k\cdot x^k=\sum_ea_e[x^s(B_e)-x^t(B_e)]$; we bound each bracket by $0$.
+Write $B=B_e$; by (P2), $v^s(N\setminus B)=v^t(N\setminus B)$, and by (P1), $v^s(B)\le v^t(B)$.
+Served at both ends: $v^s(B)-G_t+v^t(N\setminus B)=v^s(B)+v^s(N\setminus B)-G_t\le G_s-G_t\le0$, since
+$v^s$ is balanced. Tail only: $v^s(B)-x^t(B)\le v^s(B)-v^t(B)\le0$. Head only:
+$x^s(B)-G_t+v^t(N\setminus B)\le G_s-v^s(N\setminus B)-G_t+v^s(N\setminus B)\le0$. Neither:
+$x^s(B)-x^t(B)\le\mathrm{gap}_e\le0$.
+\end{proof}
+
+\begin{corollary}[pseudoforests]\label{cor:pf}
+If the arcs with positive gap form a pseudoforest, the family is block-harmless.
+\end{corollary}
+\begin{proof}
+In a pseudoforest each arc can be assigned to one of its endpoints so that no node receives two arcs.
+A node with one assigned arc needs a core point tight at one coalition, which exactness supplies.
+\end{proof}
+
+Now fix the $K_{2,3}$ pattern: sources $r_0,r_1$, sinks $q_0,q_1,q_2$, arcs $r_j\to q_k$ with blocks
+$B_{jk}$.
+
+\begin{corollary}\label{cor:ab}
+A $K_{2,3}$ block family of exact games is block-harmless if
+\begin{itemize}[itemsep=1pt]
+\item[(a)] some arc has $\mathrm{gap}\le0$; or
+\item[(b)] some node has a core point tight at two of its required coalitions: a source $r_j$ with
+$x(B_{ja})=v(B_{ja})$ and $x(B_{jb})=v(B_{jb})$ ($a\ne b$), or a sink $q_k$ with
+$x(N\setminus B_{0k})=v(N\setminus B_{0k})$ and $x(N\setminus B_{1k})=v(N\setminus B_{1k})$.
+\end{itemize}
+\end{corollary}
+\begin{proof}
+(a) Removing one arc from $K_{2,3}$ leaves a connected unicyclic graph; apply Corollary~\ref{cor:pf}.
+(b) If $r_0$ serves $e_{0a},e_{0b}$, let $q_c$ ($c$ the third index) serve $e_{0c}$, $r_1$ serve $e_{1c}$,
+$q_a$ serve $e_{1a}$ and $q_b$ serve $e_{1b}$. If $q_c$ serves $e_{0c},e_{1c}$, the rest is the 4-cycle
+$r_0q_ar_1q_b$: let $r_0$ serve $e_{0a}$, $q_a$ serve $e_{1a}$, $r_1$ serve $e_{1b}$, $q_b$ serve $e_{0b}$. The
+other cases are symmetric. Every other node serves one arc. Apply Proposition~\ref{prop:cover}.
+\end{proof}
+
+With one requirement per node, five nodes serve at most five of the six arcs, and single-coalition
+exactness bounds cannot close $K_{2,3}$ alone: when all five games are the simplex game
+($v(S)=0$ for $S\ne N$, $v(N)=1$) on the representative topology
+$\bigl[\{2\},\{0,2,4\},\{0,1,2\};\ \{0,2,3\},\{0\},\{0,1,3\}\bigr]$, every one of the 72
+single-requirement bounds is at least $1$ while the true value of $\sum_k\E_k(d_k)$ for unit block
+weights is $-6$ (exact check, \nolinkurl{k23_certify.py}). Conditions (a) and (b) do not cover all
+families either: an exact family of five equal games on the topology with masks
+$[15,23,27;\,29,30,14]$ violates both (exact check, \nolinkurl{family_uN.json}); it is trivially safe.
+The next condition handles such families.
+
+\subsection{Envelope conditions}
+
+\begin{theorem}\label{thm:C}
+Let a block family on any finite digraph satisfy (P1). Put $g=\min_kG_k$ and let $W$ be the game with
+$W(S)=\max_kv^k(S)$ for $\emptyset\ne S\ne N$ and $W(N)=g$. If $W$ is balanced, the family is safe. No
+exactness is needed, and blocks, weights and grand worths are arbitrary.
+\end{theorem}
+\begin{proof}
+Take $y\in\core(W)$ and any player $i^*$, and set $x^k=y+(G_k-g)e_{i^*}$. Then $x^k(N)=G_k$, and for
+proper $S$, $x^k(S)\ge y(S)\ge W(S)\ge v^k(S)$ because $G_k-g\ge0$. So $x^k\in\core(v^k)$. On an arc,
+$x^t-x^s=(G_t-G_s)e_{i^*}\ge0$ componentwise by (P1).
+\end{proof}
+
+The selection of Theorem~\ref{thm:C} is also monotone along the intermediate games of a chain as in
+Lemma~\ref{lem:obstruction}: such a game $u$ satisfies $v^s\le u\le v^t$ on proper coalitions and
+$G_s\le G_u\le G_t$, so $x^u=y+(G_u-g)e_{i^*}$ lies in $\core(u)$ and the payoffs rise along the chain.
+For $K_{2,3}$, (P1) gives $\max_k v^k(S)=\max_k v^{q_k}(S)$ and $g=\min_jG_{r_j}$; call condition (c) the
+balancedness of this $W$. At a common grand worth (c) says that the five cores share a point; this is
+the condition established for the twenty sharp orbits with common grand worth (and normalized
+monotone games) in the project repository (\nolinkurl{N5_K23_COMMON_CORE_RESULT.md}). With unequal
+grand worths (c) can fail for a trivial reason (Example~\ref{ex:notabc}). The repair shifts the grand
+worth differences onto one player.
+
+\begin{theorem}\label{thm:Cstar}
+Let a block family on any finite digraph satisfy (P1), let $g=\min_kG_k$ and fix a player $i^*$. Let
+$W_{i^*}(S)=\max_k\bigl[v^k(S)-(G_k-g)\one(i^*\in S)\bigr]$ for $\emptyset\ne S\ne N$, and $W_{i^*}(N)=g$.
+If $W_{i^*}$ is balanced (condition (c$^*_{i^*}$)), the family is safe, for arbitrary blocks, weights and
+grand worths; no exactness is needed.
+\end{theorem}
+\begin{proof}
+Take $y\in\core(W_{i^*})$ and set $x^k=y+(G_k-g)e_{i^*}$. Then $x^k(N)=G_k$. For proper $S$: if
+$i^*\notin S$, $x^k(S)=y(S)\ge W_{i^*}(S)\ge v^k(S)$; if $i^*\in S$, $x^k(S)=y(S)+G_k-g\ge W_{i^*}(S)+G_k-g\ge v^k(S)$.
+On an arc, $x^t-x^s=(G_t-G_s)e_{i^*}\ge0$ by (P1).
+\end{proof}
+
+\begin{remark}\label{rem:cstar}
+(i) $W_{i^*}\le W$ pointwise, so (c) implies (c$^*_{i^*}$) for every $i^*$; at a common grand worth the
+two coincide. (ii) Condition (c$^*_{i^*}$) does not depend on the value of $g$: replacing $g$ by $g+c$
+adds $c$ to $W_{i^*}(S)$ for $S\ni i^*$ and to $W_{i^*}(N)$, and every $\lambda\in\Lambda$ has
+$\sum_{S\ni i^*}\lambda_S=1$, so each balancedness inequality shifts by $c$ on both sides. (iii) The
+remark on intermediate chain games after Theorem~\ref{thm:C} has not been established for
+Theorem~\ref{thm:Cstar}: an intermediate game $u$ has $u\le v^t$ but $G_u\le G_t$, and the shifted bound
+need not hold.
+\end{remark}
+
+\begin{example}\label{ex:notabc}
+On $N=\{0,\dots,4\}$ take the topology
+\[
+\bigl[\{2\},\{0,2,4\},\{0,1,2\};\ \{0,2,3\},\{0\},\{0,1,3\}\bigr]\qquad(\text{masks }[4,21,7;\,13,1,11]).
+\] Let $v$ be the game with $v(N)=1$ and the worths in
+Table~\ref{tab:v}. Put $v^{r_0}=v^{r_1}=v^{q_1}=v^{q_2}=v$ and
+$v^{q_0}=v+\tfrac32\bigl(\one_{\{0,1,2,3\}}+\one_N\bigr)$, so $v^{q_0}(\{0,1,2,3\})=9/4$ and $G_{q_0}=5/2$.
+In exact arithmetic (\nolinkurl{k23_abc_certify.py}, \nolinkurl{family_notabc_rep_cert.json}): all five
+games are exact, (P1) and (P2) hold, the six gaps are $1/2,3/4,5/8,5/8,1/2,1/2$, the nine pair premiums
+($\min_{\core}[x(A)+x(B)]-v(A)-v(B)$ over the three pairs of out-blocks at each source, and the same for
+the complements of the two in-blocks at each sink) are $1/8,1/8,1/4,1/8,3/8,1/4$ and $1/8,1/8,1/8$, all
+positive, and $W(\{0,1,2,3\})+W(\{4\})=9/4>1=g$. So (a), (b) and (c) all fail. The family is safe with
+slack: the file lists rational core points with $x^{q}_i-x^{r}_i\ge1/16$ on every block (rechecked for
+this note). It satisfies (c$^*_{i^*}$) for each $i^*\in\{0,1,2,3\}$: for such $i^*$ the shifted worths of
+$q_0$ are $v^{q_0}(S)-\tfrac32\one(i^*\in S)\le v(S)$ for every proper $S$, so $W_{i^*}=v$, which is
+balanced. Failure of (c) here comes only from the larger grand worth of $q_0$.
+\end{example}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}cc|cc|cc|cc|cc@{}}
+\toprule
+$S$&$v(S)$&$S$&$v(S)$&$S$&$v(S)$&$S$&$v(S)$&$S$&$v(S)$\\\midrule
+0&0&03&3/8&34&0&123&3/8&0234&1/2\\
+1&0&04&0&012&3/8&124&3/8&1234&1/2\\
+2&0&12&3/8&013&3/8&134&3/8&$N$&1\\
+3&0&13&1/8&014&1/4&234&1/4&&\\
+4&0&14&0&023&3/8&0123&3/4&&\\
+01&1/4&23&1/4&024&1/8&0124&5/8&&\\
+02&1/8&24&1/8&034&3/8&0134&1/2&&\\
+\bottomrule
+\end{tabular}
+\caption{The game $v$ of Example~\ref{ex:notabc}; coalitions are written as strings of players.}
+\label{tab:v}
+\end{table}
+
+\subsection{\texorpdfstring{The sharp $K_{2,3}$ classes}{The sharp K(2,3) classes}}
+
+Players are $0,\dots,4$, and a coalition is written as a bit mask ($p\in S$ iff bit $p$ is set) or as
+a string of players. A $K_{2,3}$ topology is a $2\times3$ array of nonempty proper blocks
+$[B_{00},B_{01},B_{02};\,B_{10},B_{11},B_{12}]$. The project repository defines the \emph{maximally
+sharp irreducible} class (\nolinkurl{N5_K23_COMMON_CORE_RESULT.md}): the source divergence
+$\one_{B_{j0}}+\one_{B_{j1}}+\one_{B_{j2}}$ takes all four values $0,1,2,3$; every pair of blocks in a source
+row, and every sink pair, has the largest possible local non-additivity premium $1/2$ in the
+classification of \nolinkurl{N5_MIXED_DIVERGENCE_PREMIUM_RESULT.md}; and the six blocks have union $N$
+and empty intersection. That computation (exact, with an independent coverage verifier) finds 4{,}440
+configurations after normalising sink labels and 20 orbits under player permutations, source exchange
+and sink permutations. Table~\ref{tab:orbits} lists the representatives. We use the classification
+as given; Theorem~\ref{thm:B} is a statement about these twenty topologies and their images.
+
+\section{Theorem B: the twenty sharp classes}\label{sec:B}
+
+\begin{theorem}[computer-assisted]\label{thm:B}
+Let $N=\{0,\dots,4\}$ and let $T$ be one of the twenty topologies of Table~\ref{tab:orbits}. For every
+family of five exact games $(v^{r_0},v^{r_1},v^{q_0},v^{q_1},v^{q_2})$ on $N$ satisfying (P1) and (P2)
+on every arc of $T$, with arbitrary grand worths, condition (c$^*_{i^*}$) holds for $i^*=0$, and for
+every $i^*$ in the column ``certified $i^*$'' of Table~\ref{tab:orbits}. Consequently, by
+Theorem~\ref{thm:Cstar}, every such family is safe, and by Lemma~\ref{lem:duality} no choice of
+per-player weights on its arcs gives $\sum_k\E_k(d_k)>0$. The same holds on every topology in the
+orbit of $T$, with $i^*=\pi(0)$ for a player permutation $\pi$.
+\end{theorem}
+
+No monotonicity, normalisation, bound on worths or sign condition on grand worths is assumed. The
+transfer to the orbit holds because (c$^*_{i^*}$) is preserved by relabelling players (with $i^*$
+relabelled), is symmetric in the two sources (it uses only $\min_jG_{r_j}$ and the maximum over all
+games), and is symmetric in the sinks.
+
+\subsection{Reduction to finitely many linear inequalities}
+
+Fix $T$, $i^*$, and $j\in\{0,1\}$; we treat families with $G_{r_j}\le G_{r_{1-j}}$, so that $g=G_{r_j}$, and
+both values of $j$ are covered. Index the games $a=0,\dots,4$ ($r_0,r_1,q_0,q_1,q_2$) and put
+$\tau_a(S)=v^a(S)-(G_a-g)\one(i^*\in S)$.
+
+\emph{The cone.} Let $K_j$ be the set of vectors $(v,x)$ with worths $v^a(S)$ for all $a$ and nonempty
+$S$, and witness points $x^{a,S}\in\mathbb R^5$ for all $a$ and proper $S$, satisfying
+\begin{align*}
+&x^{a,S}(N)=v^a(N),\quad x^{a,S}(S)=v^a(S),\quad x^{a,S}(U)\ge v^a(U)\ \ (U\text{ proper},\ U\ne S),\\
+&\text{(P1) and (P2) on every arc of }T\text{ (at }U=N\text{ included)},\qquad v^{j}(N)\le v^{1-j}(N).
+\end{align*}
+These constraints are homogeneous and unbounded. The first line says exactly that each $v^a$ is
+exact (the witness for $S=N$ is any of the others). So every family in the theorem with
+$G_{r_j}\le G_{r_{1-j}}$ extends to a point of $K_j$.
+
+\emph{Cases.} By the Bondareva--Shapley theorem, $W_{i^*}$ is balanced iff
+$\sum_S\lambda_SW_{i^*}(S)\le g$ at each of the 1{,}291 vertices $\lambda$ of $\Lambda$. Expanding the
+maximum in $W_{i^*}$, this holds iff for every vertex $\lambda$ and every choice $a(S)\in\{0,\dots,4\}$ on
+the support of $\lambda$ the \emph{excess}
+\[
+\varepsilon_{\lambda,a}(v)=\sum_S\lambda_S\,\tau_{a(S)}(S)-g
+\]
+is at most $0$. Two reductions shrink the case list.
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item \emph{Domination.} Say $a$ is dominated by $b$ at $S$ if $v^a(S)\le v^b(S)$ follows from (P1) and
+(P2) by transitivity and, when $i^*\in S$, $G_a\ge G_b$ follows as well (from (P1) at $N$ and
+$G_{r_j}\le G_{r_{1-j}}$). Then $\tau_a(S)\le\tau_b(S)$ on $K_j$, so replacing $a$ by $b$ does not lower the
+excess. With ties broken by index the relation is acyclic, so it suffices to check choices that use
+only undominated games.
+\item \emph{Single-game cases.} If $a(S)\equiv a$, then, since $\sum_{S\ni i^*}\lambda_S=1$,
+$\varepsilon_{\lambda,a}=\sum_S\lambda_Sv^a(S)-G_a\le0$ because the exact game $v^a$ is balanced.
+\end{enumerate}
+
+\emph{Certificates.} For each remaining case a Farkas certificate is a vector $y$ indexed by the
+constraint rows of $K_j$, with $y_r\ge0$ on inequality rows (written as $\mathrm{row}_r\le0$), such that
+$\sum_ry_r\,\mathrm{row}_r=\varepsilon_{\lambda,a}$ identically as linear forms in $(v,x)$. Then
+$\varepsilon_{\lambda,a}\le0$ on $K_j$, hence on every family. If certificates exist for every case, for
+both $j$, then (c$^*_{i^*}$) holds on $T$. This completes the reduction; the remaining step is the
+computation.
+
+\subsection{Computation and verification}
+
+The generator (\nolinkurl{common.py}, \nolinkurl{farkas.py}, \nolinkurl{run_orbit.py}) solves one linear program
+per case with HiGHS to find $y$, rounds it to rationals (denominators at most $10^4$ sufficed) and
+checks the identity in exact arithmetic. For each of the twenty topologies and each player $i^*$ it
+either certifies all cases or reports the first case where the Farkas system is infeasible. The
+certified pairs (orbit, $i^*$) are listed in Table~\ref{tab:orbits}: 44 files with 146{,}894
+certificates in total, all cases for both values of $j$. In a sample the certificates had about 15
+nonzero rows on average and at most 27, with denominators between 2 and 12.
+
+The verifier (\nolinkurl{verify_certs_strict.py}) imports nothing from the generator and uses only
+rational arithmetic. For each file it
+(1) re-enumerates the vertices of $\Lambda$ from scratch (supports of size at most five with independent
+indicator columns and a positive solution) and finds 1{,}291;
+(2) checks that the file's blocks equal the canonical representative of its orbit;
+(3) re-derives domination and the required case set for both $j$, and requires no missing and no extra
+case;
+(4) rebuilds every constraint row from its label, with range checks on all indices, checks
+$y_r\ge0$ on inequality rows, checks that a grand-worth-order row matches the case's $j$, and checks the
+identity $\sum_ry_r\,\mathrm{row}_r=\varepsilon_{\lambda,a}$ exactly.
+Result: 44 of 44 files verified, 0 missing, 0 extra, 0 invalid, all 20 orbits covered
+(\nolinkurl{verify_all_strict.jsonl}). The range checks were added after an external read of an earlier
+verifier noted that a malformed label could select a row between the two sources; a certificate
+tampered in that way is rejected. Theorem~\ref{thm:B} follows.
+
+\emph{Negative control.} On the topology $[4,15,8;\,4,23,8]$, outside the sharp class, the repository
+has an exact family whose five cores have no common point. There the certifier fails at the first case
+for every $i^*\in\{0,\dots,4\}$, and a bounded floating-point LP gives a family with excess $3$ ($i^*=0$)
+or $2$ (other $i^*$) (\nolinkurl{control.py}, \nolinkurl{control_ecc.json}). So (c$^*_{i^*}$) with a fixed $i^*$ is
+not automatic on $K_{2,3}$.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}r l l l l l r@{}}
+\toprule
+orbit & masks & source $r_0$ blocks & source $r_1$ blocks & certified $i^*$ & fails (float) & cases\\\midrule
+0 & 1,7,11; 7,2,19 & 0, 012, 013 & 012, 1, 014 & 0, 1 & 2, 3, 4 & 4,776 \\
+1 & 1,7,11; 7,19,2 & 0, 012, 013 & 012, 014, 1 & 0, 1 & 2, 3, 4 & 4,934 \\
+2 & 1,7,11; 7,22,2 & 0, 012, 013 & 012, 124, 1 & 0, 1 & 2, 3, 4 & 4,934 \\
+3 & 1,7,11; 19,2,26 & 0, 012, 013 & 014, 1, 134 & 0, 1 & 2, 3, 4 & 4,993 \\
+4 & 1,7,11; 23,17,18 & 0, 012, 013 & 0124, 04, 14 & 0, 1 & 2, 3, 4 & 2,726 \\
+5 & 1,7,11; 23,18,6 & 0, 012, 013 & 0124, 14, 12 & 0, 1, 2 & 3, 4 & 2,701 \\
+6 & 1,7,11; 23,18,17 & 0, 012, 013 & 0124, 14, 04 & 0, 1 & 2, 3, 4 & 2,726 \\
+7 & 1,7,11; 23,20,5 & 0, 012, 013 & 0124, 24, 02 & 0, 1, 2 & 3, 4 & 2,701 \\
+8 & 1,7,11; 23,20,6 & 0, 012, 013 & 0124, 24, 12 & 0, 1, 2 & 3, 4 & 2,701 \\
+9 & 1,7,11; 23,20,17 & 0, 012, 013 & 0124, 24, 04 & 0, 1 & 2, 3, 4 & 2,726 \\
+10 & 1,7,11; 23,20,18 & 0, 012, 013 & 0124, 24, 14 & 0, 1 & 2, 3, 4 & 2,726 \\
+11 & 1,7,11; 29,9,12 & 0, 012, 013 & 0234, 03, 23 & 0, 2, 3 & 1, 4 & 2,701 \\
+12 & 1,7,11; 29,9,24 & 0, 012, 013 & 0234, 03, 34 & 0, 3 & 1, 2, 4 & 2,772 \\
+13 & 1,7,11; 29,12,24 & 0, 012, 013 & 0234, 23, 34 & 0, 3 & 1, 2, 4 & 2,772 \\
+14 & 1,7,11; 29,17,24 & 0, 012, 013 & 0234, 04, 34 & 0 & 1, 2, 3, 4 & 2,798 \\
+15 & 1,7,11; 29,20,24 & 0, 012, 013 & 0234, 24, 34 & 0 & 1, 2, 3, 4 & 2,798 \\
+16 & 3,5,15; 5,23,6 & 01, 02, 0123 & 02, 0124, 12 & 0, 1, 2 & 3, 4 & 3,600 \\
+17 & 3,5,15; 5,29,12 & 01, 02, 0123 & 02, 0234, 23 & 0, 2 & 1, 3, 4 & 3,779 \\
+18 & 3,5,15; 6,23,5 & 01, 02, 0123 & 12, 0124, 02 & 0, 1, 2 & 3, 4 & 3,600 \\
+19 & 3,5,15; 9,29,12 & 01, 02, 0123 & 03, 0234, 23 & 0, 3 & 1, 2, 4 & 3,779 \\
+\bottomrule
+\end{tabular}
+\caption{The twenty sharp $K_{2,3}$ orbits (repository order and representatives; block $B_{jk}$ is
+the arc $r_j\to q_k$). ``Certified $i^*$'': every case certified and verified exactly. ``Fails
+(float)'': the Farkas system was infeasible at some case, and a bounded floating-point LP found a
+family with excess $1.0$; these failures were not rechecked in exact arithmetic. ``Cases'': number of
+certificates per certified $i^*$, both values of $j$.}
+\label{tab:orbits}
+\end{table}
+
+\section{Scope and open questions}\label{sec:scope}
+
+\paragraph{What Theorem~\ref{thm:B} does not show.} Safety is a property of one family: Theorem~\ref{thm:B}
+says that each family of five exact games in the twenty sharp classes has its own monotone choice of
+core points. It does not give one core selection on all five-player exact games, nor on the union of
+these families, since a game can belong to many families whose choices need not agree. What it does
+show is that no obstruction of this shape (Lemma~\ref{lem:obstruction}) exists in these classes, for
+any per-player weights and any grand worths. Even within one family, safety concerns the five terminal
+games; monotonicity along the intermediate games of the chains is proved for Theorem~\ref{thm:C} but not
+for Theorem~\ref{thm:Cstar} (Remark~\ref{rem:cstar}(iii)).
+
+\paragraph{Open.}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{Non-sharp $K_{2,3}$ topologies at $n=5$.} The same pipeline applies one topology at a time.
+The control topology $[4,15,8;\,4,23,8]$ shows that (c$^*_{i^*}$) with one fixed $i^*$ does not close
+every topology; there, (a), (b) or a different certificate is needed, and whether the disjunction
+suffices is open.
+\item \emph{Larger patterns and more players:} $K_{2,3}$ for $n\ge6$, other block flows of cycle rank two,
+$K_{3,3}$, and the global question for $n=5$ and beyond.
+\item \emph{Which $i^*$ works.} In every representative, player $0$ lies in all three blocks of source
+$r_0$, and $i^*=0$ is certified in all twenty orbits. Every source in the sharp class has a player in all
+three of its blocks (four incidence levels), but such a player need not work: in orbits 14 and 15
+player $4$ lies in all blocks of $r_1$ and fails (in floating point). Whether some player common to the
+blocks of one source always works is not known.
+\end{itemize}
+
+\paragraph{Evidence not used in the theorems.} Floating-point searches did not find a family of exact
+games on a sharp topology that violates (a), (b) and (c$^*$), nor an unsafe $K_{2,3}$ family; 528
+sampled families violating (a), (b) and (c) were all safe. Searches over families of exact games joined
+by single-coalition raises at $n=5$ (16 completed runs, up to 2{,}500 orbit representatives and 23{,}139
+edges) found every selector LP feasible, in floating point, with exact rational selectors verified for
+three of the families. These searches are biased and are not part of any result here.
+
+\section{Data and code}\label{sec:data}
+\raggedright
+
+All paths are relative to the folder that accompanies this note.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Theorem~\ref{thm:A}: \nolinkurl{theorem_A/padding_check.py} (exact check, $n=4,\dots,8$; output
+\nolinkurl{padding_check.json}, \nolinkurl{padding_check.log}), \nolinkurl{theorem_A/indep_check.py}
+(independent re-check); Lean formalization for every $n\ge4$ in \nolinkurl{lean/PaddingHC.lean}.
+\item Theorem~\ref{thm:B}: \nolinkurl{theorem_B/} --- \nolinkurl{common.py}, \nolinkurl{farkas.py},
+\nolinkurl{run_orbit.py} (generator); \nolinkurl{certs/orbitOO_iI.json.gz} (44 certificate files);
+\nolinkurl{summary/orbitOO.json} (per-player status); \nolinkurl{verify_certs_strict.py} (verifier);
+\nolinkurl{verify_all_strict.jsonl} (output); \nolinkurl{control.py}, \nolinkurl{control_ecc.json}
+(negative control); \nolinkurl{inputs/} (the balanced-weight vertices, used by the generator only, and the
+twenty orbit representatives).
+\item Section~\ref{sec:flows} examples and the floating-point searches of Section~\ref{sec:scope} are
+not included.
+\end{itemize}
+
+\begin{thebibliography}{99}\small
+\bibitem{Arin2013} J.~Arin, Monotonic core solutions: beyond Young's theorem, \emph{Int.\ J.\ Game
+Theory} 42 (2013) 325--337.
+\bibitem{ArinFeltkamp2012} J.~Arin, V.~Feltkamp, Coalitional games: monotonicity and core,
+\emph{European J.\ Oper.\ Res.} 216 (2012) 208--213.
+\bibitem{BiswasEtAl1999} A.K.~Biswas, T.~Parthasarathy, J.A.M.~Potters, M.~Voorneveld, Large cores and
+exactness, \emph{Games Econ.\ Behav.} 28 (1999) 1--12.
+\bibitem{Bondareva1963} O.N.~Bondareva, Some applications of the methods of linear programming to the
+theory of cooperative games, \emph{Problemy Kibernetiki} 10 (1963) 119--139 (in Russian).
+\bibitem{CsokaPinter2016} P.~Cs\'oka, M.~Pint\'er, On the impossibility of fair risk allocation,
+\emph{B.E.\ J.\ Theor.\ Econ.} 16 (2016) 143--158.
+\bibitem{Dietzenbacher2020} B.~Dietzenbacher, Monotonicity and egalitarianism, CentER Discussion
+Paper 2020-003, Tilburg University, 2020.
+\bibitem{Dietzenbacher2021} B.~Dietzenbacher, Monotonicity and egalitarianism, \emph{Games Econ.\
+Behav.} 127 (2021) 194--205.
+\bibitem{HousmanClark1998} D.~Housman, L.~Clark, Core and monotonic allocation methods, \emph{Int.\ J.\
+Game Theory} 27 (1998) 611--616.
+\bibitem{Rabie1981} M.A.~Rabie, A note on the exact games, \emph{Int.\ J.\ Game Theory} 10 (1981)
+131--132.
+\bibitem{Schmeidler1972} D.~Schmeidler, Cores of exact games, I, \emph{J.\ Math.\ Anal.\ Appl.} 40 (1972)
+214--225.
+\bibitem{Shapley1967} L.S.~Shapley, On balanced sets and cores, \emph{Naval Res.\ Logist.\ Quart.} 14
+(1967) 453--460.
+\bibitem{Young1985} H.P.~Young, Monotonic solutions of cooperative games, \emph{Int.\ J.\ Game Theory}
+14 (1985) 65--72.
+\end{thebibliography}
+
+\end{document}

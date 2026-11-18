@@ -1,0 +1,256 @@
+{
+ "4": {
+  "base_TB": true,
+  "base_exact": true,
+  "base_box_ok": true,
+  "segment_points_in_core": true,
+  "raise_drop1": {
+   "R": "234",
+   "TB": true,
+   "exact": false,
+   "unique": true,
+   "point_ok": true
+  },
+  "raise_drop2": {
+   "R": "134",
+   "TB": true,
+   "exact": false,
+   "unique": true,
+   "point_ok": true
+  },
+  "raise_drop3": {
+   "R": "124",
+   "TB": true,
+   "exact": false,
+   "unique": true,
+   "point_ok": true
+  },
+  "raise_drop4": {
+   "R": "123",
+   "TB": true,
+   "exact": false,
+   "unique": true,
+   "point_ok": true
+  },
+  "caps": [
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "contradiction": true,
+  "three_game": true
+ },
+ "5": {
+  "base_TB": true,
+  "base_exact": true,
+  "base_box_ok": true,
+  "segment_points_in_core": true,
+  "raise_drop1": {
+   "R": "2345",
+   "TB": true,
+   "exact": false,
+   "unique": true,
+   "point_ok": true
+  },
+  "raise_drop2": {
+   "R": "1345",
+   "TB": true,
+   "exact": false,
+   "unique": true,
+   "point_ok": true
+  },
+  "raise_drop3": {
+   "R": "1245",
+   "TB": true,
+   "exact": false,
+   "unique": true,
+   "point_ok": true
+  },
+  "raise_drop4": {
+   "R": "1235",
+   "TB": true,
+   "exact": false,
+   "unique": true,
+   "point_ok": true
+  },
+  "caps": [
+   "0",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "contradiction": true,
+  "three_game": true,
+  "raise_triple_only_subgame_TuZ_empty": [
+   {
+    "5": "1",
+    "134": "1"
+   },
+   "2"
+  ]
+ },
+ "6": {
+  "base_TB": true,
+  "base_exact": true,
+  "base_box_ok": true,
+  "segment_points_in_core": true,
+  "raise_drop1": {
+   "R": "23456",
+   "TB": true,
+   "exact": false,
+   "unique": true,
+   "point_ok": true
+  },
+  "raise_drop2": {
+   "R": "13456",
+   "TB": true,
+   "exact": false,
+   "unique": true,
+   "point_ok": true
+  },
+  "raise_drop3": {
+   "R": "12456",
+   "TB": true,
+   "exact": false,
+   "unique": true,
+   "point_ok": true
+  },
+  "raise_drop4": {
+   "R": "12356",
+   "TB": true,
+   "exact": false,
+   "unique": true,
+   "point_ok": true
+  },
+  "caps": [
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "contradiction": true,
+  "three_game": true,
+  "raise_triple_only_subgame_TuZ_empty": [
+   {
+    "6": "1",
+    "5": "1",
+    "134": "1"
+   },
+   "2"
+  ]
+ },
+ "7": {
+  "base_TB": true,
+  "base_exact": true,
+  "base_box_ok": true,
+  "segment_points_in_core": true,
+  "raise_drop1": {
+   "R": "234567",
+   "TB": true,
+   "exact": false,
+   "unique": true,
+   "point_ok": true
+  },
+  "raise_drop2": {
+   "R": "134567",
+   "TB": true,
+   "exact": false,
+   "unique": true,
+   "point_ok": true
+  },
+  "raise_drop3": {
+   "R": "124567",
+   "TB": true,
+   "exact": false,
+   "unique": true,
+   "point_ok": true
+  },
+  "raise_drop4": {
+   "R": "123567",
+   "TB": true,
+   "exact": false,
+   "unique": true,
+   "point_ok": true
+  },
+  "caps": [
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "contradiction": true,
+  "three_game": true,
+  "raise_triple_only_subgame_TuZ_empty": [
+   {
+    "7": "1",
+    "6": "1",
+    "5": "1",
+    "134": "1"
+   },
+   "2"
+  ]
+ },
+ "8": {
+  "base_TB": true,
+  "base_exact": true,
+  "base_box_ok": true,
+  "segment_points_in_core": true,
+  "raise_drop1": {
+   "R": "2345678",
+   "TB": true,
+   "exact": false,
+   "unique": true,
+   "point_ok": true
+  },
+  "raise_drop2": {
+   "R": "1345678",
+   "TB": true,
+   "exact": false,
+   "unique": true,
+   "point_ok": true
+  },
+  "raise_drop3": {
+   "R": "1245678",
+   "TB": true,
+   "exact": false,
+   "unique": true,
+   "point_ok": true
+  },
+  "raise_drop4": {
+   "R": "1235678",
+   "TB": true,
+   "exact": false,
+   "unique": true,
+   "point_ok": true
+  },
+  "caps": [
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "contradiction": true,
+  "three_game": true,
+  "raise_triple_only_subgame_TuZ_empty": [
+   {
+    "8": "1",
+    "7": "1",
+    "6": "1",
+    "5": "1",
+    "134": "1"
+   },
+   "2"
+  ]
+ }
+}

@@ -1,0 +1,3 @@
+{"balanced_vertices": 1291}
+{"file": "certs/orbit14_i0_dropped.json.gz", "orbit": 14, "blocks": [[1, 7, 11], [29, 17, 24]], "istar": 0, "certificates": 2797, "required": 2798, "missing": 1, "extra": 0, "invalid": 0, "verified": false}
+{"file": "certs/orbit14_i0_tampered.json.gz", "orbit": 14, "blocks": [[1, 7, 11], [29, 17, 24]], "istar": 0, "certificates": 2798, "required": 2798, "missing": 0, "extra": 0, "invalid": 1, "verified": false}

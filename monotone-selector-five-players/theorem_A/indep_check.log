@@ -1,0 +1,9 @@
+4 {'base_TB': True, 'base_exact': True, 'base_box': True, 'w1': (True, False, True), 'w2': (True, False, True), 'w3': (True, False, True), 'w4': (True, False, True), 'sel_all5': False, 'sel_v_w2_w4': False, 'sel_pairs': [True, True, True, True], 'sel_v_w1_w2': True}
+5 {'base_TB': True, 'base_exact': True, 'base_box': True, 'w1': (True, False, True), 'w2': (True, False, True), 'w3': (True, False, True), 'w4': (True, False, True), 'sel_all5': False, 'sel_v_w2_w4': False, 'sel_pairs': [True, True, True, True], 'sel_v_w1_w2': True, 'tripleonly': [('opt', False, 'inf'), ('opt', False, 'inf'), ('opt', False, 'inf'), ('opt', False, 'inf')]}
+6 {'base_TB': True, 'base_exact': True, 'base_box': True, 'w1': (True, False, True), 'w2': (True, False, True), 'w3': (True, False, True), 'w4': (True, False, True), 'sel_all5': False, 'sel_v_w2_w4': False, 'sel_pairs': [True, True, True, True], 'sel_v_w1_w2': True, 'tripleonly': [('opt', False, 'inf'), ('opt', False, 'inf'), ('opt', False, 'inf'), ('opt', False, 'inf')]}
+7 {'base_TB': True, 'base_exact': True, 'base_box': True, 'w1': (True, False, True), 'w2': (True, False, True), 'w3': (True, False, True), 'w4': (True, False, True), 'sel_all5': False, 'sel_v_w2_w4': False, 'sel_pairs': [True, True, True, True], 'sel_v_w1_w2': True, 'tripleonly': [('opt', False, 'inf'), ('opt', False, 'inf'), ('opt', False, 'inf'), ('opt', False, 'inf')]}
+diff [(27, Fraction(9, 1), Fraction(12, 1)), (31, Fraction(11, 1), Fraction(12, 1))]
+Young TB v,v1,w True True True exact False False False
+box v [(Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(1, 1)), (Fraction(2, 1), Fraction(2, 1)), (Fraction(7, 1), Fraction(7, 1)), (Fraction(1, 1), Fraction(1, 1))] box w [(Fraction(3, 1), Fraction(3, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(6, 1), Fraction(6, 1)), (Fraction(3, 1), Fraction(3, 1))]
+selector v->v1->w feasible? False
+v2 (raise 1245 first) core: inf
