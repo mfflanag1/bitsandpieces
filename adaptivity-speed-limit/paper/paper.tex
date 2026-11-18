@@ -1,0 +1,936 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{An Adaptivity Speed Limit for Parallel AI Research\\[4pt]
+\large Draft, 26 November 2026}
+\author{Maxwell Flanagan}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Automating research multiplies the number of experiments that can run at once, but each
+experiment still takes a fixed time to return a result, and the next design often depends
+on that result. We study how fast a research line can advance with $B$ parallel experiment
+slots per latency period when designs may be prepared in advance for every contingent
+outcome. The answer depends on how the next design depends on the history of outcomes. When
+it depends on the whole history (the tree class), speed per period grows only like
+$(\ln B + \ln H)/H$, where $H$ is the entropy of design-relevant outcomes; this is a known
+result from speculative execution and speculative decoding, which we cite. When the design
+depends only on counts of $k+1$ outcome classes (the count class), we show that speed grows
+like $B^{2/(k+2)}$ under policies that do not cache results ahead of the frontier: a power law
+with exponent $2/3$ for binary outcomes. Whether caching can beat this rate is open. When the design
+depends on a finite state, speed is linear in $B$. A general sandwich bound covers all
+three. Embedded in a semi-endogenous growth model (derivations checked in a model review only), the
+count class micro-founds a parallelisation exponent $\lambda = 2/(k+2)$ on experiment slots, while the tree class gives
+finite-time blow-up only if $\min(\sigma,\eta_H) + \eta_\tau > \beta$, where $\sigma$,
+$\eta_H$ and $\eta_\tau$ are the capability elasticities of slots, predictive precision and
+inverse latency. We discuss why the tree class conflicts with the historical record unless
+research has been breadth-limited, and propose measuring the adaptivity class from the
+Stockfish Fishtest record of passed and failed patches, which is public. A descriptive look
+at 10{,}000 recent runs (Section~\ref{sec:fishtest}) finds a pass rate of 14\%, history
+dependence beyond the last outcome and heavily parallel work, but research lines are not
+recorded, constructed lines are short and rule-dependent, and the speed exponent cannot be
+estimated from them.
+\end{abstract}
+
+\paragraph{Status of this draft.} Prepared with AI assistance (Anthropic Claude: Claude Fable 5.2, Claude Opus 5.5; OpenAI Codex: model not recorded) under the
+author's direction; not independently refereed. Theorem~\ref{thm:M} and
+Proposition~\ref{prop:G}, in the current-frontier form stated here, were reconstructed from
+the model setting alone by a separate AI model (Codex), with different proofs, and the proofs
+in Sections~\ref{sec:model}--\ref{sec:classes} were read in a model referee pass; the
+statements were revised in response (13 November 2026). The growth corollaries of
+Section~\ref{sec:growth} were checked later in a model review only (26 November 2026); two
+statements were weakened as a result, and each corollary now states its status. The sharp
+$k=1$ constant is a heuristic checked numerically. All numbers in
+Section~\ref{sec:numerics}, Proposition~\ref{prop:G}(iv) and Remark~\ref{rem:caching} come
+from the scripts in the folder \texttt{code/}. The Fishtest application in
+Section~\ref{sec:measure} is \emph{proposed}; Section~\ref{sec:fishtest} is a descriptive
+look at 10{,}000 runs retrieved from the public interface on 14 November 2026, with every
+number from the scripts in the folder \texttt{fishtest/}.
+
+\section{Introduction}
+
+Forecasts of AI-driven research acceleration usually treat the research production function
+as a power of inputs, with a ``parallelisation penalty'' that is a free parameter: $\lambda =
+0.6$ in Davidson and Houlden~\cite{davidsonhoulden2025}, a penalty of $0.5$ in the AI Futures
+model~\cite{aifutures2025}. Trammell~\cite{trammell2026} recently argued, in reduced form,
+that returns to parallel research are bounded by serial steps that only better technology
+can shorten. This paper asks what the shape of that bound is when the serial steps are
+experiments with a fixed latency and the parallel resource is the number of experiments that
+can run at once.
+
+The mechanism is speculation. Suppose an experiment takes one period to return and its
+outcome determines the next design. A laboratory with one slot advances one step per period.
+A laboratory with $B$ slots can do better by preparing the successor designs for each
+possible outcome and running them in the same period as their parent, betting on which
+branch will be realised. Every experiment on the realised path must still be run, so
+prediction lets successors start early; it does not let any be skipped. Speed is therefore
+capped at $B$ steps per period, and how close a laboratory gets to the cap depends on how
+many distinct contingent designs there are at each depth.
+
+That count is the object of this paper. We classify research lines by how the next design
+depends on the history of outcomes.
+\begin{itemize}
+\item \textbf{Tree class.} The design depends on the whole history. Contingent designs
+multiply exponentially with depth, and speed per period is about $(\ln B + \ln H)/H$. This
+is published, in MCMC prefetching~\cite{strid2010}, CPU speculative
+execution~\cite{uhtsindagi1995} and LLM speculative
+decoding~\cite{pankratovalistarh2025,kobusgunduz2025}, with the exact second-order constant
+from the analysis of Tunstall codes~\cite{drmota2010}. We cite it and use it.
+\item \textbf{Count class.} The design depends only on the counts of $k+1$ outcome classes,
+so histories with the same counts share a design. Contingent designs grow polynomially
+with depth. Theorem~\ref{thm:M} shows that speed is of order $B^{2/(k+2)}$ under
+non-caching policies; with caching the upper bound is open.
+\item \textbf{Finite-state class.} The design depends on a state with $m$ values. Speed is
+between $\lfloor B/m\rfloor$ and $B$: linear.
+\end{itemize}
+Proposition~\ref{prop:G} gives the general upper and lower bounds from which all three
+follow, and a heuristic unifies them: speed $V$ solves $\sum_{n<V} e^{h(n)} \approx B$, where
+$h(n)$ is the entropy of the design state at the single depth $n$. The governing parameter is
+the growth of $h(n)$ with depth, which is linear only in the tree class. (The entropy rate of
+the outcome sequence itself is positive in all three classes.)
+
+We then put the research law into a semi-endogenous growth model
+(Section~\ref{sec:growth}). The count class delivers the standard model with a
+micro-founded parallelisation exponent $\lambda = 2/(k+2)$ on experiment slots ($2/3$ for
+binary outcomes). The tree class delivers a sharp condition for finite-time blow-up in terms
+of how slots, latency and predictability scale with capability, and it runs into a
+consistency problem with the historical record that we state and partly resolve. These
+growth derivations are elementary; they were checked only in a later model review, which
+weakened two of them (Section~\ref{sec:growth}). Section~\ref{sec:measure} proposes how the class could be measured.
+
+\paragraph{Relation to Trammell (2026).} The nearest work is Trammell's ``The Bounded
+Parallelizability of R\&D: Theory and Application to AI''~\cite{trammell2026}. His model is
+$g_A = \theta A^{-\beta} m(A^\gamma, R^\lambda)$ with $m$ the minimum (or any CRS function
+with the same limits): technology allows only so many research inputs to be used
+productively at once, and the cap is relaxed only by technology. He motivates the cap by
+sequential steps that no headcount can eliminate without ``a sufficiently accurate simulator
+of the line'', and in his conclusion proposes, following Goldreich and
+Wigderson~\cite{goldreichwigderson2020}, testing whether NanoGPT-speedrun improvements are
+separable or interact, as a way to learn whether they could have been found in parallel.
+His paper contains no contingency tree, no speculative pre-running of experiments, no
+probabilities over outcomes, no entropy or predictability parameter and no fixed-latency
+experiment clock; it explicitly sets aside time that no technology can save. Our results can
+be read as one micro-foundation of his cap: a soft ceiling whose shape depends on the
+adaptivity class, with latency and predictability as levers in addition to technology. We
+do not claim to supersede his framework, and his measurement proposal is the starting point
+of ours.
+
+\paragraph{Other related work.} Thomke, von Hippel and Franke~\cite{thomke1998} give the two
+endpoints (fully parallel against serial halving) for innovation experiments; Loch,
+Terwiesch and Thomke~\cite{loch2001} optimise batch testing of a flat set of alternatives;
+Agrawal, McHale and Oettl~\cite{amo2024} formalise better prediction shortening search over
+a flat candidate list. None has a contingent chain of experiments. Ord~\cite{ord2026} and Li
+et al.~\cite{li2026} make latency a formal limit on explosive growth, without parallelism.
+Logarithmic returns to parallel research also arise from extreme values of parallel draws and
+from assumed research technologies (Young~\cite{young1998}; Trammell~\cite{trammell2025},
+Propositions 6--7); the mechanism here is different and should be kept separate. The
+batched-bandit literature~\cite{gao2019,perchet2016} shows that some learning problems need
+only $O(\log\log T)$ adaptive rounds; our finite-state class and the coarse-graining remark in
+Section~\ref{sec:classes} explain why.
+
+\section{Model}\label{sec:model}
+
+A research line is a sequence of experiments. We keep the assumptions of the speculation
+literature.
+\begin{enumerate}
+\item[A1.] Running a design takes one slot and exactly one period of length $\tau$.
+\item[A2.] It returns one of finitely many design-relevant outcome classes $c \in
+\{0,\dots,k\}$ with probability $p_c > 0$, independently across nodes and identically at
+every node; $p$ is known.
+\item[A3.] The successor design for each outcome can be prepared in advance at no cost.
+A node's result carries no information about the outcomes of other nodes, so experiments
+off the realised path teach nothing about the line; but a node's result serves every
+history that reaches that node (see the design state below).
+\item[A4.] There are $B$ slots per period. The runs of a period are chosen together,
+before any of that period's results are known. Each node has one fixed outcome, so
+re-running it returns the same result. Any policy adapted to observed outcomes is allowed,
+and results may be cached; nothing is cached at the start.
+\item[A5.] Progress is the depth of the realised path whose outcomes are known; every step on
+it must be run.
+\end{enumerate}
+
+\paragraph{Design state.} The design at depth $n$ is a function of a design state $Y_n$ of the
+history of outcomes, updated by a fixed rule
+\[
+Y_{n+1} = f(Y_n, c_n), \qquad Y_0 = y_0,
+\]
+where $c_n$ is the outcome of the on-path node at depth $n$. A node is a pair $(n,y)$: the
+design run at depth $n$ in state $y$. Distinct histories with the same state share a node,
+and running it once serves all of them. Because the update is Markov and time-homogeneous,
+the future path seen from a frontier at depth $d$ depends on the past only through $Y_d$.
+For a frontier state $y$, the reach probability of the node $j$ depths ahead in state $z$ is
+$\pi_y(j,z) = \Prob(Y_{d+j} = z \mid Y_d = y)$, and $\pi_{y,\max}(j) = \sup_z \pi_y(j,z)$.
+
+\paragraph{Speed.} $V(B)$ is the long-run expected frontier advance per period under the best
+policy (non-caching where stated, Definition~\ref{def:noncache}); speed in calendar time is
+$V(B)/\tau$. For a frontier state $y$ let
+\[
+U_y(B) = \sup_{|R|\le B}\ \sum_{(j,z)\in R}\pi_y(j,z),
+\]
+the largest reach mass that $B$ nodes ahead of the frontier can carry (a supremum, since in
+a general chain the $B$ largest reach probabilities need not exist), and let $U(B) =
+\sup_y U_y(B)$ over states reachable from $y_0$. In the tree class ($Y_n$ the whole history,
+$f$ appends $c_n$) and the count class ($Y_n$ the count vector, $f$ adds $e_{c_n}$ with $e_0 = 0$), the
+future seen from any frontier is a copy of the future seen from the root, so $U_y(B)$ does
+not depend on $y$ and $U(B) = U_{y_0}(B)$. In a general finite-state chain $U_y(B)$ does
+depend on $y$, and only the supremum is a valid speed bound (Proposition~\ref{prop:G}(i)).
+
+\paragraph{What the model leaves out.} Off-path experiments teach nothing (A3), which is the
+worst case for parallelism; latency is fixed and indivisible, with no early stopping or
+cheaper proxy experiments (A1); outcome probabilities are known and stationary (A2);
+preparing designs is free, so the scarce input is slots, i.e.\ compute, not researchers (A3).
+These are discussed in Section~\ref{sec:discussion}.
+
+\section{A general sandwich}\label{sec:G}
+
+\begin{definition}[Non-caching policy]\label{def:noncache}
+Let $D_t$ be the frontier at the start of period $t$ and $R_t$ the set of at most $B$ nodes
+run in period $t$. A policy is \emph{non-caching} if $R_t$ is chosen from nodes at depths
+$\ge D_t$ as a (possibly randomised) function of the frontier history $(D_s, Y_{D_s})_{s\le
+t}$ and the frontier moves only through the current period's runs:
+$D_{t+1}$ is the first depth $n \ge D_t$ with $(n, Y_n)\notin R_t$. Equivalently, results at
+nodes the frontier has not passed by the end of the period are discarded. A \emph{caching}
+policy may keep such results and condition later choices on them.
+\end{definition}
+
+\begin{proposition}[General bounds]\label{prop:G}
+\begin{enumerate}
+\item[(i)] Let $\mathcal H_t$ be the frontier history and the policy's randomisation before
+period $t$. Under every non-caching policy, $\E[D_{t+1}-D_t \mid \mathcal H_t] \le
+U_{Y_{D_t}}(B)$ for every $t$, so $\limsup_{T\to\infty}\E[D_T]/T \le U(B)$. In the tree
+class the same bound holds under every policy, including caching ones.
+\item[(ii)] For every frontier state $y$ and integer $N \ge 0$, $U_y(B) \le N + B
+\sup_{j \ge N} \pi_{y,\max}(j)$.
+\item[(iii)] For each frontier state $y$ let $S_n(y)$, $n < N$, be sets of states with
+$\sum_{n<N}|S_n(y)| \le B$. The non-caching policy that runs $\{(D_t+n,z): z \in
+S_n(Y_{D_t}),\ n<N\}$ in every period $t$ has $\E[D_{t+1}-D_t\mid\mathcal H_t] \ge N\cdot
+\Prob(Y_{D_t+n} \in S_n(y) \text{ for all } n < N \mid Y_{D_t} = y)$ with $y = Y_{D_t}$.
+\item[(iv)] Part (i) does not extend to caching policies in general: in the finite-state
+class with state equal to the last binary outcome and $p=1/2$, $U(2) = 3/2$, but caching
+policies attain long-run speed at least $2 - 3/g$ for every integer $g\ge1$, so the
+supremum over caching policies is $2 = B$.
+\end{enumerate}
+\end{proposition}
+
+The bound in (i) must use the frontier state, or the supremum $U(B)$; the initial value
+$U_{y_0}(B)$ is not enough. If a fair coin sends $y_0 = a$ to one of two absorbing states
+$b$, $c$, then $U_a(2) = 1 + 1/2$, yet from the second period on a non-caching policy runs
+the next two on-path nodes and advances two depths per period. In the tree and count
+classes $U_y(B)$ does not depend on $y$, so nothing changes there.
+
+\begin{proof}
+(i), non-caching. Write $Z_d$ for the outcomes at all nodes of depth $<d$. By induction on
+$t$, the event $\{D_t = d\}$ and the frontier history up to $t$ restricted to it are
+determined by $Z_d$ and the policy's randomisation: $R_s$ is a function of the history, and
+$D_{s+1}$ is found by following the path from $D_s$ while the on-path node lies in $R_s$,
+which reads only outcomes at depths $< D_{s+1}$. Outcomes at depths $\ge d$ are independent
+of $Z_d$, and $Y_{n+1} = f(Y_n,c_n)$, so conditional on the history at $t$ with $D_t = d$ the
+path beyond $d$ is the design-state chain started at $Y_d$, and every node $(d+j,z)$ is on
+path with probability $\pi_{Y_d}(j,z)$. Each depth the frontier passes in period $t$ needs
+a distinct on-path node in $R_t$, so the advance is at most the number of on-path nodes in
+$R_t$ and its conditional expectation is at most $\sum_{(d+j,z)\in R_t}\pi_{Y_d}(j,z) \le
+U_{Y_d}(B) \le U(B)$. Sum over $t$.
+
+(i), tree class with caching. Let $D_t$ be the frontier, $r$ the frontier node and $\mathcal
+C_t$ the finite set of nodes run so far. Let $K_T$ be the number of on-path nodes run by
+$T$; $D_T \le K_T$ because every on-path node above the frontier has been run (A5). Given
+the information $\mathcal F_t$, outcomes at nodes not yet run are independent fresh draws,
+so a node $w$ below $r$ that has not been run is on path with probability $\mu_t(w) =
+\prod_{u} p_{c(u,w)}$ over its unrun ancestors $u$ from $r$ down (with $c(u,w)$ the outcome
+leading from $u$ towards $w$) if every run ancestor's known outcome leads towards $w$, and
+$0$ otherwise. Define $\phi$ from the outcome tree rooted at $r$ to unrun nodes: $\phi(\emptyset)
+= r$, and for a sequence $v$ and outcome $c$, $\phi(vc)$ is the node reached from
+$\phi(v)$ by outcome $c$ followed by the known outcomes of run nodes until the first unrun
+node (this terminates because $\mathcal C_t$ is finite). In the tree every node has a
+unique history, so $\phi$ is a bijection onto the unrun nodes with $\mu_t>0$ (the inverse
+reads off the outcomes taken at unrun ancestors), and $\mu_t(\phi(v)) = \pi_r(v)$, the
+unconditional reach probability from the frontier. Hence the conditional reach
+probabilities of unrun nodes are, as a multiset, exactly the unconditional ones. Re-running
+a node adds nothing to $K$, so only newly run nodes count:
+$\E[K_{t+1}-K_t\mid\mathcal F_t] = \sum_{w\in R_t\setminus\mathcal C_t}\mu_t(w) \le U(B)$.
+Sum over $t$.
+
+(ii) Fix $y$ and a set $R$ of at most $B$ nodes. Its nodes at relative depths $j < N$ carry
+reach mass at most $N$, because the reach probabilities at each depth sum to one. The rest
+number at most $B$ and each has mass at most $\sup_{j\ge N}\pi_{y,\max}(j)$. Take the
+supremum over $R$.
+
+(iii) As in (i), conditional on $\mathcal H_t$ with $Y_{D_t} = y$ the path beyond the frontier
+is the chain started at $y$. If it stays in $S_n(y)$ at every relative depth $n<N$, every
+on-path node of the next $N$ depths is run in the period and the frontier advances by $N$;
+otherwise the advance is non-negative.
+
+(iv) Here $Y_{n+1} = c_n$, so from either frontier state $\pi_y(j,z) = 1/2$ for $j\ge1$ and
+$U(2) = 1 + 1/2$. Fix an integer $g \ge 1$. Policy, in cycles of $g$ periods: let $d_0$ be
+the frontier at the start of a cycle and $a = d_0+g$. Slot 1 always runs the frontier node.
+Slot 2 runs $(a,0)$, then $(a,1)$, then, layer by layer, the candidate set $C_{j+1} =
+\{\xi(j,y): y\in C_j\}$ with $C_a = \{0,1\}$, one node per period, where $\xi(j,y)$ is the
+cached outcome at $(j,y)$. Each $C_j$ contains the on-path state at depth $j$; $|C_{j+1}| =
+1$ once $|C_j| = 1$, and with probability $1/2$ when $|C_j| = 2$ (the two outcomes agree),
+so the number $G$ of layers with two candidates is at most geometric with mean $2$. Slot-2
+nodes lie at depths $\ge a$, so the frontier advances exactly one depth per period until it
+reaches $a$ after $g$ periods. By then slot 2 has spent $g$ runs; each two-candidate layer
+costs one extra run and at most one run lies in an unfinished layer, so it has completed at
+least $g - G - 1$ layers, each containing the on-path node, and the frontier ends the cycle
+at least at $a + g - G - 1$. A cycle's slot-2 nodes lie beyond every node run in earlier
+cycles (those lie at depths $\le d_0 < a$, an unfinished-layer node included), so their outcomes are fresh draws given the history at the start of the
+cycle. The conditional expected advance over each cycle is therefore at least $g + g -
+\E[G] - 1 \ge 2g - 3$, so $\E[D_{cg}] \ge c(2g-3)$ for every $c$, and since $D_T$ is
+non-decreasing the long-run speed is at least $2 - 3/g$. Every policy has $D_T \le BT$,
+because each depth passed needs a distinct run, so the supremum is $2$. Simulation
+(\texttt{check\_caching\_gate1.py}) gives $1.806$, $1.980$ and $1.998$ for $g = 10, 100,
+1000$; an exact computation of the expected advance per cycle
+(\texttt{independent\_checks.py}) gives $1.80625$, $1.98$ and $1.998$, and the policy beats
+$U(2)$ from $g = 3$ on (speed $19/12$).
+\end{proof}
+
+\begin{remark}[Why caching breaks (i) and where it is open]\label{rem:caching}
+Caching pays when distinct histories merge. A node's own outcome is independent of whether
+the node is on path, so the value of a cached result lies in what it reveals about the
+node's successors. Cached results do change individual conditional reach probabilities (a
+cached child whose parent is then seen to select it is on path with probability one), but
+in the tree class the contraction $\phi$ shows that the multiset of conditional reach
+probabilities of unrun nodes is unchanged, so nothing is gained. When states merge, two
+cached nodes whose outcomes lead to the same successor concentrate their combined reach
+probability on one node: candidate sets ahead of the frontier coalesce, and a coalesced
+candidate chain whose starting set covered every state the path could be in is on path with
+conditional probability one at every depth. Part (iv) exploits this in the finite-state
+class; the finite-state bounds $\lfloor B/m\rfloor \le V \le B$ below hold for caching
+policies too. The mechanism is the one behind time-parallel simulation of Markov chains: a
+segment is simulated from several possible starting states, and once the trajectories
+coalesce its result no longer depends on the unknown start. Neal's circularly-coupled Markov
+chain sampling~\cite{neal2017} uses coupled, coalescing chains in this way.
+
+For the count class the question is open. Two candidate count vectors at the same depth move
+by independent increments, so their difference is a mean-zero random walk on $\Z^k$, which is
+recurrent only for $k \le 2$: candidate pairs coalesce eventually with probability one when
+$k \le 2$, and with probability less than one when $k \ge 3$. Wherever coalescence occurs,
+the per-period argument for (i) fails. A coalescing-region caching policy we simulated for
+$k=1$ reaches only $2.0$--$2.5$ steps per period at $B = 10$--$10^3$, far below $U(B)$, and
+a one-dimensional heuristic suggests why: a region far ahead of the frontier must start wide
+(width of order the square root of its distance) and coalesces only after a time of order
+its width squared, so the cached zone's leading edge seems to advance $O(1)$ per period.
+The non-caching restriction is therefore part of the statement of Theorem~\ref{thm:M}'s
+upper bound.
+\end{remark}
+
+\paragraph{Open problem.} In the count class with $k \ge 1$, is the best long-run speed over
+caching policies $O(B^{2/(k+2)})$? Theorem~\ref{thm:M} shows it is at least of that order; a
+gain over non-caching policies by a constant factor would be compatible with a positive
+answer, a gain in the exponent would not.
+
+In the tree class the greedy policy that runs the $B$ most probable unresolved nodes attains
+$U(B)$, because reach probability is non-increasing along any path and a top-$B$ set can be
+chosen prefix-closed~\cite{strid2010,pankratovalistarh2025}. In the count and finite classes
+a top-$B$ set need not be a ``stay-in-the-set'' event, which is why the lower bound uses (iii)
+instead.
+
+\section{Three adaptivity classes}\label{sec:classes}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+Class & Design state & $V(B)$ & Status \\
+\midrule
+Tree & whole history & $\dfrac{\ln B + \ln H}{H} + \dfrac{H_2}{2H^2} + o(1)$ & published~\cite{strid2010,pankratovalistarh2025,kobusgunduz2025,drmota2010}\\[8pt]
+$k$-count & counts of $k+1$ classes & $\Theta\big(B^{2/(k+2)}\big)$ & Theorem~\ref{thm:M};\\
+ & & & non-caching policies\\[4pt]
+Finite state & $m$ states & $\lfloor B/m\rfloor \le V \le B$ & elementary; all policies\\
+\bottomrule
+\end{tabular}
+\caption{Speed per latency period by adaptivity class. $H = -\sum_c p_c\ln p_c$,
+$H_2 = \sum_c p_c \ln^2 p_c$; the tree formula is for the non-lattice case.}
+\label{tab:classes}
+\end{table}
+
+\subsection{Tree class (published)}
+
+When the design depends on the whole history, every node of the $(k+1)$-ary outcome tree is a
+distinct design, $V(B) = U(B)$, and the greedy rule is optimal. For fair binary outcomes
+$V(B)$ is the piecewise-linear interpolant of $\log_2(B+1)$, equal to it only when $B+1$ is a
+power of two~\cite{strid2010}. Pankratov and Alistarh~\cite{pankratovalistarh2025} prove
+$\E[X] \approx \log P/\mu$ with $\mu$ the expected entropy under a fixed-latency,
+parallel-capacity verifier, and a cross-entropy version for an imperfect drafter; Kobus and
+Gündüz~\cite{kobusgunduz2025} identify the optimal tree with the Tunstall-code tree; and
+Drmota, Reznik and Szpankowski~\cite{drmota2010}, Theorem~3, give the expansion in
+Table~\ref{tab:classes} (after converting leaves to internal nodes). In the lattice case the
+$o(1)$ is replaced by a bounded oscillation. Uht, Sindagi and Hall~\cite{uhtsindagi1995} state the
+greedy allocation rule (``disjoint eager execution'') for CPU speculation without a speedup
+law.
+
+Three features matter for economics. First, $(1 - p_{\max}^B)/(1-p_{\max}) \le V(B) \le B$,
+so returns are close to linear until $B \approx 1/(1-p_{\max})$ and logarithmic only beyond.
+Second, at leading order halving $H$ is worth squaring $B$. Third, the predictability lever
+is weak until accuracy is high: steps gained per doubling of slots are about $1.0$ at 50\%
+predictive accuracy, $2.1$ at 90\%, $3.5$ at 95\% and $12.4$ at 99\% (our computation).
+
+\subsection{Count class}
+
+\begin{theorem}[Count class]\label{thm:M}
+Let outcomes take $k+1$ classes with probabilities $p_0,\dots,p_k>0$, i.i.d.\
+across nodes, and let the design at depth $n$ depend only on the count vector $X_n \in \Z^k$ of
+classes $1,\dots,k$, and let $V(B)$ be the best long-run speed over non-caching policies
+(Definition~\ref{def:noncache}). Then there are constants $0 < c_k(p) \le C_k(p)$ such that
+for all $B\ge1$,
+\[
+c_k(p)\, B^{2/(k+2)} - 1 \;\le\; V(B) \;\le\; C_k(p)\, B^{2/(k+2)} + 1 .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bound.} Let $X_n$ be the count walk started at $0$: its increments are $0,
+e_1,\dots,e_k$ with probabilities $p_0,\dots,p_k$, and from a frontier in state $y$ the reach
+probability of $(d+n, z)$ is $\Prob(X_n = z - y)$, so $U_y(B)$ and $\pi_{y,\max}(n) =
+\sup_x\Prob(X_n = x)$ do not depend on $y$. We bound the point probabilities directly. Let
+$\varphi(\theta) = p_0 + \sum_{i=1}^k p_i e^{\mathrm{i}\theta_i}$ for $\theta\in[-\pi,\pi]^k$
+and $p_* = \min_{i\ge1}p_i$. Integrating $\E[e^{\mathrm{i}\theta\cdot(X_n-x)}] =
+\varphi(\theta)^n e^{-\mathrm{i}\theta\cdot x}$ over $[-\pi,\pi]^k$ gives $(2\pi)^k\Prob(X_n
+= x)$, so
+\[
+\Prob(X_n = x) \le (2\pi)^{-k}\int_{[-\pi,\pi]^k}|\varphi(\theta)|^n\,d\theta .
+\]
+With $\theta_0 = 0$ and $\sum_a p_a = 1$,
+\[
+|\varphi(\theta)|^2 = \sum_{a,b=0}^k p_ap_b\cos(\theta_a-\theta_b)
+= 1 - 2\!\!\sum_{0\le a<b\le k}\!\! p_ap_b\big(1-\cos(\theta_a-\theta_b)\big).
+\]
+Keeping only the terms with $a = 0$ and using $1-\cos u \ge 2u^2/\pi^2$ on $[-\pi,\pi]$ gives
+$|\varphi(\theta)|^2 \le 1 - 4p_0p_*\|\theta\|^2/\pi^2$, hence $|\varphi(\theta)|^n \le
+\exp(-2np_0p_*\|\theta\|^2/\pi^2)$. Extending the Gaussian integral to $\mathbb{R}^k$,
+\[
+\pi_{\max}(n) \le C_p\, n^{-k/2}\quad (n\ge1), \qquad
+C_p := (2\pi)^{-k}\Big(\frac{\pi^3}{2p_0p_*}\Big)^{k/2},
+\]
+the order given by the local central limit theorem, with an explicit constant. In
+Proposition~\ref{prop:G}(ii) take $N = \lceil B^{2/(k+2)}\rceil \ge 1$. Then $U(B) \le N +
+C_p B N^{-k/2} \le (1+C_p)B^{2/(k+2)} + 1$, and Proposition~\ref{prop:G}(i) gives the bound
+on $V$. The lower bound uses a non-caching policy, so it also bounds the best speed over
+caching policies; the matching upper bound for caching policies is open
+(Remark~\ref{rem:caching} and the open problem after it).
+
+\emph{Lower bound.} Let $\sigma_i^2 = p_i(1-p_i)$ and, for $n<N$, let $S_n$ be the box
+$\{x : |x_i - np_i| \le c\sigma_i\sqrt N,\ i=1,\dots,k\}$ with $c = \sqrt{2k}$. By
+Kolmogorov's maximal inequality, $\Prob(\max_{n<N}|X_{n,i}-np_i| > c\sigma_i\sqrt N) \le
+1/c^2$ for each $i$, so the walk stays in the box at all depths $n<N$ with probability at
+least $1 - k/c^2 = 1/2$. Once $c\sigma_i\sqrt N \ge 1$ for all $i$, each box has at most
+$\prod_i(2c\sigma_i\sqrt N + 1) \le (3c)^k(\prod_i\sigma_i)N^{k/2}$ lattice points, so
+$\sum_{n<N}|S_n| \le A N^{1+k/2}$ with $A = (3c)^k\prod_i\sigma_i$. Take $N =
+\lfloor (B/A)^{2/(k+2)}\rfloor$ and run the boxes translated by the frontier count,
+$S_n(y) = y + S_n$. Proposition~\ref{prop:G}(iii) gives
+$V(B) \ge N/2 \ge \tfrac12(B/A)^{2/(k+2)} - \tfrac12$ for
+$B$ large enough that $c\sigma_i\sqrt N \ge 1$; for smaller $B$, $V(B) \ge 1$ (run the
+frontier node) and the bound holds after decreasing $c_k(p)$.
+\end{proof}
+
+\paragraph{Relation to exit-time isoperimetry.} Levine and Peres~\cite{levineperes2005}
+(Theorem~3.1) show that among regions of $n$ sites in $\Z^d$ the largest expected exit time
+of simple random walk is asymptotically that of a ball, of order $n^{2/d}$. Under a
+non-caching policy that runs the same region relative to the frontier every period, the
+advance per period is the exit depth of the path from a region of the depth--count lattice,
+and the budget $B$ pays for every depth of the region separately. That is why the exponent
+is $2/(k+2)$ rather than the $2/k$ of a static region of $B$ sites in $\Z^k$. We use no
+result from their paper; it is the closest statement we found.
+
+\paragraph{Sharp constant of the upper bound for $k=1$ (heuristic, checked numerically).}
+With success probability $p$ and $q = 1-p$, a threshold calculation with the Gaussian
+approximation gives
+\[
+U(B) \sim \frac{\sqrt3}{2}(\pi p q)^{-1/3} B^{2/3},
+\]
+that is $0.9386\,B^{2/3}$ at $p=1/2$ and $1.0892\,B^{2/3}$ at $p = 0.8$. Nodes with $\pi \ge t$
+occupy depths $n < N = 1/(2\pi pq t^2)$ and, at depth $n$, the window $|s-np| \le
+\sqrt{pqn\ln(N/n)}$; counting gives $B \approx \sqrt{\pi pq}\,(2/3)^{3/2}N^{3/2}$, and the
+captured mass is $N\,\E[e^{-Z^2}] = N/\sqrt3$. This is not a proof, and it is a constant for
+the upper bound, not for $V$.
+
+\subsection{Finite-state class}
+
+If the design state takes $m$ values, $Y_{n+1} = f(Y_n,c_n)$, running every state at each of
+the next $\lfloor B/m\rfloor$ depths advances the frontier by exactly $\lfloor B/m\rfloor$
+per period, a non-caching policy. Under every policy, caching or not, $V \le B$, because
+each depth passed needs a distinct run. Speed is therefore linear in $B$: the exponent is
+$1$ whatever the outcome probabilities. The bounds $\lfloor B/m\rfloor \le V \le B$ pin the
+coefficient only within a factor $m$, and where it lies can depend on predictability: if
+the state trajectory is deterministic, $V = B$ for any $m$.
+
+\subsection{One heuristic for all three}
+
+Speed $V$ roughly solves $\sum_{n<V}e^{h(n)} \approx B$, where $h(n)$ is the entropy of the
+design state at depth $n$: the laboratory must cover the typical set of designs at every depth
+it wants to pass. Tree: $h(n) = nH$, so $V \approx \ln B/H$. Counts: $h(n) \approx
+\tfrac k2\ln n + \tfrac12\ln\det(2\pi e\Sigma)$, so $V \approx (B/\sqrt{\det\Sigma})^{2/(k+2)}$
+up to constants. Finite: $h \le \ln m$, so $V$ is of order $B$, between $B/m$ and $B$.
+Predictability enters as $1/H$ in the tree class and through the generalised variance
+$\det\Sigma$ in the count class; in the finite class it does not change the exponent, which
+is $1$, and can move only the coefficient, within a factor $m$.
+
+\paragraph{Coarse-graining lowers the class.} If designs depend on a count history only
+through a finite statistic (a test passed or not at a checkpoint), the class drops to finite
+state and returns become linear. This is the mechanism behind the batched-bandit
+results~\cite{gao2019,perchet2016}: adaptivity enters through a small sufficient statistic, so
+$O(\log\log T)$ rounds suffice. Conversely, the adaptive-complexity lower bounds of Balkanski
+and Singer~\cite{balkanskisinger2018} show problems where serial depth cannot be bought with
+parallel queries. Which class a research line is in is an empirical question.
+
+\section{Numerical checks}\label{sec:numerics}
+
+Table~\ref{tab:num} reports $U(B)$ for the count class, computed exactly, and $L(B)$, the
+exact one-period advance of the best ``band'' policy found, $S_n = \{s : |s-np| \le
+a\sqrt n + b\}$ for $n<N$ with $|S|\le B$, searched over a small grid of $(a,b)$. Repeating
+a band every period is a valid non-caching policy, so $L(B)\le V(B)\le U(B)$.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{$k=1$, $p=0.5$} & \multicolumn{3}{c}{$k=1$, $p=0.8$} & $k=2$\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-8}
+$B$ & $U(B)$ & $U/B^{2/3}$ & $L/U$ & $U(B)$ & $U/B^{2/3}$ & $L/U$ & $U/B^{1/2}$\\
+\midrule
+$10$ & 4.56 & 0.983 & 0.877 & 5.33 & 1.147 & 0.892 & ---\\
+$10^2$ & 20.56 & 0.954 & 0.840 & 23.95 & 1.112 & 0.852 & 0.974\\
+$10^3$ & 94.28 & 0.943 & 0.758 & 109.59 & 1.096 & 0.782 & 0.943\\
+$10^4$ & 436.14 & 0.940 & 0.757 & 506.33 & 1.091 & 0.763 & 0.929\\
+$10^5$ & 2022.73 & 0.9389 & --- & 2347.43 & 1.0896 & --- & 0.925\\
+\midrule
+predicted & & 0.9386 & & & 1.0892 & & \\
+\bottomrule
+\end{tabular}
+\caption{Count class: upper bound $U(B)$ and best band policy found, $L(B)$. $k=2$ uses
+$p = (0.4, 0.35, 0.25)$. Source: \texttt{outputs/check\_mergeable\_gate1\_output.txt}.}
+\label{tab:num}
+\end{table}
+
+The local log-log slope of $U$ rises from $0.654$ to $0.666$ for $k=1$ and from $0.486$ to
+$0.498$ for $k=2$ between $B = 10^2$ and $10^5$, consistent with $2/3$ and $1/2$. The ratio
+$U/B^{2/3}$ approaches the heuristic constant from above: at $B = 10^5$ it exceeds it by
+$0.02\%$ ($p=1/2$) and $0.04\%$ ($p=0.8$), and an independent recomputation at $B=10^6$
+(\texttt{independent\_checks.py}) gives $0.93869$ and $1.08928$ against $0.93864$ and
+$1.08920$. The band policies
+attain 76--89\% of $U$ at $B\le10^4$, so the sandwich is tight up to a constant in the tested
+range. The values of $U(B)$ are upper bounds, not attainable speeds: the best policy found is
+11--24\% lower, and whether some non-band policy closes the gap is open.
+
+For the tree class, \texttt{check\_tunstall\_gate0.py} reproduces the
+Drmota--Reznik--Szpankowski expansion to an error of $0.0006$ ($p = (0.7,0.3)$) and
+$0.00015$ ($p=(0.5,0.3,0.2)$) at $B=10^6$.
+
+\section{Growth corollaries}\label{sec:growth}
+
+Let $M$ independent lines share $B$ slots with latency $\tau$, and let the research law be
+\[
+g_A = \theta A^{-\beta}\,\frac{M\,V(B/M)}{\tau},
+\]
+with $\beta$ the rate at which ideas get harder. Let $B\propto A^\sigma$, $1/\tau \propto
+A^{\eta_\tau}$ and $1/H\propto A^{\eta_H}$. ``Singular'' means finite-time blow-up of $A$.
+We write $f\asymp g$ when $f/g$ is eventually bounded above and below by positive
+constants. These derivations were checked in a model review only (26 November 2026), and in
+the count class they inherit the restriction of Theorem~\ref{thm:M} to non-caching policies:
+if caching raised the count-class exponent, Corollary~\ref{cor:G2} would understate
+$\lambda$. Since Theorem~\ref{thm:M} pins $V$ only up to constants, the corollaries are stated
+up to constants.
+
+\begin{corollary}[Finite class, or breadth-limited research]\label{cor:G1}
+If $1\le B/M\le b$ for a constant $b$, $g_A\asymp A^{\sigma+\eta_\tau-\beta}$: singular iff
+$\sigma+\eta_\tau > \beta$. With exponentially growing slots $B = e^{nt}$ and fixed $\tau$, the
+long-run growth rate $\lim t^{-1}\ln A(t)$ is $n/\beta$, and $g_A\to n/\beta$ if $B/M$ is
+constant. This is the standard semi-endogenous model with $\lambda = 1$. \emph{Status: holds as
+stated (model review).}
+\end{corollary}
+
+\begin{corollary}[Count class: derived exponent]\label{cor:G2}
+With $M$ fixed, $g_A \asymp A^{2\sigma/(k+2)+\eta_\tau-\beta}$: singular iff
+$2\sigma/(k+2)+\eta_\tau > \beta$. With $B = e^{nt}$ and fixed $\tau$, the long-run growth rate
+$\lim t^{-1}\ln A(t)$ is $2n/((k+2)\beta)$, and $g_A(t)$ eventually lies within a factor
+$\bar c/\underline c$ of that value, where $\underline c\le\bar c$ are the lower and upper
+limits of $V(B)/B^{2/(k+2)}$. This is the semi-endogenous model with parallelisation exponent
+\[
+\lambda = \frac{2}{k+2},
+\]
+equal to $2/3$ for binary and $1/2$ for ternary design-relevant outcomes. \emph{Status:
+the exponent, the singularity condition and the long-run growth rate hold (model review).
+Two statements of the earlier draft are weakened: $g_A\to 2n/((k+2)\beta)$ needs
+$V(B)/B^{2/(k+2)}$ to converge, which Theorem~\ref{thm:M} does not show; and the
+prefactor $(\det\Sigma)^{-1/(k+2)}$ comes from the heuristic of
+Section~\ref{sec:classes}, not from Theorem~\ref{thm:M}.}
+\end{corollary}
+
+The derived $\lambda$ is close to the calibrated values in the AI-forecasting literature
+($0.6$ in Davidson and Houlden~\cite{davidsonhoulden2025}; $0.5$ in the AI Futures
+model~\cite{aifutures2025}), but those apply $\lambda$ to research labour and this one applies
+to experiment slots. The closeness is a coincidence until the class is measured.
+
+\begin{corollary}[Tree class: the singularity condition]\label{cor:G3}
+With $M$ fixed, $g_A \propto A^{-\beta}\ln(B/M)/(\tau H)$ to leading order, capped by $V\le B/M$ per line.
+\begin{enumerate}
+\item[(a)] With $\tau$ and $H$ fixed, $\dot A \asymp A^{1-\beta}\ln A$: never singular for
+$\beta \ge 0$; at $\beta = 0$, double-exponential growth, the logarithmic boundary case of
+Trammell~\cite{trammell2025}, Proposition~7.
+\item[(b)] With $\tau$ and $H$ moving, $V \approx \min(B, M\ln B/H) \propto \min(A^\sigma,
+A^{\eta_H}\ln A)$, so growth is singular if
+\[
+\min(\sigma,\eta_H) + \eta_\tau > \beta
+\]
+and not singular if the inequality is reversed.
+\end{enumerate}
+\emph{Status: (a) and both strict cases of (b) hold (model review). For (b), with
+$\varepsilon = 1-p_{\max}$, the bounds $(1-e^{-1})\min(B,1/\varepsilon) \le V(B) \le
+\min(B,\ \ln B/\varepsilon + 2)$ (the second from Proposition~\ref{prop:G}(ii) with
+$\pi_{\max}(j) = p_{\max}^j$) and $h(\varepsilon)\le H\le h(\varepsilon)+\varepsilon\ln k$, with
+$h$ the binary entropy, give $V = A^{\min(\sigma,\eta_H)+o(1)}$ when $\eta_H>0$. The earlier
+draft also claimed that at equality the log factor does not suffice; that applies the
+fixed-$p$ expansion of Table~\ref{tab:classes} along a path on which $p$ varies, and is a
+heuristic, not a result.}
+\end{corollary}
+
+Predictability can drive acceleration only until the cap $V\le B$ binds; asymptotically the
+slot elasticity $\sigma$ is again required. Halving $H$ is worth squaring $B$ while the log law
+holds, and nothing once the cap binds. Copies of AI researchers working on the same frontier
+lines move research from Corollary~\ref{cor:G1} to \ref{cor:G2} or \ref{cor:G3}. Copies alone
+then sustain acceleration only in the count class with $2\sigma/(k+2) > \beta$; in the tree
+class they need falling latency or rising predictability.
+
+\subsection{The historical-record objection}
+
+In the tree class with exponentially growing inputs and fixed $\tau$ and $H$, $\ln B \propto
+t$, so $A^\beta\propto t^2$ and $g_A \approx 2/(\beta t)$: steadily decelerating growth. That
+contradicts roughly steady TFP growth on exponentially growing research inputs. Our reading:
+\begin{itemize}
+\item The count and finite classes survive without qualification: they reproduce
+semi-endogenous balanced growth with $\lambda = 2/(k+2)$ or $1$.
+\item The tree class survives only if aggregate research has been breadth-limited: the number
+of lines $M$ grew in proportion to inputs and slots per line stayed roughly constant, so the
+aggregate is linear in $B$ although each line is logarithmic. The logarithmic regime then
+binds only when automation raises slots per line faster than the number of lines. This is a
+testable restriction, not a rescue by assumption: it fails if per-line experiment throughput
+rose by orders of magnitude historically while aggregate $\lambda$ stayed near one.
+Pharmaceutical R\&D, where large gains in scientific and technological inputs coincided with
+a roughly 80-fold fall in new drugs approved per inflation-adjusted R\&D dollar since
+1950~\cite{scannell2012}, is suggestive in the tree direction but is not evidence. Scannell
+and Bosley~\cite{scannell2016} show in a decision model that small losses in the predictive
+validity of screening can offset 10- to 100-fold gains in brute-force efficiency, a
+predictability lever akin to $H$ here.
+\end{itemize}
+
+\section{Measurement (proposed)}\label{sec:measure}
+
+\paragraph{Estimand.} The class of a research line is identified by the slot elasticity of
+progress per latency period, $\varepsilon(B) = d\ln V/d\ln B$: roughly constant at $1$
+(finite or breadth-limited), constant at $2/(k+2)$ (count), or falling like $1/\ln B$ (tree).
+The second estimand is the outcome entropy $H$, or for binary outcomes the success rate,
+which requires the record of failed experiments, not only successes.
+
+\paragraph{Proposed dataset: Stockfish Fishtest.} Fishtest is the public distributed test
+server for the Stockfish chess engine. Its record of finished tests is public through an
+unauthenticated JSON interface (\texttt{tests.stockfishchess.org/api/finished\_runs}, 50 runs
+per page, newest first, filterable by author, by passed tests and by update time); we
+checked this against the server's public source code and a sample of four pages on 14
+November 2026. Each run records the patch (branch name, the commit hashes of the patch and
+of the master version it was tested against, the author's repository and a description),
+its start and last-update times, the time control, the bounds, final log-likelihood ratio and
+accept or reject state of the sequential probability ratio test, the game counts, and the
+compute used (workers, cores, games per minute). Passed and failed tests are both present;
+deleted runs are not. The interface holds roughly $1.5$--$2.3\times10^5$ finished runs going
+back at least to 2017; the earliest date and the exact count were not pinned. There is no
+official database dump, and the public game archive covers long-time-control tests only.
+Fishtest is therefore the one candidate with the full outcome record, so both
+$\varepsilon(B)$ and the pass rate (hence $H$ for binary outcomes) are estimable, and compute
+per test is observed. We expect it to sit mostly in the breadth-limited class (many
+independent tweaks), which makes it a natural placebo for Corollary~\ref{cor:G1}. The main
+obstacle is that research lines are not recorded: no field links a test to an earlier one.
+Lines must be constructed, from repeated tests of the same branch or commit, from author and
+repository, from the git ancestry of the tested commits, or from the code area a commit
+touches; slots per line are then the compute those constructed lines receive.
+Section~\ref{sec:fishtest} constructs lines from the first two of these in a recent sample
+and shows how much the result depends on the rule.
+
+\paragraph{Secondary candidates.} The NanoGPT speedrun record chain, Trammell's candidate,
+records only successes, so $H$ is not identified. The class is identifiable only through
+interaction tests in the spirit of Goldreich and Wigderson~\cite{goldreichwigderson2020}:
+leave-one-out ablations of each record on the final configuration, where separable gains
+point to the count or finite class and strong interactions to the tree class. That costs GPU
+time and has not been attempted. Public Kaggle metadata gives per-team submission histories
+with daily submission caps that shift $B$ per one-day latency period, but offline validation
+is unobserved slot capacity, so it is the weakest candidate.
+
+\paragraph{Predictability directly.} Forecasting benchmarks on experiment outcomes (Wen et
+al.~\cite{wen2025}, reporting 63.6\% accuracy in predicting which of two unpublished AI
+research ideas performs better; SciPredict~\cite{scipredict2026}, where models reach 14--26\%
+accuracy on experimental outcomes in the natural sciences) measure $p$ and hence $H$ for
+binary outcomes, but not the class.
+
+\paragraph{What would falsify the logarithmic regime} in a domain: an elasticity
+$\varepsilon(B)$ that does not fall as slots per line rise by an order of magnitude or more;
+or ablation interactions near zero, which place the line in the count or finite class.
+
+\section{A descriptive look at Fishtest}\label{sec:fishtest}
+
+\paragraph{Data.} This section describes a recent slice of the Fishtest
+record~\cite{fishtest}. The 200 most recent pages of \texttt{/api/finished\_runs}, retrieved on 14
+November 2026, hold 10{,}000 finished runs by 178 authors, started between 10 September 2025
+and 14 November 2026 (UTC): 9{,}516 sequential probability ratio tests (SPRT), 285 SPSA
+tuning runs and 199 fixed-game runs. A run is long time control (LTC) if its base time is at
+least 40 seconds and short (STC) otherwise; an SPRT is a \emph{gainer} test if its lower Elo
+bound is non-negative (otherwise a simplification test, which need only show no loss).
+
+\paragraph{Outcomes.} Of the 9{,}516 SPRT runs, 1{,}332 passed (14.0\%), 4{,}505 were rejected
+(797 flagged yellow) and 3{,}679 (38.7\%) were stopped by hand before the test decided. Among
+STC gainer tests the pass rate is 10.7\% (807 of 7{,}537). Counting every non-pass as a
+failure, $H = 0.405$ nats for all SPRT runs and $0.340$ nats for STC gainers. Hand-stopping
+is a censored outcome the model has no slot for: the median final log-likelihood ratio of a
+stopped run is $-0.72$ (lower quartile $-1.56$), so most were drifting towards rejection.
+Dropping them would raise the STC gainer pass rate to 17.8\% and $H$ with it.
+
+\paragraph{Lines.} Fishtest records no parent run, so lines must be constructed. Three rules
+link runs within one author with at most 14 days between the end of one run and the start of
+the next: R1, same branch name or patch commit; R2, branch names equal after stripping
+version suffixes such as \texttt{\_v2} or \texttt{\_ltc}; R3, overlapping description,
+commit-message and branch-name words (Jaccard index at least $0.25$) or a shared patch
+commit. Generic branch names (\texttt{master}, \texttt{test}, \texttt{tune}, \ldots) never
+link under R1 or R2. Lines are short under every rule (Table~\ref{tab:fishtest}) and the
+rules disagree: adjusted Rand indices $0.56$ (R1--R2), $0.29$ (R1--R3), $0.42$ (R2--R3).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Rule & Lines & Mean & Singletons & $q_{90}$/max & Var.\ ratio & $I_1$ & $I_2$\\
+\midrule
+R1 branch or commit & 7{,}065 & 1.42 & 78\% & 2/78 & 1.92 & 0.120 & 0.045\\
+R2 branch stem      & 5{,}006 & 2.00 & 64\% & 4/78 & 1.69 & 0.077 & 0.039\\
+R3 keywords         & 4{,}002 & 2.50 & 53\% & 5/60 & 1.62 & 0.059 & 0.035\\
+\bottomrule
+\end{tabular}
+\caption{Constructed Fishtest lines, 10{,}000 runs. Mean, $q_{90}$, max: line length in runs.
+Var.\ ratio: variance of per-line pass rates over its binomial value (lines with at least
+three SPRT runs). $I_1 = I(\text{next action};\text{last outcome})$, $I_2 = I(\text{next
+action};\text{outcome before last}\mid\text{last outcome})$, in nats; actions: new variant,
+rerun of the same commit, promotion to LTC, end of line; outcomes: pass, fail or stopped, at
+STC or LTC. Permutation $p \approx 0.002$ for $I_2$ under every rule (500 permutations within
+last-outcome strata; $1/501$ is the smallest attainable). Source:
+\texttt{fishtest/results.json}.}
+\label{tab:fishtest}
+\end{table}
+
+\paragraph{Dependence.} Within a line the next action depends on the last outcome and, given
+it, on the one before (Table~\ref{tab:fishtest}): evidence under all three rules against a
+design state consisting of the last outcome alone. Pass rates differ between lines by more
+than chance (variance $1.6$--$1.9$ times binomial), so A2's common $p$ fails across lines.
+After an STC failure, lines with more earlier failures are less likely to end (under R2,
+66\% end after a first failure, 39\% after a second), which may reflect persistent authors
+as much as design rules. We did not test whether the order of past outcomes matters beyond
+their counts, so the data do not separate the count class from the tree class.
+
+\paragraph{Parallelism and latency.} Sampled hourly, the median number of runs in flight is
+42 (10th--90th percentile 30--65). In 70\% of the hours in which an author has a run going,
+that author has at least two; the median author averages 1.3 concurrent runs when active
+(90th percentile 3.1), and the most parallel author peaks at 41. Within constructed lines,
+42\% (R1), 61\% (R2) and 62\% (R3) of follow-up runs start before their predecessor has
+finished. The median STC SPRT takes 23 hours from start to last update (57{,}600 games), the
+median LTC SPRT 49 hours; hand-stopped STC runs take a median 10 hours, passes 37. Latency
+is thus neither fixed nor indivisible (A1): the SPRT is itself early stopping, and authors
+cut it shorter still.
+
+\paragraph{Link to the theory.} At the observed pass rates, Proposition~\ref{prop:G}(i) gives
+the envelope $U(B)$ per latency period (\texttt{speed\_envelope.py}), which equals the speed
+in the tree class and bounds that of non-caching policies in the binary count class. At
+$B = 8, 16, 64, 256$ it is $5.57, 7.82, 11.28, 15.61$ (tree) and $5.57, 8.63, 21.40, 53.07$
+(count) for $p = 0.107$, $H = 0.340$, and $5.01, 6.54, 9.75, 13.17$ (tree) and $5.05, 8.00,
+19.74, 49.02$ (count) for $p = 0.14$, $H = 0.405$. Low pass rates mean low entropy, so speculation pays well at small $B$ (about 5.6 depths per
+period at $B=8$), and the classes separate only from $B\approx16$. The model runs one line on
+$B$ synchronised slots of fixed latency, every on-path experiment to completion; Fishtest
+runs many lines on a shared pool, overlaps runs within a line and stops many early. The
+overlap looks like speculation, but equally like breadth within a line (several variants of
+one idea), and the record does not say which.
+
+\paragraph{What cannot be estimated.} The speed exponent $\varepsilon(B)$ is not estimable
+from these lines. Slots per line are not observed, only concurrent runs, which are few,
+chosen by the author and not varied from outside; lines average one to two and a half runs,
+so depth gained per period is barely observed; aggregate concurrency varies by about a factor
+of two, short of the order of magnitude a test of the logarithmic regime needs; and every
+line statistic moves with the construction rule. Estimating $\varepsilon(B)$ would need
+recorded lineage (for example the git ancestry of the tested commits) and outside variation
+in the compute a line receives.
+
+\paragraph{Data availability.} The pages are public and were retrieved without
+authentication, at one request per 2.5 seconds, from the endpoint in~\cite{fishtest}. The folder \texttt{fishtest/} holds \texttt{fetch.py},
+\texttt{analyze.py} (lines and every number here, output \texttt{results.json}),
+\texttt{speed\_envelope.py}, the list of the 10{,}000 run identifiers and checksums of the
+retrieved pages; the pages themselves are not redistributed. The API serves newest runs
+first, so a later retrieval returns a different window.
+
+\section{Discussion and limitations}\label{sec:discussion}
+
+\paragraph{Off-path experiments are worthless (A3).} Real experiments on neighbouring designs
+are informative. This is the worst case for parallelism, so the tree-class law is a lower
+envelope on returns in that respect; the count class is one structured relaxation.
+
+\paragraph{Fixed latency (A1).} Early stopping, partial read-outs and cheap proxy experiments
+make latency divisible. This is not hypothetical: on Fishtest, 38.7\% of SPRT runs are
+stopped by hand before the test decides (Section~\ref{sec:fishtest}). The forecasting
+literature treats these as first-order; they enter here only through $\tau$.
+
+\paragraph{Known, stationary probabilities (A2).} With heterogeneous steps the tree-class rate
+is about $\ln B/\E[H]$, so high-entropy steps dominate. With a miscalibrated forecast $q$ the
+leading rate is $\ln B/(H(p) + \mathrm{KL}(p\|q))$; Pankratov and Alistarh prove this as a
+lower bound~\cite{pankratovalistarh2025}.
+
+\paragraph{Skipping.} Every on-path experiment is run. A model in which predicted experiments
+may be skipped at a tolerated error rate gives a speed--reliability frontier and is a
+different paper.
+
+\paragraph{Folklore risk.} Theorem~\ref{thm:M} is elementary. Searches found no source
+stating a power law for speculation over recombining (count-state) designs; the nearest are
+tree results~\cite{angelino2014,pankratovalistarh2025}. Searches of exit-time problems for
+random walk and of time-parallel simulation found none either; the closest statement is the
+exit-time isoperimetry of Levine and Peres~\cite{levineperes2005}, and Trammell~\cite{trammell2026}
+has no experiment trees. The result is elementary, so folklore risk remains.
+
+\section{Conclusion}
+
+The returns to parallel experiment capacity in research are not a single number. They depend
+on how fast the set of distinct contingent designs grows with depth: exponentially in the
+tree class (logarithmic returns), polynomially in the count class (returns $B^{2/(k+2)}$
+without caching),
+not at all in the finite class (linear returns). In a growth model this turns the
+parallelisation exponent from a calibrated constant into a property of the problem class, and
+it makes the conditions for an AI-driven research singularity depend on latency and
+predictability as well as on the number of copies. Which class AI research is in is
+measurable in principle; the Fishtest record is the first place we propose to look.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{aifutures2025} AI Futures Project (2025). AI Futures Model. Interactive model,
+\url{https://www.aifuturesmodel.com}; first published December 2025, mechanics revised August
+2026. Parameter ``Coding Labor Parallelization Penalty ($\lambda$)'', default 0.5. Accessed 17
+November 2026.
+
+\bibitem{angelino2014} Angelino, E., Kohler, E., Waterland, A., Seltzer, M., and Adams,
+R.~P. (2014). Accelerating MCMC via Parallel Predictive Prefetching. arXiv:1403.7265.
+
+\bibitem{amo2024} Agrawal, A., McHale, J., and Oettl, A. (2024). Artificial Intelligence and
+Scientific Discovery: A Model of Prioritized Search. \emph{Research Policy} 53(5): 104989.
+doi:10.1016/j.respol.2024.104989. Also NBER Working Paper w31558.
+
+\bibitem{balkanskisinger2018} Balkanski, E., and Singer, Y. (2018). The Adaptive Complexity
+of Maximizing a Submodular Function. In \emph{Proceedings of the 50th Annual ACM SIGACT
+Symposium on Theory of Computing (STOC)}, 1138--1151. doi:10.1145/3188745.3188752.
+
+\bibitem{davidsonhoulden2025} Davidson, T., and Houlden, T. (2025). How Quick and Big Would
+a Software Intelligence Explosion Be? Forethought, August 2025.
+\url{https://www.forethought.org/research/how-quick-and-big-would-a-software-intelligence-explosion-be}.
+Uses $\lambda = 0.6$ for diminishing returns to parallel labour.
+
+\bibitem{drmota2010} Drmota, M., Reznik, Y.~A., and Szpankowski, W. (2010). Tunstall Code,
+Khodak Variations, and Random Walks. \emph{IEEE Transactions on Information Theory} 56(6):
+2928--2937. doi:10.1109/TIT.2010.2046248.
+
+\bibitem{fishtest} Stockfish developers. Fishtest: distributed testing framework for the
+Stockfish chess engine. Public API \url{https://tests.stockfishchess.org/api/finished_runs};
+server source \url{https://github.com/official-stockfish/fishtest}. Accessed 14 November 2026.
+
+\bibitem{gao2019} Gao, Z., Han, Y., Ren, Z., and Zhou, Z. (2019). Batched Multi-armed Bandits
+Problem. In \emph{Advances in Neural Information Processing Systems 32 (NeurIPS 2019)}.
+arXiv:1904.01763.
+
+\bibitem{goldreichwigderson2020} Goldreich, O., and Wigderson, A. (2020). Non-adaptive vs
+Adaptive Queries in the Dense Graph Testing Model. Electronic Colloquium on Computational
+Complexity, TR20-160. Published in \emph{2021 IEEE 62nd Annual Symposium on Foundations of
+Computer Science (FOCS)}, 269--275. doi:10.1109/FOCS52979.2021.00035.
+
+\bibitem{kobusgunduz2025} Kobus, S., and Gündüz, D. (2025). Speculative Sampling via
+Exponential Races. In \emph{Findings of the Association for Computational Linguistics: ACL
+2025}, 18189--18204. doi:10.18653/v1/2025.findings-acl.936. arXiv:2504.15475.
+
+\bibitem{li2026} Li, X., Gao, Z., Yang, C., and Sha, Z. (2026). The Singularity Has a
+Distribution: Exact Timing Laws and Detection Limits for a Stochastic Intelligence Explosion.
+arXiv:2610.18445.
+
+\bibitem{levineperes2005} Levine, L., and Peres, Y. (2005). Spherical Asymptotics for the
+Rotor-Router Model in $\mathbb{Z}^d$. arXiv:math/0503251.
+
+\bibitem{loch2001} Loch, C.~H., Terwiesch, C., and Thomke, S. (2001). Parallel and
+Sequential Testing of Design Alternatives. \emph{Management Science} 47(5): 663--678.
+doi:10.1287/mnsc.47.5.663.10480.
+
+\bibitem{neal2017} Neal, R.~M. (2017). Circularly-Coupled Markov Chain Sampling.
+arXiv:1711.04399.
+
+\bibitem{ord2026} Ord, T. (2026). The Dynamics of Intelligence Explosions.
+arXiv:2608.14426.
+
+\bibitem{pankratovalistarh2025} Pankratov, S., and Alistarh, D. (2026). Speculative Decoding
+Speed-of-Light: Optimal Lower Bounds via Branching Random Walks. In \emph{Proceedings of the
+19th Conference of the European Chapter of the Association for Computational Linguistics
+(EACL), Volume 1: Long Papers}, 6404--6418. doi:10.18653/v1/2026.eacl-long.301.
+arXiv:2512.11718 (2025).
+
+\bibitem{perchet2016} Perchet, V., Rigollet, P., Chassang, S., and Snowberg, E. (2016).
+Batched Bandit Problems. \emph{Annals of Statistics} 44(2): 660--681.
+doi:10.1214/15-AOS1381.
+
+\bibitem{scannell2012} Scannell, J.~W., Blanckley, A., Boldon, H., and Warrington, B. (2012).
+Diagnosing the Decline in Pharmaceutical R\&D Efficiency. \emph{Nature Reviews Drug
+Discovery} 11(3): 191--200. doi:10.1038/nrd3681.
+
+\bibitem{scannell2016} Scannell, J.~W., and Bosley, J. (2016). When Quality Beats Quantity:
+Decision Theory, Drug Discovery, and the Reproducibility Crisis. \emph{PLoS ONE} 11(2):
+e0147215. doi:10.1371/journal.pone.0147215.
+
+\bibitem{scipredict2026} Sehwag, U.~M., Lau, E., Ehsani Oskouie, H., et al.\ (2026).
+SciPredict: Can LLMs Predict the Outcomes of Scientific Experiments in Natural Sciences?
+arXiv:2604.10718.
+
+\bibitem{strid2010} Strid, I. (2010). Efficient Parallelisation of Metropolis--Hastings
+Algorithms Using a Prefetching Approach. \emph{Computational Statistics and Data Analysis}
+54(11): 2814--2835. doi:10.1016/j.csda.2009.11.019.
+
+\bibitem{thomke1998} Thomke, S., von Hippel, E., and Franke, R. (1998). Modes of
+Experimentation: An Innovation Process---and Competitive---Variable. \emph{Research Policy}
+27(3): 315--332. doi:10.1016/S0048-7333(98)00041-9.
+
+\bibitem{trammell2025} Trammell, P. (2025). The Extreme Inefficiency of Expanding Variety in
+Endogenous Growth Theory. Working paper, Stanford Digital Economy Lab. Revised as ``The
+Extreme Inefficiency of the Schumpeterian Solution to Scale Effects'', 2 November 2026,
+\url{https://philiptrammell.com/static/Endogenous_Growth_and_Excess_Variety.pdf}; proposition
+numbers refer to this revision.
+
+\bibitem{trammell2026} Trammell, P. (2026). The Bounded Parallelizability of R\&D: Theory and
+Application to AI. Working paper, 24 July 2026; summarised in an Epoch post, 29 July 2026.
+
+\bibitem{uhtsindagi1995} Uht, A.~K., Sindagi, V., and Hall, K. (1995). Disjoint Eager
+Execution: An Optimal Form of Speculative Execution. In \emph{Proceedings of the 28th Annual
+International Symposium on Microarchitecture (MICRO-28)}, 313--325.
+doi:10.1109/MICRO.1995.476841.
+
+\bibitem{wen2025} Wen, J., Si, C., Chen, Y., He, H., and Feng, S. (2025). Predicting
+Empirical AI Research Outcomes with Language Models. arXiv:2506.00794.
+
+\bibitem{young1998} Young, A. (1998). Growth without Scale Effects. \emph{Journal of
+Political Economy} 106(1): 41--63. doi:10.1086/250002.
+
+\end{thebibliography}
+
+\end{document}

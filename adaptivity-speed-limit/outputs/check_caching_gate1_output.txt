@@ -1,0 +1,8 @@
+Part 1: finite class, state = last outcome, p = 1/2, B = 2, U(2) = 1.5
+  gap=   10  long-run speed = 1.8059
+  gap=  100  long-run speed = 1.9797
+  gap= 1000  long-run speed = 1.9980
+Part 2: k=1 count class, p = 1/2; U(B) = non-caching upper bound
+  B=   10  U(B)=   4.56  caching speed=    2.02  speed/B=0.202  speed/U=0.44  (g=4, c=2.0, runs/period=5)
+  B=  100  U(B)=  20.56  caching speed=    2.52  speed/B=0.025  speed/U=0.12  (g=4, c=2.0, runs/period=10)
+  B= 1000  U(B)=  94.28  caching speed=    2.53  speed/B=0.003  speed/U=0.03  (g=4, c=2.0, runs/period=10)

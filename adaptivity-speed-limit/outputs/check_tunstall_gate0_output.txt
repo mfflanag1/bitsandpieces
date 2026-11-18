@@ -1,0 +1,35 @@
+p= (0.7, 0.3) H=0.61086 H2=0.52392
+   B=      10  A(B)=3.80817  formula=3.66454  diff=0.14363
+   B=     100  A(B)=7.44725  formula=7.43393  diff=0.01332
+   B=    1000  A(B)=11.20275  formula=11.20332  diff=-0.00056
+   B=   10000  A(B)=14.97044  formula=14.97271  diff=-0.00227
+   B=  100000  A(B)=18.74009  formula=18.74210  diff=-0.00201
+   B= 1000000  A(B)=22.51089  formula=22.51149  diff=-0.00060
+p= (0.9, 0.1) H=0.32508 H2=0.54018
+   B=      10  A(B)=6.51322  formula=6.18225  diff=0.33096
+   B=     100  A(B)=13.13233  formula=13.26532  diff=-0.13299
+   B=    1000  A(B)=20.28614  formula=20.34839  diff=-0.06225
+   B=   10000  A(B)=27.43842  formula=27.43146  diff=0.00696
+   B=  100000  A(B)=34.52698  formula=34.51453  diff=0.01245
+   B= 1000000  A(B)=41.59880  formula=41.59760  diff=0.00120
+p= (0.5, 0.3, 0.2) H=1.02965 H2=1.19315
+   B=      10  A(B)=2.87500  formula=2.82736  diff=0.04764
+   B=     100  A(B)=5.06787  formula=5.06363  diff=0.00424
+   B=    1000  A(B)=7.30038  formula=7.29991  diff=0.00047
+   B=   10000  A(B)=9.53670  formula=9.53618  diff=0.00052
+   B=  100000  A(B)=11.77271  formula=11.77245  diff=0.00026
+   B= 1000000  A(B)=14.00887  formula=14.00873  diff=0.00015
+lattice p= (0.5, 0.5) H=0.69315 H2=0.48045 L=0.69315 sinh-corr=0.02877
+   B=   16383  A(B)=14.00000  nonlattice-formula=13.97115  diff=0.02885  (DRS Khodak-point correction 0.02877)
+   B=   32767  A(B)=15.00000  nonlattice-formula=14.97119  diff=0.02881  (DRS Khodak-point correction 0.02877)
+   B=   65535  A(B)=16.00000  nonlattice-formula=15.97121  diff=0.02879  (DRS Khodak-point correction 0.02877)
+   B=  131071  A(B)=17.00000  nonlattice-formula=16.97122  diff=0.02878  (DRS Khodak-point correction 0.02877)
+   B=  262143  A(B)=18.00000  nonlattice-formula=17.97123  diff=0.02877  (DRS Khodak-point correction 0.02877)
+   B=  524287  A(B)=19.00000  nonlattice-formula=18.97123  diff=0.02877  (DRS Khodak-point correction 0.02877)
+lattice p= (0.6180339887498948, 0.38196601125010515) H=0.66502 H2=0.49691 L=0.48121 sinh-corr=0.01448
+   B=      10  A(B)=3.52786  nonlattice-formula=3.41081  diff=0.11705  (DRS Khodak-point correction 0.01448)
+   B=     100  A(B)=6.87036  nonlattice-formula=6.87325  diff=-0.00289  (DRS Khodak-point correction 0.01448)
+   B=    1000  A(B)=10.34710  nonlattice-formula=10.33569  diff=0.01141  (DRS Khodak-point correction 0.01448)
+   B=   10000  A(B)=13.78498  nonlattice-formula=13.79813  diff=-0.01315  (DRS Khodak-point correction 0.01448)
+   B=  100000  A(B)=17.23273  nonlattice-formula=17.26057  diff=-0.02784  (DRS Khodak-point correction 0.01448)
+   B= 1000000  A(B)=20.69734  nonlattice-formula=20.72301  diff=-0.02567  (DRS Khodak-point correction 0.01448)
