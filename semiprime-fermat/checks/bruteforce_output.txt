@@ -1,0 +1,49 @@
+semiprimes (squares included) up to 1000000: 210035
+  up to 100: 34 (expected 34)
+
+== reference list: base-2 semiprime pseudoprimes up to 10^4 ==
+E_2(10^4) = 11: [341, 1387, 2047, 2701, 3277, 4033, 4369, 4681, 5461, 7957, 8321]
+
+== selected (B, X); every G in {1,2,3,5,floor(X^1/4),isqrt(X),X,2X} ==
+B=       2 X=     100 L= 1 E=     0 (squares 0, even 0) semiprimes<=X=    34 | (le) at G=floor(X^1/4)=3: 200.8 | (fixed) 417.7 | (uniform) 7022.7
+B=       3 X=     100 L= 2 E=     1 (squares 0, even 0) semiprimes<=X=    34 | (le) at G=floor(X^1/4)=3: 218.8 | (fixed) 512.6 | (uniform) 7022.7
+B=       7 X=     100 L= 3 E=     2 (squares 1, even 1) semiprimes<=X=    34 | (le) at G=floor(X^1/4)=3: 250.8 | (fixed) 670.7 | (uniform) 7022.7
+B=     100 X=     100 L= 7 E=     3 (squares 1, even 0) semiprimes<=X=    34 | (le) at G=floor(X^1/4)=3: 518.8 | (fixed) 1935.6 | (uniform) 7022.7
+B=     101 X=     100 L= 7 E=     7 (squares 2, even 2) semiprimes<=X=    34 | (le) at G=floor(X^1/4)=3: 518.8 | (fixed) 1935.6 | (uniform) n/a (B > X)
+B=     341 X=     100 L= 9 E=    10 (squares 2, even 3) semiprimes<=X=    34 | (le) at G=floor(X^1/4)=3: 736.8 | (fixed) 2947.6 | (uniform) n/a (B > X)
+B=    1025 X=     100 L=11 E=     3 (squares 2, even 1) semiprimes<=X=    34 | (le) at G=floor(X^1/4)=3: 1010.8 | (fixed) 4212.5 | (uniform) n/a (B > X)
+B=       2 X=   10000 L= 1 E=    11 (squares 0, even 0) semiprimes<=X=  2625 | (le) at G=floor(X^1/4)=10: 10475.3 | (fixed) 22420.7 | (uniform) 858303.7
+B=       3 X=   10000 L= 2 E=    10 (squares 1, even 0) semiprimes<=X=  2625 | (le) at G=floor(X^1/4)=10: 11025.3 | (fixed) 25420.7 | (uniform) 858303.7
+B=       7 X=   10000 L= 3 E=     9 (squares 1, even 1) semiprimes<=X=  2625 | (le) at G=floor(X^1/4)=10: 11960.3 | (fixed) 30420.7 | (uniform) 858303.7
+B=     341 X=   10000 L= 9 E=    26 (squares 2, even 3) semiprimes<=X=  2625 | (le) at G=floor(X^1/4)=10: 25655.3 | (fixed) 102420.7 | (uniform) 858303.7
+B=    1025 X=   10000 L=11 E=    29 (squares 4, even 1) semiprimes<=X=  2625 | (le) at G=floor(X^1/4)=10: 33300.3 | (fixed) 142420.7 | (uniform) 858303.7
+B=   10000 X=   10000 L=14 E=    37 (squares 1, even 0) semiprimes<=X=  2625 | (le) at G=floor(X^1/4)=10: 47655.3 | (fixed) 217420.7 | (uniform) 858303.7
+B=   10001 X=   10000 L=14 E=    26 (squares 2, even 2) semiprimes<=X=  2625 | (le) at G=floor(X^1/4)=10: 47655.3 | (fixed) 217420.7 | (uniform) n/a (B > X)
+B=       2 X= 1000000 L= 1 E=   107 (squares 0, even 0) semiprimes<=X=210035 | (le) at G=floor(X^1/4)=31: 483879.7 | (fixed) 1000260.7 | (uniform) 60674094.0
+B=       3 X= 1000000 L= 2 E=   125 (squares 1, even 0) semiprimes<=X=210035 | (le) at G=floor(X^1/4)=31: 499255.7 | (fixed) 1095129.0 | (uniform) 60674094.0
+B=       7 X= 1000000 L= 3 E=   109 (squares 1, even 1) semiprimes<=X=210035 | (le) at G=floor(X^1/4)=31: 525047.7 | (fixed) 1253242.9 | (uniform) 60674094.0
+B=     341 X= 1000000 L= 9 E=   167 (squares 3, even 3) semiprimes<=X=210035 | (le) at G=floor(X^1/4)=31: 898535.7 | (fixed) 3530082.8 | (uniform) 60674094.0
+B=    1025 X= 1000000 L=11 E=   155 (squares 4, even 1) semiprimes<=X=210035 | (le) at G=floor(X^1/4)=31: 1106359.7 | (fixed) 4794993.9 | (uniform) 60674094.0
+B= 1000000 X= 1000000 L=20 E=   406 (squares 2, even 0) semiprimes<=X=210035 | (le) at G=floor(X^1/4)=31: 2557159.7 | (fixed) 13617748.6 | (uniform) 60674094.0
+B= 1000001 X= 1000000 L=20 E=   107 (squares 2, even 2) semiprimes<=X=210035 | (le) at G=floor(X^1/4)=31: 2557159.7 | (fixed) 13617748.6 | (uniform) n/a (B > X)
+
+== exhaustive small sweep: 1 <= X <= 200, 2 <= B <= 2X+1, nine cutoffs G each ==
+
+== replication of the counts quoted in the release REVIEW.md (X = 2048, bases 2..2048) ==
+prime products p<=q with pq<=2048: 589; base-integer combinations: 1205683
+passing pairs: 27873; with a prime square: 2418; with an even semiprime: 2180
+distinct-prime products where B^(n-1)=1 and B^g=1 (mod n) disagree: 0
+
+== where does the absolute bound beat the trivial bound X? ==
+X=1e6: (uniform)/X = 60.67   (fixed, B=2)/X = 1
+X=1e9: (uniform)/X = 24.21   (fixed, B=2)/X = 0.2556
+X=1e12: (uniform)/X = 7.645   (fixed, B=2)/X = 0.05926
+X=1e15: (uniform)/X = 2.123   (fixed, B=2)/X = 0.013
+X=1e16: (uniform)/X = 1.358   (fixed, B=2)/X = 0.007768
+X=1e17: (uniform)/X = 0.8622   (fixed, B=2)/X = 0.004627
+X=1e18: (uniform)/X = 0.5435   (fixed, B=2)/X = 0.002748
+X=1e20: (uniform)/X = 0.2122   (fixed, B=2)/X = 0.000961
+
+inequality checks performed: 936662
+violations: 0
+python3 -I -B bruteforce.py  15.20s user 0.05s system 99% cpu 15.292 total

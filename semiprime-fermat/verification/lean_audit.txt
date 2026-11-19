@@ -1,0 +1,86 @@
+def SemiprimeFermat.exceptional : ℕ → ℕ → Finset ℕ :=
+fun B X => {n ∈ Finset.Icc 1 X | n.FermatPsp B ∧ ∃ p q, Nat.Prime p ∧ Nat.Prime q ∧ n = p * q}
+def Nat.FermatPsp : ℕ → ℕ → Prop :=
+fun n b => n.ProbablePrime b ∧ ¬Nat.Prime n ∧ 1 < n
+def Nat.ProbablePrime : ℕ → ℕ → Prop :=
+fun n b => n ∣ b ^ (n - 1) - 1
+def Nat.Prime : ℕ → Prop :=
+fun p => Irreducible p
+Nat.clog : ℕ → ℕ → ℕ
+Nat.sqrt : ℕ → ℕ
+Nat.choose : ℕ → ℕ → ℕ
+Real.log : ℝ → ℝ
+@Asymptotics.IsBigO : {α : Type u_1} →
+  {E : Type u_2} → {F : Type u_3} → [Norm E] → [Norm F] → Filter α → (α → E) → (α → F) → Prop
+@Asymptotics.isBigO_iff : ∀ {α : Type u_1} {E : Type u_2} {F : Type u_3} [inst : Norm E] [inst_1 : Norm F] {f : α → E}
+  {g : α → F} {l : Filter α}, f =O[l] g ↔ ∃ c, ∀ᶠ (x : α) in l, ‖f x‖ ≤ c * ‖g x‖
+[(0, 0), (1, 0), (2, 1), (3, 2), (4, 2), (5, 3), (6, 3), (7, 3), (8, 3), (9, 4), (10, 4), (11, 4), (12, 4), (13, 4),
+  (14, 4), (15, 4), (16, 4), (17, 5)]
+[(0, 0), (1, 1), (2, 1), (3, 1), (4, 2), (5, 2), (6, 2), (7, 2), (8, 2), (9, 3), (10, 3), (11, 3), (12, 3), (13, 3),
+  (14, 3), (15, 3), (16, 4), (17, 4)]
+@Nat.clog_le_iff_le_pow : ∀ {b : ℕ}, 1 < b → ∀ {x y : ℕ}, Nat.clog b x ≤ y ↔ x ≤ b ^ y
+Real.natCeil_logb_natCast : ∀ (b n : ℕ), ⌈Real.logb ↑b ↑n⌉₊ = Nat.clog b n
+Nat.sqrt_le' : ∀ (n : ℕ), n.sqrt ^ 2 ≤ n
+Nat.lt_succ_sqrt' : ∀ (n : ℕ), n < n.sqrt.succ ^ 2
+SemiprimeFermat.exceptional (B X : ℕ) : Finset ℕ
+SemiprimeFermat.exceptional_card_le (X B G : ℕ) (hB : 2 ≤ B) (hG : 0 < G) :
+  ↑(SemiprimeFermat.exceptional B X).card ≤
+    ↑X.sqrt + ↑(∑ g ∈ Finset.Icc 1 G, (g * Nat.clog 2 B).choose 2) + ↑X * (1 + Real.log ↑X) / ↑G
+SemiprimeFermat.exceptional_card_fixed {B X : ℕ} (hB : 2 ≤ B) (hX : 4 ≤ X) :
+  ↑(SemiprimeFermat.exceptional B X).card ≤ ↑X ^ (3 / 4) * (3 + ↑(Nat.clog 2 B) ^ 2 + 2 * Real.log ↑X)
+SemiprimeFermat.exceptional_card_uniform {B X : ℕ} (hB : 2 ≤ B) (hX : 4 ≤ X) (hBX : B ≤ X) :
+  ↑(SemiprimeFermat.exceptional B X).card ≤ 10 * (↑X ^ (3 / 4) * (1 + Real.log ↑X ^ 2))
+SemiprimeFermat.exceptional_isBigO_fixed (B : ℕ) (hB : 2 ≤ B) :
+  (fun X => ↑(SemiprimeFermat.exceptional B X).card) =O[Filter.atTop] fun X => ↑X ^ (3 / 4) * (1 + Real.log ↑X)
+SemiprimeFermat.exceptional_isBigO_varying (B : ℕ → ℕ) (hb : ∀ᶠ (X : ℕ) in Filter.atTop, 2 ≤ B X ∧ B X ≤ X) :
+  (fun X => ↑(SemiprimeFermat.exceptional (B X) X).card) =O[Filter.atTop] fun X => ↑X ^ (3 / 4) * (1 + Real.log ↑X ^ 2)
+SemiprimeFermat.exceptional_card_le (X B G : ℕ) (hB : (2 : ℕ) ≤ B) (hG : (0 : ℕ) < G) :
+  (↑(SemiprimeFermat.exceptional B X).card : ℝ) ≤
+    (↑X.sqrt : ℝ) + (↑(∑ g ∈ Finset.Icc (1 : ℕ) G, (g * Nat.clog (2 : ℕ) B).choose (2 : ℕ)) : ℝ) +
+      (↑X : ℝ) * ((1 : ℝ) + Real.log (↑X : ℝ)) / (↑G : ℝ)
+SemiprimeFermat.exceptional_card_fixed {B X : ℕ} (hB : (2 : ℕ) ≤ B) (hX : (4 : ℕ) ≤ X) :
+  (↑(SemiprimeFermat.exceptional B X).card : ℝ) ≤
+    (↑X : ℝ) ^ (3 / 4 : ℝ) * ((3 : ℝ) + (↑(Nat.clog (2 : ℕ) B) : ℝ) ^ (2 : ℕ) + (2 : ℝ) * Real.log (↑X : ℝ))
+SemiprimeFermat.exceptional_card_uniform {B X : ℕ} (hB : (2 : ℕ) ≤ B) (hX : (4 : ℕ) ≤ X) (hBX : B ≤ X) :
+  (↑(SemiprimeFermat.exceptional B X).card : ℝ) ≤
+    (10 : ℝ) * ((↑X : ℝ) ^ (3 / 4 : ℝ) * ((1 : ℝ) + Real.log (↑X : ℝ) ^ (2 : ℕ)))
+SemiprimeFermat.exceptional_isBigO_fixed (B : ℕ) (hB : (2 : ℕ) ≤ B) :
+  (fun X => (↑(SemiprimeFermat.exceptional B X).card : ℝ)) =O[Filter.atTop] fun X =>
+    (↑X : ℝ) ^ (3 / 4 : ℝ) * ((1 : ℝ) + Real.log (↑X : ℝ))
+SemiprimeFermat.exceptional_isBigO_varying (B : ℕ → ℕ) (hb : ∀ᶠ (X : ℕ) in Filter.atTop, (2 : ℕ) ≤ B X ∧ B X ≤ X) :
+  (fun X => (↑(SemiprimeFermat.exceptional (B X) X).card : ℝ)) =O[Filter.atTop] fun X =>
+    (↑X : ℝ) ^ (3 / 4 : ℝ) * ((1 : ℝ) + Real.log (↑X : ℝ) ^ (2 : ℕ))
+'SemiprimeFermat.exceptional_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemiprimeFermat.exceptional_card_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemiprimeFermat.exceptional_card_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemiprimeFermat.exceptional_isBigO_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemiprimeFermat.exceptional_isBigO_varying' depends on axioms: [propext, Classical.choice, Quot.sound]
+constants added by the five SemiprimeFermat modules: 47
+  kind axiom: 0
+  kind opaque: 0
+  kind def: 4
+  kind theorem: 43
+  kind inductive: 0
+  kind constructor: 0
+  kind recursor: 0
+  kind quot: 0
+  unsafe constants: 0
+  partial constants: 0
+  def SemiprimeFermat.exceptional
+  theorem SemiprimeFermat.exceptional_card_fixed
+  theorem SemiprimeFermat.exceptional_card_le
+  theorem SemiprimeFermat.exceptional_card_le_grid
+  theorem SemiprimeFermat.exceptional_card_uniform
+  theorem SemiprimeFermat.exceptional_isBigO_fixed
+  theorem SemiprimeFermat.exceptional_isBigO_varying
+  theorem SemiprimeFermat.large_grid_bound
+  theorem SemiprimeFermat.large_grid_bound_all
+  theorem SemiprimeFermat.optimize_gcd_cut
+  theorem SemiprimeFermat.optimize_uniform_log
+root-level name exceptional exists: false
+root-level name exceptional_card_le exists: false
+root-level name exceptional_card_fixed exists: false
+root-level name exceptional_card_uniform exists: false
+root-level name exceptional_isBigO_fixed exists: false
+root-level name exceptional_isBigO_varying exists: false
+'ReviewAudit13.mem_exceptional_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

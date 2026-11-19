@@ -1,0 +1,109 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Fermat pseudoprimes with two prime factors:\\ an $X^{3/4}$ bound uniform in the base}
+\author{Maxwell Flanagan}
+\date{November 2026}
+
+\begin{document}
+
+\begin{abstract}
+For integers $X\ge4$ and $2\le B\le X$, let $E_B(X)$ be the number of $n\le X$ of the form $n=pq$ with $p,q$ prime (not necessarily distinct) and $B^{n-1}\equiv1\pmod n$. We prove
+$E_B(X)\le 10\,X^{3/4}(1+\log^2X)$, and $E_B(X)\ll_B X^{3/4}(1+\log X)$ for fixed $B$. At $B=2$ this improves the exponent $4/5$ in the bound of Luca, Ralaivaosaona and Jim\'enez Urroz for base-two pseudoprimes with two prime factors. The argument is elementary: it counts both prime factors at each value of $\gcd(p-1,q-1)$ before summing. All statements are formalized in Lean~4 with Mathlib.
+\end{abstract}
+
+\maketitle
+
+\section{Statement}
+
+For integers $B\ge2$ and $X\ge1$ let
+\[
+\mathcal E_B(X)=\{\,n\le X:\ n=pq\ \text{with $p,q$ prime},\ n\mid B^{n-1}-1\,\},\qquad E_B(X)=\#\mathcal E_B(X).
+\]
+Squares $p^2$ and even semiprimes are included. Each such $n$ is composite, so $\mathcal E_B(X)$ is the set of Fermat pseudoprimes to base $B$ with at most two prime factors counted with multiplicity. Put $L=\lceil\log_2B\rceil$.
+
+\begin{theorem}\label{thm:main}
+For all integers $B\ge2$, $X\ge1$ and $G\ge1$,
+\[
+E_B(X)\ \le\ \lfloor\sqrt X\rfloor+\sum_{g=1}^{G}\binom{gL}{2}+\frac{X(1+\log X)}{G}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+Let $X\ge4$.
+\begin{enumerate}
+\item For every $B\ge2$, $E_B(X)\le X^{3/4}\bigl(3+L^2+2\log X\bigr)$. In particular $E_B(X)\ll_B X^{3/4}(1+\log X)$.
+\item For $2\le B\le X$, $E_B(X)\le 10\,X^{3/4}(1+\log^2X)$. Hence if $2\le B(X)\le X$ for all large $X$, then $E_{B(X)}(X)=O\bigl(X^{3/4}(1+\log^2X)\bigr)$.
+\end{enumerate}
+\end{corollary}
+
+The uniform bound is nontrivial (smaller than $X$) only once $X$ lies between $10^{16}$ and $10^{17}$ or beyond; the base-two case of part~(1) is below $X$ from about $X=10^6$. The interest is in the exponent.
+
+\section{Proof}
+
+\begin{lemma}[common-gcd criterion]\label{lem:gcd}
+Let $p\ne q$ be primes, $g=\gcd(p-1,q-1)$, and suppose $pq\mid B^{pq-1}-1$. Then $p\mid B^g-1$ and $q\mid B^g-1$.
+\end{lemma}
+
+\begin{proof}
+The hypothesis makes $B$ a unit modulo $p$. Its order modulo $p$ divides $p-1$ and $pq-1=(p-1)q+(q-1)$, hence divides $\gcd(p-1,q-1)=g$. The same holds for $q$.
+\end{proof}
+
+The converse also holds (since $g\mid pq-1$), and the criterion is classical; see Granville and Pomerance \cite[\S8]{GP}. Only the stated direction is used.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Split $\mathcal E_B(X)$ into three parts.
+
+\emph{Squares.} There are at most $\lfloor\sqrt X\rfloor$ integers $p^2\le X$.
+
+\emph{Distinct primes with $g\le G$.} Fix $g\ge1$. By Lemma~\ref{lem:gcd}, both $p$ and $q$ divide the single integer $B^g-1$. If $B^g-1$ has $k$ distinct prime divisors then $2^k\le B^g-1<2^{gL}$, so $k<gL$ and there are at most $\binom{gL}{2}$ unordered pairs $\{p,q\}$. (If $B^g-1=1$ there are none.) Summing over $g\le G$ gives the middle term.
+
+\emph{Distinct primes with $g>G$.} Write $p=gu+1$, $q=gv+1$ with $u,v\ge1$. Then $g^2uv<pq\le X$. For fixed $g$ the number of ordered pairs $(u,v)$ is at most $\sum_{u\le X}X/(g^2u)\le X(1+\log X)/g^2$. Since $\sum_{g>G}g^{-2}\le1/G$, this part is at most $X(1+\log X)/G$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:main}]
+Take $G=\lfloor X^{1/4}\rfloor$, so $X^{1/4}/2\le G\le X^{1/4}$. Then $\sum_{g\le G}\binom{gL}{2}\le\tfrac{L^2}{2}\sum_{g\le G}g^2\le \tfrac{L^2}{2}G^3\le\tfrac{L^2}{2}X^{3/4}$, while $X(1+\log X)/G\le 2X^{3/4}(1+\log X)$ and $\lfloor\sqrt X\rfloor\le X^{3/4}$. This gives part~(1) with room to spare. For part~(2), $B\le X$ gives $L\le\log_2X+1$. Then $(\log_2X+1)^2/2\le \log^2X/\log^2 2+1\le 2.09\log^2X+1$, and $2\log X\le1+\log^2X$. Collecting terms gives a coefficient at most $5+3.1\log^2X\le10(1+\log^2X)$. The explicit inequalities are checked in Lean (Section~\ref{sec:lean}).
+\end{proof}
+
+\section{Comparison with the literature}
+
+\begin{itemize}
+\item Luca, Ralaivaosaona and Jim\'enez Urroz \cite[Thm.~3.1]{LRJ} prove that the number of base-two pseudoprimes $n=pq\le X$ with $p,q$ prime, with no restriction on the sizes of $p$ and $q$, is $O(X^{4/5}/(\log X)^{2/5})$; their Theorem~2.1 gives $O(z^{8/5}/(\log z)^2)$ for balanced moduli $z<p<q\le2z$. Their proof also parametrizes by $g$, but for small $g$ it first pools all primes of small order and then forms pairs. Pairing separately at each fixed $g$, as above, changes a quartic loss in the cutoff into a cubic one. That is the source of the exponent $3/4$.
+\item Granville and Pomerance \cite[\S8]{GP} state the common-gcd criterion and discuss Galway's conjectured order $\sqrt X/\log^2X$ for base-two pseudoprimes with two prime factors.
+\item Li and Pomerance \cite{LP} bound pseudoprimes to a moving base over all composites. Their exponent tends to $1$, and their proof uses the same classical ingredient: primes of a prescribed order divide $B^d-1$.
+\item Shevelev's $3/4$-type estimate \cite{Shev} concerns overpseudoprimes, a strictly smaller class (e.g.\ $341=11\cdot31$ is a base-two pseudoprime but not an overpseudoprime).
+\item Sorenson and Webster \cite{SW} give an algorithm that finds all strong pseudoprimes up to $B$ to the first $m$ prime bases, with running time $B^{2/3+o(1)}$ under a heuristic assumption. This is a running-time bound for a smaller class, not a counting bound.
+\end{itemize}
+We did not find Theorem~\ref{thm:main} or Corollary~\ref{cor:main} in the sources above or in searches for pseudoprimes with two prime factors, semiprime pseudoprime counts, and base-uniform bounds. This search was limited, and the elementary nature of the argument makes earlier occurrence plausible. We make no priority claim.
+
+\section{Formal verification}\label{sec:lean}
+
+All statements above are proved in Lean~4.32.1 with Mathlib (v4.32.1), in the accompanying \texttt{lean/} directory, namespace \texttt{SemiprimeFermat}:
+\begin{itemize}
+\item the set $\mathcal E_B(X)$: \texttt{exceptional}, using Mathlib's \texttt{Nat.FermatPsp};
+\item Theorem~\ref{thm:main}: \texttt{exceptional\_card\_le};
+\item Corollary~\ref{cor:main}(1): \texttt{exceptional\_card\_fixed} and \texttt{exceptional\_isBigO\_fixed};
+\item Corollary~\ref{cor:main}(2): \texttt{exceptional\_card\_uniform} and \texttt{exceptional\_isBigO\_varying}.
+\end{itemize}
+Each depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and no \texttt{sorry}, \texttt{admit} or \texttt{native\_decide} occurs. A standard-library Python script (\texttt{checks/bruteforce.py}) independently counts $E_B(X)$ for $X\le10^6$ and confirms all three bounds in $936{,}662$ instances.
+
+\subsection*{Disclosure}
+This note, its proofs and its Lean formalization were produced with substantial assistance from AI systems (Anthropic Claude, OpenAI Codex). All review to date has been by AI systems; no human specialist has refereed it. The Lean statements are kernel-checked.
+
+\begin{thebibliography}{9}
+\bibitem{GP} A.~Granville and C.~Pomerance, Two contradictory conjectures concerning Carmichael numbers, \emph{Math. Comp.} \textbf{71} (2002), 883--908.
+\bibitem{LP} S.~Li and C.~Pomerance, Fermat pseudoprimes, preprint dated 28 March 2025 (Theorems 1 and 3), \url{https://math.dartmouth.edu/~carlp/evenpsps032725.pdf}.
+\bibitem{LRJ} F.~Luca, D.~Ralaivaosaona and J.~Jim\'enez Urroz, On pseudoprime RSA moduli, \emph{Afrika Matematika} \textbf{36} (2025), no.~3, Paper No.~118, doi:10.1007/s13370-025-01338-1.
+\bibitem{Shev} V.~Shevelev, An upper estimate for the overpseudoprime counting function, arXiv:0807.1975; and V.~Shevelev, G.~Garc\'{\i}a-Pulgar\'{\i}n, J.~M.~Vel\'asquez-Soto and J.~H.~Castillo, Overpseudoprimes, and Mersenne and Fermat numbers as primover numbers, \emph{J. Integer Seq.} \textbf{15} (2012), Article 12.7.7; arXiv:1206.0606.
+\bibitem{SW} J.~Sorenson and J.~Webster, Strong pseudoprimes to twelve prime bases, \emph{Math. Comp.} \textbf{86} (2017), no.~304, 985--1003; arXiv:1509.00864.
+\end{thebibliography}
+
+\end{document}
