@@ -1,0 +1,756 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\SG}{\mathfrak S}
+\newcommand{\cC}{\mathcal C_N}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\FF}{\mathfrak F}
+
+\title{Chen representations at a prescribed even centre in residue classes}
+\author{Maxwell Flanagan}
+\date{November 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $N$ be a large even integer. We record a localized form of Chen's theorem:
+in every fixed reduced residue class modulo a fixed $W$ and on every interval of
+length $N/(\log N)^B$ in $[N/5,4N/5]$ there are $\gg \SG(NW)\varphi(W)^{-1}|J|/\log^2N$
+primes $p$ for which $N-p$ is a prime or a product $uv$ of primes with
+$u>N^{0.108}$ and $v>N^{0.51}$. A large-sieve projection onto the smooth part of
+the modulus transfers this to all but $O_A(R^2/\log^A N)$ pairs $(q,a)$ with
+$R<q\le 2R\le N^{3/5}$; consequently, for almost all representations
+$N=w+rm$ with $r$ a prime in $(N^{0.108},\sqrt N]$, the progression
+$w+j\cdot 210(r-1)$ contains many Chen representations in both orientations.
+Using the fixed-modulus statement with a wheel, we show that for each fixed even
+$k$ there are $\gg_k \SG(N)N/\log^2N$ such representations with $p\in[N/4,N/2)$
+in which, whenever $N-p=uv$, one has $\gcd(u^k-1,v^k-1)=D_k$, the least value
+possible for large primes ($D_2=24$). Variants force or forbid prescribed prime
+divisors of this gcd. The arithmetic facts about $D_k$ are verified in Lean~4
+with Mathlib; the analytic arguments are written proofs relying on classical
+sieve and distribution theorems.
+\end{abstract}
+
+\maketitle
+
+\section{Statements}
+
+Throughout $N$ is a sufficiently large even integer, $L=\log N$,
+$I=[N/4,N/2)$, and $\ell$ (also $p,u,v$ in representations) denotes a prime. For
+an integer $n\ge1$ put
+\[
+\SG(n)=2\prod_{\ell>2}\Bigl(1-\frac1{(\ell-1)^2}\Bigr)\prod_{\substack{\ell\mid n\\ \ell>2}}\frac{\ell-1}{\ell-2},
+\qquad H=\SG(N)\frac{N}{L^2}.
+\]
+Note $\SG(n)\ge 2\prod_{\ell>2}(1-(\ell-1)^{-2})>1.3$ and $\SG(nm)\ge\SG(n)$.
+
+\begin{definition}
+An integer $m$ is a \emph{Chen endpoint} (for $N$), written $m\in\cC$, if $m$ is
+prime, or $m=uv$ with primes $N^{0.108}<u<v$ and $v>N^{0.51}$. A residue $c$
+modulo $W$ is \emph{admissible} if $\gcd(c(N-c),W)=1$.
+\end{definition}
+
+\subsection{Localized Chen bounds}
+
+\begin{theorem}[localized Chen estimate]\label{thm:local}
+Fix $W\ge1$ and $B\ge0$. For $N\ge N_0(W,B)$, every admissible $c\bmod W$ and every
+interval $J\subset[N/5,4N/5]$ with $|J|\ge N/L^B$,
+\[
+\#\{p\in J:\ p\equiv c\ (\mathrm{mod}\ W),\ N-p\in\cC\}\ \ge\ 0.03\,\frac{\SG(NW)}{\varphi(W)}\frac{|J|}{L^2}.
+\]
+\end{theorem}
+
+Since $N-J\subset[N/5,4N/5]$ as well, the theorem also counts integers $x\in J$
+with $N-x$ prime and $x\in\cC$, in the class $x\equiv N-c$.
+
+Put $Y=N/L^3$. Let $\cG$ be a family, fixed in terms of $N$, of at most $L^4$
+intervals $J\subset[N/5,4N/5]$ with $Y/8\le|J|\le Y$. For $q\ge1$, $a\bmod q$ and
+$J\in\cG$ write
+\[
+B_J(q,a)=\#\{p\in J:\ p\equiv a\ (\mathrm{mod}\ q),\ N-p\in\cC\}.
+\]
+
+\begin{theorem}[almost all moduli and classes]\label{thm:cells}
+For each $A>0$, uniformly for $1\le R\le N^{3/5}$ and all families $\cG$ as above,
+the number of pairs $(q,a)$ with $R<q\le2R$, $a\bmod q$ admissible, for which
+\[
+B_J(q,a)<0.02\,\frac{\SG(Nq)}{\varphi(q)}\frac{|J|}{L^2}\quad\text{for some }J\in\cG,
+\]
+is $O_A(R^2L^{-A})$.
+\end{theorem}
+
+A \emph{source} is a pair $(w,r)$ with $w\in I$ an integer, $r$ a prime with
+$N^{0.108}<r\le\sqrt N$, $r\mid N-w$, and $\gcd(w(N-w),Q)=1$ where $Q=Q_r=210(r-1)$.
+Put $x_j=w+jQ$ and $y_j=N-x_j$.
+
+\begin{corollary}[Chen representations on source progressions]\label{cor:sources}
+For each $A>0$, all sources outside a set of size $O_A(N/L^A)+O(N/L^3)$ satisfy both
+\begin{align*}
+\#\{1\le j\le Y/Q:\ x_j \text{ prime},\ y_j\in\cC\}&\ge 0.004\,\frac{\SG(NQ)}{\varphi(Q)}\frac{Y}{L^2},\\
+\#\{1\le j\le Y/Q:\ y_j \text{ prime},\ x_j\in\cC\}&\ge 0.004\,\frac{\SG(NQ)}{\varphi(Q)}\frac{Y}{L^2}.
+\end{align*}
+\end{corollary}
+
+The exceptional set is $o(H)$, so the corollary applies to any family of sources of
+size $\gg H$, for example the representations $N=w+rs$ with $w$ prime and $s$
+prime counted in Chen's theorem itself. The indices in the two orientations may
+differ; a common index at which both $x_j$ and $y_j$ are prime would give a
+Goldbach representation, and nothing here forces one.
+
+\subsection{Selecting the common divisor of \texorpdfstring{$u^k-1$ and $v^k-1$}{u**k-1 and v**k-1}}
+
+For a positive even integer $k$ put
+\[
+D_k=2^{v_2(k)+2}\prod_{\substack{\ell\ \text{odd prime}\\ \ell-1\mid k}}\ell^{\,1+v_\ell(k)}.
+\]
+Thus $D_2=24$, $D_4=240$, $D_6=504$. By Lemma~\ref{lem:lean}, $D_k$ divides
+$\gcd(u^k-1,v^k-1)$ for all primes $u,v>k+1$, and no larger universal divisor
+exists.
+
+\begin{theorem}[minimum gcd]\label{thm:mingcd}
+Fix an even $k\ge2$. For $N$ large there are $\gg_k H$ primes $p\in I$ such that
+$q=N-p\in\cC$ and, if $q=uv$ is composite, $\gcd(u^k-1,v^k-1)=D_k$.
+\end{theorem}
+
+\begin{proposition}[three gcds for $k=2$]\label{prop:three}
+For $N$ large there are $\gg H$ primes $p\in I$ with $q=N-p\in\cC$ such that,
+whenever $q=uv$,
+\[
+\gcd(u^2-1,v^2-1)=24,\qquad \gcd(p^2-1,u^2-1)\mid240,\qquad\gcd(p^2-1,v^2-1)\mid240.
+\]
+If moreover $N\bmod 8\in\{0,2,6\}$ and $N\bmod5\in\{0,1,4\}$, all three gcds can be
+required to equal $24$.
+\end{proposition}
+
+\begin{theorem}[forced prime divisors]\label{thm:blocks}
+Fix an even $k$, a cutoff $M_0$ and $m\ge1$. There is $\Lambda=\Lambda(m)$ such that
+the following holds for any pairwise disjoint finite sets $S_1,\dots,S_m$ of primes
+$>\max(M_0,2k+10)$ with $\sum_{\ell\in S_j}1/\ell\ge\Lambda$ for each $j$. For $N$
+large there are $\gg_{k,S_1,\dots,S_m}H$ primes $p\in I$ with $q=N-p\in\cC$ such
+that, whenever $q=uv$,
+\[
+\gcd(u^k-1,v^k-1)=D_k\,d,\qquad d\ \text{squarefree},\]
+\[
+\ell\mid d\Rightarrow \ell\in\textstyle\bigcup_jS_j,\quad
+\gcd\bigl(d,\textstyle\prod_{\ell\in S_j}\ell\bigr)>1\ (1\le j\le m).
+\]
+\end{theorem}
+
+For a finite set $R$ of primes put $W_R=\prod_{\ell\in R}\ell$ and
+$H_{W}=\SG(NW)N/(\varphi(W)L^2)$; write $d_\ell=\gcd(k,\ell-1)$.
+
+\begin{theorem}[minimum gcd in a prescribed root class]\label{thm:rootclass}
+Fix an even $k$. There are $\delta_k,c_k>0$ and $K_0(k)$ such that for every finite
+set $R$ of primes $>K_0$ with $\sum_{\ell\in R}d_\ell/(\ell-1)<\delta_k$ and every
+admissible $b\bmod W_R$ with $b^k\equiv1\pmod\ell$ for all $\ell\in R$, for $N\ge
+N_0(k,R)$ there are at least $c_kH_{W_R}$ primes $p\in I$ with $q=N-p\equiv b\pmod{W_R}$,
+$q\in\cC$, and $\gcd(u^k-1,v^k-1)=D_k$ whenever $q=uv$.
+\end{theorem}
+
+\begin{remark}[what is not claimed]
+In Theorems~\ref{thm:mingcd}--\ref{thm:rootclass} the counted population may consist
+entirely of prime values $q$, i.e.\ of Goldbach representations; the gcd condition
+constrains only the semiprime values. If the number of Goldbach representations
+$N=p+q$ with $p\in I$ is $o(H)$ along a sequence of $N$, each theorem yields $\gg H$
+semiprime rows with the stated gcd there. In the setting of
+Theorem~\ref{thm:rootclass}, an upper bound $\ll H_{W_R}\prod_{\ell\in R}(1-d_\ell/(\ell-1))$
+for the semiprime rows with minimum gcd follows from the proof of
+Theorem~\ref{thm:blocks}; we have no lower bound bridging the regime in which
+$\sum_{\ell\in R}d_\ell/(\ell-1)$ is small and the regime in which
+$\prod_{\ell\in R}(1-d_\ell/(\ell-1))$ is small.
+\end{remark}
+
+\subsection{Classical inputs}\label{sec:inputs}
+We use, without reproving them:
+(i) the prime number theorem with de la Vall\'ee Poussin error term (see e.g.\ \cite{IwaniecKowalski2004}), in short
+intervals $(x,x+x(\log x)^{-C}]$ and in fixed residue classes, and the
+Siegel--Walfisz theorem;
+(ii) the Bombieri--Vinogradov theorem \cite{Bombieri1965,Vinogradov1965};
+(iii) the Bombieri--Vinogradov theorem for convolutions $\alpha*\beta$ with $\beta$
+satisfying a Siegel--Walfisz condition and both supports in $[x^\epsilon,x^{1-\epsilon}]$
+\cite{Motohashi1976}, \cite[Theorem~0]{BFI1986};
+(iv) the Jurkat--Richert linear sieve \cite{JurkatRichert1965}, see also
+\cite{HalberstamRichert1974,FriedlanderIwaniec2010};
+(v) Selberg's upper bound sieve \cite{HalberstamRichert1974};
+(vi) the Brun--Titchmarsh inequality $\pi(x;q,a)\le 2x/(\varphi(q)\log(x/q))$ and
+the large sieve inequality $\sum_{q\le Q}\sum^*_{b\bmod q}|\sum_{n\in\mathcal I}\beta_ne(nb/q)|^2\le(|\mathcal I|+Q^2)\sum|\beta_n|^2$
+\cite{MontgomeryVaughan1973}.
+The weighted sieve is Chen's \cite{Chen1973}, in the form of
+\cite[Ch.~11]{HalberstamRichert1974} and \cite{Halberstam1975}.
+
+\section{The localized weighted sieve}\label{sec:local}
+
+We prove a version of Theorem~\ref{thm:local} that is uniform in $W\le N^\eta$,
+$\eta=0.001$, with an explicit remainder.
+
+\subsection{Parameters and the weight}
+Put $a=0.108$, $b=1/3$, $\theta=0.495$, $z=N^a$, $y=N^b$, $D=N^\theta$. Fix
+$W\le N^\eta$, admissible $c\bmod W$ and $J\subset[N/5,4N/5]$ with $|J|\ge N/L^B$.
+Let
+\[
+\cA=\{N-p:\ p\in J\ \text{prime},\ p\equiv c\ (W)\},\qquad
+P(\xi)=\prod_{\ell\le\xi,\ \ell\nmid 2WN}\ell .
+\]
+If $n=N-p\in\cA$ then $n$ is odd, $n\equiv N-c$ is a unit modulo every $\ell\mid W$,
+and $\ell\mid N$, $\ell\mid n$ would give $\ell=p$, impossible for $\ell\le z$.
+Hence $\gcd(n,P(z))=1$ means that every prime factor of $n$ exceeds $z$.
+
+For such $n$ define
+\[
+w(n)=1-\tfrac12\#\{\ell\mid n:\ z<\ell<y\}-\tfrac12\,\mathbf 1_{\mathcal T}(n)-\mathbf 1_{\mathcal U}(n),
+\]
+where $\mathcal T$ is the set of $n=\ell_1\ell_2\ell_3$ with $z<\ell_1<y\le\ell_2<\ell_3$
+and $\mathcal U$ the set of $n=\ell_1\ell_2$ with $y\le\ell_1<\ell_2\le N^{0.51}$.
+
+\begin{lemma}\label{lem:weight}
+If $n\in\cA$, $\gcd(n,P(z))=1$ and $n$ is squarefree, then $w(n)\le\mathbf 1[n\in\cC]$.
+\end{lemma}
+\begin{proof}
+Prime factors of $n$ in $(z,y)$ are \emph{marks}. If $n$ is prime, $w(n)=1$. Let
+$n=\ell_1\ell_2$ with $\ell_1<\ell_2$. If $\ell_1<y$, then $w(n)=1/2$, and $\ell_2\ge
+(N/5)/N^{1/3}>N^{0.51}$, $\ell_1>N^{0.108}$, so $n\in\cC$. If $\ell_1\ge y$, then
+$w(n)=0$ when $\ell_2\le N^{0.51}$ and $w(n)=1$ with $n\in\cC$ otherwise. If $n$
+has three prime factors and no mark, then $n>y^3=N$, impossible. With one mark,
+$n\in\mathcal T$ and $w(n)=0$; with two or three marks $w(n)\le0$. If $n$ has at
+least four prime factors and at most one mark, then $n>zy^3=N^{1.108}$, impossible;
+so there are at least two marks and $w(n)\le0$.
+\end{proof}
+
+Non-squarefree $n$ with all prime factors $>z$ satisfy $w(n)\le1$, and their number in
+$\cA$ is at most $\sum_{z<\ell\le\sqrt N}(|J|/(W\ell^2)+1)\le N^{1-a}+\sqrt N$. Hence
+\begin{equation}\label{eq:decomp}
+\#\{p\in J,\ p\equiv c\ (W),\ N-p\in\cC\}\ \ge\ S(\cA,z)-\tfrac12\sum_{z<\ell<y}S(\cA_\ell,z)
+-\tfrac12|\cA\cap\mathcal T|-|\cA\cap\mathcal U|-N^{1-a}-\sqrt N,
+\end{equation}
+with $S(\mathcal X,\xi)=\#\{n\in\mathcal X:\gcd(n,P(\xi))=1\}$ and
+$\cA_\ell=\{n\in\cA:\ell\mid n\}$. (Elements of $\mathcal T$ and $\mathcal U$ have no
+prime factor $\le z$, so $S(\cA\cap\mathcal T,z)=|\cA\cap\mathcal T|$.)
+
+\subsection{Remainder quantities}
+For a finitely supported $\beta\ge0$ and $k\ge1$ put
+\[
+\Delta(\beta;k)=\max_{\gcd(e,k)=1}\Bigl|\sum_{n\equiv e\ (k)}\beta(n)-\frac1{\varphi(k)}\sum_{\gcd(n,k)=1}\beta(n)\Bigr|.
+\]
+Let $\pi_J=\mathbf 1_{\text{primes}\cap J}$, $\beta_{\mathcal T}=\mathbf 1_{\mathcal T\cap(N-J)}$,
+$\beta_{\mathcal U}=\mathbf 1_{\mathcal U\cap(N-J)}$, and
+\[
+\cE_J(W)=\sum_{m<D}\tau(m)^2\,\Delta(\pi_J;Wm)+\sum_{d<D}\bigl(\Delta(\beta_{\mathcal T};Wd)+\Delta(\beta_{\mathcal U};Wd)\bigr).
+\]
+
+\begin{lemma}\label{lem:BV}
+For every $A,B>0$ and every $J\subset[N/5,4N/5]$, $\sum_{W\le N^\eta}\cE_J(W)\ll_{A,B}NL^{-A}$.
+\end{lemma}
+\begin{proof}
+Each $k\le N^{\theta+\eta}=N^{0.496}$ has at most $\tau(k)$ factorizations $k=Wm$, and
+$\tau(m)\le\tau(k)$. So the sum is at most
+$\sum_{k\le N^{0.496}}\tau(k)^3\Delta(\pi_J;k)+\sum_{k\le N^{0.496}}\tau(k)(\Delta(\beta_{\mathcal T};k)+\Delta(\beta_{\mathcal U};k))$.
+For each $\beta\in\{\pi_J,\beta_{\mathcal T},\beta_{\mathcal U}\}$ we have the trivial
+bound $\Delta(\beta;k)\ll N/\varphi(k)+1$ (all three are $0/1$ functions supported in $[1,N]$; note
+$\sum_{k\le N}\tau(k)^C/\varphi(k)\ll L^{O(1)}$).
+By Cauchy--Schwarz, $\sum_k\tau(k)^C\Delta(\beta;k)\le(\sum_k\tau(k)^{2C}N/k)^{1/2}(\sum_k\Delta(\beta;k))^{1/2}$,
+with $N/k$ replaced by $N/\varphi(k)+1$, so it suffices to prove $\sum_{k\le N^{0.496}}\Delta(\beta;k)\ll_{A}NL^{-A}$ for every $A$.
+
+For $\pi_J$ this is the Bombieri--Vinogradov theorem, applied at the two endpoints of $J$.
+
+For $\beta_{\mathcal T}$ count ordered representations: $2\beta_{\mathcal T}(n)=\#\{(\ell_1,\ell_2,\ell_3):n=\ell_1\ell_2\ell_3\in N-J,\ z<\ell_1<y\le\ell_2,\ y\le\ell_3,\ \ell_2\ne\ell_3\}$.
+The terms with $\ell_2=\ell_3$ form a sequence $\gamma_0$ supported on $n=\ell_1\ell_2^2$ with
+$\ell_2\ge y$; trivially $\sum_{k}\Delta(\gamma_0;k)\le\sum_k\sum_{\ell_2\ge y}2(N/(k\ell_2^2)+1)+\sum_k\varphi(k)^{-1}N/y\ll N^{1-b}L+N^{0.996}$.
+Let $\delta=L^{-A-B-10}$ and cover $(z,y)$ and $[y,N^{2/3}]$ by intervals
+$C=(X,X(1+\delta)]$ (truncated at $y$). For a pair of cells $(C_1,C_2)$ put
+$I_3=\{t\ge y:\ X_1X_2t\in N-J\}$ and consider $\alpha*\beta$ with $\alpha=\mathbf 1_{C_1\cap\text{primes}}*\mathbf 1_{C_2\cap\text{primes}}$
+and $\beta=\mathbf 1_{I_3\cap\text{primes}}$, split into at most two dyadic ranges. If
+$\ell_i\in C_i$ then $\ell_1\ell_2\ell_3$ and $X_1X_2\ell_3$ differ by a factor at most
+$(1+\delta)^2$; hence the sum over cells of $\alpha*\beta$ differs from the ordered count
+only on integers within $3\delta N$ of an endpoint of $N-J$, with multiplicity at most $6$.
+This difference $\gamma_1$ satisfies $\sum_{k\le N^{0.496}}\Delta(\gamma_1;k)\ll\sum_k(\delta N/\varphi(k)+1)\ll\delta NL+N^{0.496}$.
+There are $O(L^2\delta^{-2})$ cells. The sequence $\beta$ is supported on primes in an
+interval of length $\ge N^{0.3}$ inside $[N^{1/3}/5,N]$ and satisfies the Siegel--Walfisz
+condition; $\alpha$ is supported in $[z^2,N^{2/3}(1+\delta)^2]$ with $|\alpha|\le2$. The
+convolution theorem (iii) gives $\sum_{k\le N^{0.496}}\Delta(\alpha*\beta;k)\ll_{A'}NL^{-A'}$
+for each cell, with $A'$ at our disposal. Summing over cells proves the claim for
+$\beta_{\mathcal T}$. The case of $\beta_{\mathcal U}$ is identical with one cell variable
+$\ell_1\in[y,N^{1/2}]$ and $\beta$ the primes $\ell_2\le N^{0.51}$ with $\ell_1\ell_2\in N-J$
+and $\ell_2>\ell_1$; the ordering $\ell_2>\ell_1$ is treated by counting ordered pairs and
+removing squares as above.
+\end{proof}
+
+\subsection{Main terms}
+\begin{lemma}\label{lem:mertens}
+Uniformly for $1\le W\le N$ and $N^{0.01}\le\xi\le N$,
+$\prod_{\ell\le\xi,\ \ell\nmid2WN}(1-\frac1{\ell-1})=(1+o(1))\SG(NW)e^{-\gamma}/\log\xi$.
+\end{lemma}
+\begin{proof}
+Since $(1-\frac1\ell)(1-\frac1{(\ell-1)^2})=1-\frac1{\ell-1}$, Mertens' theorem gives
+$\prod_{2<\ell\le\xi}(1-\frac1{\ell-1})=(1+o(1))\SG(1)e^{-\gamma}/\log\xi$. Removing the
+odd primes $\ell\le\xi$ dividing $NW$ multiplies by $\prod(\ell-1)/(\ell-2)$; the primes
+$\ell>\xi$ dividing $NW$ contribute $\prod(\ell-1)/(\ell-2)\le\exp(2\omega(NW)/\xi)=1+o(1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:products}
+Uniformly for intervals $J'\subset[N/5,4N/5]$ with $|J'|\ge N/L^B$,
+\begin{align*}
+|\mathcal T\cap J'|&=(1+o(1))\frac{|J'|}{L}\int_a^b\log\frac{1-t-b}{b}\,\frac{dt}{t(1-t)},&
+|\mathcal U\cap J'|&=(1+o(1))\frac{|J'|}{L}\log\frac{0.51}{0.49}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+For fixed $\ell_1,\ell_2$, the primes $\ell_3>\ell_2$ with $\ell_1\ell_2\ell_3\in J'$ lie in an
+interval of length $|J'|/(\ell_1\ell_2)$ at height $x\asymp N/(\ell_1\ell_2)\ge N^{1/3}$,
+of relative length $\gg L^{-B}$; the prime number theorem in short intervals gives
+$(1+o(1))|J'|/(\ell_1\ell_2\log(N/\ell_1\ell_2))$ uniformly, except when the constraint
+$\ell_3>\ell_2$ truncates the interval, which happens for $\ell_1\ell_2^2\in[N/5,4N/5]\cdot(1+O(L^{-B}))$
+and contributes $o(|J'|/L)$ by Brun--Titchmarsh. Summing over $\ell_1,\ell_2$ by partial
+summation with $\ell_i=N^{t_i}$ gives $\frac{|J'|}{L}\int_a^b\frac{dt}{t}\int_b^{(1-t)/2}\frac{ds}{s(1-t-s)}$,
+and the inner integral equals $\log((1-t-b)/b)/(1-t)$. The second count is the same
+computation with $\int_{0.49}^{1/2}dt/(t(1-t))=\log(0.51/0.49)$; replacing $\log n$ by $L$
+on $[N/5,4N/5]$ costs a factor $1+O(1/L)$.
+\end{proof}
+
+Let $\ff(s)=sf(s)/(2e^\gamma)$ and $\FF(s)=sF(s)/(2e^\gamma)$, where $f,F$ are the
+lower and upper functions of the linear sieve ($F(s)=2e^\gamma/s$ for $s\le3$,
+$f(s)=2e^\gamma\log(s-1)/s$ for $2\le s\le4$, $(sF(s))'=f(s-1)$, $(sf(s))'=F(s-1)$).
+Then $\ff(s)=0$ for $s\le2$, $\FF(s)=1$ for $s\le3$, $\ff'(s)=\FF(s-1)/(s-1)$ and
+$\FF'(s)=\ff(s-1)/(s-1)$. Put
+\[
+\cM=\SG(NW)\frac{|J|}{\varphi(W)L^2},
+\]
+\begin{multline*}
+\kappa=\frac{2\ff(\theta/a)}{\theta}-\int_a^b\FF\Bigl(\frac{\theta-t}{a}\Bigr)\frac{dt}{t(\theta-t)}
+\\-\frac1\theta\int_a^b\log\frac{1-t-b}{b}\frac{dt}{t(1-t)}-\frac2\theta\log\frac{0.51}{0.49}.
+\end{multline*}
+
+\begin{lemma}\label{lem:kappa}
+$\kappa>0.03717$. More precisely the four terms are bounded by $>5.171634$,
+$<4.071460$, $<0.901360$ and $<0.161639$.
+\end{lemma}
+\begin{proof}
+This is a finite computation in exact rational arithmetic
+(\texttt{checks/check\_offset.py}, using the sieve-function brackets of
+\texttt{checks/weighted\_check.py}). The functions $\ff,\FF$ are obtained by integrating
+the delay equations with step $10^{-4}$ in $s$ from the exact initial values,
+rounding outward and using monotonicity of $\FF$ and $\ff$; the integrals over $t$ use
+$4000$ cells with the integrand bounded above on each cell via monotonicity of
+each factor; logarithms are enclosed by the $\operatorname{artanh}$ series with a
+geometric tail bound. The printed outward bounds are $5171634$, $4071460$,
+$901360$, $161638$ and net $37177$ millionths.
+\end{proof}
+
+\begin{proposition}\label{prop:uniform}
+Uniformly for $W\le N^\eta$, admissible $c\bmod W$ and $J\subset[N/5,4N/5]$ with
+$|J|\ge N/L^B$,
+\[
+\#\{p\in J:\ p\equiv c\ (W),\ N-p\in\cC\}\ \ge\ (\kappa-o(1))\cM-\tfrac32\cE_J(W)-O(N^{0.9}).
+\]
+\end{proposition}
+\begin{proof}
+We bound the terms of \eqref{eq:decomp}. All $o(1)$ below are uniform in $W,c,J$.
+
+\emph{Lower term.} For squarefree $d\mid P(z)$, $|\cA_d|=\#\{p\in J:p\equiv c\ (W),\ p\equiv N\ (d)\}$,
+a reduced class modulo $Wd$. With $X=\pi(J)/\varphi(W)$ and density $g(d)=1/\varphi(d)$
+the remainder is $|r_d|\le\Delta(\pi_J;Wd)$ (all primes in $J$ are coprime to $Wd$).
+The density satisfies the linear sieve condition with an absolute constant. The
+Jurkat--Richert lower bound with level $D$, $s=\theta/a\approx4.58$, gives
+$S(\cA,z)\ge XV(z)(f(s)-o(1))-\sum_{d<D}|r_d|$ with $V(z)=\prod_{\ell\le z,\ell\nmid2WN}(1-\frac1{\ell-1})$.
+By the prime number theorem $\pi(J)=(1+o(1))|J|/L$, and by Lemma~\ref{lem:mertens}
+$XV(z)f(s)=(1+o(1))\cM e^{-\gamma}f(s)/a=(1+o(1))\cM\cdot2\ff(\theta/a)/\theta$.
+
+\emph{Marks.} For $z<\ell<y$ we have $\ell\nmid W$ (as $W<z$), and $\cA_\ell=\emptyset$ if
+$\ell\mid N$. Otherwise the upper bound sieve at level $D/\ell$, with
+$s_\ell=(\theta-t)/a\ge1.49$ where $\ell=N^t$, gives
+$S(\cA_\ell,z)\le\frac{X}{\ell-1}V(z)(F(s_\ell)+o(1))+\sum_{d<D/\ell}\Delta(\pi_J;W\ell d)$.
+Summing over $\ell$ by the prime number theorem,
+$\frac12\sum_\ell XV(z)F(s_\ell)/(\ell-1)=(1+o(1))\cM\frac{e^{-\gamma}}{2a}\int_a^bF(\frac{\theta-t}a)\frac{dt}{t}=(1+o(1))\cM\int_a^b\FF(\frac{\theta-t}a)\frac{dt}{t(\theta-t)}$.
+The remainders total at most $\sum_{m<D}\tau(m)\Delta(\pi_J;Wm)$.
+
+\emph{Switching for $\mathcal T$.} We have $|\cA\cap\mathcal T|=\#\{n\in\mathcal T\cap(N-J):\ n\equiv N-c\ (W),\ N-n\ \text{prime}\}$.
+Let $\mathcal E=\{N-n:\ n\in\mathcal T\cap(N-J),\ n\equiv N-c\ (W)\}$ and $z'=D^{1/2}$. Since
+$N-n\ge N/5>z'$, a prime $N-n$ satisfies $\gcd(N-n,P(z'))=1$, so
+$|\cA\cap\mathcal T|\le S(\mathcal E,z')$. For squarefree $d\mid P(z')$, $|\mathcal E_d|$
+counts $n\in\mathcal T\cap(N-J)$ in a reduced class modulo $Wd$. Elements of $\mathcal T$ are
+coprime to $W$. With $X'=|\mathcal T\cap(N-J)|/\varphi(W)$ and $g(d)=1/\varphi(d)$,
+\[
+|r_d|\le\Delta(\beta_{\mathcal T};Wd)+\frac{\#\{n\in\mathcal T\cap(N-J):\gcd(n,d)>1\}}{\varphi(Wd)}.
+\]
+The second term summed over $d<D$ is at most $\sum_{n}\sum_{\ell\mid n,\ \ell>z}\sum_{d<D,\ \ell\mid d}\varphi(d)^{-1}\ll N\cdot L^2/z\ll N^{0.9}$.
+The upper linear sieve with $s=2$, $F(2)=e^\gamma$ and Lemma~\ref{lem:mertens} at $z'=N^{\theta/2}$
+gives $S(\mathcal E,z')\le(1+o(1))X'\SG(NW)\frac{2}{\theta L}+\sum_{d<D}|r_d|$, and by
+Lemma~\ref{lem:products} this main term is
+$(1+o(1))\cM\frac2\theta\int_a^b\log\frac{1-t-b}b\frac{dt}{t(1-t)}$. With the factor $\frac12$
+in \eqref{eq:decomp} we obtain the third term of $\kappa$.
+
+\emph{Switching for $\mathcal U$.} Identically, $|\cA\cap\mathcal U|\le(1+o(1))\cM\frac2\theta\log\frac{0.51}{0.49}+\sum_{d<D}\Delta(\beta_{\mathcal U};Wd)+O(N^{0.9})$.
+
+Collecting terms and noting $\tau(m)\le\tau(m)^2$ gives the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+For fixed $W$, $\cE_J(W)\le\sum_{W'\le N^\eta}\cE_J(W')\ll NL^{-B-4}$ by Lemma~\ref{lem:BV},
+while $\cM\ge1.3N/(\varphi(W)L^{B+2})$. Proposition~\ref{prop:uniform} and Lemma~\ref{lem:kappa}
+give the count $\ge(0.03717-o(1))\cM\ge0.03\cM$.
+\end{proof}
+
+\section{Transfer to large moduli}\label{sec:transfer}
+
+\subsection{Projection onto the smooth part}
+For $K\ge2$ and $q\ge1$ let $h=h_K(q)$ be the largest divisor of $q$ composed of
+primes $\le K$. For finitely supported $\beta:\mathbb Z\to\mathbb C$ write
+$B(q,e)=\sum_{n\equiv e\ (q)}\beta(n)$ and $S(\alpha)=\sum_n\beta(n)e(n\alpha)$.
+
+\begin{lemma}\label{lem:projection}
+For every $q$ and every divisor $h$ of $q$,
+\[
+\sum_{e\bmod q}\Bigl|B(q,e)-\frac hqB(h,e)\Bigr|^2=\frac1q\sum_{\substack{f\mid q\\ f\nmid h}}\ \sideset{}{^*}\sum_{g\bmod f}|S(g/f)|^2 .
+\]
+If $h=h_K(q)$, every $f$ on the right has a prime factor $>K$; in particular $f>K$.
+\end{lemma}
+\begin{proof}
+Let $\Phi(e)=B(q,e)-\frac hqB(h,e\bmod h)$. For $c\bmod q$, $\sum_eB(q,e)e(ec/q)=S(c/q)$ and
+\[
+\sum_{e\bmod q}\frac hqB(h,e)e(ec/q)=\frac hq\sum_{e_0\bmod h}B(h,e_0)e(e_0c/q)\sum_{t\bmod q/h}e(tc/(q/h))
+=\mathbf 1_{(q/h)\mid c}\,S(c/q).
+\]
+So the transform of $\Phi$ is $S(c/q)\mathbf 1_{(q/h)\nmid c}$, and $(q/h)\mid c$ exactly when
+the reduced denominator $f$ of $c/q$ divides $h$. Parseval on $\mathbb Z/q\mathbb Z$ gives the
+identity. If $f\mid q$ had no prime factor $>K$ then $f\mid h_K(q)$.
+\end{proof}
+
+\begin{lemma}\label{lem:variance}
+If $\beta$ is supported in an interval of length $U\ge1$, then for $R\ge1$
+\[
+\sum_{R<q\le2R}\ \sum_{e\bmod q}\Bigl|B(q,e)-\frac{h_K(q)}qB(h_K(q),e)\Bigr|^2\ll\Bigl(\frac UK+R\Bigr)\sum_n|\beta(n)|^2 .
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:projection} and $\sum_{R<q\le2R,\ f\mid q}1/q\le 3/f$ for $f\le2R$, the
+left side is at most $\sum_{K<f\le2R}\frac3f\sum^*_g|S(g/f)|^2$. On $F<f\le2F$ the large sieve
+gives $\le\frac3F(U+4F^2)\sum|\beta|^2$; sum over dyadic $F\ge K/2$.
+\end{proof}
+
+\begin{lemma}\label{lem:rankin}
+Let $K=L^C$ with $C\ge2$. For every $A$, $\#\{q\le 2R:\ h_K(q)>N^\eta\}\ll_{A,C}RL^{-A}$.
+\end{lemma}
+\begin{proof}
+The count is at most $2R\sum_{h>N^\eta,\ P^+(h)\le K}1/h\le2RN^{-\eta\alpha}\prod_{\ell\le K}(1-\ell^{\alpha-1})^{-1}$
+for $\alpha=1/\log K$. Since $\ell^\alpha\le e$, the product is $(\log K)^{O(1)}$, and
+$N^{-\eta\alpha}=\exp(-\eta L/(C\log L))$.
+\end{proof}
+
+\subsection{Small moduli}
+\begin{proposition}\label{prop:exceptional}
+Let $\cG$ be as in Theorem~\ref{thm:cells}. For each $A$ there is a set $\mathcal X$ of
+integers $h\le N^\eta$ with $\sum_{h\in\mathcal X}1/h\ll_AL^{-A}$ such that for every
+$h\le N^\eta$, $h\notin\mathcal X$, every admissible $e\bmod h$ and every $J\in\cG$,
+\[
+B_J(h,e)\ge0.03\,\SG(Nh)|J|/(\varphi(h)L^2).
+\]
+\end{proposition}
+\begin{proof}
+Put $h\in\mathcal X$ if $\cE_J(h)>|J|/(hL^3)$ for some $J\in\cG$. By Lemma~\ref{lem:BV}
+with $B=4$ (note $|J|\ge Y/8=N/(8L^3)$),
+$\sum_{h\in\mathcal X}1/h\le\sum_{J\in\cG}\frac{L^3}{|J|}\sum_{h\le N^\eta}\cE_J(h)\ll L^4\cdot L^6\cdot L^{-A-10}$.
+For $h\notin\mathcal X$, $\cE_J(h)\le|J|/(hL^3)=o(\cM)$ since $\cM\ge1.3|J|/(hL^2)$, and
+$N^{0.9}=o(\cM)$ since $\cM\ge N^{0.998}$. Proposition~\ref{prop:uniform} and
+Lemma~\ref{lem:kappa} give the claim, the $o(1)$ being uniform.
+\end{proof}
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:cells}}{Proof of theorem}}
+Let $K=L^{A+12}$ and $h=h_K(q)$. A pair $(q,e)$ is \emph{bad} if (a) $h>N^\eta$, or
+(b) $h\in\mathcal X$, or (c) for some $J\in\cG$,
+$|B_J(q,e)-\frac hqB_J(h,e)|>\Delta_R:=Y/(RL^3)$.
+By Lemma~\ref{lem:rankin}, (a) occurs for $O(RL^{-A})$ moduli, hence $O(R^2L^{-A})$ pairs.
+For (b), $\#\{q\in(R,2R]:h_K(q)=h\}\le R/h+1\le3R/h$ for $h\le2R$, so (b) involves
+$\le3R\sum_{h\in\mathcal X}1/h\ll RL^{-A}$ moduli. For (c), apply Lemma~\ref{lem:variance}
+to $\beta=\mathbf 1[p\in J,\ N-p\in\cC]$ for each $J\in\cG$ ($U\le Y+1$, $\sum|\beta|^2\le Y+1$)
+and Chebyshev's inequality: the number of pairs is
+\[
+\ll L^4\Bigl(\frac YK+R\Bigr)Y\frac{R^2L^6}{Y^2}=R^2L^{10}\Bigl(\frac1K+\frac RY\Bigr)\ll R^2L^{-A},
+\]
+since $R/Y\le N^{-2/5}L^3$.
+
+Let $(q,e)$ be admissible and not bad. Then $e$ is admissible modulo $h$ and, by
+Proposition~\ref{prop:exceptional},
+\[
+B_J(q,e)\ge0.03\frac hq\frac{\SG(Nh)}{\varphi(h)}\frac{|J|}{L^2}-\frac Y{RL^3}.
+\]
+As $\gcd(h,q/h)=1$ and all primes of $q/h$ exceed $K$,
+\[
+\frac{h\,\SG(Nh)/\varphi(h)}{q\,\SG(Nq)/\varphi(q)}=\prod_{\ell\mid q/h}\Bigl(1-\frac1\ell\Bigr)\prod_{\substack{\ell\mid q/h\\ \ell\nmid N}}\frac{\ell-2}{\ell-1}\ge1-\frac{2\omega(q)}K=1-o(1),
+\]
+and $Y/(RL^3)\le\frac{16}{1.3\,L}\cdot\SG(Nq)|J|/(\varphi(q)L^2)$. Hence
+$B_J(q,e)\ge(0.03-o(1))\SG(Nq)|J|/(\varphi(q)L^2)$. \qed
+
+\subsection{\texorpdfstring{Proof of Corollary~\ref{cor:sources}}{Proof of corollary}}
+Partition $I$ into consecutive intervals of length $\lfloor Y/4\rfloor$ and a remainder;
+let $\cG$ consist of the full intervals $J$ and their reflections $N-J$. Then
+$|\cG|\le 2L^3+2$ and $Y/8\le|J|\le Y$.
+
+Sources with $w\ge N/2-Y-1$ number at most $9(Y+2)$, since $N-w<N$ has at most nine prime
+factors $>N^{0.108}$. For any other source, $(w,w+Y]\subset I$ contains a full $J\in\cG$, and
+every $x\in J$ with $x\equiv w\ (Q)$ equals $x_j$ for some $1\le j\le Y/Q$. The cell $(Q,w\bmod Q)$
+is admissible. If it is not bad, then Theorem~\ref{thm:cells} applied to $J$ gives the first
+inequality (with $|J|\ge Y/5$), and applied to $N-J$ in the class $N-w\bmod Q$ (the map
+$e\mapsto N-e$ preserves admissibility) it gives the second, since $p=y_j$ runs over $N-J$
+exactly when $x_j$ runs over $J$.
+
+It remains to count sources in bad cells. Let $R=2^i$ with $R<Q\le2R$; then $R\le210\sqrt N\le N^{3/5}$.
+The modulus $Q$ determines $r$. For a cell $(Q,e)$, $w=N-rm\equiv e\ (Q)$ fixes $m$ modulo $Q$
+because $\gcd(r,Q)=1$ ($r>7$), and $m\in[N/(2r),3N/(4r)]$, so the cell contains at most
+$N/(4rQ)+1\ll N/R^2$ sources. Theorem~\ref{thm:cells} gives $O(R^2L^{-A-1})$ bad cells, hence
+$O(NL^{-A-1})$ sources for each of the $O(L)$ values of $i$. \qed
+
+\section{The minimum common divisor}\label{sec:gcd}
+
+\subsection{The arithmetic lemma (Lean-certified)}
+\begin{lemma}\label{lem:lean}
+Let $k$ be a positive even integer.
+\begin{enumerate}
+\item $D_k\mid u^k-1$ for every $u$ coprime to $D_k$ (\texttt{PrimitiveGcd.D\_dvd\_pow\_sub\_one\_of\_coprime});
+every prime $u>k+1$ is coprime to $D_k$ (\texttt{PrimitiveGcd.coprime\_D\_of\_prime}); hence
+$D_k\mid\gcd(u^k-1,v^k-1)$ for primes $u,v>k+1$ (\texttt{PrimitiveGcd.D\_dvd\_pow\_sub\_one},
+\texttt{PrimitiveGcd.D\_dvd\_gcd}).
+\item For every prime $\ell$, $v_\ell(D_k)$ equals $v_2(k)+2$ if $\ell=2$, $1+v_\ell(k)$ if $\ell$ is
+odd with $\ell-1\mid k$, and $0$ otherwise (\texttt{PrimitiveGcd.padicValNat\_D},
+\texttt{PrimitiveGcd.mem\_oddSupp}).
+\item For every prime $\ell$ there is a unit $g$ modulo $\ell^{v_\ell(D_k)+1}$ with $g^k\ne1$
+(\texttt{PrimitiveGcd.}\allowbreak\texttt{exists\_unit\_pow\_ne\_one}).
+\item $D_2=24$, $D_4=240$, $D_6=504$ (\texttt{PrimitiveGcd.D\_two}, \texttt{D\_four}, \texttt{D\_six}).
+\end{enumerate}
+\end{lemma}
+These statements are proved in Lean~4 (v4.32.1) with Mathlib in the accompanying
+\texttt{lean/} project; the axiom audit shows only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. By (1)--(3), $e_\ell:=v_\ell(D_k)$ is the largest $e$ such that every
+unit modulo $\ell^e$ is a $k$-th root of unity.
+
+\subsection{Wheels}
+For a fixed $W$ let $\mathrm{Adm}(W)$ be the set of admissible classes mod $W$.
+\begin{lemma}\label{lem:wheelsum}
+$|\mathrm{Adm}(W)|\,\SG(NW)/\varphi(W)=\SG(N)$. Hence, if $\cS\subset\mathrm{Adm}(W)$, then
+$\sum_{b\in\cS}H_W=\rho H$ with $\rho=|\cS|/|\mathrm{Adm}(W)|$, and $\rho$ is multiplicative
+over the prime-power components of $W$ when $\cS$ is defined by local conditions.
+\end{lemma}
+\begin{proof}
+Locally at $\ell^e\| W$, the number of admissible classes is $\varphi(\ell^e)$ if $\ell\mid N$
+(including $\ell=2$) and $\ell^{e-1}(\ell-2)$ otherwise, while $\SG(NW)/\SG(N)$ has local factor
+$(\ell-1)/(\ell-2)$ exactly for odd $\ell\nmid N$.
+\end{proof}
+
+By Theorem~\ref{thm:local} with $J=I$ (length $N/4$), for fixed $W$ and $N\ge N_0(W)$, each
+admissible $b\bmod W$ satisfies
+\begin{equation}\label{eq:cell}
+\#\{p\in I:\ N-p\equiv b\ (W),\ N-p\in\cC\}\ge c_0H_W,\qquad c_0=0.0075 .
+\end{equation}
+(The source notes record the weaker $c_0=0.004$, obtained from an interval of length $N/5$.)
+
+\subsection{Two upper bounds}
+\begin{lemma}[two-form upper sieve]\label{lem:twoform}
+There is an absolute $C_0$ such that for fixed $M\ge1$ and $N\ge N_0(M)$ the following holds.
+For every prime $u\in(\max(M,N^{0.108}),N^{0.49}]$, every class $v_0\bmod M$, and either $\ell=1$
+or a prime $\ell\nmid M$ with $3\le\ell\le N^{0.04}$ and a class $v_1\bmod\ell$,
+\[
+\#\{v\ \text{prime}:\ v\equiv v_0\ (M),\ v\equiv v_1\ (\ell),\ N-uv\in I\ \text{prime}\}\le C_0\frac{H_M}{u\,\ell'},
+\]
+where $\ell'=\ell-2$ if $\ell\ge3$ and $\ell'=1$ if $\ell=1$.
+\end{lemma}
+\begin{proof}
+Write $v=v^*+M\ell j$ with $v^*$ fixed and $j$ in an interval of length $\le N/(uM\ell)+1$.
+Sieve the pair of forms $F_1(j)=v^*+M\ell j$, $F_2(j)=N-uF_1(j)$ by the primes $\pi<z=N^{0.02}$
+with $\pi\nmid M\ell$. True rows survive since $v,N-uv\ge N^{0.25}>z$. Let $\omega(\pi)$ be the
+number of roots of $F_1F_2$ modulo $\pi$: $\omega(\pi)=2$ if $\pi\nmid2N$ (the roots coincide only if
+$\pi\mid N$; $\pi\ne u$ since $u>z$), $\omega(\pi)=1$ if $\pi\mid 2N$. Selberg's sieve with
+$\xi=N^{0.1}$ gives count $\le X/G(\xi)+\sum_{d<\xi^2}3^{\omega(d)}|r_d|$ with $X=N/(uM\ell)$,
+$|r_d|\le2^{\omega(d)}$ and $G(\xi)=\sum_{d<\xi,\ d\mid P}h(d)$, $h$ multiplicative with
+$h(\pi)=g(\pi)/(1-g(\pi))$, $g=\omega/\pi$. Under the probability measure $h(d)/G(\infty)$ on
+$d\mid P$, each $\pi$ divides $d$ independently with probability $g(\pi)$, so
+$\mathbb E\log d=\sum_{\pi<z}g(\pi)\log\pi\le2\log z+O(1)$ and Markov's inequality gives
+$G(\xi)\ge(1-0.4-o(1))G(\infty)$, $G(\infty)=\prod_{\pi<z,\pi\nmid M\ell}(1-g(\pi))^{-1}$. The
+remainder is $O(N^{0.2}L^{6})=o(X/L^3)$. Finally
+$\frac1M\prod_{\pi<z,\ \pi\nmid M}(1-g(\pi))\asymp\frac{\SG(NM)}{\varphi(M)L^2}$ with absolute
+constants: away from $M$ this is $\asymp\SG(N)/L^2$ by Mertens, and the local factor at
+$\pi^e\|M$ is $\pi^{-e}(1-\omega(\pi)/\pi)^{-1}$, which equals the local factor of
+$\SG(NM)/(\varphi(M)\SG(N))$. The omitted prime $\ell$ contributes $(1-2/\ell)^{-1}$, and
+$X(1-2/\ell)^{-1}=N/(uM(\ell-2))$.
+\end{proof}
+
+\begin{lemma}[large common primes]\label{lem:tail}
+Fix even $k$ and $M\ge1$, and a class $b\bmod M$. There is an absolute $C_1$ such that for
+$K\ge 2k+10$ and $N\ge N_0(k,M)$, the number of $p\in I$ with $N-p=uv\in\cC$ composite,
+$N-p\equiv b\ (M)$, and some prime $\ell>K$, $\ell\nmid M$, dividing $\gcd(u^k-1,v^k-1)$, is at
+most $C_1k^2H_M/K+O_k(N^{0.97})$.
+\end{lemma}
+\begin{proof}
+For $K<\ell\le N^{0.04}$: $u$ and $v$ lie in one of at most $k$ classes of $k$-th roots of unity
+modulo $\ell$ each. For fixed $u$ and such a pair of classes, Lemma~\ref{lem:twoform} (with the
+class $v\equiv bu^{-1}\bmod M$) bounds the count by $C_0H_M/(u(\ell-2))$. By Brun--Titchmarsh,
+for $x\ge N^{0.108}$ and $\ell\le N^{0.04}$, $\pi(x;\ell,e)\le3.3x/(\varphi(\ell)\log x)$, and
+partial summation gives $\sum_{N^{0.108}<u\le N^{0.49},\ u\equiv e\ (\ell)}1/u\le9/(\ell-1)$.
+So each $\ell$ costs $\le9C_0k^2H_M/((\ell-1)(\ell-2))$, and summing over $\ell>K$ gives
+$C_1k^2H_M/K$. For $\ell>N^{0.04}$, fix $u$; $u^k-1<N^{0.49k}$ has fewer than $13k$ prime factors
+$>N^{0.04}$, and for each, $v\le N/u$ lies in at most $k$ classes mod $\ell$, giving
+$\le13k^2(N^{0.96}/u+1)$ values; summing over $u\le N^{0.49}$ gives $O_k(N^{0.97})$.
+\end{proof}
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:mingcd}}{Proof of theorem}}
+Let $K\ge2k+10$ be chosen below, $W=\prod_{\ell\le K}\ell^{e_\ell+1}$, and let $\cS$ be the set of
+admissible $b\bmod W$ with $b^k\not\equiv1\pmod{\ell^{e_\ell+1}}$ for every $\ell\le K$.
+
+\emph{Local count.} For each prime $\ell\le K$ the local set is nonempty: by
+Lemma~\ref{lem:lean}(3) there is a unit $g$ modulo $\ell^{e_\ell+1}$ with $g^k\ne1$; for odd $\ell$,
+$-g$ is another such unit ($k$ even) and $g\not\equiv-g\pmod\ell$, so one of $g,-g$ is
+$\not\equiv N\pmod\ell$; for $\ell=2$ every odd class is admissible. For $\ell>k+1$ we have
+$e_\ell=0$ and at most $\gcd(k,\ell-1)\le k$ admissible classes are roots, so the local
+proportion is $\ge1-k/(\ell-2)$. By Lemma~\ref{lem:wheelsum} and Mertens,
+$\sum_{b\in\cS}H_W=\rho_KH$ with $\rho_K\ge c(k)(\log K)^{-k}$.
+
+\emph{Gcd.} Let $N-p=q=uv\equiv b\in\cS$. For $\ell\le K$, Lemma~\ref{lem:lean} gives
+$v_\ell(\gcd(u^k-1,v^k-1))\ge e_\ell$; if it were $>e_\ell$ then $q^k=u^kv^k\equiv1\pmod{\ell^{e_\ell+1}}$,
+contradicting $b\in\cS$. For $\ell>K>k+1$, $e_\ell=0$. Hence $\gcd(u^k-1,v^k-1)=D_k$ unless some
+prime $\ell>K$ divides it.
+
+\emph{Conclusion.} Summing \eqref{eq:cell} over $b\in\cS$ and subtracting Lemma~\ref{lem:tail} with
+$M=1$ gives at least $(c_0\rho_K-C_1k^2/K-o(1))H$ rows. Fix $K=K(k)$ with
+$C_1k^2/K<c_0\rho_K/2$. \qed
+
+\subsection{\texorpdfstring{Proof of Proposition~\ref{prop:three}}{Proof of proposition}}
+Let $K\ge7$ be chosen below and $W=32\cdot9\cdot25\cdot\prod_{7\le\ell\le K}\ell$. Impose on
+$q=N-p$: $q\equiv3\ (8)$ and $p^2\not\equiv1\ (32)$; $q$, $p$ units mod $3$ with
+$q^2\not\equiv1$, $p^2\not\equiv1\ (9)$; $q\equiv\pm2\ (5)$, $p$ a unit mod $5$, $p^2\not\equiv1\ (25)$;
+and for $7\le\ell\le K$, $q\not\equiv0,\pm1,N,N\pm1\pmod\ell$. These local sets are nonempty for every
+even $N$: at $\ell\ge7$ at most six classes are excluded; at $2,3,5$ this is a finite check over
+$N$ modulo $32\cdot9\cdot25$, done for all even residues modulo $7200$ by
+\texttt{checks/check\_primitive.py}. (For instance at $2$, among the four lifts of $q\equiv3\pmod8$
+to modulus $32$, at most two have $p\equiv\pm1\pmod{16}$.) Their density is $\gg(\log K)^{-5}$.
+
+For $q=uv$ in such a class: $q^2\equiv9\pmod{16}$, $q^2\not\equiv1\pmod9$, $q^2\equiv4\pmod5$ and
+$q^2\not\equiv1\pmod\ell$ ($7\le\ell\le K$), so not both $u^2,v^2$ are $1$ modulo $16$, $9$, $5$ or $\ell$;
+with $24\mid\gcd(u^2-1,v^2-1)$ this gives $\gcd(u^2-1,v^2-1)=24$ up to primes $>K$. Also
+$v_2(p^2-1)\le4$, $v_3(p^2-1)\le1$, $v_5(p^2-1)\le1$ and $\ell\nmid p^2-1$ for $7\le\ell\le K$, so the
+mixed gcds divide $240$ up to primes $>K$.
+
+Large primes. The $u,v$ gcd is handled by Lemma~\ref{lem:tail}. If $\ell>K$ divides
+$\gcd(p^2-1,u^2-1)$ then $u\equiv\delta$, $v\equiv(N-\epsilon)\delta^{-1}\pmod\ell$ for signs
+$\epsilon,\delta$; if it divides $\gcd(p^2-1,v^2-1)$ then $v\equiv\delta$, $u\equiv(N-\epsilon)\delta^{-1}$.
+For $\ell\le N^{0.04}$, Lemma~\ref{lem:twoform} and Brun--Titchmarsh bound each case by
+$O(H/\ell^2)$ as in Lemma~\ref{lem:tail}. For $\ell>N^{0.04}$ fix $u$: in the first case
+$\ell\mid u^2-1$; in the second $\ell\mid N-\epsilon-\delta u$, a nonzero integer as $u\le N^{0.49}$.
+Either way there are $O(1)$ such $\ell$ and $\le N/(u\ell)+1$ values of $v$, a total $O(N^{0.97})$.
+Choosing $K$ large as in Theorem~\ref{thm:mingcd} proves the first claim.
+
+For the second claim impose instead $p,q\in\{3,5\}\pmod8$ and $p,q\in\{2,3\}\pmod5$, keeping
+the conditions at $9$ and at $7\le\ell\le K$. Such classes exist exactly when
+$N\bmod8\in\{0,2,6\}$ and $N\bmod5\in\{0,1,4\}$ (checked in \texttt{check\_primitive.py}). Then
+$v_2(p^2-1)=3$, $v_3(p^2-1)=1$, $5\nmid p^2-1$, while $24\mid u^2-1$ and $24\mid v^2-1$, so both
+mixed gcds equal $24$ up to primes $>K$, and $\gcd(u^2-1,v^2-1)=24$ as before. \qed
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:blocks}}{Proof of theorem}}
+Let $S=\bigcup_jS_j$. At $\ell\in S$ (so $\ell>2k+10$, $e_\ell=0$, $\ell\nmid k$) use the classes
+$b\bmod\ell^2$ with $b\equiv s\pmod\ell$ for a sign $s\not\equiv N\pmod\ell$ and $b^k\not\equiv1\pmod{\ell^2}$.
+Writing $b=s+t\ell$, $b^k\equiv1+ks t\ell\pmod{\ell^2}$, so exactly $\ell-1$ of the $\ell$ lifts qualify.
+Let $K>\max S$, $W=\prod_{\ell\le K,\ \ell\notin S}\ell^{e_\ell+1}\prod_{\ell\in S}\ell^2$, and let $\cS$ consist of
+admissible $b\bmod W$ satisfying these conditions at $\ell\in S$ and the conditions of
+Theorem~\ref{thm:mingcd} at the other $\ell\le K$. By Lemma~\ref{lem:wheelsum},
+$\sum_{b\in\cS}H_W=\rho H$ with $\rho\ge\rho_S\,c(k)(\log K)^{-k}$ and $\rho_S=\prod_{\ell\in S}\ell^{-1}$.
+
+For $q=uv\equiv b$ and $\ell\in S$: $u^kv^k\equiv1\pmod\ell$, so $\ell\mid u^k-1$ iff $\ell\mid v^k-1$,
+and not both are $1$ modulo $\ell^2$. Thus $v_\ell(\gcd)\in\{0,1\}$, with $v_\ell(\gcd)=1$ iff
+$u^k\equiv1\pmod\ell$.
+
+\emph{Missing a block.} Fix $b\in\cS$ and $j$. Semiprime rows in the cell $b$ with $u^k\not\equiv1\pmod\ell$
+for all $\ell\in S_j$ are bounded, by Lemma~\ref{lem:twoform} (with $M=W$, $\ell=1$, $v\equiv bu^{-1}$) and
+the prime number theorem modulo $P_j=\prod_{\ell\in S_j}\ell$, by
+\[
+C_0H_W\sum_{\substack{N^{0.108}<u\le N^{0.49}\\ u^k\not\equiv1\ (\ell),\ \ell\in S_j}}\frac1u
+\le C_0H_W\Bigl(\log\frac{0.49}{0.108}+o(1)\Bigr)\prod_{\ell\in S_j}\Bigl(1-\frac{d_\ell}{\ell-1}\Bigr).
+\]
+As $d_\ell\ge2$, the product is $\le\exp(-2\sum_{\ell\in S_j}1/\ell)\le e^{-2\Lambda}$. Choose
+$\Lambda(m)$ with $2C_0m\,e^{-2\Lambda}<c_0/2$ ($C_0,c_0$ absolute). By \eqref{eq:cell}, the cell
+retains at least $c_0H_W/2$ rows that are prime or hit every block.
+
+\emph{Conclusion.} The retained rows have $v_\ell(\gcd)=e_\ell$ for $\ell\le K$, $\ell\notin S$, and
+$v_\ell(\gcd)\in\{0,1\}$ for $\ell\in S$ with a hit in each $S_j$. Summing over $b\in\cS$ and removing
+the rows of Lemma~\ref{lem:tail} ($M=1$) leaves $\ge(c_0\rho/2-C_1k^2/K-o(1))H$. With the blocks fixed,
+choose $K$ so that $C_1k^2/K<c_0\rho_Sc(k)(\log K)^{-k}/4$. The order of choices is: blocks, then
+$K$, then $N$. \qed
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:rootclass}}{Proof of theorem}}
+Let $K_0\ge2k+10$, $W_0=\prod_{\ell\le K_0}\ell^{e_\ell+1}$ and $\cS_0$ the classes of
+Theorem~\ref{thm:mingcd} modulo $W_0$; their proportion is $d_0\ge c(k)(\log K_0)^{-k}$. For
+$R$ as stated, $W_R$ is coprime to $W_0$. Summing \eqref{eq:cell} over the classes
+$b'\bmod W_0W_R$ lying over $b$ and over $\cS_0$ gives, by Lemma~\ref{lem:wheelsum} applied locally,
+at least $c_0d_0H_{W_R}$ rows with $q\equiv b\pmod{W_R}$, prime or with minimum gcd at all
+$\ell\le K_0$.
+
+At $\ell\in R$, $b$ is a root, so $\ell\mid\gcd(u^k-1,v^k-1)$ iff $u^k\equiv1\pmod\ell$. By
+Lemma~\ref{lem:twoform} with $M=W_R$ and the prime number theorem modulo $\ell$, these semiprime rows
+number $\le C_0H_{W_R}(\log(0.49/0.108)+o(1))d_\ell/(\ell-1)$. Their total over $\ell\in R$ is
+$\le2C_0\delta_kH_{W_R}$. For $\ell>K_0$, $\ell\notin R$, Lemma~\ref{lem:tail} with $M=W_R$ and
+$K=K_0$ gives $\le C_1k^2H_{W_R}/K_0+o(H_{W_R})$. Choose $K_0$ with $C_1k^2/K_0<c_0d_0/4$ and
+$\delta_k=c_0d_0/(8C_0)$; then at least $c_0d_0H_{W_R}/2-o(H_{W_R})$ rows remain. The constants
+depend only on $k$; the threshold $N_0$ depends on $R$. \qed
+
+\section{Limitations and scope}\label{sec:limits}
+\begin{itemize}
+\item All analytic statements are asymptotic with ineffective or unspecified thresholds $N_0$;
+no numerical starting point is claimed. Only Lemma~\ref{lem:lean} is formally verified. The
+classical inputs of \S\ref{sec:inputs} are cited, not reproved or formalized.
+\item The counted populations always include the prime alternative. Nothing here gives a
+Goldbach representation of $N$, nor a lower bound for the number of indices at which both
+orientations of Corollary~\ref{cor:sources} hold simultaneously.
+\item The proof of Lemma~\ref{lem:BV} handles short-window cutoffs by a cell decomposition; it
+is written at the level of detail usual in the literature, and the convolution theorem is
+used as a black box.
+\item The numerical constant $\kappa$ relies on the exact-arithmetic certificate in
+\texttt{checks/}; the integrations of the sieve delay equations are directed but have not been
+independently re-implemented in this staging pass.
+\item Excluded from this note: (a) a ``typical centre'' asymptotic for clean semiprime rows in
+fixed wheel cells and a replacement-set construction from the same research log, because their
+proof depends on a separate unpublished major/minor-arc calculation and is not self-contained;
+(b) a stride-$210$ ``offset'' theorem and a conditional original-stride variant from the source
+notes, which use a separate dimension-four upper sieve and are outside the requested scope;
+(c) remarks about Fermat and Miller--Rabin tests on the semiprime rows.
+\end{itemize}
+
+\emph{Related work.} Chen-type theorems with prescribed residue classes for almost all moduli up
+to a small power of $N$ were obtained by Lu and Cai \cite{LuCai1999}. The additive large sieve
+projection onto smooth parts of moduli is a classical device. We make no novelty or priority
+claim beyond the statement that the specific fixed-centre combinations above were not found in
+the sources checked (listed in the accompanying README).
+
+\section*{Disclosure}
+This note was produced with substantial assistance from AI systems (Anthropic Claude, OpenAI
+Codex), which drafted the proofs, the Lean code and the numerical checkers. All review to date is
+by AI systems; no human specialist has refereed this work. The Lean statements of
+Lemma~\ref{lem:lean} are kernel-checked; the written proofs are not.
+
+\begin{thebibliography}{99}
+\bibitem{Bombieri1965} E.~Bombieri, \emph{On the large sieve}, Mathematika \textbf{12} (1965), 201--225.
+\bibitem{BFI1986} E.~Bombieri, J.~B.~Friedlander and H.~Iwaniec, \emph{Primes in arithmetic progressions to large moduli}, Acta Math. \textbf{156} (1986), 203--251.
+\bibitem{Chen1973} J.-R.~Chen, \emph{On the representation of a larger even integer as the sum of a prime and the product of at most two primes}, Sci. Sinica \textbf{16} (1973), 157--176.
+\bibitem{FriedlanderIwaniec2010} J.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro}, Amer. Math. Soc. Colloq. Publ. \textbf{57}, Amer. Math. Soc., Providence, RI, 2010.
+\bibitem{Halberstam1975} H.~Halberstam, \emph{A proof of Chen's theorem}, Ast\'erisque \textbf{24--25} (1975), 281--293.
+\bibitem{HalberstamRichert1974} H.~Halberstam and H.-E.~Richert, \emph{Sieve Methods}, London Math. Soc. Monographs \textbf{4}, Academic Press, London, 1974.
+\bibitem{IwaniecKowalski2004} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, Amer. Math. Soc. Colloq. Publ. \textbf{53}, Amer. Math. Soc., Providence, RI, 2004.
+\bibitem{JurkatRichert1965} W.~B.~Jurkat and H.-E.~Richert, \emph{An improvement of Selberg's sieve method I}, Acta Arith. \textbf{11} (1965), 217--240.
+\bibitem{LuCai1999} M.~G.~Lu and Y.~C.~Cai, \emph{Chen's theorem in arithmetical progressions}, Sci. China Ser. A \textbf{42} (1999), no.~6, 561--569.
+\bibitem{MontgomeryVaughan1973} H.~L.~Montgomery and R.~C.~Vaughan, \emph{The large sieve}, Mathematika \textbf{20} (1973), 119--134.
+\bibitem{Motohashi1976} Y.~Motohashi, \emph{An induction principle for the generalization of Bombieri's prime number theorem}, Proc. Japan Acad. \textbf{52} (1976), no.~6, 273--275.
+\bibitem{Vinogradov1965} A.~I.~Vinogradov, \emph{The density hypothesis for Dirichlet $L$-series}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{29} (1965), 903--934.
+\end{thebibliography}
+
+\end{document}

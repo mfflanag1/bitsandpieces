@@ -1,0 +1,2 @@
+physical rows: 35
+projection identities: 4608

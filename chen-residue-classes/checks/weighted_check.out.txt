@@ -1,0 +1,7 @@
+a,b,gamma: 47/500 353/1000 327/1000
+forward 4307846 millionths
+small gain 2219800 millionths
+big loss 2964070 millionths
+marker cost 3545078 millionths
+three-small cost 15837 millionths
+net 2663 millionths

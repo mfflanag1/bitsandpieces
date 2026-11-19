@@ -1,0 +1,2 @@
+Exact Fourier projection identities: 2700
+Occupied unrestricted source classes checked: 46483

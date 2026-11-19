@@ -1,0 +1,9 @@
+N binary semiprime gcd_k2 gcd_k4 gcd_k6 mixed_divides_240 all_24 mixed_q3mod8
+65520 691 672 262 340 175 213 213 82
+65536 204 326 193 136 131 141 80 41
+65540 271 345 162 168 96 98 40 34
+1048576 2026 3751 2060 1477 1451 920 533 300
+  prescribed q=4 mod 5: binary=655, semiprimes=1071, no wheel-prime in gcd=623, minimal gcd=309
+  prescribed q=29 mod 35: binary=117, semiprimes=195, no wheel-prime in gcd=64, minimal gcd=32
+  prescribed q=274 mod 385: binary=12, semiprimes=16, no wheel-prime in gcd=1, minimal gcd=0
+1048580 3081 4370 1879 2060 1036 761 247 278
