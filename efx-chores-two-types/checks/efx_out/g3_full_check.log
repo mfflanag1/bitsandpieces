@@ -1,0 +1,19 @@
+{
+  "single_row_cases": 240,
+  "complete_four_column_grid": 288848,
+  "n": "2..7",
+  "m": "0..3n",
+  "ratios": [
+    "3/2",
+    "2",
+    "5/2",
+    "13"
+  ],
+  "random_cases": 8000,
+  "random_n": "2..75",
+  "random_seed": 110819,
+  "result": "all inventories and EFX deletions passed"
+}
+real 24.10
+user 23.99
+sys 0.05

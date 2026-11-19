@@ -1,0 +1,11 @@
+name = "results_wave3"
+version = "0.1.0"
+defaultTargets = ["ResultsWave3"]
+
+[[lean_lib]]
+name = "ResultsWave3"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.32.1"

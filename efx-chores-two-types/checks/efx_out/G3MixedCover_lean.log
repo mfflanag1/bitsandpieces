@@ -1,0 +1,7 @@
+'G3Mixed.all_table_removals' does not depend on any axioms
+'G3Mixed.capacity_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3Mixed.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G3Mixed.marks' depends on axioms: [propext, Quot.sound]
+real 0.56
+user 0.57
+sys 0.13

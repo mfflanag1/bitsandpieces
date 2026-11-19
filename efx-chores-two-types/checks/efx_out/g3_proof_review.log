@@ -1,0 +1,107 @@
+{
+  "library": "isl-0.28-GMP",
+  "bounds": "unbounded integers",
+  "mixed_uncovered": null,
+  "small_h_central_uncovered": null,
+  "without_foreign_HR_uncovered_point": "{ [4, 6, 1, 9, 1] }",
+  "coordinate_order": [
+    "g",
+    "j",
+    "s",
+    "l",
+    "v"
+  ],
+  "lower": [
+    [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ]
+  ],
+  "upper": [
+    [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        2,
+        0
+      ]
+    ],
+    [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ]
+  ],
+  "result": "pass"
+}

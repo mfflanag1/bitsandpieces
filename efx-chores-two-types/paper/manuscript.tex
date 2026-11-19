@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[letterpaper,top=0.94in,bottom=0.95in,left=1.13in,right=1.13in]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\hypersetup{pdftitle={EFX for indivisible chores with two agent types and two costs}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\trim}{\tau}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\bundle}[1]{\mathsf{#1}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries EFX for indivisible chores\\[3pt] with two agent types and two costs\par}
+\end{center}
+
+\begin{abstract}
+An allocation of chores is envy-free up to any chore (EFX) if removing any single chore from an agent's bundle eliminates their envy of every other agent. We give a constructive existence proof for additive costs when agents have at most two distinct cost functions and all individual costs lie in one common positive pair. The number of agents, the number of chores, and the ratio of the two costs are arbitrary. Together with the three-cost counterexamples of He and Tao (2026), this identifies the minimum number of common cost values permitting EFX to fail with two agent types, for each population size of at least four. The construction exploits the fact that a universally expensive chore and a pair of oppositely valued chores differ in cost by exactly one low-cost unit to both types. For rational costs and explicitly listed chores, an allocation can be found in polynomial time.
+\end{abstract}
+
+\section{Introduction}
+Two groups share a collection of indivisible tasks. Members of each group agree on which tasks are easy and which are difficult, but the two groups may disagree on every task. How many levels of difficulty suffice for envy-free allocation up to any chore to fail? He and Tao constructed examples with two groups and three positive cost values in which every allocation violates EFX~\cite[Theorem~1 and Remark~2]{ht}. We establish the positive side of this boundary.
+
+\begin{theorem}\label{thm:main}
+Let there be $n\ge1$ agents and $m\ge0$ indivisible chores. Suppose there are at most two distinct additive cost functions and all individual chore costs belong to a common set $\{\alpha,\beta\}$, where $0<\alpha\le\beta$. A complete EFX allocation exists.
+\end{theorem}
+
+\begin{corollary}\label{cor:sharp}
+For each $n\ge4$, the smallest number of distinct strictly positive chore costs in a two-agent-type additive instance with no EFX allocation is three.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:main} gives the lower bound. He and Tao's examples attain it with two agent types for every such $n$~\cite[Section~3 and Appendix~A]{ht}.
+\end{proof}
+
+Aziz, Lindsay, Ritossa and Suzuki obtain EFX for two \emph{chore} types. In their model the chores have a common partition into two classes, and each agent is indifferent within a class~\cite{alrs}. Two agent types with two costs can produce four distinct cost columns. Kobayashi, Mahara and Sakamoto give existence for at most $2n$ chores and when all but one agent agree on an ordering~\cite{kms}. He and Tao give existence for four agents with a common bi-valued palette and allow four distinct cost rows~\cite[Section~5]{ht}. Our restriction permits both populations and all four column multiplicities to grow. For unrestricted agent types, Lin, Wu and Zhou give approximate EFX together with fractional Pareto optimality and achieve both properties exactly at cost ratio two~\cite{lwz}.
+
+After assigning universally expensive chores in full rounds, we may have too few left to give one to everyone. A pair of chores, each easy for a different group, costs exactly one low-cost unit more than a universally expensive chore to either group. These two alternatives form the bases of our bundles. The seven-agent example below explains why we sometimes add further chores to a universally expensive one.
+
+\clearpage
+\section{Bundles and comparisons}\label{sec:tools}
+Scale the lower cost to one and write $r=\beta/\alpha$. Let the two populations $A,B$ have sizes $a\ge b\ge1$, so $n=a+b$. Denote a bundle's cost to group $t$ by $c_t$. The four chore columns and their counts are
+\[
+\begin{array}{c|cccc}
+ &H&X&Y&D\\ \hline
+c_A&r&1&r&1\\
+c_B&r&r&1&1\\
+\text{count}&H_0&x&y&d
+\end{array}
+\]
+Call $X$ native to $A$, and $Y$ native to $B$. For a nonempty bundle $P$, let $\trim_t(P)=c_t(P)-\min_{e\in P}c_t(e)$, and set $\trim_t(\varnothing)=0$. An owner of type $t$ can receive $P$ precisely when $\trim_t(P)\le c_t(Q)$ for every bundle $Q$ in the partition. This includes $Q=P$ without affecting the condition.
+
+\paragraph{Why mixed bundles matter.}
+Take $a=5$, $b=2$, $r=3$, and $(H_0,x,y,d)=(5,9,1,0)$. If each $H$ occupies a singleton, the other ten chores must fit into two bundles. One then contains at least five chores and still costs its owner at least four after any deletion. Every $H$ singleton costs three. Instead give the groups the following bundles, with repeated letters denoting repeated chores.
+\[
+\begin{array}{c|l|cc}
+ &\text{owned bundles}&\max \text{ trimmed own cost}& \min\text{ cost of any bundle}\\ \hline
+ A&4\times\bundle{HX},\quad \bundle{XXX}&3&3\\
+ B&\bundle{XY},\quad \bundle{HX}&3&4
+\end{array}
+\]
+The $B$ owner of $\bundle{HX}$ finds \emph{both} items expensive. Either deletion therefore removes a full high cost. Later this observation will let a group absorb a surplus chore that is cheap only to the other group.
+
+\paragraph{Reductions.}
+With one cost row, assign chores in descending cost to a least-loaded agent. Before each agent's last assignment its load was at most every final load. Its last chore has minimum cost in its bundle. The same argument gives within-group EFX whenever we apply this scheduling rule to one group. For $r\le2$, use the reverse-prefix round-robin construction of He and Tao~\cite[Section~5]{ht}. Henceforth $r\ge2$.
+
+Write $h=H_0\bmod n$. Delete all $D$ and reserve the $H_0-h$ chores for uniform rounds. To restore a full round of $H$, give one to each bundle. Old-item comparisons cancel the common increase. Removing a new $H$ removes at least as much cost as removing any old item. An originally empty owner's comparison holds directly. Restore $D$ last, one at a time, using the weakly-cheapest insertion lemma~\cite[Lemma~4.2]{kms}, which allows bundles to be reassigned. We can now take $H_0=h<n$ and $d=0$. If any of $h,x,y$ vanishes, there are at most two chore types~\cite{alrs}. If $h+x+y\le2n$ or $b=1$, use respectively Theorems~3.1 and~4.1 of~\cite{kms}. Thus it suffices to consider
+\begin{equation}\label{eq:core}
+0<h<n,\qquad x,y>0,\qquad h+x+y>2n,\qquad r\ge2.
+\end{equation}
+
+\begin{lemma}[Single chores and pairs]\label{lem:frame}
+Let $s=n-h$. Suppose a partial allocation consists entirely of native items and satisfies $c_t(P)-1\le c_t(Q)$ for each owner of type $t$ and every rival $Q$. Add an $H$ to each of the $h$ largest bundles by cardinality and one $XY$ pair to every other bundle. The resulting allocation satisfies the same inequalities and is EFX.
+\end{lemma}
+\begin{proof}
+Each observer values the two increments at $r$ and $r+1$. The only comparison whose left side gains more concerns a pair recipient comparing to an $H$ recipient. Before adding the bases, the rival had at least as many items as the owner. Each item costs the observer at least one, and every item in their own bundle cost exactly one. Hence this owner weakly preferred their own bundle before the increments. The new difference is at most one. Every chore costs at least one, so the bound implies EFX. Giving identical inventories to all bundles also preserves this difference bound.
+\end{proof}
+
+\section{Reducing the private inventory}\label{sec:quota}
+The two-chore algorithm of Aziz et al.\ supplies an additional property for the instances below. Its allocation places sufficiently many specified chores \emph{in a specified group}. We give the count because the existence theorem alone does not supply it.
+
+\begin{lemma}[Quota]\label{lem:quota}
+Under~\eqref{eq:core}, if $y\ge b(1+\ceil{h/a})$, there is an EFX allocation.
+\end{lemma}
+\begin{proof}
+Start with $x$ chores of type $X$ and $y+h$ of type $Y$. It suffices to find an EFX allocation in which $A$ holds at least $h$ copies of $Y$. Turn $h$ of these into $H$. The owner's costs, including every deletion cost, stay fixed. Every rival's evaluation of a changed bundle can only increase.
+
+For completeness, consider the number of $Y$ items that go to $A$ in Sections~5.1--5.3 of the full version of Aziz et al.~\cite{alrs}. In their small-$X$ case $x\le a$, complete rounds assign one to every agent. Of the remainder, the first $b$ positions go to $B$ (or all positions if fewer remain), and the rest go to $A$. Thus the count in $A$ is the count of $A$ positions in a prefix of the periodic sequence $B^b A^a B^b A^a\cdots$ of length $y+h$. Here the sequence records counts, irrespective of the order in which bundles are assigned.
+
+If $x>a$, then $y+h>b$. Section~5.3 gives $B$ one extra $Y$ per agent before the complete rounds. The same periodic count now applies to the remaining $y+h-b$ positions. The only branch transferring $Y$ out of $A$ is case~2.3. All $a\ge b$ agents of type $A$ strongly prefer $X$ in the authors' convention ($2\le r$), which excludes that branch. Section~5.2 subsequently adds only $X$. In the periodic sequence the $h$th $A$ position has index $h+b\ceil{h/a}$. Even the shorter prefix reaches it under the stated bound.
+\end{proof}
+
+We give the construction for $h\le b$ in Appendix~\ref{app:small}. By Lemma~\ref{lem:quota}, the remaining region is
+\begin{equation}\label{eq:hard}
+ b<h<n,\qquad
+ y<\begin{cases}2b,&h\le a,\\3b,&h>a.\end{cases}
+\end{equation}
+Here $\ceil{h/a}\le2$ since $a\ge b$. We now treat this region directly.
+
+\section{Choosing owners after forming piles}\label{sec:mark}
+Set $s=n-h$. When $y\le s$, at most $n$ chores have high cost to $A$. This gives a way to determine pile sizes before deciding which high chores have low cost to $B$.
+
+\begin{lemma}[Marking]\label{lem:mark}
+Under~\eqref{eq:core}, if $h\ge b$ and $h+y\le n$, there is an EFX allocation. The roles of the two groups can be exchanged whenever $h\ge a$ and $h+x\le n$.
+\end{lemma}
+\begin{proof}
+Seed $T=h+y$ distinct piles with one item of $A$ cost $r$. Add the $x$ unit-cost $X$ items successively to a pile of least $A$ cost. The decreasing-cost scheduling argument makes every pile EFX for an $A$ owner, whichever seeds eventually become $Y$.
+
+The seeded piles differ in cardinality by at most one. Each unseeded pile is at least as large as a largest seeded pile. Indeed, if the latter has $k\ge1$ copies of $X$, its load just before the $k$th copy was $r+k-1\ge k+1$. Every unseeded pile then held at least $k+1$ copies of $X$. If $k=0$, all unseeded piles are nonempty since $h+x+y>2n$ and the scheduling rule fills empty piles first.
+
+Give the $b$ shortest seeded piles to $B$ and the rest of the piles to $A$. Let $K$ be the largest size assigned to $B$. Choose $y$ seeds on piles of size at least $K$ and mark them as $Y$. This is possible because at most $b-1$ seeded piles are shorter, and $T-(b-1)\ge y$. All other seeds become $H$. A $B$ owner's trimmed cost is at most $(K-1)r$. An unmarked pile has at least $K-1$ items, all of cost $r$ to $B$. A marked pile has at least $K-1$ such items and one $Y$. Every comparison follows. The proof uses $h\ge b$ but no ordering of the two group sizes.
+\end{proof}
+
+Outside Lemma~\ref{lem:mark}, $y>s$ and $x\ge s$. For if $h<a$ and $x<s$,~\eqref{eq:hard} implies $h+x+y<n+2b\le2n$. If $h\ge a$, the exchanged marking rule already handles $x\le s$. Reserve $s$ pairs $XY$ and $h$ single $H$ as bases for the $n$ bundles. Write $U=x-s$ and $V=y-s$ for the two private inventories left over.
+
+If $U\ge a$ and $V\ge b$, set aside full uniform rounds of $X$ until $a\le U_0<a+n$. Balance these $U_0$ items over $A$ and the $V$ native items over $B$. Each agent receives one to three native items since $U_0<3a$ and $V<3b$. Within-group loads differ by at most one. A foreign bundle costs at least $r\ge2$ to an observer whose own load is at most three. Thus the unit bound of Lemma~\ref{lem:frame} holds. Apply the lemma and restore the uniform rounds.
+
+\section{Filling the bases when one private inventory is small}\label{sec:fill}
+It remains to handle $V<b$ or $U<a$. Name the groups first and second, of sizes $g,j$, and their native chores $R,S$. If $V<b$, take $(g,j)=(a,b)$ and inventories $(L,v)=(U,V)$. Otherwise take $(g,j)=(b,a)$ and $(L,v)=(V,U)$. In the second orientation $h>a$. Otherwise $s\ge b$ and $y<2b$ would give $V<b$. Consequently $h\ge j$ and $0\le v<j$ in both orientations. Write $L=kn+\ell$, $0\le\ell<n$, and set aside $k$ uniform rounds of $R$. In the first orientation $n\le2g$. In the second $L=y-s<3g-s$. Hence
+\begin{equation}\label{eq:width}
+       \ell\le2g\quad\text{or}\quad \ell<3g-s .
+\end{equation}
+
+Choose one column of Table~\ref{tab:bundles} for the entire allocation. In a column headed by $T$, every bundle costs every observer at least $T$, and every owner has trimmed cost at most $T$. For example, the second group's foreign $\bundle{HR}$ costs its owner $2r$, but either deletion leaves cost $r$. This one seat allows residual $R$ to be assigned outside the first group.
+\begin{table}[ht]
+\centering
+\caption{Allowed bundles for a common comparison threshold. The letters in each entry give its entire inventory.}\label{tab:bundles}
+\begin{tabular}{@{}llcc@{}}\toprule
+Owner & Base & $T=r$ & $T=r+1$\\ \midrule
+First  & $H$ & $H,HR$ & $HR,HRR$\\
+First  & $RS$ & $RS$ & $RS,RSR$\\
+Second & $H$, native additions & $H,HS$ & $HS,HSS$\\
+Second & $H$, foreign addition & $HR$ & $HR$\\
+Second & $RS$ & $RS$ & $RS,RSS$\\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Capacity]\label{lem:cap}
+Let $n=g+j$, $h=n-s\ge j$, $s\ge1$, $0\le v<j$ and $0\le\ell<n$, with $g,j\ge1$ and~\eqref{eq:width}. One column of Table~\ref{tab:bundles} accommodates $h$ bases $H$, $s$ bases $RS$, $\ell$ additional $R$, and $v$ additional $S$.
+\end{lemma}
+\begin{proof}
+Let $i$ of the first group receive an $H$, let $c=h-i$ of the second group receive an $H$, and let $f$ of those $c$ accept a foreign $R$. The seat bounds are $0\le i\le g$, $0\le c\le j$, and $0\le f\le\min(c,\ell)$. Counting compulsory and optional items gives two alternatives.
+\[
+\begin{array}{c|cc}
+T & R\text{ in first group} & S\text{ in second group}\\ \hline
+r   & 0\le \ell-f\le i & 0\le v\le c-f\\
+r+1 & i\le\ell-f\le g+i & c-f\le v\le j+c-2f .
+\end{array}
+\]
+Each interval is sufficient over the integers. After placing the compulsory items, each eligible bundle has room for one more native item.
+
+If $\ell\le g$ and $\ell+v\le h$, use $T=r$ with $i=\min(g,h-v)$ and $f=0$. There is room for all $\ell$ first-group additions and $c\ge v$. If $\ell\le g$ and $\ell+v>h$, use $T=r+1$ with $i=\min(\ell,h)$ and $f=0$. Then $c\le v<j$ and the first inventory lies between $i$ and $g+i$.
+
+Now take $\ell>g$. If $h<g$, use $T=r+1$ with $i=h$, $c=f=0$. Here $\ell<g+j\le g+h$ and all $v$ items fit on second-group pairs. Otherwise use $i=g$, so $c=j-s\ge0$. For $\ell+v\le h$, set $T=r$ and $f=\ell-g$. This leaves $g$ native additions to the first group and at least $v$ free $H$ seats in the second.
+
+In the final case $\ell+v>h$ use $T=r+1$ and take
+\[
+               f=\max\{0,\ c-v,\ \ell-2g\}.
+\]
+The last two terms ensure $v\ge c-f$ and $\ell-f\le 2g$. All three terms are at most $\ell-g$, since $\ell+v>g+c$. They are also at most $c$. Indeed, if $e=\ell-2g>0$, then $\ell<g+j$ and~\eqref{eq:width} give $e<j-g$ and $e<g-s$. Thus $2e<j-s=c$. It remains to check $2f\le j+c-v$. This holds for zero since $v<j$, for $c-v$ since $c-v\le j$, and for a positive $e$ by $2e<c$. These choices satisfy all seat and inventory bounds.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+The quota, Appendix~\ref{app:small}, and the marking rule leave only the paired bases. When both residual inventories are large the unit bound suffices. Otherwise Lemma~\ref{lem:cap} fills the bases with complete bundles satisfying EFX. Restore the reserved $R$ rounds in this last case. Their cost cancels from old-item comparisons. For a deletion of a newly added $R$, a second-group owner removes a maximum-cost item. A first-group bundle already containing an $R$ keeps a cheapest item of cost one. Its only other possibility is a lone $H$ in the lower column, which was envy-free since every rival cost at least $r$. Therefore all new deletions pass as well. Restoring the original $H$ rounds and $D$ chores completes the allocation.
+\end{proof}
+
+\paragraph{Computation.}
+For explicitly listed agents and chores, the constructions use sorting, greedy assignments, integer counts, and polynomially many comparisons of additive loads. The two-chore and matching algorithms invoked in the reductions run in polynomial time~\cite{alrs,kms}. The insertion lemma is applied at most once per deleted cheap chore. All other restores allocate at most $m$ items. For rational input, after scaling by the denominator of $r$ the loads have $O(\log(m+1)+\operatorname{bits}(r))$ bits. This yields the polynomial-time claim in the explicit input model.
+
+\paragraph{Computational checks.}
+The proofs do not depend on computation. The Lean file provided as supplementary material verifies the integer capacity argument and the local cost inequalities for the mixed bundles. A separate Python checker tests complete allocations against every single-chore deletion.
+
+\clearpage
+\appendix
+\section{At most one remainder chore per member of the smaller group}\label{app:small}
+Assume~\eqref{eq:core} with $1\le h\le b$. Lemma~\ref{lem:quota} handles $y\ge2b$. We give the remaining assignments explicitly.
+
+\paragraph{When $y<b$.}
+If $x+h<n$, then $m<2n$. Otherwise replace all $h$ common chores by virtual $X$ and apply the small-inventory algorithm of~\cite[Section~5.1]{alrs} with the roles exchanged. Each $B$ gets at least $\floor{(x+h)/n}\ge1$ virtual $X$. Recolor $h$ of the $B$-owned $X$ to $H$. The same comparison as in Lemma~\ref{lem:quota} applies.
+
+\paragraph{When $b\le y<2b$.}
+If $x+h\ge n+a$, again use $x+h$ virtual $X$. Reserve full uniform rounds leaving between $a$ and $a+n-1$ copies, and balance those over $A$. Balance $y$ over $B$. Each $A$ holds one to three native items, and each $B$ holds one or two. The resulting unit bound is preserved by restoring the uniform rounds. At least one round was reserved, so there are at least $b\ge h$ recolorable $B$-owned $X$.
+
+Otherwise $x<n+a-h<3a$ and $m>2n$ implies $x>2a-h\ge a$. If $x\ge2a$, balance all $X$ over $A$ and assign $H$ then $Y$ to least-loaded $B$ agents. The scheduling rule gives EFX within $B$. Since $h+y\ge b$, all $B$ bundles are nonempty and cost $A$ at least $r$. Each $A$ owner's trimmed cost is at most two. Each $B$ owner's trimmed cost is at most the least $B$ load, hence at most the mean $(hr+y)/b\le r+2\le2r$. Every $A$ bundle costs $B$ at least $2r$.
+
+It remains that $a<x<2a$ and $b\le y<2b$. If $y\ge s=n-h$, reserve $s$ pairs $XY$ and $h$ single $H$. The residual counts satisfy $0\le x-s\le a$ and $0\le y-s\le b$, since $x>2a-h\ge s$ and $h\le b\le a$. Give each residual chore to a distinct native agent and apply Lemma~\ref{lem:frame}.
+
+If $y<s$, the available seats for singleton $H$ in $A$ and $B$ are respectively $a-\ceil{x/3}$ and $b-\ceil{y/3}$. Both are nonnegative. Since $x\le2a-1$ and $y\le n-h-1$,
+\[
+ \ceil{x/3}+\ceil{y/3}\ \le\ (2a+n-h+2)/3\ \le\ n-h+2/3 .
+\]
+The last inequality uses $h\le b$, and integrality now gives at least $h$ seats. Place $h$ singletons within these capacities. Balance all remaining chores among the other agents of their native group. They each receive one to three native items since $x>a$ and $y\ge b$. A native owner's trimmed cost is at most two and each foreign bundle or $H$ singleton costs that owner at least $r$. Native bundles within a group differ by at most one item. This settles the final case.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Declaration of competing interest}
+The author declares no competing interests.
+
+\section*{Data availability}
+No data were used. The verification programs mentioned under ``Computational checks'' in Section~\ref{sec:fill} are provided as supplementary material with this article, under the MIT License.
+
+\section*{AI use}
+Prepared with AI assistance (Codex, OpenAI, helped develop the construction and the proofs; Claude Code, Anthropic, assisted with the research and drafting); not independently refereed.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\raggedright
+\bibitem{alrs} H. Aziz, J. Lindsay, A. Ritossa and M. Suzuki,
+Fair allocation of two types of chores, \emph{Proceedings of AAMAS}, 2023, pp.~143--151.
+Full version, \href{https://arxiv.org/abs/2211.00879v2}{arXiv:2211.00879v2}.
+\bibitem{ht} W. He and B. Tao, EFX for additive chores: nonexistence, Pareto incompatibility, and bi-valued existence, 2026.
+\href{https://arxiv.org/abs/2606.08872v2}{arXiv:2606.08872v2}.
+\bibitem{kms} Y. Kobayashi, R. Mahara and T. Sakamoto,
+EFX allocations for indivisible chores: matching-based approach,
+\emph{Theoretical Computer Science} 1026 (2025), 115010.
+\href{https://doi.org/10.1016/j.tcs.2024.115010}{doi:10.1016/j.tcs.2024.115010}.
+\bibitem{lwz} Z. Lin, X. Wu and S. Zhou,
+Approximately EFX and fPO allocations for bivalued chores,
+\emph{Proceedings of IJCAI}, 2025, pp.~3952--3960.
+\href{https://doi.org/10.24963/ijcai.2025/440}{doi:10.24963/ijcai.2025/440}.
+\end{thebibliography}
+\end{document}
