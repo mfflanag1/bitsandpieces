@@ -1,0 +1,18 @@
+{
+  "analytic_power_A_vs_B": 0.42290161161866624,
+  "simulated_power_A_vs_B": 0.4241,
+  "simulated_type_I": 0.050825,
+  "n_DESI_errors": 16,
+  "error_range_kms": [
+    0.9282241880649221,
+    4.532834239976861
+  ],
+  "A_B_likelihoods_relative_to_zero_missing_error_0": [
+    0.8892137669208533,
+    0.5917740311681604
+  ],
+  "A_B_likelihoods_relative_to_zero_missing_error_10": [
+    0.8892137669208533,
+    0.5917740311681604
+  ]
+}

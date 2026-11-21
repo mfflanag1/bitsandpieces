@@ -1,0 +1,68 @@
+{
+  "spherical_Plummer_max_fractional_variance_error": 0.00014615718031696368,
+  "Gaussian_log_score_error": 3.552713678800501e-15,
+  "strong_signal_control": {
+    "threshold_core": 0.0,
+    "threshold_cusp": 0.0,
+    "core": {
+      "power": 1.0,
+      "false_call": 0.0,
+      "forced_correct": 1.0
+    },
+    "cusp": {
+      "power": 1.0,
+      "false_call": 0.0,
+      "forced_correct": 1.0
+    }
+  },
+  "HST_design": {
+    "projected_radius_pc_min_median_max": [
+      115.71410369844135,
+      172.87734719719631,
+      243.71789665908847
+    ],
+    "median_ra_dec_error_kms": [
+      8.13464652,
+      7.971953589599999
+    ],
+    "overlap_1arcsec": 9
+  },
+  "LOS_and_quadrature_checks": {
+    "0": {
+      "systemic_and_gradients_per_300pc": [
+        111.16604649274272,
+        -0.056152148417598614,
+        -1.158577714926471
+      ],
+      "max_HST_diagonal_variance_refinement_frac": 5.8493028475936626e-05,
+      "binned_observed_to_predicted_LOS_rms": [
+        0.9635079353695876,
+        1.028133347766528,
+        0.8871087329680111,
+        1.011114334248638,
+        1.077554696444136,
+        0.9725893975226103,
+        1.0101390626871039,
+        0.9990247441341316
+      ]
+    },
+    "1": {
+      "systemic_and_gradients_per_300pc": [
+        111.13966064252418,
+        -0.07466444268572098,
+        -1.1877557422658553
+      ],
+      "max_HST_diagonal_variance_refinement_frac": 7.366833907673787e-05,
+      "binned_observed_to_predicted_LOS_rms": [
+        0.9084613136617846,
+        1.011532177373672,
+        0.8964457934160507,
+        1.0392922147735335,
+        1.1217678393306918,
+        1.015431648980191,
+        1.0435824658194808,
+        0.9835032900338696
+      ]
+    }
+  }
+}

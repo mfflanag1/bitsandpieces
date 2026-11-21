@@ -1,0 +1,51 @@
+{
+  "files": [
+    {
+      "file": "shape.pdf",
+      "url": "https://raw.githubusercontent.com/abonaca/gd1_spur/master/paper/param_search.pdf",
+      "sha256": "1fbccf36d705e53d3e7b422468b9b3fa83d3fe3a594010d9fe270c9a0c542aec"
+    },
+    {
+      "file": "pred.pdf",
+      "url": "https://raw.githubusercontent.com/abonaca/gd1_spur/master/paper/kinematic_predictions.pdf",
+      "sha256": "b551a9fc3bc50ab674fd4f6648c9c4b63758fa962dd88ae3b6ffadfb95872bcd"
+    },
+    {
+      "file": "spur.npz",
+      "url": "https://raw.githubusercontent.com/abonaca/spur_rv/master/data/spur_track.npz",
+      "sha256": "3e50a951e1c2f5d1a5799dd2203b063791cd45039763aff7ad36b9074f56c72f"
+    },
+    {
+      "file": "poly.npy",
+      "url": "https://raw.githubusercontent.com/abonaca/spur_rv/master/data/polytrack.npy",
+      "sha256": "8e2eb63702bb9912571d6494b1fa4017dbf1987a7317daedcf49c4d90a1bb3b5"
+    },
+    {
+      "file": "hecto.fits",
+      "url": "https://raw.githubusercontent.com/abonaca/spur_rv/master/data/catalog.fits",
+      "sha256": "66006047db255911227740cd76f6e1a8352d8150fdefa4bb86877d7c7c68af3c"
+    },
+    {
+      "file": "desi.zip",
+      "url": "https://zenodo.org/api/records/19889980/files/Jarvis_GD1_DESI_DR2_Zenodo.zip/content",
+      "sha256": "944efb59142e4b334af314dd42016eeb2facd8c69e68cc7d0089d072d2e8729e"
+    },
+    {
+      "file": "TdB_GD1_bestfit_sample",
+      "url": "https://raw.githubusercontent.com/tdboer/GD1_members/master/TdB_GD1_bestfit_sample",
+      "sha256": "39f3af6d5899bc5cdbac6847faf69360d8dae643d3651451d25d394561a205bb"
+    },
+    {
+      "file": "TdB_GD1_bestfit_sample_tightPM",
+      "url": "https://raw.githubusercontent.com/tdboer/GD1_members/master/TdB_GD1_bestfit_sample_tightPM",
+      "sha256": "4c1e69bd61e4e6592bdca8c20000a134b34de6c5026c386b343a1b0afac69f45"
+    },
+    {
+      "file": "dr1parent.csv",
+      "url": "https://datalab.noirlab.edu/tap/sync",
+      "sha256": "adee48f600ec169e995185146ca4ac76041a0d6827dc23254911e853ba2bfa6d"
+    }
+  ],
+  "DR1_query": "select m.source_id,m.targetid,m.target_ra,m.target_dec,m.feh,m.vrad_err,g.pmra,g.pmdec,g.pmra_error,g.pmdec_error,g.parallax,g.parallax_error,g.phot_g_mean_mag,g.bp_rp from desi_dr1.mws as m join gaia_dr3.gaia_source as g on m.source_id=g.source_id where m.target_ra between 146 and 164 and m.target_dec between 34 and 49 and m.rvs_warn=0 and m.feh between -3.98 and -1.65 and m.vrad_err between 0.01 and 10 and m.rr_spectype='STAR'",
+  "scope": "DR1 cross-check only. Primary is DESI pre-RV parent from DR2 supplementary release."
+}

@@ -1,0 +1,14 @@
+# Licence for text, figures and derived data
+
+Copyright (c) 2026 Maxwell Flanagan.
+
+The note (`note.md`, `note.pdf`), the README and the derived result files
+produced by this work are licensed under the Creative Commons Attribution 4.0
+International licence (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/legalcode
+
+Code files are licensed separately under the MIT licence in `LICENSE`.
+
+Third-party inputs (survey catalogues, proper-motion and velocity tables, and published
+model figures) are not included. They are fetched from their original sources by the
+scripts and remain under their providers' terms; cite the original publications
+listed in the note when using them.

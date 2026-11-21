@@ -1,0 +1,46 @@
+{
+  "design": {
+    "HST": 364,
+    "LOS": 422,
+    "Gaia": 422,
+    "HST_LOS_matches": 0,
+    "PM_unique": 786,
+    "HST_radius_pc": [
+      41.6727256266012,
+      91.37158617130413,
+      296.74908842688
+    ],
+    "all_PM_radius_pc": [
+      12.716917385435439,
+      112.53924855283009,
+      899.4412479995793
+    ],
+    "HST_median_error_kms": [
+      7.1326533761,
+      6.9529895631
+    ],
+    "Gaia_median_error_kms": [
+      72.63524450093085,
+      82.04497860265042
+    ]
+  },
+  "HST_only": true,
+  "scale": 1.0,
+  "resolved": false,
+  "seed": 918427,
+  "cal_per_truth": 3000,
+  "test_per_truth": 4000,
+  "templates": 512,
+  "threshold_core": -0.9960205134128612,
+  "threshold_cusp": 1.010524072274415,
+  "core": {
+    "power": 0.2325,
+    "false_call": 0.0425,
+    "forced_correct": 0.59575
+  },
+  "cusp": {
+    "power": 0.1425,
+    "false_call": 0.05425,
+    "forced_correct": 0.70375
+  }
+}
