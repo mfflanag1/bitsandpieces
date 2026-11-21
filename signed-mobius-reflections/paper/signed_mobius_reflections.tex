@@ -1,0 +1,553 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{microtype}
+\usepackage{hyperref}
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cM}{\mathcal M}
+\newcommand{\fS}{\mathfrak S}
+\DeclareMathOperator{\rad}{rad}
+
+\title[Truncated M\"obius sums on prime reflections]{Truncated M\"obius divisor sums\\ on prime reflections at a fixed even centre}
+\author{Maxwell Flanagan}
+\date{November 2026}
+
+\begin{document}
+
+\begin{abstract}
+For an even integer $N$ and a prime $p<N$ put $t=N-p$ and $M_u(t)=\sum_{d\mid t,\,d\le u}\mu(d)$.
+We show that, uniformly at every sufficiently large even $N$ and for $N^{0.3}\le u\le N^{0.51}$,
+\[
+\sum_{p<N}\log p\,|M_u(N-p)|\ll N\fS(N)\,(\log N)^{-\delta}(\log\log N)^{2\delta},
+\qquad \delta=1-\frac{1+\log\log 2}{\log 2},
+\]
+where $\fS(N)$ is the binary Goldbach singular series, and that on dyadic averages over $N$, at the cutoff $u=\sqrt N/(\log N)^C$, both the positive and the negative parts of $M_u(N-p)$ have total mass $X^2(\log X)^{-\delta+o(1)}$ for $X\le N\le2X$. We deduce that moving the divisor cutoff in a logarithmically weighted sum to the square root of the radical of $N-p$, independently for each $p$, costs $o(N\fS(N))$. This gives an identity in which every reflection $N-p$ with an odd number $\ge3$ of distinct prime factors has weight exactly zero. We also prove an exponential bound for the contribution of reflections with many distinct prime factors, and record a fractional-moment bound for $M_Y$ that follows directly from work of Granville, Koukoulopoulos and Maynard. None of these results bears on whether $N$ is a sum of two primes.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}
+
+\subsection{Notation}
+Throughout, $N$ is a large even integer, $L=\log N$, $p$ (and $p'$) denote primes, $t=N-p$,
+\[
+\fS(N)=2\prod_{q>2}\Bigl(1-\frac1{(q-1)^2}\Bigr)\prod_{q\mid N,\ q>2}\frac{q-1}{q-2},\qquad \cM=\cM(N)=N\fS(N),
+\]
+so that $\cM$ is the main term predicted for $\sum_{p+p'=N}\log p\log p'$. We write $\omega(n)$ and $\Omega(n)$ for the number of distinct prime factors and of prime factors with multiplicity, $P^+(n),P^-(n)$ for the largest and smallest prime factor ($P^-(1)=\infty$), $\rad(n)$ for the product of the distinct primes dividing $n$, and $\Lambda$ for the von Mangoldt function. For $u\ge0$ and $n\ge1$,
+\[
+M_u(n)=\sum_{d\mid n,\ d\le u}\mu(d),\qquad
+\Lambda_u(n)=\sum_{d\mid n,\ d\le u}\mu(d)\log\frac ud\quad(u\ge1).
+\]
+Both depend on $n$ only through $\rad(n)$, and $\Lambda_u(n)=\int_1^u M_z(n)\,dz/z$. Finally
+\[
+\delta=1-\frac{1+\log\log2}{\log2}=0.0860713320\ldots
+\]
+is the exponent of Erd\H{o}s, Tenenbaum and Ford for integers with a divisor in a dyadic interval \cite{Ford08}. All implied constants are absolute unless a dependence is indicated; in particular they do not depend on $N$.
+
+\subsection{Absolute first moment at a fixed centre}
+
+\begin{theorem}\label{thm:upper}
+There is an absolute $N_0$ such that the following holds for every even $N\ge N_0$. Let $s=1$ or let $s\le N^{1/12}$ be prime. Let $E_2\in[N^{0.3},N^{0.51}]$ and let $E_1=0$ or $E_1\in[N^{0.3},E_2)$. Then
+\[
+\sum_{\substack{p<N\\ s\mid N-p}}\log p\,\Bigl|\sum_{\substack{e\mid N-p,\ (e,s)=1\\ E_1<e\le E_2}}\mu(e)\Bigr|
+\ll\frac{\cM}{\varphi(s)}\,L^{-\delta}(\log L)^{2\delta}.
+\]
+In particular, uniformly for $N^{0.3}\le u\le N^{0.51}$,
+\begin{equation}\label{eq:unmarked}
+\sum_{p<N}\log p\,|M_u(N-p)|\ll \cM L^{-\delta}(\log L)^{2\delta}.
+\end{equation}
+\end{theorem}
+
+The trivial bound for the left side of \eqref{eq:unmarked} is $\cM$ times a power of $L$ (the divisor function), and the expected size of $\sum_p\log p\,\mathbf 1[M_u(N-p)\ne0]$, by analogy with the integers \cite[(1.4)]{GKM}, is $\cM L^{-\delta+o(1)}$. Theorem~\ref{thm:upper} therefore says that at \emph{every} even centre the prime reflections carry no more absolute mass than the integers do on average, up to powers of $\log L$.
+
+For a prime $s$ dividing $t$ and any $u\ge1$, splitting squarefree divisors of $t$ according to whether they contain $s$ gives
+\begin{equation}\label{eq:tag}
+\sum_{\substack{e\mid t,\ (e,s)=1\\ u/s<e\le u}}\mu(e)=M_u(t).
+\end{equation}
+Thus the ``marked'' sums in Theorem~\ref{thm:upper} all reduce to the single value $M_u(t)$. Summing Theorem~\ref{thm:upper} over the marks gives:
+
+\begin{corollary}\label{cor:marked}
+Let $Y=N^{1/12}$, $N^{0.4}\le Q\le N^{0.51}$ and $\omega_Y(t)=\#\{s\le Y\text{ prime}:s\mid t\}$. Then
+\[
+R(N):=\frac12\sum_{p<N}\log p\,\log t\sum_{\substack{s\le Y\\ s\mid t}}\ \sum_{\substack{e\mid t,\ (e,s)=1\\ Q/s<e\le Q}}\mu(e)
+=\frac12\sum_{p<N}\log p\,\log t\ \omega_Y(t)M_Q(t),
+\]
+and
+\[
+\frac12\sum_{p<N}\log p\,\log t\ \omega_Y(t)\,|M_Q(t)|\ll\cM L^{1-\delta}(\log L)^{1+2\delta}.
+\]
+\end{corollary}
+
+\subsection{The exponent is sharp for absolute values}
+
+\begin{theorem}\label{thm:lower}
+Fix $C\ge0$, put $q_C(x)=\sqrt x/(\log x)^C$ and $Q_N=\lfloor q_C(N)\rfloor$. Let $X$ be large and $L=\log X$. For each choice of sign,
+\[
+\sum_{\substack{X\le N\le2X\\ N\ \mathrm{even}}}\ \sum_{p<N}\log p\,\bigl(M_{Q_N}(N-p)\bigr)_{\pm}\gg_C X^2L^{-\delta}(\log L)^{-3/2},
+\]
+where $x_+=\max(x,0)$ and $x_-=\max(-x,0)$. Consequently, with the notation of Corollary~\ref{cor:marked}, $\sum_N\frac12\sum_p\log p\log t\,\omega_Y(t)(M_{Q_N}(t))_\pm\gg_C X^2L^{1-\delta}(\log L)^{-3/2}$.
+\end{theorem}
+
+Since $\sum_{N\le2X}\fS(N)\ll X$, Theorem~\ref{thm:upper} shows that the left side is also $\ll X^2L^{-\delta}(\log L)^{2\delta}$. So the exponent $\delta$ is optimal for any estimate that takes absolute values of $M_u(N-p)$ row by row, even after averaging over $N$. Theorem~\ref{thm:lower} gives no lower bound for the \emph{signed} sum $\sum_p\log p\,M_u(N-p)$ (which is $O_A(N/L^A)$ for $u\le\sqrt N/L^{C(A)}$ by Bombieri--Vinogradov) or for its weighted variants at any individual $N$.
+
+\subsection{Moving the cutoff to the square root of the radical}
+
+Put $K(1)=0$ and, for $t>1$ with $D=\rad(t)$,
+\[
+K(t)=\Lambda_{\sqrt D}(t)=\sum_{d\mid D,\ d\le\sqrt D}\mu(d)\log\frac{\sqrt D}{d}.
+\]
+
+\begin{theorem}\label{thm:radical}
+Uniformly for even $N\to\infty$,
+\[
+\sum_{p<N}\log p\,K(N-p)=\cM+O\bigl(\cM L^{-\delta}(\log L)^{1+2\delta}\bigr).
+\]
+\end{theorem}
+
+The point is that the cutoff $\sqrt{\rad(N-p)}$ depends on $p$; Bombieri--Vinogradov alone handles a common cutoff $\sqrt N/L^C$, and Theorem~\ref{thm:upper} pays for the movement.
+
+\begin{lemma}\label{lem:kernel}
+Let $t>1$, $D=\rad(t)$ and $k=\omega(D)$.
+\begin{enumerate}
+\item If $k$ is odd then $K(t)=\Lambda(D)/2$. Thus $K(t)=0$ if $k\ge3$ is odd, and $K(t)=\frac12\log q$ if $t=q^j$.
+\item If $D=q_1q_2$ with $q_1<q_2$ then $K(t)=\log q_1$.
+\item If $k\ge3$ and the largest prime factor of $D$ exceeds the product of the others, then $K(t)=0$.
+\item If $k=4$ and $x_1<x_2<x_3<x_4$ are the logarithms of the prime factors of $D$, then $K(t)=-\max\bigl(0,\min(2x_1,\ x_1+x_2+x_3-x_4)\bigr)\le0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{corollary}\label{cor:goldbach}
+Let $G(N)=\sum_{p+p'=N}\log p\log p'$ (ordered pairs) and
+\[
+E_{\rm even}(N)=\sum_{\substack{p<N\\ \omega(N-p)\ \mathrm{even},\ \ge2}}\log p\,K(N-p).
+\]
+Then
+\[
+\tfrac12G(N)=\cM-E_{\rm even}(N)+O\bigl(\cM L^{-\delta}(\log L)^{1+2\delta}\bigr).
+\]
+\end{corollary}
+
+Corollary~\ref{cor:goldbach} is an identity, not a lower bound for $G(N)$. The quantity $E_{\rm even}$ contains positive terms (order two) and nonpositive terms (order four), and reflections with six or more prime factors can have either sign; Section~\ref{sec:numerics} shows examples. In the computations of Section~\ref{sec:numerics}, $E_{\rm even}(N)\approx\cM/2$, as Corollary~\ref{cor:goldbach} requires when $G(N)\approx\cM$. A uniform bound $E_{\rm even}(N)\le(1-\varepsilon)\cM$ would imply that every large even $N$ is a sum of two primes; we do not prove any such bound, and we know of no route to one.
+
+\subsection{Reflections with many prime factors}
+
+\begin{theorem}\label{thm:tail}
+Fix $C\ge0$ and let $Q=\lfloor\sqrt N/L^C\rfloor$.
+\begin{enumerate}
+\item For each fixed $1<z<3/(2\sqrt2)$, uniformly in even $N$,
+\(\displaystyle\sum_{p<N}\log p\ z^{\omega(N-p)}|\Lambda_Q(N-p)|\ll_{z,C}\cM.\)
+\item $\displaystyle\sum_{p<N}\log p\ (1.005)^{\omega(N-p)}|K(N-p)|\ll\cM$. Hence, uniformly in $k\ge1$ and even $N$,
+\[
+\sum_{\substack{p<N\\ \omega(N-p)\ge k}}\log p\,|K(N-p)|\ll 1.005^{-k}\cM.
+\]
+\end{enumerate}
+\end{theorem}
+
+The constants in Theorem~\ref{thm:tail} are ineffective in practice (they are enormous) and give no useful numerical bound for small $k$.
+
+\subsection{Fractional moments over smooth integers}
+The exponent $1-\delta$ in Corollary~\ref{cor:marked} is the exponent of the harmonic first moment of $M_Y$ over $Y$-smooth integers. The following is a direct corollary of two results of Granville, Koukoulopoulos and Maynard \cite{GKM}: their support estimate (1.4) and their tilted second moment, Theorem~10.1(b).
+
+\begin{proposition}\label{prop:moments}
+Let $\beta_*=2\log(1/\log2)/\log2=1.0575327458\ldots$. For each fixed $0<\beta\le\beta_*$ and all large $Y$,
+\[
+\frac{(\log Y)^{1-\delta}}{(\log\log Y)^{3/2}}\ll\sum_{P^+(n)\le Y}\frac{|M_Y(n)|^\beta}{n}\ll_\beta(\log Y)^{1-\delta}(\log\log Y)^{O(1)}.
+\]
+\end{proposition}
+
+We include Proposition~\ref{prop:moments} because it identifies the exponent and because we did not find it stated in the sources listed in Remark~\ref{rem:prior}; it requires no idea beyond \cite{GKM}. We do not know whether the same exponent persists for $\beta>\beta_*$.
+
+\begin{remark}[What is and is not new]\label{rem:prior}
+The exponent $\delta$ comes from Ford's work on divisors in intervals \cite{Ford08}, and the support estimate for $M_R(n)$ over integers is \cite[(1.4)]{GKM}, which sharpens Hall and Tenenbaum \cite{HT88}; Erd\H{o}s and Hall \cite{EH80} studied $M_R(n)$ itself, and Dress, Iwaniec and Tenenbaum \cite{DIT83} and de la Bret\`eche, Dress and Tenenbaum \cite{BDT19} its mean square. Proposition~\ref{prop:moments} is a corollary of \cite{GKM}. The ingredients of Theorems~\ref{thm:upper}--\ref{thm:tail} are standard (upper bound sieves, Bombieri--Vinogradov, a Plancherel computation, Ford's exponent through \cite{GKM}); what we have not found in the sources checked is the fixed-centre uniformity over prime reflections, the transfer of the cutoff to $\sqrt{\rad(N-p)}$ with the resulting vanishing on odd orders, and the exponential tail. The sources consulted during this work are \cite{GKM,Ford08,EH80,DIT83,BDT19} and Koukoulopoulos's work on divisors of shifted primes \cite{Kou10}, together with keyword searches; access to \cite{HT88} was incomplete. A specialist may regard Theorems~\ref{thm:upper} and~\ref{thm:lower} as routine once the problem is posed.
+\end{remark}
+
+\begin{remark}[A weaker variant]
+An earlier version of this work treated
+\[
+\sum_{N^{0.48}<m\le N^{0.49}}\ \sum_{dm\in[N/2,3N/4]}\mu(d)\frac{\log m}{\log dm}F(N-dm)
+\]
+for bounded $F$ supported on integers free of prime factors below $N^\rho$, and obtained the bound $N L^{-1-\epsilon}$ for every $\epsilon<\delta/2$, using the mean square of \cite{BDT19} and \cite[Proposition~5.1]{GKM} via Cauchy--Schwarz. Theorem~\ref{thm:upper} has the exponent $\delta$ rather than $\delta/2$ for the closely related unweighted sums over prime reflections. We do not include that variant or its proof here.
+\end{remark}
+
+\subsection{Organization}
+Section~\ref{sec:tools} collects the inputs. Theorem~\ref{thm:upper} and Corollary~\ref{cor:marked} are proved in Section~\ref{sec:upper}, Theorem~\ref{thm:lower} in Section~\ref{sec:lower}, Theorem~\ref{thm:radical}, Lemma~\ref{lem:kernel} and Corollary~\ref{cor:goldbach} in Section~\ref{sec:radical}, Theorem~\ref{thm:tail} in Section~\ref{sec:tail}, and Proposition~\ref{prop:moments} in Section~\ref{sec:moments}. Section~\ref{sec:numerics} lists the computer checks, and Section~\ref{sec:limits} the limitations.
+
+\section{Inputs}\label{sec:tools}
+
+\begin{lemma}[Upper bound sieve {\cite[Lemma~3.2]{TT}}]\label{lem:sieve}
+Let $x\ge2$ and for each prime $q\le x$ let $0\le\omega(q)\le2$. If $E\subset\{n\le x\}$ avoids at least $\omega(q)$ residue classes modulo $q$ for each $q\le x$, then $\#E\ll x\prod_{q\le x}(1-\omega(q)/q)$, with an absolute implied constant.
+\end{lemma}
+In \cite{TT} the hypothesis is $\omega(q)\ll1$ and the constant depends on that bound. We apply the lemma to subsets of arbitrary intervals of length $x$ (after translation) and with $\omega(q)=0$ for all $q$ above a sifting limit.
+
+\begin{lemma}[Bombieri--Vinogradov {\cite[Ch.~28]{Dav}}]\label{lem:BV}
+For every $A>0$ there is $B=B(A)$ such that, with $\theta(x;d,a)=\sum_{p\le x,\ p\equiv a\,(d)}\log p$,
+\(\sum_{d\le x^{1/2}(\log x)^{-B}}\max_{(a,d)=1}|\theta(x;d,a)-x/\varphi(d)|\ll_A x(\log x)^{-A}.\)
+\end{lemma}
+
+\begin{lemma}[Goldston--Yildirim {\cite[Lemma~2.1]{GY03}}, as stated in {\cite[Lemma~1]{HL}}]\label{lem:GY}
+There is an absolute $c>0$ such that for every positive integer $N$ and real $R$ with $\log N\ll\log R$,
+\[
+\sum_{d\le R,\ (d,N)=1}\frac{\mu(d)}{\varphi(d)}\log\frac Rd=\fS(N)+O(e^{-c\sqrt{\log R}}).
+\]
+\end{lemma}
+
+\begin{lemma}[Zeta function {\cite[\S6.1]{MV}}]\label{lem:zeta}
+For $\sigma\ge1$ and $|\tau|\ge1$, $|\zeta(\sigma+i\tau)|^{\pm1}\ll\log(2+|\tau|)$. For $1\le\sigma\le2$ and $0<|\tau|\le2$, $|\zeta(\sigma+i\tau)|\asymp|\sigma-1+i\tau|^{-1}$.
+\end{lemma}
+
+We also use Mertens' theorems, the prime number theorem with the classical error term $\pi(x)=\mathrm{li}(x)+O(xe^{-c\sqrt{\log x}})$, and, for every $V\ge\log2$, the estimate
+\begin{equation}\label{eq:cosine}
+\sum_{q\le e^V}\frac{\cos(\tau\log q)}{q}=\log|\zeta(1+1/V+i\tau)|+O(1),
+\end{equation}
+uniformly in $\tau$; this follows from the Euler product, $\sum_{q\le e^V}(1-q^{-1/V})/q\ll1$, $\sum_{q>e^V}q^{-1-1/V}\ll1$ and absolute convergence over higher prime powers.
+
+\begin{lemma}[{\cite[(1.4)]{GKM}}]\label{lem:GKMsupport}
+For $R$ sufficiently large and $x\ge R^{5/2}$,
+\(\#\{n\le x: M_R(n)\ne0\}\asymp x(\log R)^{-\delta}(\log\log R)^{-3/2}.\)
+\end{lemma}
+
+\begin{lemma}[{\cite[Theorem~10.1(b)]{GKM}} with $k=1$, $A=0$]\label{lem:GKMmoment}
+For fixed $\varepsilon>0$ and $1/2\le v\le2-\varepsilon$,
+\[
+\prod_{q\le R}\Bigl(1-\frac1q\Bigr)\sum_{P^+(n)\le R}\frac{v^{\Omega(n)}M_R(n)^2}{n}\ll_\varepsilon(\log R)^{2v-2}(\log\log R)^{O(1)}.
+\]
+\end{lemma}
+In \cite{GKM} the function $M_{f_0}(n;R)$ with $f_0=\mathbf 1_{(-\infty,1]}$ equals our $M_R(n)$, and the hypothesis $A\le\frac1{2k}\binom{2k}k-1$ reads $0\le0$ when $k=1$, $A=0$.
+
+\section{Proof of Theorem~\ref{thm:upper} and Corollary~\ref{cor:marked}}\label{sec:upper}
+
+Fix $w=\exp(L/(\log L)^2)$ and $V=\log w=L/(\log L)^2$. For a squarefree $a$ let
+\[
+g_a(x)=\sum_{l\mid a,\ \log l\le x}\mu(l)\qquad(x\in\mathbb R),\qquad g_a(-\infty)=0.
+\]
+If $a>1$ then $g_a$ vanishes outside $[0,\log a)$, because $\sum_{l\mid a}\mu(l)=0$; and $g_1=\mathbf 1_{[0,\infty)}$. Put $c_q=\sum_{j\ge1}1/\varphi(q^j)=q/(q-1)^2$ and $W(a)=\prod_{q\mid a}c_q$.
+
+\subsection{Two counting lemmas}
+
+\begin{lemma}\label{lem:roughint}
+Let $N$ be large, $2\le y\le N^{0.01}$, $V_y=\log y$, and let $N^{0.28}\le A_1<A_2\le N$ with $A_2-A_1\ge N^{0.28}$. Then $(A_1,A_2]$ is the disjoint union of intervals $J=(B_1,B_2]$ with $B_2/B_1\le4$ and
+\[
+\sum_{\substack{d\in J\\ P^-(d)>y}}\frac1{\varphi(d)}\ll\frac{\log(B_2/B_1)}{V_y}.
+\]
+\end{lemma}
+
+\begin{proof}
+If $A_2\le4A_1$ take the single piece $(A_1,A_2]$. Otherwise let $I\ge1$ be the largest integer with $A_12^{I+1}<A_2$ and use the pieces $(A_12^{i},A_12^{i+1}]$, $0\le i<I$, and $(A_12^{I},A_2]$; the last has ratio in $(2,4]$. Every piece has $B_2/B_1\le4$ and length $H=B_2-B_1\ge N^{0.28}$.
+
+Since $d/\varphi(d)=\sum_{h\mid d}\mu^2(h)/\varphi(h)$ and every divisor of a $y$-rough $d$ is $y$-rough,
+\[
+\sum_{\substack{d\in J\\P^-(d)>y}}\frac d{\varphi(d)}=\sum_{P^-(h)>y}\frac{\mu^2(h)}{\varphi(h)}\,\#\bigl\{d'\in J/h:P^-(d')>y\bigr\}.
+\]
+For $h\le N^{0.1}$ the interval $J/h$ has length $H/h\ge N^{0.18}\ge y$, and Lemma~\ref{lem:sieve} (one class modulo each $q\le y$) with Mertens gives $\ll H/(hV_y)$ elements; these $h$ contribute $\ll(H/V_y)\sum_h1/(h\varphi(h))\ll H/V_y$. For $h>N^{0.1}$ use the trivial count $H/h+1$ and $h\le N$: the contribution is $\le H\sum_{h>N^{0.1}}1/(h\varphi(h))+\sum_{h\le N}1/\varphi(h)\ll HN^{-0.1}L+L=o(H/V_y)$. Hence $\sum_{d\in J}1/\varphi(d)\le B_1^{-1}\sum_{d\in J}d/\varphi(d)\ll(B_2/B_1-1)/V_y\le3\log(B_2/B_1)/V_y$, using $x-1\le3\log x$ for $1<x\le4$.
+\end{proof}
+
+\begin{lemma}\label{lem:twoform}
+Let $N$ be large and even, $2\le y\le N^{0.01}$, $V_y=\log y$, and let $K\le N^{0.61}$ be a positive integer with $(K,N)=1$. Then
+\[
+\sum_{\substack{u\le N/K,\ P^-(u)>y\\ N-Ku\text{ prime},\ N-Ku>N^{0.1}}}\log(N-Ku)\ll\frac{\cM}{\varphi(K)\,V_y}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $U=N/K\ge N^{0.39}$. The $u$ counted avoid $0\bmod q$ for $q\le y$, and avoid the root of $N-Ku\equiv0\bmod q$ for $q\le N^{0.01}$ with $q\nmid K$ (because $N-Ku$ is a prime exceeding $N^{0.01}$). For $q\le y$ with $q\nmid NK$ these are two distinct classes, and $1-2/q\le(1-1/q)^2$. For $q\mid N$ the two classes coincide, and for $q\mid K$ only one class is used; each such prime costs at most a factor $(1-1/q)^{-1}$ relative to $\prod_{q\le y}(1-1/q)\prod_{q\le N^{0.01}}(1-1/q)$. By Lemma~\ref{lem:sieve} and Mertens the number of $u$ is
+\[
+\ll\frac U{V_y}\cdot\frac1L\cdot\frac N{\varphi(N)}\cdot\frac K{\varphi(K)}.
+\]
+Multiply by $\log(N-Ku)\le L$ and use $N/\varphi(N)\ll\fS(N)$ (compare Euler factors; $N$ is even).
+\end{proof}
+
+\subsection{An edge estimate}
+
+\begin{lemma}\label{lem:edge}
+Let $a>1$ be squarefree with $a\le N^{0.01}$ and let $E\in[N^{0.3},N^{0.51}]$. Then
+\[
+\sum_{P^-(d)>w}\frac{|g_a(\log(E/d))|}{\varphi(d)}\ll\frac{\|g_a\|_1}{V}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $1=l_0<l_1<\dots<l_m=a$ be the divisors of $a$. For $d\in I_i:=(E/l_{i+1},E/l_i]$ the set $\{l\mid a:l\le E/d\}$ is $\{l_0,\dots,l_i\}$, so $g_a(\log(E/d))=c_i:=\sum_{j\le i}\mu(l_j)$; for $d>E$ or $d\le E/a$ the value is $0$. Hence $\|g_a\|_1=\sum_i|c_i|\log(l_{i+1}/l_i)$. Each $I_i$ lies in $[N^{0.29},N]$ and has length $E/l_i-E/l_{i+1}\ge E/a^2\ge N^{0.28}$, so Lemma~\ref{lem:roughint} (with $y=w$) bounds the reciprocal-totient sum over $w$-rough $d\in I_i$ by $\ll\log(l_{i+1}/l_i)/V$. Sum over $i$.
+\end{proof}
+
+\subsection{The Fourier estimate}
+
+\begin{proposition}\label{prop:fourier}
+With $a$ running over squarefree integers $>1$ with $P^+(a)\le w$,
+\[
+\sum_{a>1}W(a)\|g_a\|_1\ll V^{2-\delta}.
+\]
+\end{proposition}
+
+\begin{proof}
+Put $\alpha=1/\log2$, $h=2\log2$ and $\lambda=2\alpha\log\alpha-1=0.0575\ldots\in(0,1)$, so that $h2^\lambda=2\log2\cdot\alpha^2/2=\alpha$ and $2/h=\alpha$. Write $k=\omega(a)$, $r=P^-(a)$ and $T(a)$ for the measure of the support of $g_a$. By Cauchy--Schwarz on each $g_a$ and then over $a$,
+\[
+\sum_{a>1}W(a)\|g_a\|_1\le\Bigl(\sum_{a>1}W(a)h^{k}T(a)\Bigr)^{1/2}\Bigl(\sum_{a>1}W(a)h^{-k}\|g_a\|_2^2\Bigr)^{1/2}=:(S_1S_2)^{1/2}.
+\]
+
+\emph{The first sum.} Pairing $l$ with $rl$ for $l\mid a/r$ writes $g_a=\sum_{l\mid a/r}\mu(l)\mathbf 1_{[\log l,\log l+\log r)}$, so $T(a)\le\min(\log a,2^{k-1}\log r)\le(\log a)^{1-\lambda}2^{\lambda k}(\log r)^\lambda$. Fix $r$. The weights $W(a)\alpha^k$ on squarefree $a$ with $P^-(a)=r$, $P^+(a)\le w$ have total mass $\alpha c_r\prod_{r<q\le w}(1+\alpha c_q)\ll r^{-1}(V/\log r)^\alpha$ by Mertens, uniformly in $r$. Under the normalized measure the primes $q\in(r,w]$ occur independently with probabilities $\alpha c_q/(1+\alpha c_q)$, so the mean of $\log a$ is $\le\log r+\alpha\sum_{q\le w}c_q\log q\ll V$, and by Jensen the mean of $(\log a)^{1-\lambda}$ is $\ll V^{1-\lambda}$. Therefore
+\[
+S_1\ll V^{1-\lambda+\alpha}\sum_{r\ \mathrm{prime}}\frac{(\log r)^{\lambda-\alpha}}{r}\ll V^{1-\lambda+\alpha},
+\]
+the series converging because $\alpha>\lambda$.
+
+\emph{The second sum.} The distributional derivative of $g_a$ is $\sum_{l\mid a}\mu(l)\delta_{\log l}$, and $g_a$ is compactly supported for $a>1$, so by Plancherel $\|g_a\|_2^2=\frac1{2\pi}\int_{\mathbb R}\prod_{q\mid a}|1-q^{i\tau}|^2\,d\tau/\tau^2$. Summing the nonnegative integrands,
+\[
+S_2=\frac1{2\pi}\int_{\mathbb R}\Bigl[\prod_{q\le w}\bigl(1+h^{-1}c_q|1-q^{i\tau}|^2\bigr)-1\Bigr]\frac{d\tau}{\tau^2}.
+\]
+For $|\tau|\le1/V$, $|1-q^{i\tau}|^2\le\tau^2\log^2q$ and $\sum_{q\le w}c_q\log^2q\ll V^2$ give a bracket $\ll\tau^2V^2$, hence a contribution $\ll V$. For $|\tau|\ge1/V$, the logarithm of the product is at most $\frac2h\sum_{q\le w}\frac{1-\cos(\tau\log q)}q+O(1)$, so by \eqref{eq:cosine} and Mertens the product is $\ll V^{2/h}|\zeta(1+1/V+i\tau)|^{-2/h}$. By Lemma~\ref{lem:zeta} this is $\ll V^{\alpha}|\tau|^{\alpha}$ for $1/V\le|\tau|\le1$ and $\ll V^\alpha\log^\alpha(2+|\tau|)$ for $|\tau|\ge1$. Since $\alpha>1$, $\int_{1/V}^1\tau^{\alpha-2}d\tau\ll1$, and the contribution is $\ll V^\alpha$. Thus $S_2\ll V^\alpha$.
+
+Finally $(S_1S_2)^{1/2}\ll V^{(1-\lambda+2\alpha)/2}$, and $(1-\lambda+2\alpha)/2=1+\alpha-\alpha\log\alpha=1+\frac{1+\log\log2}{\log2}=2-\delta$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:upper}}
+Write $t=N-p=sn$ (when $s=1$, $n=t$), $n=bm$ with $b$ the $w$-smooth part of $n$ and $P^-(m)>w$, and let $a$ be $\rad(b)$ with the prime $s$ removed if $s\mid\rad(b)$. A squarefree $e\mid t$ with $(e,s)=1$ divides $n$, and factors uniquely as $e=ld$ with $l\mid a$, $d\mid m$, $(d,s)=1$. Hence the inner sum in Theorem~\ref{thm:upper} equals
+\begin{equation}\label{eq:split}
+S(t)=\sum_{\substack{d\mid m,\ (d,s)=1}}\mu(d)\bigl[g_a(\log(E_2/d))-g_a(\log(E_1/d))\bigr],
+\end{equation}
+with $g_a(\log(0/d))=0$. (This identity is checked by \texttt{shell\_identities.py}.)
+
+\emph{Discarded rows.} If $p\le N^{0.1}$ or $p\mid N$, then $|S(t)|\le\tau(t)=N^{o(1)}$, and these rows contribute $N^{0.1+o(1)}$. If $b>B:=N^{0.01}$, bound $|S(t)|\le\tau(t)\le\tau(s)\tau(b)\tau(m)$ and forget that $p$ is prime and $m$ is rough: the contribution is
+\[
+\le2L\sum_{\substack{b>B\\P^+(b)\le w}}\tau(b)\sum_{m\le N/(sb)}\tau(m)\ll\frac{NL^2}s\sum_{\substack{b>B\\P^+(b)\le w}}\frac{\tau(b)}b.
+\]
+By Rankin's bound with exponent $1/V$, the last sum is at most $B^{-1/V}\prod_{q\le w}(1-q^{-1+1/V})^{-2}\ll e^{-0.01(\log L)^2}V^{2e}$, since $q^{1/V}\le e$. Both discarded parts are $\ll\cM L^{-10}/\varphi(s)$.
+
+\emph{Main rows.} Now $b\le N^{0.01}$, $p>N^{0.1}$, $p\nmid N$, hence $(sbd,N)=1$ for every $d\mid m$. Each pair $(p,d)$ with $d\mid m$ corresponds to $u=m/d$ with $t=sbdu$, $P^-(u)>w$, and $N-sbdu=p$ prime $>N^{0.1}$. Taking absolute values in \eqref{eq:split} and applying Lemma~\ref{lem:twoform} with $y=w$, $K=sbd\le N^{1/12+0.01+0.51}$ and $\varphi(K)\ge\varphi(s)\varphi(b)\varphi(d)$, the main rows contribute
+\[
+\ll\frac{\cM}{\varphi(s)V}\sum_{b\le B}\frac1{\varphi(b)}\sum_{P^-(d)>w}\frac{|g_a(\log(E_2/d))|+|g_a(\log(E_1/d))|}{\varphi(d)}\qquad(a>1),
+\]
+and, when $a=1$, $\ll\frac{\cM}{\varphi(s)V}\sum_{b}\frac1{\varphi(b)}\sum_{d\le N,\,P^-(d)>w}\frac1{\varphi(d)}$. In the latter case $b=1$ or $b$ is a power of $s$, so $\sum_b1/\varphi(b)\le1+c_s\le3$; and $\sum_{d\le N,P^-(d)>w}1/\varphi(d)\le\prod_{w<q\le N}(1+c_q)\ll L/V$. So the case $a=1$ costs $\ll\cM L/(\varphi(s)V^2)$.
+
+For $a>1$, Lemma~\ref{lem:edge} (applied for $E=E_2$, and for $E=E_1$ when $E_1>0$; note $a\le b\le N^{0.01}$) bounds the inner sum by $\ll\|g_a\|_1/V$. The $b$ with a given $a$ are the $w$-smooth $b$ with $\rad(b)\in\{a,as\}$, and $\sum1/\varphi(b)$ over them is at most $(1+c_s)W(a)\le3W(a)$. Relaxing $b\le B$ and applying Proposition~\ref{prop:fourier}, the case $a>1$ costs $\ll\cM V^{-2}\cdot V^{2-\delta}/\varphi(s)$.
+
+Altogether the left side of Theorem~\ref{thm:upper} is $\ll\frac{\cM}{\varphi(s)}\bigl(V^{-\delta}+L/V^2\bigr)+\frac{\cM}{\varphi(s)L^{10}}$. Since $V=L/(\log L)^2$, $V^{-\delta}=L^{-\delta}(\log L)^{2\delta}$ dominates. For \eqref{eq:unmarked} take $s=1$, $E_1=0$, $E_2=u$. \qed
+
+\subsection{Proof of Corollary~\ref{cor:marked}}
+Identity \eqref{eq:tag}: the squarefree $f\mid t$ with $f\le u$ are the $e$ and the $se$ with $(e,s)=1$, $e\le u$ resp.\ $e\le u/s$, and $\mu(se)=-\mu(e)$. So $M_u(t)=\sum_{e\le u}\mu(e)-\sum_{e\le u/s}\mu(e)$, both sums over $e\mid t$ with $(e,s)=1$, which is the left side of \eqref{eq:tag}. This gives the formula for $R(N)$. For the bound, $\log t\le L$, and for each prime $s\le Y$ Theorem~\ref{thm:upper} applies with $E_1=Q/s\ge N^{0.4-1/12}\ge N^{0.3}$ and $E_2=Q$; summing $1/\varphi(s)$ over $s\le Y$ gives a factor $\ll\log L$. \qed
+
+\section{Proof of Theorem~\ref{thm:lower}}\label{sec:lower}
+
+Write $V_0(b,R)=M_R(b)=\sum_{l\mid b,\ l\le R}\mu(l)$, with $V_0(b,R)=0$ for $R<1$. If $b>1$ then $V_0(b,R)=0$ for $R\ge b$, and
+\begin{equation}\label{eq:intV}
+\int_1^bV_0(b,R)\frac{dR}R=\sum_{l\mid b}\mu(l)\log\frac bl=\Lambda(b).
+\end{equation}
+
+\begin{lemma}\label{lem:oddharm}
+For large $X$, with $L=\log X$,
+\[
+\sum_{\substack{X^{0.001}<b\le X^{0.002}\\ b\ \mathrm{odd},\ \omega(b)\ge2}}\frac1b\int_1^b|V_0(b,R)|\frac{dR}R\gg L^{2-\delta}(\log L)^{-3/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $R\in[X^{0.00012},X^{0.00018}]$. For $u\in[X^{0.0013},X^{0.0018}]$ we have $u\ge R^{5/2}$, so Lemma~\ref{lem:GKMsupport} applies. Integrating it against $du/u^2$,
+\[
+L^{1-\delta}(\log L)^{-3/2}\ll\int_{X^{0.0013}}^{X^{0.0018}}\#\{n\le u:M_R(n)\ne0\}\frac{du}{u^2}\le X^{-0.0001}+\sum_{\substack{X^{0.0012}<n\le X^{0.0018}\\M_R(n)\ne0}}\frac1n,
+\]
+since each $n$ receives weight $\int_{\max(n,X^{0.0013})}^{X^{0.0018}}du/u^2\le\min(1/n,X^{-0.0013})$. Write $n=2^jb$ with $b$ odd. Splitting squarefree divisors according to the factor $2$ gives
+\begin{equation}\label{eq:twoadic}
+M_R(2^jb)=M_R(b)-\mathbf 1_{j\ge1}M_{R/2}(b).
+\end{equation}
+The $n$ in the range with $b\le X^{0.001}$ have $2^j\ge X^{0.0002}$ and total harmonic mass $\ll LX^{-0.0002}$. For the others $b\in(X^{0.001},X^{0.0018}]$ and, by \eqref{eq:twoadic}, $|M_R(b)|+|M_{R/2}(b)|\ge1$. Summing $2^{-j}$,
+\[
+L^{1-\delta}(\log L)^{-3/2}\ll\sum_{\substack{X^{0.001}<b\le X^{0.0018}\\b\ \mathrm{odd}}}\frac{|V_0(b,R)|+|V_0(b,R/2)|}{b}.
+\]
+Integrate over $R\in[X^{0.00012},X^{0.00018}]$ against $dR/R$ (a range of length $\asymp L$); both $R$ and $R/2$ stay in $[X^{0.0001},X^{0.0002}]\subset[1,b]$. This gives the claimed bound with all odd $b$. If $b=q^j$ is a prime power, $\int_1^b|V_0(b,R)|dR/R=\log q\le L$ and $\sum_{q^j\in(X^{0.001},X^{0.002}]}q^{-j}\ll1$, so prime powers contribute $O(L)$, which is negligible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+Write $q(x)=q_C(x)$ and $D_0=\sqrt X/L^C$. Consider tuples $(p,s,b,r,v)$ with
+\begin{itemize}
+\item $p\in[X,5X/4]$ prime, $s\in[X^{0.045},X^{0.05}]$ prime;
+\item $b$ odd, $X^{0.001}<b\le X^{0.002}$, $\omega(b)\ge2$;
+\item $r\in[D_0/(2b),2D_0]$ prime;
+\item with $T=X/(sbr)$: $v\in[T/4,T/2]$, and either (I) $v$ is prime, or (II) $v=v_1v_2$ with $v_1\in[X^{0.18},X^{0.19}]$ and $v_2$ prime.
+\end{itemize}
+Put $t=sbrv$ and $N=p+t$. Then $t\in[X/4,X/2]$, $N\in[5X/4,7X/4]$ is even, and for large $X$: $D_0\le q(N)\le2D_0$; $r\ge X^{0.497}$; $X^{0.447}\le v\le X^{0.456}$; in type (II), $v_2\in[X^{0.25},X^{0.28}]$. Consequently $s$ is the only prime factor of $t$ in $[X^{0.045},X^{0.05}]$, $b$ is the $X^{0.002}$-smooth part of $t/s$, and $r$ is the largest prime factor of $t$. So distinct tuples give distinct pairs $(N,p)$.
+
+\emph{Evaluation of the row.} By \eqref{eq:tag}, $M_{Q_N}(t)=\sum\mu(e)$ over squarefree $e\mid brv$ (the primes of $t$ other than $s$) with $Q_N/s<e\le Q_N$. (a) If $e$ contains $r$ and a prime of $v$ then $e\ge X^{0.497+0.18}>Q_N$. (b) If $e=rl$ with $l\mid b$, then $e\ge r\ge D_0/(2b)>2D_0/s\ge Q_N/s$; so $e$ counts iff $rl\le Q_N$, i.e.\ $rl\le q(N)$. (c) If $e\mid bv$ omits a prime of $v$ then $e\le bv/X^{0.18}\le X^{0.28}<Q_N/s$. (d) If $e=lv$ with $l\mid b$ then $e\le bv\le X^{0.458}<Q_N$, and $e$ counts iff $slv>q(N)$. Since $\mu(rl)=-\mu(l)$ and $\mu(lv)=\mu(l)\mu(v)$,
+\begin{equation}\label{eq:row}
+M_{Q_N}(t)=-A(v)+\mu(v)F(v),
+\end{equation}
+where
+\[
+A(V)=\sum_{\substack{l\mid b\\ rl\le q(p+sbrV)}}\mu(l),\qquad F(V)=\sum_{\substack{l\mid b\\ slV>q(p+sbrV)}}\mu(l).
+\]
+Here $\mu(v)=-1$ in type (I) and $+1$ in type (II). (Formula \eqref{eq:row} is checked on random small analogues by \texttt{shell\_identities.py}.)
+
+\emph{Regularity.} For large $X$, $V\mapsto q(p+sbrV)$ is increasing and $V\mapsto q(p+sbrV)/V$ is decreasing. Hence as $V$ increases each $l\mid b$ enters or leaves each of the sums $A,F$ at most once: $|A|,|F|\le\tau(b)$, and $A$, $F$, $(-A\pm F)_\pm$ have total variation $\ll\tau(b)$ on $[T/4,T/2]$.
+
+\emph{Summing over $v$.} For $f$ on $[T/4,T/2]$ with $|f|$ and total variation $\le B$, the prime number theorem and partial summation give $\sum_{v\ \mathrm{prime}}f(v)=\int f(V)dV/\log V+O(BTe^{-c\sqrt L})$. Applying this to type (I), and to $v_2$ in type (II) for each $v_1$ (then substituting $V=v_1v_2$), and using $f\ge0$, $\log V\le L$ and $\sum_{v_1}1/v_1\ge\log(19/18)/2$,
+\begin{align*}
+\sum_{v}\bigl(M_{Q_N}(t)\bigr)_\pm&\ge\frac{c_0}L\int_{T/4}^{T/2}\bigl[(-A-F)_\pm+(-A+F)_\pm\bigr]dV-O(\tau(b)Te^{-c\sqrt L})\\
+&\ge\frac{2c_0}L\int_{T/4}^{T/2}(-A(V))_\pm\,dV-O(\tau(b)Te^{-c\sqrt L}),
+\end{align*}
+with $c_0=\log(19/18)/2$, by convexity: $(x+y)_\pm+(x-y)_\pm\ge2x_\pm$.
+
+\emph{Summing over $r$.} Substitute $t=sbrV$: $\int_{T/4}^{T/2}(-A(V))_\pm dV=\frac1{sbr}\int_{X/4}^{X/2}\bigl(-V_0(b,q(p+t)/r)\bigr)_\pm dt$. For fixed $p,t$ the function $r\mapsto(-V_0(b,q(p+t)/r))_\pm$ has total variation $\ll\tau(b)$, so the prime number theorem gives
+\[
+\sum_{D_0/(2b)\le r\le2D_0}\frac1r\bigl(-V_0(b,q/r)\bigr)_\pm\ge\frac1L\int_{D_0/(2b)}^{2D_0}\bigl(-V_0(b,q/r)\bigr)_\pm\frac{dr}r-O(\tau(b)e^{-c\sqrt L}).
+\]
+With $R=q/r$ and $q=q(p+t)\in[D_0,2D_0]$ the range of $R$ contains $[1,b]$, so the integral is at least $\int_1^b(-V_0(b,R))_\pm dR/R=\frac12\int_1^b|V_0(b,R)|dR/R$, by \eqref{eq:intV} with $\Lambda(b)=0$.
+
+\emph{Conclusion.} Summing over $p,s,b$ and using $\sum_p\log p\gg X$, $\sum_s1/s\gg1$, Lemma~\ref{lem:oddharm}, and $\sum_{b\le X^{0.002}}\tau(b)/b\ll L^2$ for the error terms,
+\[
+\sum_{N}\sum_{p}\log p\,(M_{Q_N}(N-p))_\pm\gg X\cdot\frac XL\cdot\frac1L\cdot L^{2-\delta}(\log L)^{-3/2}-O(X^2L^2e^{-c\sqrt L}),
+\]
+which proves the first claim. For the second, every constructed row has $\log t\ge\log(X/4)$ and $\omega_Y(t)\ge1$ (as $s\mid t$ and $s\le X^{0.05}\le N^{1/12}$). \end{proof}
+
+\section{The radical cutoff}\label{sec:radical}
+
+\begin{proof}[Proof of Lemma~\ref{lem:kernel}]
+Since $\mu(d)=0$ unless $d\mid D$, we work with $D$. (1) If $k$ is odd, the map $d\mapsto D/d$ exchanges $\{d<\sqrt D\}$ and $\{d>\sqrt D\}$ ($d=\sqrt D$ is impossible as $D>1$ is squarefree), $\mu(D/d)=-\mu(d)$ and $\log(\sqrt D/(D/d))=-\log(\sqrt D/d)$. So the terms $d$ and $D/d$ of $\sum_{d\mid D}\mu(d)\log(\sqrt D/d)$ are equal, and $K(t)$ is half the full sum, which is $\log\sqrt D\sum_{d\mid D}\mu(d)-\sum_{d\mid D}\mu(d)\log d=\Lambda(D)$. (2) The divisors below $\sqrt{q_1q_2}$ are $1,q_1$, so $K=\log\sqrt D-\log(\sqrt D/q_1)=\log q_1$. (3) Let $q_k$ be the largest prime and $P=D/q_k<q_k$. Divisors containing $q_k$ exceed $\sqrt D$, and all $d\mid P$ satisfy $d\le P<\sqrt D$. Hence $K=\sum_{d\mid P}\mu(d)\log(\sqrt D/d)=\Lambda(P)=0$ because $\omega(P)\ge2$. (4) If $x_4>x_1+x_2+x_3$ then $K=0$ by (3), matching the formula (equality is impossible). Otherwise $x_4<T/2$ with $T=\sum x_i$: all singletons lie below $\sqrt D$, all triples above, and from each complementary pair of pairs exactly the smaller lies below, namely $\{1,2\},\{1,3\}$ and the smaller of $\{1,4\},\{2,3\}$. Thus
+\[
+K=\tfrac T2-\sum_i\bigl(\tfrac T2-x_i\bigr)+\bigl(\tfrac{3T}2-2x_1-x_2-x_3-\min(x_1+x_4,x_2+x_3)\bigr)=x_4-x_1-\min(x_1+x_4,x_2+x_3),
+\]
+which equals $-\min(2x_1,x_1+x_2+x_3-x_4)$, a negative number.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:radical}]
+Fix $C=B(3)+3$ with $B$ from Lemma~\ref{lem:BV}, and $Q=\lfloor\sqrt N/L^C\rfloor$.
+
+\emph{Fixed cutoff.} Opening $\Lambda_Q$,
+\[
+\sum_{p<N}\log p\,\Lambda_Q(N-p)=\sum_{d\le Q}\mu(d)\log\frac Qd\,\theta(N-1;d,N).
+\]
+For $(d,N)>1$ only primes $p\mid N$ can occur, and these terms total $\ll\sum_{p\mid N}\log p\,\tau(N-p)L=N^{o(1)}$. For $(d,N)=1$ write $\theta(N-1;d,N)=N/\varphi(d)+O(1)+\Delta(d)$; Lemma~\ref{lem:BV} with coefficients bounded by $L$ gives $\sum_d|\mu(d)\log(Q/d)\Delta(d)|\ll N/L^2$. The main term is $N\sum_{d\le Q,(d,N)=1}\mu(d)\log(Q/d)/\varphi(d)=\cM+O(Ne^{-c\sqrt L})$ by Lemma~\ref{lem:GY}. So $\sum_p\log p\,\Lambda_Q(N-p)=\cM+O(N/L^2)$.
+
+\emph{Exceptional reflections.} For every $u\ge1$, $|\Lambda_u(t)|\le\tau(t)\log u$. Rows with $t\le N/L^{12}$ contribute to both $\sum\log p|K(t)|$ and $\sum\log p|\Lambda_Q(t)|$ at most $L^2\sum_{t\le N/L^{12}}\tau(t)\ll N/L^9$. Rows with $t/\rad(t)>L^{20}$ contribute at most $L^2\cdot L^{-10}\sum_{t\le N}\tau(t)\sqrt{t/\rad(t)}\ll N/L^6$; here $\sum_{n\le N}\tau(n)\sqrt{n/\rad(n)}\ll NL^2$ follows from Rankin's bound at $\sigma=1+1/L$, the Euler factor being $1+2q^{-\sigma}+O(q^{-3/2})$.
+
+\emph{Moving the cutoff.} On the remaining rows $D=\rad(t)\ge N/L^{32}$, so $\sqrt D\in[\sqrt N/L^{16},\sqrt N]$, and both $\sqrt D$ and $Q$ lie in $I=[\sqrt N/L^{C+16},\sqrt N]\subset[N^{0.4},N^{0.51}]$. Since $\Lambda_u(t)=\int_1^uM_z(t)dz/z$ exactly,
+\[
+\sum_{\text{remaining}}\log p\,|K(t)-\Lambda_Q(t)|\le\int_I\sum_{p<N}\log p\,|M_z(N-p)|\frac{dz}z\ll\cM L^{-\delta}(\log L)^{2\delta}\cdot(C+16)\log L
+\]
+by \eqref{eq:unmarked}, which is uniform in $z$. Collecting terms proves the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:goldbach}]
+Split the sum in Theorem~\ref{thm:radical} by $k=\omega(t)$. By Lemma~\ref{lem:kernel}(1), odd $k\ge3$ contribute $0$; $t$ prime contributes $\frac12\sum_{p+p'=N}\log p\log p'=G/2$; $t=q^j$ with $j\ge2$ contributes $\ll L^2\sqrt N$; and $t=1$ contributes $0$. The rest is $E_{\rm even}$.
+\end{proof}
+
+\section{Reflections with many prime factors}\label{sec:tail}
+
+For squarefree $a$ let $H_a(x)=\sum_{l\mid a}\mu(l)(x-\log l)_+$. If $\omega(a)\ge2$ then $H_a$ vanishes outside $[0,\log a]$ (for $x\ge\log a$ the sum is $x\sum\mu(l)-\sum\mu(l)\log l=\Lambda(a)=0$). Also $H_1(x)=x_+$ and $0\le H_q(x)\le\log q$ for a prime $q$. If $t=bm$ with $b$ the $y$-smooth part and $a=\rad(b)$, then
+\begin{equation}\label{eq:Hsplit}
+\Lambda_Q(t)=\sum_{d\mid m}\mu(d)H_a(\log(Q/d)),
+\end{equation}
+as one sees by writing each squarefree divisor $f\le Q$ of $t$ as $f=ld$ (checked by \texttt{shell\_identities.py}).
+
+\subsection{A smooth-factor estimate}
+Fix $A\ge0$ and $1<z<3/(2\sqrt2)$, let $y\ge2$ with $V=\log y\ge\max(1,4A)$, and put $c_q=\sum_{j\ge1}q^{jA/V}/\varphi(q^j)$, $W(a)=\prod_{q\mid a}c_q$. Then $c_q\ll_A1/q$, $\sum_{q\le y}|c_q-1/q|\ll_A1$ and $\sum_{q\le y}c_q\log^iq\ll_AV^i$ for $i=1,2$.
+
+\begin{proposition}\label{prop:H}
+$\displaystyle\sum_{\substack{a\ \mathrm{squarefree},\ P^+(a)\le y\\ \omega(a)\ge2}}W(a)z^{\omega(a)}\|H_a\|_1\ll_{A,z}V^2.$
+\end{proposition}
+
+\begin{proof}
+By Plancherel, $\|H_a\|_2^2=\frac1{2\pi}\int\prod_{q\mid a}|1-q^{i\tau}|^2d\tau/\tau^4$. Fix the least prime $r$ of $a$, put $v=\log r$, $U=V/v$, $\eta=\sqrt2$ and $\kappa=z/\eta$. By Cauchy--Schwarz ($\|H_a\|_1\le(\log a)^{1/2}\|H_a\|_2$ and then over $a$) the contribution of this $r$ is at most $(S_rE_r)^{1/2}$ with
+\[
+S_r=\sum_{P^-(a)=r}W(a)(z\eta)^{\omega(a)}\log a\ll r^{-1}VU^{z\eta},\qquad E_r=\sum_{\substack{P^-(a)=r\\\omega(a)\ge2}}W(a)\kappa^{\omega(a)}\|H_a\|_2^2.
+\]
+The bound for $S_r$ follows as in Proposition~\ref{prop:fourier}. For $E_r$, with $P(\tau)=\prod_{r<q\le y}(1+\kappa c_q|1-q^{i\tau}|^2)$, the integrand is $\ll r^{-1}|1-r^{i\tau}|^2(P(\tau)-1)/\tau^4$, and
+\[
+\begin{array}{ll}
+P(\tau)-1\ll\tau^2V^2, & |\tau|\le1/V,\\
+P(\tau)\ll(|\tau|V)^{2\kappa}, & 1/V\le|\tau|\le1/v,\\
+P(\tau)\ll U^{2\kappa}(1+\log(2+|\tau|))^{4\kappa}, & |\tau|\ge1/v.
+\end{array}
+\]
+The first uses $\sum c_q\log^2q\ll V^2$. For the others, $\log P(\tau)\le2\kappa\sum_{r<q\le y}(1-\cos(\tau\log q))/q+O(1)$; in the middle range extend the sum to $q\le y$ and use \eqref{eq:cosine} and Lemma~\ref{lem:zeta}; in the last range apply \eqref{eq:cosine} at both $e^V$ and $e^v$ (note $v\ge\log2$) and Lemma~\ref{lem:zeta} to the ratio $\zeta(1+1/v+i\tau)/\zeta(1+1/V+i\tau)$. Using $|1-r^{i\tau}|^2\le\min(4,\tau^2v^2)$ and $2\kappa>1$, the three ranges give $E_r\ll r^{-1}(v^2V+v^3U^{2\kappa}+v^3U^{2\kappa})\ll r^{-1}v^3U^{2\kappa}$. Hence the $r$-contribution is $\ll r^{-1}v^2U^\theta$ with $\theta=(1+z\eta+2\kappa)/2=(1+2\sqrt2z)/2<2$, and $\sum_{r\le y}r^{-1}v^2U^\theta=V^\theta\sum_{r\le y}(\log r)^{2-\theta}/r\ll V^2$.
+\end{proof}
+
+\subsection{A fixed-cutoff sieve estimate}
+Let $\alpha_0=0.01$, $0<\beta\le0.01$, $y=N^\beta$, $V=\beta L\ge\max(1,4A)$. For $y$-rough $f_1,f_2$ with $f_1f_2\le N^{0.02}$ let $\Sigma_\beta(f_1,f_2)$ be the sum, over $p<N$ with $p>N^{0.1}$, $p\nmid N$, whose reflection $t=bm$ has $y$-smooth part $b\le N^{\alpha_0}$, and over $d\mid m$ with $f_1\mid d$, $f_2\mid m/d$, of
+\[
+\log p\ z^{\omega(b)}b^{A/V}\,|H_{\rad(b)}(\log(Q/d))|.
+\]
+
+\begin{lemma}\label{lem:fixedcut}
+$\Sigma_\beta(f_1,f_2)\ll_{z,A}\cM(1+\beta^{-2})/(\varphi(f_1)\varphi(f_2))$.
+\end{lemma}
+
+\begin{proof}
+Write $d=f_1n$, $m/d=f_2u$, $J=bdf_2\le N^{0.54}$. For fixed $b,n$, Lemma~\ref{lem:twoform} (with $K=J$ and $V_y=V=\beta L$) bounds the sum over $u$ by $\ll\cM/(V\varphi(b)\varphi(f_1)\varphi(n)\varphi(f_2))$. If $\omega(b)\ge2$, the function $n\mapsto H_a(\log(Q/(f_1n)))$ is affine in $\log n$ between consecutive points $Q/(f_1l)$, $l\mid a$, which are separated by at least $Q/(f_1a^2)\ge N^{0.44}$. These points lie in $[N^{0.46},N]$. Split each piece by Lemma~\ref{lem:roughint}; on each resulting $J'=(B_1,B_2]$ the supremum of $|H_a|$ is at most $1+\sqrt2$ times its mean over the corresponding $x$-interval, since $H_a$ is affine there. Hence $\sum_{P^-(n)>y}|H_a(\log(Q/(f_1n)))|/\varphi(n)\ll\|H_a\|_1/V$. Summing $z^{\omega(b)}b^{A/V}/\varphi(b)$ over $b$ with $\rad(b)=a$ gives $z^{\omega(a)}W(a)$, and Proposition~\ref{prop:H} bounds the total by $\ll\cM V^{-2}V^2/(\varphi(f_1)\varphi(f_2))$. If $b=1$ use $H_1\le L$ and $\sum_{n\le N,P^-(n)>y}1/\varphi(n)\ll L/V$: cost $\ll\cM L^2/V^2=\cM\beta^{-2}$. If $b=q^j$ use $H_q\le\log q$ and $\sum_{q\le y}c_q\log q\ll V$: cost $\ll\cM L/V=\cM\beta^{-1}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:tail}(1)}
+By \eqref{eq:Hsplit}, $|\Lambda_Q(t)|\le\sum_{d\mid m}|H_a(\log(Q/d))|$. Rows with $p\le N^{0.1}$ or $p\mid N$ contribute $N^{0.1+o(1)}$. Fix $A$ with $A\alpha_0/2>1+\log z$, put $V_*=\max(2,4A)$, $\beta_j=0.01\cdot2^{-j}$ and let $J$ be the last $j$ with $\beta_jL\ge V_*$; then $y_J=N^{\beta_J}\le e^{2V_*}$ is bounded. Let $b_j$ be the $y_j$-smooth part of $t$. Reflections with $b_J>N^{\alpha_0}$ number $\le N\sum_{b>N^{\alpha_0},P^+(b)\le y_J}1/b\ll_AN^{1-\alpha_0/2}$, and each row is $N^{o(1)}$. Assign every other $t$ to the least $j$ with $b_j\le N^{\alpha_0}$; then $\omega(m)\le1/\beta_j$ for the $y_j$-rough part $m$, so $z^{\omega(t)}\le z^{\omega(b_j)}z^{1/\beta_j}$.
+
+For $j=0$ Lemma~\ref{lem:fixedcut} (with $A=0$, $f_1=f_2=1$) gives $\ll_z\cM$. For $j\ge1$, $b_{j-1}=b_jc>N^{\alpha_0}$ with $c$ composed of primes in $(y_j,y_j^2]$; so $b_j>N^{\alpha_0/2}$ or $c>N^{\alpha_0/2}$. In the first case $1\le b_j^{A/V}e^{-A\alpha_0/(2\beta_j)}$, and Lemma~\ref{lem:fixedcut} gives $\ll\cM(1+\beta_j^{-2})e^{-A\alpha_0/(2\beta_j)}$. In the second, $c$ has a divisor $f\in[N^{\alpha_0/2},N^{\alpha_0/2}y_j^2]\subset[N^{0.005},N^{0.015}]$, and for each $d\mid m$ some factorization $f=f_1f_2$ has $f_1\mid d$, $f_2\mid m/d$ (compare valuations). Summing Lemma~\ref{lem:fixedcut} over ordered pairs and using Rankin,
+\[
+\sum_{\substack{f_1f_2\ge N^{\alpha_0/2}\\ p\mid f_1f_2\Rightarrow y_j<p\le y_j^2}}\frac1{\varphi(f_1)\varphi(f_2)}\le e^{-A\alpha_0/(2\beta_j)}\prod_{y_j<q\le y_j^2}\Bigl(1+\sum_{i\ge1}\frac{q^{iA/V}}{\varphi(q^i)}\Bigr)^2\ll_Ae^{-A\alpha_0/(2\beta_j)},
+\]
+because $q^{A/V}\le e^{2A}$ there and $\sum_{y<q\le y^2}1/q\ll1$. Multiplying by $z^{1/\beta_j}$ and summing, the case $j\ge1$ costs $\ll\cM\sum_j(1+\beta_j^{-2})e^{(\log z-A\alpha_0/2)/\beta_j}\ll\cM$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:tail}(2)}
+Let $z=1.005$; then $8z^2<9$ and $10\log z<\delta$. Write $|K(t)|\le|\Lambda_Q(t)|+|K(t)-\Lambda_Q(t)|$. The first part is covered by (1). For the second, on rows with $\omega(t)\le10\log L$ we have $z^{\omega(t)}\le L^{10\log z}$, and the proof of Theorem~\ref{thm:radical} bounds the sum of $\log p|K-\Lambda_Q|$ by $\cM L^{-\delta}(\log L)^{O(1)}$, so this part is $o(\cM)$. On rows with $\omega(t)>10\log L$ use $|K-\Lambda_Q|\le2L\tau(t)$, $\log p\le L$ and $\mathbf 1_{\omega>10\log L}\le e^{\omega(t)}L^{-10}$:
+\[
+\le2L^{-8}\sum_{t\le N}\tau(t)(ez)^{\omega(t)}\ll NL^{-8+2ez}=o(N),
+\]
+by Rankin at $\sigma=1+1/L$ (Euler factor $1+2ez\,q^{-\sigma}+O(q^{-2})$) and $2ez<8$. Hence $\sum_p\log p\,z^{\omega(t)}|K(t)|\ll\cM$, and the tail bound follows from $\mathbf 1_{\omega(t)\ge k}\le z^{\omega(t)-k}$. \qed
+
+\section{Proof of Proposition~\ref{prop:moments}}\label{sec:moments}
+
+Let $y=\log Y$, $\alpha=1/\log2$, so $1-\delta=\alpha(1-\log\alpha)$ and $\beta_*=2\log\alpha/\log2$.
+
+\emph{Lower bound.} If $n=bm$ with $b$ the $Y$-smooth part, then $M_Y(n)=M_Y(b)$, since divisors containing a prime $>Y$ exceed $Y$. For $x\in[Y^{5/2},Y^3]$ Lemma~\ref{lem:GKMsupport} applies with $R=Y$; integrating against $dx/x^2$,
+\[
+\frac{y^{1-\delta}}{(\log y)^{3/2}}\ll\sum_{\substack{n\le Y^3\\ M_Y(n)\ne0}}\frac1n\le\sum_{\substack{P^+(b)\le Y\\ M_Y(b)\ne0}}\frac1b\Bigl(1+\sum_{\substack{Y<m\le Y^3\\P^-(m)>Y}}\frac1m\Bigr)\ll\sum_{P^+(b)\le Y}\frac{|M_Y(b)|^\beta}b,
+\]
+because the inner sum is $O(1)$ by the upper bound sieve and partial summation, and $|M_Y(b)|^\beta\ge1$ when $M_Y(b)\ne0$.
+
+\emph{Upper bound.} Let $K_0=\alpha\log y$, $v=\alpha/2$, $u=\alpha$, $b_0=\beta/2\in(0,1)$. On $\Omega(n)\le K_0$ use $|M_Y(n)|^\beta\le M_Y(n)^2$ (integrality, $\beta\le2$) and $v^{\Omega(n)-K_0}\ge1$; by Lemma~\ref{lem:GKMmoment} ($v\in[1/2,1)$) and $\prod_{q\le Y}(1-1/q)\asymp1/y$ this part is $\ll y^{2v-1-\alpha\log v}(\log y)^{O(1)}$. On $\Omega(n)>K_0$ the multiplier $(v^{b_0}u^{1-b_0})^{\Omega(n)-K_0}$ is $\ge1$ because $v^{b_0}u^{1-b_0}=\alpha2^{-b_0}\ge1$ exactly when $\beta\le\beta_*$. H\"older with exponents $1/b_0$, $1/(1-b_0)$ bounds this part by
+\[
+(v^{b_0}u^{1-b_0})^{-K_0}\Bigl(\sum_{P^+(n)\le Y}\frac{v^{\Omega(n)}M_Y(n)^2}n\Bigr)^{b_0}\Bigl(\sum_{P^+(n)\le Y}\frac{u^{\Omega(n)}}n\Bigr)^{1-b_0},
+\]
+and $\sum_{P^+(n)\le Y}u^{\Omega(n)}/n=\prod_{q\le Y}(1-u/q)^{-1}\ll y^u$ for $u<2$. The resulting power of $y$ is $b_0(2v-1-\alpha\log v)+(1-b_0)(u-\alpha\log u)$. With $\alpha\log2=1$ both brackets equal $\alpha-\alpha\log\alpha=1-\delta$. \qed
+
+\section{Computer checks}\label{sec:numerics}
+The folder \texttt{checks/} contains standard-library Python scripts and their outputs. They test finite instances of the algebra; they do not test any asymptotic statement.
+\begin{itemize}
+\item \texttt{check\_identities.py}: \eqref{eq:tag} for all $2\le t\le20000$ and several cutoffs; Lemma~\ref{lem:kernel}(1)--(4) on all $t\le20000$ via $\exp(2K)$ in exact rationals; sextic radicals with $K>0$, $K<0$ and $K=0$ (for instance $3\cdot5\cdot7\cdot11\cdot13\cdot17$ has $K>0$ and $3\cdot5\cdot7\cdot11\cdot13\cdot199$ has $K<0$).
+\item \texttt{check\_radical.py}: the parity identity behind Lemma~\ref{lem:kernel}(1) and the quartic formula on integer log vectors.
+\item \texttt{shell\_identities.py}: \eqref{eq:split}, \eqref{eq:row}, \eqref{eq:twoadic}, \eqref{eq:Hsplit} and \eqref{eq:intV} on finite ranges.
+\item \texttt{exponents.py}, \texttt{optimal\_check.py}: rational enclosures of $\delta$, $\lambda$, $\beta_*$ and the exponent identities of Propositions~\ref{prop:fourier}, \ref{prop:H} and Section~\ref{sec:moments}, and a finite instance of both inequalities in Section~\ref{sec:moments}.
+\item \texttt{illustrate.py}: for $N\in\{10^5,2^{18},10^6,2^{21}\}$ it prints $\sum_p\log p|M_{\sqrt N/2}(N-p)|/\cM$ (between $0.23$ and $0.31$), $\sum_p\log p\,K(N-p)/\cM$ (between $1.01$ and $1.06$) and $G/(2\cM)$ (between $0.49$ and $0.51$), so that $E_{\rm even}\approx\cM/2$ there. These are illustrations at small $N$ only.
+\end{itemize}
+
+\section{Limitations}\label{sec:limits}
+\begin{itemize}
+\item All results are asymptotic with unspecified constants and no explicit $N_0$. Theorem~\ref{thm:tail} has very large constants.
+\item Theorem~\ref{thm:lower} is a dyadic average over $N$. It gives no lower bound at an individual centre and no lower bound for any signed sum.
+\item Corollary~\ref{cor:goldbach} is an identity. It does not show that $G(N)>0$ for any $N$; that would require a uniform bound $E_{\rm even}(N)\le(1-\varepsilon)\cM$, which we do not have.
+\item Proposition~\ref{prop:moments} is a corollary of \cite{GKM}. We do not determine the optimal power of $\log\log Y$, or whether the exponent $1-\delta$ persists for $\beta>\beta_*$.
+\item The literature search behind Remark~\ref{rem:prior} was bounded; priority is not claimed.
+\item The proofs have been checked only by AI systems; see the disclosure below.
+\end{itemize}
+
+\section*{Disclosure}
+This work was produced with substantial assistance from AI systems (Anthropic Claude, OpenAI Codex), which drafted the proofs and the checking programs. All review to date is by AI systems; no human specialist has refereed it.
+
+\begin{thebibliography}{99}
+\bibitem{BDT19} R. de la Bret\`eche, F. Dress and G. Tenenbaum, \emph{Remarques sur une somme li\'ee \`a la fonction de M\"obius}, Mathematika 66 (2020), 416--421; arXiv:1902.09956.
+\bibitem{Dav} H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H. L. Montgomery, Graduate Texts in Mathematics 74, Springer, New York, 2000.
+\bibitem{DIT83} F. Dress, H. Iwaniec and G. Tenenbaum, \emph{Sur une somme li\'ee \`a la fonction de M\"obius}, J. Reine Angew. Math. 340 (1983), 53--58.
+\bibitem{EH80} P. Erd\H{o}s and R. R. Hall, \emph{On the M\"obius function}, J. Reine Angew. Math. 315 (1980), 121--126.
+\bibitem{Ford08} K. Ford, \emph{The distribution of integers with a divisor in a given interval}, Ann. of Math. (2) 168 (2008), 367--433.
+\bibitem{GY03} D. A. Goldston and C. Y. Y\i ld\i r\i m, \emph{Higher correlations of divisor sums related to primes I: triple correlations}, Integers 3 (2003), A5.
+\bibitem{GKM} A. Granville, D. Koukoulopoulos and J. Maynard, \emph{Sieve weights and their smoothings}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) 54 (2021), 1089--1177; arXiv:1606.06781 (version 4, 2020; numbering as in this version).
+\bibitem{HT88} R. R. Hall and G. Tenenbaum, \emph{Divisors}, Cambridge Tracts in Mathematics 90, Cambridge University Press, 1988.
+\bibitem{HL} J.-J. Huang and H. Li, \emph{On the connection between the Goldbach conjecture and the Elliott--Halberstam conjecture}, in: Combinatorial and Additive Number Theory IV (M. B. Nathanson, ed.), Springer Proc. Math. Stat., Springer, 2021, 323--346; arXiv:2005.03811.
+\bibitem{Kou10} D. Koukoulopoulos, \emph{Divisors of shifted primes}, Int. Math. Res. Not. IMRN 2010, no. 24, 4585--4627; arXiv:0905.0163.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I. Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2007.
+\bibitem{TT} T. Tao and J. Ter\"av\"ainen, \emph{The Hardy--Littlewood--Chowla conjecture in the presence of a Siegel zero}, J. London Math. Soc. (2) 106 (2022), 3317--3378, doi:10.1112/jlms.12663; arXiv:2109.06291.
+\end{thebibliography}
+
+\end{document}

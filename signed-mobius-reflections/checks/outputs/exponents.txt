@@ -1,0 +1,6 @@
+delta in (0.0860713320559, 0.0860713320559)
+lambda in (0.0575327458898, 0.0575327458898); q = 2/h = 1/log 2 in (1.4426950408890, 1.4426950408890)
+beta_* in (1.0575327458898, 1.0575327458898)
+Cauchy-Schwarz exponent equals 2 - delta to within 3.1e-40
+z = 1.005: 8z^2 < 9, 10 log z = 0.049875 < delta, 2ez < 8
+All exponent enclosures passed.

@@ -1,0 +1,1 @@
+Both moment inequalities passed. Rational intervals certify delta and beta to nine decimal places.

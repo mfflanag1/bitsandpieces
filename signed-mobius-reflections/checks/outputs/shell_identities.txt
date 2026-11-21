@@ -1,0 +1,5 @@
+(1) tagged smooth/rough splitting: 213300 cases passed
+(2) full-shell realization and tag identity: 3000 random cases passed
+(3) 2-adic odd-cofactor identity: 33750 cases passed
+(4) integrated smooth/rough splitting: 35991 cases passed
+(5) integral of V0 equals von Mangoldt: 4998 cases passed
