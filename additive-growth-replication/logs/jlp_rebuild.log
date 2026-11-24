@@ -1,0 +1,162 @@
+=== Task 1: US check 1890-2022, omit 1942-1946, normalised 1890, barrier ===
+sigma_a               0.068087
+sigma_u               0.004819
+loglik_A            153.700154
+sigma_g               0.032205
+sigma_nu              0.000482
+loglik_G            250.939438
+CLS_A               -15.675435
+CLS_G               -46.102882
+logBF                30.427447
+MSE_A                 0.068375
+MSE_G                 0.154448
+MSE_ratio             0.442707
+n_origins                  113
+A_lbfgsb_ok               True
+A_polish_ok               True
+A_starts_agree              16
+A_trend_at_bound         False
+G_lbfgsb_ok               True
+G_polish_ok               True
+G_starts_agree              16
+G_trend_at_bound         False
+cum logBF path (last 5):
+     origin  target      ls_A      se_A      ls_G      se_G  cum_logBF
+108    2008    2018 -0.148104  0.078318 -1.187838  0.671893  26.293984
+109    2009    2019 -0.040793  0.059652 -1.172340  0.638385  27.425531
+110    2010    2020 -0.649909  0.165604 -1.301011  0.879639  28.076632
+111    2011    2021  0.092097  0.036537 -1.147176  0.570227  29.315904
+112    2012    2022 -0.112292  0.072089 -1.223835  0.725253  30.427447
+  cum logBF through origin 1960 (target 1970): -4.01
+  cum logBF through origin 1980 (target 1990): 10.11
+  cum logBF through origin 2000 (target 2010): 19.65
+  cum logBF through origin 2012 (target 2022): 30.43
+                              variant       sigma_u   sigma_a  sigma_nu   sigma_g      logBF  MSE_ratio  n_origins
+0     baseline: barrier, omit 1942-46  4.819133e-03  0.068087  0.000482  0.032205  30.427447   0.442707        113
+1            no barrier, omit 1942-46  4.852791e-03  0.068099  0.000471  0.032263  30.595433   0.449996        113
+2             barrier, WW2 years kept  4.308966e-03  0.082387  0.000063  0.035443  29.559966   0.567134        123
+3  barrier, 1950-2022 normalised 1950  2.507302e-10  0.019149  0.001080  0.011710  20.736926   0.467891         63
+=== Countries: 1950-2022, barrier=True ===
+AUS: sA=0.0218 sU=0.00091 sG=0.0137 sNu=0.00140 logBF=  14.80 MSEr=0.536 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+AUT: sA=0.0388 sU=0.00346 sG=0.0168 sNu=0.00276 logBF=  22.84 MSEr=0.417 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+BEL: sA=0.0300 sU=0.00429 sG=0.0144 sNu=0.00228 logBF=  14.70 MSEr=0.527 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+CAN: sA=0.0244 sU=0.00201 sG=0.0154 sNu=0.00252 logBF=  12.79 MSEr=0.601 n=63 agreeA=12 agreeG=12 boundA=False boundG=False
+CHE: sA=0.0284 sU=0.00196 sG=0.0170 sNu=0.00204 logBF=  18.97 MSEr=0.477 n=63 agreeA=15 agreeG=15 boundA=False boundG=False
+CHL: sA=0.0626 sU=0.01560 sG=0.0354 sNu=0.00943 logBF=   8.14 MSEr=0.615 n=63 agreeA=3 agreeG=10 boundA=False boundG=False
+DEU: sA=0.0392 sU=0.00351 sG=0.0117 sNu=0.00526 logBF=  47.04 MSEr=0.253 n=63 agreeA=7 agreeG=16 boundA=False boundG=False
+DNK: sA=0.0309 sU=0.00000 sG=0.0182 sNu=0.00105 logBF=  13.90 MSEr=0.562 n=63 agreeA=16 agreeG=16 boundA=True boundG=False
+ESP: sA=0.0314 sU=0.02613 sG=0.0151 sNu=0.01373 logBF=  32.93 MSEr=0.428 n=63 agreeA=7 agreeG=6 boundA=False boundG=False
+FIN: sA=0.0363 sU=0.04004 sG=0.0214 sNu=0.00250 logBF= -37.47 MSEr=0.950 n=63 agreeA=5 agreeG=13 boundA=False boundG=False
+FRA: sA=0.0342 sU=0.01248 sG=0.0112 sNu=0.00366 logBF=   8.75 MSEr=0.549 n=63 agreeA=12 agreeG=16 boundA=False boundG=False
+GBR: sA=0.0299 sU=0.00251 sG=0.0156 sNu=0.00152 logBF=   2.45 MSEr=0.640 n=63 agreeA=12 agreeG=12 boundA=False boundG=False
+GRC: sA=0.0925 sU=0.02886 sG=0.0324 sNu=0.00965 logBF=   6.70 MSEr=0.575 n=63 agreeA=12 agreeG=16 boundA=False boundG=False
+IRL: sA=0.1489 sU=0.01830 sG=0.0316 sNu=0.00000 logBF= -33.60 MSEr=1.614 n=63 agreeA=16 agreeG=16 boundA=False boundG=True
+ITA: sA=0.0382 sU=0.00724 sG=0.0154 sNu=0.00360 logBF=  16.59 MSEr=0.490 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+JPN: sA=0.0444 sU=0.02346 sG=0.0112 sNu=0.01306 logBF=  35.06 MSEr=0.358 n=63 agreeA=8 agreeG=6 boundA=False boundG=False
+MEX: sA=0.0419 sU=0.00635 sG=0.0306 sNu=0.00484 logBF=  -0.73 MSEr=0.766 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+NLD: sA=0.0306 sU=0.00220 sG=0.0167 sNu=0.00170 logBF=  14.34 MSEr=0.552 n=63 agreeA=8 agreeG=16 boundA=False boundG=False
+NOR: sA=0.0319 sU=0.01375 sG=0.0127 sNu=0.00388 logBF=  -5.87 MSEr=0.726 n=63 agreeA=12 agreeG=16 boundA=False boundG=False
+NZL: sA=0.0369 sU=0.00000 sG=0.0277 sNu=0.00000 logBF=  15.88 MSEr=0.230 n=63 agreeA=16 agreeG=16 boundA=True boundG=True
+PRT: sA=0.0467 sU=0.03693 sG=0.0194 sNu=0.01604 logBF=  11.46 MSEr=0.504 n=63 agreeA=5 agreeG=5 boundA=False boundG=False
+SWE: sA=0.0346 sU=0.00000 sG=0.0146 sNu=0.00325 logBF=   9.94 MSEr=0.414 n=63 agreeA=9 agreeG=6 boundA=True boundG=False
+USA: sA=0.0191 sU=0.00000 sG=0.0117 sNu=0.00108 logBF=  20.74 MSEr=0.468 n=63 agreeA=16 agreeG=16 boundA=True boundG=False
+=== Countries: 1950-2022, barrier=False ===
+AUS: sA=0.0218 sU=0.00091 sG=0.0137 sNu=0.00140 logBF=  14.80 MSEr=0.536 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+AUT: sA=0.0388 sU=0.00346 sG=0.0168 sNu=0.00276 logBF=  22.84 MSEr=0.417 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+BEL: sA=0.0300 sU=0.00429 sG=0.0144 sNu=0.00228 logBF=  14.70 MSEr=0.527 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+CAN: sA=0.0244 sU=0.00201 sG=0.0157 sNu=0.00195 logBF=  12.73 MSEr=0.598 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+CHE: sA=0.0284 sU=0.00196 sG=0.0170 sNu=0.00204 logBF=  18.97 MSEr=0.477 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+CHL: sA=0.0693 sU=0.00000 sG=0.0397 sNu=0.00000 logBF=   4.76 MSEr=0.704 n=63 agreeA=16 agreeG=16 boundA=True boundG=True
+DEU: sA=0.0392 sU=0.00351 sG=0.0128 sNu=0.00393 logBF=  47.09 MSEr=0.248 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+DNK: sA=0.0311 sU=0.00000 sG=0.0185 sNu=0.00103 logBF=  15.59 MSEr=0.651 n=63 agreeA=16 agreeG=16 boundA=True boundG=False
+ESP: sA=0.0423 sU=0.01059 sG=0.0205 sNu=0.00571 logBF=  31.07 MSEr=0.422 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+FIN: sA=0.0577 sU=0.00736 sG=0.0214 sNu=0.00250 logBF=  -3.22 MSEr=0.602 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+FRA: sA=0.0372 sU=0.00735 sG=0.0116 sNu=0.00311 logBF=  15.46 MSEr=0.491 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+GBR: sA=0.0299 sU=0.00251 sG=0.0156 sNu=0.00152 logBF=   2.45 MSEr=0.640 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+GRC: sA=0.0871 sU=0.03670 sG=0.0318 sNu=0.01064 logBF=   3.61 MSEr=0.648 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+IRL: sA=0.1489 sU=0.01830 sG=0.0316 sNu=0.00000 logBF= -33.60 MSEr=1.614 n=63 agreeA=16 agreeG=16 boundA=False boundG=True
+ITA: sA=0.0386 sU=0.00702 sG=0.0155 sNu=0.00360 logBF=  16.15 MSEr=0.496 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+JPN: sA=0.0551 sU=0.00695 sG=0.0140 sNu=0.01028 logBF=  47.86 MSEr=0.246 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+MEX: sA=0.0419 sU=0.00592 sG=0.0309 sNu=0.00422 logBF=  -0.75 MSEr=0.785 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+NLD: sA=0.0306 sU=0.00220 sG=0.0167 sNu=0.00170 logBF=  14.34 MSEr=0.552 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+NOR: sA=0.0273 sU=0.02057 sG=0.0128 sNu=0.00386 logBF= -14.31 MSEr=0.890 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+NZL: sA=0.0369 sU=0.00000 sG=0.0277 sNu=0.00000 logBF=  15.88 MSEr=0.230 n=63 agreeA=16 agreeG=16 boundA=True boundG=True
+PRT: sA=0.0670 sU=0.00193 sG=0.0275 sNu=0.00311 logBF=  22.08 MSEr=0.474 n=63 agreeA=16 agreeG=16 boundA=False boundG=False
+SWE: sA=0.0346 sU=0.00000 sG=0.0146 sNu=0.00325 logBF=   9.94 MSEr=0.414 n=63 agreeA=16 agreeG=16 boundA=True boundG=False
+USA: sA=0.0191 sU=0.00000 sG=0.0117 sNu=0.00108 logBF=  20.74 MSEr=0.468 n=63 agreeA=16 agreeG=16 boundA=True boundG=False
+=== Countries: 1890-2022, barrier=True ===
+AUS: sA=0.0340 sU=0.00205 sG=0.0335 sNu=0.00000 logBF=  18.85 MSEr=0.904 n=123 agreeA=16 agreeG=6 boundA=False boundG=True
+AUT: sA=0.0913 sU=0.02426 sG=0.0688 sNu=0.02808 logBF= 100.11 MSEr=0.257 n=123 agreeA=15 agreeG=16 boundA=False boundG=False
+BEL: sA=0.1033 sU=0.01945 sG=0.0707 sNu=0.01462 logBF=  89.20 MSEr=0.325 n=123 agreeA=16 agreeG=12 boundA=False boundG=False
+CAN: sA=0.0650 sU=0.02239 sG=0.0348 sNu=0.01447 logBF=  62.02 MSEr=0.465 n=123 agreeA=16 agreeG=14 boundA=False boundG=False
+CHE: sA=0.0693 sU=0.00590 sG=0.0361 sNu=0.00341 logBF=  37.19 MSEr=0.607 n=123 agreeA=16 agreeG=16 boundA=False boundG=False
+CHL: sA=0.1451 sU=0.00147 sG=0.0578 sNu=0.00000 logBF= -13.84 MSEr=0.941 n=123 agreeA=16 agreeG=16 boundA=False boundG=True
+DEU: sA=0.0419 sU=0.12394 sG=0.0353 sNu=0.08364 logBF=  60.74 MSEr=0.408 n=123 agreeA=5 agreeG=8 boundA=False boundG=False
+DNK: sA=0.0802 sU=0.00621 sG=0.0397 sNu=0.00000 logBF=  15.12 MSEr=0.727 n=123 agreeA=10 agreeG=5 boundA=False boundG=True
+ESP: sA=0.0518 sU=0.01382 sG=0.0378 sNu=0.00495 logBF=  16.53 MSEr=0.570 n=123 agreeA=16 agreeG=16 boundA=False boundG=False
+FIN: sA=0.0732 sU=0.08073 sG=0.0317 sNu=0.00789 logBF= -69.38 MSEr=0.976 n=123 agreeA=3 agreeG=13 boundA=False boundG=False
+FRA: sA=0.0985 sU=0.03121 sG=0.0567 sNu=0.01614 logBF=  78.79 MSEr=0.424 n=123 agreeA=16 agreeG=13 boundA=False boundG=False
+GBR: sA=0.0447 sU=0.00477 sG=0.0225 sNu=0.00097 logBF= -14.34 MSEr=0.703 n=123 agreeA=13 agreeG=13 boundA=False boundG=False
+GRC: sA=0.1102 sU=0.01832 sG=0.1073 sNu=0.00586 logBF=  13.27 MSEr=0.660 n=123 agreeA=16 agreeG=16 boundA=False boundG=False
+IRL: sA=0.2281 sU=0.02694 sG=0.0389 sNu=0.00189 logBF= -55.91 MSEr=1.228 n=123 agreeA=16 agreeG=6 boundA=False boundG=False
+ITA: sA=0.0852 sU=0.02170 sG=0.0386 sNu=0.01342 logBF=  60.90 MSEr=0.354 n=123 agreeA=16 agreeG=16 boundA=False boundG=False
+JPN: sA=0.1028 sU=0.04567 sG=0.0633 sNu=0.02391 logBF=  56.26 MSEr=0.555 n=123 agreeA=16 agreeG=14 boundA=False boundG=False
+MEX: sA=0.0646 sU=0.00918 sG=0.0366 sNu=0.00445 logBF= -13.12 MSEr=0.789 n=123 agreeA=16 agreeG=16 boundA=False boundG=False
+NLD: sA=0.0979 sU=0.01691 sG=0.0653 sNu=0.00910 logBF=  64.37 MSEr=0.448 n=123 agreeA=16 agreeG=16 boundA=False boundG=False
+NOR: sA=0.0707 sU=0.03049 sG=0.0287 sNu=0.00523 logBF= -26.13 MSEr=0.726 n=123 agreeA=16 agreeG=13 boundA=False boundG=False
+NZL: sA=0.0741 sU=0.00000 sG=0.0396 sNu=0.00000 logBF=  35.26 MSEr=0.843 n=123 agreeA=16 agreeG=4 boundA=True boundG=True
+PRT: sA=0.1040 sU=0.00675 sG=0.0398 sNu=0.00000 logBF=  -4.99 MSEr=0.710 n=123 agreeA=12 agreeG=16 boundA=False boundG=True
+SWE: sA=0.0889 sU=0.00680 sG=0.0256 sNu=0.00047 logBF= -38.73 MSEr=0.797 n=123 agreeA=12 agreeG=16 boundA=False boundG=False
+USA: sA=0.0824 sU=0.00431 sG=0.0354 sNu=0.00006 logBF=  29.56 MSEr=0.567 n=123 agreeA=16 agreeG=16 boundA=False boundG=False
+=== Table C2 comparison ===
+   country  MSE_ratio      logBF  paper_C2       dev   abs_dev
+13     IRL   1.613537 -33.604256     1.276  0.337537  0.337537
+19     NZL   0.229670  15.876732     0.507 -0.277330  0.277330
+21     SWE   0.413597   9.940717     0.580 -0.166403  0.166403
+4      CHE   0.477267  18.971334     0.607 -0.129733  0.129733
+9      FIN   0.949812 -37.474614     0.822  0.127812  0.127812
+6      DEU   0.252681  47.043620     0.376 -0.123319  0.123319
+22     USA   0.467891  20.736926     0.588 -0.120109  0.120109
+15     JPN   0.357986  35.063289     0.452 -0.094014  0.094014
+14     ITA   0.489546  16.592468     0.581 -0.091454  0.091454
+5      CHL   0.615331   8.142185     0.692 -0.076669  0.076669
+0      AUS   0.536116  14.798150     0.606 -0.069884  0.069884
+18     NOR   0.725574  -5.867889     0.788 -0.062426  0.062426
+2      BEL   0.527056  14.700340     0.587 -0.059944  0.059944
+1      AUT   0.416699  22.840337     0.470 -0.053301  0.053301
+20     PRT   0.504024  11.457128     0.553 -0.048976  0.048976
+16     MEX   0.765964  -0.729804     0.799 -0.033036  0.033036
+7      DNK   0.561628  13.904536     0.591 -0.029372  0.029372
+3      CAN   0.600654  12.790564     0.629 -0.028346  0.028346
+17     NLD   0.552303  14.335973     0.580 -0.027697  0.027697
+12     GRC   0.574862   6.704406     0.590 -0.015138  0.015138
+10     FRA   0.549277   8.752725     0.560 -0.010723  0.010723
+8      ESP   0.428289  32.927095     0.418  0.010289  0.010289
+11     GBR   0.640358   2.446550     0.642 -0.001642  0.001642
+median |dev| = 0.0624; mean |dev| = 0.0867; max |dev| = 0.3375 (IRL)
+corr(mine, paper) = 0.9625
+=== design comparison ===
+   country  logBF_1950_barrier  logBF_1950_nobarrier  logBF_1890_barrier  MSEr_1950_barrier  MSEr_1950_nobarrier  MSEr_1890_barrier  sign_change
+0      AUS           14.798150             14.798150           18.845463           0.536116             0.536116           0.903634        False
+1      AUT           22.840337             22.840337          100.111621           0.416699             0.416699           0.256915        False
+2      BEL           14.700340             14.700340           89.201464           0.527056             0.527056           0.325359        False
+3      CAN           12.790564             12.728990           62.016101           0.600654             0.598021           0.465341        False
+4      CHE           18.971334             18.971334           37.192803           0.477267             0.477267           0.607359        False
+5      CHL            8.142185              4.757207          -13.841081           0.615331             0.704335           0.940808         True
+6      DEU           47.043620             47.085855           60.743898           0.252681             0.248178           0.408044        False
+7      DNK           13.904536             15.593092           15.123974           0.561628             0.651335           0.727037        False
+8      ESP           32.927095             31.069984           16.528464           0.428289             0.422065           0.569806        False
+9      FIN          -37.474614             -3.221097          -69.376948           0.949812             0.601874           0.975651        False
+10     FRA            8.752725             15.463479           78.789535           0.549277             0.491374           0.424135        False
+11     GBR            2.446550              2.446550          -14.336881           0.640358             0.640358           0.702981         True
+12     GRC            6.704406              3.605656           13.274074           0.574862             0.647940           0.659608        False
+13     IRL          -33.604256            -33.604256          -55.909591           1.613537             1.613537           1.227725        False
+14     ITA           16.592468             16.146259           60.898827           0.489546             0.495907           0.353580        False
+15     JPN           35.063289             47.859173           56.256161           0.357986             0.246345           0.554684        False
+16     MEX           -0.729804             -0.752840          -13.115784           0.765964             0.785412           0.789358        False
+17     NLD           14.335973             14.335973           64.373454           0.552303             0.552303           0.448366        False
+18     NOR           -5.867889            -14.307718          -26.127715           0.725574             0.889775           0.726073        False
+19     NZL           15.876732             15.876732           35.255732           0.229670             0.229670           0.842886        False
+20     PRT           11.457128             22.076646           -4.990049           0.504024             0.473592           0.710422         True
+21     SWE            9.940717              9.940718          -38.725190           0.413597             0.413597           0.796991         True
+22     USA           20.736926             20.736926           29.559966           0.467891             0.467891           0.567134        False

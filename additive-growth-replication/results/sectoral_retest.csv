@@ -1,0 +1,11 @@
+panel,weighting,original_scorer_base100,original_scorer_base1,fixed_scorer,fixed_scorer_base1_check
+current_1997_2024,observed,8.8316,1.2041,1.2041,1.2041
+current_1997_2024,mean_weights,7.1376,0.8353,0.8355,0.8353
+current_1997_2024,fixed_1997,9.4770,1.5966,1.5960,1.5966
+current_1997_2024,fixed_2024,4.7324,0.4999,0.4999,0.4999
+spliced_1963_2024,observed,-4.7694,5.8525,5.8532,5.8525
+spliced_1963_2024,mean_weights,-6.5281,5.8034,5.8034,5.8034
+spliced_1963_2024,fixed_1963,-7.0843,5.1057,5.1057,5.1057
+spliced_1963_2024,fixed_1997,-6.9399,6.3339,6.3339,6.3339
+spliced_1963_2024,fixed_2024,-5.2220,4.0257,4.0257,4.0257
+deep_1947_2024_37ind,observed,5.5747,8.2004,8.2004,8.2004

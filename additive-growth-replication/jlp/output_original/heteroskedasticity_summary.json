@@ -1,0 +1,27 @@
+{
+ "median_ratio_density_additive": 0.9431686499986782,
+ "median_ratio_density_geometric": 2.1058983184619016,
+ "corr_ratio_logbf": -0.7561334108189979,
+ "ratios_density_geometric": [
+  [
+   "FIN",
+   2.11
+  ],
+  [
+   "GBR",
+   1.35
+  ],
+  [
+   "IRL",
+   5.65
+  ],
+  [
+   "MEX",
+   1.16
+  ],
+  [
+   "NOR",
+   2.14
+  ]
+ ]
+}

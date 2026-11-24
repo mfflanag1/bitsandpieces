@@ -1,0 +1,42 @@
+{
+ "n_countries": 23,
+ "table_c2_median_abs_dev": 0.045308099448213346,
+ "table_c2_max_abs_dev": 0.2746330373982541,
+ "table_c2_only_irl_above_one": true,
+ "o1_countries_weight_A_ge_half_median": 14,
+ "o1_countries_weight_A_ge_half_pooled": 16,
+ "o1_countries_logbf_pos_median": 18,
+ "o2_countries_logbf_pos_plugin": 19,
+ "o3_countries_logbf_pos_recursive20": 18,
+ "o3_countries_weight_A_ge_half_recursive20": 13,
+ "o3_countries_logbf_pos_recursive15": 17,
+ "o3_median_logbf_recursive20": 12.359115988374608,
+ "o3_median_logbf_plugin_same_origins20": 12.269356291554066,
+ "o1_median_logbf_bayes": 12.830255776974198,
+ "o4_variance_driven_countries": [],
+ "o4_mse_above_one_but_logbf_pos": [],
+ "scout_geometric_countries": [
+  "CHL",
+  "FIN",
+  "GBR",
+  "IRL",
+  "MEX",
+  "NOR",
+  "PRT",
+  "SWE"
+ ],
+ "ladder_sign_flips": {
+  "a_to_c_sample_1890_to_1950": [
+   "CHL",
+   "GBR",
+   "PRT",
+   "SWE"
+  ],
+  "c_to_d_barrier": [],
+  "d_to_e_posterior": [
+   "GBR"
+  ],
+  "b_to_b2_barrier_at_1890": []
+ },
+ "chains_failing_diagnostics": []
+}

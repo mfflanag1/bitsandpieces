@@ -1,0 +1,7 @@
+{
+  "horizon": 5,
+  "atlas_share_additive_original": 0.4444444444444444,
+  "atlas_share_additive_fixed": 0.47619047619047616,
+  "atlas_n_sign_changes": 26,
+  "max_abs_fixed_base100_minus_base1": 0.000692614591428331
+}

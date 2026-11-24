@@ -1,0 +1,39 @@
+absolute {
+ "n_vintages": 96,
+ "R_final": 15.089905305492232,
+ "R_min": 6.636837662478964,
+ "R_max": 15.089905305492232,
+ "n_R_positive_raw_cutoff": 96,
+ "n_posterior_weight_above_half": 82,
+ "median_absD": 0.5039770212871844,
+ "max_absD": 2.704039189244722,
+ "n_sign_R_ne_sign_L": 0,
+ "n_P_negative": 96,
+ "roll20_R_final": 9.133536486948703,
+ "roll20_n_R_positive": 96,
+ "roll20_n_posterior_weight_above_half": 2,
+ "share_origins_additive_drift_sd_at_lower_bound": 0.2504288164665523
+}
+relative {
+ "n_vintages": 96,
+ "R_final": 15.1022337830492,
+ "R_min": 6.649093804064963,
+ "R_max": 15.1022337830492,
+ "n_R_positive_raw_cutoff": 96,
+ "n_posterior_weight_above_half": 82,
+ "median_absD": 0.50461177177477,
+ "max_absD": 2.705292920769745,
+ "n_sign_R_ne_sign_L": 0,
+ "n_P_negative": 96,
+ "roll20_R_final": 9.140250657630668,
+ "roll20_n_R_positive": 96,
+ "roll20_n_posterior_weight_above_half": 2
+}
+{
+ "absolute_x1": 15.089905305492232,
+ "absolute_x100": 0.7888696512180675,
+ "relative_x1": 15.1022337830492,
+ "relative_x100": 15.102312526452916,
+ "relative_drift_sd_2.5": 15.093991173520488,
+ "relative_drift_sd_25": 15.092102727092723
+}

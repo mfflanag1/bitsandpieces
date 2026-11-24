@@ -1,0 +1,94 @@
+{
+ "V1_us": {
+  "bayes_log_bf_median": 30.54032809535629,
+  "target": 31.52,
+  "pass": true
+ },
+ "V2_table_c2": {
+  "median_abs_dev": 0.0453080994482133,
+  "only_irl_above_one": true,
+  "pass": true
+ },
+ "N1": {
+  "o1_count_weight_ge_half": 14,
+  "recursive_count": 13,
+  "drop": 1,
+  "median_logbf_o1": 12.830255776974198,
+  "median_logbf_recursive": 12.359115988374608,
+  "holds": false
+ },
+ "N2": {
+  "variance_driven_as_preregistered": [],
+  "holds": false,
+  "post_hoc_reverse_pattern_density_neg_mse_lt1": [
+   "FIN",
+   "GBR",
+   "MEX",
+   "NOR"
+  ]
+ },
+ "N3": {
+  "norway_ladder": {
+   "a_scout": -39.79734386683697,
+   "b_1890_nobarrier": -39.797321289256566,
+   "b2_1890_barrier": -26.127711852055572,
+   "c_1950_nobarrier": -14.307717789485984,
+   "d_1950_barrier": -5.867889541984888,
+   "e_bayes_median": -8.45847440203057,
+   "recursive20": -25.4879250277514,
+   "mse_ratio_postmedian": 0.7668675316282588,
+   "table_c2": 0.788
+  },
+  "norway_density_sign_flips_at_any_rung": false,
+  "holds": false,
+  "sample_start_flips_others": [
+   "CHL",
+   "GBR",
+   "PRT",
+   "SWE"
+  ]
+ },
+ "chains_failing_split_half": [],
+ "scout_exceptions_resolved": {
+  "CHL": {
+   "scout": -13.841083589326647,
+   "jlp_matched_bayes": 8.552805571231264,
+   "mse_ratio": 0.5885364323807114
+  },
+  "FIN": {
+   "scout": -23.530177382053655,
+   "jlp_matched_bayes": -27.92648698826169,
+   "mse_ratio": 0.9265497978470996
+  },
+  "GBR": {
+   "scout": -12.399834798087388,
+   "jlp_matched_bayes": -1.418268432995193,
+   "mse_ratio": 0.8044847009006474
+  },
+  "IRL": {
+   "scout": -56.251339871044,
+   "jlp_matched_bayes": -30.467982080310676,
+   "mse_ratio": 1.2498987542730935
+  },
+  "MEX": {
+   "scout": -12.257279540217834,
+   "jlp_matched_bayes": -1.2535805525974433,
+   "mse_ratio": 0.7857556988069242
+  },
+  "NOR": {
+   "scout": -39.79734386683697,
+   "jlp_matched_bayes": -8.45847440203057,
+   "mse_ratio": 0.7668675316282588
+  },
+  "PRT": {
+   "scout": -4.049801542852523,
+   "jlp_matched_bayes": 7.62295943917986,
+   "mse_ratio": 0.5378339034548695
+  },
+  "SWE": {
+   "scout": -40.693677099359775,
+   "jlp_matched_bayes": 3.2849337711480056,
+   "mse_ratio": 0.7026762980705195
+  }
+ }
+}

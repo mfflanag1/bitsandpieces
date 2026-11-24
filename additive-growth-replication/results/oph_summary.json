@@ -1,0 +1,114 @@
+{
+  "absolute": {
+    "expanding_min30": {
+      "n_vintages": 111,
+      "final_log_bf": -90.37753955543675,
+      "n_additive_raw_cutoff": 23,
+      "n_posterior_weight_above_half": 16,
+      "n_reversals": 5,
+      "durable_model": "geometric",
+      "durable_from": "2005Q1"
+    },
+    "expanding_min20": {
+      "n_vintages": 111,
+      "final_log_bf": -66.09743607423582,
+      "n_additive_raw_cutoff": 29,
+      "n_posterior_weight_above_half": 28,
+      "n_reversals": 1,
+      "durable_model": "geometric",
+      "durable_from": "2006Q1"
+    },
+    "rolling10": {
+      "n_vintages": 111,
+      "final_log_bf": 4.528191697105051,
+      "n_additive_raw_cutoff": 46,
+      "n_posterior_weight_above_half": 4,
+      "n_reversals": 4,
+      "durable_model": "additive",
+      "durable_from": "2020Q1"
+    },
+    "rolling20": {
+      "n_vintages": 111,
+      "final_log_bf": -48.35130357815356,
+      "n_additive_raw_cutoff": 23,
+      "n_posterior_weight_above_half": 16,
+      "n_reversals": 5,
+      "durable_model": "geometric",
+      "durable_from": "2005Q1"
+    },
+    "rolling30": {
+      "n_vintages": 111,
+      "final_log_bf": -100.59301390641943,
+      "n_additive_raw_cutoff": 23,
+      "n_posterior_weight_above_half": 16,
+      "n_reversals": 5,
+      "durable_model": "geometric",
+      "durable_from": "2005Q1"
+    },
+    "final_vintage_worst_origin": {
+      "origin_year": 1995,
+      "increment": -18.1110063084298
+    },
+    "median_lookahead_gain": 80.90522553951902
+  },
+  "relative": {
+    "expanding_min30": {
+      "n_vintages": 111,
+      "final_log_bf": -85.20380071903986,
+      "n_additive_raw_cutoff": 22,
+      "n_posterior_weight_above_half": 14,
+      "n_reversals": 1,
+      "durable_model": "geometric",
+      "durable_from": "2004Q2"
+    },
+    "expanding_min20": {
+      "n_vintages": 111,
+      "final_log_bf": -61.41286735170415,
+      "n_additive_raw_cutoff": 29,
+      "n_posterior_weight_above_half": 28,
+      "n_reversals": 1,
+      "durable_model": "geometric",
+      "durable_from": "2006Q1"
+    },
+    "rolling10": {
+      "n_vintages": 111,
+      "final_log_bf": 4.331273281089135,
+      "n_additive_raw_cutoff": 47,
+      "n_posterior_weight_above_half": 0,
+      "n_reversals": 2,
+      "durable_model": "additive",
+      "durable_from": "2020Q1"
+    },
+    "rolling20": {
+      "n_vintages": 111,
+      "final_log_bf": -44.56518086453933,
+      "n_additive_raw_cutoff": 22,
+      "n_posterior_weight_above_half": 14,
+      "n_reversals": 1,
+      "durable_model": "geometric",
+      "durable_from": "2004Q2"
+    },
+    "rolling30": {
+      "n_vintages": 111,
+      "final_log_bf": -94.77464329827839,
+      "n_additive_raw_cutoff": 22,
+      "n_posterior_weight_above_half": 14,
+      "n_reversals": 1,
+      "durable_model": "geometric",
+      "durable_from": "2004Q2"
+    },
+    "final_vintage_worst_origin": {
+      "origin_year": 1995,
+      "increment": -17.569488803794357
+    },
+    "median_lookahead_gain": 76.44266363142218
+  },
+  "final_vintage_probes": {
+    "absolute_div100": -85.18510604647733,
+    "relative_div100": -85.20538329065556,
+    "relative_x100": -85.20343382558417,
+    "relative_drift_sd_2.5": -85.18409033543898,
+    "relative_drift_sd_25": -85.18020219922852
+  },
+  "final_vintage_first_level": 19.57225
+}
