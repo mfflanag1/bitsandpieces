@@ -1,0 +1,536 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\fP}{\mathfrak{P}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+
+\title{Completely multiplicative signs with reflection symmetry at powers of two}
+\author{Maxwell Flanagan}
+\date{November 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $h$ be a completely multiplicative function on the positive odd integers with values $\pm1$. Call $h$ admissible at $2^k$ if $h(v)=h(2^k-v)$ for every odd $0<v<2^k$. The trivial character and the character $\chi_8$ are admissible at every $2^k$ with $k\ge3$. We show that for each fixed prime $p\ge11$ the relation $h(p)=h(p-8)$ holds for every admissible $h$ at $2^k$, except for at most $K(\log K)^{-\sigma_p+o(1)}$ exponents $k\le K$, where $\sigma_p>0$ is an explicit constant. Consequently, for every fixed $P$ there is a set of exponents of natural density one at which every admissible function agrees with $1$ or $\chi_8$ at all odd primes up to $P$. A fixed function other than $1$ and $\chi_8$ is admissible only on a set of exponents of density zero, with an explicit logarithmic rate. Equivalently, the only completely multiplicative signs $g$ on the odd integers for which every odd split $2^k=v+w$ has $g(v)g(w)=-1$ on a set of $k$ of positive upper density are $\chi_{-4}$ and $\chi_{-8}$. The proof uses an explicit element of norm $4$ in the order $\Z[(1+\sqrt{p(p-8)})/2]$, Pell units, Vinogradov's equidistribution theorem for primes, a transport identity for odd splits, and an elementary sieve. We also report exact computations: every admissible function agrees with $1$ or $\chi_8$ at all odd primes $p\le83$ at every $2^k$ with $8\le k\le2050$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Background}
+Many classical results characterize multiplicative functions by additive relations. Examples are the theorems of K\'atai, Wirsing and Elliott on functions with $f(n+1)-f(n)\to0$ or $f(n+1)/f(n)\to1$, and Spiro's work on additive uniqueness sets such as $f(p+q)=f(p)+f(q)$ for primes $p,q$; see \cite{Elliott85, Spiro92} and the references there. A different kind of additive relation is binary and attached to one large centre $N$. For a completely multiplicative $g\colon\mathbb N\to\{\pm1\}$ put
+\[
+C_g(N)=\sum_{0<v<N} g(v)g(N-v).
+\]
+For the Liouville function $\lambda$, a representation $N=p+q$ by two primes contributes $\lambda(p)\lambda(q)=+1$, so $C_\lambda(N)$ is a parity model of the binary Goldbach problem. Corr\'adi and K\'atai conjectured that $C_\lambda(N)=o(N)$ (see \cite{CK69} and the discussion in \cite{Mangerel24}). This is open; Mangerel proved that $|C_\lambda(N)|<N-1$ for all large $N$ \cite{Mangerel24}. Krishnamoorthy \cite{Krish26} quotes a version of this for every $N\notin\{2,3,5,10\}$.
+
+This paper studies the most extreme form of such a binary relation at the sparse centres $N=2^k$. For $N=2^k$ the odd summands $v$ and $N-v$ are both odd, and for $g(2)=\pm1$ the odd part of $C_g(2^k)$ equals $C_g(2^k)-C_g(2^{k-1})$. The two real characters $\chi_{-4}$ and $\chi_{-8}$ satisfy $\chi(v)\chi(2^k-v)=-1$ for every odd $v$ once $k\ge3$. So at every power of two, every odd split has sign product $-1$. We ask whether these are the only such signs.
+
+\begin{definition}
+Let $k\ge3$ and $N=2^k$. A function $h$ on the positive odd integers is a \emph{sign} if it is completely multiplicative and takes values in $\{\pm1\}$. A sign $h$ is \emph{admissible at $2^k$} if
+\[
+h(v)=h(2^k-v)\qquad\text{for every odd }0<v<2^k .
+\]
+A sign $g$ is \emph{hostile at $2^k$} if $g(v)g(2^k-v)=-1$ for every odd $0<v<2^k$.
+\end{definition}
+
+Since $\chi_{-4}(2^k-v)=-\chi_{-4}(v)$ for odd $v$ and $k\ge2$, a sign $g$ is hostile at $2^k$ if and only if $h=g\chi_{-4}$ is admissible there. The trivial sign $1$ and $\chi_8$ (values $1,-1,-1,1$ on the classes $1,3,5,7\bmod 8$) are admissible at every $2^k$ with $k\ge3$, since $8\mid 2^k$ and $\chi_8$ is even. They correspond to the hostile signs $\chi_{-4}$ and $\chi_{-8}=\chi_{-4}\chi_8$. For an admissible $h$ let $\chi_h=1$ if $h(3)=1$ and $\chi_h=\chi_8$ if $h(3)=-1$. We say that $h$ \emph{agrees with the model} at a prime $q$ if $h(q)=\chi_h(q)$. An odd prime $p$ is \emph{forced at $2^k$} if every admissible $h$ at $2^k$ agrees with the model at $p$.
+
+\subsection{Results}
+For each prime $p\ge11$ we define in Section~\ref{sec:order} an explicit constant $\kappa_p>0$ and a condition (T$_p$) on a Pell unit $\varepsilon$: the least $H\ge1$ for which $\varepsilon^H$ is congruent to an integer modulo a fixed integer $M$ is even, and $\varepsilon^H\equiv-1$ (Lemma~\ref{lem:Tp}). Put $\sigma_p=2\kappa_p$ if (T$_p$) holds and $\sigma_p=\kappa_p$ otherwise. Table~\ref{tab:constants} lists these data for $p<100$; for instance $\kappa_{11}=0.0165$ and $\kappa_{13}=0.0593$ (rounded), and (T$_p$) holds for $p=11,13$.
+
+\begin{theorem}[one prime]\label{thm:main}
+Let $p\ge11$ be prime. The number of exponents $3\le k\le K$ for which some admissible $h$ at $2^k$ has $h(p)\ne h(p-8)$ is at most $K(\log K)^{-\sigma_p+o(1)}$ as $K\to\infty$.
+\end{theorem}
+
+The relation $h(p)=h(p-8)$ involves only $p$ and primes smaller than $p$. Combining it with two relations that hold at every $k$, an induction over primes gives the following.
+
+\begin{theorem}[all primes up to a fixed cutoff]\label{thm:cutoff}
+Let $P\ge11$ and $\sigma(P)=\min\{\sigma_p: 11\le p\le P\text{ prime}\}$. The number of exponents $3\le k\le K$ at which some admissible $h$ disagrees with its model at some odd prime $q\le P$ is at most $K(\log K)^{-\sigma(P)+o_P(1)}$. In particular, for a set of $k$ of natural density one, every odd prime $q\le P$ is forced at $2^k$.
+\end{theorem}
+
+The exceptional set in Theorem~\ref{thm:cutoff} does not depend on $h$: at a good exponent the conclusion holds for all admissible signs at once, including signs chosen separately for each $k$.
+
+\begin{corollary}[one fixed sign]\label{cor:fixed}
+Let $h$ be a sign on the odd integers with $h\notin\{1,\chi_8\}$, and let $p$ be the least odd prime at which $h$ disagrees with $\chi_h$. If $p\in\{5,7\}$, then $h$ is admissible at no $k\ge3$. If $p\ge11$, then the number of $k\le K$ at which $h$ is admissible is at most $K(\log K)^{-\sigma_p+o(1)}$; in particular this set of $k$ has natural density zero. Since $1$ and $\chi_8$ are admissible at every $k\ge3$, a sign is admissible on a set of $k$ of positive upper density if and only if it is $1$ or $\chi_8$. Equivalently, a sign $g$ is hostile at $2^k$ on a set of $k$ of positive upper density if and only if $g\in\{\chi_{-4},\chi_{-8}\}$; the two cases are distinguished by $g(3)=-1$ and $g(3)=1$ respectively.
+\end{corollary}
+
+A diagonal argument lets the cutoff grow slowly with $k$.
+
+\begin{corollary}[slowly growing cutoff]\label{cor:growing}
+There is a function $y(k)\to\infty$ and a set $\mathcal G$ of exponents of natural density one such that for every $k\in\mathcal G$ all odd primes $q\le y(k)$ are forced at $2^k$.
+\end{corollary}
+
+No rate for $y(k)$ follows from our arguments (Remark~\ref{rem:effective}). Exact computation is much stronger in the accessible range.
+
+\begin{theorem}[computer-assisted]\label{thm:computation}
+Let $k\ge3$ and suppose $k-2$ has a divisor $a$ with $6\le a\le2048$; for instance $8\le k\le2050$. Then every odd prime $q\le 83$ is forced at $2^k$. The set of such $k$ has natural density $1-\tfrac{137}{60}\prod_{\ell\le2048}(1-1/\ell)=0.8322\ldots$.
+\end{theorem}
+
+The conclusion fails at $k=5,6,7$, which the hypothesis excludes. At $k=5$ the sign with $h(13)=h(19)=-1$ and $h=1$ at all other primes is admissible, because the only odd multiples of $13$ and $19$ below $32$ are $13$ and $19$ themselves, and $13+19=32$. It has $h(3)=1$ and $h(13)=-1$; at $k=6,7$ the primes $23$ and $61$ are not forced (Section~\ref{sec:computations}). More generally, for every representation $2^k=q_1+q_2$ with primes $q_1,q_2>2^k/3$, the sign that is $-1$ exactly at $q_1,q_2$ is admissible, so $q_1$ is not forced. Such representations exist for every $5\le k\le64$, and for all large $k$ under the binary Goldbach conjecture with balanced summands. So ``every prime $q\le2^k$ is forced'' fails at every such $k$, although it holds at $k=3,4$. Section~\ref{sec:computations} records exact data on the least unforced prime.
+
+\subsection{Method}
+Each odd split $2^k=v+w$ gives the relation $h(vw)=1$, and only the squarefree part of $vw$ matters. Two splits together give $h(D)=1$ whenever the product of the four summands is $D$ times a square. We produce such pairs of splits with $D=p(p-8)$ from elements of norm a power of $4$ in the order $R=\Z[(1+\sqrt D)/2]$. The key point is that
+\[
+\alpha=\frac{(p-4)+\sqrt{D}}{2}
+\]
+has norm $\tfrac14((p-4)^2-p(p-8))=4$. Its odd powers, multiplied by suitable powers of a Pell unit, have trace divisible by a fixed modulus $M$ and odd coordinates. A real inequality on the ratio of the two embeddings makes all four summands positive; this inequality holds when a rotation by an irrational angle lands in a short arc. Vinogradov's theorem says that the rotation is equidistributed along prime indices. A transport identity carries a pair of splits at $2^{\ell+2}$ to every $2^{2+n\ell}$. Since the admissible prime indices $\ell$ have positive relative density, an elementary sieve shows that almost all $k-2$ are divisible by one of them. The construction uses no class groups. A second construction based on the narrow class group of $\Q(\sqrt{p\,m})$ with $m\in\{1,3,5,7\}$ is sketched, without full proof, in Section~\ref{sec:second}.
+
+\subsection{Relation to earlier work}
+The binary sums $h_f(n)=\sum_{0<v<n}f(v)f(n-v)$ for $\pm1$-valued multiplicative $f$ were introduced by Corr\'adi and K\'atai \cite{CK69}. On p.~25 they note our basic example: for the completely multiplicative $f$ with $f(2)=1$ and $f(p)=(-1)^{(p-1)/2}$ for $p>2$, one has $f(v)f(2^s-v)=-1$ for all $1\le v<2^s$ except $v=2^{s-1}$. They use it to show that divergence of $\sum_{f(p)=-1}1/p$ does not imply $h_f(n)=o(n)$. They then define functions of ``character type'' and conjecture that, for multiplicative $f$ not of character type, $h_f(n)=o(n)$ holds if and only if $\sum_{f(p)=-1}1/p=\infty$. According to the zbMATH review of \cite{CK69} (Zbl~0215.06601), they also show that $\liminf h_f(n)/n\ge-1/3$ for completely multiplicative $f$ with $\sum_{f(p)=-1}1/p<\infty$. Our hostile signs have $\sum_{g(p)=-1}1/p=\infty$, so this does not apply to them. The remaining pages of \cite{CK69} (pp.~26--29) contain their Theorem~1 (the lower bound $-1/3$ just quoted, with a unique extremal $f$), Theorem~2 (an asymptotic formula $h_f(n)=\Delta_f(n)\,n+o(n)$ with an explicit $\Delta_f$ when $\sum_{f(p)=-1}1/p<\infty$), Theorem~3 ($\limsup_n|h_f(n)|/\sqrt n\ge1$ for every $\pm1$-valued $f$) and a second conjecture. None of them concerns the centres $2^s$ or a classification of signs, and Theorems~1 and~2 assume $\sum_{f(p)=-1}1/p<\infty$, which fails for $\chi_8$, $\chi_{-4}$ and $\chi_{-8}$. So the only overlap with the present paper is the example on p.~25. Later work concerns the Liouville function or prime moduli: De Koninck, Germ\'an and K\'atai \cite{DGK15} proved $C_\lambda(N)=o(N)$ under the hypothesis of infinitely many Siegel zeros; De Koninck and K\'atai \cite{DK16} studied $h_f(n)=o(n)$ for almost all $n$; Mangerel \cite{Mangerel24} proved $|C_\lambda(N)|<N-1$ for large $N$; Krishnamoorthy \cite{Krish26} proved $C_\lambda(N)=o(N)$ for almost all $N$; and Mangerel \cite{Mangerel25} showed that a $\pm1$ multiplicative function whose exponential sums modulo a large prime $N$ have approximately the dilation symmetry of Gauss sums agrees with a real character modulo $N$ at almost all $n<N$. We have found no earlier statement of Theorems~\ref{thm:main}--\ref{thm:computation}. The principal-ideal argument behind Lemma~\ref{lem:rowclass} appears in de Weger's work on a generalized Ramanujan--Nagell equation \cite{deWeger14} for the single split $1+(2^n-1)$; we have not found the general criterion or the transport identity stated elsewhere.
+
+\subsection{Notation}
+Throughout, $\ell$ and $q$ denote primes, $p\ge11$ is a prime, and $N=2^k$. For real $x$, $\{x\}$ is the fractional part and $\dist{x}$ the distance to the nearest integer. For an element $\gamma$ of a real quadratic field we use the real embedding with $\sqrt D>0$ and write $\bar\gamma$ for the conjugate. We put $b(q)=1$ if $q\equiv3,5\bmod 8$ and $b(q)=0$ otherwise, so $\chi_8(q)=(-1)^{b(q)}$.
+
+\section{Splits, relations and transport}\label{sec:transport}
+
+An \emph{odd split} of $2^k$ is a pair $(v,w)$ of positive odd integers with $v+w=2^k$. If $h$ is admissible at $2^k$ then $h(v)=h(w)$, so $h(vw)=h(v)^2=1$. Write $vw=D_0V^2$ with $D_0$ squarefree. Then $h(D_0)=1$. For two odd splits $(v_1,w_1)$ and $(v_2,w_2)$ we get $h(v_1w_1v_2w_2)=1$. So if $v_1w_1v_2w_2=D\,Y^2$ with $D,Y$ odd and positive, then $h(D)=1$.
+
+\begin{lemma}[transport]\label{lem:transport}
+Let $k\ge3$ and let $(r,r')$ be an odd split of $2^k$. For every integer $n\ge1$ there is an odd split $(v,w)$ of $2^{2+n(k-2)}$ and an odd integer $L_n$ with $vw=rr'L_n^2$.
+\end{lemma}
+
+\begin{proof}
+Put $a_0=2^{k-2}$, $u=2^{k-1}-r$ and $\Delta=rr'$. Then $u$ is odd because $k\ge2$, and $a_0$ is even because $k\ge3$. A direct computation gives $u^2+\Delta=(2^{k-1}-r)^2+r(2^k-r)=4^{k-1}=4a_0^2$. Let $z=(u+i\sqrt\Delta)/2$, so $z+\bar z=u$ and $z\bar z=a_0^2$. Define
+\[
+C_n=z^n+\bar z^n,\qquad L_n=\frac{z^n-\bar z^n}{i\sqrt\Delta}.
+\]
+Both sequences satisfy $F_{n+2}=uF_{n+1}-a_0^2F_n$, with $(C_0,C_1)=(2,u)$ and $(L_0,L_1)=(0,1)$. Hence they are integers. Modulo $2$ the recurrence reads $F_{n+2}\equiv F_{n+1}$, so $C_n$ and $L_n$ are odd for $n\ge1$. Put $v=2a_0^n+C_n$ and $w=2a_0^n-C_n$. Both are odd, and $v+w=4a_0^n=2^{2+n(k-2)}$. Moreover
+\[
+vw=4a_0^{2n}-C_n^2=4(z\bar z)^n-(z^n+\bar z^n)^2=-(z^n-\bar z^n)^2=\Delta L_n^2>0 .
+\]
+Since $v+w>0$ and $vw>0$, both $v$ and $w$ are positive.
+\end{proof}
+
+For $n=1$ the lemma returns the split $(r',r)$. In the language of Section~\ref{sec:computations}, the lemma raises an element of norm $2^{2(k-2)}$ in $\Z[(1+\sqrt{-\Delta})/2]$ to the $n$-th power. Applying it to each of two splits multiplies the product of the four summands by a square.
+
+\begin{corollary}[relations at every exponent]\label{cor:base}
+For every $k\ge3$ and every admissible $h$ at $2^k$ we have $h(7)=1$ and $h(5)=h(3)$. Consequently $h$ agrees with its model at $3$, $5$ and $7$.
+\end{corollary}
+
+\begin{proof}
+At $2^3$ the odd splits are $(1,7)$ and $(3,5)$. By Lemma~\ref{lem:transport} with $n=k-2$ there are odd splits of $2^k$ whose products are $7$ and $15$ times odd squares. Hence $h(7)=1$ and $h(15)=1$. The models satisfy $\chi_h(3)=h(3)$, $\chi_8(5)=\chi_8(3)$ and $\chi_8(7)=1$.
+\end{proof}
+
+For instance, at $2^4$ the transported splits are $9+7$ and $1+15$, and at $2^5$ they are $7+25$ and $5+27$. The corollary shows, for example, that the Liouville function is hostile at no $2^k$ with $k\ge3$: the transported split $(v,w)$ of $2^k$ with $vw=15L^2$ has $\lambda(v)\lambda(w)=\lambda(15)=1$.
+
+\begin{lemma}[induction over primes]\label{lem:induction}
+Let $k\ge3$ and $P\ge11$. Suppose every admissible $h$ at $2^k$ satisfies $h(p)=h(p-8)$ for every prime $11\le p\le P$. Then every odd prime $q\le P$ is forced at $2^k$.
+\end{lemma}
+
+\begin{proof}
+Fix an admissible $h$. By Corollary~\ref{cor:base}, $h=\chi_h$ at $3,5,7$. Let $11\le p\le P$ and assume $h=\chi_h$ at every odd prime below $p$. Every prime factor of the odd number $p-8\ge3$ is smaller than $p$. By complete multiplicativity $h(p-8)=\chi_h(p-8)$, and $\chi_h(p-8)=\chi_h(p)$ because $\chi_h$ has period $8$ on odd integers. Hence $h(p)=h(p-8)=\chi_h(p)$.
+\end{proof}
+
+\section{A two-split identity}\label{sec:identity}
+
+\begin{lemma}\label{lem:tworow}
+Let $D\equiv1\pmod 8$ be a positive integer. Let $b>d$ be positive odd integers with $d\mid D$ and $b\equiv d+2\pmod 4$, and put $A=(b-d)/2$. Let $U,V$ be odd integers with
+\[
+b\mid V^2\qquad\text{and}\qquad dV^2>bDU^2,
+\]
+and put $n=(V^2-DU^2)/2$. Then $c=V^2/b$ and $B=\tfrac12\bigl(c-DU^2/d\bigr)$ are positive odd integers, and
+\[
+n=\frac{D}{d}U^2\cdot A+b\cdot B=c\cdot A+d\cdot B .
+\]
+All four summands are positive odd integers, and their product is $D(UVAB)^2$.
+\end{lemma}
+
+\begin{proof}
+$A$ is a positive odd integer because $b>d$ and $b-d\equiv2\pmod 4$. Since $b\mid V^2$ and $d\mid D$, both $c$ and $DU^2/d$ are odd integers. As $V$ and $U$ are odd, $V^2\equiv1\pmod 8$ and $DU^2\equiv1\pmod 8$. Since $b^2\equiv d^2\equiv1\pmod 8$, the relations $bc=V^2$ and $d\cdot(DU^2/d)=DU^2$ give $c\equiv b$ and $DU^2/d\equiv d\pmod 8$. Thus $c-DU^2/d\equiv b-d\equiv2\pmod 4$, and $B$ is an odd integer. It is positive because $dV^2>bDU^2$. For the identities,
+\begin{align*}
+\tfrac{D}{d}U^2A+bB&=\tfrac12\Bigl(\tfrac{D}{d}U^2(b-d)+V^2-\tfrac{bD}{d}U^2\Bigr)=\tfrac12(V^2-DU^2),\\
+cA+dB&=\tfrac12\bigl(c(b-d)+dc-DU^2\bigr)=\tfrac12(bc-DU^2)=\tfrac12(V^2-DU^2).
+\end{align*}
+The product is $\tfrac{D}{d}U^2A\cdot bB\cdot cA\cdot dB=DU^2(bc)A^2B^2=D(UVAB)^2$.
+\end{proof}
+
+\begin{corollary}\label{cor:tworow}
+In the situation of Lemma~\ref{lem:tworow}, if $n=2^k$ with $k\ge3$, then every admissible $h$ at $2^k$ satisfies $h(D)=1$.
+\end{corollary}
+
+\section{The order and the element of norm four}\label{sec:order}
+
+Fix a prime $p\ge11$. Put
+\[
+u=p-4,\qquad s=p-8,\qquad D=ps=u^2-16 .
+\]
+Since $u$ is odd, $u^2\equiv1\pmod8$ and $D\equiv1\pmod 8$. The integer $D$ is not a square: $u\ge7$ gives $(u-2)^2<D<u^2$, and the only square strictly between is the even number $(u-1)^2$. We choose $(b,d,M)$ by
+\[
+(b,d,M)=\begin{cases}(3,1,3)&\text{if }3\mid u,\\ (u^2,3,u)&\text{if }3\nmid u.\end{cases}
+\]
+In the second case $p\not\equiv1\pmod 3$ and $p\ne3$, so $p\equiv2\pmod3$ and $3\mid s$. In both cases $b>d$ are odd, $b\equiv d+2\pmod4$, $d\mid D$, $M$ is odd, $M\mid u$, and $M\mid V$ implies $b\mid V^2$.
+
+Let $\omega=(1+\sqrt D)/2$ and $R=\Z[\omega]=\Z\oplus\Z\omega$. This is an order (the maximal order exactly when $D$ is squarefree; for $p=17$, $D=153=9\cdot17$). Each $\gamma\in R$ can be written $\gamma=(V+U\sqrt D)/2$ with $V\equiv U\pmod2$; then $\Tr\gamma=V$, $\Nm\gamma=(V^2-DU^2)/4$, and $U$ is the coefficient of $\omega$. Put
+\[
+\alpha=\frac{u+\sqrt D}{2}=\frac{u-1}{2}+\omega\in R,\qquad \Tr\alpha=u,\quad \Nm\alpha=\frac{u^2-D}{4}=4 .
+\]
+Both embeddings of $\alpha$ are positive, since $u^2>D$.
+
+Let $\varepsilon=e+f\sqrt D$ be the least solution of $e^2-Df^2=1$ in positive integers; it exists by Lagrange's theorem on Pell's equation, since $D$ is a positive nonsquare. Then $\varepsilon>1$, $\bar\varepsilon=\varepsilon^{-1}>0$, and $\varepsilon\in R^\times$. (Because $R/2R$ has trivial unit group, see below, every unit of $R$ lies in $\Z+2R=\Z[\sqrt D]$. So $\varepsilon$ is the least totally positive unit of $R$ exceeding $1$.) The ring $R/MR$ is finite and $\varepsilon$ is invertible in it, so there is a least integer $H\ge1$ such that $\varepsilon^H$ is congruent modulo $MR$ to an integer $\nu$. Since $\varepsilon^H$ is a unit, $\gcd(\nu,M)=1$. Hence for every $j\in\Z$, $\varepsilon^{Hj}\equiv\nu^j\pmod{MR}$, where $\nu^{-1}$ denotes an inverse modulo $M$. Conjugation preserves $MR$ and fixes $\Z$, so also $\bar\varepsilon^{Hj}\equiv\nu^j\pmod{MR}$. Put
+\[
+T=H\log\varepsilon,\qquad \rho=\frac{\log(\alpha/2)}{T},\qquad
+\kappa_p=\frac{\artanh\sqrt{d/b}}{T}.
+\]
+Explicitly $\artanh\sqrt{1/3}=\tfrac12\log(2+\sqrt3)=0.6584\ldots$ in the first case and $\artanh(\sqrt3/u)$ in the second. We say that \emph{condition} (T$_p$) holds if $M\mid\Tr(\varepsilon^{t})$ for some integer $t$.
+
+\begin{lemma}\label{lem:Tp}
+Condition (T$_p$) holds if and only if $H$ is even and $\varepsilon^H\equiv-1\pmod{MR}$, that is, $\nu\equiv-1\pmod M$. In that case $M\mid\Tr(\varepsilon^{t})$ exactly for $t\equiv H/2\pmod H$. If $M$ is a prime power, (T$_p$) holds if and only if $H$ is even.
+\end{lemma}
+
+\begin{proof}
+Write $\varepsilon^t=E_t+F_t\sqrt D=(E_t-F_t)+2F_t\omega$. Then $\varepsilon^t$ is congruent to an integer modulo $MR$ if and only if $M\mid F_t$. The set of such $t$ is a subgroup of $\Z$, because integers prime to $M$ are invertible modulo $MR$; by the definition of $H$ it is $H\Z$. Also $\varepsilon^t-\bar\varepsilon^t=2F_t\sqrt D=-2F_t+4F_t\omega$ lies in $MR$ if and only if $M\mid F_t$, since $M$ is odd. As $\bar\varepsilon=\varepsilon^{-1}$, we have $\varepsilon^t-\bar\varepsilon^t=\varepsilon^{-t}(\varepsilon^{2t}-1)$, so $\varepsilon^{2t}\equiv1\pmod{MR}$ if and only if $H\mid t$; in particular $\nu^2\equiv1\pmod M$. Similarly $\Tr(\varepsilon^t)=\varepsilon^{-t}(\varepsilon^{2t}+1)$, so $M\mid\Tr(\varepsilon^t)$ if and only if $\varepsilon^{2t}\equiv-1\pmod{MR}$. If this holds, then $\varepsilon^{4t}\equiv1$, so $H\mid2t$, while $H\nmid t$ because $-1\not\equiv1$. Hence $H$ is even, $t\equiv H/2\pmod H$, and $\varepsilon^{2t}\equiv\nu^{2t/H}\equiv\nu$, because $2t/H$ is odd and $\nu^2\equiv1$; so $\nu\equiv-1$. Conversely, if $H$ is even and $\nu\equiv-1$, then $t=H/2$ gives $\varepsilon^{2t}\equiv-1$. If $M$ is a prime power and $H$ is even, then $\nu\equiv\pm1$ because $\nu^2\equiv1$, and $\nu\equiv1$ would give $\varepsilon^{2(H/2)}\equiv1$, hence $H\mid H/2$, which is absurd.
+\end{proof}
+
+\begin{lemma}[parity and trace]\label{lem:parity}
+Let $m\ge1$ and $j\in\Z$, and define $\gamma=(V+U\sqrt D)/2\in R$ as follows.
+\begin{enumerate}[label=(\alph*)]
+\item If $m$ is odd, $\gamma=\alpha^m\varepsilon^{Hj}$.
+\item If $m$ is even and (T$_p$) holds, $\gamma=\alpha^m\varepsilon^{Hj+H/2}$.
+\end{enumerate}
+In both cases $V^2-DU^2=4^{m+1}$, $U$ and $V$ are odd, $M\mid V$, and $\gamma,\bar\gamma>0$.
+\end{lemma}
+
+\begin{proof}
+The norm is $\Nm(\alpha)^m=4^m$, which gives $V^2-DU^2=4^{m+1}$. Both embeddings of $\alpha$ and $\varepsilon$ are positive.
+
+Parity. Since $D\equiv1\pmod8$, $\omega^2=\omega+(D-1)/4\equiv\omega\pmod{2R}$. So $R/2R\cong\F_2[\omega]/(\omega^2-\omega)\cong\F_2\times\F_2$, whose only unit is $1$. Hence $\varepsilon\equiv1\pmod{2R}$. The image of $\alpha$ is $\omega$ or $1+\omega$, an idempotent, so $\alpha^m\equiv\alpha$. Therefore $\gamma\equiv\alpha\pmod{2R}$. The $\omega$-coefficient of $\alpha$ is $1$, so $U$ is odd, and $V\equiv U\pmod 2$ is odd.
+
+Trace. Modulo $MR$ we have $\bar\alpha=u-\alpha\equiv-\alpha$, because $M\mid u$. In case (a), $\gamma\equiv\nu^j\alpha^m$ and $\bar\gamma\equiv\nu^j(-\alpha)^m=-\nu^j\alpha^m$, so $V=\gamma+\bar\gamma\in MR\cap\Z=M\Z$. In case (b), $\alpha^2=u\alpha-4\equiv-4$, so $\alpha^m\equiv(-4)^{m/2}$ and $\bar\alpha^m\equiv(-\alpha)^m\equiv(-4)^{m/2}$. Hence $\gamma+\bar\gamma\equiv(-4)^{m/2}\nu^j\Tr(\varepsilon^{H/2})\equiv0\pmod{MR}$ by Lemma~\ref{lem:Tp}.
+\end{proof}
+
+\begin{lemma}[the positivity window]\label{lem:window}
+Let $\gamma=(V+U\sqrt D)/2\in R$ with $\gamma,\bar\gamma>0$, $\Nm\gamma=4^m$ and $U\ne0$. Put $\eta=\gamma/2^m$. Then
+\[
+\frac{V^2}{DU^2}=\coth^2(\log\eta),
+\]
+so $dV^2>bDU^2$ if and only if $0<|\log\eta|<\artanh\sqrt{d/b}$.
+\end{lemma}
+
+\begin{proof}
+$\bar\gamma=4^m/\gamma=2^m\eta^{-1}$. So $V=\gamma+\bar\gamma=2^m(\eta+\eta^{-1})$ and $U\sqrt D=\gamma-\bar\gamma=2^m(\eta-\eta^{-1})$. The ratio is $\coth^2(\log\eta)$, and $\coth^2 y>b/d$ if and only if $\tanh^2y<d/b$.
+\end{proof}
+
+The ratio is invariant under $\eta\mapsto\eta^{-1}$, which replaces $U$ by $-U$. Lemma~\ref{lem:tworow} only uses $U^2$, so both signs of $\log\eta$ are usable.
+
+\begin{definition}\label{def:seeds}
+For a prime $\ell\ge5$ put $m_\ell=(\ell+1)/2$ and
+\[
+\theta_\ell=\begin{cases} m_\ell\rho &\text{if }\ell\equiv1\pmod4,\\ m_\ell\rho+\tfrac12&\text{if }\ell\equiv3\pmod 4\text{ and (T$_p$) holds}.\end{cases}
+\]
+The \emph{seed set} $\mathcal S_p$ is the set of primes $\ell\ge5$ for which $\theta_\ell$ is defined and $\dist{\theta_\ell}<\kappa_p$.
+\end{definition}
+
+\begin{proposition}[seeds]\label{prop:seeds}
+For every $\ell\in\mathcal S_p$ there are two odd splits of $2^{\ell+2}$ whose four summands have product $D$ times an odd square. Hence every admissible $h$ at $2^{\ell+2}$ satisfies $h(p)=h(p-8)$.
+\end{proposition}
+
+\begin{proof}
+Let $m=m_\ell$. Then $m$ is odd if $\ell\equiv1\pmod 4$ and even if $\ell\equiv3\pmod4$. Let $j$ be an integer with $|\theta_\ell+j|=\dist{\theta_\ell}$, and let $\gamma$ be as in Lemma~\ref{lem:parity}. Then
+\[
+\log\eta=m\log(\alpha/2)+(Hj+t)\log\varepsilon=T(\theta_\ell+j),
+\]
+where $t=0$ in case (a) and $t=H/2$ in case (b), so that $t/H\in\{0,\tfrac12\}$ matches Definition~\ref{def:seeds}. So $|\log\eta|<T\kappa_p=\artanh\sqrt{d/b}$. Since $U$ is odd, $U\ne0$, and Lemma~\ref{lem:window} gives $dV^2>bDU^2$. By Lemma~\ref{lem:parity}, $U,V$ are odd, $M\mid V$ (so $b\mid V^2$), and $(V^2-DU^2)/2=2^{2m+1}=2^{\ell+2}$. Lemma~\ref{lem:tworow} with $|U|$ in place of $U$ gives the two splits, and Corollary~\ref{cor:tworow} gives $h(p)h(p-8)=h(D)=1$.
+\end{proof}
+
+\begin{remark}[composite indices]\label{rem:composite}
+The proof of Proposition~\ref{prop:seeds} does not use that $\ell$ is prime: every odd $n_0\ge5$ with $\dist{\theta_{n_0}}<\kappa_p$ (defined by the same formula) gives two splits of $2^{n_0+2}$ with four-fold product $D$ times a square. Primality is used only in the sieve of Section~\ref{sec:sieve}. For example, for $p=11$ the composite indices $n_0=25,39,105$ are seeds, so $h(11)=h(3)$ for every admissible $h$ at $2^{27}$; the least prime seed is $911$. Counting composite seeds does not change the exponent in Theorem~\ref{thm:main} as proved here, but it changes the coverage in practice. For $p=11$, the exponents $k\le10^6$ with $k-2$ divisible by a seed index make up $2.5\%$ with prime seeds and $17.7\%$ with all odd seed indices; for $p=13$ they make up $30.5\%$ and $48.1\%$.
+\end{remark}
+
+\section{Prime indices}\label{sec:primes}
+
+\begin{lemma}\label{lem:irrational}
+$\rho$ is irrational. Moreover $\kappa_p<1/2$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\rho=a/c$ with $a\in\Z$ and $c\ge1$. Then $(\alpha/2)^c=\varepsilon^{Ha}$ is a unit of $R$, hence an algebraic integer. So $\alpha/2$ is a root of a monic polynomial over the algebraic integers and is itself an algebraic integer. But $\alpha/2\in\Q(\sqrt D)$ has trace $u/2\notin\Z$. For the second claim, $e^2=1+Df^2$ gives $e>\sqrt D$, so $\varepsilon>2\sqrt D\ge2\sqrt{33}$ and $T\ge\log\varepsilon>2.4$, while $\artanh\sqrt{d/b}\le\artanh\sqrt{1/3}<0.66$.
+\end{proof}
+
+We use two classical inputs: the prime number theorem for the progressions $1$ and $3\bmod 4$, and Vinogradov's theorem that for irrational $\theta$ the sequence $\theta\ell$ over primes $\ell$ is equidistributed modulo $1$, equivalently $\sum_{\ell\le X}e(\theta\ell)=o(\pi(X))$. See \cite{Vinogradov}, and \cite{Vaughan77} for a short proof with a quantitative form; the underlying exponential-sum bound is in \cite[Ch.~25]{Davenport}, and the prime number theorem in progressions in \cite[Chs.~20, 22]{Davenport}.
+
+\begin{lemma}\label{lem:equi}
+Let $\theta$ be irrational, $\beta\in\R$, $a\in\{1,3\}$, and let $I\subset[0,1)$ be an interval. Then
+\[
+\#\{\ell\le X:\ \ell\equiv a\ (\mathrm{mod}\ 4),\ \{\theta\ell+\beta\}\in I\}=\bigl(\tfrac12|I|+o(1)\bigr)\pi(X).
+\]
+\end{lemma}
+
+\begin{proof}
+By Weyl's criterion it suffices to show $\sum_{\ell\le X,\,\ell\equiv a(4)}e(r(\theta\ell+\beta))=o(\pi(X))$ for each integer $r\ne0$, since $\pi(X;4,a)\sim\pi(X)/2$. Write the indicator of $\ell\equiv a\pmod 4$ as $\tfrac14\sum_{i=0}^3e(i(\ell-a)/4)$. The sum becomes a combination of four sums $\sum_{\ell\le X}e(\ell(r\theta+i/4))$. Each frequency $r\theta+i/4$ is irrational, so each sum is $o(\pi(X))$ by Vinogradov's theorem.
+\end{proof}
+
+\begin{proposition}\label{prop:density}
+$\#\{\ell\in\mathcal S_p:\ell\le X\}=(\sigma_p+o(1))\pi(X)$.
+\end{proposition}
+
+\begin{proof}
+For $\ell\equiv1\pmod4$, $\theta_\ell=(\rho/2)\ell+\rho/2$, and $\rho/2$ is irrational. The condition $\dist{\theta_\ell}<\kappa_p$ means $\{\theta_\ell\}\in[0,\kappa_p)\cup(1-\kappa_p,1)$; the value $0$ never occurs, and the two intervals are disjoint since $\kappa_p<1/2$. Their total length is $2\kappa_p$. Lemma~\ref{lem:equi} gives $(\kappa_p+o(1))\pi(X)$ primes $\ell\equiv1\pmod 4$ in $\mathcal S_p$. If (T$_p$) holds, the same argument with $\beta=\rho/2+\tfrac12$ gives another $(\kappa_p+o(1))\pi(X)$ primes $\ell\equiv3\pmod4$. No other shift is available: for odd $m$ the trace of $\alpha^m\varepsilon^{Hj+t}$ is divisible by $M$ only if $\varepsilon^t-\bar\varepsilon^t\in MR$, that is $H\mid t$, and for even $m$ only if $t\equiv H/2\pmod H$ by Lemma~\ref{lem:Tp}. So $\sigma_p$ is the exact density of prime seeds produced by this construction.
+\end{proof}
+
+\section{Counting exponents}\label{sec:sieve}
+
+\begin{lemma}[an elementary upper sieve]\label{lem:sieve}
+Let $\mathcal S$ be a set of primes with $\#\{\ell\in\mathcal S:\ell\le X\}=(\sigma+o(1))\pi(X)$ for some $0<\sigma\le1$. Then
+\[
+\#\{1\le n\le X:\ \ell\nmid n\text{ for every }\ell\in\mathcal S\}\le X(\log X)^{-\sigma+o(1)} .
+\]
+\end{lemma}
+
+\begin{proof}
+By partial summation, $\Psi(y):=\sum_{\ell\in\mathcal S,\,\ell\le y}1/\ell=(\sigma+o(1))\log\log y$. Here $\Omega(\delta)$ is the number of prime factors of $\delta$. Let $L$ be the least even integer with $L\ge10\log\log X$, let $y=X^{1/(3L)}$, and let $Q=\prod_{\ell\in\mathcal S,\,\ell\le y}\ell$. For $r\ge1$ and even $L$, $\sum_{i=0}^{L}(-1)^i\binom ri=(-1)^L\binom{r-1}{L}\ge0$. Hence for every $n$,
+\[
+\mathbf 1_{\gcd(n,Q)=1}\le\sum_{\delta\mid\gcd(n,Q),\ \Omega(\delta)\le L}\mu(\delta).
+\]
+Summing over $n\le X$ and using $\mu(\delta)\lfloor X/\delta\rfloor\le\mu(\delta)X/\delta+1$,
+\[
+\#\{n\le X:\gcd(n,Q)=1\}\le X\sum_{\delta\mid Q,\ \Omega(\delta)\le L}\frac{\mu(\delta)}{\delta}+\#\{\delta\mid Q:\Omega(\delta)\le L\}.
+\]
+The second term is at most $y^L=X^{1/3}$, because the $\delta$ are distinct integers at most $y^L$. In the first term, $\sum_{\Omega(\delta)\le L}\mu(\delta)/\delta=\sum_{i=0}^{L}(-1)^ie_i$, where $e_i$ is the $i$-th elementary symmetric function of the numbers $1/\ell$, $\ell\mid Q$. For independent events of probabilities $1/\ell$, the Bonferroni inequality of odd order $L+1$ gives $\prod_{\ell\mid Q}(1-1/\ell)\ge\sum_{i=0}^{L+1}(-1)^ie_i$. Hence
+\[
+\sum_{i=0}^{L}(-1)^ie_i\le\prod_{\ell\mid Q}\Bigl(1-\frac1\ell\Bigr)+e_{L+1}\le e^{-\Psi(y)}+\frac{\Psi(y)^{L+1}}{(L+1)!}.
+\]
+Now $\log\log y=\log\log X-\log(3L)=\log\log X+O(\log\log\log X)$, so $e^{-\Psi(y)}=(\log X)^{-\sigma+o(1)}$. Also $\Psi(y)\le(1+o(1))\log\log X$ and $(L+1)!\ge((L+1)/e)^{L+1}$, so $\Psi(y)^{L+1}/(L+1)!\le(e(1+o(1))/10)^{L+1}\le(\log X)^{-12}$ for large $X$. Since $\sigma\le1$, the bound follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose $3\le k\le K$ and some prime $\ell\in\mathcal S_p$ divides $k-2$; write $k-2=n\ell$. By Proposition~\ref{prop:seeds} there are two odd splits of $2^{\ell+2}$ with four-fold product $D$ times a square. Lemma~\ref{lem:transport}, applied with $k_0=\ell+2\ge7$ to each of the two splits, gives two odd splits of $2^{2+n\ell}=2^k$ whose four-fold product is $D$ times a square. So every admissible $h$ at $2^k$ satisfies $h(p)=h(p-8)$. The exceptional exponents therefore have $k-2$ coprime to every element of $\mathcal S_p$. By Proposition~\ref{prop:density} and Lemma~\ref{lem:sieve} with $\sigma=\sigma_p\le1$ and $X=K$, there are at most $K(\log K)^{-\sigma_p+o(1)}$ of them.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cutoff}]
+Take the union of the exceptional sets of Theorem~\ref{thm:main} for the finitely many primes $11\le p\le P$. Outside it, Lemma~\ref{lem:induction} applies.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:fixed}]
+Both models are admissible at every $k\ge3$. Conversely let $h\notin\{1,\chi_8\}$ and let $p$ be the least odd prime with $h(p)\ne\chi_h(p)$; it exists because $h$ and $\chi_h$ are completely multiplicative. By definition $p\ne3$. At any exponent where $h$ is admissible, Corollary~\ref{cor:base} excludes $p\in\{5,7\}$. So either $h$ is admissible at no $k\ge3$, or $p\ge11$. In the latter case $h(p-8)=\chi_h(p-8)=\chi_h(p)\ne h(p)$, so every exponent at which $h$ is admissible is exceptional in Theorem~\ref{thm:main}, which gives the bound $K(\log K)^{-\sigma_p+o(1)}$ and density zero. The hostile version follows by putting $h=g\chi_{-4}$: then $g(3)=-h(3)$, and $h=1$, $h=\chi_8$ correspond to $g=\chi_{-4}$, $g=\chi_{-8}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:growing}]
+Let $p_1<p_2<\dots$ be the odd primes and let $\mathcal E_j$ be the set of $k\ge3$ at which some odd prime $q\le p_j$ is not forced. Then $\mathcal E_1\subset\mathcal E_2\subset\cdots$, and each $\mathcal E_j$ has density zero by Theorem~\ref{thm:cutoff} and Corollary~\ref{cor:base}. Choose $X_1<X_2<\cdots$ with $\#(\mathcal E_j\cap[1,X])\le X/j$ for all $X\ge X_j$, and set $y(k)=p_j$ for $X_j\le k<X_{j+1}$. Let $\mathcal G=\{k\ge X_1: k\notin\mathcal E_{j(k)}\}$, where $y(k)=p_{j(k)}$. If $X_j\le X<X_{j+1}$, every $k\in[X_1,X]\setminus\mathcal G$ lies in some $\mathcal E_i$ with $i\le j$, hence in $\mathcal E_j$. So $\#([1,X]\setminus\mathcal G)\le X_1+X/j$, and $\mathcal G$ has density one.
+\end{proof}
+
+\begin{remark}[effectivity]\label{rem:effective}
+The $o(1)$ in Theorem~\ref{thm:main} comes from three sources: the rate in Vinogradov's theorem for the fixed angle $\rho/2$, the error term in the prime number theorem modulo $4$, and the $o(1)$ terms of Lemma~\ref{lem:sieve}. A rate follows in principle from an irrationality measure for $\rho$, a ratio of logarithms of algebraic numbers, via Baker's theory; we have not computed one. The constants $\kappa_p$ depend on the regulator through $T=H\log\varepsilon$ and can be very small (Table~\ref{tab:constants}), and $\sigma(P)$ has no useful lower bound as $P$ grows. So the method gives no uniformity in $P$, and in particular no cutoff of size $(\log 2^k)^A$ or $2^{\delta k}$. Lemma~\ref{lem:sieve} is sharp for its purpose: the integers up to $X$ free of primes from $\mathcal S_p$ number $X(\log X)^{-\sigma_p+o(1)}$. A better exponent therefore needs more seeds, not a better sieve.
+\end{remark}
+
+\section{A second route (sketch)}\label{sec:second}
+
+We sketch a second route to Corollary~\ref{cor:fixed}, found independently. We do not give a complete proof here: the choice of the exponents $(a,j)$ below, the progressions of prime indices and the density computation are not written out. The route uses the maximal order of $\Q(\sqrt{d'})$ with $d'=pm$, where $m\in\{1,3,5,7\}$ and $m\equiv p\pmod 8$. Then $d'\equiv1\pmod8$ is squarefree and $2$ splits, $(2)=\fP\bar\fP$. Let $\varepsilon_+$ be the least totally positive unit, $n'=\Nm(1+\varepsilon_+)=2+\Tr\varepsilon_+$, let $r$ be the order of $[\fP]$ in the narrow class group, and let $\alpha'$ be a totally positive generator of $\fP^r$. Choose an auxiliary prime $q'$ with
+\[
+q'\equiv3\pmod4,\qquad \Bigl(\frac{d'}{q'}\Bigr)=-1,\qquad \Bigl(\frac{n'}{q'}\Bigr)=-1,\qquad q'\nmid n'.
+\]
+Such primes have Dirichlet density $1/8$ or $1/4$, because $n'$ is not a square (otherwise $\varepsilon_+$ would have a totally positive square root). With $\beta=1+\varepsilon_+$ one has $\varepsilon_+=\beta/\bar\beta$, and the Frobenius $\bar\beta\equiv\beta^{q'}\pmod{q'}$ gives
+\[
+\varepsilon_+^{(q'+1)/2}\equiv\beta^{-(q'^2-1)/2}=(\beta^{q'+1})^{-(q'-1)/2}\equiv (n')^{-(q'-1)/2}\equiv\Bigl(\frac{n'}{q'}\Bigr)=-1\pmod{q'}.
+\]
+This lets one choose $\gamma=\alpha'^{a}\varepsilon_+^{j}$ with $\gamma\equiv-\bar\gamma\pmod{q'}$, so that $q'\mid\Tr\gamma$. Lemma~\ref{lem:tworow} with $(b,d)=(q',1)$ and $D=d'$ then gives $h(pm)=1$, that is $h(p)=h(m)$, at seed exponents $k=ra+1$ in a window $|\log(\gamma/\sqrt{\Nm\gamma})|<\artanh(1/\sqrt{q'})$, and Vinogradov's theorem, transport and the sieve finish as above. This route relates $p$ directly to $\{3,5,7\}$, with no induction over primes, but it needs the narrow class group and an auxiliary prime. In the original computation the densities were comparable: for $p=11$ ($d'=33$, $q'=7$) a seed density of about $0.013$ was reported, against $\sigma_{11}=2\kappa_{11}=0.033$ here. Nothing in Sections~\ref{sec:transport}--\ref{sec:sieve} depends on this section.
+
+\section{Row classes and exact computations}\label{sec:computations}
+
+\subsection{The row-class criterion}
+For squarefree $D_0\equiv7\pmod8$ let $\cO_{-D_0}=\Z[(1+\sqrt{-D_0})/2]$. The prime $2$ splits in it as $\fP\bar\fP$. Let $\mathcal D_k$ be the set of squarefree parts of the products $x(2^k-x)$, $x$ odd, $0<x<2^{k-1}$.
+
+\begin{lemma}\label{lem:rowclass}
+Let $k\ge3$. The map $x\mapsto$ (squarefree part of $x(2^k-x)$) is injective on odd $0<x<2^{k-1}$, and
+\[
+\mathcal D_k=\{D_0\text{ squarefree}:\ D_0\equiv7\ (\mathrm{mod}\ 8),\ [\fP]^{2(k-2)}=1\text{ in }\mathrm{Cl}(\Q(\sqrt{-D_0}))\}.
+\]
+In particular $\#\mathcal D_k=2^{k-2}$, and $\mathcal D_{k_0}\subset\mathcal D_k$ whenever $(k_0-2)\mid(k-2)$.
+\end{lemma}
+
+\begin{proof}
+Let $x$ be odd with $0<x<2^{k-1}$ and put $U=2^{k-1}-x$, an odd integer in $(0,2^{k-1})$. Then $x(2^k-x)=4^{k-1}-U^2$. Write it as $D_0V^2$ with $D_0$ squarefree and $V>0$; $V$ is odd. Modulo $8$, $x(2^k-x)\equiv-x^2\equiv7$, so $D_0\equiv7\pmod 8$. Now $\gamma=(U+V\sqrt{-D_0})/2\in\cO_{-D_0}$ has norm $(U^2+D_0V^2)/4=2^{2(k-2)}$ and $\gamma\notin2\cO_{-D_0}$, because $U$ is odd. As $2\cO_{-D_0}=\fP\bar\fP$, the ideal $(\gamma)$ is $\fP^{2(k-2)}$ or $\bar\fP^{2(k-2)}$, and $[\bar\fP]=[\fP]^{-1}$. So $[\fP]^{2(k-2)}=1$. Conversely, let $\fP^{2(k-2)}=(\gamma)$ with $\gamma=(U+V\sqrt{-D_0})/2$. Then $U^2+D_0V^2=4^{k-1}$ and $U\equiv V\pmod 2$. If $U,V$ were even, $\gamma$ would lie in $\Z[\sqrt{-D_0}]=\Z+2\cO_{-D_0}$, hence be congruent modulo $2\cO_{-D_0}$ to $0$ or $1$; the first contradicts $\bar\fP\nmid\gamma$ and the second contradicts $\fP\mid\gamma$. So $U,V$ are odd, $0<|U|<2^{k-1}$, and $x=2^{k-1}-|U|$ is an odd split summand with squarefree part $D_0$. The units are $\pm1$ since $D_0\ge7$, so the generators of $\fP^{2(k-2)}$ and $\bar\fP^{2(k-2)}$ are $\pm\gamma,\pm\bar\gamma$; they all give the same $|U|$, which proves injectivity. There are $2^{k-2}$ odd $x$ in $(0,2^{k-1})$. The last statement holds because $2(k_0-2)\mid2(k-2)$.
+\end{proof}
+
+For the split $x=1$, that is $D_0=2^k-1$, this argument is in \cite{deWeger14}. The inclusion $\mathcal D_{k_0}\subset\mathcal D_k$ is Lemma~\ref{lem:transport} again. Identify a sign $h$ with the vector $(y_q)\in\F_2^{\{q<2^k\}}$, $h(q)=(-1)^{y_q}$; primes above $2^k$ play no role. For squarefree $D_0$ let $e_{D_0}=\sum_{q\mid D_0}e_q$.
+
+\begin{lemma}\label{lem:linear}
+Let $W_k$ be the $\F_2$-span of $\{e_{D_0}:D_0\in\mathcal D_k\}$. The admissible signs at $2^k$ correspond to the vectors orthogonal to $W_k$, and an odd prime $q$ is forced at $2^k$ if and only if $e_q+b(q)e_3\in W_k$. The vector $(b(q))_q$ of $\chi_8$ is orthogonal to $W_k$.
+\end{lemma}
+
+\begin{proof}
+$h(x)h(2^k-x)=h(D_0)$, so $h$ is admissible if and only if $h(D_0)=1$ for all $D_0\in\mathcal D_k$. The condition ``$h(q)h(3)^{b(q)}=1$ for all admissible $h$'' says that $e_q+b(q)e_3$ lies in $(W_k^\perp)^\perp=W_k$. Finally $\chi_8(D_0)=\chi_8(7)=1$.
+\end{proof}
+
+\subsection{Constants and seeds}
+Table~\ref{tab:constants} lists, for $p<100$, the data of Section~\ref{sec:order} and the least seeds $\ell\in\mathcal S_p$ in each class modulo $4$. For every listed seed, the two splits of Proposition~\ref{prop:seeds} were built and every identity of Lemma~\ref{lem:tworow} was checked in integer arithmetic; the largest summands have about $44{,}000$ digits. For example, $p=13$ has $(b,d,M)=(3,1,3)$, $\varepsilon=129+16\sqrt{65}$ and $H=2$; the seed $\ell=7\equiv3\pmod 4$ gives
+\[
+65+447=363+149=512,\qquad 65\cdot447\cdot363\cdot149=65\cdot(3\cdot 11\cdot 149)^2,
+\]
+and the seed $\ell=61$ gives
+\[
+\begin{aligned}
+2^{63}&=6025422819796328585+3197949217058447223\\&=8157388964501960067+1065983072352815741.
+\end{aligned}
+\]
+For $p=11$, $(b,d,M)=(49,3,7)$, $\varepsilon=23+4\sqrt{33}$, $H=4$, and the least seeds are $\ell=911$ and $\ell=977$; the summands of the splits at $2^{913}$ have up to $275$ decimal digits. In the range of the table, (T$_p$) holds for $p=11,13,19,23,29,37,47,53,61,67,73,83,97$ and fails for $p=17,31,41,43,59,71,79,89$. In agreement with Lemma~\ref{lem:Tp}, it fails when $H$ is odd, and for $p=59$ ($M=55$) and $p=89$ ($M=85$), where $H$ is even but $\nu\not\equiv-1\pmod M$. Among $1125$ primes $\ell\equiv1\pmod 4$ up to $20000$, the observed seed frequencies agree with $2\kappa_p$ to within sampling error when $\kappa_p$ is not tiny (for $p=13$: $139$ observed against $133$ expected).
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{rrcrrlcc}
+\toprule
+$p$ & $D$ & $(b,d,M)$ & $H$ & digits of $e$ & $\kappa_p$ & (T$_p$) & least seeds $\ell\equiv1$, $\ell\equiv3$ \\
+\midrule
+11 & 33 & (49,3,7) & 4 & 2 & 0.0165 & yes & 977, 911\\
+13 & 65 & (3,1,3) & 2 & 3 & 0.0593 & yes & 29, 7\\
+17 & 153 & (169,3,13) & 3 & 4 & 0.00533 & no & 761, --\\
+19 & 209 & (3,1,3) & 2 & 5 & 0.0288 & yes & 113, 11\\
+23 & 345 & (361,3,19) & 10 & 4 & 0.000961 & yes & 2377, 15923\\
+29 & 609 & (625,3,25) & 10 & 6 & 0.000495 & yes & 31469, 32303\\
+31 & 713 & (3,1,3) & 1 & 7 & 0.0407 & no & 61, --\\
+37 & 1073 & (3,1,3) & 2 & 10 & 0.0144 & yes & 97, 211\\
+41 & 1353 & (1369,3,37) & 9 & 8 & 0.000285 & no & 25609, --\\
+43 & 1505 & (3,1,3) & 1 & 8 & 0.0388 & no & 457, --\\
+47 & 1833 & (1849,3,43) & 22 & 7 & 0.000115 & yes & 457, 130643\\
+53 & 2385 & (2401,3,49) & 28 & 8 & 0.0000672 & yes & 85661, 147107\\
+59 & 3009 & (3025,3,55) & 6 & 13 & 0.000184 & no & 136849, --\\
+61 & 3233 & (3,1,3) & 2 & 13 & 0.0113 & yes & 173, 643\\
+67 & 3953 & (3,1,3) & 2 & 19 & 0.00744 & yes & 461, 127\\
+71 & 4473 & (4489,3,67) & 17 & 13 & 0.0000518 & no & 41549, --\\
+73 & 4745 & (3,1,3) & 2 & 11 & 0.0129 & yes & 1181, 71\\
+79 & 5609 & (3,1,3) & 1 & 32 & 0.00898 & no & 1213, --\\
+83 & 6225 & (6241,3,79) & 20 & 15 & 0.0000329 & yes & $>2\cdot10^5$\\
+89 & 7209 & (7225,3,85) & 2 & 36 & 0.000123 & no & 146197, --\\
+97 & 8633 & (3,1,3) & 2 & 18 & 0.00788 & yes & 173, 151\\
+\bottomrule
+\end{tabular}
+\caption{Data of Section~\ref{sec:order}; $\varepsilon=e+f\sqrt D$ is the least Pell solution. $\sigma_p=2\kappa_p$ when (T$_p$) holds. All seeds were rebuilt and checked exactly. For $p=83$ no seed $\ell<2\cdot10^5$ exists.}\label{tab:constants}
+\end{table}
+
+\subsection{All primes up to 83 for $8\le k\le2050$}
+\begin{proof}[Proof of Theorem~\ref{thm:computation}]
+By Lemma~\ref{lem:transport} (or Lemma~\ref{lem:rowclass}), a relation forced at $2^{k_0}$ is forced at $2^k$ whenever $(k_0-2)\mid(k-2)$. So it suffices to treat $8\le k_0\le2050$. For each such $k_0$ we exhibit $21$ odd $x<2^{k_0-1}$ such that $x(2^{k_0}-x)=D_iV_i^2$ with $D_i$ squarefree, $83$-smooth and $\equiv7\pmod8$, and such that the vectors $e_{D_i}$ are linearly independent over $\F_2$. They lie in the $21$-dimensional orthogonal complement of $(b(q))_{3\le q\le83}$ inside the $22$-dimensional space spanned by the odd primes up to $83$, so they span it. That complement contains every $e_q+b(q)e_3$, and Lemma~\ref{lem:linear} gives the claim. The density statement holds because the integers with no divisor in $[6,2048]$ are exactly the products $c\,m$ with $1\le c\le5$ and $m$ free of primes up to $2048$.
+\end{proof}
+
+The certificate was produced and checked three ways. (i) An exact computation of the orders of $[\fP]$ in $\mathrm{Cl}(\Q(\sqrt{-D_0}))$ for all $2^{20}$ squarefree $83$-smooth $D_0\equiv7\pmod8$, by composition of binary quadratic forms (no class numbers, no GRH), followed by $\F_2$ rank computations via Lemma~\ref{lem:rowclass}. (ii) An independent recomputation of all orders with separate code (baby-step giant-step on reduced forms, GMP), with no mismatches, and explicit rows at three exponents. (iii) For this paper, an explicit row for each of the $21$ chosen $D_i$ at every one of the $2043$ exponents, built by Cornacchia's algorithm for $X^2+D_iY^2=4^{k_0-1}$ and checked by integer multiplication. Step (iii) uses the order table only to propose candidates; the check itself depends neither on Lemma~\ref{lem:rowclass} nor on the orders. The largest rows have about $617$ decimal digits. The least level $Y$ such that the $Y$-smooth rows force all primes up to $Y$ grows slowly with $k$: it first exceeds $59,61,67,71,73,79$ at $k-2=193,251,479,821,1291,1511$, and never exceeds $83$ for $k-2\le2048$.
+
+\subsection{Exceptional exponents and the least unforced prime}
+Full elimination over all reflection equations shows the following. For $5\le k\le11$ the primes $p\ge11$ that are not forced at $2^k$ are
+\[
+\begin{array}{ll}
+k=5: & 13,19\\
+k=6: & 23,41\\
+k=7: & 61,67\\
+k=8: & 89,107,149,167\\
+k=9: & 181,199,229,241,271,283,313,331\\
+k=10:& 347,383,431,461,467,503,521,557,563,593,641,677\\
+k=11:& 18\text{ primes, from }727\text{ to }1321.
+\end{array}
+\]
+For $k\le16$ we recomputed these sets and the least unforced prime $y(k)$ independently; the values $y(12),\dots,y(16)$ are $839,1663,3347,6829,21929$. A separate elimination program, cross-checked by unit propagation, extends the computation to $k=30$ (and $k=31$ by propagation only). In that range every odd prime $q\le\sqrt{2^k}$ is forced, the least unforced prime satisfies $y(k)\ge0.155\cdot2^k$, and all unforced coordinates are primes above $\sqrt{2^k}$. These larger runs have had one implementation and one consistency check, so we record them as numerical observations.
+
+The pattern ``every prime below $2^k/5$ is forced'' holds for $k\le27$ and $k=29$ but fails at $k=28$ and $30\le k\le36$, by the following configuration.
+
+\begin{proposition}\label{prop:six}
+Let $k\ge6$, $N=2^k$, and let $p\equiv N\pmod3$ be a prime with $\tfrac{7}{45}N<p<\tfrac{4}{25}N$. Suppose
+\[
+r=\tfrac{N-p}{3},\quad u'=\tfrac{2N+p}{3},\quad t=N-3p,\quad q=N-5p,\quad s'=15p-2N
+\]
+are prime. Then the sign $h$ with $h=-1$ exactly on $\mathcal T=\{p,q,r,s',t,u'\}$ is admissible at $2^k$, and $h(3)=1\ne h(p)$ with $p<N/5$.
+\end{proposition}
+
+\begin{proof}
+The window gives $q\in(N/5,2N/9)$, $r\in(0.28N,0.2815N)$, $s'\in(N/3,0.4N)$, $t\in(0.52N,0.534N)$, $u'\in(0.718N,0.72N)$ and $N/7<p<N/5$. All six elements exceed $\sqrt N$, so no odd number below $N$ is divisible by two of them, and $3,5\notin\mathcal T$. The odd $x<N$ with $h(x)=-1$ are therefore exactly $p,3p,5p,q,3q,r,3r,s',t,u'$. They pair off as $p+3r=3p+t=5p+q=3q+s'=r+u'=N$, so the set is closed under $x\mapsto N-x$.
+\end{proof}
+
+At $k=28$ the primes $p=41813479$ and $p=41889709$ satisfy the hypotheses ($p\approx0.156\cdot2^{28}$); we checked these instances directly. We expect the configuration to occur at every large $k$. This would follow from a Hardy--Littlewood prime-tuples conjecture for linear forms with coefficients of size $O(N)$, holding uniformly enough to apply along $N=2^k$; the classical Bateman--Horn conjecture for fixed polynomials does not apply directly, and we do not claim this. An exact search finds configurations at $k=28$ and at every $30\le k\le38$, and none at $6\le k\le27$ or $k=29$. A three-prime configuration of the same kind is $\{839,1579,3257\}$ at $2^{12}$: $839+3257=3\cdot839+1579=4096$.
+
+\section{Formal verification}\label{sec:formal}
+
+{\sloppy The following statements are proved in Lean~4 (v4.32.1) with Mathlib (v4.32.1), in the libraries \texttt{GoldbachFormal} and \texttt{GoldbachReview}, namespace \texttt{DyadicSign}. They use no \texttt{sorry} and no \texttt{native\_decide}, and depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Finite checks are done by kernel reduction.
+\begin{itemize}
+\item The model characters and the normalization $h=g\chi_{-4}$: \texttt{admissible\_one}, \texttt{admissible\_chi8}, \texttt{chi4\_reflOdd}, \texttt{chi8'\_reflOdd}, \texttt{reflOdd\_iff\_reflEven\_mul\_chi4}.
+\item Lemma~\ref{lem:transport} and its consequence for divisibility of exponents: \texttt{transport\_row}, \texttt{reflEven\_of\_dvd}, \texttt{admissible\_of\_dvd}.
+\item Corollary~\ref{cor:base}: \texttt{uniform\_core}. Lemma~\ref{lem:induction}: \texttt{classification\_of\_relations}.
+\item The algebra of Lemma~\ref{lem:tworow} for $D=p(p-8)$: \texttt{two\_row\_rows}, \texttt{two\_row}.
+\item The seeds $p=13$, $k=63$ and $p=11$, $k=979$, with their transports: \texttt{seed13\_k63}, \texttt{seed11\_k979}, \texttt{seed13\_transport}, \texttt{seed11\_transport}.
+\item Theorem~\ref{thm:computation}, both the forcing statement and the density: \texttt{forced\_range}, \texttt{forced\_of\_dvd}, \texttt{agrees\_with\_model\_of\_dvd}, \texttt{forcing\_and\_density}, \texttt{density\_decimal}. The proof uses $312$ certificates at exponents $k_0$ with $k_0-2$ prime or in $\{6,8,9,10,15,25\}$, and a check that every integer in $[6,2048]$ has a divisor of the form $k_0-2$.
+\item Vinogradov's theorem in the qualitative form used in Section~\ref{sec:primes}, $\sum_{\ell<X}e(\theta\ell)=o(\pi(X))$ for irrational $\theta$: \texttt{PrimeRotation.primeCancellation}. This is a formal proof of a classical theorem; it goes through Selberg's identity, a Selberg-sieve Brun--Titchmarsh bound and a bilinear estimate. Lemma~\ref{lem:equi} for $a=1$: \texttt{Review.primeIntervalDistribution}.
+\item A positive-share version of Proposition~\ref{prop:density}: \texttt{PrimeRotation.pellSeedShare}, for every prime $p\ge11$. The Lean seeds use only indices $\ell\equiv1\bmod 4$, a Pell unit of discriminant $(2u)^2D$ in place of $\varepsilon^H$, and a positivity window obtained by continuity in place of the explicit window of Lemma~\ref{lem:window}. So the share is some positive constant, not $\sigma_p$.
+\item An upper-bound form of Lemma~\ref{lem:sieve}: \texttt{Review.free\_count\_le}. If a set of primes has share at least $c\in[0,1]$ among the primes from some point on, the integers $n\le X$ free of it number at most $C X(\log X)^{-c}$ for $X\ge3$. The proof uses Mertens' upper bound, not the truncated inclusion--exclusion of Lemma~\ref{lem:sieve}.
+\item The qualitative forms of Theorems~\ref{thm:main} and~\ref{thm:cutoff}, that is, density zero of the exceptional exponents: \texttt{Review.badRelation\_density\_zero}, \texttt{Review.badCutoff\_density\_zero}.
+\item A logarithmic rate for Theorem~\ref{thm:main}: \texttt{Review.badRelation\_rate}. For every prime $p\ge11$ there are $c>0$ and $C$ such that for all $K\ge3$ the number of $k<K$ at which some admissible $h$ at $2^k$ has $h(p)\ne h(p-8)$ is at most $CK(\log K)^{-c}$. Here $c$ is the share from \texttt{pellSeedShare}. It is not computed and is not shown to equal $\sigma_p$, so this is weaker than the bound $K(\log K)^{-\sigma_p+o(1)}$ of Theorem~\ref{thm:main}.
+\item Corollary~\ref{cor:fixed} in qualitative form, both directions: \texttt{PrimeRotation.classification} (admissible signs) and \texttt{Review.hostile\_classification} (hostile signs). ``Not of natural density zero'' is shown equivalent to positive upper density (\texttt{Review.not\_density\_zero\_iff\_limsup\_pos}), and the model condition to $h\in\{1,\chi_8\}$ on the odd integers (\texttt{Review.fitsModel\_iff}).
+\end{itemize}
+Not formalized:
+\begin{itemize}
+\item The rate $K(\log K)^{-\sigma_p+o(1)}$ in Theorems~\ref{thm:main} and~\ref{thm:cutoff} and Corollary~\ref{cor:fixed}, and any rate for Theorem~\ref{thm:cutoff} and Corollary~\ref{cor:fixed}.
+\item The constants $\kappa_p$ and $\sigma_p$, and Lemmas~\ref{lem:Tp}, \ref{lem:parity}, \ref{lem:window} and~\ref{lem:irrational}, Proposition~\ref{prop:seeds} and Proposition~\ref{prop:density} as stated, with the unit $\varepsilon^H$, the rotation $\rho$ and the branch $\ell\equiv3\bmod4$.
+\item Lemma~\ref{lem:tworow} for general $D$.
+\item Corollary~\ref{cor:growing}.
+\item Lemmas~\ref{lem:rowclass} and~\ref{lem:linear}, Proposition~\ref{prop:six}, and Section~\ref{sec:second}.
+\end{itemize}\par}
+
+\section{Open questions}\label{sec:open}
+
+\begin{question}
+Is every fixed prime $p$ forced at $2^k$ for all sufficiently large $k$? This is open even for $p=11$. The data say yes for $p\le83$ and $8\le k\le2050$. The seed construction cannot do this alone: our seeds have $k-2$ divisible by a prime of $\mathcal S_p$, and many $k$ (for example those with $k-2$ prime outside $\mathcal S_p$) are not of this form.
+\end{question}
+
+\begin{question}
+Can the cutoff grow as a power of $\log 2^k$, or as $2^{\delta k}$? A cutoff $2^{\delta k}$ at all large $k$ would bound the pretentious distance $\sum_{q<2^k}(1-g(q)\chi(q))/q$ of every hostile sign $g$ at $2^k$ from the nearer of $\chi=\chi_{-4},\chi_{-8}$ by $2\sum_{2^{\delta k}<q<2^k}1/q=2\log(1/\delta)+o(1)$. The data up to $k=30$ have every $q\le\sqrt{2^k}$ forced.
+\end{question}
+
+\begin{question}
+Can a fixed sign $h\notin\{1,\chi_8\}$ be admissible at infinitely many $k$?
+\end{question}
+
+\begin{question}
+What happens at other sparse families of centres, for example $N=q^k$ for an odd prime $q$, where the obstructions should involve characters of conductor dividing a power of $q$? Is there a stable version in which only most odd splits have $g(v)g(2^k-v)=-1$?
+\end{question}
+
+\section*{Acknowledgements}
+AI systems were used in developing the proofs and computations in this paper. The two constructions of Sections~\ref{sec:order}--\ref{sec:sieve} and~\ref{sec:second} were first found and checked in sessions with Codex (OpenAI) and Claude (Anthropic), respectively, and the merged manuscript was drafted with Claude. All arguments were re-derived, and all computations were rerun with independent code, before inclusion. The author is responsible for any errors.
+
+\begin{thebibliography}{99}
+
+\bibitem{CK69} C.~A.~Corr\'adi and I.~K\'atai, Some problems concerning the convolutions of number-theoretical functions, \emph{Arch. Math. (Basel)} \textbf{20} (1969), 24--29. doi:10.1007/BF01898987.
+
+\bibitem{Davenport} H.~Davenport, \emph{Multiplicative number theory}, 3rd ed., revised by H.~L.~Montgomery, Graduate Texts in Mathematics 74, Springer, New York, 2000.
+
+\bibitem{DK16} J.-M.~De~Koninck and I.~K\'atai, On convoluted sums, \emph{Annales Univ. Sci. Budapest., Sect. Comp.} \textbf{45} (2016), 75--87.
+
+\bibitem{deWeger14} B.~M.~M.~de~Weger, A generalized Ramanujan--Nagell equation related to certain strongly regular graphs, \emph{Integers} \textbf{14} (2014), Paper A35.
+
+\bibitem{DGK15} J.-M.~De~Koninck, L.~Germ\'an and I.~K\'atai, On the convolution of the Liouville function under the existence of Siegel zeros, \emph{Lith. Math. J.} \textbf{55} (2015), 331--342.
+
+\bibitem{Elliott85} P.~D.~T.~A.~Elliott, \emph{Arithmetic functions and integer products}, Grundlehren der Mathematischen Wissenschaften 272, Springer, New York, 1985.
+
+\bibitem{Mangerel24} A.~P.~Mangerel, On a Goldbach-type problem for the Liouville function, \emph{Int. Math. Res. Not. IMRN} \textbf{2024}, no.~16, 11865--11877. doi:10.1093/imrn/rnae149; arXiv:2404.12117.
+
+\bibitem{Mangerel25} A.~P.~Mangerel, On a rigidity property for quadratic Gauss sums, \emph{Mathematika} \textbf{72} (2026), no.~1, e70061. doi:10.1112/mtk.70061; arXiv:2502.16014.
+
+\bibitem{Krish26} K.~Krishnamoorthy, On a conjecture of Corr\'adi and K\'atai, arXiv:2608.13266 (2026).
+
+\bibitem{Spiro92} C.~A.~Spiro, Additive uniqueness sets for arithmetic functions, \emph{J. Number Theory} \textbf{42} (1992), 232--246.
+
+\bibitem{Vaughan77} R.~C.~Vaughan, On the distribution of $\alpha p$ modulo $1$, \emph{Mathematika} \textbf{24} (1977), 135--141.
+
+\bibitem{Vinogradov} I.~M.~Vinogradov, \emph{The method of trigonometrical sums in the theory of numbers}, Interscience, New York, 1954; reprinted by Dover, Mineola, NY, 2004.
+
+\end{thebibliography}
+
+\end{document}

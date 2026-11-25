@@ -1,0 +1,8 @@
+$ python3 -I -B starred_seeds.py
+p=47 ell=130643: exact two-split certificate verified; max summand digits 39329; 0.3s
+p=53 ell=85661: exact two-split certificate verified; max summand digits 25788; 0.2s
+p=53 ell=147107: exact two-split certificate verified; max summand digits 44285; 0.4s
+p=59 ell=136849: exact two-split certificate verified; max summand digits 41197; 0.4s
+p=89 ell=146197: exact two-split certificate verified; max summand digits 44011; 0.5s
+python3 -I -B $s  1.72s user 0.01s system 99% cpu 1.740 total
+exit=0

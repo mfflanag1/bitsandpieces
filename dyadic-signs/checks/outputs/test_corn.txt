@@ -1,0 +1,13 @@
+$ python3 -I -B test_corn.py
+5 8 rows recovered 8 negatives 20
+6 16 rows recovered 16 negatives 90
+7 32 rows recovered 32 negatives 386
+8 64 rows recovered 64 negatives 1599
+9 128 rows recovered 128 negatives 1972
+10 256 rows recovered 256 negatives 1957
+11 512 rows recovered 512 negatives 1948
+12 1024 rows recovered 1024 negatives 1936
+13 2048 rows recovered 2048 negatives 1927
+14 4096 rows recovered 4096 negatives 1924
+python3 -I -B $s  0.32s user 0.00s system 99% cpu 0.322 total
+exit=0

@@ -1,0 +1,7 @@
+$ python3 -I -B coverage.py
+p=11 prime seed indices: 2543; covered fraction of k <= 1000000: 0.0250
+p=11 all odd seed indices: 16502; covered fraction of k <= 1000000: 0.1772
+p=13 prime seed indices: 9368; covered fraction of k <= 1000000: 0.3052
+p=13 all odd seed indices: 59299; covered fraction of k <= 1000000: 0.4815
+python3 -I -B $s  4.54s user 0.03s system 99% cpu 4.581 total
+exit=0

@@ -1,0 +1,2 @@
+certificate verified for every k in [8, 2050]: 2043 exponents, 21 explicit rows each
+python3 -I -B verify_c5_cert.py data/c5_certificate.txt  760.97s user 3.48s system 99% cpu 12:51.28 total

@@ -1,0 +1,9 @@
+$ python3 -I -B examples.py
+k=5 {13,19}: (True, [13, 19])
+k=12 {839,1579,3257}: (True, [839, 1579, 2517, 3257])
+k=28 six-prime config p = 41813479 p/N = 0.1558 admissible: True negative set size 10
+k=28 six-prime config p = 41889709 p/N = 0.1561 admissible: True negative set size 10
+base rows at k=4: (9, 7) (1, 15)
+base rows at k=5: (7, 25) (5, 27)
+python3 -I -B $s  0.02s user 0.01s system 95% cpu 0.033 total
+exit=0

@@ -1,0 +1,48 @@
+$ python3 -I -B merge_check.py
+base rows 1+7, 3+5 transported to every 3 <= k < 200: OK
+p  D  (b,d,M)  H  T  delta_p  2delta_p  shift(ell=3 mod 4)  hits/total(1mod4)  pred  hits/total(3mod4)  first_witness_ell
+11 33 (49,3,7) H=4 T=15.313 delta=0.008251 2delta=0.0165 shift=2 32/1125 pred=0.033 obs=0.0284 45/1135 first=911 built=10
+13 65 (3,1,3) H=2 T=11.106 delta=0.02965 2delta=0.05929 shift=1 139/1125 pred=0.1186 obs=0.1236 132/1135 first=7 built=51
+17 153 (169,3,13) H=3 T=25.137 delta=0.002666 2delta=0.005332 shift=None 12/1125 pred=0.01066 obs=0.0107 0/1135 first=761 built=1
+19 209 (3,1,3) H=2 T=22.883 delta=0.01439 2delta=0.02878 shift=1 68/1125 pred=0.05755 obs=0.0604 65/1135 first=11 built=27
+23 345 (361,3,19) H=10 T=95.121 delta=0.0004805 2delta=0.000961 shift=5 3/1125 pred=0.001922 obs=0.0027 1/1135 first=2377 built=1
+29 609 (625,3,25) H=10 T=140.07 delta=0.0002477 2delta=0.0004954 shift=5 0/1125 pred=0.0009908 obs=0.0000 0/1135 first=None built=0
+31 713 (3,1,3) H=1 T=16.174 delta=0.02036 2delta=0.04071 shift=None 80/1125 pred=0.08143 obs=0.0711 0/1135 first=61 built=19
+37 1073 (3,1,3) H=2 T=45.663 delta=0.00721 2delta=0.01442 shift=1 32/1125 pred=0.02884 obs=0.0284 31/1135 first=97 built=12
+41 1353 (1369,3,37) H=9 T=164.43 delta=0.0001425 2delta=0.0002849 shift=None 0/1125 pred=0.0005698 obs=0.0000 0/1135 first=None built=0
+43 1505 (3,1,3) H=1 T=16.991 delta=0.01938 2delta=0.03875 shift=None 81/1125 pred=0.07751 obs=0.0720 0/1135 first=457 built=15
+47 1833 (1849,3,43) H=22 T=351.04 delta=5.74e-5 2delta=0.0001148 shift=11 4/1125 pred=0.0002296 obs=0.0036 0/1135 first=457 built=2
+53 2385 (2401,3,49) H=28 T=526.66 delta=3.357e-5 2delta=6.715e-5 shift=14 0/1125 pred=0.0001343 obs=0.0000 0/1135 first=None built=0
+59 3009 (3025,3,55) H=6 T=171.21 delta=9.2e-5 2delta=0.000184 shift=None 0/1125 pred=0.000368 obs=0.0000 0/1135 first=None built=0
+61 3233 (3,1,3) H=2 T=58.288 delta=0.005649 2delta=0.0113 shift=1 19/1125 pred=0.02259 obs=0.0169 27/1135 first=173 built=10
+67 3953 (3,1,3) H=2 T=88.518 delta=0.003719 2delta=0.007439 shift=1 20/1125 pred=0.01488 obs=0.0178 20/1135 first=127 built=12
+71 4473 (4489,3,67) H=17 T=499.55 delta=2.588e-5 2delta=5.176e-5 shift=None 0/1125 pred=0.0001035 obs=0.0000 0/1135 first=None built=0
+73 4745 (3,1,3) H=2 T=51.038 delta=0.006451 2delta=0.0129 shift=1 29/1125 pred=0.0258 obs=0.0258 27/1135 first=71 built=8
+79 5609 (3,1,3) H=1 T=73.312 delta=0.004491 2delta=0.008982 shift=None 18/1125 pred=0.01796 obs=0.0160 0/1135 first=1213 built=3
+83 6225 (6241,3,79) H=20 T=666.2 delta=1.646e-5 2delta=3.292e-5 shift=10 0/1125 pred=6.583e-5 obs=0.0000 0/1135 first=None built=0
+89 7209 (7225,3,85) H=2 T=165.79 delta=6.146e-5 2delta=0.0001229 shift=None 0/1125 pred=0.0002459 obs=0.0000 0/1135 first=None built=0
+97 8633 (3,1,3) H=2 T=83.538 delta=0.003941 2delta=0.007882 shift=1 18/1125 pred=0.01576 obs=0.0160 14/1135 first=151 built=9
+101 9393 (9409,3,97) H=6 T=201.48 delta=4.432e-5 2delta=8.863e-5 shift=3 0/1125 pred=0.0001773 obs=0.0000 0/1135 first=None built=0
+103 9785 (3,1,3) H=1 T=29.892 delta=0.01101 2delta=0.02203 shift=None 44/1125 pred=0.04406 obs=0.0391 0/1135 first=137 built=8
+107 10593 (10609,3,103) H=52 T=2308.2 delta=3.643e-6 2delta=7.286e-6 shift=26 1/1125 pred=1.457e-5 obs=0.0009 0/1135 first=None built=0
+109 11009 (3,1,3) H=2 T=161.35 delta=0.002041 2delta=0.004081 shift=1 8/1125 pred=0.008162 obs=0.0071 8/1135 first=977 built=3
+113 11865 (11881,3,109) H=27 T=820.71 delta=9.682e-6 2delta=1.936e-5 shift=None 0/1125 pred=3.873e-5 obs=0.0000 0/1135 first=None built=0
+127 15113 (3,1,3) H=1 T=33.619 delta=0.009793 2delta=0.01959 shift=None 48/1125 pred=0.03917 obs=0.0427 0/1135 first=97 built=7
+131 16113 (16129,3,127) H=64 T=3033.5 delta=2.248e-6 2delta=4.496e-6 shift=32 0/1125 pred=8.992e-6 obs=0.0000 0/1135 first=None built=0
+137 17673 (17689,3,133) H=20 T=685.84 delta=9.495e-6 2delta=1.899e-5 shift=None 0/1125 pred=3.798e-5 obs=0.0000 0/1135 first=None built=0
+139 18209 (3,1,3) H=2 T=339.59 delta=0.0009695 2delta=0.001939 shift=1 5/1125 pred=0.003878 obs=0.0044 5/1135 first=1289 built=2
+149 21009 (21025,3,145) H=2 T=191.1 delta=3.126e-5 2delta=6.251e-5 shift=1 0/1125 pred=0.000125 obs=0.0000 0/1135 first=None built=0
+151 21593 (3,1,3) H=2 T=65.858 delta=0.004999 2delta=0.009998 shift=1 22/1125 pred=0.02 obs=0.0196 22/1135 first=811 built=7
+157 23393 (3,1,3) H=2 T=180.62 delta=0.001823 2delta=0.003646 shift=1 10/1125 pred=0.007291 obs=0.0089 9/1135 first=2081 built=1
+163 25265 (3,1,3) H=2 T=132.05 delta=0.002493 2delta=0.004987 shift=1 7/1125 pred=0.009973 obs=0.0062 12/1135 first=331 built=2
+167 26553 (26569,3,163) H=82 T=4966.9 delta=1.07e-6 2delta=2.139e-6 shift=41 0/1125 pred=4.279e-6 obs=0.0000 0/1135 first=None built=0
+173 28545 (28561,3,169) H=39 T=1933.9 delta=2.65e-6 2delta=5.3e-6 shift=None 0/1125 pred=1.06e-5 obs=0.0000 0/1135 first=None built=0
+179 30609 (30625,3,175) H=20 T=886.0 delta=5.586e-6 2delta=1.117e-5 shift=None 0/1125 pred=2.234e-5 obs=0.0000 0/1135 first=None built=0
+181 31313 (3,1,3) H=2 T=286.47 delta=0.001149 2delta=0.002299 shift=1 3/1125 pred=0.004597 obs=0.0027 4/1135 first=191 built=2
+191 34953 (34969,3,187) H=24 T=778.61 delta=5.948e-6 2delta=1.19e-5 shift=None 0/1125 pred=2.379e-5 obs=0.0000 0/1135 first=None built=0
+193 35705 (3,1,3) H=2 T=112.93 delta=0.002916 2delta=0.005831 shift=1 10/1125 pred=0.01166 obs=0.0089 12/1135 first=719 built=3
+197 37233 (37249,3,193) H=8 T=715.86 delta=6.268e-6 2delta=1.254e-5 shift=4 0/1125 pred=2.507e-5 obs=0.0000 0/1135 first=None built=0
+199 38009 (3,1,3) H=1 T=190.95 delta=0.001724 2delta=0.003448 shift=None 5/1125 pred=0.006897 obs=0.0044 0/1135 first=None built=0
+total exact two-row certificates built and verified: 215
+python3 -I -B $s  1.53s user 0.01s system 99% cpu 1.552 total
+exit=0

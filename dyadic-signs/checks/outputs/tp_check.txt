@@ -1,0 +1,5 @@
+$ python3 -I -B tp_check.py
+(T_p) characterization verified for all 74 primes 11 <= p < 400
+p=11 seed indices ell < 400 (exact certificates): [(25, False), (39, False), (105, False), (171, False), (237, False), (303, False), (369, False)]
+python3 -I -B $s  0.10s user 0.01s system 98% cpu 0.113 total
+exit=0

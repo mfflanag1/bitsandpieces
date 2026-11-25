@@ -1,0 +1,17 @@
+$ python3 -I -B small_elim.py 16
+3 rank 2 nprimes 3 least unforced None least/N None unforced(first 20): []
+4 rank 4 nprimes 5 least unforced None least/N None unforced(first 20): []
+5 rank 8 nprimes 10 least unforced 13 least/N 0.4062 unforced(first 20): [13, 19]
+6 rank 15 nprimes 17 least unforced 23 least/N 0.3594 unforced(first 20): [23, 41]
+7 rank 28 nprimes 30 least unforced 61 least/N 0.4766 unforced(first 20): [61, 67]
+8 rank 50 nprimes 53 least unforced 89 least/N 0.3477 unforced(first 20): [89, 107, 149, 167]
+9 rank 91 nprimes 96 least unforced 181 least/N 0.3535 unforced(first 20): [181, 199, 229, 241, 271, 283, 313, 331]
+10 rank 164 nprimes 171 least unforced 347 least/N 0.3389 unforced(first 20): [347, 383, 431, 461, 467, 503, 521, 557, 563, 593, 641, 677]
+11 rank 298 nprimes 308 least unforced 727 least/N 0.355 unforced(first 20): [727, 751, 757, 769, 811, 877, 919, 997, 1009, 1039, 1051, 1129, 1171, 1237, 1279, 1291, 1297, 1321]
+12 rank 547 nprimes 563 least unforced 839 least/N 0.2048 unforced(first 20): 31
+13 rank 1000 nprimes 1027 least unforced 1663 least/N 0.203 unforced(first 20): 55
+14 rank 1848 nprimes 1899 least unforced 3347 least/N 0.2043 unforced(first 20): 101
+15 rank 3429 nprimes 3511 least unforced 6829 least/N 0.2084 unforced(first 20): 165
+16 rank 6401 nprimes 6541 least unforced 21929 least/N 0.3346 unforced(first 20): 278
+python3 -I -B small_elim.py 16  0.10s user 0.00s system 98% cpu 0.105 total
+exit=0
