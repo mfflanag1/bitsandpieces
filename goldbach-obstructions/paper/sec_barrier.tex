@@ -1,0 +1,169 @@
+\section{The Barrier Theorem}\label{sec:barrier}
+
+\subsection{Statement}
+Fix a function $g$ on even integers with $g(N)\to\infty$ and $1\le g(N)\le T=\log\log N$, and put
+\[
+\eta=\frac{1}{g(N)\,T},\qquad y=w=N^{\eta},\qquad a_0=N\ee^{-\sqrt L},\qquad M=\bigl([a_0,N-a_0]\cap\mathbb Z\bigr)\setminus\{N/2\}.
+\]
+Let
+\[
+\begin{aligned}
+Z&=\{p\in P:\ \Pm(N-p)\ge w\},\\
+\mathcal C_\eps&=\{a\in M:\ \Pm(a)>y,\ \Pm(N-a)\ge w,\ \lambda(N-a)=\eps\},\\
+\mathcal D_\eps&=\{a\in M:\ \Pm(a)>y,\ \lambda(N-a)=\eps\}
+\end{aligned}
+\]
+for $\eps=\pm1$.
+
+\begin{theorem}[Barrier Theorem]\label{thm:barrier}
+For every sufficiently large even $N$ there are sets $\Ins\subset\mathcal C_{+1}$, $\Ins'\subset\mathcal C_{-1}$ and $F^{\eps}\subset\mathcal D_\eps$ $(\eps=\pm1)$, each containing at most one point of every pair $\{a,N-a\}$, such that $F=(P\setminus Z)\cup\Ins$ and $F'=(P\setminus Z)\cup\Ins'$ satisfy the following.
+\begin{enumerate}[label=\textup{(A\arabic*)}]
+\item\label{A1} $|F|=|F'|=|F^{+}|=|F^{-}|=\pi(N)$.
+\item\label{A2} Each of the four sets is pair-free at $N$.
+\item\label{A3} Every $a\in F$ with $\Pm(N-a)\ge N^{\eta}$ has $\lambda(N-a)=+1$, and every such $a\in F'$ has $\lambda(N-a)=-1$. Every $a\in F^{\eps}$ has $\lambda(N-a)=\eps$. In particular $\Lambda_\theta(F)\ge0$ and $\Lambda_\theta(F')\le0$ for every $\theta\ge\eta$.
+\item\label{A4} For $X\in\{F,F',F^{+},F^{-}\}$ and all fixed $\sigma\in(0,1/2)$, $K\ge0$, $A>0$,
+\[
+\dist_{\sigma,K}(X,P)=\sum_{q\le N^{\sigma}}\tau(q)^K\max_{(r,q)=1}\max_{t\le N}\bigl|X(t;q,r)-\pi(t;q,r)\bigr|\ll_{\sigma,K,A,g}\frac{N}{L^{A}}.
+\]
+\item\label{A5} $|F\triangle P|\le2|Z|$ and $|F'\triangle P|\le2|Z|$, where $|Z|=(\ee^{-\gamma}+o(1))\,U/\eta=(\ee^{-\gamma}+o(1))\,g(N)\,U\log\log N$.
+\item\label{A6} Every element of $F\cup F'$ is a prime or has no prime factor $\le N^{\eta}$. No element of $F^{\pm}$ has a prime factor $\le N^{\eta}$.
+\end{enumerate}
+\end{theorem}
+
+The sets do not depend on $\sigma,K,A$: one family serves all of them. The constant-sign sets $F^\pm$ are far from $P$ in edit distance (in expectation they contain at most $5\eta\pi(N)$ primes); they are the models to use when the edit cost is irrelevant. The splices $F$ and $F'$ change only $O(gU\log\log N)$ elements, a proportion $O(g\,T\,\Sg(N)/L)$ of the primes. As built, $F^{\pm}$ have no element below $a_0$ and $F,F'$ have no insertion below $a_0$; this is compatible with \ref{A4} because $\pi(a_0)\le N\ee^{-\sqrt L}$.
+
+\subsection{Liouville in all classes}
+
+\begin{lemma}\label{lem:lambda}
+For $X\ge 2$ and $k\ge1$ put $\Lambda^*_X(k)=\max_{b\bmod k}\max_{t\le X}\bigl|\sum_{m\le t,\ m\equiv b\,(k)}\lambda(m)\bigr|$, the maximum running over all classes, reduced or not. For fixed $\delta\in(0,1/2)$, $K\ge0$, $A>0$,
+\[
+\sum_{k\le X^{1/2-\delta}}\tau(k)^K\Lambda^*_X(k)\ll_{\delta,K,A}\frac{X}{(\log X)^{A}}.
+\]
+\end{lemma}
+
+\begin{proof}
+(a) \emph{Reduced classes, one endpoint.} Let $x\in[X^{1-\delta},X]$. Every $k\le X^{1/2-\delta}$ satisfies $k\le\sqrt x/(\log x)^B$ for large $X$, since $1/2-\delta<(1-\delta)/2$. Input~\ref{in:GS} bounds $\sum_k\max_{(b,k)=1}|\Delta(\lambda,x;k,b)|$ by $x/(\log x)^{A}$. For the coprime mean, $1_{(m,k)=1}=\sum_{e\mid(m,\mathrm{rad}\,k)}\mu(e)$ and $\mu(e)\lambda(e)=1$ for squarefree $e$, so
+\[
+\sum_{m\le x,\,(m,k)=1}\lambda(m)=\sum_{e\mid\mathrm{rad}\,k}M(x/e).
+\]
+By Input~\ref{in:classical}(a) for $e\le\sqrt x$ and $|M(u)|\le u$ for $e>\sqrt x$, this is $\ll\sigma_{-1}(k)\,x/(\log x)^{A}+\tau(k)\sqrt x$, with $\sigma_{-1}(k)=\sum_{e\mid k}1/e\ll\log\log 3k$. Dividing by $\varphi(k)$ and summing over $k\le\sqrt x$ gives $\ll x(\log x)^{2-A}+\sqrt x(\log x)^2$. Since $A$ is arbitrary, $\sum_{k\le X^{1/2-\delta}}\max_{(b,k)=1}|\sum_{m\le x,\,m\equiv b\,(k)}\lambda(m)|\ll_A x/(\log x)^A$.
+
+(b) \emph{Prefixes.} Let $J=\lceil(\log X)^{A+2}\rceil$ and $t_j=jX/J$. For $t\in[t_j,t_{j+1})$ the sum to $t$ differs from the sum to $t_j$ by at most $X/(Jk)+1$. For $t_j<X^{1-\delta}$ use the trivial bound $X^{1-\delta}/k+1$. For the at most $J$ points $t_j\ge X^{1-\delta}$ apply (a) with $A$ replaced by $2A+4$, bounding the maximum over $j$ by the sum. The total over $k$ is $\ll X\log X/J+X^{1-\delta}\log X+X^{1/2}+J X/(\log X)^{2A+4}\ll X/(\log X)^{A}$.
+
+(c) \emph{Non-reduced classes.} Let $b\bmod k$ and $u=(b,k)$, $k=uk'$, $b=ub'$, so $(b',k')=1$. Then $m\equiv b\ (k)$ if and only if $m=um'$ with $m'\equiv b'\ (k')$, and $\lambda(m)=\lambda(u)\lambda(m')$. Hence $\Lambda^*_X(k)\le\sum_{u\mid k}\Lambda^{\mathrm{red}}_{X/u}(k/u)$, where $\Lambda^{\mathrm{red}}$ is the maximum over reduced classes. For $u\le X^{1/2-\delta}$ we have $X/u\ge X^{1/2+\delta}$ and $k/u\le X^{1/2-\delta}/u\le(X/u)^{1/2-\delta}$. Applying (b) at length $X/u$ and summing over $u$ gives $\sum_{k\le X^{1/2-\delta}}\Lambda^*_X(k)\ll X(\log X)^{1-A}$.
+
+(d) \emph{Weights.} By Cauchy--Schwarz, $\Lambda^*_X(k)\le X/k+1$ and Input~\ref{in:classical}(d),
+\[
+\sum_k\tau(k)^K\Lambda^*_X(k)\le\Bigl(\sum_k\tau(k)^{2K}(X/k+1)\Bigr)^{1/2}\Bigl(\sum_k\Lambda^*_X(k)\Bigr)^{1/2}\ll\bigl(X(\log X)^{4^K}\bigr)^{1/2}\bigl(X(\log X)^{1-A'}\bigr)^{1/2},
+\]
+and $A'=2A+4^K+1$ gives the claim.
+\end{proof}
+
+\subsection{The twisted measure against the primes}
+Put $\varpi(a)=1/(V(y)\log a)$ and, for $\eps=\pm1$,
+\[
+b_\eps(a)=1_M(a)\,1[\Pm(a)>y]\,\bigl(1+\eps\lambda(N-a)\bigr)\,\varpi(a).
+\]
+Since $V(y)=(\ee^{-\gamma}+o(1))/(\eta L)$ and $\log a\ge L-\sqrt L$ on $M$, we have $0\le b_\eps\le(2\ee^{\gamma}+o(1))\eta\le 4\eta$ for large $N$.
+
+Fix $\sigma\in(0,1/2)$ and put $\delta=(1/2-\sigma)/4$. The source sieve has level $E=y^{s}=N^{1/\sqrt g}$ with $s=\sqrt g\,T$, so $\ee^{-s}=L^{-\sqrt g}$; the reflection sieve has level $\Delta=N^{\delta}$ and parameter $s'=\delta/\eta=\delta gT$, so $\ee^{-s'}=L^{-\delta g}$. Both decay faster than every fixed power of $1/L$. For large $N$, $1/\sqrt g\le\delta$.
+
+\begin{lemma}[Step A]\label{lem:stepA}
+Let $\mathfrak E_b(n)=\max_{(c,n)=1}\max_{t\le N}\bigl|\sum_{a\le t,\ a\equiv c\,(n)}b_\eps(a)-\pi(t;n,c)\bigr|$. Then $\sum_{n\le N^{\sigma+\delta}}\tau(n)^K\mathfrak E_b(n)\ll_{\sigma,K,A,g}N/L^{A}$.
+\end{lemma}
+
+\begin{proof}
+Fix $n\le N^{\sigma+\delta}$, $(c,n)=1$ and $t\le N$. Let $\lambda^\pm_e$ be the weights of Input~\ref{in:FL} with $\kappa=1$, $z=y$, level $E$, and $\vartheta^\pm(a)=\sum_{e\mid(a,P(y))}\lambda^\pm_e$, so $\vartheta^-(a)\le1[\Pm(a)>y]\le\vartheta^+(a)$.
+
+\emph{Unsigned part.} If $a\equiv c\ (n)$ then $(a,n)=1$, so only $e$ with $(e,n)=1$ meet the class, and for those $\#\{a\le u:a\equiv c\,(n),\ e\mid a\}=u/(ne)+O(1)$. With $\varrho(p)=1/p$ for $p\nmid n$ and $\varrho(p)=0$ for $p\mid n$, Input~\ref{in:FL} gives
+\[
+\#\{a\le u:\ a\equiv c\ (n),\ \Pm(a)>y\}=\frac{u}{n}V_n(y)\bigl(1+O(\ee^{-s})\bigr)+O(E),\qquad V_n(y)=\prod_{p\le y,\,p\nmid n}(1-1/p).
+\]
+Now $V_n(y)/V(y)=(n/\varphi(n))\prod_{p\mid n,\,p>y}(1-1/p)=(n/\varphi(n))(1+O(L/y))$. Partial summation against the decreasing weight $\varpi$ on $[a_0,\min(t,N-a_0)]$, removing the point $N/2$, gives
+\[
+\sum_{\substack{a\le t,\ a\equiv c\,(n)\\ a\in M,\ \Pm(a)>y}}\varpi(a)=\frac{\li(t)}{\varphi(n)}+O\Bigl(\frac{N}{\varphi(n)}\bigl(\ee^{-s}+L/y+\ee^{-\sqrt L}\bigr)+E\Bigr).
+\]
+
+\emph{Signed part.} Since $0\le\vartheta^+-1[\Pm(\cdot)>y]\le\vartheta^+-\vartheta^-$ and $|\lambda|\le1$, for every interval $I$
+\[
+\Bigl|\sum_{\substack{a\in I,\ a\equiv c\,(n)}}\lambda(N-a)1[\Pm(a)>y]-\sum_{\substack{a\in I,\ a\equiv c\,(n)}}\lambda(N-a)\vartheta^+(a)\Bigr|\le\sum_{\substack{a\le N\\ a\equiv c\,(n)}}(\vartheta^+-\vartheta^-)(a)\ll\frac{N}{n}V_n(y)\ee^{-s}+E.
+\]
+Also $\sum_{a\in I,\,a\equiv c\,(n)}\lambda(N-a)\vartheta^+(a)=\sum_{e<E,\,(e,n)=1}\lambda^+_e\sum_{a\in I,\ a\equiv c\,(n),\ e\mid a}\lambda(N-a)$. With $m=N-a$, the conditions $a\equiv c\ (n)$, $a\equiv0\ (e)$ define one class of $m$ modulo $ne$ (reduced or not), and $m$ runs over an interval; so the inner sum is at most $2\Lambda^*_N(ne)$. Partial summation inserts $\varpi$ at the cost of the factor $\varpi(a_0)\le1$, because $\varpi$ is positive and decreasing.
+
+\emph{Summation.} The moduli $k=ne\le N^{\sigma+\delta}E\le N^{1/2-2\delta}$ occur at most $\tau(k)$ times, so Lemma~\ref{lem:lambda} bounds the signed contribution by $\sum_k\tau(k)^{K+1}\Lambda^*_N(k)\ll N/L^{A}$. The unsigned errors sum to $NL^{O_K(1)}(L^{-\sqrt g}+L\,\ee^{-L/(gT)}+\ee^{-\sqrt L})+N^{1/2}\ll N/L^A$, using $g\le T$. Finally \eqref{eq:BVpi} replaces $\li(t)/\varphi(n)$ by $\pi(t;n,c)$.
+\end{proof}
+
+\begin{lemma}[Step B: shared sieve on the reflection]\label{lem:stepB}
+Let $R(x)=1[\Pm(N-x)\ge w]$. Then
+\[
+\sum_{q\le N^{\sigma}}\tau(q)^K\max_{(r,q)=1}\max_{t\le N}\Bigl|\sum_{x\le t,\ x\equiv r\,(q)}R(x)b_\eps(x)-Z(t;q,r)\Bigr|\ll_{\sigma,K,A,g}\frac{N}{L^{A}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $q$, $r$ with $(r,q)=1$ and $t$. For $\nu\in\{b_\eps,1_P\}$ let $S_\nu=\sum_{x\le t,\,x\equiv r\,(q)}\nu(x)R(x)$; then $S_P=Z(t;q,r)$. If a prime $\ell<w$ divides $(N-r,q)$, then $\ell\mid N-x$ for all $x$ in the class and $S_b=S_P=0$. Otherwise let $\lambda^\pm_d$ be the weights of Input~\ref{in:FL} with $\kappa=1$, $z=w$, level $\Delta$, and put $A^\nu_d=\sum_{x\le t,\ x\equiv r\,(q),\ d\mid N-x}\nu(x)$ for $d\mid P(w)$. Three cases:
+\begin{enumerate}[label=(\roman*)]
+\item $(d,q)>1$: a prime $\ell\mid(d,q)$ would divide $N-r$, so $A^\nu_d=0$.
+\item $(d,q)=1$, $(d,N)>1$: a prime $\ell\mid(d,N)$ with $\ell\mid N-x$ divides $x$. For $\nu=b_\eps$ this is impossible, since $x$ is $y$-rough and $\ell<w=y$; for $\nu=1_P$ it forces $x=\ell$. So $A^b_d=0$ and $A^P_d\le1$.
+\item $(d,qN)=1$: the two congruences define one reduced class modulo $qd$, so $A^P_d=\li(t)/\varphi(qd)+O(\mathfrak E_P(qd))$ and $|A^b_d-A^P_d|\le\mathfrak E_b(qd)$.
+\end{enumerate}
+Let $\varrho(d)=1_{(d,qN)=1}/\varphi(d)$; then $\varrho(2)=0$ since $N$ is even, and $\varrho(\ell)\le1/(\ell-1)$. Write $\Sigma^\pm=\sum_{d\,\in\,(\mathrm{iii})}\lambda^\pm_dA^P_d$. Since $b_\eps\ge0$ and $R\le\vartheta^+$, and only case (iii) contributes for $b$,
+\[
+S_b\le\sum_d\lambda^+_dA^b_d\le\Sigma^++\sum_{d<\Delta}\mathfrak E_b(qd).
+\]
+Now $\Sigma^+-\Sigma^-=\frac{\li(t)}{\varphi(q)}\sum_d(\lambda^+_d-\lambda^-_d)\varrho(d)+O\bigl(\sum_{d<\Delta}\mathfrak E_P(qd)\bigr)=\frac{\li(t)}{\varphi(q)}O(\ee^{-s'})+O\bigl(\sum_{d<\Delta}\mathfrak E_P(qd)\bigr)$ by Input~\ref{in:FL}, because $\prod_{\ell<w,\,\ell\nmid qN}(1-1/(\ell-1))\le1$. And $\Sigma^-\le\sum_d\lambda^-_dA^P_d+\Delta\le S_P+\Delta$, because $R\ge\vartheta^-$, $1_P\ge0$ and case (ii) contributes at most $\Delta$. Hence
+\[
+S_b\le S_P+\frac{\li(N)}{\varphi(q)}O(\ee^{-s'})+\sum_{d<\Delta}\bigl(\mathfrak E_b(qd)+2\mathfrak E_P(qd)\bigr)+\Delta.
+\]
+The reverse inequality follows in the same way from $S_b\ge\sum_d\lambda^-_dA^b_d$ and $S_P\le\sum_d\lambda^+_dA^P_d$. Positivity of both measures is what permits the sandwich; no estimate for $\lambda$ on primes occurs. Summing over $q\le N^{\sigma}$ with weight $\tau(q)^K$ and grouping $n=qd\le N^{\sigma+\delta}$ gives at most
+\[
+NL^{O_K(1)}\ee^{-s'}+\sum_{n\le N^{\sigma+\delta}}\tau(n)^{K+1}\bigl(\mathfrak E_b(n)+2\mathfrak E_P(n)\bigr)+N^{\sigma+\delta}L^{O_K(1)}\ll\frac{N}{L^{A}}
+\]
+by Lemma~\ref{lem:stepA} and \eqref{eq:BVpi}.
+\end{proof}
+
+\subsection{The size of $Z$}
+\begin{lemma}\label{lem:Z}
+$|Z|=\li(N)\,V_1(w)\,(1+O(L^{-\delta g}))+O(N/L^{A})$ with $V_1(w)=\prod_{2<\ell<w,\,\ell\nmid N}(1-1/(\ell-1))=V(w)\Sg(N)(1+O(L/w))$. Hence $|Z|=(\ee^{-\gamma}+o(1))U/\eta$.
+\end{lemma}
+\begin{proof}
+The first formula is the computation in the proof of Lemma~\ref{lem:stepB} for $\nu=1_P$, $q=1$, $t=N$. For the product, for odd $\ell\nmid N$ one has $1-1/(\ell-1)=(1-1/\ell)(1-(\ell-1)^{-2})$, and for odd $\ell\mid N$ one has $1=(1-1/\ell)(1-(\ell-1)^{-2})\cdot(\ell-1)/(\ell-2)$. Multiplying over $2<\ell<w$ and using $V(w)=\frac12\prod_{2<\ell<w}(1-1/\ell)$,
+\[
+V_1(w)=2V(w)\prod_{2<\ell<w}\Bigl(1-\frac1{(\ell-1)^2}\Bigr)\prod_{\ell\mid N,\ 2<\ell<w}\frac{\ell-1}{\ell-2}=V(w)\Sg(N)\bigl(1+O(1/w+\omega(N)/w)\bigr).
+\]
+With $\li(N)\sim N/L$ and $V(w)\sim\ee^{-\gamma}/(\eta L)$ this gives the last claim.
+\end{proof}
+
+\subsection{Construction}
+By Lemma~\ref{lem:stepB} with $q=1$, $t=N$, we have $\sum_xR(x)b_\eps(x)=|Z|+O(N/L^A)$, and $|Z|\gg N/L^{2}$ by Lemma~\ref{lem:Z}. So $c_\eps=|Z|/\sum_xR(x)b_\eps(x)=1+O(L^{2-A})$. Similarly, by Lemma~\ref{lem:stepA} with $n=1$, $c'_\eps=\pi(N)/\sum_ab_\eps(a)=1+O(L^{1-A})$. Define marginals
+\[
+\rho_\eps(a)=c_\eps R(a)b_\eps(a)\quad(\text{for }F,F'),\qquad\rho'_\eps(a)=c'_\eps b_\eps(a)\quad(\text{for }F^{\eps}).
+\]
+They are at most $5\eta<1/2$, and $\rho_\eps$ vanishes off $\mathcal C_\eps$ and $\rho'_\eps$ off $\mathcal D_\eps$ (the factor $1+\eps\lambda(N-a)$ vanishes when $\lambda(N-a)=-\eps$).
+
+\emph{Sampling.} The integers $1\le a<N$, $a\ne N/2$, split into orbits $\{a,N-a\}$. For each orbit independently, select $a$ with probability $\rho(a)$, select $N-a$ with probability $\rho(N-a)$, and select neither otherwise. For each triple $(q,r,t)$ with $1\le q\le N$, $0\le r<q$, $t\le N$, the number of selected points $a\le t$ with $a\equiv r\ (q)$ is a sum of independent $\{0,1\}$-variables, one per orbit, with mean $\sum_{a\le t,\,a\equiv r\,(q)}\rho(a)$. By Input~\ref{in:Hoeff} with $u=2\sqrt{NL}$ and at most $N/2$ orbits, each count deviates from its mean by at least $u$ with probability at most $2N^{-16}$, and a union bound over at most $N^3$ triples leaves positive probability that no count does. Fix such an outcome.
+
+\emph{Exact mass.} The number of selected points differs from $\sum\rho$ ($=|Z|$, resp.\ $\pi(N)$) by at most $2\sqrt{NL}$. Remove surplus points, or add points of $\mathcal C_\eps$ (resp.\ $\mathcal D_\eps$) from orbits with no selected point. Such points exist: $|\mathcal C_\eps|\ge\sum\rho_\eps/(5\eta)=|Z|/(5\eta)$, at most $|Z|+2\sqrt{NL}$ orbits are used, each containing at most two points of $\mathcal C_\eps$, and $|Z|/\eta\gg\sqrt{NL}$. After the repair every class-and-prefix count is within $4\sqrt{NL}$ of its mean and at most one point of each orbit is selected. Call the result $\Ins$ for $\eps=+1$ with $\rho_{+1}$, $\Ins'$ for $\eps=-1$ with $\rho_{-1}$, and $F^{\eps}$ for $\rho'_\eps$.
+
+\subsection{Proof of Theorem~\ref{thm:barrier}}
+\emph{\ref{A1}.} A prime $a\in\Ins$ has $\Pm(N-a)\ge w$, so $a\in Z$; hence $\Ins\cap(P\setminus Z)=\emptyset$ and $|F|=\pi(N)-|Z|+|\Ins|=\pi(N)$. The same holds for $F'$, and $|F^{\eps}|=\pi(N)$ by construction.
+
+\emph{\ref{A2}.} Let $p\le p'$ be primes in $P\setminus Z$ with $p+p'=N$. Then $N-p=p'\ge N/2\ge w$ is prime, so $p\in Z$, a contradiction (this includes $p=p'=N/2$). Let $a\in\Ins$ and $p\in P\setminus Z$ with $a+p=N$. Then $N-p=a$ has $\Pm(a)>y=w$, so $p\in Z$, a contradiction; this uses only the roughness of $a$, so it holds for $\Ins'$ as well. Two points of $\Ins$ cannot sum to $N$ by the orbit rule and $N/2\notin M$. For $F^\pm$ the orbit rule suffices.
+
+\emph{\ref{A3}.} A retained prime $p\in P\setminus Z$ has $\Pm(N-p)<w=N^{\eta}$. So every $a\in F$ with $\Pm(N-a)\ge N^{\eta}$ lies in $\Ins\subset\mathcal C_{+1}$. The rest is the definition of $\mathcal C_{-1}$ and $\mathcal D_\eps$. For $\theta\ge\eta$ every term of $\Lambda_\theta(F)$ is $+1$.
+
+\emph{\ref{A4}.} For $F$: $F(t;q,r)-\pi(t;q,r)=\Ins(t;q,r)-Z(t;q,r)$, and
+\[
+\bigl|\Ins(t;q,r)-Z(t;q,r)\bigr|\le|c_{+1}-1|\,Z(t;q,r)+c_{+1}\Bigl|\sum_{x\le t,\,x\equiv r\,(q)}Rb_{+1}-Z(t;q,r)\Bigr|+4\sqrt{NL}.
+\]
+Summed over $q\le N^{\sigma}$ with $\tau(q)^K$, the first term is $\ll L^{2-A}NL^{O_K(1)}$, the second is $\ll N/L^A$ by Lemma~\ref{lem:stepB}, and the third is $N^{\sigma+1/2+o(1)}$. The same argument applies to $F'$. For $F^{\eps}$ use Lemma~\ref{lem:stepA} in place of Lemma~\ref{lem:stepB}.
+
+\emph{\ref{A5}.} $F\triangle P\subset Z\cup\Ins$ and $|\Ins|=|Z|$; then Lemma~\ref{lem:Z}.
+
+\emph{\ref{A6}.} This is the condition $\Pm(a)>y=N^{\eta}$ in the definitions of $\mathcal C_\eps$ and $\mathcal D_\eps$. \qed
+
+\begin{remark}[Two variants and one limit]\label{rem:variants}
+(1) With a smaller source roughness $y=\exp(T^2)<w$ the same proof gives \ref{A1}--\ref{A5} for $F$ and $F^{\pm}$, with an extra step for primes $\ell\mid N$ in $(y,w)$. It fails for the mirror set $F'$: an insertion $a$ with $\Pm(a)\in(y,w)$ and $N-a$ prime faces a retained prime, and the finite builds show many pairs (8{,}098 ordered pairs at $N=10^6$). This is why we take $y=w$.
+(2) The roughness of the insertions cannot be pushed to a fixed power $N^{\delta}$ by this method: the source sieve needs $\ee^{-s}\ll L^{-A}$ with $y^s=N^{o(1)}$, that is $\log y=o(L/\log\log N)$. A fixed-$\delta$ version would need a Type~II estimate for $\lambda(N-mn)$ in progressions (Statement~\ref{out:R}).
+(3) The factor $g\log\log N$ in \ref{A5} is the price of making the fundamental-lemma error $\ee^{-\delta/\eta}$ smaller than every power of $1/L$. It cannot be removed by class statistics alone: see Remark~\ref{rem:costclass}.
+\end{remark}

@@ -1,0 +1,63 @@
+{\sloppy
+\section{Further results (outline) and conjectures}\label{sec:outline}
+
+The statements in this section have arguments, but their proofs are outlines, or are conditional on hypotheses that contain the Goldbach asymptotic, or rest on inputs nobody has audited. \textbf{None of them is a theorem of this paper, and none is used in a proof above.} We record them because they shape the picture of \S\ref{sec:intro}.
+
+\begin{outline}[Values of $\Lambda_\theta$; outline]\label{out:A3}
+For each fixed $\theta\in[1/3,1/2)$, $\Lambda_\theta(F)=(2\log\frac{1-\theta}{\theta}+o(1))U$ and $\Lambda_\theta(F')=-(2+o(1))U$. Sketch: add the count to the concentration events of the sampling; for $F$ the counted rows are insertions with $N-a=r_1r_2$, $N^{\theta}\le r_1\le r_2$, and a sieve on $N-r_1r_2$ with Input~\ref{in:BV} in $r_2$ gives the mean; for $F'$ the counted reflections are primes. The constants were re-derived by a second reader; the argument was not written to the standard of \S\ref{sec:barrier}. Since the primes are expected to have $\Lambda_\theta(P)=(\log\frac{1-\theta}{\theta}-1+o(1))U$, this would show that class data cannot determine $\Lambda_\theta$ to precision $o(U)$ either.
+\end{outline}
+
+\begin{outline}[Reflected level up to $1$ for $F^{\pm}$; outline, needs a repair]\label{out:A7}
+For each fixed $\vartheta<1$, $K$, $A$: $\sum_{d\le N^{\vartheta}}\tau(d)^K\max_{t\le N}|\#\{a\in F^{\eps}:a\le t,\ d\mid N-a\}-1_{(d,N)=1}\li(t)/\varphi(d)|\ll N/L^{A}$. The signed part uses $\lambda(dm')=\lambda(d)\lambda(m')$ and Lemma~\ref{lem:lambda} at length $N/d$ with moduli below $N^{o(1)}$. As written, the sampling step gives an error $\sqrt{NL}$ per class, which sums to $N^{\vartheta+1/2}$; a reader's repair uses the per-class Hoeffding bound $\sqrt{(N/d+1)L}$ and bounds the mass repair through $\max\tau^{K+1}$. For the primes themselves this comparison is the Elliott--Halberstam conjecture in the classes $N\bmod d$. It is sharp: at level $N/2$ an exact identity reads the sign.
+\end{outline}
+
+\begin{outline}[The minimum cost at level $N^\sigma$; conditional and outline]\label{out:C}
+Let $\sigma\in(1/3,1/2)$ and assume the Hardy--Littlewood statement in progressions $H_G(\sigma)$:
+\[
+\sum_{q\le N^{\sigma}}\tau(q)^K\max_r\max_{t\le N/2}\Bigl|G^-(t;q,r)-1_{\mathrm{adm}}(q,r)\frac{\Sg(N)J_N(t)}{\varphi_2(q)}\Bigr|\ll\frac{N}{L^{A}},
+\]
+where $G^-=\{p\le N/2:N-p\text{ prime}\}$, $J_N(t)=\int_2^t du/(\log u\log(N-u))$ and $\varphi_2(q)=\#\{r\bmod q:(r(N-r),q)=1\}$. Then there is a pair-free set $F_G$ of size $\pi(N)$ with $|F_G\triangle P|=2d$, matched as in \ref{A4} at level $N^{\sigma}$, with $\Lambda_\theta(F_G)\ge0$ for $\theta\in[1/3,\sigma]$. Construction: delete $G^-$ and insert a thinning of $\{a<N/2:\ y<\Pm(a)\le y^2,\ a\text{ composite},\ N-a=r_1r_2,\ N^{\sigma}<r_1\le r_2\}$, $y=\exp(T^2)$. $H_G$ contains the Goldbach asymptotic at $q=1$; it is a hypothesis, not an input. In finite builds ($10^6$--$10^8$, quotas mod $210$ taken from the actual Goldbach primes) such sets exist with class statistics within $1$--$15\%$ of a random control.
+\end{outline}
+
+\begin{outline}[Titchmarsh and Linnik sums for $F^{\pm}$; outline]\label{out:D}
+$\sum_{a\in F^{\eps}}\tau(N-a)$ and $\sum_{a\in F^{\eps}}r_2(N-a)$ equal the corresponding sums over $P$ up to $O_A(N/L^{A})$. Sketch: hyperbola method; the signed parts use $\lambda\tau=\lambda*\lambda$ and $\lambda r_2/4=\lambda*(\lambda\chi_{-4})$, and Lemma~\ref{lem:lambda} at length $N/d_1\ge\sqrt N$. Not verified: that the main term of Input~\ref{in:ABL} is the naive one term by term. If true, the Titchmarsh sum, which detects minimum-cost sets (Corollary~\ref{cor:titch}), does not detect the constant-sign sets.
+\end{outline}
+
+\begin{outline}[Fixed roughness; conditional]\label{out:R}
+Let $0<\delta<0.2804$ and assume the Type~II statement $H_\delta(\sigma)$:
+\[
+\sum_{q\le N^{\sigma}}\max_r\max_t\Bigl|\sum_{a\le t,\ a\equiv r\,(q),\ \Pm(a)\ge N^{\delta}}\lambda(N-a)\Bigr|\ll N/L^{A}.
+\]
+Then for each sign there is a set of size $\pi(N)$ of $N^{\delta}$-rough integers with $\lambda(N-a)=\eps$ throughout, matched as in \ref{A4}. That every such set needs $H_\delta$ is \emph{not} proved; it is true of this construction.
+\end{outline}
+
+\begin{outline}[Compensating deletions evade the cube-root count; outline]\label{out:comp}
+There are absolute $\theta_0,\eta_0>0$ such that for each fixed $A$ and every large even $N$ there is a pair-free set $W$ which deletes every Goldbach endpoint and one auxiliary genuine prime with composite reflection per erased endpoint, inserts composites with $\Pm>N^{\eta_0}$, has the same number of elements as $P$ in each of $\asymp L^{A+3}$ bins, and preserves exactly, in each bin, the unweighted count $\sum_a1_W(a)\#\{\ell\le N^{1/3}:\ell\mid N-a\}$. All quarter-rough composite rows are unchanged. So the converse of Theorem~\ref{thm:quarter}(b) depends on the hypothesis that every deletion is a pair endpoint. The supply and allocation arguments have one model-based reader.
+\end{outline}
+
+\begin{outline}[Density-one rigidity; outline]\label{out:robust}
+On a density-one set of even $N$ there is an absolute $c>0$ such that every divisor polynomial $K(t)=\sum_{d\mid t,\,d\le N^{\theta}}c_d$ with $c_1=1$ and $\theta<0.536$ has $\sum_{t}\min(1,|K(t)|)\ge cU$, the sum over the reflections in the three families of Theorem~\ref{thm:eight}. The proof uses an averaged estimate for prime-anchored triples over centres and an absolute-value estimate for single labels, neither of which has been audited; and a companion construction shows that without the triple family weights $0,1,2$ on the genuine primes can erase every pair while preserving every semiprime and marked-triple row. Both are density-one statements.
+\end{outline}
+
+\begin{remark}[Six distribution tests]
+One can show (in outline) that a ten-parameter family of switched models (labels $1+\lambda(N-w)G_N(k(N-w))$ on rough $w$) passing six fixed true-prime progression tests to $o(N/L^3)$ must keep a marked-semiprime mass at least $0.01585\,U$ on the deleted pairs, sharply within the family. But the family is not closed: restoring genuine prime labels on the union of the six divisor supports passes all six tests exactly. So the six tests are not an obstruction, and we do not use them.
+\end{remark}
+
+\subsection{Conjectures and questions}
+\begin{conjecture}
+For each fixed $\sigma<1/2$, the least edit cost of a pair-free set of size $\pi(N)$ that is $(\sigma,K,A)$-class-equivalent to the primes is $(2+o(1))d(N)$ whenever $d(N)\gg U$.
+\end{conjecture}
+Statement~\ref{out:C} proves this under $H_G(\sigma)$.
+
+\begin{question}
+At the Bombieri--Vinogradov level $\sqrt N/L^{B}$, is there a pair-free set of size $\pi(N)$, matched in reduced classes to every logarithmic accuracy, with $\Lambda_\theta\ge0$? What is its least cost? Theorem~\ref{thm:editcost} says at least $2d(1+c/\log(2/\delta))$; nothing above that is known.
+\end{question}
+
+\begin{question}
+Does the splice $F$ of Theorem~\ref{thm:barrier} satisfy the Titchmarsh asymptotic? This is equivalent to a Titchmarsh divisor sum over primes with $N^{\eta}$-rough reflection, which we could not find in the literature.
+\end{question}
+
+\begin{question}
+Can Proposition~\ref{prop:titchmarsh} together with full class matching at level $N^{1/3}$ or above force $h\gg d$?
+\end{question}
+}

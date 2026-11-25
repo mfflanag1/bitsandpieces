@@ -1,0 +1,14 @@
+[wheel] min F on 516..724 = 15 at [530, 534]; F(n+210)=F(n)+9 checked to 1290; even n<1500 with F(n)<1: max = 200
+[wheel] explicit pair-free minimum-edit sets rebuilt and checked for even n in [516,2000) and 3 larger n
+[wheel] below 516 the explicit construction fails exactly at 52 even n, the largest being 118
+[titchmarsh] inequality holds on all random minimum-edit sets; at N=100 max shift seen 31 vs 2d=12
+[titchmarsh] N=100: exact maximum shift over all minimum-edit sets = 58 (d=6, taus [12, 12, 12, 12, 12, 10])
+[eight-row] N=142590: rows prime-anchored in [N/2,3N/4], small divisors as displayed, dual identity exact, equality case max|K| = 1/10
+[eight-row] N=143010: rows prime-anchored in [N/2,3N/4], small divisors as displayed, dual identity exact, equality case max|K| = 1/10
+[eight-row] N=148470: rows prime-anchored in [N/2,3N/4], small divisors as displayed, dual identity exact, equality case max|K| = 1/10
+[dyadic] N=8: all 16 odd subsets; attainable pair counts = [L,U] for every profile
+[dyadic] N=16: all 256 odd subsets; attainable pair counts = [L,U] for every profile
+[dyadic] N=32: all 65536 odd subsets; attainable pair counts = [L,U] for every profile
+[dyadic] N=2^16: prime profile [L,U] = [91,963], actual unordered pairs = 435
+[dyadic] N=2^20: prime profile [L,U] = [642,9684], actual unordered pairs = 4239
+ALL CHECKS PASSED

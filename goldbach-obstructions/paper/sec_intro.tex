@@ -1,0 +1,52 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $N$ be a large even integer and let $P=P_N$ be the set of primes in $[1,N)$. Binary Goldbach at $N$ asks for $p\in P$ with $N-p\in P$. Every unconditional method for additive problems with primes reads the primes through some family of statistics: counts in residue classes and intervals, sieve weights on $N-p$, bilinear sums, exponential sums. If a set $F$ that is not the set of primes passes every statistic a method reads, and $F$ has no pair summing to $N$, then the method cannot prove that $N$ is a sum of two primes. This is Selberg's parity phenomenon \cite{Selberg,FI-OdC} transported to one prescribed centre.
+
+The classical parity examples are weighted sequences on a dyadic range, such as $1+\lambda(n)$ with $\lambda$ the Liouville function. At a fixed centre $N$ the natural competitor is more rigid: a set of integers (weights $0$ and $1$), of exactly the size $\pi(N)$, \emph{pair-free} at $N$ (no $a,a'\in F$ with $a+a'=N$, $a=a'$ allowed), and as close to $P$ as possible. Two numbers measure such a set: the data it shares with $P$, and its \emph{edit cost} $|F\triangle P|$. The trivial lower bound is $|F\triangle P|\ge 2d(N)$, where $d(N)$ is the number of unordered Goldbach pairs at $N$: one endpoint of each pair must leave, and the same number of non-primes must enter.
+
+This paper collects what we can prove about these two numbers. The message is in two parts. Below the square-root level, data in residue classes cannot see an erasure at all, and an erasure that also makes the rough-reflection Liouville sum $\Lambda_\theta$ nonnegative costs only a factor $g\log\log N$ more than $\Sg(N)N/(\log N)^2$, the Hardy--Littlewood order of the number $d(N)$ of Goldbach pairs. (Only the upper bound $d(N)\ll\Sg(N)N/(\log N)^2$ is known at an individual $N$, so we compare with this order and not with $d(N)$ itself.) At the Bombieri--Vinogradov level, and on the level of single reflected integers, the data begin to charge for an erasure, and we determine where.
+
+\subsection{Main results}
+Write $L=\log N$, $\Sg(N)$ for the binary singular series (with the factor $2$), $U=\Sg(N)N/L^2$, $\Pm(n)$ for the least prime factor ($\Pm(1)=\infty$), and $X(t;q,r)=\#\{a\in X:a\le t,\ a\equiv r\bmod q\}$.
+
+\medskip\noindent\textbf{1. The barrier (Theorem~\ref{thm:barrier}).}
+Let $g(N)\to\infty$ with $g\le\log\log N$ and $\eta=1/(g\log\log N)$. For every large even $N$ there are four sets $F,F',F^{+},F^{-}\subset[1,N)$, each of size $\pi(N)$ and pair-free at $N$, such that for every fixed $\sigma<1/2$, $K\ge0$ and $A>0$
+\[
+\sum_{q\le N^{\sigma}}\tau(q)^K\max_{(r,q)=1}\max_{t\le N}\bigl|X(t;q,r)-\pi(t;q,r)\bigr|\ll\frac{N}{L^{A}}\qquad(X=F,F',F^{\pm}),
+\]
+every $a\in F$ with $\Pm(N-a)\ge N^{\eta}$ has $\lambda(N-a)=+1$ (for $F'$: $-1$; for $F^{\pm}$ every element has $\lambda(N-a)=\pm1$), and $|F\triangle P|,|F'\triangle P|\le(2\ee^{-\gamma}+o(1))\,g\,U\log\log N$. Every non-prime element has no prime factor below $N^{\eta}$. The proof is a Selberg-type twist $1+\lambda(N-a)$ on rough integers, transported from the source side to the reflected side by a sieve shared between the twisted measure and the primes, sampled to a $0/1$ set, and spliced into the primes. The only arithmetic input beyond Bombieri--Vinogradov is the theorem of Granville and Shao \cite{GS} that Bombieri--Vinogradov for $\lambda$ follows from Bombieri--Vinogradov for primes.
+
+\medskip\noindent\textbf{2. The closed class (Corollary~\ref{cor:class}).} A statement about a set of size $\pi(N)$ that depends on it only through reduced-class counts on initial segments below level $1/2$, at summed tolerance $N/L^A$, and is true for the primes, cannot imply a Goldbach pair, the negativity of the rough-reflection Liouville sum $\Lambda_\theta$, or either sign of $\lambda(N-p)$. We list the standard tools inside and outside this class (\S\ref{sec:class}).
+
+\medskip\noindent\textbf{3. The cost of an erasure (Theorem~\ref{thm:editcost}, Propositions~\ref{prop:wheel}, \ref{prop:titchmarsh}).} If $F$ is pair-free of size $\pi(N)$ and matches the primes in reduced classes at the Bombieri--Vinogradov level $\sqrt N/L^{B}$ with summed error $N/L^{4}$, and at the moduli $q\le L^{C}$ with summed error $N/L^{C+5}$ (where $C=\lceil12B/\delta\rceil+5$), and $d(N)\ge\delta U$, then $F$ deletes $\gg d/\log(2/\delta)$ primes with composite reflection beyond the $d$ forced deletions; with prime moduli only, $\gg d/\log\log N$. For every even $n\ge516$ an explicit wheel set attains the combinatorial minimum $2d(n)$. Every pair-free set at the minimum shifts $\sum_{a\in F}\tau(N-a)$ by at least $2d-3-\pi(\sqrt N)$.
+
+\medskip\noindent\textbf{4. Single rows (Theorems~\ref{thm:quarter}, \ref{thm:eight}).} For $\theta<1/4$ one can delete every prime with a prime reflection and replace it by a rough composite so that every row of the large-divisor function $T_N(t)=\sum_{d\mid t,\,d>\sqrt N}\mu(d)\log(t/d)$ and every log-weighted reflected divisor count $V_\ell$, $\ell\le N^{\theta}$, is unchanged; at $\theta=1/4$ this is impossible at a positive proportion of centres. At three explicit centres an eight-row dual certificate shows that no divisor polynomial $K(t)=\sum_{d\mid t,\,d\le\sqrt N}c_d$ with $c_1=1$ has $|K(t)|<1/10$ on all of eight explicit composite reflections of primes; the constant $1/10$ is attained.
+
+\medskip\noindent\textbf{5. Exact dyadic data (Proposition~\ref{prop:dyadic}).} At $N=2^k$ the counts of a set in every residue class modulo $N/2$ fix its number of pairs at $N$ only up to an explicit interval $[L_f,U_f]$, and every value in it occurs.
+
+\medskip\noindent\textbf{6. A sparse weighting of the genuine primes (Theorem~\ref{thm:sparse}).} There are weights $b(p)\in\{0,1,2\}$ on the primes with $\sum_{p\le x}|b(p)-1|\log p=o(x)$, and even $N_1<N_2<\cdots$, such that no prime of positive weight has a prime partner at any $N_j$, while the centred counts $\sum_{p\le u,\ h\mid N_j-p}b(p)\log p$ agree with the unweighted ones for $h\le N_j^{1-\sigma}$ to every logarithmic accuracy. The local version holds at almost every even centre.
+
+\subsection{The cost picture}
+The two bounds on the edit cost sit at different modulus levels, and we do not close the gap between them.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.30\textwidth}p{0.30\textwidth}p{0.34\textwidth}@{}}
+\toprule
+data matched & lower bound for $|F\triangle P|$ & upper bound (with $\Lambda_\theta(F)\ge0$)\\
+\midrule
+mass only & $2d$ (attained, Prop.~\ref{prop:wheel}) & --\\
+reduced classes, level $N^{\sigma}$, $\sigma<\tfrac12$ & $2d$ & $(2\ee^{-\gamma}+o(1))\,gU\log\log N$ (Thm.~\ref{thm:barrier})\\
+reduced classes, level $\sqrt N/L^B$ & $2d+c\,d/\log(2/\delta)$ (Thm.~\ref{thm:editcost}) & not known\\
+plus Titchmarsh sum & $2d+2h$, $h\ge1$ with divisor surplus (Prop.~\ref{prop:titchmarsh}) & not known\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Under a Hardy--Littlewood hypothesis in progressions the lower bound $2d$ is attained at every fixed level $N^\sigma$ (\S\ref{sec:outline}, in outline). So the evidence is that class data below level $1/2$ do not price an erasure at all, and that the Bombieri--Vinogradov level is where pricing begins.
+
+\subsection{What is not claimed}
+Nothing here proves or disproves Goldbach's conjecture at any $N$, and nothing reaches a nontrivial lower bound for $d(N)$ at a prescribed $N$. The barrier sets are not counterexamples to anything: they are not the primes, and they are detected by simple statistics we name in \S\ref{sec:class}. The lower bounds of \S\ref{sec:edits} assume a lower bound $d(N)\ge\delta U$ for the true primes, so they say nothing at a hypothetical centre with $d(N)=0$. Several further statements from the project are recorded only as outlines or conjectures in \S\ref{sec:outline}; none of them is used in a proof.
+
+\subsection{Status of the proofs}
+Every proof in \S\S\ref{sec:barrier}--\ref{sec:sparse} was re-derived for this paper. The Barrier Theorem was earlier derived independently by two model-based provers and checked line by line by a third; the other results have had one or two model-based readers. No human specialist has read any proof. The analytic inputs are quoted in \S\ref{sec:notation}; three of them (the fundamental lemma, Davenport's bound for $\lambda$, the maximal Bombieri--Vinogradov theorem) are quoted in standard forms that we did not re-read in print. No constant in this paper depends on an unpublished estimate.

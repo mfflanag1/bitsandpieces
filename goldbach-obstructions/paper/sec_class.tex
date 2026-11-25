@@ -1,0 +1,44 @@
+\section{The closed class, and what lies outside it}\label{sec:class}
+
+\subsection{The corollary}
+Fix $\sigma\in(0,1/2)$, $K\ge0$ and $A>0$. Call a set $X\subset[1,N)$ \emph{$(\sigma,K,A)$-class-equivalent to the primes} if $|X|=\pi(N)$ and $\dist_{\sigma,K}(X,P)\le N/L^{A}$.
+
+\begin{corollary}[Closed class]\label{cor:class}
+Let $\Psi_N$ be a property of subsets of $[1,N)$ such that, for all large even $N$, $\Psi_N(X)$ holds for every $X$ that is $(\sigma,K,A)$-class-equivalent to the primes. Then for all large even $N$ there are sets satisfying $\Psi_N$ that are pair-free at $N$, have $\Lambda_\theta\ge0$ for every $\theta\ge\eta$, and have $\lambda(N-a)=+1$ for all elements (respectively $-1$ for all elements). Consequently no implication valid for all sets can lead from $\Psi_N$ to any of: a pair $a+a'=N$ in the set; $(G_\theta)$ for some $\theta\in[\eta,1/2)$; the occurrence of both signs, or of a prescribed sign, of $\lambda(N-a)$ on the set.
+\end{corollary}
+\begin{proof}
+By \ref{A4}, the sets $F,F^{+},F^{-}$ of Theorem~\ref{thm:barrier} are $(\sigma,K,A)$-class-equivalent to the primes for large $N$; apply \ref{A2} and \ref{A3}.
+\end{proof}
+The corollary is immediate from the theorem; all content is in Theorem~\ref{thm:barrier} and in deciding which statistics satisfy the hypothesis. The tolerance is part of the class and cannot be dropped: the exact prefix counts $X(t;1,0)$, $t\le N$, determine $X$.
+
+\subsection{Statistics inside the class}
+Each of the following satisfies the hypothesis of Corollary~\ref{cor:class}, by the triangle inequality.
+\begin{enumerate}[label=(\alph*)]
+\item The mass and every prefix count; every reduced-class count on an interval, with absolute error $N/L^A$ (so nontrivially on intervals of length $\ge N/L^{B}$).
+\item Every linear statistic $\sum_{a\in X}\sum_{q\le N^\sigma}\sum_{(r,q)=1}c_{q,r}1[a\equiv r\,(q),\ a\le t]$ with $\max_r|c_{q,r}|\le\tau(q)^K$.
+\item In particular every \emph{reflected Type~I sum} $\sum_{a\in X}\sum_{d\mid N-a,\ d\le N^{\sigma},\ (d,N)=1}c_d$ with $|c_d|\le\tau(d)^K$: the condition $d\mid N-a$ is the reduced class $a\equiv N\ (d)$. Upper and lower sieve weights (Brun, Selberg, beta, Jurkat--Richert) on $N-a$ at level below $1/2$ are of this form, apart from moduli with $(d,N)>1$. For those, $d\mid N-a$ and $\ell\mid(d,N)$ force $\ell\mid a$; for the sets $F,F'$ this happens only for $a=\ell$ or for insertions with a prime factor $\ell>N^{\eta}$ dividing $N$, and their total weight is $\ll\omega(N)N^{1-\eta}L^{O_K(1)}$ by $\sum_{m<N,\ \ell\mid m}\tau(m)^{K+1}\ll(N/\ell)L^{O_K(1)}$.
+\item The terms $S_1$ (lower sieve on $N-a$) and $S_2$ (upper sieve on its multiples of a medium prime) of Chen's argument. The third term $S_3$ is bounded in Chen's proof by switching to the sequence $N-p_1p_2p_3$ and using $1_X(b)\le1[\Pm(b)>z']$, which is true for primes and false for $F$; but for $F$ the conclusion of that step holds for another reason: an element of $\Ins$ has $\lambda(N-a)=+1$, so no element of $F$ with $\Pm(N-a)\ge N^{\eta}$ has a reflection with three prime factors. We do not claim that Chen's theorem fails for $F$; we claim only that the inequalities it derives from data of $X$ are true for $F$, and that the elements of $F$ they count with $\Pm(N-a)\ge N^{\eta}$ have reflections with exactly two prime factors.
+\item The Type~I hypothesis of Bombieri's asymptotic sieve \cite{Bombieri,Ford05} at level $1/2$, for the sequence $\{N-a:a\in X\}$. At its own levels up to $1$ it is reached only through Statement~\ref{out:A7} (outline): for the two sets $F^{+},F^{-}$ the sums $\sum_{a}\Lambda(N-a)$ are $O(\sqrt N L)$ (no reflection of an element of $F^+$ is prime) and, in outline, $\sim2\Sg(N)N/L$; this is consistent with Bombieri's theorem giving nothing for $\Lambda_1$.
+\item Hypothesis~1 of Maynard's theorem on dense clusters of primes in subsets \cite{Maynard} (part (2), a reduced-class count on $[x,2x)$) for linear forms $un+b$ on intervals of length $\ge N/L^{B}$. This covers the hypothesis, not the theorem: Maynard's proof also uses that the set consists of primes (at \cite[(9.17)--(9.18)]{Maynard} it reads the classes $0\bmod\ell$ for $\ell\le R$), and $F$ has $\gg|\Ins|/\ell$ elements there for $\ell\in(N^{\eta},R]$.
+\end{enumerate}
+
+\subsection{Statistics outside the class}
+The following are true of the primes, are false for at least one of the sets of Theorem~\ref{thm:barrier}, and so are not consequences of class data below level $1/2$.
+
+\emph{Zero classes.} $P(N;\ell,0)\le1$ for every prime $\ell$. All insertions are $N^{\eta}$-rough, so $F(N;\ell,0)\le1$ for $\ell\le N^{\eta}$: the sets pass every zero class below $N^{1/(g\log\log N)}$. For larger $\ell$ they fail: in finite builds of $F$ at $N=10^6,10^7,10^8$ (with $(y,w)=(7,11)$ at $10^6$ and $(13,17)$ at $10^7,10^8$, that is, the variant $y<w$ of Remark~\ref{rem:variants}(1), for which $F$ is still pair-free) one has $F(11,0)=2{,}816$, $F(17,0)=13{,}177$ and $F(17,0)=115{,}830$ respectively (CHECKED numerically in one build; an independent build gave $2{,}886$ and $13{,}170$ at the first two).
+
+\emph{Precision in single classes.} For any $X$ with $|X|=\pi(N)$ and any prime $\ell<N$,
+\begin{equation}\label{eq:zeroclass}
+\sum_{r=1}^{\ell-1}\bigl(X(N;\ell,r)-P(N;\ell,r)\bigr)=1-X(N;\ell,0),
+\end{equation}
+so some reduced class modulo $\ell$ is off by at least $(X(N;\ell,0)-1)/(\ell-1)$. A set with $m_\ell$ multiples of $\ell$ is therefore separated from the primes by any input giving the prime counts modulo $\ell$ to precision below $m_\ell/\ell$. Under GRH the prime counts in each class are known to $O(\sqrt N L^2)$, so per-class GRH precision at primes $\ell$ with $m_\ell\gg\ell\sqrt N L^{3}$ is outside the class; for $F$ one expects $m_\ell\asymp|Z|/\ell$, which gives the range $\ell\le N^{1/4}/L^{3}$.
+
+\emph{Bilinear vanishing.} Let $B_M(X)=\sum_{M<m\le2M}\#\{n>1:mn\in X\}$. Then $B_M(P)=0$ for every $M\ge1$, and all terms are nonnegative, so no choice of bounded coefficients gives a larger bilinear statistic. For $F$, $B_M(F)=0$ when $2M\le N^{\eta}$, and $B_M(F)\ge\#\{a\in\Ins\setminus P:\ a\text{ has a prime factor in }(M,2M]\}$ for larger $M$. Summed over all dyadic $M$ this is at least $|\Ins\setminus P|$. A proof that uses primality of the sources through an identity for $1_P$ must control these sums over all dyadic blocks at total precision $o(U)$; on one block the deficit of $F$ is expected to be only of order $U\log\log N/L$ (a computation in outline, not included here).
+
+\emph{The Titchmarsh divisor sum for cheap sets.} For sets at the minimum edit cost the sum $\sum_{a\in X}\tau(N-a)$ detects the erasure (Proposition~\ref{prop:titchmarsh}). For $F^{\pm}$ it does not, in outline (Statement~\ref{out:D}); for the splice $F$ it is undecided.
+
+\emph{Levels at and above $1/2$.} Theorem~\ref{thm:barrier} stops at every fixed $\sigma<1/2$. The method also produces constant-sign sets matched at the single endpoint $N$ up to $\sqrt N\exp(-c_A(\log\log N)^2)$ with a smaller roughness, but the prefix form there has not been checked; between that level and $\sqrt N/L^{B}$ nothing is proved in either direction for sets far from $P$ (\S\ref{sec:outline}).
+
+\begin{remark}[The cost cannot be certified by class data]\label{rem:costclass}
+A splice of cost $O(U)$ would need a deletion set of size $O(U)$ whose class distribution is known to accuracy $N/L^A$. The natural candidate is $Z_\theta=\{p:\Pm(N-p)\ge N^{\theta}\}$ for fixed $\theta\in[1/3,1/2)$. Its size is not a class statistic: $F^{+}$ and $F^{-}$ are both class-equivalent to the primes, and in outline (Statement~\ref{out:A3}) the numbers of their elements with $N^\theta$-rough reflection are $(2\log\frac{1-\theta}{\theta}+o(1))U$ and $(2+o(1))U$, while the conjectured value for the primes is $(1+\log\frac{1-\theta}{\theta})U$. This is why Theorem~\ref{thm:barrier} pays $g\log\log N$.
+\end{remark}

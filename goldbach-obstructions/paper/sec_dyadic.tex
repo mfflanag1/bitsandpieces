@@ -1,0 +1,24 @@
+\section{Exact data at a power of two}\label{sec:dyadic}
+
+At $N=2^k$ the residue classes modulo $N/2$ give an exact, finite version of the barrier. Let $k\ge3$, $N=2^k$, $H=N/2$. For a set $Q$ of odd integers in $[1,N)$ and odd $r\in[1,H)$ let the \emph{fibre count} be $f_r=|\{r,r+H\}\cap Q|\in\{0,1,2\}$. Let $G(Q)$ be the number of unordered pairs $\{a,a'\}\subset Q$ with $a+a'=N$ (there is no diagonal, since $N/2$ is even).
+
+The profile $(f_r)$ is exactly the data of all counts of $Q$ in the classes modulo $H$; equivalently, by orthogonality on $(\mathbb Z/H)^\times$, of all character sums $\sum_{n\in Q}\chi(n)$ for Dirichlet characters $\chi\bmod N$ whose conductor properly divides $N$ (such $\chi$ satisfy $\chi(n+H)=\chi(n)$).
+
+\begin{proposition}\label{prop:dyadic}
+Group the odd residues $r<H/2$ with $s=H-r$ into the $N/8$ blocks $\{r,r+H,s,s+H\}$. For a profile $f$ put
+\[
+L_f=\sum_{r}\bigl(f_r+f_s-2\bigr)_+,\qquad U_f=\sum_{r}\min(f_r,f_s).
+\]
+Then $\{G(Q):Q\text{ has profile }f\}=\{L_f,L_f+1,\dots,U_f\}$. The width $U_f-L_f$ is the number of blocks with $f_r=f_s=1$.
+\end{proposition}
+\begin{proof}
+If $a\in\{r,r+H\}$ then $N-a\in\{s+H,s\}$ respectively, so pairs at $N$ join only the two fibres of one block, and different blocks are disjoint. In a block, map $s+H\mapsto r$ and $s\mapsto r+H$; then the number of pairs is $|X_r\cap\phi(X_s)|$, where $X_r\subset\{r,r+H\}$ and $X_s\subset\{s,s+H\}$ are the chosen elements, of sizes $f_r,f_s$. The overlap of a subset of size $f_r$ and one of size $f_s$ of a two-element set takes exactly the values $\max(0,f_r+f_s-2),\dots,\min(f_r,f_s)$, and this range has two values only when $f_r=f_s=1$. Summing independent blocks gives every integer in $[L_f,U_f]$.
+\end{proof}
+
+For the odd primes the interval is $[91,963]$ at $N=2^{16}$ (true count $435$) and $[642,9684]$ at $N=2^{20}$ (true count $4{,}239$) (CHECKED by exact enumeration; the proposition was also checked exhaustively over all odd subsets for $N=8,16,32$). So exact knowledge of every imprimitive character sum leaves the Goldbach count free across a wide interval; a proof that $G>0$ from these data alone would need $L_f>0$, that is, a block containing at least three primes.
+
+\begin{remark}[Primitive characters at square-root size]
+The ambiguity survives square-root bounds on the primitive characters. For odd $n$, $n+H\equiv n(1+H)\pmod N$, and a primitive $\chi\bmod N$ has $\chi(1+H)=-1$, so complete and empty fibres contribute $0$ to $\sum_{n\in Q}\chi(n)$. Fix a lift assignment for each value $j\in[L_f,U_f]$, and flip both lift bits of every block independently with probability $1/2$, using the same flips for all $j$. A flip preserves the block's pair count and negates its contribution, which has modulus at most $2$. If $b$ blocks contain a fibre with $f=1$, Hoeffding's inequality for the real and imaginary parts and a union bound over fewer than $N^2$ pairs $(j,\chi)$ give sets $Q_j$ with profile $f$, exactly $j$ pairs, and $\max_{\chi\text{ primitive}}|\sum_{n\in Q_j}\chi(n)|\le4\sqrt{b\log(8N^2)}$. For the prime profile $b\le\pi(N)$, so the bound is $O(\sqrt{N\log N})$.
+\end{remark}
+
+The proposition has been checked in Lean (\S\ref{sec:formal}).

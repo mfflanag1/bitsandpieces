@@ -1,0 +1,65 @@
+\section{Finite rigidity: eight rows that no divisor polynomial can neutralize}\label{sec:rigidity}
+
+A Selberg-type twist $1+\lambda(t)K(t)$ of the reflected weights, with a divisor polynomial
+\[
+K(t)=\sum_{d\mid t,\ d\le\sqrt N}c_d,\qquad c_1=1,
+\]
+erases every row with a prime reflection $t>\sqrt N$, because there $K(t)=c_1=1$ and $\lambda(t)=-1$. To be invisible to row counts it would have to keep the composite rows at weight $1$, that is $K(t)=0$ there. The coefficients may depend arbitrarily on $N$. The following finite certificates show that this is impossible on explicit rows, with a sharp constant.
+
+\begin{theorem}\label{thm:eight}
+Let $(N;m;u_1,u_2,u_3;v_1,v_2,v_3)$ be one of
+\[
+\begin{gathered}
+(142590;\,3301;\,37,41,43;\,59,61,103),\qquad(143010;\,3253;\,37,41,47;\,59,61,103),\\
+(148470;\,3389;\,37,41,47;\,59,61,97),
+\end{gathered}
+\]
+and consider the eight integers
+\[
+\begin{gathered}
+t_B=11m,\qquad t_{i}=11\,u_iv_3\ (i=1,2,3),\qquad t_H=u_1u_2u_3,\\
+t_{12}=11\,v_1v_2,\qquad t_{13}=11\,v_1v_3,\qquad t_{23}=11\,v_2v_3 .
+\end{gathered}
+\]
+For each of them $N-t$ is a prime in $[N/2,3N/4]$. For all real $c_d$ ($d\le\sqrt N$) with $c_1=1$,
+\[
+\max\bigl(|K(t_B)|,|K(t_1)|,|K(t_2)|,|K(t_3)|,|K(t_{12})|,|K(t_{13})|,|K(t_{23})|,|K(t_H)|\bigr)\ge\frac1{10},
+\]
+and equality is attained.
+\end{theorem}
+
+\begin{proof}
+In each row all displayed factors are prime, and the divisors of the row that are at most $\sqrt N$ are exactly $1$ and its displayed prime factors below $\sqrt N$: $m>\sqrt N$, and every product of two of the displayed primes exceeds $\sqrt N$ (the smallest is $11\cdot37=407>\sqrt{148470}$). So, writing $c_x$ for $c_x$ at the displayed primes,
+\[
+K(t_B)=c_1+c_{11},\quad K(11xy)=c_1+c_{11}+c_x+c_y,\quad K(t_H)=c_1+c_{u_1}+c_{u_2}+c_{u_3}.
+\]
+A direct expansion gives the identity of linear forms
+\[
+c_1=K(t_H)-\sum_{i=1}^3K(t_i)+\tfrac32\bigl(K(t_B)+K(t_{13})+K(t_{23})-K(t_{12})\bigr).
+\]
+(Indeed $K(t_H)-\sum_iK(t_i)=-2c_1-3c_{11}-3c_{v_3}$ and $K(t_B)+K(t_{13})+K(t_{23})-K(t_{12})=2c_1+2c_{11}+2c_{v_3}$.) The absolute values of the coefficients sum to $1+3+4\cdot\frac32=10$, so $1=c_1\le10\max|K(t_\cdot)|$. Equality holds for $c_{11}=-\frac9{10}$, $c_{v_3}=\frac1{10}$, $c_{v_1}=c_{v_2}=-\frac1{10}$, $c_{u_i}=-\frac3{10}$ and all other $c_d=0$: then every one of the eight values is $\pm\frac1{10}$, with the signs of the identity. The primality, the interval condition and the divisor lists were checked by exact computation (trial division).
+\end{proof}
+
+\begin{remark}
+(1) With $c_1$ free, add the prime row $t^*=35729=N-106861$ at $N=142590$ with target $K(t^*)=1$ (weight $0$). Then $1=(1-c_1)+c_1$ and the identity give a minimum maximum error of $1/11$ on the nine targets, attained by scaling the coefficients above (including $c_1$) by $10/11$.
+(2) In terms of factor bands, the rows are a band semiprime ($t_B$, least prime factor $11\in(N^{1/6},N^{0.203}]$), six band triples, and one triple with all primes in the medium band $(N^{0.203},N^{9/20})$. The mechanism is graph-theoretic: preserving a $B$ row fixes $c_{11}=-1$, each preserved band triple $11xy$ forces $c_x+c_y=0$, the odd cycle $v_1v_2v_3$ forces $c_{v_j}=0$, the leaves then give $c_{u_i}=0$, and the $H$ row needs $1+\sum c_{u_i}=0$. The same contradiction occurs at $N=2^{23},2^{24}$ from larger graphs (Remark~\ref{rem:dyadic-centres}).
+(3) The statement concerns individual rows at three centres. It gives no lower bound for aggregate count errors or for a positive proportion of rows as $N$ grows; the density-one analogue is Statement~\ref{out:robust} (outline).
+\end{remark}
+
+\begin{remark}[Two dyadic centres, with sharp constants]\label{rem:dyadic-centres}
+At $N=2^{23}$ take the twelve rows
+\[
+\begin{gathered}
+17\cdot123527,\ 19\cdot110821,\ 23\cdot91193,\ 23\cdot127\cdot857,\ 23\cdot149\cdot937,\ 23\cdot179\cdot523,\\
+23\cdot223\cdot419,\ 19\cdot223\cdot523,\ 17\cdot223\cdot857,\ 19\cdot223\cdot937,\ 17\cdot419\cdot523,\ 127\cdot149\cdot179,
+\end{gathered}
+\]
+and at $N=2^{24}$ the twelve rows
+\[
+\begin{gathered}
+17\cdot246787,\ 29\cdot144883,\ 29\cdot157\cdot1171,\ 29\cdot163\cdot1171,\ 29\cdot179\cdot827,\ 29\cdot311\cdot491,\\
+29\cdot311\cdot827,\ 29\cdot379\cdot397,\ 17\cdot379\cdot1171,\ 17\cdot397\cdot1171,\ 17\cdot491\cdot827,\ 157\cdot163\cdot179.
+\end{gathered}
+\]
+For each row $N-t$ is a prime in $[N/2,3N/4]$; the rows are band semiprimes, band triples and one medium triple, as in item~(2) of the preceding remark. For all real $c_d$ with $c_1=1$, the maximum of $|K(t)|$ over the twelve rows is at least $1/17$ at $N=2^{23}$ and at least $1/15$ at $N=2^{24}$, and both constants are attained. The proof is the one of Theorem~\ref{thm:eight}: $c_1$ is a linear combination of the twelve row values with multipliers, in the order listed, $-\frac52,-\frac12,\frac92,-1,-1,-1,-\frac32,-\frac12,1,1,\frac32,1$ (absolute sum $17$), respectively $-\frac52,4,-1,-1,-1,-\frac12,\frac12,-1,1,1,\frac12,1$ (absolute sum $15$). As in item~(3) of that remark, these are statements about individual rows at two fixed centres.
+\end{remark}

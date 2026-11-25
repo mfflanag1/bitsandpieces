@@ -1,0 +1,11 @@
+name = "goldbachobstruction"
+version = "0.1.0"
+defaultTargets = ["GoldbachObstruction"]
+
+[[lean_lib]]
+name = "GoldbachObstruction"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.32.1"

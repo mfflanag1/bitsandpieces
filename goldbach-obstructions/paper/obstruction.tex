@@ -1,0 +1,69 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{inp}{Input}
+\renewcommand{\theinp}{I\arabic{inp}}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{outline}[theorem]{Statement in outline}
+\numberwithin{equation}{section}
+
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\li}{\operatorname{li}}
+\newcommand{\Pm}{P^{-}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ins}{\mathrm{Ins}}
+\newcommand{\Del}{\mathrm{Del}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title[The fixed-centre parity barrier and the cost of erasing a centre]{What a proof of binary Goldbach at a prescribed even number must use:\\ a parity barrier and the cost of erasing a centre}
+\author{Maxwell Flanagan}
+\date{November 2026}
+
+\begin{document}
+
+\begin{abstract}
+Fix a large even integer $N$. We ask which properties of the primes below $N$ a proof that $N$ is a sum of two primes must use. The tool is a set $F$ of exactly $\pi(N)$ integers below $N$, no two of which sum to $N$, that imitates the primes. We prove four kinds of result.
+First, a barrier: for every large even $N$ there are such sets that agree with the primes in every reduced residue class and every initial segment, to every fixed modulus level $N^{\sigma}$ with $\sigma<1/2$ and to every power-of-logarithm accuracy, while every element whose reflection $N-a$ is rough has $\lambda(N-a)=+1$. They differ from the primes in at most $(2\ee^{-\gamma}+o(1))\,g\,\Sg(N)N(\log N)^{-2}\log\log N$ places, for any $g\to\infty$. So statistics of this kind cannot certify a Goldbach pair, the sign of a rough-reflection Liouville sum, or either sign of $\lambda(N-p)$, and the barrier costs only a factor $g\log\log N$ above $\Sg(N)N/\log^2N$, the Hardy--Littlewood order of the number of Goldbach pairs.
+Second, lower bounds for the cost: at the Bombieri--Vinogradov level $\sqrt N/(\log N)^B$, a set of this kind at a centre with $d\ge\delta\Sg(N)N/\log^2N$ Goldbach pairs must delete $\gg d/\log(2/\delta)$ primes beyond one per pair; an elementary inequality shows that sets at the combinatorial minimum shift the Titchmarsh divisor sum by at least $2d-O(\sqrt N)$; and an explicit wheel construction attains the minimum at every even $n\ge 516$.
+Third, tests on single reflected integers: the reflected divisor statistics weighted by logarithms can be preserved row by row by an erasure of all Goldbach pairs exactly up to the quarter power, and not at the quarter power at a positive proportion of centres; finite certificates show that no divisor polynomial $K$ of level $\sqrt N$ with $K=1$ on prime reflections can be within less than $1/10$ of $0$ on eight explicit composite rows, so the twisted weight $1+\lambda K$ cannot both erase the prime rows and leave these rows unchanged.
+Fourth, a fixed $\{0,1,2\}$-weighting of the genuine primes, of total edit $o(x)$, erases infinitely many centres while matching the centred progression counts to level $N^{1-\sigma}$.
+No result here proves anything about Goldbach's conjecture; they delimit what a proof must contain.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sec_intro}
+\input{sec_notation}
+\input{sec_barrier}
+\input{sec_class}
+\input{sec_edits}
+\input{sec_rowwise}
+\input{sec_rigidity}
+\input{sec_dyadic}
+\input{sec_sparse}
+\input{sec_outline}
+\input{sec_related}
+
+\bibliographystyle{amsplain}
+\sloppy\begin{thebibliography}{99}
+\input{bib}
+\end{thebibliography}
+
+\end{document}

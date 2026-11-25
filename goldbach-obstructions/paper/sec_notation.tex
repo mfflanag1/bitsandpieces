@@ -1,0 +1,65 @@
+\section{Notation and inputs}\label{sec:notation}
+
+\subsection{Notation}
+$N$ is a large even integer, $L=\log N$, and $T=\log\log N$. The letters $p,\ell$ denote primes. $P=P_N$ is the set of primes in $[1,N)$, so $|P|=\pi(N)$. For $X\subset[1,N)$ put
+\[
+X(t;q,r)=\#\{a\in X:\ a\le t,\ a\equiv r\bmod q\},\qquad X(q,r)=X(N;q,r).
+\]
+$\Pm(n)$ and $P^+(n)$ are the least and largest prime factors, with $\Pm(1)=\infty$; $n$ is \emph{$z$-rough} if $\Pm(n)>z$. $P(z)=\prod_{p<z}p$ and $V(z)=\prod_{p<z}(1-1/p)\sim\ee^{-\gamma}/\log z$; when a sieve runs over the primes $\le z$ instead, these products change by a factor $1+O(1/z)$, which we ignore. A few letters ($b$, $h$, $D$, $C$) are reused in different sections with local meanings, stated where they are introduced. $\lambda$ is the Liouville function, $\tau$ the divisor function, $\omega$ the number of distinct prime factors. The binary singular series is
+\[
+\Sg(N)=2\prod_{p>2}\Bigl(1-\frac{1}{(p-1)^2}\Bigr)\prod_{p\mid N,\ p>2}\frac{p-1}{p-2},\qquad U=U(N)=\frac{\Sg(N)N}{L^{2}},
+\]
+and $J(N)=\prod_{p\mid N,\,p>2}(p-1)/(p-2)$, so $\Sg(N)\asymp J(N)$.
+
+\begin{definition}
+A set $X\subset[1,N)$ is \emph{pair-free at $N$} if there are no $a,a'\in X$ (with $a=a'$ allowed) such that $a+a'=N$. The \emph{Goldbach count} $d(N)$ is the number of unordered pairs $\{p,p'\}\subset P$ with $p+p'=N$, the diagonal $p=p'=N/2$ counted once. For $0<\theta<1/2$ the \emph{rough-reflection Liouville sum} is
+\[
+\Lambda_\theta(X)=\sum_{\substack{a\in X\\ \Pm(N-a)\ge N^{\theta}}}\lambda(N-a).
+\]
+\end{definition}
+
+For $\theta\in[1/3,1/2)$ a reflection $N-p$ with $\Pm(N-p)\ge N^{\theta}$ is a prime or a product of two primes, so $\Lambda_\theta(P)$ is the number of such semiprime reflections minus the number of prime reflections $N-p\ge N^\theta$. The statement $\Lambda_\theta(P)<0$, which we call $(G_\theta)$, implies a Goldbach pair. It is a natural target for sieve methods, and the barrier below shows that class data cannot reach it.
+
+For a set $X$ we write $\dist_{\sigma,K}(X,P)=\sum_{q\le N^{\sigma}}\tau(q)^K\max_{(r,q)=1}\max_{t\le N}|X(t;q,r)-P(t;q,r)|$.
+
+\subsection{Inputs}
+We use the following results as stated. Implied constants are absolute unless indicated.
+
+\begin{inp}[Bombieri--Vinogradov, maximal form; {\cite[Ch.~28]{Davenport}}]\label{in:BV}
+For every $A>0$ there is $B=B(A)$ such that
+$\sum_{q\le\sqrt x/(\log x)^{B}}\max_{y\le x}\max_{(a,q)=1}|\psi(y;q,a)-y/\varphi(q)|\ll_A x/(\log x)^{A}$.
+\end{inp}
+By partial summation and removal of prime powers, with $\mathfrak E_P(n)=\max_{(c,n)=1}\max_{t\le N}|\pi(t;n,c)-\li(t)/\varphi(n)|$ and the Cauchy--Schwarz step of Lemma~\ref{lem:lambda}(d) below, this gives for every fixed $\delta\in(0,1/2)$, $K$ and $A$:
+\begin{equation}\label{eq:BVpi}
+\sum_{n\le N^{1/2-\delta}}\tau(n)^K\,\mathfrak E_P(n)\ll_{\delta,K,A}N/L^{A}.
+\end{equation}
+
+\begin{inp}[Granville--Shao {\cite[Theorem~1.1(b)]{GS}}]\label{in:GS}
+Let $\mathcal C$ be the class of multiplicative $f$ with $|\Lambda_f(n)|\le\Lambda(n)$, where $-F'/F=\sum\Lambda_f(n)n^{-s}$ and $F$ is the Dirichlet series of $f$. For $(a,q)=1$ put $\Delta(f,x;q,a)=\sum_{n\le x,\,n\equiv a\,(q)}f(n)-\varphi(q)^{-1}\sum_{n\le x,\,(n,q)=1}f(n)$. Suppose $f,g\in\mathcal C$ with $F(s)G(s)=1$. If $f\cdot1_{\PP}$ satisfies the Bombieri--Vinogradov hypothesis (for every $A$ there is $B$ with $\sum_{q\le\sqrt x/(\log x)^{B}}\max_{(a,q)=1}|\Delta(f1_\PP,x;q,a)|\ll_A x/(\log x)^{A}$) and $f$ satisfies the Siegel--Walfisz criterion ($|\Delta(f,x;q,a)|\ll_A x/(\log x)^{A}$ for $(a,q)=1$), then $f$ satisfies the Bombieri--Vinogradov hypothesis.
+\end{inp}
+For $f=\lambda$: $\lambda$ is completely multiplicative with $\Lambda_\lambda=\lambda\Lambda$, so $\lambda\in\mathcal C$, and its inverse $g=\mu^2$ is in $\mathcal C$ because $\Lambda_g=-\Lambda_f$. $\lambda1_\PP=-1_\PP$, whose hypothesis is Input~\ref{in:BV} at $y=x$. The Siegel--Walfisz criterion for $\lambda$ holds for $q\le(\log x)^{A+1}$ by the Siegel--Walfisz theorem for $\lambda$ in progressions (from $\sum\lambda(n)\chi(n)n^{-s}=L(2s,\chi^2)/L(s,\chi)$), and trivially for larger $q$. The statement of Input~\ref{in:GS} is at one endpoint $x$, in reduced classes, with no divisor weights; Lemma~\ref{lem:lambda} supplies the rest.
+
+\begin{inp}[Fundamental lemma of sieve theory; {\cite[Lemma~6.3]{IK}}, {\cite[Lemma~17]{Tao254A4}}]\label{in:FL}
+Let $\kappa\in\{1,2\}$, $z\ge2$, $D=z^{s}$ with $s\ge 9\kappa+1$. There are real numbers $\lambda^\pm_d$, supported on squarefree $d\mid P(z)$ with $d<D$, with $|\lambda^\pm_d|\le1$, $\lambda^\pm_1=1$, and
+\[
+\sum_{d\mid m}\lambda^-_d\le 1_{m=1}\le\sum_{d\mid m}\lambda^+_d\qquad(m\mid P(z)),
+\]
+such that for every multiplicative $\varrho$ with $0\le\varrho(p)<1$ and $\prod_{w_1\le p<w_2}(1-\varrho(p))^{-1}\le(\log w_2/\log w_1)^{\kappa}(1+K_0/\log w_1)$ for $2\le w_1<w_2\le z$,
+\[
+\sum_d\lambda^\pm_d \varrho(d)=\Bigl(1+O_{\kappa,K_0}(\ee^{-s})\Bigr)\prod_{p<z}(1-\varrho(p)).
+\]
+\end{inp}
+We use it with $\varrho(p)\in\{0,1/p,1/(p-1),2/p\}$ and $\varrho(2)\le1/2$; the dimension condition then holds with an absolute $K_0$ by Mertens' theorem. The weights depend only on $\kappa,z,D$, not on $\varrho$.
+
+\begin{inp}[Hoeffding]\label{in:Hoeff}
+If $\xi_1,\dots,\xi_m$ are independent with values in $[\alpha_i,\beta_i]$, then $\Pr(|\sum(\xi_i-\mathbb E\xi_i)|\ge u)\le2\exp(-2u^2/\sum(\beta_i-\alpha_i)^2)$.
+\end{inp}
+
+\begin{inp}[Classical facts]\label{in:classical}
+(a) $M(u)=\sum_{n\le u}\lambda(n)\ll_A u/(\log 2u)^{A}$. (b) Davenport's bound: $\sup_{\alpha}|\sum_{n\le x}\lambda(n)\ee(n\alpha)|\ll_A x/(\log x)^{A}$ (Davenport proved it for $\mu$; for $\lambda$ write $\lambda(n)=\sum_{m^2\mid n}\mu(n/m^2)$; see \cite[after Lemma~1.4]{MRT}). (c) Mertens' theorems and the prime number theorem. (d) $\sum_{n\le x}\tau(n)^{k}/n\ll_k(\log x)^{2^k}$ and $\tau(n)\le n^{o(1)}$.
+\end{inp}
+
+\begin{inp}[Assing--Blomer--Li {\cite[Theorem~1.1]{ABL}}; used only in Corollary~\ref{cor:titch}]\label{in:ABL}
+$\sum_{p<N}\tau(N-p)=\mathcal M(N)+O_A(N/L^{A})$ for an explicit main term $\mathcal M(N)$ independent of any set.
+\end{inp}
+This is the form we use. \cite[Theorem~1.1]{ABL} gives an asymptotic, with error $O_A(X/(\log X)^{A})$, for $\sum_{Y<n\le X}\Lambda(n)\tau(\sigma n+f)$; for $\sigma=-1$ it requires $f>X$ and $X+f\asymp X$. Take $\sigma=-1$, $f=N$, $X=N-1$ (so $f>X$ and $X+f\asymp X$) and let $Y$ vary. Partial summation in $Y$ against $1/\log n$ converts $\Lambda(n)$ into $1_{\PP}(n)$, and prime powers contribute $\sum_{p^k<N,\,k\ge2}\tau(N-p^k)\ll N^{1/2+o(1)}$. (The statement of \cite[Theorem~1.1]{ABL} was read from the arXiv text; we did not check its proof.)

@@ -1,0 +1,107 @@
+\section{A sparse weighting of the genuine primes}\label{sec:sparse}
+
+The sets of \S\ref{sec:barrier} contain composites, and the bilinear structure of the primes detects them (\S\ref{sec:class}). Here the competitor is supported on genuine primes; the price is that it carries weights $0,1,2$ instead of $0,1$, and that it works at almost every centre rather than every centre. In exchange it matches the reflected divisibility counts up to level $N^{1-\sigma}$. The construction is the Selberg twist on the reflection, restricted to rough reflections so that it is sparse.
+
+Fix a function $F_*$ with $F_*(X)\to\infty$ and $F_*(X)\le\log\log X$, and for large $X$ put $L=\log X$ and
+\[
+y=y(X)=\exp\Bigl(\frac{L}{F_*(X)\log L}\Bigr).
+\]
+For even $N\in(X,2X]$ and primes $p<N$, with $t=N-p$, define
+\[
+w_N(p)=\begin{cases}0,&t=1\text{ or }t\text{ is a prime}\le y,\\ \log p\,\bigl(1+\lambda(t)1[\Pm(t)>y]\bigr),&\text{otherwise.}\end{cases}
+\]
+
+\begin{theorem}\label{thm:sparse}
+\textup{(a) (Local mask.)} For even $N\in(X,2X]$:
+\begin{enumerate}[label=(\roman*)]
+\item $w_N(p)\in\{0,\log p,2\log p\}$, and $w_N(p)=0$ whenever $N-p$ is prime;
+\item $\sum_{p<N}|w_N(p)-\log p|\ll\Sg(N)N/\log y+yL=o(N)$, uniformly in $N$;
+\item every $p$ with $w_N(p)>0$ and $\Pm(N-p)>y$ has $\lambda(N-p)=+1$;
+\item for fixed $\sigma\in(0,1)$, $C\ge0$ and $A,B>0$, all but $O_{\sigma,C,A,B}(X/L^{B})$ even $N\in(X,2X]$ satisfy
+\[
+\sum_{h\le X^{1-\sigma}}\tau(h)^C\max_{u\le2X}\Bigl|\sum_{\substack{p\le u,\ p<N\\ h\mid N-p}}\bigl(w_N(p)-\log p\bigr)\Bigr|\ll_{\sigma,C,A,B}\frac{X}{L^{A}}.
+\]
+\end{enumerate}
+\textup{(b) (One weighting, infinitely many centres.)} There are $b(p)\in\{0,1,2\}$, defined for all primes, and even integers $N_1<N_2<\cdots$, such that
+\begin{enumerate}[label=(\roman*)]
+\item $\sum_{p\le x}|b(p)-1|\log p=o(x)$ as $x\to\infty$;
+\item for every $j$, no prime $p<N_j$ with $b(p)>0$ has $N_j-p$ prime;
+\item for all fixed $\sigma\in(0,1)$, $C\ge0$, $A>0$, as $j\to\infty$,
+\[
+\sum_{h\le N_j^{1-\sigma}}\tau(h)^C\max_{u\le N_j}\Bigl|\sum_{\substack{p\le u\\ h\mid N_j-p}}\bigl(b(p)-1\bigr)\log p\Bigr|\ll_{\sigma,C,A}\frac{N_j}{(\log N_j)^{A}}.
+\]
+\end{enumerate}
+\end{theorem}
+
+The comparison in (a)(iv) and (b)(iii) is with the actual prime counts in the classes $N\bmod h$, not with $\li(N)/\varphi(h)$; above level $1/2$ the latter are unknown at individual $N$, and the point is that the weighted sequence agrees with the primes whatever they are. All moduli $h$ are allowed, coprime to $N$ or not. In particular, by (a)(i)--(iii), the weighted mass is $\theta(N)+O(N/L^A)$ at good centres, every centred Type~I statistic of level below $N^{1-\sigma}$ with divisor-bounded coefficients transfers, and the positive-weight sources with rough reflection all have $\lambda(N-p)=+1$, so a weighted $\Lambda_\theta$ is nonnegative. The source project used the sign $(-1)^{\omega(t)}$ in place of $\lambda(t)$; the version with $\lambda$ has the same proof with Davenport's bound applied directly, and is the one we prove.
+
+\subsection{A minor-arc bound for the twisted rough sign}
+\begin{lemma}\label{lem:Sh}
+Let $c(v)=\lambda(v)1[\Pm(v)>y]$. For fixed $\sigma\in(0,1)$ and $D>0$, uniformly for $V\ge X^{\sigma}$ and real $\beta$,
+\[
+\Bigl|\sum_{v\le V}c(v)\ee(v\beta)\Bigr|\ll_{\sigma,D}V\,L^{1-D}.
+\]
+\end{lemma}
+\begin{proof}
+For $v\ge1$ let $m=(v,P(y))$, now with $P(y)=\prod_{q\le y}q$. For $k\ge0$, $\sum_{e\mid m,\ \omega(e)\le k}\mu(e)=\sum_{j\le k}(-1)^j\binom{\omega(m)}{j}=(-1)^k\binom{\omega(m)-1}{k}$ if $m>1$, and $\binom{r-1}{k}\le\binom{r}{k+1}$; so
+\[
+\Bigl|1_{m=1}-\sum_{e\mid m,\ \omega(e)\le k}\mu(e)\Bigr|\le\#\{e\mid m:\ \omega(e)=k+1\}.
+\]
+Hence the sum equals
+\[
+\sum_{e\mid P(y),\ \omega(e)\le k}\mu(e)\lambda(e)\sum_{n\le V/e}\lambda(n)\ee(en\beta)
+\]
+up to an error at most $V\sum_{e\mid P(y),\,\omega(e)=k+1}1/e\le V H_0^{k+1}/(k+1)!$, where $H_0=\sum_{q\le y}1/q\le\log L+1$. With $k+1=\lceil\ee^2\max(1,D)(\log L+1)\rceil$ this error is at most $V(\ee H_0/(k+1))^{k+1}\le V\ee^{-(k+1)}\le VL^{-D}$. The retained $e$ satisfy $e\le y^{k}=X^{O_D(1/F_*(X))}=X^{o(1)}$, so $V/e\ge X^{\sigma/2}$ and Input~\ref{in:classical}(b) gives $\sum_{n\le V/e}\lambda(n)\ee(en\beta)\ll_D(V/e)(\sigma L/2)^{-D}$. Summing over $e\mid P(y)$ costs $\prod_{q\le y}(1+1/q)\ll\log y\le L$, which gives the bound $VL^{1-D}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:sparse}(a)}
+(i) and (iii) are immediate: if $t$ is a prime $>y$ then $\Pm(t)=t>y$ and $\lambda(t)=-1$. For (ii), $|w_N(p)-\log p|=\log p$ exactly when $\Pm(N-p)>y$ or $N-p\in\{1\}\cup\{\text{primes}\le y\}$, and is $0$ otherwise. The second set has at most $y+1$ elements. For the first, the upper weights of Input~\ref{in:FL} (sifting $N-p$ by the primes $\le y$, level $N^{1/3}$, $\varrho(\ell)=1/(\ell-1)$ for odd $\ell\nmid N$) and \eqref{eq:BVpi} give $\#\{p<N:\Pm(N-p)>y\}\ll\li(N)V_1(y)\ll\Sg(N)N/(L\log y)$, by the product identity of Lemma~\ref{lem:Z}. Multiplying by $\log p\le L$ gives (ii); and $\Sg(N)\ll\log\log N$, $1/\log y=F_*\log L/L$.
+
+For (iv), write $w_N(p)-\log p=\log p\,\lambda(t)1[\Pm(t)>y]-\eps_N(p)$, where $0\le\eps_N(p)\le2\log p$ and $\eps_N(p)\ne0$ only if $t\in\{1\}\cup\{\text{primes}\le y\}$. The $\eps$-terms contribute at most $\sum_{t}2L\sum_{h\mid t}\tau(h)^C\ll(y+1)L2^{C}=X^{o(1)}$ to the left side of (iv), for every $N$.
+
+For the main terms, fix $h\le X^{1-\sigma}$ and an interval $I\subset[1,2X]$, and put
+\[
+G_{h,I}(N)=\sum_{p\in I,\ p<N,\ h\mid N-p}\log p\,\lambda(N-p)1[\Pm(N-p)>y].
+\] If $\Pm(h)\le y$ this vanishes. Otherwise write $N-p=hv$; then $\lambda(hv)1[\Pm(hv)>y]=\lambda(h)c(v)$, and
+\[
+G_{h,I}(N)=\lambda(h)\int_0^1P_I(\alpha)S_h(\alpha)\ee(-N\alpha)\,d\alpha,
+\]
+where $P_I(\alpha)=\sum_{p\in I}\log p\,\ee(p\alpha)$ and $S_h(\alpha)=\sum_{v\le2X/h}c(v)\ee(hv\alpha)$.
+By Parseval and Lemma~\ref{lem:Sh} (with $V=2X/h\ge2X^{\sigma}$), $\sum_{N\in\mathbb Z}|G_{h,I}(N)|^2\le\|S_h\|_\infty^2\sum_{p\in I}\log^2p\ll_{\sigma,D}(X/h)^2L^{2-2D}\sum_{p\in I}\log^2p$.
+
+For $0\le i\le i_0=\lceil\log_2(2X)\rceil$ let $I_{i,j}=(j2^i,(j+1)2^i]$. Every $[1,u]$ with $u\le2X$ is a disjoint union of at most one $I_{i,j}$ for each $i$, so
+\[
+\sup_{u\le2X}|G_{h,[1,u]}(N)|\le\sum_{i\le i_0}\Bigl(\sum_j|G_{h,I_{i,j}}(N)|^2\Bigr)^{1/2},
+\]
+and by Minkowski's inequality and the disjointness of the $I_{i,j}$ for fixed $i$,
+\[
+\Bigl\|\sup_u|G_{h,[1,u]}|\Bigr\|_{\ell^2(N)}\le(i_0+1)\,\|S_h\|_\infty\Bigl(\sum_{p\le2X}\log^2p\Bigr)^{1/2}\ll_{\sigma,D}\frac Xh\,X^{1/2}L^{5/2-D}.
+\]
+Let $\mathcal G(N)=\sum_{h\le X^{1-\sigma}}\tau(h)^C\sup_u|G_{h,[1,u]}(N)|$. By Minkowski again and Input~\ref{in:classical}(d), $\|\mathcal G\|_{\ell^2}\ll X^{3/2}L^{5/2-D+2^C}$, so by Chebyshev's inequality the number of $N$ with $\mathcal G(N)>X/L^{A}$ is $\ll XL^{5-2D+2^{C+1}+2A}$. Taking $D=A+B+2^C+3$ proves (iv). \qed
+
+\subsection{Proof of Theorem~\ref{thm:sparse}(b)}
+We define $b$ on successive ranges of primes. Put $N_0=2$ and let $b(2)=1$. Suppose $N_{j-1}=R$ and $b$ is defined on the primes $\le R$. Let $D_j=\prod_{q\le R}q$. For a large $X$ (conditions below) let $Y=\exp(\sqrt L)$ and let $x_i=2^iR$ for $0\le i\le i_1$, where $i_1$ is the least index with $x_{i_1}\ge Y$. We choose an even $N\in(X,2X]$ with:
+\begin{enumerate}[label=(G\arabic*)]
+\item $D_j\mid N$;
+\item $N$ is outside the exceptional set of (a)(iv) for the parameters $(\sigma,C,A,B)=(1/(2j),\,j,\,j+1,\,2)$;
+\item $\sum_{R<p\le x_i,\ N-p\text{ prime}}\log p\le2^{-j}x_i$ for $0\le i\le i_1$.
+\end{enumerate}
+Such $N$ exist for large $X$. There are $\ge X/D_j-1$ candidates satisfying (G1), and (G2) excludes $O_j(X/L^2)$ of them. For (G3), the average over the candidates of $\sum_{p\le x,\ N-p\text{ prime}}\log p$ is at most $(D_j/X)(1+o(1))\sum_{p\le x}\log p\cdot\pi(2X)\ll D_jx/L$, so by Markov's inequality and a union bound over the $O(\sqrt L)$ indices $i$, (G3) excludes a proportion $O(2^jD_j/\sqrt L)=o(1)$ of the candidates. Take $N_j=N$ with $X$ so large that also $N_j\ge2^jR$ and the estimates below hold. Define, for primes $R<p<N_j$,
+\[
+b(p)=\begin{cases}0\text{ if }N_j-p\text{ is prime, }1\text{ otherwise},&p\le Y,\\ w_{N_j}(p)/\log p,&Y<p<N_j.\end{cases}
+\]
+Later steps do not change $b$ on primes below $N_j$.
+
+\emph{(ii).} For $p\le R$, $p\mid D_j\mid N_j$, so $p\mid N_j-p$ and $N_j-p>p$ is composite. For $R<p\le Y$ and for $Y<p<N_j$ the definitions give $b(p)=0$ when $N_j-p$ is prime, by (a)(i).
+
+\emph{(iii).} At $N_j$ the weights $b(p)\log p$ and $w_{N_j}(p)$ differ only for $p\le Y$, and by at most $2\log p$. These primes change the left side by at most $\sum_{p\le Y}2L\,\tau(N_j-p)^{j+1}\le YX^{o(1)}=X^{o(1)}$. Hence by (G2) the left side of (iii) with $(\sigma,C,A)=(1/j,j,j)$ is at most $N_j/(\log N_j)^{j}$ once $X$ is large (note $N_j^{1-1/j}\le X^{1-1/(2j)}$). For fixed $(\sigma,C,A)$ and $j\ge\max(1/\sigma,C,A)$ the left side of (iii) is at most this quantity, which gives (iii).
+
+\emph{(i).} Let $\mathcal B(x)=\sum_{p\le x}|b(p)-1|\log p$, and fix $j$ and $x\in(R,N_j]$. The primes $R<p\le\min(x,Y)$ contribute at most $2^{1-j}x$ by (G3) and monotonicity. For $x>Y$, the primes $Y<p\le x$ with $\Pm(N_j-p)>y$ contribute at most $\log x\cdot\#\{n\le x:\Pm(n)>z_2,\ \Pm(N_j-n)>z_2\}+\pi(z_2)\log x$ with $z_2=\min(y,x^{1/100})$; the two-form upper sieve (as in Lemma~\ref{lem:twoform}) bounds this by $\ll xJ(N_j)\log x/\log^2z_2\ll x\log L\cdot\max(L^{-1/2},(F_*\log L)^2/L)=o(x)$, uniformly in $x\ge Y$. The primes with $N_j-p\in\{1\}\cup\{\text{primes}\le y\}$ exceed $N_j-y$ and contribute at most $(y+1)L\le2^{-j}x$ when present. So for large $X$,
+\[
+\mathcal B(x)\le\mathcal B(R)+2^{2-j}x\qquad(R<x\le N_j).
+\]
+With $\beta_j=\mathcal B(N_j)/N_j\le2.1$ this gives $\beta_j\le2^{-j}\beta_{j-1}+2^{2-j}\to0$, and $\mathcal B(x)/x\le\beta_{j-1}+2^{2-j}$ on $(N_{j-1},N_j]$. \qed
+
+\begin{remark}[What detects it]
+For $b\in\{0,1,2\}$ one has $b(b-1)=|b-1|+(b-1)$. At $N_j$ the test with $h=1$ makes $\sum_{p<N_j}(b(p)-1)\log p$ smaller than $N_j/(\log N_j)^{A}$, while $|b(p)-1|=1$ for every $p\in(Y,N_j)$ with $\Pm(N_j-p)>y$ (there $b(p)\in\{0,2\}$), so $\sum_{p<N_j}|b(p)-1|\log p\gg N_j/\log y$ by the lower-bound fundamental lemma with Input~\ref{in:BV}, as in Lemma~\ref{lem:Z}. So $\sum_pb(p)(b(p)-1)\log p$, which vanishes for unit weights, is $\gg N_j/\log y$ at every $N_j$. The weighting is invisible to centred divisibility data and visible to the multiplicity of single sources.
+\end{remark}

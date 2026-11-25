@@ -1,0 +1,120 @@
+\section{The cost of an erasure}\label{sec:edits}
+
+Throughout this section $F\subset[1,N)$ is pair-free at $N$ with $|F|=|P|=\pi(N)$. Put
+\[
+I=F\setminus P,\qquad \Del=P\setminus F,\qquad E(q)=E_F(q)=\max_{(a,q)=1}\bigl|F(N;q,a)-P(N;q,a)\bigr|.
+\]
+Let $b$ be the number of Goldbach pairs $\{p,N-p\}$ with $p\ne N-p$ both of whose elements are deleted, and $h$ the number of deleted primes $t\in\Del$ with $N-t$ not prime.
+
+\begin{lemma}[Counting the changes]\label{lem:count}
+$|I|=|\Del|=d+b+h$, and at most $h$ elements $x\in I$ have $N-x$ prime.
+\end{lemma}
+\begin{proof}
+Every Goldbach pair loses at least one element, since $F$ is pair-free; so exactly $d+b$ deleted primes have a prime reflection, and the other $h$ do not. If $x\in I$ and $N-x$ is prime, then $N-x\notin F$, so $N-x\in\Del$; its reflection $x$ is not prime, so $N-x$ is one of the $h$. The map $x\mapsto N-x$ is injective.
+\end{proof}
+Thus $|F\triangle P|=2(d+b+h)\ge2d$, with equality if and only if only one endpoint of each pair is deleted and nothing else.
+
+\subsection{A lower bound at the Bombieri--Vinogradov level}
+
+\begin{theorem}\label{thm:editcost}
+Let $\delta\in(0,1]$, $B\ge1$, $K_1,K_2>0$. Put $C=\lceil12B/\delta\rceil+5$, $D=\sqrt N/L^{B}$ and $z=L^{C}$. There are an absolute constant $c>0$ and $N_0=N_0(\delta,B,K_1,K_2)$ such that the following holds for every even $N\ge N_0$ with $d(N)\ge\delta U(N)$. Let $F$ be pair-free at $N$ with $|F|=\pi(N)$, and assume
+\begin{equation}\label{eq:H}
+\sum_{q\le D}E(q)\le K_1\frac{N}{L^{4}},\qquad\sum_{q\le z}E(q)\le K_2\frac{N}{L^{C+5}}.
+\end{equation}
+Then $h\ge c\,d/\log(2/\delta)$, so $|F\triangle P|\ge2d\bigl(1+c/\log(2/\delta)\bigr)$. If \eqref{eq:H} is assumed only for prime $q$, then $h\ge c\,d/\log\log N$.
+\end{theorem}
+
+Ordinary Bombieri--Vinogradov for a set whose class counts are compared with $\li(N)/\varphi(q)$ implies \eqref{eq:H} by the triangle inequality. At a missing centre ($d=0$) the theorem is empty: the primes themselves have cost $0$.
+
+\begin{lemma}[Near-square semiprimes]\label{lem:balanced}
+For fixed $B,C\ge1$ and $N$ large,
+\[
+\#\{x\in[1,N):\ \Pm(x)>z,\ N-x=rs\text{ with primes }D<r\le s\}\le\Bigl(\frac{4\ee^{-\gamma}B}{C}+o(1)\Bigr)U\le\frac{3B}{C}U.
+\]
+\end{lemma}
+\begin{proof}
+Each such $x$ determines $(r,s)$, and $r\le\sqrt N$. Fix a prime $r\in(D,\sqrt N]$ and put $Y=N/r\in[\sqrt N,\sqrt NL^{B}]$. For an odd prime $\ell\le z$ with $\ell\nmid N$, $\ell\mid N-rs$ means $s\equiv N\bar r\ (\ell)$, one reduced class, since $\ell\ne r$. For an odd $\ell\mid N$, $\ell\mid N-rs$ would force $s=\ell$, impossible as $s>D>z$; and $N-rs$ is odd. Apply the upper weights of Input~\ref{in:FL} ($\kappa=1$, sifting primes $2<\ell\le z$, $\ell\nmid N$, $\varrho(\ell)=1/(\ell-1)$) with level $z^{s_0}$, $s_0$ a fixed large absolute constant, to the primes $s\le Y$. The moduli are $\le L^{Cs_0}$, so the Siegel--Walfisz theorem controls the remainders by $O(Y/L^{4})$, and the count is at most
+\[
+\li(Y)\,V_1(z)\,(1+O(\ee^{-s_0}))+O(Y/L^4),\qquad V_1(z)=\prod_{2<\ell\le z,\ \ell\nmid N}\Bigl(1-\frac1{\ell-1}\Bigr)=(\ee^{-\gamma}+o(1))\frac{\Sg(N)}{\log z},
+\]
+by the product identity of Lemma~\ref{lem:Z}. Since $\log Y\ge L/2$, this is $\le(2\ee^{-\gamma}/C)(1+O(\ee^{-s_0})+o(1))\Sg(N)N/(rL\log L)+O(N/(rL^4))$. Finally, by Mertens' theorem in the form $\sum_{p\le x}1/p=\log\log x+M_0+O(\exp(-c\sqrt{\log x}))$ (which uses the prime number theorem with its classical error term), $\sum_{D<r\le\sqrt N}1/r=\log\frac{\log\sqrt N}{\log D}+O(\ee^{-c\sqrt L})=-\log\Bigl(1-\frac{2B\log L}{L}\Bigr)+O(\ee^{-c\sqrt L})=(2B+o(1))\frac{\log L}{L}$; a weaker error term $O(1/L)$ would swamp the main term. Choosing $s_0$ so that $4\ee^{-\gamma}(1+O(\ee^{-s_0}))\le3$ gives the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:editcost}]
+All $o(U)$ terms below may depend on $\delta,B,K_1,K_2$.
+
+\emph{Step 1 (small factors of the insertions).} For a prime $q$, the differences $F(N;q,r)-P(N;q,r)$ over all $r\bmod q$ sum to $0$, the $q-1$ nonzero classes are reduced, and $P(N;q,0)\le1$. Hence $\#\{x\in I:q\mid x\}\le F(N;q,0)\le1+(q-1)E(q)$. Summing over $q\le z$ and using the second half of \eqref{eq:H}, at most $z+zK_2N/L^{C+5}=o(U)$ insertions have a prime factor $\le z$. Also at most $\sum_{q\mid N,\ q>z}N/q\le N\omega(N)/z=o(U)$ insertions are divisible by a prime factor of $N$ exceeding $z$, because $C>3$. Discard these, the insertion $x=N-1$ if present, and the at most $h$ insertions with prime reflection (Lemma~\ref{lem:count}). Every remaining insertion $x$ is $z$-rough, $(N-x,N)=1$, and $N-x$ is composite.
+
+\emph{Step 2 (marks).} For any set $\mathcal Q$ of primes $q\le D$ with $q\nmid N$,
+\begin{equation}\label{eq:marks}
+\#\{x\in I:\ N-x\text{ has a prime factor in }\mathcal Q\}\le\sum_{q\in\mathcal Q}E(q)+\sum_{t\in\Del}\#\{q\in\mathcal Q:\ q\mid N-t\}.
+\end{equation}
+Indeed $\#\{x\in I:q\mid N-x\}=F(N;q,N)-P(N;q,N)+\#\{t\in\Del:q\mid N-t\}$, and $N\bmod q$ is a reduced class. The $d+b$ deletions with prime reflection contribute at most $\pi(D)=o(U)$ to the last sum, since their reflections are distinct primes.
+
+\emph{Step 3 (balanced reflections).} A remaining insertion whose reflection has no prime factor $\le D$ has $N-x<N<D^{3}$, so $N-x=rs$ with $D<r\le s$; Lemma~\ref{lem:balanced} bounds these by $3(B/C)U$. Every other remaining insertion has a prime factor $q\le D$, $q\nmid N$, in its reflection.
+
+\emph{Step 4 (prime moduli).} Take $\mathcal Q$ to be all primes $q\le D$, $q\nmid N$, in \eqref{eq:marks}. Each of the $h$ extra deletions contributes at most $\omega(N-t)$ marks. Since $\sum_{j\le N}2^{\omega(j)}\le N(1+L)$ and $k\le2^{k/2}$ for $k\ge4$, the integers $j<N$ with $\omega(j)>20\log L$ have $\sum\omega(j)\le N(1+L)2^{-10\log L}=o(U)$. So the extra deletions contribute at most $20h\log L+o(U)$, uniformly in their choice. Comparing with $|I|=d+b+h$,
+\[
+d+b\le20h\log L+\frac{3B}{C}U+o(U).
+\]
+As $3B/C\le\delta/4$, this gives $h\ge(3d/4-o(U))/(20\log L)\gg d/\log\log N$. Only prime moduli were used.
+
+\emph{Step 5 (a small-divisor test).} Let $\eps\in(0,1/30]$, $T_0=N^{\eps}$, $\PP_0=\{q\le T_0\text{ prime}:q\nmid2N\}$ and $P_0=\prod_{q\in\PP_0}q$. For $G\in\{P,F\}$ let $S_G=\#\{x\in G:(N-x,P_0)=1\}$. Use the weights of Input~\ref{in:FL} for $\PP_0$ with level $D_1=N^{1/3}$, so $s_1=1/(3\eps)$. For squarefree $e\mid P_0$ the condition $e\mid N-x$ is the reduced class $x\equiv N\ (e)$, and $|F(N;e,N)-P(N;e,N)|\le E(e)$, while $P(N;e,N)=\li(N)/\varphi(e)+O(\mathfrak E_P(e))$. With \eqref{eq:H} and \eqref{eq:BVpi} both $S_P$ and $S_F$ lie in
+\[
+\Bigl[\li(N)V_0\bigl(1-O(\ee^{-s_1})\bigr),\ \li(N)V_0\bigl(1+O(\ee^{-s_1})\bigr)\Bigr]+O(N/L^{4}),
+\]
+where $V_0=\prod_{q\in\PP_0}(1-\frac1{q-1})\le C_1\Sg(N)/(\eps L)$
+with $C_1$ absolute. Hence $|S_F-S_P|\le C_2\eps^{-1}\ee^{-1/(3\eps)}U+o_\eps(U)$.
+
+All but at most $\pi(T_0)$ of the $d+b$ deletions with prime reflection are counted by $S_P$, since a prime $N-t$ has a prime factor in $\PP_0$ only if $N-t\le T_0$. Elements of $F\cap P$ are counted alike by $S_F$ and $S_P$, so
+\[
+\#\{x\in I:(N-x,P_0)=1\}=S_F-S_P+\#\{t\in\Del:(N-t,P_0)=1\}\ge d+b-\pi(T_0)-|S_F-S_P|.
+\]
+A remaining insertion (Step 1) with $(N-x,P_0)=1$ has all prime factors of $N-x$ coprime to $2N$, hence $\Pm(N-x)>T_0$. Apply \eqref{eq:marks} with $\mathcal Q$ the primes in $(T_0,D]$ not dividing $N$: each extra deletion $t$ now contributes at most $1/\eps$ marks, since $N-t<N$. With Step 3,
+\[
+d+b\le\Bigl(1+\frac1\eps\Bigr)h+\Bigl(\frac{3B}{C}+C_2\eps^{-1}\ee^{-1/(3\eps)}\Bigr)U+o_\eps(U).
+\]
+\emph{Step 6 (choice of $\eps$).} Take $1/\eps=C_3\log(2/\delta)$ with $C_3$ a large absolute constant, so that $C_2\eps^{-1}\ee^{-1/(3\eps)}\le\delta/4$. Since $3B/C\le\delta/4$ and $d\ge\delta U$, we get $(1+1/\eps)h\ge d/2-o(U)\ge d/3$ for large $N$, that is $h\ge d/(3+3C_3\log(2/\delta))$.
+\end{proof}
+
+\begin{remark}[Why the argument stops below level $1/2$]
+With $D=N^{\sigma}$ for a fixed $\sigma<1/2$, Step 3 fails: the reflections $N-x=rs$ with $N^{\sigma}<r\le s$ number $\gg U\cdot L/\log z$, which is ample supply for insertions. This is consistent with Theorem~\ref{thm:barrier} and with the conditional Statement~\ref{out:C}, by which the cost $2d$ is attained at level $N^\sigma$ under a Hardy--Littlewood hypothesis in progressions. The lower bound is also empty once $h\gg d$, so it says nothing against expensive sets at level $\sqrt N/L^{B}$, such as the splice $F$ of Theorem~\ref{thm:barrier} if it were matched there. Whether such a set exists is open.
+\end{remark}
+
+\subsection{The minimum is attained}
+
+\begin{proposition}[Wheel construction]\label{prop:wheel}
+For every even $n\ge516$ there is a set $F_n\subset[1,n)$, pair-free at $n$, with $|F_n|=\pi(n)$ and $|F_n\triangle P_n|=2d(n)$. Its insertions are odd composites $a$ such that $a$ and $n-a$ are both composites divisible by at least one of $3,5,7$, and all changes lie in $S_n=[n/4,n/2]\cup(3n/4,n)$.
+\end{proposition}
+\begin{proof}
+Let $\mathcal O$ be the $n/2$ odd integers in $[1,n)$, $\mathcal B\subset\mathcal O$ the composites divisible by $3$, $5$ or $7$, and $\mathcal R=\mathcal O\setminus\mathcal B$. Count ordered rows $(x,n-x)$, $x\in\mathcal O$, by type. Reflection exchanges $\mathcal{BR}$ and $\mathcal{RB}$ rows, so $\#\mathcal{BB}-\#\mathcal{RR}=|\mathcal B|-|\mathcal R|=\Phi(n)$ with $\Phi(n)=n/2-2|\mathcal R|$. For $n\ge8$ the $105$ odd integers in $[n,n+210)$ contain exactly $48$ coprime to $105$, and the others are composite (they exceed $7$), so $\Phi(n+210)=\Phi(n)+105-96=\Phi(n)+9$. Direct enumeration gives $\min\{\Phi(n):516\le n\le724,\ 2\mid n\}=15$ (at $n=530,534$), hence $\Phi(n)\ge15$ for all even $n\ge516$.
+
+Every odd prime is in $\mathcal R$ (the primes $3,5,7$ are not composite), so every ordered Goldbach row with odd entries is an $\mathcal{RR}$ row, and no pair at $n\ge516$ involves $2$. Let $\delta_{\mathcal B},\delta_{\mathcal R}\in\{0,1\}$ record whether $n/2$ lies in $\mathcal B$ or $\mathcal R$. The number of off-diagonal $\mathcal{BB}$ orbits is $(\#\mathcal{BB}-\delta_{\mathcal B})/2$ and $d(n)\le(\#\mathcal{RR}+\delta_{\mathcal R})/2$; since $\delta_{\mathcal B}+\delta_{\mathcal R}\le1\le\Phi(n)$, there are at least $d(n)$ off-diagonal $\mathcal{BB}$ orbits.
+
+Every orbit $\{x,n-x\}$ with $x\ne n/2$ has exactly one element in $S_n$. Delete the element in $S_n$ of every Goldbach pair (this deletes $n/2$ if it is prime), and insert the element in $S_n$ of $d(n)$ distinct off-diagonal $\mathcal{BB}$ orbits. The new set has $\pi(n)$ elements and $2d(n)$ changes. It is pair-free: two retained primes summing to $n$ would form a pair from which one element was deleted; an insertion $a$ has $n-a\in\mathcal B$ composite and not inserted (one element per orbit); and $2$ is retained with $n-2$ even and composite.
+\end{proof}
+
+\begin{remark}
+The inequality $\Phi(n)\ge1$ already holds for every even $n\ge202$, and direct computation shows that the construction succeeds for every even $n\ge120$ (CHECKED by exact enumeration below $2\cdot10^3$, with the recurrence above). We state $516$ because a related literal test needs every inserted integer and its reflection to have a prime factor at most $(2n/3)^{1/3}$; they have one at most $7$, and $7\le(2n/3)^{1/3}$ exactly when $n\ge516$. Such wheel sets are detected by fixed small moduli. A refinement exact in every class modulo $q\le Q$, for $Q\le(1-\eta)\log N$, is possible; we have not re-derived it and do not use it.
+\end{remark}
+
+\subsection{The Titchmarsh divisor sum detects minimum edits}
+
+\begin{proposition}\label{prop:titchmarsh}
+Let $F$ be pair-free at $N$ with $|F|=\pi(N)$, and let $H'=\{t\in\Del:N-t\text{ not prime}\}$, so $|H'|=h$. Let $s=\#\{x\in I:N-x\text{ is the square of a prime}\}\le\pi(\sqrt N)$. Then
+\[
+\sum_{a\in F}\tau(N-a)-\sum_{p\in P}\tau(N-p)\ \ge\ 2(d+b)-3-s-\sum_{t\in H'}\bigl(\tau(N-t)-2\bigr).
+\]
+\end{proposition}
+\begin{proof}
+The left side is $\sum_{x\in I}\tau(N-x)-\sum_{t\in\Del}\tau(N-t)$, and $\sum_{t\in\Del}\tau(N-t)=2(d+b)+\sum_{t\in H'}\tau(N-t)$. Let $h'\le h$ be the number of $x\in I$ with $N-x$ prime (Lemma~\ref{lem:count}) and $e_1=1[N-1\in I]$. The other insertions have $N-x$ composite, with $\tau(N-x)=3$ for prime squares and $\tau(N-x)\ge4$ otherwise. So $\sum_{x\in I}\tau(N-x)\ge2h'+e_1+3s+4(d+b+h-h'-e_1-s)$, and the left side is at least $2(d+b)+4h-2h'-3e_1-s-\sum_{H'}\tau(N-t)\ge2(d+b)-3-s-\sum_{H'}(\tau(N-t)-2)$.
+\end{proof}
+
+\begin{corollary}\label{cor:titch}
+Assume Input~\ref{in:ABL}. Let $\delta>0$ and let $N$ be large with $d(N)\ge\delta U$. If $F$ is pair-free with $|F|=\pi(N)$ and $\sum_{t\in H'}(\tau(N-t)-2)\le(2-\delta)d$ (in particular if $h=0$), then $\sum_{a\in F}\tau(N-a)\ge\mathcal M(N)+\delta^2U/2$. So $F$ violates, by a multiple of $U$, an asymptotic that the primes satisfy with error $O(N/L^{A})$.
+\end{corollary}
+\begin{proof}
+Proposition~\ref{prop:titchmarsh} gives a shift $\ge\delta d-3-\pi(\sqrt N)\ge\delta^2U-o(U)$, and Input~\ref{in:ABL} gives the value for $P$.
+\end{proof}
+
+The shift is an inequality, not an identity: in the minimum-cost sets built at $10^6$, $10^7$, $10^8$ it equals $2d$, but at $N=100$ (where $d=6$) the largest shift over all minimum-edit sets is $58$, against $2d=12$ (CHECKED by exhaustive optimization: six insertions with $\tau(N-x)=12,12,12,12,12,10$). So the Titchmarsh sum prices insertions, not deletions: a set that pays with extra deletions of large divisor number can pass it. We could not turn Proposition~\ref{prop:titchmarsh} with full class matching into $h\gg d$; a deletion with many divisors can pay for many insertions.

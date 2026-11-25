@@ -1,0 +1,90 @@
+\section{Tests on single reflected integers: the quarter-root threshold}\label{sec:rowwise}
+
+The statistics of \S\ref{sec:class} are sums over many rows. Here we ask which tests on the individual reflected integers $N-a$ can be passed exactly, row by row, by a set with no Goldbach pair. Two such tests are natural. The \emph{large-divisor function}
+\[
+T_N(t)=\sum_{d\mid t,\ d>\sqrt N}\mu(d)\log\frac td\qquad(t\ge1)
+\]
+is the part above $\sqrt N$ of $\Lambda=\mu*\log$, and the \emph{log-weighted reflected divisor counts} are
+\[
+V_d(W)=\sum_{\substack{2\le a<N\\ d\mid N-a}}1_W(a)\,\log a\,\log\frac{N-a}{d}\qquad(d\ge2).
+\]
+For a prime $t$ one has $T_N(t)=0$ (the only divisor above $\sqrt N$, if any, is $t$ itself), and a row with $N-a$ prime contributes to $V_d$ only if $d=N-a$, where $\log((N-a)/d)=0$.
+
+Let $G=\{p\in P:\ N-p\text{ prime}\}$ be the set of Goldbach endpoints. An \emph{endpoint edit of roughness $\eta$} is a set $W=(P\setminus G)\cup\Ins$, pair-free at $N$, where $\Ins$ consists of $|G|$ distinct composites $b\in[1,N)$ with $N-b$ composite and $\Pm(b)>N^{\eta}$.
+
+\begin{theorem}\label{thm:quarter}
+\textup{(a) (Below the quarter power.)} Let $0<\theta<1/4$ and $A>0$. There is $\eta=\eta(\theta)>0$ such that for every sufficiently large even $N$ there is an endpoint edit $W$ of roughness $\eta$ with:
+\begin{enumerate}[label=(\roman*)]
+\item $1_W(a)T_N(N-a)=1_P(a)T_N(N-a)$ for every $a\in[1,N)$;
+\item $V_d(W)=V_d(P)$ for every integer $2\le d\le N^{\theta}$;
+\item $|W\cap I_j|=|P\cap I_j|$ for each interval $I_j$ of a partition of $[1,N)$ into $\lceil L^{A}\rceil$ intervals of equal length (up to rounding);
+\item every insertion $b$ has $\Pm(N-b)>N^{\theta}$.
+\end{enumerate}
+\textup{(b) (At the quarter power.)} There is an absolute $c>0$, and for every $\eta>0$ an $X_0(\eta)$, such that for $X\ge X_0$ at least $cX$ even $N\in[X,2X]$ admit no endpoint edit $W$ of roughness $\eta$ satisfying (i) and $V_\ell(W)=V_\ell(P)$ for all primes $\ell\le N^{1/4}$. The same holds for edits that delete only one endpoint of each Goldbach pair (and nothing else) and insert composites $b$ with composite reflection and $\Pm(b)>N^{\eta}$.
+
+\textup{(c) (Stability.)} Let $0<\eta<1/4$, $I_c=[N/4,3N/4]$, and let $W$ arise from $P$ by deleting any primes $a\in I_c$ with $N-a$ prime and inserting distinct composites $b\in I_c$ with $N-b$ composite and $\Pm(b)>N^{\eta}$. Put $u_c(W)=\sum_{a\in I_c}1_W(a)\,\#\{\ell\le N^{1/3}:\ell\mid N-a\}$ and $B_c(W)=\sum_{a\in I_c}1_W(a)\log a\,T_N(N-a)1[N-a\text{ composite},\ \Pm(N-a)>N^{1/4}]$, and write $\Delta$ for the change from $P$ to $W$. Then
+\[
+\#\Ins\le5\,\Delta u_c+\frac{4\max(0,-\Delta B_c)}{L^{2}}+O_\eta\Bigl(\frac{J(N)N}{L^{3}}\Bigr).
+\]
+\end{theorem}
+
+Part (c) needs no condition on the number of insertions; it applies at every $N$, including one with few pairs. Parts (a) and (b) together say that the supremum of the exponents $\theta$ for which this all-centres replacement property holds is $1/4$, and that the endpoint is excluded.
+
+\subsection{Two classifications}
+\begin{lemma}\label{lem:TN}
+Let $t<N$ be composite with $\Pm(t)>N^{1/4}$. Then $t$ has two or three prime factors with multiplicity, and $T_N(t)=0$ if and only if $t=r^3$ or $t=rs$ with primes $r\le s\le\sqrt N$. In the other cases: $T_N(rs)=-\log r<0$ if $r<\sqrt N<s$; $T_N(rsu)=\log t>0$ for distinct $r,s,u$; $T_N(r^2u)=\log r>0$ for $r\ne u$.
+\end{lemma}
+\begin{proof}
+Four factors exceeding $N^{1/4}$ have product $>N$. Any two prime factors have product $>\sqrt N$. For $t=rs$, $r<s$: the divisors above $\sqrt N$ are $rs$ and, if $s>\sqrt N$, also $s$; so $T_N=\mu(s)\log r=-\log r$ or $0$. For $t=r^2$ ($r<\sqrt N$) the only divisor above $\sqrt N$ is $r^2$, with $\mu=0$. For three distinct primes, all single primes are below $\sqrt N$ (since the product of the other two exceeds $\sqrt N$) and all products of two exceed $\sqrt N$, so $T_N=\sum_{\text{pairs}}\log(t/\text{pair})=\log t$. For $r^2u$ the only squarefree divisor above $\sqrt N$ is $ru$, giving $\log r$; for $r^3$ there is none.
+\end{proof}
+
+\begin{lemma}\label{lem:twoform}
+For fixed $\eta>0$, the number of pairs of primes $N^{1/4}<r\le s\le\sqrt N$ with $\Pm(N-rs)>N^{\eta}$ is $O_\eta(J(N)N/L^{3})$. The same bound holds with $N^{1/4}$ replaced by $N^{1/3}$.
+\end{lemma}
+\begin{proof}
+Fix $r$ and let $z'=N^{\min(\eta/2,1/100)}$. Every counted $s\le X=\sqrt N$ avoids, for each odd prime $\ell\le z'$, the classes $s\equiv0$ and $rs\equiv N\pmod\ell$: two classes if $\ell\nmid N$, one if $\ell\mid N$ (as $\ell\ne r$). Sifting all integers $s\le X$ with the upper weights of Input~\ref{in:FL} ($\kappa=2$, level $N^{1/4}$, so $s\ge25$) gives at most $X\prod_{3\le\ell\le z'}(1-\nu(\ell)/\ell)(1+O(\ee^{-25}))+O(N^{1/4}L)$. Since $(1-2/\ell)\le(1-1/\ell)^2$ and $(1-1/\ell)=(1-1/\ell)^2\cdot\frac{\ell}{\ell-1}$, the product is $\le\prod_{3\le\ell\le z'}(1-1/\ell)^2\prod_{\ell\mid N,\ \ell>2}\frac{\ell}{\ell-1}\ll J(N)/\log^2z'$. Summing over at most $\pi(\sqrt N)$ values of $r$ gives $O_\eta(J(N)N/L^3)+O(N^{3/4})$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:quarter}(b)}
+Let $W$ be an endpoint edit of roughness $\eta$ with (i) and $V_\ell(W)=V_\ell(P)$ for all primes $\ell\le N^{1/4}$. Deleted rows contribute $0$ to every $V_\ell$. An inserted row $b$ with $\ell\mid t=N-b$ contributes $\log b\log(t/\ell)>0$, because $t$ is composite. So equality for all $\ell\le N^{1/4}$ forces $\Pm(t)>N^{1/4}$ for every insertion. On an inserted row (i) reads $T_N(t)=1_P(b)T_N(t)=0$. By Lemma~\ref{lem:TN}, $t=r^3$ or $t=rs$ with $N^{1/4}<r\le s\le\sqrt N$, and $\Pm(N-t)=\Pm(b)>N^{\eta}$. By Lemma~\ref{lem:twoform} there are $O_\eta(J(N)N/L^3)+N^{1/3}$ such $t$. So $|G|=O_\eta(J(N)N/L^3)$.
+
+It remains to show that $|G|\ge cJ(N)N/L^{2}$ for a positive proportion of $N$. Let $\mathcal G(n)=\#\{p<n:\ n-p\text{ prime}\}$ (so $\mathcal G(n)=|G|$ at $n=N$). (1) Every pair of primes in $[0.6X,0.7X]$ has sum in $[X,2X]$, so $\sum_{X\le n\le2X}\mathcal G(n)\ge c_0X^2/\log^2X$. (2) The two-form upper sieve gives $\mathcal G(n)\le C_5J(n)X/\log^2X$ for $n\in[X,2X]$. (3) $J(n)^2=\sum_{e\mid n,\ e\text{ odd squarefree}}f(e)$ with $f$ multiplicative, $f(\ell)=((\ell-1)/(\ell-2))^2-1\ll1/\ell$, so $\sum_{n\le2X}J(n)^2\le2X\prod_\ell(1+f(\ell)/\ell)\le C_6X$, and $\sum_{n\le2X}J(n)\le C_7X$ by Cauchy--Schwarz. Let $\mathcal E=\{n\in[X,2X]\text{ even}:\ \mathcal G(n)\ge cJ(n)X/\log^2X\}$ with $c=c_0/(2C_7)$. Then $\sum_{n\notin\mathcal E}\mathcal G(n)\le c_0X^2/(2\log^2X)$, so
+\[
+\frac{c_0X^2}{2\log^2X}\le\sum_{n\in\mathcal E}\mathcal G(n)\le\frac{C_5X}{\log^2X}\sum_{n\in\mathcal E}J(n)\le\frac{C_5X}{\log^2X}\bigl(|\mathcal E|\,C_6X\bigr)^{1/2},
+\]
+and $|\mathcal E|\gg X$. At $N\in\mathcal E$ the demand $|G|\gg J(N)N/L^2$ exceeds the supply $O_\eta(J(N)N/L^3)$ once $X$ is large. For edits deleting one endpoint per pair the demand is $d(N)\ge|G|/2$ and the same argument applies. \qed
+
+\subsection{Proof of Theorem~\ref{thm:quarter}(c)}
+Every deleted row has $N-a\in I_c$ prime, $N-a>N^{1/3}$, and contributes $0$ to $u_c$ and $B_c$. Split the insertions $b$, with $t=N-b$, into three classes. Class $\mathcal A$: $t$ has a prime factor $\le N^{1/3}$. Each contributes $\ge1$ to $\Delta u_c$, so $|\mathcal A|\le\Delta u_c$; its contribution to $\Delta B_c$ is at most $\log b\cdot\log t\le L^2$ by Lemma~\ref{lem:TN}. If $\Pm(t)>N^{1/3}$ then $t=rs$ with primes $N^{1/3}<r\le s$. Class $\mathcal C$: such $t$ with $s>\sqrt N$; by Lemma~\ref{lem:TN} each contributes $-\log b\log r\le-(3L/4)(L/3)=-L^2/4$ (using $b\ge N/4$ and $N\ge256$). Class $\mathcal Z$: such $t$ with $s\le\sqrt N$, contributing $0$. Hence $\Delta B_c\le L^2|\mathcal A|-L^2|\mathcal C|/4$, so $|\mathcal C|\le4|\mathcal A|+4\max(0,-\Delta B_c)/L^2$, and $|\mathcal Z|=O_\eta(J(N)N/L^3)$ by Lemma~\ref{lem:twoform}. Adding the three classes gives (c). \qed
+
+\subsection{Proof of Theorem~\ref{thm:quarter}(a)}
+Fix $\theta<\alpha<\beta<1/4$ (for instance $\alpha=\theta+(1/4-\theta)/3$, $\beta=\theta+2(1/4-\theta)/3$), and $0<\eta<\alpha/4$ to be chosen. Let $H_0=N/\lceil L^{A}\rceil$ and let $I_j$ be the intervals of the partition, $I_j^{\mathrm{mid}}$ their middle thirds. A \emph{host} is an integer
+\[
+\begin{gathered}
+b=N-rsq\in I_j^{\mathrm{mid}},\qquad r<s\text{ primes in }[N^{\alpha},N^{\beta}],\qquad q\text{ prime},\\
+\ell\mid b\text{ for a prime }\ell\in(N^{\alpha/4},N^{\alpha/3}],\qquad\Pm(b)>N^{\eta},
+\end{gathered}
+\]
+with $r,s,\ell\nmid N$. For a host, $t=N-b\ge H_0/3$, so $q\ge H_0/(3N^{2\beta})>\sqrt N$; $t=rsq$ is squarefree with $\Pm(t)=r\ge N^{\alpha}>N^{\theta}$; and $b$ is composite because $\ell<H_0/3\le b$.
+
+\emph{Demand.} $m_j=|G\cap I_j|\le C\,J(N)H_0/L^2$ with $C$ absolute, by the two-form upper sieve on the interval $I_j$ (classes $a\equiv0,N$ modulo odd primes up to $N^{1/100}$, level $N^{1/4}$; the remainder $O(N^{1/4}L)$ and the $O(N^{1/100})$ small primes are negligible since $H_0=N^{1-o(1)}$).
+
+\emph{Supply.} Fix $r<s$ and put $X_{rs}=N/(rs)\ge N^{1-2\beta}>\sqrt N$. The $q$ with $N-rsq\in I_j^{\mathrm{mid}}$ form an interval $K$ of length $H_0/(3rs)$ inside $[1,X_{rs}]$. For $\ell\nmid N$ the condition $\ell\mid b$ is a reduced class of $q$ modulo $\ell$. For an odd prime $p\le N^{\eta}$, $p\nmid N$, the condition $p\mid b$ is a reduced class of $q$ modulo $p$ (note $p<N^{\alpha/4}<\ell<r$). For $p\mid N$, $p\mid b$ would force $p\mid q$, impossible; and $b$ is odd. Sift by these primes with the lower weights of Input~\ref{in:FL} ($\kappa=1$, $\varrho(p)=1/(p-1)$, level $N^{1/10}$, so $s=1/(10\eta)$). The moduli $\ell e\le N^{\alpha/3+1/10}<N^{0.19}<X_{rs}^{1/2}/L^{B}$, and each has a unique representation (as $\ell=P^+(\ell e)$), so Input~\ref{in:BV} at length $X_{rs}$ bounds the total remainder by $O(X_{rs}/L^{A+10})$. The number of pairs $(\ell,q)$ is therefore at least
+\[
+\sum_{\ell}\frac{\pi(K)}{\ell-1}\,V_\eta\bigl(1-O(\ee^{-1/(10\eta)})\bigr)-O\Bigl(\frac{X_{rs}}{L^{A+10}}\Bigr),\qquad V_\eta=\prod_{\substack{2<p\le N^{\eta}\\ p\nmid N}}\Bigl(1-\frac1{p-1}\Bigr)\ge\frac{c_1J(N)}{\eta L},
+\]
+with $c_1$ absolute. Here $\pi(K)\ge H_0/(4rsL)$ by Input~\ref{in:BV} at modulus $1$, and $\sum_\ell1/(\ell-1)\to\log(4/3)$. Summing over $r<s$, with $\sum1/(rs)\to\frac12\log^2(\beta/\alpha)$, and taking $\eta\le\eta_0\le1/100$, so that $s=1/(10\eta)\ge10$ as Input~\ref{in:FL} requires and $1-O(\ee^{-1/(10\eta)})\ge1/2$, we get at least $c_2(\alpha,\beta)J(N)H_0/(\eta L^2)$ pairs. A host determines $t$, hence $r,s,q$, and has at most $4/\alpha$ prime factors in the tag band, so the number of distinct hosts in $I_j^{\mathrm{mid}}$ is at least $(\alpha/4)c_2J(N)H_0/(\eta L^2)$. For $\eta\le\min(\eta_0,\alpha c_2/(8C))$ this exceeds $m_j$.
+
+\emph{The edit.} In each $I_j$ choose $m_j$ hosts and let $\Ins$ be their union; put $W=(P\setminus G)\cup\Ins$. Property (iii) holds by construction and (iv) by $\Pm(t)=r$.
+
+\emph{Pair-freeness.} Two retained primes cannot sum to $N$ (one would be in $G$). A retained prime $p$ and a host $b$ with $p+b=N$ would give $p=t=rsq$, composite. Two hosts $b,b'$ with $b+b'=N$ would give $b'=t=rsq$; but $b'$ has a prime factor in $(N^{\alpha/4},N^{\alpha/3}]$ and $rsq$ has none. The same argument excludes $b=N/2$.
+
+\emph{(i).} On a deleted row $N-a$ is prime, so $T_N(N-a)=0$ and both sides vanish. On an inserted row $t=rsq$ with $rs\le N^{2\beta}<\sqrt N<q$; the divisors of $t$ above $\sqrt N$ are $q,qr,qs,qrs$, and $T_N(t)=-\log(rs)+\log s+\log r-0=0$. All other rows are unchanged.
+
+\emph{(ii).} Deleted rows contribute $0$ to $V_d(P)$, as noted at the start of the section. An inserted row contributes to $V_d(W)$ only if $d\mid rsq$, and every divisor $d>1$ of $rsq$ is at least $r\ge N^{\alpha}>N^{\theta}$. So $V_d(W)=V_d(P)$ for $2\le d\le N^{\theta}$. \qed
+
+\begin{remark}[Scope and limits]\label{rem:quarterlimits}
+(1) The edit of part (a) is \emph{not} class-matched. Every insertion is divisible by a tag prime $\ell\in(N^{\alpha/4},N^{\alpha/3}]$, and $\sum_\ell1/\ell\to\log(4/3)<1/3$ over that range, so some tag prime $\ell$ divides at least $3|G|/\ell$ insertions (the hosts within each bin were chosen arbitrarily, so we cannot say more). The zero class modulo that $\ell$, and by \eqref{eq:zeroclass} some reduced class modulo $\ell$, detect it. Part (a) is a statement about the row tests (i)--(ii) only.
+(2) Part (b) uses in an essential way that every deletion is a Goldbach endpoint: then deleted rows contribute nothing to $V_\ell$ and insertions only add. If one may also delete genuine primes with composite reflection, the converse fails for aggregate versions of the test: Statement~\ref{out:comp} (outline) keeps the unweighted cube-root divisor count $u$ exactly, bin by bin, by deleting one extra prime per erased endpoint.
+(3) A threshold near $\sqrt N$ for trial division of the \emph{inserted label} $b$ is a different question; here the cutoff $N^{1/4}$ concerns the divisors tested on the \emph{reflection} $N-b$, together with a rowwise signed test.
+\end{remark}
