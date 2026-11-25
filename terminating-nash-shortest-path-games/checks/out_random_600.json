@@ -1,0 +1,19 @@
+{
+ "games": 600,
+ "start_reaches": 464,
+ "both_cut": 36,
+ "no_uniform_pure_ne": 0,
+ "ne_exists": 464,
+ "disc_points": 1856,
+ "disc_eq": 1742,
+ "disc_mixed": 304,
+ "disc_bound_ok": 1742,
+ "disc_round_ok_gamma_ge_0_99": 1279,
+ "disc_points_gamma_ge_0_99": 1279,
+ "limit_ok": 463,
+ "limit_mixed": 82,
+ "limit_round_ok": 463,
+ "limit_round_ok_all_starts": 463,
+ "polish_failed": 111,
+ "failures": []
+}

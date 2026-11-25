@@ -1,0 +1,111 @@
+{
+ "games": 6,
+ "start_reaches": 6,
+ "both_cut": 4,
+ "no_uniform_pure_ne": 1,
+ "ne_exists": 6,
+ "disc_points": 24,
+ "disc_eq": 24,
+ "disc_mixed": 3,
+ "disc_bound_ok": 24,
+ "disc_round_ok_gamma_ge_0_99": 18,
+ "disc_points_gamma_ge_0_99": 18,
+ "limit_ok": 6,
+ "limit_mixed": 1,
+ "limit_round_ok": 6,
+ "limit_round_ok_all_starts": 6,
+ "polish_failed": 0,
+ "failures": [],
+ "per_fixture": {
+  "bfgv_gamma6s.json": {
+   "cut": [
+    false,
+    false
+   ],
+   "uniform": false,
+   "num_terminal_ne": 189,
+   "limit": {
+    "residual": 0.0,
+    "satisfies_6_7": true,
+    "round_is_terminal_ne": true,
+    "mixed": true,
+    "round_ok_from_every_live_start": true
+   }
+  },
+  "calibration.json": {
+   "cut": [
+    true,
+    false
+   ],
+   "uniform": true,
+   "num_terminal_ne": 10,
+   "limit": {
+    "residual": 0.0,
+    "satisfies_6_7": true,
+    "round_is_terminal_ne": true,
+    "mixed": false,
+    "round_ok_from_every_live_start": true
+   }
+  },
+  "cycle_small.json": {
+   "cut": [
+    true,
+    true
+   ],
+   "uniform": true,
+   "num_terminal_ne": 2,
+   "limit": {
+    "residual": 0.0,
+    "satisfies_6_7": true,
+    "round_is_terminal_ne": true,
+    "mixed": false,
+    "round_ok_from_every_live_start": true
+   }
+  },
+  "portal_example.json": {
+   "cut": [
+    true,
+    true
+   ],
+   "uniform": true,
+   "num_terminal_ne": 4,
+   "limit": {
+    "residual": 0.0,
+    "satisfies_6_7": true,
+    "round_is_terminal_ne": true,
+    "mixed": false,
+    "round_ok_from_every_live_start": true
+   }
+  },
+  "rank_small.json": {
+   "cut": [
+    true,
+    true
+   ],
+   "uniform": true,
+   "num_terminal_ne": 2,
+   "limit": {
+    "residual": 0.0,
+    "satisfies_6_7": true,
+    "round_is_terminal_ne": true,
+    "mixed": false,
+    "round_ok_from_every_live_start": true
+   }
+  },
+  "robust_small.json": {
+   "cut": [
+    true,
+    true
+   ],
+   "uniform": true,
+   "num_terminal_ne": 8,
+   "limit": {
+    "residual": 0.0,
+    "satisfies_6_7": true,
+    "round_is_terminal_ne": true,
+    "mixed": false,
+    "round_ok_from_every_live_start": true
+   }
+  }
+ }
+}

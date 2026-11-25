@@ -1,0 +1,320 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\VT}{V_T}
+\newcommand{\Rl}{R}
+
+\title{Terminal Nash equilibria in two-person positive shortest path games}
+\author{Maxwell Flanagan}
+\date{26 November 2026 (draft)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a finite two-person shortest path game in which every move has strictly
+positive cost for both players, and some terminal is reachable from the
+initial position $s$, there is a Nash equilibrium in pure stationary
+strategies whose play from $s$ ends at a terminal. This is Conjecture~2, and
+equivalently the Bi-shortest-path Conjecture~5, of Boros, Elbassioni, Gurvich
+and Vyalyi~\cite{BEGV}, who proved it when at least one player cannot cut
+the terminals from $s$. The proof combines stationary equilibria of the
+discounted game, a bound on both players' discounted costs that does not
+depend on the discount factor, and the potential-rounding method of
+\cite[Lemma~9]{BEGV}.
+\end{abstract}
+
+\noindent\textbf{Status.} The proof originated with an AI system and has
+been checked by AI models and, in part, by a Lean~4 formalization (\S\ref{sec:verification}).
+It has not been refereed. Where this note differs from the AI draft, it says so.
+
+\section{Model and result}
+
+We use the model of \cite[\S1.1]{BEGV}. $G=(V,E)$ is a finite directed
+multigraph; loops and parallel arcs are allowed. $V=V_1\cup V_2\cup\VT$ is a partition, where
+$\VT$ is exactly the set of vertices with no outgoing arc (\emph{terminals}).
+Player $i\in\{1,2\}$ controls $V_i$ and pays $r_i(e)$ for each move $e$; the game is
+\emph{positive} if $r_i(e)>0$ for all $i$ and $e$. A \emph{pure stationary
+strategy} of player $i$ is a map $\sigma_i$ that assigns to each $v\in V_i$ an arc
+leaving $v$. A profile $\sigma=(\sigma_1,\sigma_2)$ and the initial position $s$
+determine a unique play $p(\sigma)$. Either it is a path from $s$ to a terminal,
+of cost $R_i(p)=\sum_{e\in p}r_i(e)$, or it is an $s$-lasso, which in a positive game costs
+$+\infty$ to both players. $\sigma$ is a \emph{Nash equilibrium} (NE) if no
+player can lower their cost by changing their own stationary strategy. It is \emph{terminal}
+if $p(\sigma)$ reaches $\VT$.
+
+\begin{theorem}\label{thm:main}
+Let $\Gamma=(G,s,r_1,r_2)$ be a finite positive two-person shortest path game in
+which some terminal is reachable from $s$. Then $\Gamma$ has a terminal Nash
+equilibrium in pure stationary strategies.
+\end{theorem}
+
+For $\sigma_1$ fixed, let $P_2(\sigma_1)$ be the set of $r_2$-shortest
+$(s,\VT)$-paths in the graph $G(\sigma_1)$, in which each $v\in V_1$ keeps only the arc
+chosen by $\sigma_1$. Write $P_2(\sigma_1)=\{\infty\}$ when there is no such path, and
+let $P_2=\bigcup_{\sigma_1}P_2(\sigma_1)$; define $P_1$ symmetrically.
+
+\begin{corollary}[Bi-SP; {\cite[Conjecture~5]{BEGV}}]\label{cor:bisp}
+If $G$ has an $(s,\VT)$-path, then $(P_1\cap P_2)\setminus\{\infty\}\neq\emptyset$.
+\end{corollary}
+
+\begin{proof}
+Let $\sigma$ be the equilibrium of Theorem~\ref{thm:main} and let $P=p(\sigma)$. By positivity,
+deleting the cycles of any $(s,\VT)$-walk in $G(\sigma_1)$ lowers its $r_2$-cost, and
+any simple $(s,\VT)$-path in $G(\sigma_1)$ is the play of some $(\sigma_1,\sigma_2')$. So
+$P\in P_2(\sigma_1)$, and similarly $P\in P_1(\sigma_2)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Throughout, $n$ is the number of nonterminal vertices,
+$C=\max_{i,e}r_i(e)$ and $K=\max_{e,i,j}r_j(e)/r_i(e)\ge1$. Both are finite because $G$ is
+finite and the costs are positive. For an arc $e=(v,w)$ we write $\operatorname{tail}e=v$ and
+$\operatorname{head}e=w$. The \emph{owner} of a nonterminal $v$ is the player
+who controls it.
+
+\paragraph{Step 0: live vertices.}
+Let $\Rl$ be the set of vertices from which some terminal is reachable; $s\in\Rl$ and
+$\VT\subseteq\Rl$. Let $G_\Rl$ be the subgraph induced by $\Rl$. Every nonterminal
+$v\in\Rl$ keeps an outgoing arc in $G_\Rl$ (the first arc of a path to a terminal), so
+$G_\Rl$ has the same terminals and defines a game $\Gamma_\Rl$ of the same kind.
+Suppose $\sigma$ is a terminal NE of $\Gamma_\Rl$ from $s$, extended arbitrarily
+to $V\setminus\Rl$. Take a deviation of player $i$ in $\Gamma$ whose play $Q$ terminates.
+Every vertex of $Q$ is in $\Rl$, so $Q$ is also the play in $\Gamma_\Rl$ of a deviation
+of player $i$. That deviation agrees with the original one on the vertices of $Q$, and
+picks any arc inside $\Rl$ elsewhere. Hence $Q$ is no cheaper for $i$ than the
+equilibrium play, and $\sigma$ is a terminal NE of $\Gamma$. From now on, $G=G_\Rl$:
+every vertex can reach a terminal.
+
+\paragraph{Step 1: discounted stationary equilibria.}
+Fix $\gamma\in(0,1)$. A \emph{behavioural stationary profile} $p$ assigns to each
+nonterminal $v$ a probability vector $(p(e))_{\operatorname{tail}e=v}$. Let
+$W^\gamma_i(v)$ be player $i$'s expected discounted cost $\mathbb E\sum_{k\ge0}\gamma^k r_i(e_k)$
+from $v$, with the play stopped at the first terminal. By the classical existence
+theorem for discounted stochastic games with finitely many states and actions
+(Fink~\cite{Fink}, Takahashi~\cite{Takahashi}; here the states are vertices, the actions are arcs, the transitions are
+deterministic and the terminals absorb at cost~$0$), there is a
+stationary equilibrium $p=p^\gamma$. Equivalently, there is a fixed point of
+Nash's map on the product of the simplices of outgoing arcs. The map adds to each arc its gain
+$\max\{0,\bar q_v-q_e\}$, where $q_e=r_i(e)+\gamma W_i^\gamma(\operatorname{head}e)$
+for the owner $i$ of $v$ and $\bar q_v$ is the $p_v$-mean of $q_e$, and then
+renormalizes. Brouwer's theorem gives the fixed point. With $W_i=W_i^{\gamma}$ for this
+$p$, and $W_i=0$ on $\VT$, the equilibrium satisfies, for every nonterminal $v$ with owner $o$:
+\begin{align}
+W_i(v)&=\textstyle\sum_{\operatorname{tail}e=v}p(e)\bigl[r_i(e)+\gamma W_i(\operatorname{head}e)\bigr]\quad(i=1,2),\label{eq:disc-mean}\\
+W_o(v)&\le r_o(e)+\gamma W_o(\operatorname{head}e)\quad\text{for every arc $e$ leaving $v$.}\label{eq:disc-bell}
+\end{align}
+Only \eqref{eq:disc-mean}--\eqref{eq:disc-bell} are used below.
+
+\paragraph{Step 2: a bound independent of $\gamma$.}
+\begin{lemma}\label{lem:bound}
+Any solution of \eqref{eq:disc-mean}--\eqref{eq:disc-bell} with $0<\gamma<1$ satisfies
+$0\le W_i(v)\le C\sum_{k=1}^{n}K^k$ for all $i$ and $v$.
+\end{lemma}
+
+\begin{proof}
+\emph{Nonnegativity.} Let $m=\min_vW_i(v)$, attained at $u$. If $u\in\VT$ then $m=0$.
+Otherwise \eqref{eq:disc-mean} and $r_i>0$ give $m=W_i(u)\ge\gamma m$, so $m\ge0$.
+\emph{Comparison.} Let $D=W_j-KW_i$, with maximum $M$ attained at $u$. If $u\in\VT$ then $M=0$.
+Otherwise subtract $K$ times \eqref{eq:disc-mean} for $i$ from \eqref{eq:disc-mean} for $j$;
+since $r_j\le Kr_i$, this gives $M\le\gamma M$, so $M\le0$. Hence $W_j\le KW_i$ for all $i,j$.
+(Equivalently: both costs are taken along the same random play, and on each
+arc $r_j\le Kr_i$.)
+\emph{Bound.} Put $W^*(v)=\max_iW_i(v)$. If $o$ owns $v$ and $e=(v,w)$ is any arc, then
+by the comparison, \eqref{eq:disc-bell} and $W_o\ge0$,
+\[
+W^*(v)\le KW_o(v)\le K\bigl(r_o(e)+\gamma W_o(w)\bigr)\le K\bigl(C+W^*(w)\bigr).
+\]
+Apply this along a simple path from $v$ to a terminal. Such a path exists by Step~0
+and has at most $n$ arcs, which gives the bound.
+\end{proof}
+
+The point of Lemma~\ref{lem:bound} is that the arc used in \eqref{eq:disc-bell} is arbitrary. It need not be one that
+$p$ uses, and neither player needs to be able to force termination. This is
+exactly the case \cite{BEGV} leaves open: both players can cut $\VT$ from $s$.
+
+\paragraph{Step 3: the limit $\gamma\to1$.}
+Take $\gamma_k\uparrow1$. The profiles lie in a compact product of simplices, and by
+Lemma~\ref{lem:bound} the values lie in a fixed box. So along a subsequence
+$(p^{\gamma_k},W^{\gamma_k}_1,W^{\gamma_k}_2)\to(p,\varphi_1,\varphi_2)$. All of
+\eqref{eq:disc-mean}--\eqref{eq:disc-bell} are finite sums and
+inequalities, so in the limit, for every nonterminal $v$ with owner $o$,
+\begin{align}
+\varphi_i(v)&=\textstyle\sum_{\operatorname{tail}e=v}p(e)\bigl[r_i(e)+\varphi_i(\operatorname{head}e)\bigr]\quad(i=1,2),\label{eq:mean}\\
+\varphi_o(v)&\le r_o(e)+\varphi_o(\operatorname{head}e)\quad\text{for every arc $e$ leaving $v$},\label{eq:bell}
+\end{align}
+with $\varphi_i=0$ on $\VT$ and $p(\cdot\mid v)$ a probability vector. (One can also show
+that $p$ terminates almost surely, but this is not needed.)
+
+\paragraph{Step 4: rounding.}
+Define the reduced costs $\rho_i(e)=r_i(e)+\varphi_i(\operatorname{head}e)-\varphi_i(\operatorname{tail}e)$.
+Let $v$ be a nonterminal with owner $o$ and non-owner $\bar o$. By \eqref{eq:bell},
+$\rho_o\ge0$ on every arc leaving $v$. By \eqref{eq:mean}, the $p$-mean of $\rho_o$ and of
+$\rho_{\bar o}$ over the arcs leaving $v$ is zero. So $\rho_o=0$ on every arc in the support
+of $p(\cdot\mid v)$, and the support contains
+\begin{enumerate}[label=(\alph*)]
+\item an arc $f(v)$ with $\rho_o(f(v))=0$ and $\rho_{\bar o}(f(v))\le0$, so that both $\rho_1,\rho_2\le0$; and
+\item an arc $g(v)$ with $\rho_{\bar o}(g(v))\ge0$.
+\end{enumerate}
+These are conditions (L1), (L2) of \cite[Lemma~9]{BEGV}, together with
+(L3) weakened from ``$=0$'' to ``$\ge0$''. The proof of \cite[Lemma~9]{BEGV} uses only
+the weak form. For completeness, and because this is the part we formalized, here is the argument.
+
+\begin{lemma}[Rounding]\label{lem:round}
+Let $\varphi_1,\varphi_2$ vanish on $\VT$, and suppose that every nonterminal $v$ has arcs $f(v)$, $g(v)$ as in
+\textup{(a)}--\textup{(b)}, and that $\rho_o\ge0$ on all arcs leaving owner-$o$ vertices. Then every start $s$ has a terminal NE.
+\end{lemma}
+
+\begin{proof}
+On each arc $f(v)$ we have $\rho_1\le0$, so $\varphi_1(\operatorname{head}f(v))\le\varphi_1(v)-r_1(f(v))<\varphi_1(v)$.
+Hence following $f$ from $s$ never repeats a vertex, and it reaches a terminal along
+a simple path $P$. Define $\sigma(v)=f(v)$ for $v$ on $P$ and
+$\sigma(v)=g(v)$ otherwise; the play of $\sigma$ from $s$ is $P$. Let player $i$ deviate
+to any stationary strategy whose play $Q$ terminates (other deviations cost
+$+\infty$). Under a stationary profile a terminating play is a simple path, so each arc occurs at most once in $P$ and in $Q$.
+Take $e\in Q\setminus P$ leaving $u$. If $i$ owns $u$, then $\rho_i(e)\ge0$. If not,
+then $e=\sigma(u)$. Here $u\notin P$, since otherwise $e$ would be the arc of $P$ leaving $u$. So
+$e=g(u)$ and $\rho_i(e)\ge0$. Every $e\in P\setminus Q$ has $\rho_i(e)\le0$. Since
+$\varphi_i$ vanishes at both endpoints' terminals, telescoping gives
+\[
+R_i(Q)-R_i(P)=\sum_{e\in Q}\rho_i(e)-\sum_{e\in P}\rho_i(e)
+=\sum_{Q\setminus P}\rho_i-\sum_{P\setminus Q}\rho_i\ \ge\ 0.\qedhere
+\]
+\end{proof}
+
+Steps 0--4 prove Theorem~\ref{thm:main}. \hfill$\square$
+
+\section{Remarks}
+
+\begin{remark}[What the hypotheses are used for]
+\emph{Finiteness:} compactness in Step~3, the bound in Step~2 ($n$ and $K$
+finite), and finiteness of the equilibrium values. \emph{Positivity for both players:} $K<\infty$
+and $W_i\ge0$ in Step~2; the strict decrease of $\varphi_1$ along $f$, which makes the first-type arcs acyclic, in Step~4 (here one player's positivity suffices); and
+$\infty$ for lassos. \emph{Two players:} in (a), a single
+non-owner has mean-zero reduced costs on the support, so some supported arc is nonpositive
+for it. With two or more non-owners each has such an arc, but there need not
+be a common one. This is consistent with the three-person positive
+NE-free game of Gurvich and Oudalov~\cite{GO}.
+\end{remark}
+
+\begin{remark}[Deviations]
+The equilibrium also resists history-dependent deviations. Erasing the cycles of a
+terminating walk gives a simple path that is still consistent with the
+opponent's stationary choices and is cheaper by positivity, and the argument
+above applies to it.
+\end{remark}
+
+\begin{remark}[Positive cycles]
+\cite[footnote~1]{BEGV} notes that positivity can be replaced by positivity of all directed
+cycles for both players, via a potential transformation; the theorem transfers accordingly.
+Take $\varepsilon>0$ below both players' minimum mean cycle cost, and let $D_i$
+be the $(r_i-\varepsilon)$-distance to $\VT$ on $G_\Rl$. Then
+$r_i(v,w)+D_i(w)-D_i(v)\ge\varepsilon$, and all $(s,\VT)$-paths shift by $-D_i(s)$. The AI draft also claims the
+case of nonnegative cycles. That holds only under the convention that every lasso
+costs $+\infty$; \cite{BEGV} instead assigns cost $0$ to plays ending in a
+zero-cost cycle, and they recall NE-free examples in that setting
+\cite[Figs.~4--5]{BFGV}. We do not claim it.
+\end{remark}
+
+\section{Relation to \cite{BEGV} and what remains open}
+
+\cite{BEGV} prove that a NE (possibly cyclic) always exists and can be computed in
+polynomial time. They also prove that a terminal NE exists if one player cannot force
+$+\infty$ (their Lemma~11), using shortest--longest path potentials and Lemma~9.
+They state the remaining case as Conjectures~2 and~5 (arXiv v4, 21 May 2025; the journal
+version~\cite{BEGVjournal} appeared in 2026). The step added here supplies the potentials in
+that case. They are the limits of discounted equilibrium values, and the limit is finite by
+Lemma~\ref{lem:bound}. The equilibrium constructed from $s$ need not be an
+equilibrium from other initial positions.
+
+\emph{Not claimed, or still open:}
+\begin{itemize}
+\item \emph{Uniform equilibria.} A single profile that is a NE from every initial
+position need not exist. Boros, Franciosa, Gurvich and Vyalyi \cite[\S1.3, \S6]{BFGV}
+give a two-person positive shortest path game on a symmetric digraph with no uniform NE. Our
+construction depends on $s$, but only through the rounding: on our reconstruction of their
+example the limit profile $p$ is mixed, and rounding from each of the six
+nonterminal starts gives a terminal NE from that start (checked exactly).
+\item \emph{More players.} For $n\ge3$ players even cyclic NE may fail to exist
+\cite{GO}. On symmetric digraphs, terminal NE exist for every $n$ \cite{BFGV}. Which
+other classes of $n$-person games have terminal NE is open as far as we know.
+\item \emph{Computation.} The proof is not constructive (Brouwer, plus a limit). We
+do not know a polynomial algorithm for finding a terminal NE. An unreviewed AI note
+in the project files argues that rounding a single discounted equilibrium, at a
+discount explicitly close to $1$, places the problem in PPAD via Hansen--Nie; we
+have not checked it.
+\item \emph{Interdiction games} \cite[\S1.6]{BEGV}: we have not examined
+whether the terminal version extends.
+\item \emph{Prior art.} A search of arXiv and the web (26 November 2026) found no
+resolution; the arXiv v4 abstract states that the case is open, and we have not
+seen the full text of the journal version. We have not surveyed the
+stochastic-games literature systematically. The vanishing-discount method itself is
+classical; the ingredients specific to this problem are the comparison bound and the rounding.
+\end{itemize}
+
+\section{Verification}\label{sec:verification}
+
+\emph{Lean~4.} The files in \texttt{lean/} (Lean 4.32.1 and Mathlib; no
+\texttt{sorry}, no added axioms; \texttt{\#print axioms} lists only
+\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) prove the following:
+\begin{itemize}
+\item Lemma~\ref{lem:round} (\texttt{rounding}), for the BEGV notion of terminal NE against
+all stationary deviations. The live-vertex restriction of Step~0 is built in.
+\item The averaging step (a)--(b) (\texttt{LimitData.toRoundingData}).
+\item Lemma~\ref{lem:bound} and the limit (\texttt{limitData\_of\_discounted}).
+\item The theorem \texttt{main}, which assumes only, as an explicit hypothesis, that
+discounted stationary equilibria \eqref{eq:disc-mean}--\eqref{eq:disc-bell} exist
+for every $\gamma\in(0,1)$; this is Step~1, which needs Brouwer's theorem, and
+Mathlib does not have it.
+\end{itemize}
+
+\emph{Computation.} \texttt{checks/check\_construction.py} draws random games with
+2--6 nonterminals, outdegree up to~3, loops and parallel arcs allowed. One sample keeps
+only games in which both players can cut $\VT$ from $s$. For each game the script
+computes discounted equilibria numerically at $\gamma\in\{0.9,0.99,0.999,0.9999\}$
+and checks Lemma~\ref{lem:bound}. It then solves \eqref{eq:mean}--\eqref{eq:bell} on
+the identified support, rounds as in Step~4, and checks by exact rational brute force
+over all stationary deviations that the result is a terminal NE from every
+start. All 600 ``both can cut'' games passed (85 had a mixed limit profile), as
+did all 463 random games with a completed limit (82 mixed; the solver failed to
+produce a limit for one more) and six small examples, including the reconstruction of
+\cite[Fig.~6]{BFGV}. The equilibrium search is
+floating point; the final check is exact.
+
+\emph{AI use.} The proof originated with an AI system (``Dot''), an AI research session.
+Prepared with AI assistance (Anthropic Claude: Claude Opus 5.5; OpenAI Codex: gpt-6.2-astra)
+under the author's direction; not independently refereed. These models reviewed the proof and
+wrote the Lean formalization and the checks.
+
+\begin{thebibliography}{9}
+\bibitem{BEGV} E.~Boros, K.~Elbassioni, V.~Gurvich, M.~Vyalyi,
+\emph{Two-person positive shortest path games have Nash equilibria in pure stationary strategies},
+arXiv:2410.09257v4 (2025).
+\bibitem{BEGVjournal} E.~Boros, K.~Elbassioni, V.~Gurvich, M.~Vyalyi, same title,
+Dynamic Games and Applications (2026), doi:10.1007/s13235-026-00699-x.
+\bibitem{BFGV} E.~Boros, P.~G.~Franciosa, V.~Gurvich, M.~Vyalyi,
+\emph{Deterministic $n$-person shortest path and terminal games on symmetric digraphs have
+Nash equilibria in pure stationary strategies}, Int.\ J.\ Game Theory 53 (2024) 449--473;
+arXiv:2202.11554.
+\bibitem{Fink} A.~M.~Fink, \emph{Equilibrium in a stochastic $n$-person game},
+J.\ Sci.\ Hiroshima Univ.\ Ser.\ A-I 28 (1964) 89--93.
+\bibitem{GO} V.~Gurvich, V.~Oudalov, \emph{On Nash-solvability in pure stationary strategies
+of the deterministic $n$-person games with perfect information and mean or total effective cost},
+Discrete Appl.\ Math.\ 167 (2014) 131--143.
+\bibitem{Takahashi} M.~Takahashi, \emph{Equilibrium points of stochastic non-cooperative $n$-person games},
+J.\ Sci.\ Hiroshima Univ.\ Ser.\ A-I 28 (1964) 95--99.
+\end{thebibliography}
+
+\end{document}
