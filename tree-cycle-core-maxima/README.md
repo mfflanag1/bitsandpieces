@@ -30,7 +30,14 @@ cd ../part_B_subsidy && python3 -B -O verification/verify.py --output fresh-chec
 
 ## Not included / not done
 - No third-party papers. Atay–Núñez (2019) and the others are cited only.
-- No Lean formalization. The results are general-n theorems with hand proofs; the finite checks are corroboration only.
+- **Lean formalization** (`lean/`, Lean 4.32.1 + Mathlib; kernel-checked; only the axioms propext, Classical.choice and Quot.sound; no sorry or native_decide). Build it with `lake exe cache get && lake build`.
+  - **Certified:** the triangle-market family M_q and the subsidy family M^ℓ for all q, ℓ ≥ 0, and Lemma B.1. There are 18 main theorems (`lean/TreeCycle/Pilot/Main.lean`); the map to the paper is in `lean/PILOT/STATEMENTS_GENERAL.md`. The earlier instance files for q, ℓ ≤ 3 are also included.
+  - An independent statement review checked every definition and theorem against the paper (`lean/PILOT/STATEMENT_REVIEW.md`). Its verdict: faithful, with these gaps:
+    1. Payoffs, protection levels and subsidies range over ℚ. For M_q and M^ℓ, a standard density argument shows this is equivalent to the real statement, but that argument is not formalized. Lemma B.1 is certified only for rational P, w and pair values.
+    2. prop:target: every leximin point pays c_{L₀} exactly 1/(3(q+1)). The existence and rationality of the leximin allocation are cited (Vazirani, Lemma 3), not formalized.
+    3. Lemma B.1(a): the exchange inequality (M♮-concavity) of g and of Z ↦ g(E∖Z) is proved for all three valuation types. The step to "fully substitutable" (HKK Def. C.1, via Fujishige–Yang 2003) is cited.
+    4. prop:simplex is not certified. Only one direction is proved: solutions of (eq:simplex) give core allocations. The bijection and the dimension 4q+2 are not.
+    5. Not covered: thm:class(a) for cycles other than the triangle, thm:class(c), the "Application of Prop. C.2" paragraph, and rem:fractional beyond ℓ = 1.
 
 ## Changes in this copy
 The byline, address and e-mail were removed. The AI statement was shortened to one sentence. In the supplement, the name was removed from `LICENSE` and `README.txt` and `SHA256SUMS` was updated.
