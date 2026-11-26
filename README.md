@@ -1,0 +1,47 @@
+# bitsandpieces
+
+Smaller projects, squeezed out when I was running low on usage.
+
+| Folder | What it is | Area | Lean |
+|---|---|---|---|
+| [dyadic-signs](dyadic-signs/) | Completely multiplicative ±1 signs with reflection symmetry at powers of two: a classification, with a formal proof of Vinogradov's theorem on the way | math | partial |
+| [goldbach-obstructions](goldbach-obstructions/) | What a proof of binary Goldbach at a prescribed even number must use: a parity barrier and the cost of erasing a centre | math | partial |
+| [structured-prime-summands](structured-prime-summands/) | Primes x² + ny² with x, y prime as summands in binary additive problems | math | — |
+| [akbari-signature-line-graphs](akbari-signature-line-graphs/) | Signature of line graphs: the minimum order of a counterexample is 14, and the unicyclic case | math | partial |
+| [rough-chen-20912](rough-chen-20912/) | A fixed-centre rough Chen theorem with exponent 0.20912 | math | — |
+| [fixed-centre-u-plus-qr](fixed-centre-u-plus-qr/) | A fixed-centre representation N = u + qr with two prescribed prime factors | math | — |
+| [chen-residue-classes](chen-residue-classes/) | Chen representations at a prescribed even centre in residue classes | math | partial |
+| [semiprime-fermat](semiprime-fermat/) | Fermat pseudoprimes with two prime factors: an X^{3/4} bound uniform in the base | math | yes |
+| [signed-mobius-reflections](signed-mobius-reflections/) | Truncated Möbius divisor sums on prime reflections at a fixed even centre | math | — |
+| [woodall-conflict-graphs](woodall-conflict-graphs/) | Minimum-dicut conflict graphs at τ = 3 (Woodall's conjecture) | math | — |
+| [missing-primitive-lemma-O1](missing-primitive-lemma-O1/) | Lemma O1 for 3 ≤ n ≤ 6: parity uniquely maximizes DTsize / BDD\* | math | — |
+| [convergence-common-increment](convergence-common-increment/) | When convergence is arithmetic: a common-increment benchmark for productivity | econ | — |
+| [adaptivity-speed-limit](adaptivity-speed-limit/) | An adaptivity speed limit, Θ(B^{2/(k+2)}), for parallel AI research | econ | — |
+| [evaluation-accepted-output](evaluation-accepted-output/) | The cost of an accepted output: failed attempts, repeated runs and selected success in AI agent evaluations | econ | — |
+| [ai-usage-data-what-it-measures](ai-usage-data-what-it-measures/) | What public AI-usage data (Anthropic Economic Index) can and cannot measure | econ | — |
+| [additive-growth-replication](additive-growth-replication/) | Additive growth: JLP replication, real-time TFP vintages and a scale correction | econ | — |
+| [bea-bls-industry-tfp-panel](bea-bls-industry-tfp-panel/) | BEA–BLS industry TFP panel, 63 industries, 1963–2024 | econ | — |
+| [rotation-curve-reach-bias](rotation-curve-reach-bias/) | Rotation-curve reach bias: a paired depth test and a DDO 168 known-answer test | astro | — |
+| [dwarf-galaxy-feasibility-negatives](dwarf-galaxy-feasibility-negatives/) | Feasibility negatives for Sculptor, Draco and GD-1 | astro | — |
+| [terminating-nash-shortest-path-games](terminating-nash-shortest-path-games/) | Terminal Nash equilibria in two-person positive shortest-path games (Boros–Elbassioni–Gurvich–Vyalyi Conjectures 2 and 5) | games | partial |
+| [triangle-core-empty](triangle-core-empty/) | Asymptotic core emptiness in a random three-sided assignment market | games | partial |
+| [withholding-production-networks](withholding-production-networks/) | The cost of destruction-proofness and withholding-proofness in production games | games | partial |
+| [tree-cycle-core-maxima](tree-cycle-core-maxima/) | Protecting individual core maxima in multi-sided assignment markets: cycles, trees and subsidies | games | partial |
+| [distance-leximin-leximax](distance-leximin-leximax/) | The distance between the leximin and leximax core allocations | games | partial |
+| [exact-games-leximin](exact-games-leximin/) | When does the leximin core allocation pay every richer group its worth? (exact games) | games | partial |
+| [p6-core-vs-egalitarian-stability](p6-core-vs-egalitarian-stability/) | Core stability does not imply egalitarian stability: a sharp six-player counterexample | games | partial |
+| [coalition-size-structured-technologies](coalition-size-structured-technologies/) | Coalition size and structured technologies in destruction- and withholding-proof production | games | partial |
+| [efx-chores-two-types](efx-chores-two-types/) | EFX for indivisible chores with two agent types and two costs | games | partial |
+| [efx-exact-counts](efx-exact-counts/) | Exact count-n EFX instances for additive goods beyond m = n+2 | games | partial |
+| [efx-four-agents-eight-goods-archive](efx-four-agents-eight-goods-archive/) | EFX for four additive agents and eight goods: archive pointer, corrected framing and axiom audit | games | partial |
+| [monotone-selector-five-players](monotone-selector-five-players/) | Monotone core selection on exact games: a padding impossibility and five-player K₂,₃ families | games | partial |
+| [carrier-threshold-exact-games](carrier-threshold-exact-games/) | Carrier threshold for exact games: true through six players, false at seven | games | partial |
+| [efx-chores-leftovers](efx-chores-leftovers/) | EFX for chores: a 4×10 counterexample, bi-valued censuses and a three-agent palette result | games | partial |
+| [sd-prenucleolus-counterexamples](sd-prenucleolus-counterexamples/) | Three small counterexamples on SD-prenucleolus and nucleolus monotonicity | games | — |
+| [informational-robustness-note](informational-robustness-note/) | Finite successor-graph certificates for informationally robust mechanisms | games | — |
+
+Lean: *yes* means the main result is kernel-checked; *partial* means some statements or finite cores are; each folder's README says exactly which.
+
+Commit dates reflect when each underlying result was completed, according to local records (see [DATES.md](DATES.md)); the folders, their READMEs and most of the Lean formalizations were packaged on 26 Nov 2026. Git dates are author-set. Most of this work was produced with AI assistance (Anthropic Claude, OpenAI Codex) under the author's direction, and none of it has been independently refereed. Each folder's README states its own status and the checks that were run.
+
+Licences: see [LICENSE](LICENSE). Each folder carries its own licence files.
