@@ -1,0 +1,4 @@
+# Python 3.10 (tested with 3.10.14). margins.py needs only the standard library.
+python-flint==0.9.0
+numpy==2.2.6
+mpmath==1.3.0

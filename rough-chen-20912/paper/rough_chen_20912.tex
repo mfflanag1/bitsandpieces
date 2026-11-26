@@ -1,0 +1,456 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\fS}{\mathfrak S}
+\newcommand{\li}{\operatorname{li}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\fB}{\mathfrak B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Loss}{\mathrm{Loss}}
+\newcommand{\Pm}{P^{-}}
+
+\title{A fixed-centre rough Chen theorem with exponent $0.20912$}
+\author{Maxwell Flanagan}
+\date{November 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $g=0.20912$. We show that for every $c<1.0126\cdot10^{-4}$ and every sufficiently large even $N$, the number of primes $p\in[N/2,3N/4]$ such that $N-p$ is either a prime or a product of two primes both exceeding $N^{g}$ is at least $c\,\fS(N)\,(N/4)/\log^{2}N$. The proof runs Wu's form of Chen's double sieve on the shell $p\in[N/2,3N/4]$ and replaces the level-$\tfrac12$ switching estimates by Maynard's Type~II estimate near $x^{1/2}$ (Proposition~5.3 of \emph{Primes in arithmetic progressions to large moduli III}), applied at the residue class $N$ through its nested suprema over residues. No fixed-residue estimate beyond level $\tfrac12$ is used. The numerical constant is certified by directed interval computations, which are shipped with this note. This note was produced with substantial AI assistance and has been reviewed only by AI systems; see the Status section.
+\end{abstract}
+
+\maketitle
+
+\section*{Introduction}
+
+\subsection*{Statement}
+Throughout, $N$ is a large even integer, $L=\log N$, $I=[N/2,3N/4]$, $|I|=N/4$,
+\[
+C_N:=\prod_{p>2}\Bigl(1-\frac1{(p-1)^2}\Bigr)\prod_{p\mid N,\,p>2}\frac{p-1}{p-2},\qquad \fS(N)=2C_N,
+\]
+and
+\[
+H(N):=\frac{|I|\,\fS(N)}{\log^{2}N}.
+\]
+
+\begin{theorem}\label{thm:main}
+Let $g=0.20912$ and
+\[
+C_g(N):=\#\bigl\{p\in[N/2,3N/4]\ \text{prime}:\ N-p\ \text{is prime, or } N-p=p_1p_2\ \text{with primes } p_1,p_2>N^{g}\bigr\}.
+\]
+For every $c<1.0126\cdot10^{-4}$ there is $N_0(c)$ such that $C_g(N)\ge c\,H(N)$ for every even $N\ge N_0(c)$.
+\end{theorem}
+
+The number $1.0126\cdot10^{-4}$ is the certified lower endpoint of the constant in \eqref{eq:final} below. The result is ineffective: $N_0(c)$ depends on the Siegel--Walfisz theorem and on the implied constants of the cited bilinear estimates, and no value is computed. In particular, if $N$ is a large even number with no representation as a sum of two primes, then every $N-p$ counted in $C_g(N)$ is a product of two primes both exceeding $N^{g}$.
+
+\subsection*{Context}
+Chen~\cite{Chen73} proved that every large even $N$ is a sum of a prime and a product of at most two primes. A natural refinement asks for a lower bound on \emph{every} prime factor of the almost-prime $N-p$, i.e.\ for $N-p$ to be a prime or a product $p_1p_2$ with $p_1,p_2>N^{g}$ for a prescribed exponent $g$. The largest exponent $g$ for this Goldbach (fixed-centre) problem that we found in print is $1/8$: Richert's TIFR \emph{Lectures on Sieve Methods} (1976), Theorem~13.1, sieves at $N^{1/8}$; Nathanson's treatment in \emph{Additive Number Theory: The Classical Bases} \cite{Nathanson}, as used in Bordignon--Johnston--Starichkova \cite{BJS}, equation~(74), takes $z=N^{1/8}$; and Tao's 254A notes (Supplement~5, Exercise~14) have the same exponent. Chen's own exponent is $1/10$ (as reported by Kumchev--Tolev \cite{KT} and Huixi Li \cite{HLi}).
+
+The literature search behind this paragraph was carried out by AI systems and is incomplete. It covered: the sources just named; the arXiv papers of Runbo Li (all listed papers, full text searched for eight of them); zbMATH reviews of Cai's papers; the introductions of Wu's 2004 and 2008 papers; Kan (1992); J.~Li--J.~Liu (arXiv:2606.05224); Grimmelt--Ter\"av\"ainen (arXiv:2508.16400); the forward citations of Maynard~III indexed by OpenAlex (13 works); and Lichtman \cite{Lichtman}. None of these states a Goldbach result with all prime factors above $N^{g}$ for $g>1/8$. The only claim above $1/8$ we found is an unrefereed preprint (Ratliff, Zenodo record 20377091, May 2026) that claims $\Pm(N-p)>N^{0.2665-\eps}$ by a different route, through the Li--Lichtman level $249/448$ at residue $N$. We could not access Halberstam--Richert \cite{HR}, \S25.6 of \emph{Opera de Cribro} \cite{FI}, Iwaniec's 1996 notes, the originals of Chen (1973/1978), Pan--Ding--Wang (1975) and Ross (1975), the Pan--Pan monograph, Fujii (1976), or the full texts of Cai's papers. We make no novelty or priority claim beyond ``not found in the sources checked''.
+
+\subsection*{Method}
+The argument is Wu's double sieve \cite{Wu} for Chen's problem, localised to the shell $p\in I$, combined with a reversal (``switching'') of the three- and four-prime products. All remainder terms are controlled by results whose maximum over residues sits inside the sum over moduli, so the fixed residue $N$ is admissible: the Pan--Ding form of Bombieri--Vinogradov as stated in Wu's Lemma~2.3, Bombieri--Friedlander--Iwaniec Theorem~0(b) \cite{BFI}, and Maynard's Proposition~5.3 \cite{Maynard3}. Only the last goes beyond level $\tfrac12$. It is applied only to convolutions of two or more primes (or of primes and a rough cofactor), never to the primes $N-p$ themselves, which are sieved at level $\tfrac12$. Wu's fixed-residue Lemmas~2.5--2.9 and Lichtman's results \cite{Lichtman} are not used.
+
+A floating-point (non-rigorous) model of the same chain with every Maynard level replaced by $\tfrac12$ is negative at every sampled cutoff $g\in[0.17,0.205]$, so the result depends on Maynard's Proposition~5.3 and is not a re-run of a level-$\tfrac12$ argument.
+
+\subsection*{Black-box inputs}
+Each is a published theorem, used exactly as stated.
+\begin{itemize}
+\item[\textbf{[W2.2]}] Wu \cite{Wu}, Lemma~2.2: the Rosser--Iwaniec linear sieve \cite{Iwaniec80} with well-factorable remainder weights of order~$1$.
+\item[\textbf{[W2.3]}] Wu \cite{Wu}, Lemma~2.3: the Pan--Ding \cite{PanDing} residue-uniform Bombieri--Vinogradov theorem for $f*{}$primes.
+\item[\textbf{[W2.10]}] Wu \cite{Wu}, Lemma~2.10: the asymptotic for Buchstab's function \cite{Buchstab} and $\omega(u)\le0.567144$ on $[2,\infty)$.
+\item[\textbf{[BFI0]}] Bombieri--Friedlander--Iwaniec \cite{BFI}, Theorem~0(b): bilinear Bombieri--Vinogradov with the maximum over residues inside the $q$-sum. The bound is $\ll\|\alpha\|\|\beta\|x^{1/2}L^{-A}$ for $Q\le x^{1/2}L^{-B_1}$, under (A1) (one factor supported in $[x^{\eps},x^{1-\eps}]$) and (A2) (Siegel--Walfisz). For box-indicator coefficients $\|\alpha\|\|\beta\|\ll x^{1/2}$.
+\item[\textbf{[M5.3]}] Maynard \cite{Maynard3}, Proposition~5.3 (``Type~II estimate near $x^{1/2}$'').
+\item The prime number theorem with classical error term, and Mertens' product.
+\end{itemize}
+The well-factorability of the linear-sieve weights for every split is also stated as Lemma~A.1 of Matom\"aki--Shao \cite{MS}.
+
+\section*{Notation}
+
+\begin{itemize}
+\item $\delta\in(0,10^{-3})$ is fixed and small; $Q=N^{1/2-\delta}$; $\Delta\in[1+L^{-4},1+2L^{-4})$.
+\item $P(N)$ is the set of primes not dividing $N$. Following Wu, for a positive integer $d$ put $\bar d:=Q/d$.
+\item $C_{dN}:=C_N\prod_{p\mid d,\,p>2}(p-1)/(p-2)\ge C_N$.
+\item The shell sequence is $\cA:=\{N-p:\ p\in I\text{ prime}\}$; every element lies in $[N/4,N/2]$. For $d\ge1$, $\cA_d=\{a\in\cA: d\mid a\}$, and $S(\cdot\,;\mathcal P,z)$ is the usual sifted count.
+\item \emph{Tags.} $U_k(N)$ is Wu's set (3.1): $\sigma=\pi_{[V_1/\Delta,V_1)}*\cdots*\pi_{[V_i/\Delta,V_i)}$ with $i\le k$, $V_1\ge\cdots\ge V_i\ge W_k:=N^{\delta^{1+k}}$, and $V_1\cdots V_{j-1}V_j^2\le Q$ for each $j$. Here $\pi_{[Y,Z)}$ is the indicator of $P(N)\cap[Y,Z)$.
+\item \emph{Shell sieve sums.} $\Phi_I(N,\sigma,s):=\sum_d\sigma(d)\,S(\cA_d;P(dN),\bar d^{1/s})$.
+\item \emph{Shell normalisation.} $\Theta_I(N,\sigma):=4(\li(3N/4)-\li(N/2))\sum_d\sigma(d)C_{dN}/(\varphi(d)\log\bar d)$.
+\item $A(s)=sF(s)/(2e^{\gamma})$ and $a(s)=sf(s)/(2e^{\gamma})$, with $F,f$ the linear sieve functions (Wu (2.6)). For $d=1$ this gives $\Theta_I(N,1)=(4/(1-2\delta)+o(1))H$.
+\end{itemize}
+
+\emph{Shell constants.} For $k\ge0$, $N_0$ and $s\in[1,10]$, let $H^I_{k,N_0}(s)$ be the supremum of the $h$ such that $\Phi_I\le(A(s)-h)\Theta_I$ for all $N\ge N_0$ and $\sigma\in U_k(N)$, and let $h^I_{k,N_0}(s)$ be the supremum of the $h$ such that $\Phi_I\ge(a(s)+h)\Theta_I$ for all $N\ge N_0$ and $\sigma\in U_k(N)$. These are nonincreasing in $N_0$ and in $k$ (Wu, Lemma~3.1(i)). Put $H^I_k:=\lim_{N_0\to\infty}H^I_{k,N_0}$, $H^I:=\lim_kH^I_k$, and similarly $h^I$.
+
+\emph{Measure bound.} Wu's Lemma~3.3 holds verbatim with $\li(N)$ replaced by $\li(3N/4)-\li(N/2)$, because its proof only uses $\sum_d\sigma(d)/d\asymp L^{-5i}$. Hence
+\begin{equation}\tag{0.1}\label{eq:measure}
+\Theta_I(N,\sigma)\gg_{\delta,k}N/L^{5k+2}.
+\end{equation}
+
+\section{The shell double sieve (Wu, Section~3, localised)}
+
+\begin{lemma}[Initialisation; Wu, Prop.~1]\label{lem:init}
+$H^I_k(s)\ge0$ and $h^I_k(s)\ge0$ for $s\in[1,10]$.
+\end{lemma}
+
+\begin{proof}
+Fix $\sigma\in U_k(N)$ and $d$ with $\sigma(d)\ne0$. Apply [W2.2] to $\cA_d$ with $X=(\li(3N/4)-\li(N/2))/\varphi(d)$, $w(p)=p/(p-1)$ for $p\in P(dN)$ and $w(p)=0$ otherwise, and level $Q/V$, where $V=V_1\cdots V_i$. Conditions (2.1)--(2.3) of Wu hold with an absolute $K$ by Mertens. By (3.10) of Wu, $V(\bar d^{1/s})=(1+O_{\delta,k}(\eps))\,2sC_{dN}/(e^{\gamma}\log\bar d)$. Since $0\le\log V-\log d\le2kL^{-4}$, we have $F(\log(Q/V)/\log\bar d^{1/s})=F(s)+O(\eps)$. So
+\begin{multline*}
+\sigma(d)S(\cA_d;P(dN),\bar d^{1/s})\le4\bigl(\li(\tfrac34N)-\li(\tfrac12N)\bigr)\frac{\sigma(d)C_{dN}}{\varphi(d)\log\bar d}\{A(s)+O(\eps)\}\\
++\sigma(d)\sum_{l<L(\eps)}\sum_{q\mid P(\bar d^{1/s})}\lambda_l^+(q)\,r_I(\cA_d,q),
+\end{multline*}
+where $r_I(\cA_d,q)=[\pi(3N/4;dq,N)-\pi(N/2;dq,N)]-(\li(3N/4)-\li(N/2))/\varphi(dq)$, since $(q,dN)=1$ and $q$ is squarefree.
+
+By Wu's Lemma~3.1(ii), $\sigma*\lambda_l^+$ is well factorable of level $Q$ and order $k+1$. Each modulus $dq\le Q$ therefore occurs with weight at most $\tau_{k+1}(dq)$. The remainder is at most twice the Pan--Ding sum [W2.3] (first form, $f=1_{m=1}$), taken at $y=3N/4$ and $y=N/2$. The maximum over $y\le x$ and over $(a,dq)=1$ sits inside the $q$-sum, so the fixed residue $a=N$ is admissible. Cauchy's inequality removes the $\tau_{k+1}$ weight in the standard way. The result is $\ll_{\delta,k,\eps}N/L^{5k+3}=o(\Theta_I)$ by \eqref{eq:measure}. Summing over $d$ gives $\Phi_I\le(A(s)+O(\eps))\Theta_I$. Let $N_0\to\infty$ and then $\eps\to0$. The lower bound is identical, using (2.5) of [W2.2]. For $s\in[1,2)$ one first replaces the sifting limit by $Q^{1/2}$, as Wu does implicitly.
+\end{proof}
+
+\begin{lemma}[Buchstab transfer; Wu, Prop.~2]\label{lem:transfer}
+For $2\le s\le s'\le10$,
+\[
+h^I(s)\ge h^I(s')+\int_{s-1}^{s'-1}\frac{H^I(t)}{t}\,dt,\qquad H^I(s)\ge H^I(s')+\int_{s-1}^{s'-1}\frac{h^I(t)}{t}\,dt.
+\]
+\end{lemma}
+
+\begin{proof}
+Wu's proof (pp.~11--14 of the arXiv version) applies word for word with $\Phi,\Theta$ replaced by $\Phi_I,\Theta_I$. Every step uses only:
+\begin{enumerate}
+\item Buchstab's identity (3.14), row by row. This is a pointwise identity, independent of the range of $p$.
+\item The admissibility check $\sigma*\pi_{[\alpha_{j-1},\alpha_j)}\in U_{k+1}(N)$, which concerns tags only.
+\item The definition of $H^I_{k+1,N_0}$ applied to the new tags. Its normalisation $\Theta_I(N,\sigma*\pi)$ carries the same factor $\li(3N/4)-\li(N/2)$.
+\item The prime number theorem for $\sum_p1/((p-2)(1-\log p/\log\bar d))$.
+\item The trivial bounds (3.17)--(3.19). Replacing $N$ by $|I|\le N$ only shrinks these, and they are $O(\Theta_I/L^3)$ by \eqref{eq:measure}.
+\end{enumerate}
+The relation $a(s')-a(s)=\int_s^{s'}A(t-1)\,dt$ is a property of the sieve functions alone.
+\end{proof}
+
+\begin{corollary}[Wu, Cor.~1]\label{cor:mono}
+$H^I$ is nonincreasing on $[1,10]$; $h^I$ is nondecreasing on $[1,2]$ and nonincreasing on $[2,10]$.
+\end{corollary}
+
+\begin{proof}
+As in Wu: $A\equiv1$ on $[1,3]$, $a\equiv0$ on $[1,2]$, and Lemmas~\ref{lem:init}--\ref{lem:transfer}.
+\end{proof}
+
+\begin{lemma}[Three-mark inequality; Wu, Lemma~4.1]\label{lem:threemark}
+For $1\le s<s'\le10$ and $\sigma\in U_k(N)$, with $z=\bar d^{1/s}$ and $z'=\bar d^{1/s'}$,
+\[
+2\Phi_I(N,\sigma,s)\le\sum_d\sigma(d)\bigl(\Omega_1-\Omega_2+\Omega_3\bigr)+O_{\delta,k}(N^{1-\eta}),
+\]
+where $\eta=\eta(\delta,k)>0$ and
+\begin{align*}
+\Omega_1&=2S(\cA_d;P(dN),z'),\qquad
+\Omega_2=\sum_{z'\le p<z}S(\cA_{dp};P(dN),z'),\\
+\Omega_3&=\mathop{\sum\sum\sum}_{z'\le p_1<p_2<p_3<z}S(\cA_{dp_1p_2p_3};P(dp_1N),p_2).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+(4.1)--(4.5) of Wu are identities and inequalities between sifted counts of the same rows. They hold for any finite set of integers, in particular for the shell sequence $\cA$. The only estimate, for rows divisible by $p_1^2$ with $p_1\ge W_k^{1/s'}$, is $\ll\sum N/(dp_1^2p_3)\ll N^{1-\eta}/d$.
+\end{proof}
+
+\emph{Pointwise reading} (used in \S\ref{sec:seed}). For a row $n=(N-p)/d$ that is $z'$-rough with $k$ prime factors in the strip $[z',z)$, the inequality states $2\cdot1[k=0]\le2-k+(k-2)_+$. For $k=0,1,2$ and $k\ge3$ the right side is $2,1,0$ and $0$ respectively.
+
+\section{Lemma M: the switched linear sieve at level \texorpdfstring{$\theta$}{theta}, residue \texorpdfstring{$N$}{N}}\label{sec:lemmaM}
+
+\subsection*{Setting}
+\begin{itemize}
+\item \emph{Products.} Fix $k\ge1$, $c_0>0$ and exponent boxes. A \emph{product variable} is $y=p_1\cdots p_k$ with $p_i\in P(N)\cap[Y_i/\Delta,Y_i)$, where $Y_i=N^{x_i}$ and $x_i\ge c_0$. Here $y$ ranges over the integers with $N-y\in\cJ$ for a fixed interval $\cJ\subset[N/4,3N/4]$ of length $\asymp N$.
+\item \emph{Coefficient.} The product may carry one extra bounded coefficient $\beta(y)$ that depends on the coordinates outside a distinguished group $G\subset\{1,\dots,k\}$. For example, $\beta(y)$ can be the indicator that a cofactor is $r$-rough, with $r$ determined by a coordinate outside $G$.
+\item \emph{Group exponent.} $v:=\sum_{i\in G}x_i$.
+\item \emph{Mark.} Optionally fix a \emph{mark}: a prime $\ell\in P(N)\cap[N^{x_\ell}/\Delta,N^{x_\ell})$ with $x_\ell\ge c_0$.
+\item \emph{Admissible triple.} A triple $(\theta,u,v)$ is admissible if
+\begin{equation}\tag{2.1}\label{eq:adm}
+12\theta-5u<4,\qquad u+2\theta<1+v,\qquad u+v<1,\qquad x_\ell<u,
+\end{equation}
+with slack at least $10\eps$ in each inequality.
+\end{itemize}
+
+\begin{lemma}[Lemma M]\label{lem:M}
+Let $(\theta,u,v)$ be admissible, or $\theta=1/2$. Let $D_\ell:=N^{\theta-x_\ell-\eta}$, let $z_\ell\le D_\ell^{1/2}$ and $s_\ell=\log D_\ell/\log z_\ell$. Let $c_\ell\in[0,1]$ be weights on the marks $\ell$ of a fixed box $\cL$ (take $\cL=\{1\}$ and $x_\ell=0$ if there is no mark). Put $\fB_\ell:=\{(N-y)/\ell:\ \ell\mid N-y\}$ and $X=\sum_y\beta(y)$, the number of admissible products weighted by $\beta$. Then, uniformly in $N$ (with an ineffective threshold),
+\[
+\sum_{\ell\in\cL}c_\ell\,S(\fB_\ell;P(N\ell),z_\ell)\le\sum_{\ell\in\cL}c_\ell\,\frac{X}{\varphi(\ell)}\,\frac{2A(s_\ell)}{(\theta-x_\ell-\eta)L}\,\fS(N)(1+o(1))+O(N/L^{A}),
+\]
+and the same holds with $\ge$, $a(s_\ell)$, $(1-o(1))$ and $-O(N/L^{A})$.
+\end{lemma}
+
+The error term is for the $\ell$-sum. A bound for a single $\ell$ would be vacuous for $\ell>L^{A}$; the proof controls the $\ell$-summed remainder directly, through the folding in step~(b).
+
+\begin{proof}
+\textbf{(a) Sieve set-up.} For $p\in P(N\ell)$ and $y$ with $p\mid y$, $p$ cannot divide $N-y$. For the other $y$ the density of $p\mid(N-y)/\ell$ is $1/\varphi(p)$. Apply [W2.2] with $X_\ell:=X/\varphi(\ell)$, $w(p):=p/(p-1)$ on $P(N\ell)$ and $w(p)=0$ otherwise, and remainder $r(q):=\#\{y:\ y\equiv N\ (\mathrm{mod}\ \ell q)\}-X_\ell/\varphi(q)$ for $q\mid P(z)$. Mertens' theorem gives
+\[
+V(z)=\prod_{p<z,\ p\in P(N\ell)}\Bigl(1-\frac1{p-1}\Bigr)=(1+O(1/\ell+1/L))\,\frac{\fS(N)e^{-\gamma}}{\log z}.
+\]
+Hence $X_\ell V(z)F(s)=X_\ell\,\fS\cdot2A(s)/\log D\cdot(1+o(1))$, which is the main term. The lower bound uses $f$ and $a$ in the same way.
+
+\textbf{(b) Splitting the remainder} (Wu (5.4)--(5.7)). Write $r=r^{(1)}-r^{(2)}$, where
+\[
+r^{(1)}(q)=\sum_{y\equiv N\,(\ell q)}\beta(y)-\frac1{\varphi(\ell q)}\sum_{(y,\ell q)=1}\beta(y),\qquad r^{(2)}(q)=\frac1{\varphi(\ell q)}\sum_{(y,\ell q)>1}\beta(y).
+\]
+
+\emph{The $r^{(2)}$ part.} If $(y,\ell q)>1$, then $y$ and $\ell q$ share a prime $\ge N^{c_0}$. As in Wu (5.6),
+\[
+\sum_{q\le D}\frac{3^{\nu(q)}}{\varphi(\ell q)}\sum_{(y,\ell q)>1}1\ll NL^{O(1)}\sum_{m\ge N^{c_0}}m^{-2}\ll N^{1-c_0/2}.
+\]
+
+\emph{The $r^{(1)}$ part: factoring the weights.} Each $\lambda_l^{\pm}$ is well factorable of order $1$ and level $D$ ([W2.2]; also \cite[Lemma~A.1]{MS}). So for the split $D=(N^{u-x_\ell-\eta/2})\cdot(N^{\theta-u-\eta/2})$ we have $\lambda_l^{\pm}=\gamma*\delta$, with $\gamma,\delta$ $1$-bounded and supported on $[1,N^{u-x_\ell}]$ and $[1,N^{\theta-u}]$ respectively. The identity $\sum_q\lambda(q)\tilde r(q)=\sum_{q_1,q_2}\gamma(q_1)\delta(q_2)\tilde r(q_1q_2)$, with $\tilde r(q):=r^{(1)}(q)\,1_{q\mid P(z)}$, holds because $\lambda=\gamma*\delta$ exactly. The sieve remainder $\sum_{q\mid P(z)}\lambda(q)r^{(1)}(q)$ equals $\sum_q\lambda(q)\tilde r(q)$ by the definition of $\tilde r$, and no support property of $\lambda$ is needed. Both factors of the split have nonnegative exponent: $u-x_\ell>0$ by \eqref{eq:adm}, and $\theta-u\ge0$ because $u<1-\theta\le\theta$ for $\theta\ge1/2$. The same bound gives $Q_1'<x^{1/2}$, which Maynard's argument uses when $\delta'\le0$. Therefore
+\[
+\Bigl|\sum_{q\mid P(z)}\lambda_l^{\pm}(q)r^{(1)}(q)\Bigr|\le\sum_{\substack{q_1\le N^{u-x_\ell},\ q_2\le N^{\theta-u}\\ q_1q_2\mid P(z)}}|r^{(1)}(q_1q_2)|.
+\]
+Every $q_1q_2$ here is squarefree and coprime to $N\ell$.
+
+\emph{Folding the mark.} Absorb $\ell$ into the first slot: $q_1':=\ell q_1\le N^{u}$. Summing over the marks $\ell$ in their box (as in \S\S\ref{sec:seed}--\ref{sec:fr}), a given $q_1'$ has at most $1/c_0$ prime divisors in the box. So the $\ell$-sum costs a bounded multiplicity.
+
+\emph{Applying [M5.3].} Split $q_1'\sim Q_1'\le N^{u}$, $q_2\sim Q_2'\le N^{\theta-u}$ and the products dyadically: $O(L^2)$ blocks. In a block:
+\begin{itemize}
+\item write $y=n\cdot m$, with $n=\prod_{i\in G}p_i$ the Siegel--Walfisz factor and $m$ the complementary coordinates, carrying $\beta$;
+\item $\alpha_n$ is a product of prime-interval indicators, so it satisfies Maynard's Definition~1 (Siegel--Walfisz with the $(n,d)=1$ twist) by fixing all but one prime;
+\item since $(N,q_1'q_2)=1$, $|r^{(1)}(q_1'q_2)|$ is at most the supremum, over $(a,q_1'q_2)=1$ with $a\equiv b\ (\mathrm{mod}\ q_1')$, of the bilinear discrepancy, where $b:=N\bmod q_1'$;
+\item this is the expression bounded in [M5.3], with $x\asymp N$, $Q_1=Q_1'$, $Q_2=Q_2'$, and $n$ of length $N^{v}$.
+\end{itemize}
+
+\emph{Checking the conditions of [M5.3].} Write $Q_1'Q_2'=x^{1/2+\delta'}$. The conditions $Q_1'^7Q_2'^{12}<x^{4-10\eps}$ and $x^{2\delta'+\eps}Q_1'<N^{v}<x^{1-\eps}/Q_1'$ follow from \eqref{eq:adm}, because each left side is monotone in $Q_1'$ and $Q_2'$:
+\[
+Q_1'^7Q_2'^{12}\le N^{7u+12(\theta-u)}=N^{12\theta-5u},\qquad
+x^{2\delta'}Q_1'=Q_1'^3Q_2'^2/x\le N^{u+2\theta-1},\qquad
+x/Q_1'\ge N^{1-u}.
+\]
+This covers $\delta'\le0$ too: Maynard remarks in \S5 of \cite{Maynard3} that his main proposition and the subsequent propositions of that section, including Proposition~5.3, do not require $\delta>0$. Each block is $O(N/L^{A+C(\delta,k)})$, with $C(\delta,k)$ large enough to absorb the $O(L^2)$ blocks, the $L^{O_{\delta,k}(1)}$ boxes of step~(c) and the $l<L(\eps)$ sieve pieces. Since the Siegel--Walfisz property enters through $\alpha$, the threshold $N_0$ is ineffective.
+
+\emph{The case $\theta=1/2$.} Replace [M5.3] by [BFI0] (or by [W2.3] when the long factor is a single prime). The modulus is $\le N^{1/2}L^{-B}$; absorb the $L^{-B}$ into $\eta$.
+
+\textbf{(c) Exhausting the shell.} The constraint $N-y\in\cJ$ couples the coordinates. Cover the exponent region by the boxes above. Boxes entirely inside contribute exactly. A box meeting $\partial\cJ$ lies within relative distance $kL^{-4}$ of the boundary in the radial coordinate $\log y$, whose total range is $O(1)$. All boxes have relative width $\Delta-1\asymp L^{-4}$, so the boundary boxes contain $O(L^{-4}X)$ products. They are included in the upper bound (each contributes at most its trivial count) and excluded in the lower bound. This changes $X$ by a factor $1+O(L^{-4})$. The same treatment applies to every other coupling between coordinates: the orderings $p_1<p_2<\cdots$, prime ranges that depend on the tag $d$, and roughness conditions tied to another coordinate. A box straddling any such hypersurface is a boundary box; there are $O_{\delta,k}(1)$ such hypersurfaces, each costing $O(L^{-4}X)$. The number of boxes is $L^{O_{\delta,k}(1)}$, absorbed by taking $A$ large. These $L^{-4}$ boxes are distinct from the fixed exponent cells used in \S\S\ref{sec:fr}--\ref{sec:assembly} to choose $\theta$ and $G$: each fixed cell is a union of $L^{-4}$ boxes, and $\theta,G$ are chosen per fixed cell.
+\end{proof}
+
+\begin{remark}[Choice of group]\label{rem:group}
+Either group may be the Siegel--Walfisz factor. Fourier--Motzkin elimination on \eqref{eq:adm} shows that the admissible levels are $\theta<\min((9+5v)/22,(9-5v)/12)$ (checked in exact rationals; \texttt{checks/margins.py}, item A8). Maximising over the two groups $G$ and $G^{c}$ gives $\theta<\Lambda(|v-1/2|)$, where
+\[
+\Lambda(\delta):=\max\Bigl(\frac12,\ \min\Bigl(\frac{11.5+5\delta}{22},\ \frac{6.5-5\delta}{12}\Bigr)\Bigr)
+\]
+(items A9, A10). This bound omits the mark condition $x_\ell<u$, which is checked separately at each use: (U3)(ii) has $x_q\le a<0.4\le u$, and (U3)(iii) has $x_\ell\le0.43<0.4304$.
+\end{remark}
+
+\section{The seed inequality with a \texorpdfstring{$\theta$}{theta}-priced switch (Wu, Lemma~5.1 localised)}\label{sec:seed}
+
+\begin{lemma}\label{lem:seed}
+Let $2\le s\le3\le S\le5$ with $S(1-1/s)\ge2$. Then
+\[
+H^I(s)\ge\Psi(s,S)+H^I(S)+\frac12\int_{1-1/s}^{1-1/S}\frac{h^I(St)}{t(1-t)}\,dt-O(\delta),
+\]
+with the $O(\delta)$ absolute, where
+\begin{align*}
+\Psi(s,S)&=\frac12\int_{1-1/s}^{1-1/S}\frac{\log(St-1)}{t(1-t)}\,dt-\int_2^{S-1}\frac{\log(t-1)}{t}\,dt-\Loss(s,S),\\
+\Loss(s,S)&:=\iiint_{1/S\le x\le y\le z\le1/s}\frac{\Omega((2-\sigma)/y)}{2\theta(\sigma)}\,\frac{dx\,dy\,dz}{x\,y^2z},
+\end{align*}
+with $\sigma=x+y+z$, $\Omega(w)=\sup_{w'\ge w}\omega(w')$, and $\theta(\sigma)=\max(1/2,\min(23/44,(6.5-2.5|\sigma-1|)/12))$.
+\end{lemma}
+
+The functions $H^I$ and $h^I$ depend on $\delta$ through $Q=N^{1/2-\delta}$; the $O(\delta)$ is carried to \S\ref{sec:assembly} and removed there.
+
+\begin{proof}
+Start from Lemma~\ref{lem:threemark} with $s'=S$.
+
+\emph{$\Omega_1$ and $\Omega_2$.} As in Wu (5.1)--(5.2): $\sum\sigma(d)\Omega_1\le2(A(S)-H^I_{k,N_0}(S))\Theta_I$, which is the definition of $H^I$; and
+\[
+\sum\sigma(d)\Omega_2\ge\Bigl(\int_{1-1/s}^{1-1/S}\bigl(a(St)+h^I_{k+1,N_0}(St)\bigr)\frac{dt}{t(1-t)}-\eps\Bigr)\Theta_I,
+\]
+by the argument of Lemma~\ref{lem:transfer} applied to the tags $\sigma*\pi_{[\alpha_{j-1},\alpha_j)}\in U_{k+1}$, with the lower bound in the definition of $h^I_{k+1}$.
+
+\emph{$\Omega_3$ (the switch).} $\sum\sigma(d)\Omega_3$ counts primes $p\in I$ with $N-p=dp_1p_2p_3n$, where $z'\le p_1<p_2<p_3<z$ and $n$ is $p_2$-rough. As in Wu (5.4), at a cost $O(N^{1-\eta})$ we may replace the coprimality conditions by $(n,dNP(p_2))=1$. Then $\sum\sigma(d)\Omega_3\le\#\{\text{prime }N-y\}+O(N^{1-\eta})$, where $y=dp_1p_2p_3n$ runs over products with $N-y\in I$; $d$ is weighted by $\sigma(d)$, a product of at most $k$ prime-interval indicators; and $n$ is expanded into its at most $1/\delta^{k+2}$ prime factors, each $\ge W_k^{1/S}$.
+
+Bound $1_{N-y\text{ prime}}\le1_{(N-y,\,P(N)\cap[1,D^{1/2}))=1}+1_{N-y<D^{1/2}}$. Apply Lemma~\ref{lem:M} with no mark, $s=2$, $A(2)=1$, $z=D^{1/2}$. In each box:
+\begin{itemize}
+\item \emph{Groups.} Take $G=\{$coordinates of $d,p_1,p_2,p_3\}$ (exponent $w+(1/2-\delta-w)\sigma$ in base $N$, with $w:=\log_Nd$) or its complement (the prime factors of $n$). The coefficient $\beta$ is the box indicator of the other group, together with the $p_2$-roughness of $n$ relative to the box of $p_2$. The latter is an upper relaxation: we impose roughness relative to the left endpoint of $p_2$'s box, which costs only a factor $1+O(L^{-4})$.
+\item \emph{Level.} The larger group has exponent $v\in[1/2,1/2+|\sigma-1|/2]$ up to $\delta\sigma$. By Remark~\ref{rem:group}, every $\theta<\Lambda(|v-1/2|)$ is available. Since $\Lambda(\delta'')\ge\min(23/44,(6.5-5\delta'')/12)$ for $\delta''\in[0,|\sigma-1|/2]$, the level $\theta(\sigma)-2\delta$ is available in every box, uniformly in the tag $d$ and the depth $k$.
+\item \emph{Count.} Lemma~\ref{lem:M} gives
+\[
+\#\{\cdot\}\le\frac{2}{\theta(\sigma)-3\delta}\,\frac{\fS(N)}{L}\,X_{\mathrm{box}}(1+o(1))+O(N/L^{A}).
+\]
+\end{itemize}
+
+\emph{Mass of the switched products.} By [W2.10], with the rough cofactor $n$ counted between $N/(4dp_1p_2p_3)$ and $N/(2dp_1p_2p_3)$,
+\[
+X\le(1+\eps)|I|\sum_d\frac{\sigma(d)}{d\log\bar d}\iiint\omega\Bigl(\frac{\phi_d-x-y-z}{y}\Bigr)\frac{dx\,dy\,dz}{xy^2z},\qquad\phi_d=\frac{\log(N/d)}{\log\bar d}\ge2.
+\]
+The exponents $x,y,z$ are taken to base $\bar d$. The two radial endpoints give the same limiting argument of $\omega$, since they differ by $\log2=O(1)$. The argument is $\ge(2-\sigma)/y\ge1$: indeed $\sigma\le3/s\le3/2$ and $y\le1/2$, so $(2-\sigma)/y\ge3/(2y)-2\ge1$. Hence $\omega(\cdot)\le\Omega((2-\sigma)/y)$.
+
+\emph{Ratio to the normalisation.} Since $C_{dN}\ge C_N=\fS/2$ and $\varphi(d)\le d$, we have $(2/\theta)(\fS/L)X\le(1/\theta)\times(\text{the integral})\times\Theta_I$. Wu's switched term has $\theta=1/2$ and gives his $2I_1$. So
+\begin{equation}\tag{3.1}\label{eq:switch}
+\sum_d\sigma(d)\Omega_3\le\Bigl\{2\iiint\frac{\Omega((2-\sigma)/y)}{2\theta(\sigma)}\frac{dx\,dy\,dz}{xy^2z}+O(\eps+\delta)\Bigr\}\Theta_I.
+\end{equation}
+Where $\theta(\sigma)=1/2$ the integrand dominates Wu's (5.9): Wu takes $\max_\phi$ outside the integral, while here $\sup_{w'\ge w}$ sits inside. So \eqref{eq:switch} is a valid, slightly weaker upper bound. The certified numerics use this form.
+
+\emph{Conclusion.} Insert everything into Lemma~\ref{lem:threemark}, use $A(S)=A(s)+\int_2^{S-1}\log(t-1)\,dt/t$ and $a(St)=\log(St-1)$ (Wu (5.10)), and divide by $2$. This gives
+\[
+\Phi_I\le\Bigl\{A(s)-\Psi-\frac12\int\frac{h^I_{k+1,N_0}(St)}{t(1-t)}\,dt-H^I_{k,N_0}(S)+O(\eps+\delta)\Bigr\}\Theta_I.
+\]
+By the definition of $H^I_{k,N_0}(s)$, let $N_0\to\infty$, then $\eps\to0$, then $k\to\infty$. The $O(\delta)$ is removed at the end of \S\ref{sec:assembly} by letting $\delta\to0$ after all finite estimates.
+\end{proof}
+
+\emph{Consequence.} Lemmas~\ref{lem:init}--\ref{lem:transfer}, Corollary~\ref{cor:mono} and Lemma~\ref{lem:seed} are four rules: the two transfer rules, monotonicity, and the seed. Any finite application of them yields lower bounds for $h^I(3)$ and $H^I(2)$, up to $-C'\delta$ with $C'$ depending on the finite table (the table is linear with bounded coefficients). The certified constants used below are
+\[
+h_3=0.007561690123\le h^I(3),\qquad H_2=0.019442025575\le H^I(2)
+\]
+(up to $-C'\delta$); see \S\ref{sec:numerics} for their certification.
+
+\section{Forward and reverse bounds at \texorpdfstring{$g\in(1/5,1/4)$}{g in (1/5,1/4)}}\label{sec:fr}
+
+\subsection{Forward: \texorpdfstring{$S_g:=\#\{p\in I:\ \Pm(N-p)>N^{g}\}$}{S\_g}}
+
+\textbf{(F1)} Buchstab: $S_g=S(\cA,N^{1/6})-\sum_{N^{1/6}\le q<N^{g}}S(\cA_q;q)+O(1)$. (The term $q\mid N$ forces $p=q$.)
+
+\textbf{(F2)} With $d=1$ we have $\bar d=Q$ and $s=3-6\delta$. Corollary~\ref{cor:mono} gives $h^I(3-6\delta)\ge h^I(3)\ge h_3$. So
+\[
+S(\cA,N^{1/6})\ge\bigl(a(3-6\delta)+h_3-\eps\bigr)\frac{4}{1-2\delta}H.
+\]
+
+\textbf{(F3)} For a prime $q\in[N^{1/6},N^{g})$, the tag $\sigma=\pi_{[V/\Delta,V)}\ni q$ is admissible, since $V^2\le N^{2g}<Q$ when $\delta<1/2-2g$. Since $q\ge Q^{1/3}$, we have $q\ge(Q/q)^{1/2}$, so $S(\cA_q;q)\le S(\cA_q;(Q/q)^{1/2})$. Summing over a partition of $[N^{1/6},N^{g})$ into tag intervals, and using $A(2)=1$ and $H^I(2)\ge H_2$,
+\[
+\sum_qS(\cA_q;q)\le(1-H_2+\eps)\sum_\sigma\Theta_I(N,\sigma)=(1-H_2+\eps)\,2H\int_{1/6}^{g}\frac{dx}{x(1/2-\delta-x)}\,(1+o(1)).
+\]
+The last step uses $C_{qN}/C_N=1+O(1/q)$ and the prime number theorem.
+
+\textbf{(F4)} As $\delta\to0$, $2\int_{1/6}^{g}dx/(x(1/2-x))=4\log(2g/(1/2-g))$. Hence
+\[
+S_g\ge\{R(g)-O(\eps+\delta)\}H,\qquad R(g)=4\Bigl[\log\frac{1/2-g}{g}+h_3+H_2\log\frac{2g}{1/2-g}\Bigr].
+\]
+
+\subsection{Reverse: \texorpdfstring{$T_3+T_4$}{T\_3+T\_4}}
+
+Since $5g>1$ and $N-p\le N/2$, an $N^{g}$-rough $N-p$ is a prime, a product of two primes, or a product of three or four primes. Square factors cost $O(N^{1-g})$. So $C_g=S_g-T_3-T_4+O(N^{1-g})$, where $T_k$ counts $p\in I$ with $N-p=p_1\cdots p_k$ and all $p_i>N^{g}$.
+
+\textbf{(U1)} $T_k=\#\{y\in[N/4,N/2]:\ y=p_1\cdots p_k,\ p_i>N^{g},\ N-y\text{ prime}\}$.
+
+\textbf{(U2)} Cover the exponent simplex $\{x_i>g,\ \sum x_i=1\}$ by boxes. In each box choose $G$ as the factor (rank~3) or the pair (rank~4) maximising $\Lambda(|v-1/2|)$, and apply Lemma~\ref{lem:M} with no mark and $s=2$. The count of products in a box is $(|I|/L)\int_{\mathrm{box}}d\mu_k\,(1+o(1))$, with $d\mu_k=dx_1\cdots dx_{k-1}/(k!\prod_{i\le k}x_i)$. So
+\[
+T_k\le H\int(2/\theta+O(\delta))\,d\mu_k=(4I_k-G_k+O(\delta))H,\qquad G_k=\int(4-2/\theta)\,d\mu_k.
+\]
+Here $I_3+I_4=M:=u\omega(u)-1-\log(u-1)$ with $u=1/g$. This counts $g$-rough integers with the ranks $1$ and $2$ removed, and $I_5=0$.
+
+\textbf{(U3)} Let $b=0.1532$, $a=0.1898$, $n:=N-y$, and $k(n):=\#\{\text{primes of }n\text{ in }[N^{b},N^{a})\}$. Pointwise,
+\[
+1_{n\text{ prime}}\le1_{\Pm(n)\ge N^{b}}\Bigl(1-\frac k2+\frac{(k-2)_+}2\Bigr).
+\]
+The bracket is $1,1/2,0,0$ for $k=0,1,2,\ge3$, and $n>N^{a}$. In each box we use whichever is smaller of this inequality and the plain bound of (U2); both are valid upper bounds per box.
+
+\begin{itemize}
+\item[(i)] Lemma~\ref{lem:M} (upper), $z=N^{b}$, $s=\theta/b\in[3.26,3.42]$. Since $A(s)=1+\int_2^{s-1}\log(t-1)\,dt/t$ on $[3,5]$, the cost is $(2/\theta+E(\theta))$ per unit mass, where $E(\theta)=(2/\theta)\int_2^{\theta/b-1}\log(t-1)\,dt/t$.
+\item[(ii)] The term $-\frac12\sum_{q\mid n,\ q\in[N^{b},N^{a})}1_{\Pm(n)\ge N^{b}}$. Since $q\ge N^{b}$, this equals $-\frac12\sum_qS(\{n/q:\ q\mid n\},N^{b})$. Apply Lemma~\ref{lem:M} (lower) with mark $\ell=q$ (here $x_q\le a<u$, because every admissible $u$ exceeds $(12\theta-4)/5\ge0.4$), level $\theta-x_q$ and $s_q=(\theta-x_q)/b$. For $\theta\in[1/2,23/44]$ and $x_q\in[b,a]$ we have $s_q\in[2.02,2.42]\subset[2,4]$, where $a(s)=\log(s-1)$. Summing $1/\varphi(q)$ over $q$ gives the saving
+\[
+\mathcal L(\theta)=\int_b^a\log\Bigl(\frac{\theta-x}{b}-1\Bigr)\frac{dx}{x(\theta-x)}
+\]
+per unit mass.
+\item[(iii)] The debit $\frac12\sum_y(k-2)_+1_{\Pm(n)\ge N^{b}}$ over all $y$ of rank $\ge3$. List the strip primes of $n$ as $q<r<r'<\cdots$. Then $(k-2)_+=\#\{\text{strip primes }r'\text{ of }n\text{ with }r'>r\}$, so the debit is at most $\frac12\#\{(y,q,r,r',m):\ N-y=qrr'm,\ b\le x_q<x_r<x_{r'}<a,\ m\ r\text{-rough}\}$. For $y$ $g$-rough of rank $\ge3$, with $c=0.43$,
+\[
+1\le\sum_{\ell\mid y,\ \ell\text{ prime}}\frac{(c-x_\ell)_+}{3c-1}.
+\]
+\begin{itemize}
+\item \emph{Why the cover holds.} With $x_1\ge x_2\ge x_3\ge\cdots$ and $\sum x_i=1$: if $x_1\le c$ the three smallest give $\ge3c-1$; if $x_1>c$ the others give $\sum_{i\ge2}(c-x_i)\ge2c-(1-x_1)>3c-1$.
+\item \emph{Counting $y$.} For each $\ell$, $y/\ell$ is $g$-rough. Count $y$ by Lemma~\ref{lem:M} (upper) applied to the product variable $n=qrr'm$ with $G=\{q,r,r'\}$, so $v_G\in[3b,3a]=[0.4596,0.5694]$; mark $\ell$ ($x_\ell\le c=0.43<u=0.4304$); and level $\Theta=0.5126$. Since $x_\ell\ge g$, $(\Theta-x_\ell)/2\le(0.5126-0.20912)/2=0.1517<g$. So the count with sifting limit $N^{g}$ is at most the count with $z_\ell=D_\ell^{1/2}$ (fewer primes sifted). Apply Lemma~\ref{lem:M} at $s_\ell=2$, where $A=1$. The triple $(\Theta,u,v_G)$ satisfies \eqref{eq:adm} with slacks $(1/1250,\,1/250,\,1/5000)$ (exact; \texttt{checks/margins.py}, item A6).
+\item \emph{Roughness of $m$.} The condition ``$m$ is $r$-rough'' couples $m$ to $r\in G$. In each box of $r$, relax it to ``$m$ is $(R/\Delta)$-rough'', where $[R/\Delta,R)$ is $r$'s box. This is an upper relaxation costing a factor $1+O(L^{-4})$, after which $\beta$ depends on the box only, as Lemma~\ref{lem:M} requires. The same relaxation is used for $p_2$ in Lemma~\ref{lem:seed}.
+\item \emph{Counting $n$.} By [W2.10], the $n$ are counted with mass $\le0.568\,|I|J_0/L$, where $J_0=\int_b^a\log(y/b)\log(a/y)\,dy/y^2$, and $\omega\le0.568$ on arguments $\ge(1-3a)/a=2.268$.
+\item \emph{Result.} Summing $(c-h)/(3c-1)\cdot dh/h\cdot2/(\Theta-h)$ over the $\ell$-range $[g,c]$ gives debit $\le\mathcal D\cdot H$ with
+\[
+\mathcal D=\frac{0.568}{2}\,J_0\,T_g,\qquad T_g=\frac{2}{3c-1}\int_g^c\frac{(c-h)\,dh}{h(\Theta-h)}.
+\]
+\end{itemize}
+\end{itemize}
+
+So $T_3+T_4\le(4M-G_3-G_4-S_3-S_4+\mathcal D+O(\eps+\delta))H$, with $S_k=\int(\mathcal L(\theta)-E(\theta))_+\,d\mu_k$.
+
+\section{Assembly and error ledger}\label{sec:assembly}
+
+\emph{Order of choices.} Choose, in this order: $\delta$; the finite rule table of \S\ref{sec:seed}; the (fixed, $N$-independent) cell partitions; and $\eps$. Then take $N\ge N_0(\delta,\eps,\text{table})$. Each estimate above holds with an additive error of one of the following kinds:
+\begin{itemize}
+\item $\eps\Theta_I$ or $\eps H$, from the $E$-term of [W2.2], the $1+O(\eps)$ in Mertens' product, and the conversions of prime sums to integrals by the prime number theorem;
+\item $O(\Theta_I/L^3)$ or $O(H/L)$, from the trivial bounds (3.17)--(3.19), the boundary boxes in Lemma~\ref{lem:M}(c), square factors and the terms with $q\mid N$;
+\item $O(N^{1-\eta})$, from the repeated primes in Lemma~\ref{lem:threemark} and the $r^{(2)}$ part of Lemma~\ref{lem:M};
+\item $O(N/L^{A})$, from [W2.3], [BFI0] and [M5.3].
+\end{itemize}
+By \eqref{eq:measure} the last three are $o(H)$. The finite rule table invokes each rule finitely often, so $h^I_{k,N_0}(3)\ge h_3-\eps$ and $H^I_{k,N_0}(2)\ge H_2-\eps$ for $k$ equal to the table depth and $N_0$ large (up to the $-C'\delta$ of Lemma~\ref{lem:seed}). The $\delta$-dependence of every bound enters only through $a(3-6\delta)\to\log2$, the factor $4/(1-2\delta)\to4$, the integral limits $1/2-\delta$, and the level slack $\theta-O(\delta)$. All of these are continuous at $\delta=0$. Hence
+\begin{equation}\tag{5.6}\label{eq:final}
+\frac{C_g(N)}{H}\ \ge\ R(g)-4M+G_3+G_4+S_3+S_4-\mathcal D\ -\ \kappa_1(\eps+\delta)\ -\ o(1),
+\end{equation}
+where $\kappa_1$ depends only on the fixed rule table and cell partitions. The certified enclosure of the constant part at $g=0.20912$ is $[1.0126\cdot10^{-4},\,1.0899\cdot10^{-4}]$ (\S\ref{sec:numerics}). For any $c<1.0126\cdot10^{-4}$, choosing $\eps+\delta<(1.0126\cdot10^{-4}-c)/\kappa_1$ proves Theorem~\ref{thm:main} with that $c$.
+
+\emph{Uniformity in $N$.} No step uses a property of $N$ beyond evenness. The residue in every remainder estimate is $N$ itself, and each input ([W2.3], [BFI0], [M5.3]) bounds the maximum over residues inside the sum over moduli. The singular series $\fS(N)$ enters only through Mertens' product and $C_{dN}\ge C_N$.
+
+\section{Numerical constants and their certification}\label{sec:numerics}
+
+The numerical constants are not derived in the text above; they are computed by the scripts in \texttt{checks/} of the accompanying repository folder. Table~\ref{tab:num} lists them.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
+\toprule
+Quantity & Value used & Certification\\
+\midrule
+$h_3,H_2$ (rules of \S\S1, 3) & $0.007561690123$, $0.019442025575$ & archived certificate; re-checked by \texttt{rigorous\_recursion.py}, see below\\
+$R(g)$ & $1.37849807285963\ldots$ & arb ball arithmetic\\
+$M=I_3+I_4$ & $0.35463048484286\ldots$ & arb\\
+$G_3$, $S_3$ & $0.03553025055\ldots$, $0.01020597167\ldots$ & arb (\texttt{acb.integral})\\
+$G_4$, $S_4$ & $[0.0016222,0.0016291]$, $[0.00020992,0.00021086]$ & monotone cell bounds in IEEE doubles, safety factor $1\pm10^{-9}$\\
+$J_0$, $T_g$, $\mathcal D$ & $0.0096203\ldots$, $2.7243022\ldots$, $0.0074432644\ldots$ & arb\\
+Constant in \eqref{eq:final} at $g=0.20912$ & $[1.0126,\,1.0899]\cdot10^{-4}$ & \texttt{rigorous\_final.py}\\
+Level slacks, Fourier--Motzkin, $\Lambda$ & exact rationals & \texttt{margins.py}\\
+$\omega\le0.567144$ on $[2,\infty)$; $\omega\le0.561522$ on $[3.5,\infty)$ & cited & Wu, Lemma~2.10; float check of the suprema $0.5671432904$ and $0.56152169$\\
+\bottomrule
+\end{tabular}
+\caption{Numerical constants at $g=0.20912$.}\label{tab:num}
+\end{table}
+
+\emph{How the constants are certified.} All one-dimensional quantities ($R$, $M$, $G_3$, $S_3$, $J_0$, $T_g$, $\mathcal D$ and the strip function $\mathcal L-E$) are computed in Arb ball arithmetic (python-flint), with integrals by \texttt{acb.integral}, which returns rigorous enclosures; branch cuts are enforced through its \texttt{analytic} flag. The strip function $\mathcal L-E$ is tabulated on $20000$ bins of $[1/2,9/17]$, each bin using Arb values at its exact endpoints plus the interpolation bound $Kh^2/8$ with $K=200\ge\sup|(\mathcal L-E)''|$. The rank-4 integrals $G_4$, $S_4$ are three-dimensional and are bounded above and below by cell sums in IEEE-754 double precision, using only $+,-,\times,\div$ and comparisons with monotone per-cell bounds; the total relative rounding error is below $10^{-11}$, and the sums are multiplied by $1\mp10^{-9}$. The final enclosure is therefore rigorous under IEEE-754 semantics, but the two three-dimensional terms are not exact-rational computations.
+
+\emph{The shell constants $h_3$, $H_2$.} The values used are those of an earlier certificate. The script \texttt{rigorous\_recursion.py} recomputes directed lower bounds from the four rules, with the loss priced by the integrand of Lemma~\ref{lem:seed}, in Arb for the one-dimensional parts and in IEEE doubles (with monotone per-cube bounds and a factor $1-10^{-9}$) for the cube sums of the saving. Two runs are recorded:
+\begin{itemize}
+\item Restricted to the archived set of $30$ seed pairs, with the constant cap $\omega\le0.56715$, and without the optional one-strip term (so exactly the rules of Lemmas~\ref{lem:init}--\ref{lem:seed}): $H^I(2)\ge0.019538934591$, $h^I(3)\ge0.007592181284$. Both exceed the values used.
+\item With a wider seed set (389 pairs) and an additional one-strip term in the seed inequality: $H^I(2)\ge0.019854747400$, $h^I(3)\ge0.007753246104$. This additional term is not part of Lemma~\ref{lem:seed} as proved here, so this run is not used for Theorem~\ref{thm:main}.
+\end{itemize}
+
+\section*{Status}
+
+This note, its proof and its checkers were produced with substantial assistance from AI systems (Anthropic Claude, OpenAI Codex). All review to date is by AI systems: an outline-level check of the full chain, including the hypotheses of every cited input and an independent re-implementation of the numerics, and a fresh-context referee reading of the written proof, which returned the verdict \emph{sound with fixable gaps} and found no fatal step; and a second, adversarial review focused on Lemma~\ref{lem:M} and its uses, which returned the verdict \emph{holds with fixes}, all minor. The fixes requested by both reviews are incorporated above, except that the second review's suggestion to tighten the chain of inequalities in the $r^{(2)}$ bound, which does not change its conclusion, was not adopted. No human specialist has refereed this work, and nothing here is formally verified. The step a specialist should check first is the weight factorisation in Lemma~\ref{lem:M}(b): it uses that the Rosser--Iwaniec weights $\lambda_l^{\pm}$ are exactly well factorable for \emph{every} split, together with the identity $\sum\lambda\tilde r=\sum\gamma\delta\tilde r$, to put the sieve remainder into Maynard's $q_1$-sup\,/\,$q_2$-sup shape at $a=N$; this is the only place a level above $\tfrac12$ enters. Next are the choice of the Siegel--Walfisz group in Lemma~\ref{lem:seed} (uniformity in the tag depth), the double switch in (U3)(iii), and the claim that no step of Wu's proof of his Proposition~2 uses $p\le N$ beyond the normalisation.
+
+\begin{thebibliography}{99}
+
+\bibitem{BFI} E.~Bombieri, J.~B.~Friedlander and H.~Iwaniec, \emph{Primes in arithmetic progressions to large moduli}, Acta Math.\ \textbf{156} (1986), 203--251.
+
+\bibitem{BJS} M.~Bordignon, D.~R.~Johnston and V.~Starichkova, \emph{An explicit version of Chen's theorem and the linear sieve}, Int.\ J.\ Number Theory \textbf{21} (2025), no.~10, 2497--2572; arXiv:2207.09452.
+
+\bibitem{Buchstab} A.~A.~Buchstab, \emph{Asymptotische Absch\"atzung einer allgemeinen zahlentheoretischen Funktion}, Mat.\ Sb.\ (N.S.) \textbf{2(44)} (1937), no.~6, 1239--1246.
+
+\bibitem{Chen73} J.~R.~Chen, \emph{On the representation of a larger even integer as the sum of a prime and the product of at most two primes}, Sci.\ Sinica \textbf{16} (1973), 157--176.
+
+\bibitem{FI} J.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro}, American Mathematical Society Colloquium Publications \textbf{57}, Amer.\ Math.\ Soc., Providence, RI, 2010.
+
+\bibitem{HR} H.~Halberstam and H.-E.~Richert, \emph{Sieve Methods}, Academic Press, London, 1974.
+
+\bibitem{Iwaniec80} H.~Iwaniec, \emph{A new form of the error term in the linear sieve}, Acta Arith.\ \textbf{37} (1980), 307--320.
+
+\bibitem{KT} A.~V.~Kumchev and D.~I.~Tolev, \emph{An invitation to additive prime number theory}, Serdica Math.\ J.\ \textbf{31} (2005), 1--74; arXiv:math/0412220.
+
+\bibitem{HLi} H.~Li, \emph{Some discussions on the Goldbach conjecture}, arXiv:2306.17769.
+
+\bibitem{Lichtman} J.~D.~Lichtman, \emph{Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier}, arXiv:2309.08522.
+
+\bibitem{MS} K.~Matom\"aki and X.~Shao, \emph{Vinogradov's three primes theorem with almost twin primes}, Compos.\ Math.\ \textbf{153} (2017), no.~6, 1220--1256; arXiv:1512.03213 (lemma numbering as in the arXiv version).
+
+\bibitem{Maynard3} J.~Maynard, \emph{Primes in arithmetic progressions to large moduli III: Uniform residue classes}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{306} (2025), no.~1544; arXiv:2006.08250 (proposition numbering as in the arXiv version).
+
+\bibitem{Nathanson} M.~B.~Nathanson, \emph{Additive Number Theory: The Classical Bases}, Graduate Texts in Mathematics \textbf{164}, Springer, New York, 1996.
+
+\bibitem{PanDing} C.~D.~Pan and X.~X.~Ding, \emph{A new mean value theorem}, Sci.\ Sinica (1979), Special Issue II on Math., 149--161.
+
+\bibitem{Wu} J.~Wu, \emph{Chen's double sieve, Goldbach's conjecture and the twin prime problem}, Acta Arith.\ \textbf{114} (2004), no.~3, 215--273; arXiv:0705.1652.
+
+\end{thebibliography}
+
+\end{document}

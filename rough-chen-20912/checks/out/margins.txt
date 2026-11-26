@@ -1,0 +1,14 @@
+A4  5g>1: True  4g<=1: True  1/5<g<1/4: True
+A5  (Theta-g)/2 < g: True  (Theta-g)/2 = 0.15174  < b: True  (1-3a)/a = 2.268703898840885
+A6  v-range [3b,3a] = 1149/2500 2847/5000  margins: (Fraction(1, 1250), Fraction(1, 250), Fraction(1, 5000))
+    L-min over [3b,3a]: 0.51275  Theta below it: True
+    mark slot: c <= u: True  u <= Theta: True
+A7  v-range: 1203/2500 2739/5000  margins: (Fraction(1, 250), Fraction(3, 2500), Fraction(41, 5000))  c<u: True  (Theta-g)/2<g: True
+A8  grid mismatches: 0  crossing at v=9/17: True
+A9  grid mismatches: 0
+A10 grid mismatches: 0
+DS  (12th-4)/5 = 5/11  3/2-2th = 5/11
+R3  second-largest exponent <= (1-g)/2 = 0.39544 < 2/5: True ; largest in [1/3, 1-2g] = 0.58176
+R4  single <= 1-3g = 0.37264 < 2/5: True ; pair in [2g, 1-2g] = 0.41824 0.58176
+U3  theta = 0.5  s_up = theta/b = 3.2637075718015667  s_low range = [ 2.024804177545692 , 2.2637075718015667 ]  theta-2b = 0.1936 >= a: True
+U3  theta = 0.5294117647058824  s_up = theta/b = 3.455690370142835  s_low range = [ 2.2167869758869605 , 2.455690370142835 ]  theta-2b = 0.22301176470588235 >= a: True
