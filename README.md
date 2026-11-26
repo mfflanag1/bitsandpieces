@@ -21,12 +21,14 @@ Smaller projects, squeezed out when I was running low on usage.
 | [ai-usage-data-what-it-measures](ai-usage-data-what-it-measures/) | What public AI-usage data (Anthropic Economic Index) can and cannot measure | econ | — |
 | [additive-growth-replication](additive-growth-replication/) | Additive growth: JLP replication, real-time TFP vintages and a scale correction | econ | — |
 | [bea-bls-industry-tfp-panel](bea-bls-industry-tfp-panel/) | BEA–BLS industry TFP panel, 63 industries, 1963–2024 | econ | — |
+| [measured-intangibles-slowdown](measured-intangibles-slowdown/) | How much of the US growth slowdown measured intangible capital can explain (about 3%) | econ | — |
 | [rotation-curve-reach-bias](rotation-curve-reach-bias/) | Rotation-curve reach bias: a paired depth test and a DDO 168 known-answer test | astro | — |
 | [dwarf-galaxy-feasibility-negatives](dwarf-galaxy-feasibility-negatives/) | Feasibility negatives for Sculptor, Draco and GD-1 | astro | — |
 | [terminating-nash-shortest-path-games](terminating-nash-shortest-path-games/) | Terminal Nash equilibria in two-person positive shortest-path games (Boros–Elbassioni–Gurvich–Vyalyi Conjectures 2 and 5) | games | partial |
 | [triangle-core-empty](triangle-core-empty/) | Asymptotic core emptiness in a random three-sided assignment market | games | partial |
 | [withholding-production-networks](withholding-production-networks/) | The cost of destruction-proofness and withholding-proofness in production games | games | partial |
 | [tree-cycle-core-maxima](tree-cycle-core-maxima/) | Protecting individual core maxima in multi-sided assignment markets: cycles, trees and subsidies | games | partial |
+| [flow-games-side-optimal-core](flow-games-side-optimal-core/) | A flow game with no source-optimal core point, sharp protection for short unit flows, and a K-sector subsidy bound | games | partial |
 | [distance-leximin-leximax](distance-leximin-leximax/) | The distance between the leximin and leximax core allocations | games | partial |
 | [exact-games-leximin](exact-games-leximin/) | When does the leximin core allocation pay every richer group its worth? (exact games) | games | partial |
 | [p6-core-vs-egalitarian-stability](p6-core-vs-egalitarian-stability/) | Core stability does not imply egalitarian stability: a sharp six-player counterexample | games | partial |
