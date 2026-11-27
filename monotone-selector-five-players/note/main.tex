@@ -607,6 +607,21 @@ All paths are relative to the folder that accompanies this note.
 \nolinkurl{verify_all_strict.jsonl} (output); \nolinkurl{control.py}, \nolinkurl{control_ecc.json}
 (negative control); \nolinkurl{inputs/} (the balanced-weight vertices, used by the generator only, and the
 twenty orbit representatives).
+\item \textbf{Lean.} Theorem~A: \nolinkurl{lean/PaddingHC.lean}, unconditional, every $n\ge4$.
+Theorems~C and C$^*$: proved in Lean for any number of players and any finite family graph
+(\texttt{theoremC} assumes $n\ge1$, which is trivial). Theorem~B: Lean checks all 146{,}894
+certificates in the kernel and proves, with no assumptions, that for each of the 20 representative
+topologies and each certified $i^*$, $W_{i^*}$ satisfies the balancedness inequality at all 1{,}291
+listed vertices of $\Lambda$. The conclusion ``$W_{i^*}$ is balanced, so every family is safe''
+assumes two cited facts as hypotheses: the Bondareva--Shapley theorem, and that these 1{,}291 points
+are all the vertices of $\Lambda$ (checked against an independent exact enumeration, not in Lean).
+Not formalized: the transfer from each representative to its whole orbit; the duality consequence
+(no per-player weights give $\sum_k E_k(d_k)>0$); the sharp classification (4{,}440 configurations,
+20 orbits), which is taken as given, as in the note; Lemma~\ref{lem:obstruction},
+Proposition~\ref{prop:cover} and its corollaries. The Lake project is \nolinkurl{lean/}
+(statement map \nolinkurl{lean/STATEMENTS.md}); build with \texttt{lake exe cache get \&\& lake
+build}. The 100 certificate modules need about 10\,GB of RAM each, so building them a few at a
+time is advisable.
 \item Section~\ref{sec:flows} examples and the floating-point searches of Section~\ref{sec:scope} are
 not included.
 \end{itemize}

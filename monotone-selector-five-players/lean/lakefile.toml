@@ -1,0 +1,12 @@
+name = "monotone_selector"
+version = "0.1.0"
+defaultTargets = ["MonotoneSelector"]
+
+[[lean_lib]]
+name = "MonotoneSelector"
+roots = ["MonotoneSelector", "PaddingHC"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.32.1"

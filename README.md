@@ -36,7 +36,7 @@ Smaller projects, squeezed out when I was running low on usage.
 | [efx-chores-two-types](efx-chores-two-types/) | EFX for indivisible chores with two agent types and two costs | games | partial |
 | [efx-exact-counts](efx-exact-counts/) | Exact count-n EFX instances for additive goods beyond m = n+2 | games | partial |
 | [efx-four-agents-eight-goods-archive](efx-four-agents-eight-goods-archive/) | EFX for four additive agents and eight goods: archive pointer, corrected framing and axiom audit | games | partial |
-| [monotone-selector-five-players](monotone-selector-five-players/) | Monotone core selection on exact games: a padding impossibility and five-player K₂,₃ families | games | partial |
+| [monotone-selector-five-players](monotone-selector-five-players/) | Monotone core selection on exact games: a padding impossibility and five-player K₂,₃ families | games | yes (gaps stated) |
 | [carrier-threshold-exact-games](carrier-threshold-exact-games/) | Carrier threshold for exact games: true through six players, false at seven | games | yes (gaps stated) |
 | [efx-chores-leftovers](efx-chores-leftovers/) | EFX for chores: a 4×10 counterexample, bi-valued censuses and a three-agent palette result | games | partial |
 | [sd-prenucleolus-counterexamples](sd-prenucleolus-counterexamples/) | Three small counterexamples on SD-prenucleolus and nucleolus monotonicity | games | — |

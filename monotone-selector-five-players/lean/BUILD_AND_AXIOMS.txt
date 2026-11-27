@@ -1,0 +1,11 @@
+Build: lake build of the self-contained project (Lean 4.32.1, Mathlib v4.32.1), 27 Nov 2026.
+Result: Build completed successfully (8814 jobs), 0 errors, no 'declaration uses sorry'.
+Wall time: 12,797 s (about 3.6 h) on a heavily loaded shared machine; the 100 certificate modules were built at most three at a time (about 10 GB RAM each).
+
+lake env lean Audit.lean:
+'PaddingHC.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.Main.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.Main.theoremCstar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.Main.theoremB_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.Main.theoremB_istar0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.Main.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
