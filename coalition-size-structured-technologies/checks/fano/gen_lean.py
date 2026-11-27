@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate lean/FanoK3.lean from realisation.json (output of independent_fano_check.py).
+"""Generate lean/CoalitionSize/FanoK3.lean from realisation.json (output of independent_fano_check.py).
 Usage: python3 -I -B gen_lean.py realisation.json FanoK3.lean"""
 import json, sys
 from fractions import Fraction as Fr

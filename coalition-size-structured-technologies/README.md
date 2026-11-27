@@ -37,9 +37,18 @@ Every statement carries a label in the note.
   statements and proof sketches with file references. These proofs were read and rederived
   by AI model reviewers (Codex and Claude sessions); no human specialist has checked them.
 - **CHECKED**: exact rational finite computations, re-run for this note (all PASS).
-- **Lean**: K₃(1) ≥ 11/10 for equivariant rules on the Fano institution (`lean/FanoK3.lean`,
-  axioms `propext`, `Classical.choice`, `Quot.sound`). The symmetrisation step from an
-  arbitrary rule is a paper proof, not formalised.
+- **Lean** (`lean/`, library `CoalitionSize`, Lean 4.32.1 + Mathlib; axioms `propext`,
+  `Classical.choice`, `Quot.sound`; map to the note in `lean/STATEMENTS.md`): Prop 3.4 on I_7
+  for arbitrary rules on the box domain (11/10 single-owner DP/WP; 13/9 for coalitions of
+  size ≤ s, s ≥ 2); symmetrisation proved, not assumed. Gaps: (i) proved for the one
+  institution I_7; the step to K_3 is by definition, and K_r is not defined in Lean.
+  (ii) Thm 3.2 is formalised only in its scalar part: ladder inequalities ⇒
+  κ ≥ 1+2(M−1)P_{M,s}/3 ≤ B_s, with equality at M = s; also the B_s values, Q_M facts,
+  B_s ≥ √(s/6) and the asymptotic. That the instance yields the inequalities is a paper
+  proof, so K_3^DP(s) ≥ B_s and ≥ √(s/6) are not Lean theorems; the (2/3)Q_M branch is not
+  formalised. (iii) The exact Fano-table entries and class-2 values for s = 3–5 are not
+  formalised. The statements were checked against the note by a model review
+  (`lean/STATEMENT_REVIEW.md`, verdict YES-WITH-STATED-GAPS).
 
 No result failed to reproduce. One gap in the archive was filled: the 18 Nov gate report had
 an unfilled `RESULTS_CLASS2` placeholder; its values are now in Prop 3.4 of the note, taken
@@ -59,7 +68,7 @@ checkers write JSON next to themselves.
 | 11 further campaign checkers | `python3 -I -B checks/overnight_2026-10-17/handoff/run_extra.py SRC WORK OUT.json <scripts>` (script list in `checks/outputs/overnight_extra_checks.json`) | 11/11 PASS |
 | Fano LP (gate script) | `python3 -B checks/fano/gate_scripts/fano_lp.py 1 3` (class 1); class 2 s = 1, 2 via `solve(2,s,…)` | values as in the note |
 | Independent re-derivation of the 13-row certificate | `python3 -I -B checks/fano/independent_fano_check.py checks/fano/cert_class2_s1_tcwm.txt realisation.json` | PASS |
-| Lean | `lake build` with `lean/FanoK3.lean` as a module (Lean 4.32.1, Mathlib) | builds; axioms as above |
+| Lean | `cd lean && lake build && lake env lean Audit.lean` (Lean 4.32.1, Mathlib v4.32.1) | builds in about 3 min with prebuilt Mathlib; 20 audited theorems, axioms as above (`lean/BUILD_AND_AXIOMS.txt`) |
 
 Outputs are in `checks/outputs/` (local paths replaced by placeholders). The checker code
 in `checks/` is copied unchanged from the archive, apart from one manifest field naming a
@@ -70,9 +79,11 @@ local folder.
 - **Full proofs.** The archived proof texts (6–15 KB each) and the 34-page P9 manuscript are
   not reproduced; the note sketches each proof and names its source. Writing the results as
   a paper in the flagship's style is several weeks of work.
-- **Lean for the analytic results** (rates, frontiers, all-profile rules): not finite; not
-  attempted. Lean for the 13/9 certificate at s = 2 and for the B_s rationals: possible but
-  not done.
+- **Lean for the analytic results** (rates, frontiers, all-profile rules) and for the
+  geometric part of Thm 3.2 (general-M projective instance): not finite certificates; not
+  attempted. The other finite certificates in `checks/` (class-2 values at s = 3–5, gain-only
+  and positive-marginal certificates, Appendix A obstructions) are also not in Lean; see
+  `lean/STATEMENTS.md`, note 9.
 - **Human review** and a full priority search: not done. See `PRIOR_ART.md` for what was
   read and what must be credited (Moulin–Sprumont strong group monotonicity, Bachrach et al.
   cost of stability, Kao et al. unfolding, Csóka–Pintér, Thomson 2024).

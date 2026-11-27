@@ -1,2 +1,28 @@
-Build completed successfully (8655 jobs).
+Build: lake build in a fresh copy of this directory (Mathlib v4.32.1 prebuilt packages linked into .lake/packages), 26 Nov 2026.
+Wall time: 2 min 48 s (8704 jobs; Mathlib was prebuilt, so this is essentially the 49 CoalitionSize modules).
+Result: Build completed successfully (8704 jobs).
+Warnings: 1 linter warning (an unused simp argument in L31_prod_head.lean); no 'declaration uses sorry'.
+
+Token scan: no sorry, admit, native_decide or axiom declarations in CoalitionSize/ (the words occur only in comments).
+
+lake env lean Audit.lean:
 'FanoK3.kappa_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coalition.CertS2.kappa_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coalition.Main.symmetrisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coalition.Main.fanoK3_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coalition.Main.kappa_ge_eleven_tenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coalition.Main.kappa_ge_eleven_tenths_wp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coalition.Main.kappa_ge_thirteen_ninths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coalition.Main.kappa_ge_thirteen_ninths_wp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coalition.Main.fano_beats_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coalition.Main.ladder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coalition.Main.ladder_bound_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coalition.Main.B_is_ladder_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coalition.Main.B_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coalition.Main.Q_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coalition.Main.B_ge_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coalition.Main.B_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coalition.Sanity.hypotheses_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coalition.Sanity.wp_hypotheses_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coalition.Sanity.ladder_hyps_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coalition.Sanity.fano_vs_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]

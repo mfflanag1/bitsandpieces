@@ -40,9 +40,9 @@ diminishing-returns block, and norm reserve cones, (iii) partial recovery of wit
 resources and marginal floors, and (iv) budgets measured against the gain from
 cooperation rather than total output. Each statement is labelled \st{PROVED} (a
 conventional proof exists in the archive and is sketched or cited here) or
-\st{CHECKED} (a finite exact computation, re-run for this note). One finite
-certificate, $K_3(1)\ge 11/10$, is also verified in Lean~4 (modulo the standard
-symmetrisation lemma, which is proved on paper). The note is a record of results, not
+\st{CHECKED} (a finite exact computation, re-run for this note). The Fano
+certificates behind $K_3(1)\ge 11/10$ and $K_3(2)\ge 13/9$ are also verified in Lean~4,
+symmetrisation lemma included. The note is a record of results, not
 a paper: proofs are sketched and point to archived proof texts.
 
 \smallskip\noindent\emph{Prepared with AI assistance (Anthropic Claude: Claude Fable 5.1, Claude Opus 5.5; OpenAI Codex: gpt-6-astra) under the
@@ -66,7 +66,7 @@ worst-case factor over the stated class, with the number of owners allowed to gr
 \ref{thm:sparse} & $K_r^{\WP}(s)\le r s^{r-1}$ for packing technologies of arity $\le r$ & PROVED & P9 \S4\\
 \ref{thm:arity3} & $K_3^{\DP}(s)\ge\sqrt{s/6}$; ladder $B_s$, $B_6=493/243$, $B_s\sim\frac{\sqrt{2\pi}}{3\sqrt e}\sqrt s$ & PROVED, CHECKED & P9 \S5\\
 \ref{thm:fixedarity} & $K_r^{\DP}(s)\ge\frac{r-1}{r}\bigl(\frac{s}{2(r-1)}\bigr)^{(r-2)/(r-1)}$ & PROVED, CHECKED & P9 App.~A\\
-\ref{prop:fano} & $K_3^{\DP}(1)\ge 11/10$ (Fano institution); $K_3^{\DP}(2)\ge13/9$ & CHECKED (Lean for $11/10$) & 18 Nov gate\\
+\ref{prop:fano} & $K_3^{\DP}(1)\ge 11/10$ (Fano institution); $K_3^{\DP}(2)\ge13/9$ & CHECKED (Lean for both) & 18 Nov gate\\
 \multicolumn{4}{@{}l}{\emph{Resource graphs, arity two (Section~\ref{sec:graphs})}}\\
 \ref{thm:graph32} & every-coalition DP factor exactly $3/2$ on every weighted fractional resource graph & PROVED & root 01, 03, 06, 08\\
 \ref{thm:graph2} & every-coalition WP plus full marginal floors: factor exactly $2$; floor-free WP in $[1+c,2]$ & PROVED & root 08\\
@@ -266,12 +266,12 @@ $\kappa\ge 11/10+\sum(\text{nonpositive coefficients})\times(\text{payments})$.
 The rows, their concrete profiles, the explicit packings and fractional covers that
 certify every production value, and the cancellation were re-derived independently
 (\nolinkurl{checks/fano/independent_fano_check.py}) and then verified in Lean 4
-(\texttt{lean/FanoK3.lean}, theorem \texttt{FanoK3.kappa\_ge}; axioms
-\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The Lean theorem
-assumes an equivariant rule; the reduction from an arbitrary rule is the symmetrisation
-lemma (P9 Lemma~5.2), which is proved on paper, not in Lean. The value $13/9$ at $s=2$ is
-an exact rational dual certificate of the finite LP (checked in exact arithmetic by the
-gate script); it is not in Lean.
+(\nolinkurl{lean/CoalitionSize/FanoK3.lean}, theorem \texttt{FanoK3.kappa\_ge}), which assumes an
+equivariant rule. The reduction from an arbitrary rule on the box domain, the symmetrisation
+lemma (P9 Lemma~5.2) on $I_7$, is also proved in Lean (\texttt{Coalition.Main.symmetrisation}). The
+value $13/9$ at $s=2$ is an exact rational dual certificate of the finite LP (32 support rows), checked
+in exact arithmetic by the gate script and in Lean (\texttt{Coalition.CertS2.kappa\_ge}). In Lean, $13/9$
+holds for every $s\ge2$ and both bounds hold for WP too; axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
 \end{proof}
 
 \noindent Finite-profile LP values on $I_7$ (lower bounds on $\kappa_s(I_7)$; ``exact''
@@ -627,7 +627,7 @@ weight lifts, three-owner $5/4$, four-owner $9/7$, sampling density, finite WP
 obstruction, Huber price: 11/11 PASS.
 \item Fano LP (\texttt{checks/fano}): class 1, $s=1,2,3$ and class 2, $s=1$ (DP and WP)
 and $s=2$ (DP) re-run; values as in Proposition~\ref{prop:fano}. Independent
-re-derivation of the 13-row certificate: PASS. Lean build of \texttt{FanoK3.lean}: PASS.
+re-derivation of the 13-row certificate: PASS. Lean build of \texttt{lean/} (library \texttt{CoalitionSize}) and axiom audit: PASS.
 \end{itemize}
 
 \section{Archived sources}\label{app:sources}
