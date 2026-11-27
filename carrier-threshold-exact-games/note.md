@@ -30,7 +30,7 @@ For one $C$ at a time, exactness gives a core point raising $x(S)$ by at least $
 
 **Theorem 1 (through six players; PROVED).** If $v$ is exact and $|N|\le 6$, then (CI) holds for every $\psi\in\mathrm{Core}(v)$ and every proper non-singleton $S$. In every dimension (CI) also holds when $|S|=2$ or $|N\setminus S|=1$.
 
-**Theorem 2 (seven players and up; PROVED, Lean-certified at n = 7).** Let $N=\{1,\dots,7\}$, $S=\{1,2,3\}$, and
+**Theorem 2 (seven players and up; PROVED, Lean-certified for all n ≥ 7).** Let $N=\{1,\dots,7\}$, $S=\{1,2,3\}$, and
 $$a=(-3,1,3,-1,2,-1,-1),\qquad b=(3,-2,0,-1,-1,-1,2),\qquad v(T)=\min\{0,a(T),b(T)\}.$$
 Then $v$ is exact. Moreover:
 - at $\psi=0$ we have $\gamma_S(0)=1$ and $\eta_S(0)=0$;
@@ -39,6 +39,8 @@ Then $v$ is exact. Moreover:
 Adding null players preserves all of this, so (CI) fails in every dimension $n\ge 7$.
 
 So six players is the exact dimension threshold.
+
+**Lean.** Lean (standard axioms only, no `sorry`) proves Theorem 1 for every exact game with ≤ 6 players (existential form, equivalent to η_S ≥ γ_S since η_S is attained), the cases |S|=2 and |N∖S|=1 in every dimension, and Theorem 2 for every n ≥ 7 ((γ,η) = (1,0) at 0, (3/4,0) at padded a/4). Not formalized: (i) Lmin, hence that a/4 is the normalized-Lmin point (only the three stage bounds at n = 7; nothing for n > 7); (ii) Lemma 6 as stated (unique (4,2) orbit, cost bound 2γ), where Lean proves only the weaker weight-≥-μ fact Theorem 1 needs; (iii) the uniform splits γ/2 and γ/|S|; (iv) attainment of η_S; (v) Lemma 1's scaling, the §5 remarks, and the five-player totally-balanced strengthening. Lean names and the build are in `lean/STATEMENTS.md` and `lean/BUILD_AND_AXIOMS.txt`; build with `lake exe cache get && lake build` in `lean/`.
 
 ## 3. Proof of Theorem 2
 

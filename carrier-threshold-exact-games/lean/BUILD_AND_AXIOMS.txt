@@ -1,0 +1,40 @@
+Carrier threshold Lean project: build and axiom check
+====================================================
+Date: 26 Nov 2026. Lean (version 4.32.1, arm64-apple-darwin24.6.0, commit f054605aea4b840552cca2e725580bffd1e1b704, Release); Mathlib v4.32.1 (rev 520045ab14e26149ee970e2e617ca04b09bde5d6).
+Run on a fresh copy of this lean/ directory, with prebuilt Mathlib packages linked in
+(equivalent to 'lake exe cache get'). Machine heavily loaded; times are wall-clock.
+
+1. lake build
+   Result: Build completed successfully (8735 jobs).
+   Wall time: 706.60 s (all 80 CarrierThreshold modules rebuilt; Mathlib up to date).
+   Warnings: 28, all linter or deprecation notes (push_neg deprecated, unused variables,
+   unused simp arguments, unreachable tactics). No 'declaration uses sorry' warning: 0.
+
+2. lake env lean Audit.lean
+   'CarrierSkel.carrier_ineq_le_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'CarrierSkel.carrier_ineq_le_six'' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'CarrierSkel.carrier_ineq_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'CarrierSkel.carrier_ineq_codim_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'CarrierSkel.carrier_fails_ge_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'CarrierSkel.carrier_not_ci_ge_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'CarrierSkel.carrier_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'Carrier.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'Carrier.balanced_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'Carrier.gamma_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'Carrier.eta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'Carrier.counterexample_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'Carrier.φ_mem_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'Carrier.gamma_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'Carrier.eta_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'Carrier.counterexample_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'Carrier.stage1' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'Carrier.stage2' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'Carrier.stage3' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'Carrier.φ_gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'CarrierSkel.sanity_not_ci_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'CarrierSkel.sanity_ci_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+3. Token scan of every .lean file in this directory
+   grep -wE 'sorry|admit|native_decide': one hit, a doc comment in CarrierSkel/Main.lean
+   ("no `sorry` in this file"); no tactic use.
+   grep for 'axiom' / 'opaque' declarations, implemented_by, @[extern]: none.

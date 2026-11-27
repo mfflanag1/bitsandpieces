@@ -1,34 +1,202 @@
-# Lean statements (Carrier.lean)
+# Lean statements: the carrier threshold (Theorems 1 and 2 of `note.md`)
 
-Lean 4.32.1 + Mathlib (v4.32.1 tag). Built inside a Lake library named `ResultsCoop`; the file
-needs only `import Mathlib`. No `sorry`, `admit`, `native_decide` or new axioms.
-`#print axioms` for every theorem below: `[propext, Classical.choice, Quot.sound]`.
+Source: `../note.md` (line numbers below refer to it); detailed proofs are in the author's
+unpublished archive manuscript (`sections_leximin.tex`, l. 646–1338) and a model audit of
+5 Sep 2026, neither included here. Lean 4.32.1 + Mathlib, library `CarrierThreshold`,
+directory `CarrierThreshold/CarrierSkel/`, namespace `CarrierSkel`. Reused unchanged
+from `CarrierThreshold/Carrier.lean` (the earlier seven-player file, see `STATEMENTS_EARLIER.md`): `Carrier.Core`, `Carrier.Exact`, `Carrier.slack`,
+`Carrier.carrierDiffs`, `Carrier.etaSet`, and the seven-player game `Carrier.vR`, `Carrier.S`,
+`Carrier.φ` with its proved facts (`exact`, `gamma_zero`, `eta_zero`, `gamma_phi`, `eta_phi`,
+`zero_mem_core`, `φ_mem_core`). Paper player `i` is Lean player `i-1`.
 
-Players are `Fin 7`; paper player `i` is Lean index `i-1`. `S = {0,1,2}` (paper `{1,2,3}`), `P = Sᶜ`.
+## Route chosen for Theorem 1, and why
 
-| Lean name | Mathematics |
-|---|---|
-| `Core w`, `Exact w` | core of a game `w : Finset (Fin n) → ℝ`; exactness (every coalition tight at a core point) |
-| `slack w ψ T` | `ψ(T) − w(T)` |
-| `carrierDiffs w ψ S` | set of carrier differences `slack(P∪C) − slack(C)`, `C` nonempty proper in `S`; `γ_S(ψ)` = its least element |
-| `etaSet w ψ S` | `{x(S) − ψ(S) : x ∈ Core w, x ≥ ψ on S}`; `η_S(ψ)` = its greatest element |
-| `a`, `b`, `v`, `vR` | generators `a=(-3,1,3,-1,2,-1,-1)`, `b=(3,-2,0,-1,-1,-1,2)`; `v(T)=min{0,a(T),b(T)}` over ℤ and over ℝ |
-| `exact` | `v` is exact |
-| `balanced_identity` | `x(S)+x(13456)+x(457)+x(3467)+x(567)+x_1+2x_2 = 3x(N)` for every `x` (identity N7) |
-| `v_Q` | `v(13456)=v(457)=v(3467)=v(567)=0` (by `decide`) |
-| `gamma_zero` | `IsLeast (carrierDiffs vR 0 S) 1`, i.e. `γ_S(0)=1` (all six differences equal 1) |
-| `eta_zero` | `IsGreatest (etaSet vR 0 S) 0`, i.e. `η_S(0)=0` |
-| `counterexample_zero` | exactness, `0 ∈ Core`, `γ_S(0)=1`, `η_S(0)=0` together |
-| `φ_mem_core` | `φ = a/4` is a core point |
-| `gamma_phi`, `eta_phi`, `counterexample_phi` | `γ_S(φ)=3/4`, `η_S(φ)=0` |
-| `m`, `m_vals` | singleton floors `m_i=v({i}) = (-3,-2,0,-1,-1,-1,-1)` |
-| `stage1` | any common gain `t` (above `m`) of all seven players at a core point has `t ≤ 3/4`; `t=3/4` fixes players 3,4,6,7 at `φ` |
-| `stage2` | on that face, player 5's gain is `≤ 3/2` and players 1,2 keep gains `≥ 9/4` |
-| `stage3` | with player 5 also at `φ`, the common gain of players 1,2 is `≤ 9/4`, and equality forces `x = φ` |
-| `φ_gains` | the gains of `φ` are `(9/4, 9/4, 3/4, 3/4, 3/2, 3/4, 3/4)` |
+After the quotient by `1_S` and the positive target-floor columns, the paper's finite step
+(Lemma 6) is small: at most three residual columns, whose images lie in a fixed 8-element
+(`3+3`) or 12-element (`4+2`) table of vectors in `ℤ^3`. So the route is **the hand-proof
+structure plus a small kernel-checked certificate**. No census is needed.
 
-**Not formalized.** (i) The general definition of the Lmin selector and the standard step
-"the three stage bounds, taken in increasing order of level, identify the leximin point";
-`stage1`–`stage3` are exactly the three bounds used in that step. (ii) The null-player
-extension to `n ≥ 7` (checked in Python to n = 12; one-paragraph hand proof in the note).
-(iii) Theorem 1 (the through-six direction).
+* Lemma 5's LP duality is formalized, not cited: Farkas from Mathlib's
+  `ProperCone.hyperplane_separation_point`, with conic Carathéodory for closedness (L01–L09).
+* The "vertex" is a certificate of minimal support; its active columns are independent (L10–L14).
+* The separation step (three floor levels) is formalized with the Lemma 3 witnesses (L15–L23).
+* Lemma 6 is split into three parts:
+  * generic quotient lemmas (L37–L47);
+  * per-split maps (L48–L54);
+  * one finite statement per split (`reduced33`, `reduced42`).
+
+  The finite part of each statement is a table of certificates, one for every support
+  `{i,j,k}` (`i ≤ j ≤ k`, repeats allowed) of the reduced vector table. Each certificate is one
+  of:
+  * `dep`: the support is linearly dependent;
+  * `incons`: the balance equation has no solution;
+  * `sol`: the unique solution, plus the subset-sum property `Mode1`/`Mode2`.
+
+  The tables are:
+  * `Data33.lean`: 120 entries, builds in about 7 s;
+  * `Data42.lean`: 364 entries, builds in about 18 s.
+
+  A Python generator (exact rationals; not included) wrote both tables. Lean does not trust it:
+  coverage of every sorted triple and the validity of every entry are checked by
+  `decide +kernel`, and the soundness lemmas L29–L36 turn a valid entry into the needed fact.
+
+The redundant 1,489-orbit census and 65,133-support scan are not used.
+
+## Main theorems (`Main.lean`, no `sorry`)
+
+| Lean | Paper | Lines |
+|---|---|---|
+| `carrier_ineq_le_six` | Theorem 1: (CI) for every exact game with `\|N\| ≤ 6`, every `ψ ∈ Core`, and every proper `S` with `\|S\| ≥ 2` (existential form `CI`) | 31 |
+| `carrier_ineq_le_six'` | Theorem 1 in extremal form `γ_S(ψ) ≤ η_S(ψ)` (given that both extrema exist) | 17–23, 31 |
+| `carrier_ineq_pair` | Theorem 1, second sentence, `\|S\| = 2`, every `n` | 31, 87 |
+| `carrier_ineq_codim_one` | Theorem 1, second sentence, `\|N∖S\| = 1`, every `n` | 31, 88 |
+| `carrier_fails_ge_seven` | Theorem 2 for every `n ≥ 7`: the null extension of `v = min{0,a,b}` is exact; `γ_S(0) = 1` and `η_S(0) = 0`; at the padded `a/4`, `γ_S = 3/4` and `η_S = 0` | 33–41, 71 |
+| `carrier_not_ci_ge_seven` | "(CI) fails in every dimension `n ≥ 7`" (existential form, `¬ CI`) | 41 |
+| `carrier_threshold` | "six players is the exact dimension threshold" (both directions) | 43 |
+
+## New definitions
+
+| Lean | Meaning | File |
+|---|---|---|
+| `CI w ψ S` | `∃ t ∈ etaSet w ψ S, ∃ g ∈ carrierDiffs w ψ S, g ≤ t` | DefsCommon |
+| `ind T j` | `1[j ∈ T]` in `ℝ` | DefsCommon |
+| `EtaFeasible`, `EtaRow`, `etaRows`, `etaRhs` | the η-program with gain `≥ γ`, as a predicate and as a row system | DefsCommon |
+| `IsCert S s γ μ lam wt` | η-dual certificate in homogeneous form: `μ1_S + ∑λ_T1_T + w = β1_N`, `λ, w ≥ 0`, `w = 0` off `S`, `∑λ_T s(T) < γμ` (the Lemma 5 dual with value below `γ`) | DefsCommon |
+| `suppCard`, `IndepCols`, `ThreeLevels` | support size; independence of `1_S`, `e_i` (`w_i ≠ 0`) and `1_T` (`λ_T ≠ 0`); three distinct floor levels | DefsCommon |
+| `coneOf A` | the cone generated by the rows of `A` | DefsCommon |
+| `restr`, `padGame`, `padAlloc`, `padSet` | null-player extension from `Fin m` to `Fin n` via `Fin.castLE` | DefsPad |
+| `vec33`, `c33`, `vec42`, `c42`, `inSel`, `inBits`, `ssum`, `lget`, `Mode1`, `Mode2`, `Cert`, `Entry`, `DepOK`, `InconsOK`, `SolOK`, `Good33`, `Good42` | the reduced tables and the certificate format | DefsReduced |
+| `coef33`, `idx33`, `coef42`, `idx42`, `KerProp`, `VecProp`, `suppOf`, `selOf`, `zetaOf`, `Jof` | the quotient maps `π`, and the reduced support, weights and heights | DefsCases |
+| `table33`, `table42`, with `_cover` and `_good` proved by `decide +kernel` | the certificates | Data33, Data42 |
+
+## Lemmas (one per file, all proved)
+
+| File | Lemma | Group | Difficulty | Content / paper step |
+|---|---|---|---|---|
+| L01 | `exists_shrink` | farkas | medium | Support-reduction step (used for Carathéodory and for vertex reduction of η-duals, note.md Lemma 5, l. 92–94): moving from `x ≥ 0` along a direction `v` supported in `supp x` with a negative entry, until a coordinate first hits zero, keeps `x ≥ 0` and strictly shrinks the support. |
+| L02 | `cone_caratheodory` | farkas | hard | Conic Carathéodory: a point of a finitely generated cone is a nonnegative combination of generators whose active generators are linearly independent. |
+| L03 | `cone_indep_closed` | farkas | hard | The cone spanned by a linearly independent set `J` of generators is closed. |
+| L04 | `cone_closed` | farkas | medium | Finitely generated cones are closed. |
+| L05 | `farkas_cone` | farkas | hard | Farkas' lemma (cone form), from Mathlib's `ProperCone.hyperplane_separation_point`. |
+| L06 | `farkas_ineq` | farkas | hard | Farkas' lemma for a finite system of affine inequalities `b_k ≤ ∑_i A_{k i} x_i`: infeasibility has a nonnegative certificate. |
+| L07 | `etaFeasible_iff` | farkas | medium | The η-program with gain at least `γ` written as a row system (note.md l. 92–96). |
+| L08 | `cert_of_rows` | farkas | medium | Decoding a Farkas certificate of the η-row system as an η-dual certificate: the dual identity `μ 1_S + ∑ λ_T 1_T + w = β 1_N` with cost below `γ μ` (note.md Lemma 5, l. 92–94). |
+| L09 | `eta_farkas` | farkas | easy | LP duality for the η-program (note.md Lemma 5 and Separation step, l. 92–96): if no core displacement weakly improving `S` gains `γ`, an η-dual certificate of value below `γ μ` exists. |
+| L10 | `cert_pos` | cert | easy | In a certificate of value below `γ μ` with `γ > 0` and `s ≥ 0`, `μ > 0`, and `β ≥ μ`. |
+| L11 | `exists_min_cert` | cert | easy | A certificate of minimal support size exists (used to pick a vertex of the η-dual). |
+| L12 | `cert_dir` | cert | hard | If the active columns of a certificate are dependent, there is a nonzero direction that preserves the dual identity (homogeneously) and leaves the cost margin unchanged (vertex argument behind note.md Lemma 5). |
+| L13 | `cert_step` | cert | hard | Moving a certificate along such a direction until a coordinate vanishes gives a certificate with strictly smaller support. |
+| L14 | `min_cert_indep` | cert | easy | A certificate of minimal support has linearly independent active columns (it is a vertex: note.md Lemma 5, l. 92–94). |
+| L15 | `slack_facts` | game | easy | Basic slack facts for an exact game and a core point (note.md l. 7–15, 75). |
+| L16 | `exists_min_diff` | game | easy | `γ_S(ψ)` is attained: some nonempty proper `C₀ ⊂ S` minimises the carrier difference (note.md l. 17–19). |
+| L17 | `ci_of_nonpos` | game | easy | If `γ_S(ψ) ≤ 0`, (CI) is trivial: `ψ` itself is feasible (note.md Lemma 1, l. 77). |
+| L18 | `not_ci_infeasible` | game | easy | If (CI) fails, the η-program with gain `γ = slack(Sᶜ ∪ C₀) - slack(C₀)` is infeasible (translation `x = ψ + d`, note.md Lemma 1, l. 77). |
+| L19 | `tight_point_bounds` | game | medium | Carrier lift (note.md Lemma 2, l. 79–80, and the first case of Lemma 3, l. 83): a core point `x` tight at `Sᶜ ∪ C` has `(x - ψ)(S \ C) = slack(Sᶜ ∪ C)` and `(x - ψ)(S) ≥ slack(Sᶜ ∪ C) - slack(C)`. |
+| L20 | `two_level_witness` | game | medium | No two-level separator (note.md Lemma 3, l. 82–84): for every nonempty `A ⊆ S` some core point raises both `S` and `A` by at least `γ`. |
+| L21 | `cert_pairing` | game | medium | Pairing the dual identity with a core displacement (note.md Separation step, l. 96): `μ d(S) + ∑ wt_i d_i < γ μ` for `d = x - ψ`. |
+| L22 | `two_level_form` | game | medium | A nonnegative vector with at most two levels on `S` is `α 1_S + δ 1_A` with `α, δ ≥ 0` (note.md Lemma 3, l. 84). |
+| L23 | `three_levels` | game | medium | Separation step (note.md l. 96): the floor multipliers of a certificate of value below `γ μ` take at least three distinct values on `S`. |
+| L24 | `superadd` | game | easy | Exact games are superadditive (note.md Lemma 4(b), l. 88). |
+| L25 | `codim_one_mem_core` | game | hard | Codimension-one uniform lift (note.md Lemma 4(b), l. 88; archive Prop. `lx-codimension-one-uniform-lift`): with `Sᶜ = {p}`, raising every member of `S` by `γ/\|S\|` and lowering `p` by `γ` stays in the core. |
+| L26 | `ci_codim_one` | game | medium | Theorem 1, second sentence, `\|N \ S\| = 1` (note.md l. 31, Lemma 4(b) l. 88). |
+| L27 | `ci_pair` | game | medium | Theorem 1, second sentence, `\|S\| = 2` (note.md l. 31, Lemma 4(a) l. 87): a two-element target cannot carry three floor levels. |
+| L28 | `ci_le` | game | easy | (CI) in existential form gives `γ_S(ψ) ≤ η_S(ψ)` whenever both extrema exist. |
+| L29 | `card_le_three` | reduced | medium | An independent family of vectors in `ℝ^3` has at most three members (bounds the residual support, note.md l. 104). |
+| L30 | `sel_eq_triple` | reduced | medium | A nonempty set of at most three indices is `{i, j, k}` with `i ≤ j ≤ k` (repeats allowed). |
+| L31 | `sound_dep` | reduced | medium | Soundness of a `dep` certificate: it contradicts independence of the support. |
+| L32 | `sound_incons` | reduced | medium | Soundness of an `incons` certificate: the balance equation has no solution on the support. |
+| L33 | `sound_sol` | reduced | medium | Soundness of a `sol` certificate: on an independent support the solution is unique, so it equals the certified rational vector. |
+| L34 | `ssum_cast` | reduced | medium | Real subset sums over a subset of the support `{i, j, k}` are casts of the rational `ssum` selected by the membership bits. |
+| L35 | `reduced33` | reduced | hard | Reduced `3+3` classification (note.md Lemma 6, `(3,3)` bullet, l. 105): for an independent family of outside traces with positive weights balancing `1_P`, no subset sum `h < 1` has two distinct subset sums below it. |
+| L36 | `reduced42` | reduced | hard | Reduced `4+2` classification (note.md Lemma 6, `(4,2)` bullet, l. 106): in the quotient `(x_{z₁}-x_{z₂}, x_{p₁}, x_{p₂})`, an admissible zero-floor height `h < 1` with two distinct subset sums below it forces a column `(±1, 1, 1)` (the coalition `P ∪ {z}` of the exceptional collection) of weight `≥ 1 - h`. |
+| L37 | `zero_floor` | quotient | easy | Independence forces some target floor to be zero: `1_S` and all `e_i`, `i ∈ S`, are dependent (note.md l. 104). |
+| L38 | `levels_data` | quotient | easy | Three levels with a zero floor give two positive, distinct floors (note.md l. 104: `q ≥ 2`). |
+| L39 | `heights_of_cert` | quotient | easy | Normalized row heights (note.md (H) in the Lemma 6 sketch, l. 102–104): `∑_{T ∋ j} λ_T / β = (β - μ 1[j∈S] - w_j) / β`. |
+| L40 | `push_identity` | quotient | medium | Applying the quotient map `π` (coefficients `coef`) to the dual identity: `∑_T λ_T π(1_T) = β c` when `π` kills `1_S` and `w` and sends `1_N` to `c`. |
+| L41 | `kernel_transfer` | quotient | medium | Independence passes to the quotient (note.md l. 104–106: "modulo `1_S, e_1, e_2` the residual columns … remain independent"). |
+| L42 | `idx_injOn` | quotient | medium | Distinct residual columns have distinct quotient images. |
+| L43 | `zeta_idx` | quotient | easy | With an injective index map, the reduced weight of `idx T` is `λ_T / β`. |
+| L44 | `reduced_eq` | quotient | medium | The reduced weights balance `c` (normalized dual identity in quotient coordinates). |
+| L45 | `reduced_pos` | quotient | easy | Reduced weights are positive on the reduced support. |
+| L46 | `reduced_indep` | quotient | medium | The reduced support is linearly independent in `ℝ^3`. |
+| L47 | `reduced_heights` | quotient | medium | Row heights are subset sums of reduced weights: `∑_{a ∈ J_j} ζ_a = ∑_{T ∋ j} λ_T / β`, with `J_j ⊆` the reduced support. |
+| L48 | `ker33` | maps | medium | Kernel of the `3+3` quotient `x ↦ x\|_P` (one zero floor `z`): `x\|_P = 0` puts `x` in `span{1_S, e_q}` = `ℝ^S`. |
+| L49 | `sums33` | maps | medium | The `3+3` quotient kills `1_S` and `w`, and sends `1_N` to `(1,1,1)`. |
+| L50 | `vec33_idx` | maps | medium | `vec33 (idx33 p T) = (1[p 0 ∈ T], 1[p 1 ∈ T], 1[p 2 ∈ T]) = π(1_T)`. |
+| L51 | `ker42` | maps | medium | Kernel of the `4+2` quotient `x ↦ (x_{z₁} - x_{z₂}, x_{p₁}, x_{p₂})` when the zero floors are among `z₁, z₂` (note.md l. 106). |
+| L52 | `sums42` | maps | medium | The `4+2` quotient kills `1_S` and `w` (zero floors `z₁, z₂`), and sends `1_N` to `(0,1,1)`. |
+| L53 | `vec42_idx` | maps | medium | `vec42 (idx42 … T) = (1[z₁∈T] - 1[z₂∈T], 1[p₁∈T], 1[p₂∈T]) = π(1_T)`. |
+| L54 | `witness42` | maps | medium | A residual column with quotient image `(±1, 1, 1)` is a carrier coalition `Sᶜ ∪ C` with `C` nonempty and proper (the column `1_456` of the exceptional collection, note.md l. 99–100). |
+| L55 | `case33` | cases | hard | Lemma 6, `(3,3)` split (note.md l. 98, 105): there is no independent three-level certificate. |
+| L56 | `case42_two` | cases | hard | Lemma 6, `(4,2)` split with two zero floors (note.md l. 98–100, 106): an independent three-level certificate contains a carrier coalition `Sᶜ ∪ C` with weight `≥ μ` (the coefficient `2` of `1_456` in the exceptional collection, normalized by `μ = 1`). |
+| L57 | `case42_one` | cases | hard | Lemma 6, `(4,2)` split with one zero floor (`q = 3`, note.md l. 106: excluded). |
+| L58 | `classify` | cases | medium | Lemma 6 (note.md l. 98–100): every independent three-level certificate in the `(3,3)` or `(4,2)` split contains a carrier coalition `Sᶜ ∪ C` of weight `≥ μ`. |
+| L59 | `cert_cost_lb` | cases | easy | Cost bound from one heavy carrier coalition (note.md l. 100: `s(35)+s(136)+2s(456) ≥ 2 s(456) ≥ 2γ`). |
+| L60 | `ci_six_hard` | cases | medium | Theorem 1 for six players in the splits `(3,3)` and `(4,2)` (note.md Assembly, l. 108). |
+| L61 | `restr_facts` | pad | medium | Bookkeeping for old players under null padding (note.md l. 71, 110). |
+| L62 | `sum_padAlloc` | pad | medium | Sums of a zero-extended allocation only see old players. |
+| L63 | `core_padGame` | pad | hard | Core of the null-padded game: new players get `0` and old players form a core point (note.md l. 71: `Core(v) × {0}`). |
+| L64 | `padAlloc_mem_core` | pad | easy | Zero extension maps the core onto the core of the padded game. |
+| L65 | `exact_padGame` | pad | easy | Null padding preserves exactness (note.md l. 71). |
+| L66 | `carrierDiffs_pad` | pad | medium | Null padding does not change the carrier differences (note.md l. 71: `γ_S` unchanged). |
+| L67 | `etaSet_pad` | pad | medium | Null padding does not change the achievable gains (note.md l. 71: `η_S` unchanged). |
+| L68 | `padSet_facts` | pad | easy | The padded target has the same size and stays proper. |
+| L69 | `ci_five` | pad | medium | Theorem 1 for five players, split `(3,2)`: pad one null player into `P` and use the `(3,3)` case (note.md Assembly, l. 110–112). |
+| L70 | `ci_le_six` | final | medium | Theorem 1 (note.md l. 31; Assembly l. 108–112): (CI) for every exact game with at most six players. |
+
+## Faithfulness notes (read these)
+
+1. **Form of (CI).** The paper's (CI) is `η_S(ψ) ≥ γ_S(ψ)`, where `γ` is a min and `η` is a max.
+   * `CI` says that some core point weakly improving every member of `S` gains at least one
+     carrier difference.
+   * The carrier differences form a finite nonempty set when `|S| ≥ 2`, so this means "gain
+     `≥ γ_S(ψ)`", and it implies `sup η ≥ γ`.
+   * The primed form takes `IsLeast … γ` and `IsGreatest … η` as hypotheses. Attainment of `η`
+     (compactness of the core) is not formalized.
+
+   Neither form is weaker than the paper's statement. The existential form carries the content.
+2. **Games.** As in `Carrier.lean`, a game is any `w : Finset (Fin n) → ℝ`, with no axiom
+   `w ∅ = 0`; exactness implies it (`slack_facts`). "Proper non-singleton" is
+   `S ≠ univ ∧ 2 ≤ S.card`. Theorem 1 is stated for each `n ≤ 6`, with players `Fin n`.
+3. **Where the proof differs from the paper.** The statements are the same; the proof changes
+   in five places.
+   * (a) `|S| = 2` uses the dual three-levels argument (a 2-set has at most two levels), not
+     Lemma 4(a)'s separation of a compact set. No Hahn–Banach is used beyond Farkas.
+   * (b) Two parts of Lemma 5 are not needed: the identification of vertices with minimal
+     balanced collections, and the dominated-column face `λ_S = λ_{i} = 0`. A minimal-support
+     certificate has independent columns. That excludes `S`, `∅` and the singletons `{q}` with
+     `w_q > 0`; any other column is covered by the enumeration.
+   * (c) Lemma 6 is used in a weaker form (`classify`): some carrier coalition `Sᶜ ∪ C` has
+     `λ ≥ μ`. That gives cost `≥ γμ`. The paper's "unique orbit" and its bound `2γ` are not
+     formalized.
+   * (d) A kernel-checked enumeration replaces the paper's case analysis of equal subset sums.
+     It checks every support of size `≤ 3`, independent or not. The `4+2` table entries with first
+     coordinate `0` also cover the `q = 3` case (`case42_one`).
+   * (e) `n = 5` uses null padding, exactly as note.md l. 110.
+4. **Theorem 2 for `n ≥ 7`.** It is stated for the explicit game `padGame hn Carrier.vR`, which is
+   `min{0, a', b'}` with `a` and `b` extended by zeros, at `ψ = 0` and at `ψ = padAlloc φ`.
+   It is **not** formalized that `padAlloc φ` is the normalized-Lmin point of the padded game:
+   Lmin has no Lean definition, and `Carrier.stage1`–`stage3` exist only for `n = 7`.
+5. **Mild strengthenings.** `carrier_ineq_pair` and `carrier_ineq_codim_one` hold for every `n`,
+   as in the paper's second sentence. `ci_pair` keeps the hypothesis `S ≠ univ`, which it does
+   not need.
+6. **Not formalized:** Lemma 1's scaling; the robust-family and structure remarks (§5); prior art.
+7. **Evidence that the decomposition is consistent.**
+   * `Main.lean` is assembled from the lemma statements alone, with no extra hypotheses.
+   * `Sanity.lean` is fully proved. It shows:
+     * `CI` is not vacuous: it fails for `Carrier.vR` at `0` and holds in a trivial game;
+     * the paper's identity (N7) satisfies `IsCert` (value `0 < γμ`) and `ThreeLevels`;
+     * `EtaFeasible` and `IndepCols` are satisfiable;
+     * the exceptional collection (TL) has the stated identity and three levels, and `idx42`
+       maps it to the table entry `(3, 9, 10)` with weights `(2/3, 1/3, 1/3)`.
+   * Every lemma statement was checked against the proof sketch above (a model check, before the
+     proofs were written), and the statements were frozen by hash while the proofs were filled
+     in. All of L01–L70 are now proved; see `BUILD_AND_AXIOMS.txt`. The statement review is in
+     `STATEMENT_REVIEW.md` (a model review).
+
+## Build
+
+* `lake exe cache get && lake build` builds everything (`CarrierThreshold.lean` imports
+  `Carrier` and `CarrierSkel.Main`); no `sorry` warnings.
+* `lake env lean Audit.lean` prints the axioms of every main theorem; all are
+  `[propext, Classical.choice, Quot.sound]`.
