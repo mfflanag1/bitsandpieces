@@ -5,16 +5,7 @@ import TreeCycle.Gaps.L19_coreR_of_core
 import TreeCycle.Gaps.L58_cyc_lift_apply
 import TreeCycle.Gaps.L62_cyc_T
 
-/-!
-# Gaps lemma L70: `cyc_attain_one`
-
-Group: cycle. Difficulty guess: easy. Uses: `coreR_of_core` (L19_coreR_of_core), `cyc_lift_apply` (L58_cyc_lift_apply), `cyc_T` (L62_cyc_T).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L70_cyc_attain_one.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L70: `cyc_attain_one` -/
 
 namespace TriMarket.Gaps
 

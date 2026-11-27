@@ -2,16 +2,7 @@ import ResultsWave1.P6.Skel.Defs
 import ResultsWave1.P6.Skel.L09_mem_adm_of_inOK
 import ResultsWave1.P6.Skel.L10_not_mem_adm_of_clsOK
 
-/-!
-# Skeleton lemma L11: `adm_eq`
-
-Group: ray. Difficulty guess: easy. Uses: `mem_adm_of_inOK` (L09_mem_adm_of_inOK), `not_mem_adm_of_clsOK` (L10_not_mem_adm_of_clsOK).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L11_adm_eq.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L11: `adm_eq` -/
 
 namespace P6.Skel
 

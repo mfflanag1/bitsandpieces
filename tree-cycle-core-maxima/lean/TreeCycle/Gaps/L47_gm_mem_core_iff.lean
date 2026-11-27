@@ -4,16 +4,7 @@ import TreeCycle.Pilot.Main
 import TreeCycle.Gaps.L45_gm_sum_biUnion
 import TreeCycle.Gaps.L46_gm_worth_le_v
 
-/-!
-# Gaps lemma L47: `gm_mem_core_iff`
-
-Group: graph. Difficulty guess: medium. Uses: `gm_sum_biUnion` (L45_gm_sum_biUnion), `gm_worth_le_v` (L46_gm_worth_le_v).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L47_gm_mem_core_iff.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L47: `gm_mem_core_iff` -/
 
 namespace TriMarket.Gaps
 

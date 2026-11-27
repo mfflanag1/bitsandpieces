@@ -3,12 +3,6 @@ import TreeCycle.Pilot.DefsSubsidy
 /-!
 # Pilot lemma L32: `sub_colWit_total`
 
-Group: subsidy. Difficulty guess: easy. Uses: none.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L32_sub_colWit_total.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot

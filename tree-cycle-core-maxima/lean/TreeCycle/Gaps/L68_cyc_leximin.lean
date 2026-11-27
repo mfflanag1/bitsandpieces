@@ -7,16 +7,7 @@ import TreeCycle.Gaps.L65_cyc_pos_alloc
 import TreeCycle.Gaps.L66_cyc_matching
 import TreeCycle.Gaps.L67_cyc_unmatched
 
-/-!
-# Gaps lemma L68: `cyc_leximin`
-
-Group: cycle. Difficulty guess: medium. Uses: `gm_partial_iii` (L52_gm_partial_iii), `cyc_T` (L62_cyc_T), `cyc_pos_alloc` (L65_cyc_pos_alloc), `cyc_matching` (L66_cyc_matching), `cyc_unmatched` (L67_cyc_unmatched).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L68_cyc_leximin.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L68: `cyc_leximin` -/
 
 namespace TriMarket.Gaps
 

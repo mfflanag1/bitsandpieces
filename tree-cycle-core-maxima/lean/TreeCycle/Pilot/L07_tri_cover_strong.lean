@@ -5,12 +5,6 @@ import TreeCycle.Pilot.L05_tri_alloc_nonneg
 /-!
 # Pilot lemma L07: `tri_cover_strong`
 
-Group: triangle. Difficulty guess: hard. Uses: `tri_ell_facts` (L04_tri_ell_facts), `tri_alloc_nonneg` (L05_tri_alloc_nonneg).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L07_tri_cover_strong.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot

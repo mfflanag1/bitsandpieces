@@ -6,16 +6,7 @@ import TreeCycle.Gaps.L23_tri_core_diagR
 import TreeCycle.Gaps.L24_tri_weak_equalR
 import TreeCycle.Gaps.L26_tri_unmatchedR
 
-/-!
-# Gaps lemma L27: `tri_ub0R`
-
-Group: realtri. Difficulty guess: medium. Uses: `mem_coreR_iff` (L21_mem_coreR_iff), `tri_core_diagR` (L23_tri_core_diagR), `tri_weak_equalR` (L24_tri_weak_equalR), `tri_unmatchedR` (L26_tri_unmatchedR).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L27_tri_ub0R.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L27: `tri_ub0R` -/
 
 namespace TriMarket.Gaps
 

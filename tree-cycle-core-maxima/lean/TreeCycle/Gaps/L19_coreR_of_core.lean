@@ -3,16 +3,7 @@ import TreeCycle.Gaps.DefsSimplex
 import TreeCycle.Pilot.Main
 import TreeCycle.Gaps.L18_vR_eq
 
-/-!
-# Gaps lemma L19: `coreR_of_core`
-
-Group: realtri. Difficulty guess: easy. Uses: `vR_eq` (L18_vR_eq).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L19_coreR_of_core.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L19: `coreR_of_core` -/
 
 namespace TriMarket.Gaps
 

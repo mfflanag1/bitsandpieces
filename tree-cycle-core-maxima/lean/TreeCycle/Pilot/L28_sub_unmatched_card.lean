@@ -4,12 +4,6 @@ import TreeCycle.Pilot.L27_sub_spec
 /-!
 # Pilot lemma L28: `sub_unmatched_card`
 
-Group: subsidy. Difficulty guess: medium. Uses: `sub_spec` (L27_sub_spec).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L28_sub_unmatched_card.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot
@@ -45,6 +39,5 @@ theorem sub_unmatched_card (ℓ : ℕ) : (univ \ (Psp ℓ).biUnion members).card
   have hc := Finset.card_sdiff_add_card_eq_card (subset_univ ((Psp ℓ).biUnion members))
   simp only [Finset.card_univ, Fintype.card_prod, Fintype.card_fin, hU] at hc
   omega
-
 
 end TriMarket.Pilot

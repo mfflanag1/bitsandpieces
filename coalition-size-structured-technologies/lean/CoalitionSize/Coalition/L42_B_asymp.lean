@@ -6,12 +6,6 @@ import CoalitionSize.Coalition.L41_B_decomp
 /-!
 # Coalition skeleton lemma L42: `B_asymp`
 
-Group: asym. Difficulty guess: hard. Uses: Q_asymp, rho_asymp, B_decomp.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L42_B_asymp.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace Coalition

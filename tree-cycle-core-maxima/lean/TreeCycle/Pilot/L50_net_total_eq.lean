@@ -5,12 +5,6 @@ import TreeCycle.Pilot.L49_net_u_eq_of_allowed
 /-!
 # Pilot lemma L50: `net_total_eq`
 
-Group: network. Difficulty guess: easy. Uses: `net_u_eq_of_allowed` (L49_net_u_eq_of_allowed).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L50_net_total_eq.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot

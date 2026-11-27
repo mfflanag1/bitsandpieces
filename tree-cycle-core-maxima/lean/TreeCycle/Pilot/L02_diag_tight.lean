@@ -4,12 +4,6 @@ import TreeCycle.Pilot.L01_diag_facts
 /-!
 # Pilot lemma L02: `diag_tight`
 
-Group: common. Difficulty guess: medium. Uses: `diag_facts` (L01_diag_facts).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L02_diag_tight.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot

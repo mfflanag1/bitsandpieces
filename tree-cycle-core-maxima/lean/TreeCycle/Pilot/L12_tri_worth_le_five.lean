@@ -3,12 +3,6 @@ import TreeCycle.Pilot.DefsTriangle
 /-!
 # Pilot lemma L12: `tri_worth_le_five`
 
-Group: triangle. Difficulty guess: easy. Uses: none.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L12_tri_worth_le_five.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot

@@ -5,16 +5,7 @@ import TreeCycle.Gaps.L19_coreR_of_core
 import TreeCycle.Gaps.L27_tri_ub0R
 import TreeCycle.Gaps.L28_tri_ub12R
 
-/-!
-# Gaps lemma L29: `tri_core_maxR`
-
-Group: realtri. Difficulty guess: easy. Uses: `coreR_of_core` (L19_coreR_of_core), `tri_ub0R` (L27_tri_ub0R), `tri_ub12R` (L28_tri_ub12R).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L29_tri_core_maxR.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L29: `tri_core_maxR` -/
 
 namespace TriMarket.Gaps
 

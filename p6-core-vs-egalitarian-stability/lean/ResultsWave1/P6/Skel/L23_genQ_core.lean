@@ -1,15 +1,6 @@
 import ResultsWave1.P6.Skel.Defs
 
-/-!
-# Skeleton lemma L23: `genQ_core`
-
-Group: lemma. Difficulty guess: medium. Uses: none.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L23_genQ_core.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L23: `genQ_core` -/
 
 namespace P6.Skel
 

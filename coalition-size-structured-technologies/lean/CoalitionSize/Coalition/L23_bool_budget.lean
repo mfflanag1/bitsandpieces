@@ -6,12 +6,6 @@ import CoalitionSize.Coalition.L21_kappa_ge_one
 /-!
 # Coalition skeleton lemma L23: `bool_budget`
 
-Group: bridge. Difficulty guess: medium. Uses: F_le_cover, embed_facts, kappa_ge_one.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L23_bool_budget.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace Coalition

@@ -6,12 +6,6 @@ import CoalitionSize.Coalition.L18_ract_mul
 /-!
 # Coalition skeleton lemma L19: `symAvg_equiv`
 
-Group: sym. Difficulty guess: medium. Uses: coll_inv, coll_one_mul, ract_mul.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L19_symAvg_equiv.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace Coalition

@@ -3,16 +3,7 @@ import TreeCycle.Gaps.DefsSimplex
 import TreeCycle.Pilot.Main
 import TreeCycle.Gaps.L13_lexLtR_sortedUp_of_threshold
 
-/-!
-# Gaps lemma L14: `lexLtR_midpoint`
-
-Group: realgen. Difficulty guess: hard. Uses: `lexLtR_sortedUp_of_threshold` (L13_lexLtR_sortedUp_of_threshold).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L14_lexLtR_midpoint.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L14: `lexLtR_midpoint` -/
 
 namespace TriMarket.Gaps
 

@@ -3,16 +3,7 @@ import TreeCycle.Gaps.DefsSimplex
 import TreeCycle.Pilot.Main
 import TreeCycle.Gaps.L09_exists_lexMax_prefix
 
-/-!
-# Gaps lemma L10: `exists_lexMax`
-
-Group: realgen. Difficulty guess: easy. Uses: `exists_lexMax_prefix` (L09_exists_lexMax_prefix).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L10_exists_lexMax.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L10: `exists_lexMax` -/
 
 namespace TriMarket.Gaps
 

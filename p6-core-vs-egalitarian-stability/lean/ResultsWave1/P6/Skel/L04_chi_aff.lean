@@ -3,16 +3,7 @@ import ResultsWave1.P6.Skel.L01_aff_eval
 import ResultsWave1.P6.Skel.L02_aff_eval_sum
 import ResultsWave1.P6.Skel.L03_vt_aff
 
-/-!
-# Skeleton lemma L04: `chi_aff`
-
-Group: ray. Difficulty guess: easy. Uses: `aff_eval` (L01_aff_eval), `aff_eval_sum` (L02_aff_eval_sum), `vt_aff` (L03_vt_aff).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L04_chi_aff.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L04: `chi_aff` -/
 
 namespace P6.Skel
 

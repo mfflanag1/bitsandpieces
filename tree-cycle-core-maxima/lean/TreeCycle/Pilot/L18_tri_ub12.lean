@@ -5,12 +5,6 @@ import TreeCycle.Pilot.L15_tri_step
 /-!
 # Pilot lemma L18: `tri_ub12`
 
-Group: triangle. Difficulty guess: medium. Uses: `tri_core_diag` (L13_tri_core_diag), `tri_step` (L15_tri_step).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L18_tri_ub12.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot

@@ -4,12 +4,6 @@ import TreeCycle.Pilot.L27_sub_spec
 /-!
 # Pilot lemma L29: `sub_worth_le_three`
 
-Group: subsidy. Difficulty guess: hard. Uses: `sub_spec` (L27_sub_spec).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L29_sub_worth_le_three.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot
@@ -72,6 +66,5 @@ theorem sub_worth_le_three (ℓ : ℕ) (t : Team (Fin (2 * ℓ + 1))) (ht : t �
         | exact hBC (by assumption) (by assumption)
         | exact absurd (‹t.1 = t.2.2›.trans ‹t.2.1 = t.2.2›.symm) ‹¬ t.1 = t.2.1›
         | exact absurd (‹t.1 = t.2.1›.symm.trans ‹t.1 = t.2.2›) ‹¬ t.2.1 = t.2.2›)
-
 
 end TriMarket.Pilot

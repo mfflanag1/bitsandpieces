@@ -4,16 +4,7 @@ import TreeCycle.Pilot.Main
 import TreeCycle.Gaps.L47_gm_mem_core_iff
 import TreeCycle.Gaps.L48_gm_v_univ_eq_of_cover
 
-/-!
-# Gaps lemma L73: `oneTeam_core`
-
-Group: oneteam. Difficulty guess: medium. Uses: `gm_mem_core_iff` (L47_gm_mem_core_iff), `gm_v_univ_eq_of_cover` (L48_gm_v_univ_eq_of_cover).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L73_oneTeam_core.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L73: `oneTeam_core` -/
 
 namespace TriMarket.Gaps
 

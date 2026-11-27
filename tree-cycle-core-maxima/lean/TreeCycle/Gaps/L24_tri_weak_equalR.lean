@@ -4,16 +4,7 @@ import TreeCycle.Pilot.Main
 import TreeCycle.Gaps.L21_mem_coreR_iff
 import TreeCycle.Gaps.L23_tri_core_diagR
 
-/-!
-# Gaps lemma L24: `tri_weak_equalR`
-
-Group: realtri. Difficulty guess: medium. Uses: `mem_coreR_iff` (L21_mem_coreR_iff), `tri_core_diagR` (L23_tri_core_diagR).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L24_tri_weak_equalR.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L24: `tri_weak_equalR` -/
 
 namespace TriMarket.Gaps
 

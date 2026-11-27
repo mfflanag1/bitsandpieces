@@ -5,16 +5,7 @@ import TreeCycle.Gaps.L19_coreR_of_core
 import TreeCycle.Gaps.L21_mem_coreR_iff
 import TreeCycle.Gaps.L22_diag_tightR
 
-/-!
-# Gaps lemma L32: `sub_core_maxR`
-
-Group: realtri. Difficulty guess: easy. Uses: `coreR_of_core` (L19_coreR_of_core), `mem_coreR_iff` (L21_mem_coreR_iff), `diag_tightR` (L22_diag_tightR).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L32_sub_core_maxR.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L32: `sub_core_maxR` -/
 
 namespace TriMarket.Gaps
 

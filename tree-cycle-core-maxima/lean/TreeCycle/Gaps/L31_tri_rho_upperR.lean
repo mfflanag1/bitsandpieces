@@ -3,16 +3,7 @@ import TreeCycle.Gaps.DefsSimplex
 import TreeCycle.Pilot.Main
 import TreeCycle.Gaps.L26_tri_unmatchedR
 
-/-!
-# Gaps lemma L31: `tri_rho_upperR`
-
-Group: realtri. Difficulty guess: medium. Uses: `tri_unmatchedR` (L26_tri_unmatchedR).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L31_tri_rho_upperR.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L31: `tri_rho_upperR` -/
 
 namespace TriMarket.Gaps
 

@@ -4,12 +4,6 @@ import TreeCycle.Pilot.L33_sub_thrCol_good
 /-!
 # Pilot lemma L34: `sub_good_exists`
 
-Group: subsidy. Difficulty guess: easy. Uses: `sub_thrCol_good` (L33_sub_thrCol_good).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L34_sub_good_exists.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot

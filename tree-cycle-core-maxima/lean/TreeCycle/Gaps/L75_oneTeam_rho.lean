@@ -3,16 +3,7 @@ import TreeCycle.Gaps.DefsSimplex
 import TreeCycle.Pilot.Main
 import TreeCycle.Gaps.L73_oneTeam_core
 
-/-!
-# Gaps lemma L75: `oneTeam_rho`
-
-Group: oneteam. Difficulty guess: easy. Uses: `oneTeam_core` (L73_oneTeam_core).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L75_oneTeam_rho.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L75: `oneTeam_rho` -/
 
 namespace TriMarket.Gaps
 

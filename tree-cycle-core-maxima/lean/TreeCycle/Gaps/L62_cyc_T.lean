@@ -7,16 +7,7 @@ import TreeCycle.Gaps.L48_gm_v_univ_eq_of_cover
 import TreeCycle.Gaps.L60_cyc_lift_covers
 import TreeCycle.Gaps.L61_cyc_diag
 
-/-!
-# Gaps lemma L62: `cyc_T`
-
-Group: cycle. Difficulty guess: medium. Uses: `coreR_of_core` (L19_coreR_of_core), `mem_coreR_iff` (L21_mem_coreR_iff), `gm_v_univ_eq_of_cover` (L48_gm_v_univ_eq_of_cover), `cyc_lift_covers` (L60_cyc_lift_covers), `cyc_diag` (L61_cyc_diag).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L62_cyc_T.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L62: `cyc_T` -/
 
 namespace TriMarket.Gaps
 

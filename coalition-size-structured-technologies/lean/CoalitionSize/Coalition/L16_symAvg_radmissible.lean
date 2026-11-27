@@ -9,12 +9,6 @@ import CoalitionSize.Coalition.L15_sum_symAvg
 /-!
 # Coalition skeleton lemma L16: `symAvg_radmissible`
 
-Group: sym. Difficulty guess: medium. Uses: F_perm, symGroup_card_pos, avg_bounds, ract_facts, agg_ract, sum_symAvg.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L16_symAvg_radmissible.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace Coalition

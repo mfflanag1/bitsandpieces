@@ -5,16 +5,7 @@ import TreeCycle.Gaps.L16_isLeximinR_min_ge
 import TreeCycle.Gaps.L73_oneTeam_core
 import TreeCycle.Gaps.L75_oneTeam_rho
 
-/-!
-# Gaps lemma L76: `oneTeam_leximin`
-
-Group: oneteam. Difficulty guess: easy. Uses: `isLeximinR_min_ge` (L16_isLeximinR_min_ge), `oneTeam_core` (L73_oneTeam_core), `oneTeam_rho` (L75_oneTeam_rho).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L76_oneTeam_leximin.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L76: `oneTeam_leximin` -/
 
 namespace TriMarket.Gaps
 

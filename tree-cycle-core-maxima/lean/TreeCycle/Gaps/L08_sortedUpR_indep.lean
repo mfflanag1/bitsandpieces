@@ -2,16 +2,7 @@ import TreeCycle.Gaps.DefsGraph
 import TreeCycle.Gaps.DefsSimplex
 import TreeCycle.Pilot.Main
 
-/-!
-# Gaps lemma L08: `sortedUpR_indep`
-
-Group: realgen. Difficulty guess: medium. Uses: none.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L08_sortedUpR_indep.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L08: `sortedUpR_indep` -/
 
 namespace TriMarket.Gaps
 

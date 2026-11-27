@@ -4,12 +4,6 @@ import CoalitionSize.Coalition.L03_coll_one_mul
 /-!
 # Coalition skeleton lemma L11: `symGroup_card_pos`
 
-Group: sym. Difficulty guess: easy. Uses: coll_one_mul.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L11_symGroup_card_pos.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace Coalition

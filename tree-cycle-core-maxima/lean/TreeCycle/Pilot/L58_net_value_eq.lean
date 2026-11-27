@@ -11,12 +11,6 @@ import TreeCycle.Pilot.L57_net_allowed_biUnion
 /-!
 # Pilot lemma L58: `net_value_eq`
 
-Group: network. Difficulty guess: medium. Uses: `net_total_le` (L48_net_total_le), `net_total_eq` (L50_net_total_eq), `net_teamsOf_matching` (L51_net_teamsOf_matching), `net_trades_in` (L52_net_trades_in), `net_eq_biUnion` (L55_net_eq_biUnion), `net_sum_biUnion` (L56_net_sum_biUnion), `net_allowed_biUnion` (L57_net_allowed_biUnion).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L58_net_value_eq.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot

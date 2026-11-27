@@ -1,15 +1,6 @@
 import ResultsWave1.P6.Skel.Defs
 
-/-!
-# Skeleton lemma L03: `vt_aff`
-
-Group: ray. Difficulty guess: medium. Uses: none.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L03_vt_aff.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L03: `vt_aff` -/
 
 namespace P6.Skel
 

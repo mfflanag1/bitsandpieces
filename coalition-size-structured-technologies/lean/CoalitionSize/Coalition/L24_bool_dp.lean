@@ -4,12 +4,6 @@ import CoalitionSize.Coalition.L20_embed_facts
 /-!
 # Coalition skeleton lemma L24: `bool_dp`
 
-Group: bridge. Difficulty guess: medium. Uses: embed_facts.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L24_bool_dp.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace Coalition

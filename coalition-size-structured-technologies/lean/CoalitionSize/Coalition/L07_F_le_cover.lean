@@ -3,12 +3,6 @@ import CoalitionSize.Coalition.Defs
 /-!
 # Coalition skeleton lemma L07: `F_le_cover`
 
-Group: geom. Difficulty guess: medium. Uses: none.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L07_F_le_cover.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace Coalition

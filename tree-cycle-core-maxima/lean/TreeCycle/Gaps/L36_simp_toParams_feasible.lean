@@ -3,16 +3,7 @@ import TreeCycle.Gaps.DefsSimplex
 import TreeCycle.Pilot.Main
 import TreeCycle.Gaps.L35_simp_toParams_ell
 
-/-!
-# Gaps lemma L36: `simp_toParams_feasible`
-
-Group: simplex. Difficulty guess: medium. Uses: `simp_toParams_ell` (L35_simp_toParams_ell).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L36_simp_toParams_feasible.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L36: `simp_toParams_feasible` -/
 
 namespace TriMarket.Gaps
 

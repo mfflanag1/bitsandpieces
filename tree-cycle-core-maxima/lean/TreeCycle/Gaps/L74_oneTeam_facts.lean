@@ -4,16 +4,7 @@ import TreeCycle.Pilot.Main
 import TreeCycle.Gaps.L46_gm_worth_le_v
 import TreeCycle.Gaps.L73_oneTeam_core
 
-/-!
-# Gaps lemma L74: `oneTeam_facts`
-
-Group: oneteam. Difficulty guess: medium. Uses: `gm_worth_le_v` (L46_gm_worth_le_v), `oneTeam_core` (L73_oneTeam_core).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L74_oneTeam_facts.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L74: `oneTeam_facts` -/
 
 namespace TriMarket.Gaps
 

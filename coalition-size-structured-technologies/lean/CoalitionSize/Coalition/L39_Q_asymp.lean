@@ -4,12 +4,6 @@ import CoalitionSize.Coalition.L38_Q_sq_wallis
 /-!
 # Coalition skeleton lemma L39: `Q_asymp`
 
-Group: asym. Difficulty guess: hard. Uses: Q_sq_wallis.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L39_Q_asymp.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace Coalition

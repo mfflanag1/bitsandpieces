@@ -4,12 +4,6 @@ import TreeCycle.Pilot.DefsCommon
 /-!
 # Pilot lemma L40: `net_mnat_compl`
 
-Group: network. Difficulty guess: medium. Uses: none.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L40_net_mnat_compl.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot

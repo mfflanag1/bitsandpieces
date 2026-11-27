@@ -3,16 +3,7 @@ import TreeCycle.Gaps.DefsSimplex
 import TreeCycle.Pilot.Main
 import TreeCycle.Gaps.L22_diag_tightR
 
-/-!
-# Gaps lemma L23: `tri_core_diagR`
-
-Group: realtri. Difficulty guess: easy. Uses: `diag_tightR` (L22_diag_tightR).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L23_tri_core_diagR.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L23: `tri_core_diagR` -/
 
 namespace TriMarket.Gaps
 

@@ -5,16 +5,7 @@ import TreeCycle.Gaps.L54_lab_card
 import TreeCycle.Gaps.L45_gm_sum_biUnion
 import TreeCycle.Gaps.L66_cyc_matching
 
-/-!
-# Gaps lemma L67: `cyc_unmatched`
-
-Group: cycle. Difficulty guess: hard. Uses: `lab_card` (L54_lab_card), `gm_sum_biUnion` (L45_gm_sum_biUnion), `cyc_matching` (L66_cyc_matching).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L67_cyc_unmatched.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L67: `cyc_unmatched` -/
 
 namespace TriMarket.Gaps
 

@@ -5,16 +5,7 @@ import TreeCycle.Gaps.L16_isLeximinR_min_ge
 import TreeCycle.Gaps.L19_coreR_of_core
 import TreeCycle.Gaps.L26_tri_unmatchedR
 
-/-!
-# Gaps lemma L30: `tri_leximinR`
-
-Group: realtri. Difficulty guess: medium. Uses: `isLeximinR_min_ge` (L16_isLeximinR_min_ge), `coreR_of_core` (L19_coreR_of_core), `tri_unmatchedR` (L26_tri_unmatchedR).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L30_tri_leximinR.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L30: `tri_leximinR` -/
 
 namespace TriMarket.Gaps
 

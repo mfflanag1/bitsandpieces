@@ -6,12 +6,6 @@ import TreeCycle.Pilot.L30_sub_worth_cases
 /-!
 # Pilot lemma L31: `sub_colWit_covers`
 
-Group: subsidy. Difficulty guess: hard. Uses: `sub_spec` (L27_sub_spec), `sub_worth_le_three` (L29_sub_worth_le_three), `sub_worth_cases` (L30_sub_worth_cases).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L31_sub_colWit_covers.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot
@@ -85,6 +79,5 @@ theorem sub_colWit_covers {ℓ : ℕ} {κ : Fin (2 * ℓ + 1) → Fin 3} (hκ : 
           rcases hκ s with ⟨g1, g2⟩ | ⟨g1, g2⟩ | ⟨g1, g2⟩ <;>
             simp only [g1, g2, ↓reduceIte] <;> split_ifs <;> norm_num
       linarith
-
 
 end TriMarket.Pilot

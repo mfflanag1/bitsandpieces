@@ -3,16 +3,7 @@ import TreeCycle.Gaps.DefsSimplex
 import TreeCycle.Pilot.Main
 import TreeCycle.Gaps.L47_gm_mem_core_iff
 
-/-!
-# Gaps lemma L50: `gm_diag_tight`
-
-Group: graph. Difficulty guess: medium. Uses: `gm_mem_core_iff` (L47_gm_mem_core_iff).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L50_gm_diag_tight.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L50: `gm_diag_tight` -/
 
 namespace TriMarket.Gaps
 

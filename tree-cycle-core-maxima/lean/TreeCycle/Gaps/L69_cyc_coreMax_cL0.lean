@@ -8,16 +8,7 @@ import TreeCycle.Gaps.L58_cyc_lift_apply
 import TreeCycle.Gaps.L61_cyc_diag
 import TreeCycle.Gaps.L62_cyc_T
 
-/-!
-# Gaps lemma L69: `cyc_coreMax_cL0`
-
-Group: cycle. Difficulty guess: medium. Uses: `coreR_of_core` (L19_coreR_of_core), `gm_mem_core_iff` (L47_gm_mem_core_iff), `gm_diag_tight` (L50_gm_diag_tight), `cyc_lift_apply` (L58_cyc_lift_apply), `cyc_diag` (L61_cyc_diag), `cyc_T` (L62_cyc_T).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L69_cyc_coreMax_cL0.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L69: `cyc_coreMax_cL0` -/
 
 namespace TriMarket.Gaps
 

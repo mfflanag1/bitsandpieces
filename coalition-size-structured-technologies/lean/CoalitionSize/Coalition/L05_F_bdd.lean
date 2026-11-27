@@ -4,12 +4,6 @@ import CoalitionSize.Coalition.L04_load_sum
 /-!
 # Coalition skeleton lemma L05: `F_bdd`
 
-Group: geom. Difficulty guess: easy. Uses: load_sum.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L05_F_bdd.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace Coalition

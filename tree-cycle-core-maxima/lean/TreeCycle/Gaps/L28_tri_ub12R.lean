@@ -5,16 +5,7 @@ import TreeCycle.Gaps.L21_mem_coreR_iff
 import TreeCycle.Gaps.L23_tri_core_diagR
 import TreeCycle.Gaps.L25_tri_stepR
 
-/-!
-# Gaps lemma L28: `tri_ub12R`
-
-Group: realtri. Difficulty guess: easy. Uses: `mem_coreR_iff` (L21_mem_coreR_iff), `tri_core_diagR` (L23_tri_core_diagR), `tri_stepR` (L25_tri_stepR).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L28_tri_ub12R.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L28: `tri_ub12R` -/
 
 namespace TriMarket.Gaps
 

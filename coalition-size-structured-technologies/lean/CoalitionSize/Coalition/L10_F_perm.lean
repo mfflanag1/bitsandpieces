@@ -5,12 +5,6 @@ import CoalitionSize.Coalition.L09_F_perm_le
 /-!
 # Coalition skeleton lemma L10: `F_perm`
 
-Group: geom. Difficulty guess: easy. Uses: coll_inv, F_perm_le.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L10_F_perm.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace Coalition

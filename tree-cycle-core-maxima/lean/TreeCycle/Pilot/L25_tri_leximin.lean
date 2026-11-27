@@ -7,12 +7,6 @@ import TreeCycle.Pilot.L16_tri_unmatched
 /-!
 # Pilot lemma L25: `tri_leximin`
 
-Group: triangle. Difficulty guess: medium. Uses: `tri_alloc_mem_core` (L09_tri_alloc_mem_core), `tri_phi_psi` (L10_tri_phi_psi), `tri_phi_ge` (L11_tri_phi_ge), `tri_unmatched` (L16_tri_unmatched).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L25_tri_leximin.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot

@@ -3,16 +3,7 @@ import TreeCycle.Gaps.DefsSimplex
 import TreeCycle.Pilot.Main
 import TreeCycle.Gaps.L20_sum_biUnion_membersR
 
-/-!
-# Gaps lemma L33: `sub_lowerR`
-
-Group: realtri. Difficulty guess: medium. Uses: `sum_biUnion_membersR` (L20_sum_biUnion_membersR).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L33_sub_lowerR.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L33: `sub_lowerR` -/
 
 namespace TriMarket.Gaps
 

@@ -2,16 +2,7 @@ import TreeCycle.Gaps.DefsGraph
 import TreeCycle.Gaps.DefsSimplex
 import TreeCycle.Pilot.Main
 
-/-!
-# Gaps lemma L16: `isLeximinR_min_ge`
-
-Group: realgen. Difficulty guess: medium. Uses: none.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L16_isLeximinR_min_ge.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L16: `isLeximinR_min_ge` -/
 
 namespace TriMarket.Gaps
 

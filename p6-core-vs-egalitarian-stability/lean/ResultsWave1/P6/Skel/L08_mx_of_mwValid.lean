@@ -3,16 +3,7 @@ import ResultsWave1.P6.Skel.L01_aff_eval
 import ResultsWave1.P6.Skel.L04_chi_aff
 import ResultsWave1.P6.Skel.L05_nonnegOn_sound
 
-/-!
-# Skeleton lemma L08: `mx_of_mwValid`
-
-Group: ray. Difficulty guess: medium. Uses: `aff_eval` (L01_aff_eval), `chi_aff` (L04_chi_aff), `nonnegOn_sound` (L05_nonnegOn_sound).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L08_mx_of_mwValid.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L08: `mx_of_mwValid` -/
 
 namespace P6.Skel
 

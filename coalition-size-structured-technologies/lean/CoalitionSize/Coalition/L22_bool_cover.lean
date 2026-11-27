@@ -5,12 +5,6 @@ import CoalitionSize.Coalition.L20_embed_facts
 /-!
 # Coalition skeleton lemma L22: `bool_cover`
 
-Group: bridge. Difficulty guess: medium. Uses: le_F, embed_facts.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L22_bool_cover.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace Coalition

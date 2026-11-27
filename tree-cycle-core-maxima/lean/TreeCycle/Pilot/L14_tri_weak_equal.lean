@@ -4,12 +4,6 @@ import TreeCycle.Pilot.L13_tri_core_diag
 /-!
 # Pilot lemma L14: `tri_weak_equal`
 
-Group: triangle. Difficulty guess: medium. Uses: `tri_core_diag` (L13_tri_core_diag).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L14_tri_weak_equal.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot

@@ -1,16 +1,7 @@
 import ResultsWave1.P6.Skel.Defs
 import ResultsWave1.P6.Skel.L27_shift_chi_mx
 
-/-!
-# Skeleton lemma L28: `shift_step`
-
-Group: shift. Difficulty guess: medium. Uses: `shift_chi_mx` (L27_shift_chi_mx).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L28_shift_step.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L28: `shift_step` -/
 
 namespace P6.Skel
 

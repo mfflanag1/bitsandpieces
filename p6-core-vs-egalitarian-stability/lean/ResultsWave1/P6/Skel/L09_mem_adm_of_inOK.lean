@@ -5,16 +5,7 @@ import ResultsWave1.P6.Skel.L04_chi_aff
 import ResultsWave1.P6.Skel.L07_eqOn_sound
 import ResultsWave1.P6.Skel.L08_mx_of_mwValid
 
-/-!
-# Skeleton lemma L09: `mem_adm_of_inOK`
-
-Group: ray. Difficulty guess: medium. Uses: `aff_eval_sum` (L02_aff_eval_sum), `vt_aff` (L03_vt_aff), `chi_aff` (L04_chi_aff), `eqOn_sound` (L07_eqOn_sound), `mx_of_mwValid` (L08_mx_of_mwValid).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L09_mem_adm_of_inOK.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L09: `mem_adm_of_inOK` -/
 
 namespace P6.Skel
 

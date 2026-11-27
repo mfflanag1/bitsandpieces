@@ -2,16 +2,7 @@ import ResultsWave1.P6.Skel.Defs
 import ResultsWave1.P6.Skel.L28_shift_step
 import ResultsWave1.P6.Skel.L29_shift_round
 
-/-!
-# Skeleton lemma L30: `shift_stable`
-
-Group: shift. Difficulty guess: medium. Uses: `shift_step` (L28_shift_step), `shift_round` (L29_shift_round).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L30_shift_stable.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L30: `shift_stable` -/
 
 namespace P6.Skel
 

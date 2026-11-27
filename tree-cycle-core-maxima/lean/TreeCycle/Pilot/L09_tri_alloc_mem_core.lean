@@ -8,12 +8,6 @@ import TreeCycle.Pilot.L08_tri_diag
 /-!
 # Pilot lemma L09: `tri_alloc_mem_core`
 
-Group: triangle. Difficulty guess: easy. Uses: `diag_facts` (L01_diag_facts), `tri_alloc_nonneg` (L05_tri_alloc_nonneg), `tri_cover_weak` (L06_tri_cover_weak), `tri_cover_strong` (L07_tri_cover_strong), `tri_diag` (L08_tri_diag).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L09_tri_alloc_mem_core.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot

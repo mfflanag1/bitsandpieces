@@ -8,16 +8,7 @@ import TreeCycle.Gaps.L67_cyc_unmatched
 import TreeCycle.Gaps.L69_cyc_coreMax_cL0
 import TreeCycle.Gaps.L70_cyc_attain_one
 
-/-!
-# Gaps lemma L71: `cyc_rho_upper`
-
-Group: cycle. Difficulty guess: medium. Uses: `gm_unmatched_le` (L49_gm_unmatched_le), `cyc_T` (L62_cyc_T), `cyc_matching` (L66_cyc_matching), `cyc_unmatched` (L67_cyc_unmatched), `cyc_coreMax_cL0` (L69_cyc_coreMax_cL0), `cyc_attain_one` (L70_cyc_attain_one).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L71_cyc_rho_upper.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L71: `cyc_rho_upper` -/
 
 namespace TriMarket.Gaps
 

@@ -4,12 +4,6 @@ import CoalitionSize.Coalition.L01_coll_perm
 /-!
 # Coalition skeleton lemma L02: `coll_inv`
 
-Group: geom. Difficulty guess: easy. Uses: coll_perm.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L02_coll_inv.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace Coalition

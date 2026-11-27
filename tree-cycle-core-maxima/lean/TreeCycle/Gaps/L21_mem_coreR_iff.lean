@@ -4,16 +4,7 @@ import TreeCycle.Pilot.Main
 import TreeCycle.Gaps.L18_vR_eq
 import TreeCycle.Gaps.L20_sum_biUnion_membersR
 
-/-!
-# Gaps lemma L21: `mem_coreR_iff`
-
-Group: realtri. Difficulty guess: medium. Uses: `vR_eq` (L18_vR_eq), `sum_biUnion_membersR` (L20_sum_biUnion_membersR).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L21_mem_coreR_iff.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L21: `mem_coreR_iff` -/
 
 namespace TriMarket.Gaps
 

@@ -4,12 +4,6 @@ import CoalitionSize.Coalition.L31_prod_head
 /-!
 # Coalition skeleton lemma L32: `ladderVal_diag`
 
-Group: ladder. Difficulty guess: medium. Uses: prod_head.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L32_ladderVal_diag.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace Coalition

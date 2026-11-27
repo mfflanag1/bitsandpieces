@@ -4,12 +4,6 @@ import CoalitionSize.Coalition.L36_Q_sq_lower
 /-!
 # Coalition skeleton lemma L37: `sqrt_le_B`
 
-Group: ladder. Difficulty guess: hard. Uses: Q_sq_lower.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L37_sqrt_le_B.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace Coalition

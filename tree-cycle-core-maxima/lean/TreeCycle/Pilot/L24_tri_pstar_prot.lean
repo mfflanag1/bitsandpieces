@@ -4,12 +4,6 @@ import TreeCycle.Pilot.L04_tri_ell_facts
 /-!
 # Pilot lemma L24: `tri_pstar_prot`
 
-Group: triangle. Difficulty guess: hard. Uses: `tri_ell_facts` (L04_tri_ell_facts).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L24_tri_pstar_prot.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot

@@ -7,12 +7,6 @@ import TreeCycle.Pilot.L34_sub_good_exists
 /-!
 # Pilot lemma L35: `sub_T_eq`
 
-Group: subsidy. Difficulty guess: easy. Uses: `diag_facts` (L01_diag_facts), `sub_colWit_covers` (L31_sub_colWit_covers), `sub_colWit_total` (L32_sub_colWit_total), `sub_good_exists` (L34_sub_good_exists).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L35_sub_T_eq.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot

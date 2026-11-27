@@ -4,16 +4,7 @@ import ResultsWave1.P6.Skel.L07_eqOn_sound
 import ResultsWave1.P6.Skel.L15_itv_meets
 import ResultsWave1.P6.Skel.L16_rayF_eval
 
-/-!
-# Skeleton lemma L17: `piece_claims`
-
-Group: ray. Difficulty guess: medium. Uses: `round_eq` (L13_round_eq), `eqOn_sound` (L07_eqOn_sound), `itv_meets` (L15_itv_meets), `rayF_eval` (L16_rayF_eval).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L17_piece_claims.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L17: `piece_claims` -/
 
 namespace P6.Skel
 

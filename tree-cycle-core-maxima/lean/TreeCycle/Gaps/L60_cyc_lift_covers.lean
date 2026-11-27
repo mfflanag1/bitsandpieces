@@ -5,16 +5,7 @@ import TreeCycle.Gaps.L56_cyc_worth
 import TreeCycle.Gaps.L57_cyc_pay_lift
 import TreeCycle.Gaps.L59_chain_ineq
 
-/-!
-# Gaps lemma L60: `cyc_lift_covers`
-
-Group: cycle. Difficulty guess: hard. Uses: `cyc_worth` (L56_cyc_worth), `cyc_pay_lift` (L57_cyc_pay_lift), `chain_ineq` (L59_chain_ineq).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L60_cyc_lift_covers.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L60: `cyc_lift_covers` -/
 
 namespace TriMarket.Gaps
 

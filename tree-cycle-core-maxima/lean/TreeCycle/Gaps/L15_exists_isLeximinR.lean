@@ -7,16 +7,7 @@ import TreeCycle.Gaps.L10_exists_lexMax
 import TreeCycle.Gaps.L11_lexLtR_trichotomy
 import TreeCycle.Gaps.L14_lexLtR_midpoint
 
-/-!
-# Gaps lemma L15: `exists_isLeximinR`
-
-Group: realgen. Difficulty guess: medium. Uses: `continuous_sortedUpR` (L07_continuous_sortedUpR), `sortedUpR_indep` (L08_sortedUpR_indep), `exists_lexMax` (L10_exists_lexMax), `lexLtR_trichotomy` (L11_lexLtR_trichotomy), `lexLtR_midpoint` (L14_lexLtR_midpoint).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L15_exists_isLeximinR.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L15: `exists_isLeximinR` -/
 
 namespace TriMarket.Gaps
 

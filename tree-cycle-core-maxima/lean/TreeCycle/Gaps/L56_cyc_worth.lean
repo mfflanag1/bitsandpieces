@@ -2,16 +2,7 @@ import TreeCycle.Gaps.DefsGraph
 import TreeCycle.Gaps.DefsSimplex
 import TreeCycle.Pilot.Main
 
-/-!
-# Gaps lemma L56: `cyc_worth`
-
-Group: cycle. Difficulty guess: medium. Uses: none.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L56_cyc_worth.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L56: `cyc_worth` -/
 
 namespace TriMarket.Gaps
 

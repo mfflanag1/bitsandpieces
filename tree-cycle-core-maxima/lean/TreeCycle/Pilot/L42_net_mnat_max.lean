@@ -4,12 +4,6 @@ import TreeCycle.Pilot.DefsCommon
 /-!
 # Pilot lemma L42: `net_mnat_max`
 
-Group: network. Difficulty guess: hard. Uses: none.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L42_net_mnat_max.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot

@@ -8,12 +8,6 @@ import TreeCycle.Pilot.L21_tri_attain2
 /-!
 # Pilot lemma L22: `tri_core_max`
 
-Group: triangle. Difficulty guess: easy. Uses: `tri_ub0` (L17_tri_ub0), `tri_ub12` (L18_tri_ub12), `tri_attain0` (L19_tri_attain0), `tri_attain1` (L20_tri_attain1), `tri_attain2` (L21_tri_attain2).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L22_tri_core_max.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot

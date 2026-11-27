@@ -3,8 +3,6 @@ import ResultsWave1.P6.Translations
 /-!
 # Skeleton definitions for the P6 note (FROZEN: no proofs, definitions only)
 
-This file is hashed by `PILOT/check_lemma.sh`; workers must not edit it.
-
 Paper: `publication_wave_2026-11-09/p6_note_mss/manuscript.tex`. Conventions as in
 `ResultsWave1/P6/*.lean`: players are `Fin 6`, paper player `i` is index `i - 1`.
 

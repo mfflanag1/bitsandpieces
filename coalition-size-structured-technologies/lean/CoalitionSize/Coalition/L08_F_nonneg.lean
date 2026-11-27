@@ -4,12 +4,6 @@ import CoalitionSize.Coalition.L06_le_F
 /-!
 # Coalition skeleton lemma L08: `F_nonneg`
 
-Group: geom. Difficulty guess: easy. Uses: le_F.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L08_F_nonneg.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace Coalition

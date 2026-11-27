@@ -4,12 +4,6 @@ import TreeCycle.Pilot.L16_tri_unmatched
 /-!
 # Pilot lemma L26: `tri_rho_upper`
 
-Group: triangle. Difficulty guess: medium. Uses: `tri_unmatched` (L16_tri_unmatched).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L26_tri_rho_upper.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot

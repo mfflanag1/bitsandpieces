@@ -6,12 +6,6 @@ import TreeCycle.Pilot.L54_net_chain_backward
 /-!
 # Pilot lemma L55: `net_eq_biUnion`
 
-Group: network. Difficulty guess: medium. Uses: `net_chain_forward` (L53_net_chain_forward), `net_chain_backward` (L54_net_chain_backward).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L55_net_eq_biUnion.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot

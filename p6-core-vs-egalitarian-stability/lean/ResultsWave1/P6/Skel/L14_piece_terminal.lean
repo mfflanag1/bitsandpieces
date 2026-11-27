@@ -1,16 +1,7 @@
 import ResultsWave1.P6.Skel.Defs
 import ResultsWave1.P6.Skel.L13_round_eq
 
-/-!
-# Skeleton lemma L14: `piece_terminal`
-
-Group: ray. Difficulty guess: easy. Uses: `round_eq` (L13_round_eq).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L14_piece_terminal.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L14: `piece_terminal` -/
 
 namespace P6.Skel
 

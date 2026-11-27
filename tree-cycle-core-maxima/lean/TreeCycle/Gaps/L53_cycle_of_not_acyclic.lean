@@ -2,16 +2,7 @@ import TreeCycle.Gaps.DefsGraph
 import TreeCycle.Gaps.DefsSimplex
 import TreeCycle.Pilot.Main
 
-/-!
-# Gaps lemma L53: `cycle_of_not_acyclic`
-
-Group: cycle. Difficulty guess: hard. Uses: none.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L53_cycle_of_not_acyclic.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L53: `cycle_of_not_acyclic` -/
 
 namespace TriMarket.Gaps
 

@@ -5,16 +5,7 @@ import ResultsWave1.P6.Skel.L03_vt_aff
 import ResultsWave1.P6.Skel.L04_chi_aff
 import ResultsWave1.P6.Skel.L06_posOn_sound
 
-/-!
-# Skeleton lemma L10: `not_mem_adm_of_clsOK`
-
-Group: ray. Difficulty guess: medium. Uses: `aff_eval` (L01_aff_eval), `aff_eval_sum` (L02_aff_eval_sum), `vt_aff` (L03_vt_aff), `chi_aff` (L04_chi_aff), `posOn_sound` (L06_posOn_sound).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L10_not_mem_adm_of_clsOK.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L10: `not_mem_adm_of_clsOK` -/
 
 namespace P6.Skel
 

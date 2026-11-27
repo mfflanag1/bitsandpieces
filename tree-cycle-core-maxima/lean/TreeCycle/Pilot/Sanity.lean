@@ -60,7 +60,6 @@ theorem l3_market : (∀ i j : Fin 7, subA 3 i j = SubsidyL3.M.A i j ∧ subB 3 
     subC 3 i j = SubsidyL3.M.C i j) ∧ Psp 3 = SubsidyL3.Psp ∧ ∀ i, ystar 3 i = SubsidyL3.ystar i := by
   decide +kernel
 
-
 /-! Small-case checks of pilot lemma statements (evidence that they are true as stated). -/
 
 theorem phi_psi_params_small : (∀ i, phi 1 i = alloc 1 (phiParams 1) i) ∧

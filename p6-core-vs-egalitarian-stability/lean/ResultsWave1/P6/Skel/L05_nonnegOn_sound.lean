@@ -1,15 +1,6 @@
 import ResultsWave1.P6.Skel.Defs
 
-/-!
-# Skeleton lemma L05: `nonnegOn_sound`
-
-Group: ray. Difficulty guess: easy. Uses: none.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L05_nonnegOn_sound.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L05: `nonnegOn_sound` -/
 
 namespace P6.Skel
 

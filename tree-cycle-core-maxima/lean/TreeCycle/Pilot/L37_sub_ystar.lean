@@ -5,12 +5,6 @@ import TreeCycle.Pilot.L29_sub_worth_le_three
 /-!
 # Pilot lemma L37: `sub_ystar`
 
-Group: subsidy. Difficulty guess: medium. Uses: `sub_spec` (L27_sub_spec), `sub_worth_le_three` (L29_sub_worth_le_three).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L37_sub_ystar.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot

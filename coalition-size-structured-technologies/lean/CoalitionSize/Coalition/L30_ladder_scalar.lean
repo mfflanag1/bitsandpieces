@@ -4,12 +4,6 @@ import CoalitionSize.Coalition.L29_lad_prod
 /-!
 # Coalition skeleton lemma L30: `ladder_scalar`
 
-Group: ladder. Difficulty guess: easy. Uses: lad_prod.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L30_ladder_scalar.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace Coalition

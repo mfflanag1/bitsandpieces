@@ -7,16 +7,7 @@ import TreeCycle.Gaps.L51_gm_shift_mem_core
 import TreeCycle.Gaps.L58_cyc_lift_apply
 import TreeCycle.Gaps.L62_cyc_T
 
-/-!
-# Gaps lemma L65: `cyc_pos_alloc`
-
-Group: cycle. Difficulty guess: medium. Uses: `coreR_of_core` (L19_coreR_of_core), `gm_mem_core_iff` (L47_gm_mem_core_iff), `gm_shift_mem_core` (L51_gm_shift_mem_core), `cyc_lift_apply` (L58_cyc_lift_apply), `cyc_T` (L62_cyc_T).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L65_cyc_pos_alloc.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L65: `cyc_pos_alloc` -/
 
 namespace TriMarket.Gaps
 

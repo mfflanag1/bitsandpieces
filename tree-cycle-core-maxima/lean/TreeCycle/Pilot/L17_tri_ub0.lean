@@ -6,12 +6,6 @@ import TreeCycle.Pilot.L16_tri_unmatched
 /-!
 # Pilot lemma L17: `tri_ub0`
 
-Group: triangle. Difficulty guess: medium. Uses: `tri_core_diag` (L13_tri_core_diag), `tri_weak_equal` (L14_tri_weak_equal), `tri_unmatched` (L16_tri_unmatched).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L17_tri_ub0.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot

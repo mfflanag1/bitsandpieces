@@ -3,12 +3,6 @@ import TreeCycle.Pilot.DefsSubsidy
 /-!
 # Pilot lemma L27: `sub_spec`
 
-Group: subsidy. Difficulty guess: medium. Uses: none.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L27_sub_spec.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot
@@ -92,6 +86,5 @@ theorem sub_spec (ℓ : ℕ) :
   · rw [Psp, Finset.sum_image (fun a _ b _ h => hinj a b h)]
     simp [hw, Finset.sum_const, Finset.card_univ, Fintype.card_fin]
     ring
-
 
 end TriMarket.Pilot

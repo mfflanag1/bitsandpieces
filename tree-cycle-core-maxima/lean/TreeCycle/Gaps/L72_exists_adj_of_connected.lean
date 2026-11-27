@@ -2,16 +2,7 @@ import TreeCycle.Gaps.DefsGraph
 import TreeCycle.Gaps.DefsSimplex
 import TreeCycle.Pilot.Main
 
-/-!
-# Gaps lemma L72: `exists_adj_of_connected`
-
-Group: oneteam. Difficulty guess: medium. Uses: none.
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `GAPS/check_lemma.sh` compares it with `GAPS/frozen/L72_exists_adj_of_connected.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L72: `exists_adj_of_connected` -/
 
 namespace TriMarket.Gaps
 

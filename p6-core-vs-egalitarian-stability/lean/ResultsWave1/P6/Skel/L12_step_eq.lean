@@ -3,16 +3,7 @@ import ResultsWave1.P6.Skel.L11_adm_eq
 import ResultsWave1.P6.Skel.L08_mx_of_mwValid
 import ResultsWave1.P6.Skel.L07_eqOn_sound
 
-/-!
-# Skeleton lemma L12: `step_eq`
-
-Group: ray. Difficulty guess: medium. Uses: `adm_eq` (L11_adm_eq), `mx_of_mwValid` (L08_mx_of_mwValid), `eqOn_sound` (L07_eqOn_sound).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L12_step_eq.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L12: `step_eq` -/
 
 namespace P6.Skel
 

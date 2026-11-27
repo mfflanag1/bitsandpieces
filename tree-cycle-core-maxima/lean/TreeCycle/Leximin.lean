@@ -350,7 +350,6 @@ lemma core_nonneg (hnn : ∀ j i, 0 ≤ u j i) {y : ι → ℚ} (hy : y ∈ core
   have := core_ge u hy {i} 0 (fun j => by simpa using hnn j i)
   simpa using this
 
-
 /-- Every convex combination of generators with a common total lies in the core. -/
 lemma comb_mem_core {T : ℚ} (hT : ∀ j, ∑ i, u j i = T) (lam : Fin (k + 1) → ℚ)
     (hl : ∀ j, 0 ≤ lam j) (hs : ∑ j, lam j = 1) :

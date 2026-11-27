@@ -6,12 +6,6 @@ import TreeCycle.Pilot.L47_net_u_le_best_sub
 /-!
 # Pilot lemma L48: `net_total_le`
 
-Group: network. Difficulty guess: easy. Uses: `net_u_le_best` (L46_net_u_le_best), `net_u_le_best_sub` (L47_net_u_le_best_sub).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L48_net_total_le.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
 -/
 
 namespace TriMarket.Pilot

@@ -2,16 +2,7 @@ import ResultsWave1.P6.Skel.Defs
 import ResultsWave1.P6.Skel.L13_round_eq
 import ResultsWave1.P6.Skel.L15_itv_meets
 
-/-!
-# Skeleton lemma L18: `piece_groups`
-
-Group: ray. Difficulty guess: medium. Uses: `round_eq` (L13_round_eq), `itv_meets` (L15_itv_meets).
-
-Fill in the proof. Do not change the statement (from the name up to `:=`): the check
-script `PILOT/check_lemma.sh` compares it with `PILOT/frozen/L18_piece_groups.stmt`.
-Helper lemmas may be added above the main lemma. No `sorry`, `admit`, `native_decide`
-or `axiom`.
--/
+/-! # Lemma L18: `piece_groups` -/
 
 namespace P6.Skel
 
