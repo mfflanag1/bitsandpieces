@@ -1,7 +1,7 @@
 import sys, json
 sys.path.insert(0, '.')
 from gen import *
-hdr = """import ResultsWave1.ExactGames.Rational
+hdr = """import ExactGamesLeximin.ExactGames.Rational
 
 /-!
 # The finite examples of the paper, certified

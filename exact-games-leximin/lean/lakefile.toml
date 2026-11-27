@@ -1,9 +1,9 @@
 name = "exact_games_leximin"
 version = "0.1.0"
-defaultTargets = ["ResultsWave1"]
+defaultTargets = ["ExactGamesLeximin"]
 
 [[lean_lib]]
-name = "ResultsWave1"
+name = "ExactGamesLeximin"
 
 [[require]]
 name = "mathlib"

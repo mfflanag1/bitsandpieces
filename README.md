@@ -30,7 +30,7 @@ Smaller projects, squeezed out when I was running low on usage.
 | [tree-cycle-core-maxima](tree-cycle-core-maxima/) | Protecting individual core maxima in multi-sided assignment markets: cycles, trees and subsidies | games | yes (gaps stated) |
 | [flow-games-side-optimal-core](flow-games-side-optimal-core/) | A flow game with no source-optimal core point, sharp protection for short unit flows, and a K-sector subsidy bound | games | partial |
 | [distance-leximin-leximax](distance-leximin-leximax/) | The distance between the leximin and leximax core allocations | games | partial |
-| [exact-games-leximin](exact-games-leximin/) | When does the leximin core allocation pay every richer group its worth? (exact games) | games | partial |
+| [exact-games-leximin](exact-games-leximin/) | When does the leximin core allocation pay every richer group its worth? (exact games) | games | yes (gaps stated) |
 | [p6-core-vs-egalitarian-stability](p6-core-vs-egalitarian-stability/) | Core stability does not imply egalitarian stability: a sharp six-player counterexample | games | yes (gaps stated) |
 | [coalition-size-structured-technologies](coalition-size-structured-technologies/) | Coalition size and structured technologies in destruction- and withholding-proof production | games | yes (gaps stated) |
 | [efx-chores-two-types](efx-chores-two-types/) | EFX for indivisible chores with two agent types and two costs | games | partial |

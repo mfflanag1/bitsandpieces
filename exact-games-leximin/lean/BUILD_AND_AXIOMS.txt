@@ -1,0 +1,125 @@
+Build and axiom audit, ExactGamesLeximin (27 Nov 2026)
+======================================================
+
+Setup: a scratch copy of this lean/ directory, with .lake/packages linked to an
+already-built Mathlib checkout at the revisions pinned in lake-manifest.json
+(toolchain leanprover/lean4:v4.32.1). Mathlib itself was not rebuilt.
+
+1. lake build (one run, no other builds in parallel)
+   Result: Build completed successfully (8776 jobs).
+   Wall time: 837.47 s (machine heavily loaded, load average about 150).
+   Project modules: 122 .lean files (115 in ExactGames/Skel, 5 earlier ExactGames modules,
+   the root ExactGamesLeximin.lean, and Audit.lean, which is not part of the library).
+   Errors: 0. 'declaration uses sorry' warnings: 0.
+   Linter warnings only (931 in total), by kind:
+      433 This simp argument is unused:
+      233 'X' tactic does nothing
+      210 this tactic is never executed
+       31 Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+       13 `push_neg` has been deprecated. Prefer using `push Not` instead.
+        9 Variable name `X` is not explicitly referenced.
+        2 'first
+
+2. lake env lean Audit.lean (exit 0). Output:
+   'ExactGames.envelope_mem_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.envelope_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.envelope_zeroNormalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.crossing_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.prop_pq1' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.theta_lt_of_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.staged' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.IsLmin.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.ex27_lmin' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.ex27_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.realized_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.realized_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.realized_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.realized_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.split_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.split_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.split_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.exA5_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.exA5_lmin' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.exA5b_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.exA5b_lmin' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.exA5_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.exA5_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.ex27_not_EP' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.fam1m4_not_EP' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.not_exactPartition_of_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.core_bump_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.lemma_reduce_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.prop_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.prop_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.lemma_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.lemma_2_3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.not_ep_of_slack_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.cor_2_6_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.cor_2_6_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.cor_2_6_small_lorenz' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.lemma_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.cor_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.lemma_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.prop_5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.lemma_5_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.prop_5_5_h2' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.prop_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.prop_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.prop_6_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.realized_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.realized_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.realized_6_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.mmin_of_ge4' depends on axioms: [propext, Quot.sound]
+   'ExactGames.Skel.Main.theorem_2_4_if' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.theorem_2_4_only_if' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.theorem_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.lemma_7_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.prop_7_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.prop_7_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.prop_7_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.split_realized_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.split_realized_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.split_realized_B'' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.theorem_2_5_only_if' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Main.theorem_2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.envOf_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.fam1m4_env' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.fam2m2h4_env' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.ex27_env' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.fam3m3h3_env' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.famA22_env' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.famB3_env' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.F1_gen_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.F1_game_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.F1_psi_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.F2_gen_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.F2_game_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.F2_psi_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.F3_gen_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.F3_game_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.F3_psi_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.F3_gen_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.F3_game_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.F3_psi_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.FA_gen_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.FA_game_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.FA_psi_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.FB_gen_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.FB_game_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.FB_psi_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.splitHyp_famA22' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.splitHyp_famB3' depends on axioms: [propext, Classical.choice, Quot.sound]
+   'ExactGames.Skel.Sanity.mmin_values' does not depend on any axioms
+
+   Summary: 90 results audited (31 earlier, 31 in ExactGames.Skel.Main, 28 in
+   ExactGames.Skel.Sanity). Every one depends only on a subset of propext, Classical.choice,
+   Quot.sound. No sorryAx, no other axioms.
+
+3. Source grep over all .lean files (excluding .lake):
+   sorry / admit / native_decide (whole word): 0 hits
+   axiom or opaque declarations: 0 hits
+   implemented_by / extern / unsafe / Lean.ofReduceBool / debug.skipKernelTC: 0 hits
+
+4. python3 gen/check_families.py (finite truth checks of the family lemmas): ALL OK
+5. Regeneration: python3 drive.py out.lean (inside gen/) reproduces ExactGamesLeximin/ExactGames/Examples.lean byte for byte.
