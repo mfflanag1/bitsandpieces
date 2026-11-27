@@ -1,13 +1,14 @@
-Build and axiom report (26 Nov 2026)
+Build and axiom report (27 Nov 2026)
 
-Toolchain: leanprover/lean4:v4.32.1; Mathlib tag v4.32.1.
-Modules: ResultsWave4.FiniteObstruction, ResultsWave4.CoreEnvelope, ResultsWave4.GrandMarginal (Lean library ResultsWave4 of the staging project).
-Command: lake build
-Result: Build completed successfully (8661 jobs).
-Errors: 0. Warnings: linter style warnings only (unused section variables, tactic-sequencing hints).
-Search for sorry / admit / native_decide / axiom declarations in the sources: none found.
+Toolchain: leanprover/lean4:v4.32.1; Mathlib tag v4.32.1 (prebuilt packages, same revisions as lake-manifest.json).
+Library: WithholdingNetworks (126 .lean files: WithholdingNetworks/{FiniteObstruction,CoreEnvelope,GrandMarginal}.lean, 121 files in WithholdingNetworks/Skel/, the root WithholdingNetworks.lean, and Audit.lean).
+Command: lake build, on a fresh copy of this directory.
+Result: Build completed successfully (8780 jobs). Wall time 674 s on a heavily loaded machine.
+Errors: 0. Warnings: 114, all linter or deprecation warnings (unused simp arguments, unreachable tactics, deprecated Mathlib names); none is 'declaration uses sorry'.
+Search of the sources for sorry / admit / native_decide: 0 hits. Axiom declarations: 0.
+gen/table2_gen.py regenerates WithholdingNetworks/Skel/Table.lean byte-identically.
 
-#print axioms for every exported theorem:
+lake env lean Audit.lean (#print axioms for every main theorem):
 'Withholding.FiniteObstruction.avg_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Withholding.FiniteObstruction.avg_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Withholding.FiniteObstruction.finite_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -31,3 +32,29 @@ Search for sorry / admit / native_decide / axiom declarations in the sources: no
 'Withholding.GrandMarginal.U_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Withholding.GrandMarginal.shapley_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Withholding.GrandMarginal.shapley_admissible_minLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.thm41_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.thm41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.prop45_Fd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.prop45_minLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.minLinear_mem_Fd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.propF1a_Fd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.weighted_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.dag_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.dag_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.dag_simple_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.dag_cut_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.thm31_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.thm31_wp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.thm31_wp_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.table2_K_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.table2_K1e3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.table2_K1e4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.table2_K1e6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.table2_K1e9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.table2_K1e12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.table2_K1e24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.table2_K1e50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.table2_K1e100' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.sanity_isFd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.sanity_leo_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Withholding.Skel.sanity_wp_rule' depends on axioms: [propext, Classical.choice, Quot.sound]

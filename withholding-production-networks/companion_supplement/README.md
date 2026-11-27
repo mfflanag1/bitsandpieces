@@ -5,7 +5,7 @@ The 73-page indexed supplement of an earlier manuscript on single-owner incentiv
 **Status.** Each result has a written proof in the document. Those proofs were checked by AI models only, and no human referee has read them. The finite checks below corroborate identities and certificates. They do not prove the universal or asymptotic statements. No error was found in this staging pass, but that pass was only a model spot-check (front matter, cross-references, the Section 9 constants recomputed numerically). It was not a full referee.
 
 ## Contents
-- `supplement.tex`, `supplement.pdf`: the anonymized document. It builds with plain `pdflatex` with no undefined references. The PDF metadata has no author.
+- `supplement.tex`, `supplement.pdf`: the document. It builds with plain `pdflatex` with no undefined references. The PDF metadata has no author.
 - `programs/`: copies of the October 2026 verifiers. They keep their original relative layout, because the runners locate each other by relative path. They need standard-library Python only. `discover_stages.py` is included only because `verify_duals.py` hashes it, and it is never run.
 - `outputs/`: the 26 Nov 2026 run. `RUNLOG.txt` gives each command, its exit code and its time.
 

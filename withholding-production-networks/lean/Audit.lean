@@ -1,0 +1,53 @@
+import WithholdingNetworks
+
+/-! Axioms of every main theorem. Expected for each: propext, Classical.choice, Quot.sound. -/
+
+#print axioms Withholding.FiniteObstruction.avg_admissible
+#print axioms Withholding.FiniteObstruction.avg_invariant
+#print axioms Withholding.FiniteObstruction.finite_obstruction
+#print axioms Withholding.FiniteObstruction.finite_obstruction_d2
+#print axioms Withholding.FiniteObstruction.three_owners_five_quarters
+#print axioms Withholding.FiniteObstruction.dp_frontier_lower
+#print axioms Withholding.CoreEnvelope.core_Pi1
+#print axioms Withholding.CoreEnvelope.core_Pi2
+#print axioms Withholding.CoreEnvelope.envelope_bound
+#print axioms Withholding.CoreEnvelope.envelope_ge
+#print axioms Withholding.CoreEnvelope.envelope_dp
+#print axioms Withholding.CoreEnvelope.envelope_least
+#print axioms Withholding.CoreEnvelope.envelope_of_core_selection
+#print axioms Withholding.GrandMarginal.U_nonneg
+#print axioms Withholding.GrandMarginal.U_dp
+#print axioms Withholding.GrandMarginal.U_withholding
+#print axioms Withholding.GrandMarginal.U_cover
+#print axioms Withholding.GrandMarginal.U_budget_owners
+#print axioms Withholding.GrandMarginal.U_budget_forms
+#print axioms Withholding.GrandMarginal.U_budget_dim
+#print axioms Withholding.GrandMarginal.U_budget
+#print axioms Withholding.GrandMarginal.shapley_admissible
+#print axioms Withholding.GrandMarginal.shapley_admissible_minLinear
+#print axioms Withholding.Skel.thm41_rule
+#print axioms Withholding.Skel.thm41
+#print axioms Withholding.Skel.prop45_Fd
+#print axioms Withholding.Skel.prop45_minLinear
+#print axioms Withholding.Skel.minLinear_mem_Fd
+#print axioms Withholding.Skel.propF1a_Fd
+#print axioms Withholding.Skel.weighted_hierarchy
+#print axioms Withholding.Skel.dag_lower_bound
+#print axioms Withholding.Skel.dag_value
+#print axioms Withholding.Skel.dag_simple_acyclic
+#print axioms Withholding.Skel.dag_cut_count
+#print axioms Withholding.Skel.thm31_c
+#print axioms Withholding.Skel.thm31_wp_lower
+#print axioms Withholding.Skel.thm31_wp_finite
+#print axioms Withholding.Skel.table2_K_small
+#print axioms Withholding.Skel.table2_K1e3
+#print axioms Withholding.Skel.table2_K1e4
+#print axioms Withholding.Skel.table2_K1e6
+#print axioms Withholding.Skel.table2_K1e9
+#print axioms Withholding.Skel.table2_K1e12
+#print axioms Withholding.Skel.table2_K1e24
+#print axioms Withholding.Skel.table2_K1e50
+#print axioms Withholding.Skel.table2_K1e100
+#print axioms Withholding.Skel.sanity_isFd
+#print axioms Withholding.Skel.sanity_leo_rule
+#print axioms Withholding.Skel.sanity_wp_rule

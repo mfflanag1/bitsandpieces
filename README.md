@@ -26,7 +26,7 @@ Smaller projects, squeezed out when I was running low on usage.
 | [dwarf-galaxy-feasibility-negatives](dwarf-galaxy-feasibility-negatives/) | Feasibility negatives for Sculptor, Draco and GD-1 | astro | — |
 | [terminating-nash-shortest-path-games](terminating-nash-shortest-path-games/) | Terminal Nash equilibria in two-person positive shortest-path games (Boros–Elbassioni–Gurvich–Vyalyi Conjectures 2 and 5) | games | partial |
 | [triangle-core-empty](triangle-core-empty/) | Asymptotic core emptiness in a random three-sided assignment market | games | partial |
-| [withholding-production-networks](withholding-production-networks/) | The cost of destruction-proofness and withholding-proofness in production games | games | partial |
+| [withholding-production-networks](withholding-production-networks/) | The cost of destruction-proofness and withholding-proofness in production games | games | yes (gaps stated) |
 | [tree-cycle-core-maxima](tree-cycle-core-maxima/) | Protecting individual core maxima in multi-sided assignment markets: cycles, trees and subsidies | games | yes (gaps stated) |
 | [flow-games-side-optimal-core](flow-games-side-optimal-core/) | A flow game with no source-optimal core point, sharp protection for short unit flows, and a K-sector subsidy bound | games | partial |
 | [distance-leximin-leximax](distance-leximin-leximax/) | The distance between the leximin and leximax core allocations | games | partial |
