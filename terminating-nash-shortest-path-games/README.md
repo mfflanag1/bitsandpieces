@@ -35,7 +35,7 @@ Corrections and clarifications relative to the AI draft:
 
 ## Contents
 
-- `note.tex`, `note.pdf`: the 5-page note, with statement, proof, relation to BEGV, open questions and a verification summary.
+- `note.tex`, `note.pdf`: the revised note, with statement, proof, relation to BEGV, open questions and a verification summary.
 - `lean/`: Lean 4.32.1 + Mathlib.
   - Files: `ResultsNash/Rounding.lean` and `ResultsNash/Limit.lean`.
   - `STATEMENTS.md` maps each Lean name to the mathematics.
@@ -85,14 +85,14 @@ cd ../lean && lake build && lake env lean AxiomCheck.lean
 
 Requirements: Python 3 with numpy, scipy and mpmath. The Lean build uses Mathlib at the revision pinned in `lake-manifest.json`.
 
-## Not done
+## Literature and priority
+
+The manuscript now traces proper Nash-solvability to Boros and Gurvich and the explicit strong Bi-SP conjecture to Gurvich. It compares the fixed-start result with total-reward, absorbing and quantitative reachability theorems. The search found no earlier proof for general finite digraphs in the stated pure stationary strategies. [Theorem-by-theorem comparison, primary sources and search limits](PRIORITY.md)
+
+## Open checks
 
 - **Brouwer in Lean.** Formalizing Brouwer/Kakutani, or the Fink–Takahashi theorem, would take months.
 - **Bi-SP corollary and Remarks 6–7.** These are short paper arguments and are not formalized.
-- **Prior art.**
-  - Searched: arXiv and the web, on 26 Nov 2026; no resolution was found.
-  - Not searched systematically: the stochastic-games literature (vanishing-discount and total-reward games).
-  - Not seen: the full text of the 2026 journal version.
 - **Human read.** No human expert has read the proof.
 
 ## Provenance and AI use

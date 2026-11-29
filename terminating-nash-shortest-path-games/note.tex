@@ -18,7 +18,7 @@
 
 \title{Terminal Nash equilibria in two-person positive shortest path games}
 \author{Maxwell Flanagan}
-\date{26 November 2026 (draft)}
+\date{29 November 2026 (revised draft)}
 
 \begin{document}
 \maketitle
@@ -79,7 +79,7 @@ $P\in P_2(\sigma_1)$, and similarly $P\in P_1(\sigma_2)$.
 
 \section{Proof of Theorem~\ref{thm:main}}
 
-Throughout, $n$ is the number of nonterminal vertices,
+Let $n$ count the nonterminal vertices. Set
 $C=\max_{i,e}r_i(e)$ and $K=\max_{e,i,j}r_j(e)/r_i(e)\ge1$. Both are finite because $G$ is
 finite and the costs are positive. For an arc $e=(v,w)$ we write $\operatorname{tail}e=v$ and
 $\operatorname{head}e=w$. The \emph{owner} of a nonterminal $v$ is the player
@@ -228,18 +228,53 @@ zero-cost cycle, and they recall NE-free examples in that setting
 \cite[Figs.~4--5]{BFGV}. We do not claim it.
 \end{remark}
 
-\section{Relation to \cite{BEGV} and what remains open}
+\section{Relation to earlier results}
 
-\cite{BEGV} prove that a NE (possibly cyclic) always exists and can be computed in
-polynomial time. They also prove that a terminal NE exists if one player cannot force
-$+\infty$ (their Lemma~11), using shortest--longest path potentials and Lemma~9.
-They state the remaining case as Conjectures~2 and~5 (arXiv v4, 21 May 2025; the journal
-version~\cite{BEGVjournal} appeared in 2026). The step added here supplies the potentials in
-that case. They are the limits of discounted equilibrium values, and the limit is finite by
-Lemma~\ref{lem:bound}. The equilibrium constructed from $s$ need not be an
-equilibrium from other initial positions.
+Boros and Gurvich~\cite{BG} studied the same distinction under the name
+\emph{proper Nash-solvability}. They proved existence in play-once games,
+where each player controls a single position, and in special classes with
+costs only on terminal moves. Gurvich~\cite[\S1]{G21} formulated the
+bi-shortest-path conjecture explicitly and distinguished a common finite path
+from a common cyclic outcome. Gurvich and Naumova~\cite[Theorem~3]{GN}
+proved its equivalence to tightness of the corresponding two-person
+shortest-path vector game forms, leaving that tightness question open.
+Theorem~\ref{thm:main} and Corollary~\ref{cor:bisp} thus also answer their
+question for this class.
 
-\emph{Not claimed, or still open:}
+On edge-symmetric graphs the terminal equilibrium was known~\cite{BFGV}.
+On general finite digraphs Boros et al.~\cite{BEGV} gave a polynomial
+algorithm for a possibly cyclic NE and proved terminal existence when at
+least one player can force termination. Their published abstract~\cite{BEGVjournal}
+retains the case in which both players can block termination as a conjecture.
+The new step here is Lemma~\ref{lem:bound}. Comparing the two continuation
+costs on a common discounted play and applying the controller's inequality
+along an arbitrary route to a terminal produces the finite potentials needed
+for the rounding argument of~\cite[Lemma~9]{BEGV}.
+
+Two results use closely related models. Dufour and Prieto-Rumeau~\cite{DPR}
+prove existence of a stationary Markov equilibrium for total expected
+reward under absorption hypotheses. Even their basic absorption condition
+requires finite expected hitting time under every strategy profile
+\cite[Definition~2.3(b), Theorem~3.2, preprint numbering]{DPR}.
+A player who can block all terminals violates that condition from $s$.
+Our bound concerns discounted equilibrium values and permits other profiles
+to cycle forever. The pure stationary saddle-point theorem for total
+effective payoff in~\cite{BEGM} uses a single zero-sum payoff.
+Here each player minimizes a separate cost and both prefer any terminating
+play to a cycle.
+
+Brihaye, Bruy\`ere and De Pril~\cite[Definition~31 and Theorem~32, preprint numbering]{BBDP}
+allow a different positive cost for each player on every edge. Their
+finite-memory equilibrium strategies can switch to a punishment after a
+deviation. Their Lemma~33 already uses the ratio of the largest to the
+smallest local cost to compare paths in a truncated game.
+Lemma~\ref{lem:bound} instead bounds both players' stationary equilibrium
+values uniformly in the discount. Step~4 then assigns one action at each
+vertex of the original graph, including vertices a deviating player might
+revisit. We found no earlier proof of the full fixed-start terminal result
+in the sources examined.
+
+\paragraph{Scope and open questions.}
 \begin{itemize}
 \item \emph{Uniform equilibria.} A single profile that is a NE from every initial
 position need not exist. Boros, Franciosa, Gurvich and Vyalyi \cite[\S1.3, \S6]{BFGV}
@@ -250,18 +285,10 @@ nonterminal starts gives a terminal NE from that start (checked exactly).
 \item \emph{More players.} For $n\ge3$ players even cyclic NE may fail to exist
 \cite{GO}. On symmetric digraphs, terminal NE exist for every $n$ \cite{BFGV}. Which
 other classes of $n$-person games have terminal NE is open as far as we know.
-\item \emph{Computation.} The proof is not constructive (Brouwer, plus a limit). We
-do not know a polynomial algorithm for finding a terminal NE. An unreviewed AI note
-in the project files argues that rounding a single discounted equilibrium, at a
-discount explicitly close to $1$, places the problem in PPAD via Hansen--Nie; we
-have not checked it.
+\item \emph{Computation.} The proof uses a fixed point and a subsequential limit.
+The complexity of finding a terminal NE by this construction remains to be determined.
 \item \emph{Interdiction games} \cite[\S1.6]{BEGV}: we have not examined
 whether the terminal version extends.
-\item \emph{Prior art.} A search of arXiv and the web (26 November 2026) found no
-resolution; the arXiv v4 abstract states that the case is open, and we have not
-seen the full text of the journal version. We have not surveyed the
-stochastic-games literature systematically. The vanishing-discount method itself is
-classical; the ingredients specific to this problem are the comparison bound and the rounding.
 \end{itemize}
 
 \section{Verification}\label{sec:verification}
@@ -298,12 +325,34 @@ Prepared with AI assistance (Anthropic Claude: Claude Opus 5.5; OpenAI Codex: gp
 under the author's direction; not independently refereed. These models reviewed the proof and
 wrote the Lean formalization and the checks.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{BG} E.~Boros and V.~Gurvich, \emph{On Nash-solvability in pure stationary
+strategies of finite games with perfect information which may have cycles},
+Math.\ Social Sci.\ 46 (2003), 207--241.
+\href{https://doi.org/10.1016/S0165-4896(03)00077-5}{Published article}.
+\bibitem{G21} V.~Gurvich, \emph{On Nash-solvability of finite $n$-person shortest
+path games; bi-shortest path conjecture} (2021).
+\href{https://arxiv.org/abs/2111.07177}{arXiv:2111.07177}.
+\bibitem{GN} V.~Gurvich and M.~Naumova, \emph{On Nash-solvability of finite
+two-person tight vector game forms} (2022).
+\href{https://arxiv.org/abs/2204.10241}{arXiv:2204.10241}.
+\bibitem{DPR} F.~Dufour and T.~Prieto-Rumeau, \emph{Nash equilibria for total
+expected reward absorbing Markov games: the constrained and unconstrained cases},
+Appl.\ Math.\ Optim.\ 89 (2024), article 34.
+\href{https://doi.org/10.1007/s00245-023-10095-1}{Published article},
+\href{https://arxiv.org/abs/2305.04514}{arXiv:2305.04514}.
+\bibitem{BEGM} E.~Boros, K.~Elbassioni, V.~Gurvich and K.~Makino,
+\emph{Markov decision processes and stochastic games with total effective payoff},
+in STACS 2015, LIPIcs 30, 103--115.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2015.103}{Proceedings article}.
+\bibitem{BBDP} T.~Brihaye, V.~Bruy\`ere and J.~De Pril,
+\emph{On equilibria in quantitative games with reachability/safety objectives},
+Theory Comput.\ Syst.\ 54 (2014), 150--189. \href{https://doi.org/10.1007/s00224-013-9495-7}{Published article}, \href{https://arxiv.org/abs/1205.4889}{full preprint (2012)}.
 \bibitem{BEGV} E.~Boros, K.~Elbassioni, V.~Gurvich, M.~Vyalyi,
 \emph{Two-person positive shortest path games have Nash equilibria in pure stationary strategies},
 arXiv:2410.09257v4 (2025).
 \bibitem{BEGVjournal} E.~Boros, K.~Elbassioni, V.~Gurvich, M.~Vyalyi, same title,
-Dynamic Games and Applications (2026), doi:10.1007/s13235-026-00699-x.
+Dynamic Games and Applications 16 (2026), 1097--1115. \href{https://doi.org/10.1007/s13235-026-00699-x}{Published article}.
 \bibitem{BFGV} E.~Boros, P.~G.~Franciosa, V.~Gurvich, M.~Vyalyi,
 \emph{Deterministic $n$-person shortest path and terminal games on symmetric digraphs have
 Nash equilibria in pure stationary strategies}, Int.\ J.\ Game Theory 53 (2024) 449--473;
