@@ -1,0 +1,49 @@
+================================================================================
+[TEST 1] EXACT FRACTION VERIFICATION OF ALL REPAIRED TIER 1/2 ENGINES
+================================================================================
+  [1.0] Prop 2.1(1) k-step recursion (j=1..14): invariants exact, r_14 - 1 = 1.024e-08 -> PASS!
+  [1a] NA-BFI-3 (BFI86 §10): X_max^2 == 1 exact; boundary t = 1/6 - 71/75*d exact (ex == 0)!
+  [1b] NA-BFI Thm 1 (BFI86 §8): 200 exact pts verify ex == (5q+r+t+2*TH*max(0,t-q)-2)/2 (zero KS loss on t<=q)!
+  [1c] NA-BFI Thm 4 (BFI86 §11): X_max^2 == 1 exact; 4n+3l=2 boundary ex == 0; interior worst=-0.007000 < 0!
+  [1d] Repaired NA-BFI Thm 5* (requiring q+2r<1): 309 exact (q,r) pairs PASS; corner (1/4,1/4) = 99/284 (0.348592) < 3/8!
+  [1e-T7] Repaired T7+ (TRUE BFI86 §14 params): counterexample +23/960 confirmed; 2988 repaired pts ALL < 0 -> PASS!
+  [1f] Prop 2.3 (All-a NA-Maynard-8.3, TRUE R2=E^2 N^2/(E0^2 N0), 3526 exact cases):
+       worst_b13=-0.000500, worst_neq=-0.001850, worst_n0>0=-0.038525, worst_eq=-0.140875 (ALL < 0!)
+  [1g] p-adic Kloosterman DP repair: 40 pairs (max_err=3.55e-15), terms <= a+2, worst DI9 contraction=-31/64 < 0!
+
+================================================================================
+[TEST 2] THEOREM 1: REPAIRED PART A, LINNIK (y_i>1), FULL CONTINUUM B&B
+================================================================================
+  [2a] Exact Linnik k=7 identities (y_i > 1, 1666 z2-rough ints <= 5000): mu_err=0, Lambda_err=7.11e-15!
+  [2b] Exact Fraction margins for REPAIRED Part A (z1*N^{-e1}), Lemma 6.2, & repaired T7+/M3-5.4: ALL PASS!
+  [2c-comp] FULL CONTINUUM Sub-critical [2d, Band1_lo]            (0.002000..0.165690): 0 SURVIVORS (100% KILLED)!
+  [2c-comp] FULL CONTINUUM Repaired Gap I [Band1_hi, Band2_lo]    (0.169707..0.197970): 0 SURVIVORS (100% KILLED)!
+  [2c-comp] FULL CONTINUUM Repaired Gap II [Band2_hi, Band3_lo]   (0.201230..0.249475): 0 SURVIVORS (100% KILLED)!
+  [2c-band] FULL CONTINUUM Band 1 (near 1/6)    (0.165690..0.169707): m=[4, 5, 6], 100% canonical, max_dev=2.90*d!
+  [2c-band] FULL CONTINUUM Band 2 (near 1/5)    (0.197970..0.201230): m=[4], 100% canonical, max_dev=3.56*d!
+  [2c-band] FULL CONTINUUM Band 3 (near 1/4)    (0.249475..0.250500): m=[4], 100% canonical, max_dev=2.49*d!
+  [2d] (1/4)^4 Barrier [Kim-Sarnak (7/32)]: BFI3=+0.08712, BFI1=+0.00100, BFI5*=+0.09979, M3-5.4=+0.13150, NA-M83=+0.22275, BFI4=+0.00400, BC=+0.21530 (ALL > 0!)
+  [2d] (1/4)^4 Barrier [Ramanujan (0)]: BFI3=+0.08600, BFI1=+0.00100, BFI5*=+0.00300, M3-5.4=+0.13150, NA-M83=+0.22275, BFI4=+0.00400, BC=+0.21530 (ALL > 0!)
+  [2e] Finite-N Q(U0=65, V0=955; N=2^18=262144): pairs=62075, v<=sqrt(N):0, Q=+12428.9==Q_A+Q_B1+Q_B2, |Q|/M_triv=0.00522!
+  [2e] Finite-N Q(U0=105, V0=1699; N=2^10 * 3^6=746496): pairs=178395, v<=sqrt(N):0, Q=+34934.9==Q_A+Q_B1+Q_B2, |Q|/M_triv=0.00432!
+
+================================================================================
+[TEST 3] THEOREM 2: 1D BALANCED WALL alpha_2 = 1/2 & OFF-LINE BV/MLS
+================================================================================
+  [3a] ALL even N        : alpha_1 in (0, 2/3) U (71/96  , 1) | 1D cov=89/96   (92.71%), gap=7/96   (ex==0 at cut)!
+  [3a] Comp beta=1/3     : alpha_1 in (0, 2/3) U (103/144, 1) | 1D cov=137/144 (95.14%), gap=7/144  (ex==0 at cut)!
+  [3a] BalSemi beta=1/2  : alpha_1 in (0, 2/3) U (45/64  , 1) | 1D cov=185/192 (96.35%), gap=7/192  (ex==0 at cut)!
+  [3a] Smooth even N     : alpha_1 in (0, 2/3) U (2/3    , 1) | 1D cov=1       (100.00%), gap=0      (ex==0 at cut)!
+  [3b] Off-line BV / MLS+Poisson proof (323 exact Fraction pts in [2/3, 71/96] x ((2-a1)/3, 1/2)):
+       ALL 323/323 achieve strict power saving (worst = -0.000158 < 0) for ALL even N!
+  [3c] Exact 1D barriers on [2/3, 71/96] x {1/2}: BV wall Q=N^{1/2}, Lem1.2 gap=1/18 (+1/12), BC cap=10/19 (+2/15), KS tie=1!
+  [3d] Finite-N Smooth 200,000 [bal a2=0.50, a1=0.78]          alpha=smooth: S=+919.31, MT=+855.76, rel=0.0743 -> PASS!
+  [3d] Finite-N Smooth 200,000 [bal a2=0.50, a1=0.78]          alpha=mu    : S=-2.37, MT=-6.10, rel=0.0094 -> PASS!
+  [3d] Finite-N 2*99991=199,982 [bal a2=0.50, a1=0.78]         alpha=smooth: S=+526.45, MT=+514.79, rel=0.0227 -> PASS!
+  [3d] Finite-N 2*99991=199,982 [bal a2=0.50, a1=0.78]         alpha=mu    : S=-14.74, MT=-3.79, rel=0.0325 -> PASS!
+  [3d] Finite-N 2*99991=199,982 [off-line a2=0.44, a1=0.70]    alpha=smooth: S=+444.50, MT=+443.68, rel=0.0018 -> PASS!
+  [3d] Finite-N 2*99991=199,982 [off-line a2=0.44, a1=0.70]    alpha=mu    : S=-2.19, MT=-14.79, rel=0.0435 -> PASS!
+
+================================================================================
+ALL VERIFICATION TESTS PASSED in 56.62s (EXIT CODE 0)
+================================================================================

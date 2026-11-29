@@ -1,0 +1,68 @@
+import SmoothShiftedBilinear
+
+/-! Axiom audit of every headline declaration. Run after `lake build`:
+`lake env lean Audit.lean`. Each `#print axioms` must list only a subset of
+`[propext, Classical.choice, Quot.sound]`. -/
+
+set_option pp.fullNames true
+set_option pp.unicode.fun true
+
+-- Headline statement checks (BalancedWall)
+#check @SmoothShiftedBilinear.BalancedWall.prop21_rec_invariants
+#check @SmoothShiftedBilinear.BalancedWall.bfi13_balanced_threshold_iff
+#check @SmoothShiftedBilinear.BalancedWall.balanced_ladder_all_even
+#check @SmoothShiftedBilinear.BalancedWall.balanced_ladder_composite_third
+#check @SmoothShiftedBilinear.BalancedWall.balanced_ladder_semiprime_half
+#check @SmoothShiftedBilinear.BalancedWall.balanced_ladder_smooth
+#check @SmoothShiftedBilinear.BalancedWall.na_abl23_plus_smooth_balanced
+#check @SmoothShiftedBilinear.BalancedWall.naBfi5_corner_99_284
+#check @SmoothShiftedBilinear.BalancedWall.naBfi5_corner_strict_saving
+#check @SmoothShiftedBilinear.BalancedWall.quarter_power_four_barrier
+#check @SmoothShiftedBilinear.BalancedWall.prop23_n0_cancellation
+#check @SmoothShiftedBilinear.BalancedWall.prop23_lemma18_7_d0_contraction
+
+-- Headline statement checks (ParityCounterexample)
+#check @SmoothShiftedBilinear.ParityCounterexample.remark15_bias_eq_one
+#check @SmoothShiftedBilinear.ParityCounterexample.remark15_product_nonneg_on_eight_dvd
+#check @SmoothShiftedBilinear.ParityCounterexample.remark15_beta1_odd_period_involution
+#check @SmoothShiftedBilinear.ParityCounterexample.remark15_beta1_odd_block_sum_zero
+#check @SmoothShiftedBilinear.ParityCounterexample.remark15_coprime_forces_g2_eq_one
+
+-- Complete axiom audit of all declarations in SmoothShiftedBilinear.BalancedWall
+#print axioms SmoothShiftedBilinear.BalancedWall.Theta_eq_two_thetaKS
+#print axioms SmoothShiftedBilinear.BalancedWall.prop21_rec_invariants
+#print axioms SmoothShiftedBilinear.BalancedWall.bfi13_balanced_xmax_sq
+#print axioms SmoothShiftedBilinear.BalancedWall.bfi13_balanced_threshold_iff
+#print axioms SmoothShiftedBilinear.BalancedWall.bfi13_balanced_cutoff_eq_zero
+#print axioms SmoothShiftedBilinear.BalancedWall.balanced_ladder_all_even
+#print axioms SmoothShiftedBilinear.BalancedWall.balanced_ladder_composite_third
+#print axioms SmoothShiftedBilinear.BalancedWall.balanced_ladder_semiprime_half
+#print axioms SmoothShiftedBilinear.BalancedWall.balanced_ladder_smooth
+#print axioms SmoothShiftedBilinear.BalancedWall.na_abl23_plus_smooth_balanced
+#print axioms SmoothShiftedBilinear.BalancedWall.bc_tixti_cap_half
+#print axioms SmoothShiftedBilinear.BalancedWall.bc_tixti_deficit_on_gap
+#print axioms SmoothShiftedBilinear.BalancedWall.ks_tie_all_even
+#print axioms SmoothShiftedBilinear.BalancedWall.ks_tie_general
+#print axioms SmoothShiftedBilinear.BalancedWall.cs_weil_gap_half
+#print axioms SmoothShiftedBilinear.BalancedWall.naBfi5_corner_99_284
+#print axioms SmoothShiftedBilinear.BalancedWall.naBfi5_corner_strict_saving
+#print axioms SmoothShiftedBilinear.BalancedWall.naBfi5_counterexample_q_add_2r_ge_1
+#print axioms SmoothShiftedBilinear.BalancedWall.bc_quarter_barrier_pos
+#print axioms SmoothShiftedBilinear.BalancedWall.quarter_power_four_barrier
+#print axioms SmoothShiftedBilinear.BalancedWall.prop23_n0_cancellation
+#print axioms SmoothShiftedBilinear.BalancedWall.prop23_ks_factor_eq
+#print axioms SmoothShiftedBilinear.BalancedWall.prop23_lemma18_7_cancellation
+#print axioms SmoothShiftedBilinear.BalancedWall.prop23_lemma18_7_d0_contraction
+
+-- Complete axiom audit of all declarations in SmoothShiftedBilinear.ParityCounterexample
+#print axioms SmoothShiftedBilinear.ParityCounterexample.chi4_eq_of_mod_eq
+#print axioms SmoothShiftedBilinear.ParityCounterexample.chi4_periodic
+#print axioms SmoothShiftedBilinear.ParityCounterexample.chi4_add_two
+#print axioms SmoothShiftedBilinear.ParityCounterexample.chi4_mul
+#print axioms SmoothShiftedBilinear.ParityCounterexample.remark15_bias_eq_one
+#print axioms SmoothShiftedBilinear.ParityCounterexample.remark15_product_nonneg_on_eight_dvd
+#print axioms SmoothShiftedBilinear.ParityCounterexample.remark15_beta1_even_mod_zero
+#print axioms SmoothShiftedBilinear.ParityCounterexample.remark15_beta1_odd_period_involution
+#print axioms SmoothShiftedBilinear.ParityCounterexample.remark15_beta1_odd_block_sum_zero
+#print axioms SmoothShiftedBilinear.ParityCounterexample.remark15_coprime_forces_g2_eq_one
+#print axioms SmoothShiftedBilinear.ParityCounterexample.remark15_coprime_eliminates_counterexample

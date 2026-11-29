@@ -1,0 +1,82 @@
+import GoldbachObstructionsII
+
+/-! Axiom audit of every headline declaration in `GoldbachObstructionsII`.
+Run after `lake build`: `lake env lean Audit.lean`.
+Each `#print axioms` must report strictly a subset of
+`[propext, Classical.choice, Quot.sound]`. -/
+
+set_option pp.fullNames true
+set_option pp.unicode.fun true
+
+-- Theorem B (Signed Ihara–Bass Trace Collapse & Exact Rank-1 Saturation)
+#check @GoldbachObstructionsII.SignedIharaBass.gaugeTwist_trace_gram_pow
+#check @GoldbachObstructionsII.SignedIharaBass.even_degree_contraction_gauge_invariant
+#check @GoldbachObstructionsII.SignedIharaBass.signed_ihara_bass_poly
+#check @GoldbachObstructionsII.SignedIharaBass.hashimoto_trace_sq
+#check @GoldbachObstructionsII.SignedIharaBass.hashimoto_trace_pow_four
+#check @GoldbachObstructionsII.SignedIharaBass.chebTraceFormula_one
+#check @GoldbachObstructionsII.SignedIharaBass.chebTraceFormula_two
+#check @GoldbachObstructionsII.SignedIharaBass.complete_bipartite_trace_pow_four
+#check @GoldbachObstructionsII.SignedIharaBass.gTower_two_mul
+#check @GoldbachObstructionsII.SignedIharaBass.gTower_rank_one_box
+#check @GoldbachObstructionsII.SignedIharaBass.gTower_box_trace_saturation
+#check @GoldbachObstructionsII.SignedIharaBass.gTower_rank_one_3tensor
+#check @GoldbachObstructionsII.SignedIharaBass.gTower_box_sharpness_counterexample
+#check @GoldbachObstructionsII.SignedIharaBass.gTower_3tensor_sharpness_counterexample
+#check @GoldbachObstructionsII.SignedIharaBass.f8Int_rank_one_odd
+
+#print axioms GoldbachObstructionsII.SignedIharaBass.gaugeTwist_trace_gram_pow
+#print axioms GoldbachObstructionsII.SignedIharaBass.even_degree_contraction_gauge_invariant
+#print axioms GoldbachObstructionsII.SignedIharaBass.signed_ihara_bass_poly
+#print axioms GoldbachObstructionsII.SignedIharaBass.hashimoto_trace_sq
+#print axioms GoldbachObstructionsII.SignedIharaBass.hashimoto_trace_pow_four
+#print axioms GoldbachObstructionsII.SignedIharaBass.chebTraceFormula_one
+#print axioms GoldbachObstructionsII.SignedIharaBass.chebTraceFormula_two
+#print axioms GoldbachObstructionsII.SignedIharaBass.complete_bipartite_trace_pow_four
+#print axioms GoldbachObstructionsII.SignedIharaBass.gTower_two_mul
+#print axioms GoldbachObstructionsII.SignedIharaBass.gTower_rank_one_box
+#print axioms GoldbachObstructionsII.SignedIharaBass.gTower_box_trace_saturation
+#print axioms GoldbachObstructionsII.SignedIharaBass.gTower_rank_one_3tensor
+#print axioms GoldbachObstructionsII.SignedIharaBass.gTower_box_sharpness_counterexample
+#print axioms GoldbachObstructionsII.SignedIharaBass.gTower_3tensor_sharpness_counterexample
+#print axioms GoldbachObstructionsII.SignedIharaBass.f8Int_rank_one_odd
+
+-- Theorem C Part 1 (Hybrid Odd-Prime-Exact Multiplicative Adversary)
+#check @GoldbachObstructionsII.HybridAdversary.gHybrid_mul
+#check @GoldbachObstructionsII.HybridAdversary.gHybrid_zero_defects
+#check @GoldbachObstructionsII.HybridAdversary.gHybrid_ramare_identity
+#check @GoldbachObstructionsII.HybridAdversary.gHybrid_bilinear_factorization
+#check @GoldbachObstructionsII.HybridAdversary.padic_divisibility_card
+#check @GoldbachObstructionsII.HybridAdversary.localFactor_hasSum
+#check @GoldbachObstructionsII.HybridAdversary.localFactor_real_rat_eq
+#check @GoldbachObstructionsII.HybridAdversary.localFactor_norm_lower_bound
+
+#print axioms GoldbachObstructionsII.HybridAdversary.gHybrid_mul
+#print axioms GoldbachObstructionsII.HybridAdversary.gHybrid_zero_defects
+#print axioms GoldbachObstructionsII.HybridAdversary.gHybrid_ramare_identity
+#print axioms GoldbachObstructionsII.HybridAdversary.gHybrid_bilinear_factorization
+#print axioms GoldbachObstructionsII.HybridAdversary.padic_divisibility_card
+#print axioms GoldbachObstructionsII.HybridAdversary.localFactor_hasSum
+#print axioms GoldbachObstructionsII.HybridAdversary.localFactor_real_rat_eq
+#print axioms GoldbachObstructionsII.HybridAdversary.localFactor_norm_lower_bound
+
+-- Theorem D1 (Takagi Unitary Factorization & Codimension-1 Near-Isometry of K_off^(p))
+#check @GoldbachObstructionsII.TakagiCollar.unitary_sym_block_identities
+#check @GoldbachObstructionsII.TakagiCollar.orthSubspace_finrank
+#check @GoldbachObstructionsII.TakagiCollar.M0_gram_eigen_orth
+#check @GoldbachObstructionsII.TakagiCollar.M0_gram_eigen_parallel
+#check @GoldbachObstructionsII.TakagiCollar.collar_exact_sv_and_near_isometry
+#check @GoldbachObstructionsII.TakagiCollar.card_nonPrin
+#check @GoldbachObstructionsII.TakagiCollar.unitaryUTilde_conjTranspose_mul_self
+#check @GoldbachObstructionsII.TakagiCollar.collarMatrix_eq_U_transpose_D_U
+#check @GoldbachObstructionsII.TakagiCollar.collar_theorem_D1
+
+#print axioms GoldbachObstructionsII.TakagiCollar.unitary_sym_block_identities
+#print axioms GoldbachObstructionsII.TakagiCollar.orthSubspace_finrank
+#print axioms GoldbachObstructionsII.TakagiCollar.M0_gram_eigen_orth
+#print axioms GoldbachObstructionsII.TakagiCollar.M0_gram_eigen_parallel
+#print axioms GoldbachObstructionsII.TakagiCollar.collar_exact_sv_and_near_isometry
+#print axioms GoldbachObstructionsII.TakagiCollar.card_nonPrin
+#print axioms GoldbachObstructionsII.TakagiCollar.unitaryUTilde_conjTranspose_mul_self
+#print axioms GoldbachObstructionsII.TakagiCollar.collarMatrix_eq_U_transpose_D_U
+#print axioms GoldbachObstructionsII.TakagiCollar.collar_theorem_D1

@@ -1,0 +1,844 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,booktabs,array,microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+% Custom lettered statements matching the main structure
+\newtheorem{thmA}{Theorem}
+\renewcommand{\thethmA}{A}
+\newtheorem{thmB}{Theorem}
+\renewcommand{\thethmB}{B}
+\newtheorem{corA}{Corollary}
+\renewcommand{\thecorA}{A.1}
+\newtheorem{speclemma}{Lemma}
+\renewcommand{\thespeclemma}{S\arabic{speclemma}}
+\newcommand{\us}{\textunderscore\allowbreak}
+
+\newcommand{\fS}{\mathfrak{S}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Pm}{P^{-}}
+\newcommand{\Pp}{P^{+}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+
+\title[All-$a$ Dispersion Upgrades and a Fixed-Centre Rough Chen Theorem ($g = 0.21040$)]{Uniform Residue-Class Dispersion Upgrades, the Sharp Prime-Pair Collar $(23/288, 1/10)$, and an Unconditional Fixed-Centre Rough Chen Theorem with Exponent $0.21040$}
+\author{Maxwell Flanagan}
+\date{November 2026}
+
+\begin{document}
+
+\begin{abstract}
+We establish uniform all-residue ($0 < |a| \le C_0 x$) upgrades of dispersion and Kloosterman estimates in arithmetic progressions to large moduli, resting entirely on peer-reviewed published analytic number theory inputs (with zero unrefereed preprints). First, using the oldform Fourier-coefficient factorization of Assing--Blomer--Li without assuming $(a', rs) = 1$, we prove a single-level $|a|$-uniform Deshouillers--Iwaniec estimate (Lemma~\ref{lem:S1}). Inserting Lemma~\ref{lem:S1} into Maynard's dispersion framework together with a pre-Poisson truncation of $d \mid (q, a)$ and flat-phase Bezout separation yields an all-$a$ upgrade of Maynard's trilinear estimate (Theorem~\ref{thm:B}) for all $0 < |a| \le C_0 x$ with \emph{identical} exponent inequalities to the fixed-$a$ theorem. In parallel, we establish an all-$a$ version of the Bombieri--Friedlander--Iwaniec bilinear estimate (Theorem~\ref{thm:A} for factored modulus weights, and its absolute-value Corollary~\ref{cor:A1} at $R = 1$) as well as an exact all-$a$ threshold $2d < t < (25 - 128d)/192$ for the Bombieri--Friedlander--Iwaniec Type~II estimate (Proposition~\ref{prop:41}).
+
+As a first consequence, we prove uniform all-$a$ equidistribution of $\Lambda, \mu, \lambda$ over prime-pair moduli $p_1 p_2 \asymp x^{1/2+d}$ across the collar $q_1 \in (23/288, 1/10)$ strictly breaching $1/12$, and show that the lower endpoint $23/288$ is a sharp barrier for the combined peer-reviewed all-$a$ suite (Theorem~\ref{thm:1}). As a second consequence, inserting Theorem~\ref{thm:B} into Wu's shell double sieve supersedes our previous fixed-centre rough Chen exponent $0.20912$ unconditionally to $g = 0.21040$ (Theorem~\ref{thm:2}): for every sufficiently large even $N$ and every $c < 4.43 \times 10^{-5}$, at least $c\,H(N) = \frac{c}{4}\frac{\fS(N)N}{(\log N)^2}$ primes $p \in [N/2, 3N/4]$ satisfy $N - p = P_2$ with $\Pm(N - p) > N^{0.21040}$, while boosting the certified constant at $g = 0.20912$ by a factor exceeding $89\times$ and eliminating well-factorability requirements on Theorem~\ref{thm:B}'s cells. Goldbach's conjecture remains unproved and no parity-barrier breach is claimed. The exact rational exponent cores are formally verified in Lean~4.32.1 (27 kernel-checked theorems, zero \texttt{sorry}/\texttt{axiom}), and all numerical enclosures are certified via \texttt{python-flint} Arb ball arithmetic and exact-rational branch-and-bound. This work was produced with substantial AI assistance and has not yet been human-refereed; see Section~\ref{sec:status}.
+\end{abstract}
+
+\maketitle
+
+\section*{Introduction}
+
+\subsection*{Overview and main results}
+Equidistribution estimates for arithmetic functions in residue classes $n \equiv a \pmod q$ to moduli $q > x^{1/2}$ split sharply according to whether the residue $a$ is fixed ($|a| = O(1)$, as in Bombieri--Friedlander--Iwaniec~\cite{BFI86} and Maynard~I~\cite{MayI}) or allowed to grow with the summation length ($0 < |a| \le C_0 x$, as needed when $a = N$ is a large even Goldbach centre). In the fixed-centre rough Chen problem, one seeks a lower bound on
+\[
+C_g(N) := \#\bigl\{p \in I \text{ prime} : N - p \text{ is prime, or } N - p = p_1 p_2 \text{ with primes } p_1, p_2 > N^g\bigr\},
+\]
+where $I := [N/2, 3N/4]$ has length $|I| = N/4$, $\fS(N) := 2 \prod_{p > 2}\bigl(1 - \frac{1}{(p-1)^2}\bigr)\prod_{p \mid N,\, p > 2}\frac{p-1}{p-2}$ is the Goldbach singular series, and
+\[
+H(N) := \frac{|I|\,\fS(N)}{(\log N)^2} = \frac{1}{4}\,\frac{\fS(N)\,N}{(\log N)^2}.
+\]
+In our companion note (\texttt{rough-chen-20912}), Wu's form of Chen's double sieve~\cite{Wu04} localised to $I$ combined with Maynard's residue-uniform Type~II estimate~\cite[Proposition~5.3]{MayIII} achieved $g = 0.20912$ with $C_{0.20912}(N) \ge c\,H(N)$ for $c < 1.0126 \times 10^{-4}$, strictly avoiding both fixed-residue estimates beyond level $\frac{1}{2}$ and unrefereed preprints.
+
+The central obstacle to pushing further using only peer-reviewed published literature was that the strongest trilinear dispersion estimate in~\cite{MayI} (Proposition~8.3) and the strongest bilinear Kloosterman estimate in~\cite{BFI86} (Theorem~5*) assumed $|a| = O(1)$. Naively absorbing a large shift $a' \mid a$ into the variable $m = a' m_0$ inside the Deshouillers--Iwaniec bound~\cite[Theorem~9]{DI82} inflates the $C^2 M$ and $C^2 L M / R$ terms by $|a'| \asymp x$, destroying the estimate (at the critical quintuple $(1/5)^5$, the excess exponents over the target $K^2 L^3$ are $+3/10$ and $+1/4$).
+
+The present paper resolves this obstacle from first principles using exclusively peer-reviewed published analytic number theory inputs~\cite{ABL21,AL78,BFI86,BM15,Buchstab,Chen73,DI82,Dr17,FI10,HB82,Iwaniec80,KMV02,KS03,MayI,MayIII,PanDing,Shiu80,Wu04,Y19}. No unrefereed preprints (in particular, zero input from Lichtman's arXiv preprint \texttt{2309.08522}) are used anywhere. Our main results are:
+
+\begin{enumerate}
+\item \textbf{Single-level $|a|$-uniform Deshouillers--Iwaniec bound without $(a', rs) = 1$ (Lemma~\ref{lem:S1}, \S\ref{sec:lemmaS1}):} By observing that~\cite[Lemma~3.1]{ABL21} requires only $(r, s) = 1$ and $(a' n_2, n_1) = 1$---never $(a', rs) = 1$---and that the resulting twist phase is independent of $(Q_1, d, f)$, we decouple $a'$ from $m$ across Maa\ss, holomorphic, and Eisenstein spectra simultaneously at level $rs$, losing only $(a' n_2 / K)^\theta$ ($\theta = 7/64$).
+\item \textbf{All-$a$ upgrade of Maynard~I Proposition~8.3 with zero exponent loss (Theorem~\ref{thm:B}, \S\ref{sec:thmB}):} Combining Lemma~\ref{lem:S1} with a pre-Poisson truncation of $d \mid (q, a)$ at $d \le x^{\eta_0}$ inside $S_4$, flat-phase 1D/3D Bezout partial summation, and zero-$+1$ shrinkage in $K_r$ and $n_2$ produces an exact cancellation in~\cite[Lemma~18.9]{MayI}: the ratio $C D N_5 / (E H_{\max} R_{\max}) \asymp x / (d \log^5 x)$ already paid $x^\theta$ in the fixed-$a$ proof, so both Term~2 and the exceptional factor match~\cite[Proposition~8.3]{MayI} \emph{identically} for all $0 < |a| \le C_0 x$.
+\item \textbf{All-$a$ BFI86 Theorem~5* and exact BFI86 Theorem~3 threshold (Theorem~\ref{thm:A}, Corollary~\ref{cor:A1}, Proposition~\ref{prop:41}, \S\S\ref{sec:thmA}--\ref{sec:prop41}):} Dyadic Mellin flat-phase separation combined with~\cite[Theorem~2.3]{ABL21} upgrades~\cite[Theorem~5*]{BFI86} to all $0 < |a| \le C_0 x$ for factored modulus weights $\gamma_q \lambda_r$ (and for $|\Delta(q; a)|$ at $R = 1$, Corollary~\ref{cor:A1}), and establishes the exact all-$a$ threshold $2d < t < (25 - 128d)/192$ ($25/192$ at $d = 0$) for~\cite[Theorem~3]{BFI86}.
+\item \textbf{Sharp all-$a$ prime-pair equidistribution collar $(23/288, 1/10)$ (Theorem~\ref{thm:1}, \S\ref{sec:thm1}):} Using strictly legal absolute-value engines only (never factored Theorem~\ref{thm:A} at $R > 1$), we prove uniform all-$a$ equidistribution of $\Lambda, \mu, \lambda$ over prime-pair moduli $p_1 p_2 \asymp x^{1/2+d}$ for $q_1 \in (23/288, 1/10)$---strictly breaching $1/12 = 24/288$ with relative span $29/24$ over $(1/12, 1/10)$---and prove via the witness $(\frac{25}{192} + \eps, (\frac{167}{576} - \frac{\eps}{3})^3)$ that $23/288$ is a sharp barrier for the combined peer-reviewed all-$a$ suite.
+\item \textbf{Unconditional fixed-centre rough Chen theorem at $g = 0.21040$ (Theorem~\ref{thm:2}, \S\ref{sec:thm2}):} Keeping Wu's double sieve shell constants ($h_3 = 0.007561690123$, $H_2 = 0.019442025575$), strip parameters ($b = 0.1532$, $a = 0.1898$), and debit parameters ($c = 0.43$, $\Theta_{\cD} = 0.5126$) completely unchanged, inserting Theorem~\ref{thm:B} via a drop-in Lemma~\ref{lem:Mprime} (requiring no Rosser--Iwaniec well-factorability on Theorem~\ref{thm:B}'s cells) boosts the certified constant at $g = 0.20912$ by $> 89.3\times$ (to $[9.042 \times 10^{-3}, 9.613 \times 10^{-3}]$), beats $0.20912$ in both $g$ and $c$ at $g = 0.21036$ ($c < 2.580 \times 10^{-4}$), and certifies the new unconditional exponent $g = 0.21040$ ($c < 4.43 \times 10^{-5}$ in units of $H(N)$, i.e.\ $c/4 < 1.107 \times 10^{-5}$ in units of $\fS(N)N/(\log N)^2$).
+\end{enumerate}
+
+\subsection*{Notation and conventions}
+Throughout, $\theta := 7/64$ denotes the Kim--Sarnak exponent~\cite[Appendix~2, Proposition~2]{KS03}, $z_0 := \exp\bigl((\log x)/(\log\log x)^3\bigr)$ follows~\cite{MayI}, $e(u) := e^{2\pi i u}$, $n \sim N$ denotes the dyadic interval $N < n \le 2N$, $\bar{u}$ denotes the multiplicative inverse of $u$ to the modulus indicated by the denominator, and $\tau_k(n)$ denotes the $k$-fold divisor function ($\tau = \tau_2$). All implied constants in $\ll$ and $O(\cdot)$ may depend on fixed parameters $A, B_0, \eps, C_0$ where indicated, and are completely independent of the residue $a$.
+
+\subsection*{Epistemic boundary}
+Neither Goldbach's conjecture nor any parity-barrier breach is claimed. The algebraic/rational exponent cores are kernel-checked in Lean~4.32.1 (Section~\ref{sec:formal}), and all numerical enclosures are reproduced by a self-contained Python verification script. The analytic proofs themselves are written proofs reviewed by AI systems (including an independent zero-shared-code adversarial audit) and await human specialist refereeing; see Section~\ref{sec:status}.
+
+% ==============================================================================
+\section{Single-Level \texorpdfstring{$|a|$}{|a|}-Uniform Deshouillers--Iwaniec Bound Without \texorpdfstring{$(a', rs) = 1$}{(a', rs) = 1}}\label{sec:lemmaS1}
+% ==============================================================================
+
+\begin{speclemma}\label{lem:S1}
+Let $C_1, L, M_0 \ge 1$, let $a', r, s \in \mathbb{Z}_{\ge 1}$ with $(r, s) = 1$, and let $g_0 \in C_c^\infty([1/10, 10])$ satisfy $\|g_0^{(j)}\|_\infty \ll_j 1$ for every $j \ge 0$. Let $(a_\ell)_{\ell \sim L}$ and $(b_m)_{m \sim M_0}$ be arbitrary complex sequences, and for $n_2 \in \mathbb{Z}_{\ge 1}$ define $\tilde{b}_m(n_2) := b_{m n_2}$ (supported on $m \sim M_0/n_2$). Let $\theta = 7/64$. Then for either choice of sign $\pm$ and any $\eps > 0$,
+\begin{multline}\label{eq:S1}
+\left| \sum_{\ell \sim L} a_\ell \sum_{m \sim M_0} b_m \sum_{\substack{c \sim C_1 \\ (c, r) = 1}} g_0\!\left(\frac{c}{C_1}\right) S(\pm a' m \bar{r}, \ell; s c) \right| \\
+\ll_\eps (a' C_1 L M_0 r s)^\eps (a')^\theta \left(1 + \frac{C_1^2 s^2 r}{a' L M_0}\right)^\theta \|a\|_2 \\
+\times \sum_{\substack{n_2 \mid (a')^\infty \\ n_2 \le 2 M_0}} n_2^\theta \sum_{\substack{K \mid (r s, (a')^\infty) \\ K \mid a' n_2}} K^{-\theta} \|\tilde{b}(n_2)\|_2 \left(C_1^2 s^2 r + a' L M_0 + C_1^2 s L + K \frac{C_1^2 s M_0}{n_2} + K \frac{C_1^2 L M_0}{r n_2}\right)^{1/2}.
+\end{multline}
+Crucially, no coprimality condition between $a'$ and $rs$ is assumed.
+\end{speclemma}
+
+\begin{proof}
+Set $Q := rs$. Since $(r, s) = 1$, the cusps $\mathfrak{a} = \infty$ and $\mathfrak{b} = 1/s$ of $\Gamma_0(Q)$ are inequivalent, with scaling matrices
+\[
+\sigma_\infty = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, \qquad
+\sigma_{1/s} = \frac{1}{\sqrt{r}} \begin{pmatrix} r & 0 \\ r s & 1 \end{pmatrix}
+\]
+(matching~\cite[\S3.2]{ABL21} with $M = Q/s = r$ and~\cite[(4.1)]{Dr17}). Indeed, $\det \sigma_{1/s} = 1$, $\sigma_{1/s}(\infty) = 1/s$, and $\sigma_{1/s} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \sigma_{1/s}^{-1} = \begin{pmatrix} 1 - rs & r \\ -rs^2 & 1 + rs \end{pmatrix}$ generates the stabilizer of $1/s$ in $\Gamma_0(Q)$.
+
+\medskip
+\noindent\emph{Step 1: Exact cusp Kloosterman identity.}
+For $\gamma = \begin{pmatrix} \alpha & \beta \\ r s k & \delta \end{pmatrix} \in \Gamma_0(rs)$, we have
+\[
+\sigma_\infty^{-1} \gamma \sigma_{1/s} = \begin{pmatrix} (\alpha + \beta s)\sqrt{r} & \beta/\sqrt{r} \\ (r k + \delta) s \sqrt{r} & \delta/\sqrt{r} \end{pmatrix}.
+\]
+Put $c := r k + \delta$. Then $\alpha \delta - \beta r s k = 1$ implies $(\delta, r s) = 1$, so $c \equiv \delta \pmod r$ satisfies $(c, r) = 1$, and conversely every $c \ge 1$ with $(c, r) = 1$ occurs in the set of allowed moduli $\cC(\infty, 1/s) = \{c s \sqrt{r} : c \ge 1,\, (c, r) = 1\}$. Moreover, $(\alpha + \beta s)\delta = 1 + \beta(r s k + \delta s) = 1 + \beta c s$, so $\alpha + \beta s \equiv \bar{\delta} \pmod{c s}$. As $\gamma$ ranges over double cosets $\Gamma_\infty \backslash \Gamma_0(rs) / \Gamma_{1/s}$ with lower-left entry $c s \sqrt{r}$, $\delta$ runs over reduced residues modulo $c s$ subject to $\delta \equiv c \pmod r$; since $(c s, r) = 1$, the Chinese Remainder Theorem gives
+\[
+\frac{1}{c s r} \equiv \frac{\bar{r}}{c s} + \frac{\overline{c s}}{r} \pmod{1},
+\qquad
+\frac{\delta}{c s r} \equiv \frac{\delta \bar{r}}{c s} + \frac{c \overline{c s}}{r} \equiv \frac{\delta \bar{r}}{c s} + \frac{\bar{s}}{r} \pmod{1}.
+\]
+Therefore, for every $\ell, n \in \mathbb{Z}$ and $c \ge 1$ with $(c, r) = 1$,
+\begin{equation}\label{eq:cusp-kl}
+S_{\infty, 1/s}(\ell, n; c s \sqrt{r})
+= \sum_{\substack{\delta \pmod{c s} \\ (\delta, c s) = 1}} e\!\left(\ell \frac{\bar{\delta}}{c s} + n \frac{\delta}{c s r}\right)
+= e\!\left(\frac{n \bar{s}}{r}\right) S(n \bar{r}, \ell; s c).
+\end{equation}
+Applying~\eqref{eq:cusp-kl} with $n = \pm a' m$ yields $S(\pm a' m \bar{r}, \ell; s c) = e\!\left(\mp \frac{a' m \bar{s}}{r}\right) S_{\infty, 1/s}(\ell, \pm a' m; c s \sqrt{r})$. Define $b_m^\flat := b_m e\!\left(\mp \frac{a' m \bar{s}}{r}\right)$. Since the twist has modulus~$1$, $|b_m^\flat| = |b_m|$ and $\|\tilde{b}^\flat(n_2)\|_2 = \|\tilde{b}(n_2)\|_2$ for every $n_2 \ge 1$.
+
+\medskip
+\noindent\emph{Step 2: Mellin decoupling and Kuznetsov trace formula.}
+Set $X := \frac{4\pi\sqrt{a' M_0 L}}{C_1 s \sqrt{r}}$ and $g_1(u) := u\,g_0(u) \in C_c^\infty([1/10, 10])$. By Mellin inversion,
+\[
+g_0\!\left(\frac{c}{C_1}\right) = \frac{C_1 s \sqrt{r}}{c s \sqrt{r}} \cdot \frac{1}{2\pi} \int_{-\infty}^{\infty} \widetilde{g_1}(i\tau) \left(\frac{c}{C_1}\right)^{-i\tau} d\tau,
+\]
+where $\widetilde{g_1}(i\tau) = \int_0^\infty g_1(u) u^{i\tau - 1}\,du \ll_A (1 + |\tau|)^{-A}$ for every $A > 0$. Fix a bump function $\omega \in C_c^\infty([1/100, 100])$ with $\omega \equiv 1$ on $[1/20, 20]$. For $\ell \sim L$, $m \sim M_0$, $c \sim C_1$, the ratio $y/X := \frac{4\pi\sqrt{a' m \ell}/(c s \sqrt{r})}{X} = \frac{\sqrt{(m/M_0)(\ell/L)}}{c/C_1}$ lies in $[1/20, 20]$, so
+\[
+\left(\frac{c}{C_1}\right)^{-i\tau} = \Phi_\tau\!\left(\frac{4\pi\sqrt{a' m \ell}}{c s \sqrt{r}}\right) \left(\frac{m}{M_0}\right)^{-i\tau/2} \left(\frac{\ell}{L}\right)^{-i\tau/2},
+\qquad \Phi_\tau(y) := \left(\frac{y}{X}\right)^{i\tau} \omega\!\left(\frac{y}{X}\right).
+\]
+Notice that $\Phi_\tau$ is supported on $[X/100, 100 X]$ and satisfies $\|\Phi_\tau^{(j)}\|_\infty \ll_j (1 + |\tau|)^j X^{-j}$. Writing $a_{\ell,\tau} := a_\ell (\ell/L)^{-i\tau/2}$ and $b_{m,\tau} := b_m^\flat (m/M_0)^{-i\tau/2}$ (so $|a_{\ell,\tau}| = |a_\ell|$ and $|b_{m,\tau}| = |b_m|$), the left-hand side of~\eqref{eq:S1} equals
+\[
+\frac{C_1 s \sqrt{r}}{2\pi} \int_{-\infty}^{\infty} \widetilde{g_1}(i\tau) \left( \sum_{\ell \sim L} a_{\ell,\tau} \sum_{m \sim M_0} b_{m,\tau} \sum_{\substack{\gamma = c s \sqrt{r} \\ (c, r) = 1}} \frac{S_{\infty, 1/s}(\ell, \pm a' m; \gamma)}{\gamma} \Phi_\tau\!\left(\frac{4\pi\sqrt{a' m \ell}}{\gamma}\right) \right) d\tau.
+\]
+Put $P := a' C_1 L M_0 r s$. By rapid decay of $\widetilde{g_1}(i\tau)$, the tail $|\tau| > P^{\eps_1}$ contributes $O(P^{-100})$. Fix $|\tau| \le P^{\eps_1}$ and apply the Kuznetsov trace formula~\cite[Theorem~1]{DI82} for $\Gamma_0(Q)$ with trivial nebentypus $\chi_0$ at cusps $(\infty, 1/s)$: the inner sum decomposes into three spectral contributions (Maa\ss\ cusp forms, holomorphic cusp forms when the sign is $+$, and Eisenstein series), with bilinear spectral kernel $\sqrt{\ell}\,\overline{\rho_{f,\infty}(\ell)} \cdot \sqrt{a' m}\,\rho_{f,1/s}(\pm a' m)$ and its holomorphic/Eisenstein counterparts.
+
+\medskip
+\noindent\emph{Step 3: Factoring $a'$ out of $\sqrt{a' m}\,\rho_{f,1/s}(\pm a' m)$ without $(a', rs) = 1$.}
+We treat the Maa\ss\ spectrum in detail; the holomorphic and Eisenstein spectra are parallel and strictly easier (with Ramanujan exponent $0 \le \theta = 7/64$).
+
+For any nonnegative spectral weight $w_f \ge 0$ on an orthonormal Hecke eigenbasis $\cB(Q)$ of level $Q = rs$ (trivial nebentypus), we follow~\cite[\S3.2, (3.3)--(3.4)]{ABL21}. Write $\cB^*(Q_1, Q)$ for an orthonormal basis of newforms of level $Q_1 \mid Q$ normalized with respect to $\Gamma_0(Q)$, and for $d \mid Q/Q_1$ write $f_d(z) := f(dz)$ (an $L^2(\Gamma_0(Q)\backslash\mathbb{H})$ isometry). By~\cite[\S5]{BM15} (cf.~\cite[(3.3)]{ABL21}), the oldform space $\langle f_d : d \mid Q/Q_1 \rangle$ admits an orthonormal basis $\{f^{(g)} : g \mid Q/Q_1\}$ with $f^{(g)} = \sum_{d \mid g} \xi_g(d) f_d$ and $|\xi_g(d)| \ll_\eps (g/d)^{\theta - 1/2 + \eps} \ll 1$. By Cauchy--Schwarz over $d \mid g$,
+\begin{multline}\label{eq:oldform-cs}
+\sum_{f \in \cB(Q)} w_f \left|\sum_{m \sim M_0} b_{m,\tau} \sqrt{a' m}\,\rho_{f,1/s}(\pm a' m)\right|^2 \\
+\ll_\eps Q^\eps \sum_{Q_1 \mid Q} \sum_{d \mid Q/Q_1} \sum_{f \in \cB^*(Q_1, Q)} w_f \left|\sum_{m \sim M_0} b_{m,\tau} \sqrt{a' m}\,\rho_{f_d,1/s}(\pm a' m)\right|^2.
+\end{multline}
+Decompose each $m \sim M_0$ uniquely as $m = n_1 n_2$ where $n_2 \mid (a')^\infty$ ($n_2 \le 2 M_0$) and $(n_1, a') = 1$, so $(a' n_2, n_1) = 1$.
+
+Now invoke~\cite[Lemma~3.1]{ABL21} with level $Q = rs$, cusp $1/s$ (so $M = Q/s = r$ and $(Q/s, s) = (r, s) = 1$ holds), newform $f \in \cB^*(Q_1, Q)$, divisor $d \mid Q/Q_1$, and coprime integers $(a' n_2, n_1)$. Crucially, \cite[Lemma~3.1]{ABL21} does \emph{not} assume $(a' n_2, Q) = 1$; its sole hypotheses are $f \in \cB^*(Q_1, Q, \chi)$, $d \mid Q/Q_1$, $(Q/s, s) = 1$, and $(a' n_2, n_1) = 1$. Setting $d_1 = (d, s)$, $d_2 = d/d_1$, $P_1 = (d_2 Q_1, s/d_1)$, $P_2 = d_2 Q_1 / P_1 = (d_2 Q_1, r)$, and $L_d := \frac{(s, d) r}{(d Q_1, r)} = \frac{d_1 r}{P_2} \mid rs$, we have
+\[
+K_d := \left(\frac{(s, d) r}{(d Q_1, r)},\, (a' n_2)^\infty\right) = \bigl(L_d,\, (a')^\infty\bigr) \;\Big|\; \bigl(rs,\, (a')^\infty\bigr),
+\]
+and~\cite[Lemma~3.1]{ABL21} gives the exact identity
+\begin{multline}\label{eq:abl31}
+\sqrt{a' n_1 n_2}\,\rho_{f_d, 1/s}(\pm a' n_1 n_2) \\
+= \delta_{K_d \mid a' n_2}\,\lambda_{f, s, d, Q}\!\left(\frac{a' n_2}{K_d}\right) e\!\left(\pm \frac{n_1 (a' n_2 - K_d)\bar{s}}{r}\right) \sqrt{K_d n_1}\,\rho_{f_d, 1/s}(\pm K_d n_1),
+\end{multline}
+where $\lambda_{f, s, d, Q}(u) = \sqrt{u}\,\rho_{g,\infty}(u)$ is the Hecke eigenvalue of the arithmetically normalized newform $g$ of level $Q_1$ attached to $f$ via the Atkin--Lehner operator $W_{P_2/d_2}$~\cite[Proposition~1.5]{AL78}, \cite[Proposition~A.1]{KMV02}. Two exact features hold:
+\begin{enumerate}
+\item \emph{No coprimality $(a' n_2 / K_d, K_d Q_1) = 1$ is needed:} Writing $L_d = K_d L_d'$ with $(L_d', a' n_2) = 1$ in~\cite[Lemma~3.1, eq.~(3.6)]{ABL21}, $(a' n_2 / K_d, n_1 / L_d') = 1$ follows automatically from $(a' n_2, n_1) = 1$, so multiplicativity of $\rho_{g,\infty}$ applies cleanly. Moreover, for any newform $g$ of level $Q_1$ and trivial nebentypus, $|\lambda_g(p^k)| \le (k+1) p^{k\theta}$ for $p \nmid Q_1$ by Kim--Sarnak~\cite[Appendix~2, Proposition~2]{KS03}, and $|\lambda_g(p^k)| \le p^{-k/2} \le 1 \le p^{k\theta}$ for $p \mid Q_1$ by Atkin--Lehner theory~\cite{AL78}. Hence $|\lambda_{f, s, d, Q}(u)| \le \tau(u) u^\theta \ll_\eps u^{\theta+\eps}$ for all $u \ge 1$. Since $K_d \mid a' n_2$, the quotient $u = a' n_2 / K_d \ge 1$ satisfies $(a' n_2 / K_d)^\theta \ge 1$, simultaneously dominating the Maa\ss\ ($\theta = 7/64$), holomorphic ($\theta = 0$), and Eisenstein ($\theta = 0$) bounds.
+\item \emph{Independence of the twist phase from $(Q_1, d, f)$:} In~\cite[proof of Lemma~3.1]{ABL21}, the phase exponent $-u \alpha / (L_d P_2)$ satisfies $-u \alpha / (L_d P_2) \equiv u \bar{s} / r \pmod 1$ whenever $L_d \mid u$, because $P_2 \beta - (s/d_1)\alpha = 1$ gives $-\alpha \equiv \overline{s/d_1} \pmod{P_2}$ and $L_d P_2 = d_1 r$. Thus $e\!\left(\pm \frac{n_1 (a' n_2 - K)\bar{s}}{r}\right)$ depends only on $(a', n_2, K, r, s, n_1)$.
+\end{enumerate}
+
+Substitute~\eqref{eq:abl31} into~\eqref{eq:oldform-cs}, take square roots, and apply Minkowski's inequality in $L^2(\{(Q_1, d, f)\}, w_f)$ over $n_2 \mid (a')^\infty$ ($n_2 \le 2 M_0$):
+\begin{multline*}
+\left(\sum_{f \in \cB(Q)} w_f \left|\sum_{m \sim M_0} b_{m,\tau} \sqrt{a' m}\,\rho_{f,1/s}(\pm a' m)\right|^2\right)^{1/2}
+\ll_\eps (a' Q M_0)^\eps (a')^\theta \sum_{\substack{n_2 \mid (a')^\infty \\ n_2 \le 2 M_0}} n_2^\theta \\
+\times \left( \sum_{\substack{K \mid (rs, (a')^\infty) \\ K \mid a' n_2}} K^{-2\theta} \sum_{\substack{Q_1 \mid Q,\, d \mid Q/Q_1 \\ K_d = K}} \sum_{f \in \cB^*(Q_1, Q)} w_f \left|\sum_{\substack{n_1 \sim M_0/n_2 \\ (n_1, a') = 1}} b_{n_1,\tau}^*(n_2, K) \sqrt{K n_1}\,\rho_{f_d, 1/s}(\pm K n_1)\right|^2 \right)^{1/2},
+\end{multline*}
+where $b_{n_1,\tau}^*(n_2, K) := b_{n_1 n_2, \tau} e\!\left(\pm \frac{n_1 (a' n_2 - K)\bar{s}}{r}\right)$. For each fixed $(Q_1, d)$ with $K_d = K$, the set $\{f_d : f \in \cB^*(Q_1, Q)\}$ is orthonormal in $L^2(\Gamma_0(Q)\backslash\mathbb{H})$ and extends to an orthonormal basis of the space spanned by $\{f_{d'} : f \in \cB^*(Q_1, Q),\, d' \mid Q/Q_1\}$; summing over $Q_1 \mid Q$ and $d \mid Q/Q_1$ with $K_d = K$ (at most $\tau(Q)$ choices of $d$, contributing at most $\tau(Q)^{1/2} \ll_\eps Q^{\eps/2}$ after taking square roots) and using $\bigl(\sum_K Y_K\bigr)^{1/2} \le \sum_K Y_K^{1/2}$ gives
+\begin{multline}\label{eq:spectral-factor}
+\left(\sum_{f \in \cB(Q)} w_f \left|\sum_{m \sim M_0} b_{m,\tau} \sqrt{a' m}\,\rho_{f,1/s}(\pm a' m)\right|^2\right)^{1/2}
+\ll_\eps (a' Q M_0)^\eps (a')^\theta \sum_{\substack{n_2 \mid (a')^\infty \\ n_2 \le 2 M_0}} n_2^\theta \\
+\times \sum_{\substack{K \mid (rs, (a')^\infty) \\ K \mid a' n_2}} K^{-\theta} \left(\sum_{f \in \cB(Q)} w_f \left|\sum_{m_1 \sim K M_0/n_2} b_{m_1}^{**}(n_2, K) \sqrt{m_1}\,\rho_{f,1/s}(\pm m_1)\right|^2\right)^{1/2},
+\end{multline}
+where $b_{m_1}^{**}(n_2, K) := \delta_{K \mid m_1}\delta_{(m_1/K, a') = 1} b_{m_1/K, \tau}^*(n_2, K)$ satisfies $\|b^{**}(n_2, K)\|_2 \le \|\tilde{b}(n_2)\|_2$.
+
+For the holomorphic spectrum, defining $f_d(z) = d^{k/2} f(dz)$ preserves the Petersson norm, \cite{BM15} gives~\eqref{eq:oldform-cs} with $\theta = 0$, and~\cite[Lemmas~3.1--3.2]{ABL21} yield~\eqref{eq:spectral-factor} with $\theta$ replaced by $0$ (dominated by~\eqref{eq:spectral-factor} since $(a' n_2 / K)^\theta \ge 1$). For the Eisenstein spectrum, \cite[\S8.5, \S9.1]{Y19} furnishes the orthogonal basis $\{E_{\chi_1, \chi_1}^{(g)}(z, 1/2 + it) : q_1^2 \mid Q,\, g \mid Q/q_1^2\}$ (trivial nebentypus forces $\chi_1 = \chi_2$ of conductor $q_1$) with Atkin--Lehner pseudo-eigenfunction property, so~\cite[Lemmas~3.1--3.2]{ABL21} yield the continuous-spectrum analogue of~\eqref{eq:spectral-factor}, again dominated by~\eqref{eq:spectral-factor}.
+
+\medskip
+\noindent\emph{Step 4: Spectral large sieve on regular and exceptional spectra.}
+By $(r, s) = 1$, the cusps $\infty$ and $1/s$ of $\Gamma_0(rs)$ satisfy $\mu(\infty) = \mu(1/s) = 1/(rs)$. Hence the Deshouillers--Iwaniec spectral large sieve~\cite[Theorem~2]{DI82} gives, for any $T \ge 1$, any sequence $(c_n)_{n \sim N}$, and $\mathfrak{c} \in \{\infty, 1/s\}$,
+\begin{equation}\label{eq:DI-sieve}
+\sum_{\substack{f \in \cB(Q) \\ |t_f| \le T}} \frac{1}{\cosh(\pi t_f)} \left|\sum_{n \sim N} c_n \sqrt{n}\,\rho_{f,\mathfrak{c}}(\pm n)\right|^2
+\ll_\eps (Q N T)^\eps \left(T^2 + \frac{N}{rs}\right) \|c\|_2^2
+\end{equation}
+(and identically for holomorphic forms $k \le T$ and Eisenstein series $|t| \le T$).
+
+\begin{enumerate}
+\item \emph{Regular spectrum ($t_f \in \mathbb{R}$, holomorphic $k$, Eisenstein $t \in \mathbb{R}$):} By~\cite[Lemma~7.1]{DI82}, the Bessel transforms of $\Phi_\tau$ satisfy $|\Phi_\tau^\pm(t)| \ll (1 + |\tau|)^3 \frac{1 + |\log X|}{1 + X}$ for $|t| \le T_0 := (1 + |\tau|)(1 + X) P^{\eps_1}$ and $O(P^{-100})$ for $|t| > T_0$ (and similarly for $k$). Multiplying by $C_1 s \sqrt{r}$ from Step~2, applying Cauchy--Schwarz over the spectrum, and invoking~\eqref{eq:spectral-factor} on cusp $1/s$ and~\eqref{eq:DI-sieve} on both cusps with $T = T_0$, each $(n_2, K)$-summand is bounded (up to $P^\eps (1 + |\tau|)^{O(1)} (a' n_2/K)^\theta \|a\|_2 \|\tilde{b}(n_2)\|_2$) by
+\[
+\frac{C_1 s \sqrt{r}}{1 + X} \left((1 + X)^2 + \frac{L}{rs}\right)^{1/2} \left((1 + X)^2 + \frac{K M_0 / n_2}{rs}\right)^{1/2}.
+\]
+Squaring and substituting $X^2 \asymp \frac{a' L M_0}{C_1^2 s^2 r}$ yields
+\begin{align*}
+&\frac{\bigl(C_1^2 s^2 r + a' L M_0 + C_1^2 s L\bigr)\bigl(C_1^2 s^2 r + a' L M_0 + K C_1^2 s M_0 / n_2\bigr)}{C_1^2 s^2 r + a' L M_0} \\
+&\quad = C_1^2 s^2 r + a' L M_0 + C_1^2 s L + K \frac{C_1^2 s M_0}{n_2} + \frac{K C_1^4 s^2 L M_0 / n_2}{C_1^2 s^2 r + a' L M_0} \\
+&\quad \le C_1^2 s^2 r + a' L M_0 + C_1^2 s L + K \frac{C_1^2 s M_0}{n_2} + K \frac{C_1^2 L M_0}{r n_2}.
+\end{align*}
+\item \emph{Exceptional spectrum ($t_f = i\kappa_f$, $0 < \kappa_f \le \theta = 7/64$ by~\cite{KS03}):} By~\cite[Lemma~7.1]{DI82}, $|\Phi_\tau^\pm(i\kappa_f)| \ll (1 + |\tau|)^2 \frac{(1 + |\log X|)(1 + X^{-2\kappa_f})}{1 + X} \ll_\eps P^{\eps/4} (1 + |\tau|)^2 \frac{(1 + X^{-2})^\theta}{1 + X}$ (as $X + X^{-1} \ll P^{O(1)}$ gives $1 + |\log X| \ll_\eps P^{\eps/4}$), while $\cosh(\pi i \kappa_f) = \cos(\pi \kappa_f) \asymp 1$. Applying Cauchy--Schwarz with~\eqref{eq:spectral-factor} and~\eqref{eq:DI-sieve} at $T = 1 \le 1 + X$ multiplies the regular-spectrum bound by $P^{\eps/4} \bigl(1 + \frac{C_1^2 s^2 r}{a' L M_0}\bigr)^\theta$.
+\end{enumerate}
+Integrating over $|\tau| \le P^{\eps_1}$ against $\widetilde{g_1}(i\tau) \ll_A (1 + |\tau|)^{-A}$ completes the proof of Lemma~\ref{lem:S1}.
+\end{proof}
+
+% ==============================================================================
+\section{All-\texorpdfstring{$a$}{a} Upgrade of Maynard~I Proposition~8.3}\label{sec:thmB}
+% ==============================================================================
+
+\begin{thmB}\label{thm:B}
+Let $A, B_0, \eps > 0$ and fix any $C_0 \ge 1$. Let $K, L, M \ge x^\eps$ with $K L M \asymp x$, let $x^{1/2}(\log x)^{-A} < Q < x^{7/10 - \eps}$, and assume that $K, L, Q$ satisfy the exact four inequalities of~\cite[Proposition~8.3]{MayI}:
+\begin{equation}\label{eq:thmB-cond}
+Q x^\eps < K L, \qquad Q K < x^{1 - 2\eps}, \qquad K L < \frac{x^{153/224 - 10\eps}}{Q^{1/7}}, \qquad K L^4 < \frac{x^{57/32 - 10\eps}}{Q}.
+\end{equation}
+Let $\eta_k, \lambda_\ell, \beta_m$ be complex sequences with $|\eta_n|, |\lambda_n|, |\beta_n| \le \tau(n)^{B_0}$ such that $\eta_k$ satisfies the Siegel--Walfisz condition~\cite[(6.1)]{MayI} and $\eta_k, \lambda_\ell$ are supported on integers with $\Pm(n) \ge z_0 = \exp\bigl((\log x)/(\log\log x)^3\bigr)$. Define
+\[
+\Delta_B(q; a) := \sum_{k \sim K} \sum_{\ell \sim L} \sum_{m \sim M} \eta_k \lambda_\ell \beta_m \left( \one_{k\ell m \equiv a \pmod q} - \frac{\one_{(k\ell m, q) = 1}}{\varphi(q)} \right).
+\]
+Then uniformly for all nonzero integers $0 < |a| \le C_0 x$,
+\begin{equation}\label{eq:thmB-conc}
+\sum_{\substack{q \sim Q \\ (q, a) = 1}} |\Delta_B(q; a)| \ll_{A, B_0, \eps, C_0} \frac{x}{(\log x)^A},
+\end{equation}
+with implied constant depending at most on $A, B_0, \eps, C_0$ and completely independent of $a$.
+\end{thmB}
+
+\begin{remark}
+Allowing any fixed $C_0 \ge 1$ ensures literal applicability to Theorem~\ref{thm:2} on the shell $y \in [N/4, N/2]$, where $a = N \in [2y, 4y] \le 4y$ ($C_0 = 4$).
+\end{remark}
+
+\begin{proof}
+We trace every occurrence of $a$ throughout~\cite[\S\S8, 14, 18]{MayI} and upgrade each step to uniform validity for all $0 < |a| \le C_0 x$. Throughout the proof, implied constants may depend on $C_0$.
+
+\medskip
+\noindent\emph{Step 1: Excluding $k\ell m = a$, reducing to $1$-bounded coefficients, and $|a|$-uniform divisor moments.}
+First, the single product value $k\ell m = a$ contributes to the left-hand side of~\eqref{eq:thmB-conc} at most
+\[
+\sum_{q \sim Q} \tau_3(|a|)\,\tau(|a|)^{3 B_0}\left(1 + \frac{1}{\varphi(q)}\right) \ll Q x^{o(1)} \ll x^{7/10 - \eps + o(1)} \ll_A \frac{x}{(\log x)^A}.
+\]
+Second, we upgrade~\cite[Lemma~8.9]{MayI} uniformly to $0 < |a| \le C_0 x$: for any subset $\mathcal{A} \subseteq [x, 2x]$ and $Q \le x^{1-\eps}$, removing $n = a$ costs $\ll Q \log x \ll x^{1-\eps/2}$; for $n \in \mathcal{A} \setminus \{a\}$, the shift $u := |n - a| \in [1, (C_0 + 2)x]$ takes each positive integer value at most twice, so H\"older's inequality yields
+\[
+\sum_{\substack{n \in \mathcal{A} \\ n \neq a}} \tau(|n - a|)^2 \le (\#\mathcal{A})^{1-\delta}\left(2 \sum_{1 \le u \le (C_0+2)x} \tau(u)^{2/\delta}\right)^{\delta} \ll_{\delta, C_0} x^\delta (\#\mathcal{A})^{1-\delta} (\log x)^{O_\delta(1)},
+\]
+uniformly for all $0 < |a| \le C_0 x$. Following~\cite[proof of Proposition~8.3]{MayI} (with~\cite[Lemma~13.7]{MayI} for divisor-bound truncation), we reduce~\eqref{eq:thmB-conc} to $1$-bounded sequences $\eta_k, \lambda_\ell, \beta_m$, with $\alpha_n := \sum_{k\ell = n} \eta_k \lambda_\ell$ satisfying Siegel--Walfisz, $|\alpha_n| \le \tau(n)$, $N := KL \in [Q x^\eps, x^{5/8}]$, and $M \asymp x/N \gg x^{3/8}$.
+
+\medskip
+\noindent\emph{Step 2: $|a|$-uniform dispersion reduction and pre-Poisson truncation of $d \mid (q, a)$.}
+We apply~\cite[Proposition~14.4]{MayI} with $D = R = 1$, $\lambda_{q,1,1} = 1$, $\gamma_{q,1}$ the unimodular signs removing $|\Delta_B(q; a)|$, and $E = \max(K^2 L / x^{1-\eps}, 1) \le K L x^{-\eps}/Q$ (noting $KL < x^{5/8}$ and $K < x^{1/2}$ give $E \ll x^{1/8 + \eps}$):
+\begin{itemize}
+\item \emph{Inserting $(e, n) = 1$ in~\cite[proof of Proposition~14.4]{MayI}:} For fixed $e \sim E$ and $f \mid e$ with $f > z_0$, write $m n = f u$ ($u \sim x/f$). Discarding $f u = a$ costs $\ll \tau(|a|) Q x^{o(1)} \ll x^{7/10 + o(1)}$. For $f u \neq a$, set $g := (f, a)$, $f = g f'$, $a = g a'$ (so $(f', a') = 1$); since $(q, a) = 1$ and $q \mid (fu - a)$, we have $q \mid (f' u - a') \neq 0$, where $v := |f' u - a'| \le (C_0 + 2)x/g$ runs over the two residue classes $v \equiv \pm a' \pmod{f'}$. Because $f = g f' \le 2E \ll x^{1/8 + \eps}$, we have $x/g \ge x^{7/8 - \eps} \gg (f')^2 x^{1/2}$, so Shiu's theorem~\cite[Theorem~1]{Shiu80} applies uniformly for all $0 < |a| \le C_0 x$ to give $\sum_{u \sim x/f,\, f' u \neq a'} \tau(|f' u - a'|)^{O_{B_0}(1)} \ll_{C_0} \frac{x/g}{f'}(\log x)^{O_{B_0}(1)} = \frac{x}{f}(\log x)^{O_{B_0}(1)}$.
+\item \emph{$S_1$ and $S_2$ (\cite[Lemmas~14.1--14.2]{MayI}):} Poisson summation in $m$ (\cite[Lemma~13.4]{MayI}) holds for every $a \in \mathbb{Z}$; the resulting error sum $E_1$ is handled in Step~3.
+\item \emph{$S_3 \to S_4$ (\cite[Lemma~14.3]{MayI}):} First remove $m n_1 = a$ or $m n_2 = a$ from $S_3$. There are at most $\tau(|a|) \ll x^{o(1)}$ pairs $(m, n_1)$ with $m n_1 = a$; for each such pair, $q \sim Q$, $e \sim E$, and $n_2 \equiv n_1 \pmod{qe}$ leave at most $EQ(N/(QE) + 1) \ll N + QE \ll N$ choices, contributing $\ll x^{o(1)} N \ll \frac{M N^2}{Q} x^{-3/10 + o(1)}$. For $m n_1 \neq a \neq m n_2$, Cauchy--Schwarz bounds the divisor moment uniformly for all $0 < |a| \le C_0 x$: writing $t = m n_1 \in [MN, 4MN] \setminus \{a\}$,
+\begin{multline*}
+\sum_{\substack{n_1 \sim N,\, m \sim M \\ m n_1 \neq a}} \tau(|m n_1 - a|)^K \tau(n_1)^K \\
+\le \left(\sum_{MN \le t \le 4MN} \tau(t)^{2K+2}\right)^{1/2} \left(2 \sum_{1 \le u \le (C_0 + 5)x} \tau(u)^{2K}\right)^{1/2}
+\ll_{K, C_0} M N (\log x)^{O_K(1)}.
+\end{multline*}
+Hence all coprimality and separation cleanups in~\cite[proof of Lemma~14.3]{MayI} hold uniformly for $0 < |a| \le C_0 x$, leaving
+\[
+S_4 = \sum_{e \sim E} \mu^2(e) \sum_{\substack{q \sim Q \\ (q, a) = 1}} \psi_0\!\left(\frac{q}{Q}\right) \sum_{\substack{n_1, n_2 \sim N \\ (n_1, n_2 q e) = (n_2, n_1 q e) = 1 \\ |n_1 - n_2| \ge N/(\log x)^C \\ n_1 \equiv n_2 \pmod{q e}}} \alpha_{n_1}\alpha_{n_2} \sum_{\substack{m \\ m n_1 \equiv a \pmod q \\ m n_1 \neq a,\, m n_2 \neq a}} \psi_0\!\left(\frac{m}{M}\right).
+\]
+\end{itemize}
+
+Now execute the key pre-Poisson truncation: fix $\eta_0 := \eps / 100$ and expand $\one_{(q, a) = 1} = \sum_{d \mid (q, a)} \mu(d)$ inside $S_4$, splitting $S_4 = S_4^{\le} + S_4^{>}$ according as $d \le x^{\eta_0}$ or $d > x^{\eta_0}$.
+\begin{enumerate}
+\item \emph{Tail $S_4^{>}$ ($d \mid (q, a)$, $d > x^{\eta_0}$):} Since $d \mid q$, $d \mid a$, $(n_1, q) = 1$, and $m n_1 \equiv a \pmod q$, we must have $d \mid m$. Write $m = d m'$ ($m' \sim M/d$; empty if $d > 2M$), $q = d q'$ ($q' \sim Q/d$; empty if $d > 2Q$), and $a = d a'$. Then $q' \mid (m' n_1 - a') \neq 0$, so for fixed $d \mid a$, $m' \sim M/d$, $n_1 \sim N$, $e \sim E$, there are at most $\tau(|m' n_1 - a'|) \ll x^{o(1)}$ choices for $q'$. Given $(e, q', n_1)$, since $n_2 \neq n_1$ satisfies $n_2 \equiv n_1 \pmod{d q' e}$ with $d q' e = q e \asymp Q E$, there are at most $2N/(QE)$ choices for $n_2$ (zero $+1$ term, since $n_2 \neq n_1 \implies q e \le 2N$). Thus
+\begin{equation}\label{eq:S4-tail}
+|S_4^{>}| \ll x^{o(1)} \sum_{\substack{d \mid a \\ d > x^{\eta_0}}} E \cdot N \cdot \frac{M}{d} \cdot \frac{N}{QE}
+= x^{o(1)} \frac{M N^2}{Q} \sum_{\substack{d \mid a \\ d > x^{\eta_0}}} \frac{1}{d}
+\le x^{o(1)} \frac{M N^2}{Q} \frac{\tau(|a|)}{x^{\eta_0}}
+\ll_{C_0} \frac{M N^2}{Q} x^{-9\eta_0/10}.
+\end{equation}
+\item \emph{Poisson summation on $S_4^{\le}$:} Re-inserting $m n_1 = a$ and $m n_2 = a$ into $S_4^{\le}$ costs $\ll x^{o(1)} \sum_{d \mid a,\, d \le x^{\eta_0}} N \ll x^{o(1)} N \ll \frac{M N^2}{Q} x^{-3/10 + o(1)}$. Applying truncated Poisson summation in $m$ (\cite[Lemma~13.4]{MayI}, with $H := Q(\log x)^5 / M \asymp Q N (\log x)^5 / x$) to $S_4^{\le}$ gives:
+\begin{itemize}
+\item \emph{Zero-frequency term $S_5^{\le}$:} Adding back the zero-frequency tail $S_5^{>}$ ($d \mid a$, $d > x^{\eta_0}$) recovers the exact main term $S_5$ of~\cite[Proposition~14.4]{MayI} at tail cost
+\[
+|S_5^{>}| \ll x^{o(1)} M \sum_{\substack{d \mid a \\ d > x^{\eta_0}}} E \cdot \frac{Q}{d} \cdot \frac{1}{Q} \cdot N \cdot \frac{N}{Q E}
+\ll_{C_0} \frac{M N^2}{Q} x^{-9\eta_0/10},
+\]
+leaving $S_5 = S_{\mathrm{MT}} + E_3 + O_A(M N^2 / (Q \log^{2A} x))$ completely independent of $a$.
+\item \emph{Non-zero-frequency term $M E_2^{\le}$:} Identical to~\cite[proof of Lemma~18.4]{MayI} except that the divisor sum $d \mid a$ is already truncated to $d \le x^{\eta_0}$! Consequently, the parameter $R' = d R$ in Step~4 is inflated by at most $x^{\eta_0}$ rather than $|a|$.
+\end{itemize}
+\end{enumerate}
+
+\medskip
+\noindent\emph{Step 3: $|a|$-uniform~\cite[Lemma~18.3]{MayI} ($E_1$) via flat Bezout phase.}
+In $E_1$, Bezout's identity gives $\frac{a h \overline{n_1}}{q} \equiv -\frac{a h \bar{q}}{n_1} + \frac{a h}{n_1 q} \pmod 1$. For $|h| \le H_1 = Q N (\log x)^5 / x$, $n_1 \sim N$, $q \sim Q$, and $0 < |a| \le C_0 x$, the residual phase is flat:
+\begin{equation}\label{eq:flat-E1}
+\left|\frac{a h}{n_1 q}\right| \ll \frac{|a| \cdot (Q N (\log x)^5 / x)}{N Q} = \frac{|a|}{x}(\log x)^5 \le C_0 (\log x)^5.
+\end{equation}
+Instead of the fixed-$a$ Taylor approximation in~\cite[proof of Lemma~18.3]{MayI}, keep $e\!\left(\frac{a h}{n_1 q}\right)$ inside the smooth weight in $q' = q/(f_1 f_2)$:
+\[
+\frac{\partial}{\partial q'}\left[\frac{1}{(q')^2}\psi_0\!\left(\frac{q' f_1 f_2}{Q}\right)\widehat{\psi}_0\!\left(\frac{-h M}{q' f_1 f_2}\right) e\!\left(\frac{a h}{n_1 q' f_1 f_2}\right)\right] \ll_{C_0} \frac{(\log x)^5}{(q')^3}.
+\]
+Partial summation in $q'$ therefore loses only $(\log x)^5$ (zero power of $x$). Applying~\cite[Lemma~16.1]{MayI} bounds $\sum_{q'} e(a h f_1 f_2 \overline{q'}/n_1)$ by $O(N^{1/2 + o(1)} + Q N^{-1}(a h, n_1))$ (keeping $a$ inside the gcd), and summing over $n_1 \sim N$ uses
+\[
+\sum_{n_1 \sim N} (a h, n_1) \le \sum_{g \mid a h} g \cdot \frac{2N}{g} = 2N\tau(|a h|) \ll_{C_0} x^{o(1)} N,
+\]
+uniformly for all $0 < |a| \le C_0 x$. Hence $E_1 \ll_{C_0} N^2 / (Q x^\eps)$ whenever $N^{3/2} < x^{1 - 2\eps}$ and $Q < x^{1 - 2\eps}$ (satisfied since $N \ll x^{5/8}$ and $Q < x^{7/10}$).
+
+\medskip
+\noindent\emph{Step 4: $|a|$-uniform~\cite[Lemma~18.4]{MayI} ($E_2^{\le}$) via 3D partial summation.}
+In $E_2^{\le}$ ($d \mid a$, $d \le x^{\eta_0}$), changing variables from $q$ to $r := (n_1 - n_2)/(q e)$ (so $R \in \bigl[\frac{N}{10 Q E (\log x)^C}, \frac{10 N}{Q E}\bigr]$ and $q = (n_1 - n_2)/(re)$) converts the Bezout residual factor $e\!\left(\frac{a h}{n_1 q}\right)$ into
+\[
+F_{\mathrm{Bez}}(h, n_2, e) := e\!\left(\frac{a h r e}{n_1 (n_1 - n_2)}\right).
+\]
+On the support $|h| \le H = Q N (\log x)^5 / x$, $|n_1 - n_2| \ge N/(\log x)^C$, $n_1 \sim N$, $r \sim R \le 10 N / (Q E)$, $e \sim E$, and $0 < |a| \le C_0 x$, we have
+\[
+\left|\frac{a h r e}{n_1 (n_1 - n_2)}\right| \ll \frac{|a| \cdot (Q N (\log x)^5 / x) \cdot (N / Q)}{N \cdot (N/(\log x)^C)} = \frac{|a|}{x}(\log x)^{C+5} \le C_0 (\log x)^{C+5}.
+\]
+Hence the mixed partial derivatives in $(h, n_2, e)$ satisfy
+\begin{multline*}
+\frac{\partial^{j_1 + j_2 + j_3}}{\partial h^{j_1}\partial n_2^{j_2}\partial e^{j_3}}\left[\frac{r e}{n_1 - n_2}\psi_0\!\left(\frac{n_1 - n_2}{e r Q}\right)\widehat{\psi}_0\!\left(\frac{-h M r e}{n_1 - n_2}\right) F_{\mathrm{Bez}}(h, n_2, e)\right] \\
+\ll_{j_1, j_2, j_3, C_0} \frac{(\log x)^{O(C)}}{Q}|h|^{-j_1}|n_2|^{-j_2}|e|^{-j_3}
+\end{multline*}
+for $j_1, j_2, j_3 \in \{0, 1\}$. Three-dimensional partial summation in $(h, n_2, e)$ separates $(h, n_2, e)$ from $(r, n_1)$ at cost only $(\log x)^{O(C)}$. Continuing verbatim through~\cite[proof of Lemma~18.4]{MayI}---setting $r' = r d$ and $a' = |a|/d \le C_0 x / d$ (so $a' r' = |a| r$) with $R' = d R \le 10 d N / (Q E) \le 10 x^{\eta_0} N / (Q E)$---recovers the reduction of~\cite[Lemma~18.4]{MayI} with $d \le x^{\eta_0}$.
+
+\medskip
+\noindent\emph{Step 5: $|a|$-uniform~\cite[Lemmas~18.5, 18.6, 18.7]{MayI} via Lemma~\ref{lem:S1}.}
+Write $(C, D, K_5, E, H', N_5)$ for the six parameters of~\cite[Lemma~18.5]{MayI} to avoid clashing with $(K, L, N)$ above.
+\begin{enumerate}
+\item \emph{Lemma~18.5 (\cite[proof of Lemma~18.5]{MayI}):} The diagonal $B_1'$ is independent of $a'$. In the zero-frequency Ramanujan sum $B_3'$, since $(c, n_1 n_2 e_1' e_2') = 1$ and $h_1 e_1' n_2 \neq h_2 e_2' n_1$, we have $(c, r_{\mathrm{ram}}) = (c, a'(h_1 e_1' n_2 - h_2 e_2' n_1))$, and
+\[
+\sum_{c \sim C} (c, a'(h_1 e_1' n_2 - h_2 e_2' n_1)) \le 2C\tau(|a'(h_1 e_1' n_2 - h_2 e_2' n_1)|) \ll_{C_0} x^{o(1)} C,
+\]
+uniformly for all $0 < a' \le C_0 x$, giving $B_3' \ll_{C_0} x^{o(1)}(D H^2 N_5^2 + D H^2 K_5 N_5)$. The algebraic passage $B_4' \to B_{\neq}'' + B_{=}''$ is independent of $a'$; crucially, we \emph{explicitly retain} the coprimality condition $(e_1' e_2', s_1 s_2) = 1$ already present in $B_5'$ of~\cite[proof of Lemma~18.5]{MayI}, so together with $(n_1 n_2, s_1 s_2) = 1$ we literally have $(r_2, s_1 s_2) = 1$ in $B_{\neq}''$ and $(r, s_1 s_2) = 1$ in $B_{=}''$ as required by Lemma~\ref{lem:S1}.
+
+\item \emph{All-$a$ Lemma~18.6 ($B_{\neq}''$):} From~\cite[proof of Lemma~18.6]{MayI} (retaining $(e_1' e_2', s_1 s_2) = 1$), we have $r_2 = n_0 n_1' n_2' e_1' e_2' \sim R_{\mathrm{kl}} \asymp \frac{E^2 N_5^2}{E_0^2 N_0}$, $s = s_1 s_2 \in (S, 4S]$ ($S := S_1 S_2$), $(r_2, s) = 1$, $c' \sim C_1 := C/S$, $(c', r_2) = 1$, $m_0 := h_1 e_1' n_2' - h_2 e_2' n_1' \sim M_0 \ll \frac{E H' N_5}{E_0 N_0}$ (keeping $a'$ factored out), $\ell \sim L_{\mathrm{kl}} \ll \frac{C E^2 K_5 (\log x)^5}{D E_0}$, and inner sum
+\[
+B_3'' = \sum_{m_0 \sim M_0} b_{m_0} \sum_{\ell \sim L_{\mathrm{kl}}} e(\ell\vartheta) \sum_{\substack{c' \sim C_1 \\ (c', r_2) = 1}} g_0\!\left(\frac{c'}{C_1}\right) S(\pm a' m_0 \overline{r_2}, \ell; s c'),
+\qquad b_{m_0} := \sum_{\substack{h_1, h_2 \sim H' \\ h_1 e_1' n_2' - h_2 e_2' n_1' = \pm m_0}} \xi.
+\]
+Apply Lemma~\ref{lem:S1} (\eqref{eq:S1}, with $C_1 s \asymp C$, $\|a\|_2 \asymp L_{\mathrm{kl}}^{1/2}$):
+\begin{multline*}
+|B_3''| \ll_\eps x^\eps (a')^\theta \left(1 + \frac{C^2 R_{\mathrm{kl}}}{a' L_{\mathrm{kl}} M_0}\right)^\theta L_{\mathrm{kl}}^{1/2} \sum_{\substack{n_2 \mid (a')^\infty \\ n_2 \le 2 M_0}} n_2^\theta \sum_{\substack{K \mid (r_2 s, (a')^\infty) \\ K \mid a' n_2}} K^{-\theta} \|\tilde{b}(n_2)\|_2 \\
+\times \left(C^2 R_{\mathrm{kl}} + a' L_{\mathrm{kl}} M_0 + \frac{C^2 L_{\mathrm{kl}}}{S} + K\frac{C^2 M_0}{S n_2} + K\frac{C^2 L_{\mathrm{kl}} M_0}{S^2 R_{\mathrm{kl}} n_2}\right)^{1/2}.
+\end{multline*}
+Now sum over the outer variables $(s_1, s_2, k', e_0', e_1', e_2', n_0, n_1', n_2')$. Because $(r_2, s) = 1$, every $K \mid (r_2 s, (a')^\infty)$ factors uniquely as $K = K_r K_s$ with $K_r := (K, r_2) \mid (a')^\infty$ and $K_s := (K, s) \mid (a')^\infty$. Pull the $(n_2, K_r, K_s)$ sums outside:
+\begin{itemize}
+\item \emph{Cancellation of $K_s$:} Since $K_s \mid s = s_1 s_2 \in (S, 4S]$, we have $K_s \le 4S$, so $K_s/S \le 4$ and $K_s/S^2 \le 4/S \le 4$, cancelling $K_s$ completely from Terms~4 and~5 and leaving $K_s^{-\theta}$ outside.
+\item \emph{Exact $1/K_r$ outer shrinkage (zero $+1$ term):} Imposing $K_r \mid r_2 = n_0 n_1' n_2' e_1' e_2'$ splits into at most $\tau_5(K_r) \ll x^{o(1)}$ factorizations $K_r = k_0 k_1 k_2 k_3 k_4$ with $k_0 \mid n_0$, $k_1 \mid n_1'$, $k_2 \mid n_2'$, $k_3 \mid e_1'$, $k_4 \mid e_2'$. Counting the five free positive dyadic variables $(n_0, n_1', n_2', e_1', e_2')$ first gives at most $2X/k_i$ multiples in $(X, 2X]$ (zero $+1$ term, since $k_i > 2X$ yields $0$ multiples). Then $n_1' \neq n_2'$ forces $s_1 s_2 k' e_0' \mid |n_1' - n_2'| \neq 0$, leaving at most $\tau_5(|n_1' - n_2'|) \ll x^{o(1)}$ choices for $(s_1, s_2, k', e_0')$. Therefore
+\begin{equation}\label{eq:Kr-shrink}
+\#\{\text{outer tuples with } K_r \mid r_2\} \ll x^{o(1)} \frac{N_0}{k_0}\cdot\frac{N_5/N_0}{k_1}\cdot\frac{N_5/N_0}{k_2}\cdot\frac{E/E_0}{k_3}\cdot\frac{E/E_0}{k_4} = x^{o(1)} \frac{E^2 N_5^2}{E_0^2 N_0 K_r}.
+\end{equation}
+\item \emph{Exact $1/n_2$ $L^2$-shrinkage (zero $+1$ term):} In the second factor of Cauchy--Schwarz over the outer sum, drop $K_r \mid r_2$ and follow~\cite[proof of Lemma~18.6]{MayI} with $m_0 \sim M_0$ restricted to $n_2 \mid m_0$: there are at most $2 M_0 / n_2$ multiples of $n_2$ in $(M_0, 2M_0]$ (zero $+1$ term). For each such $m_0$, choosing $n_0 \sim N_0$, $n_2' \sim N_5/N_0$, $e_1' \sim E/E_0$, $h_1 \sim H'$ fixes $h_2 e_2' n_1' = h_1 e_1' n_2' \mp m_0 \ge 1$ up to $\tau_3 \ll x^{o(1)}$ choices, and $h_1' e_1' n_2' \equiv \pm m_0 \pmod{e_2' n_1'}$ with $(e_1' n_2', e_2' n_1') = 1$ gives $\le 1 + \frac{2 H' E_0 N_0}{E N_5}$ choices for $h_1'$ (and unique $h_2'$), giving
+\begin{equation}\label{eq:n2-shrink}
+\sum_{\text{outer}} \|\tilde{b}(n_2)\|_2^2 \ll x^{o(1)} \frac{E H' M_0 N_5}{n_2}\left(\frac{1}{E_0} + \frac{H' N_0}{E N_5}\right).
+\end{equation}
+\item \emph{Cauchy--Schwarz and $x^{o(1)}$ Euler product:} Combining~\eqref{eq:Kr-shrink} and~\eqref{eq:n2-shrink} via Cauchy--Schwarz yields $K_r^{-1/2} n_2^{-1/2}$, cancelling $K_r^{+1/2}$ from Terms~4 and~5 (dropping $n_2^{-1/2} \le 1$ inside Terms~4 and~5). The remaining sum over $(n_2, K_r, K_s)$ is
+\begin{multline}\label{eq:euler-prod}
+\sum_{n_2 \mid (a')^\infty} n_2^{\theta - 1/2} \sum_{K_r \mid (a')^\infty} K_r^{-\theta} \sum_{K_s \mid (a')^\infty} K_s^{-\theta}
+= \prod_{p \mid a'} (1 - p^{-25/64})^{-1} (1 - p^{-7/64})^{-2} \\
+\ll_{C_0} \exp\!\left(O\!\left(\frac{(\log x)^{57/64}}{\log\log x}\right)\right) = x^{o(1)}
+\end{multline}
+(since for $0 < a' \le C_0 x$, the product is maximized when $a'$ is divisible by the first $\omega(a') \ll_{C_0} \frac{\log x}{\log\log x}$ primes $p \ll_{C_0} \log x$, where $\sum_{p \ll \log x} p^{-7/64} \ll (\log x)^{57/64} / \log\log x = o(\log x)$).
+\item \emph{Monotonicity in $(M_0, L_{\mathrm{kl}}, S, E_0, N_0)$:} After multiplying by $E_0$ from~\cite[Lemma~18.5]{MayI}, the combined bound is
+\begin{multline*}
+E_0 B_{\neq}'' \ll_{C_0} x^{o(1)} \sup_{M_0, L_{\mathrm{kl}}, E_0, N_0, S} \frac{E^{3/2}(H')^{1/2} M_0^{1/2} N_5^{3/2}}{N_0^{1/2}}\left(\frac{1}{E_0} + \frac{H' N_0}{E N_5}\right)^{1/2} L_{\mathrm{kl}}^{1/2} \\
+\times \left(a' + \frac{C^2 R_{\mathrm{kl}}}{L_{\mathrm{kl}} M_0}\right)^{7/64} \left(C^2 R_{\mathrm{kl}} + a' L_{\mathrm{kl}} M_0 + \frac{C^2 L_{\mathrm{kl}}}{S} + C^2 M_0 + \frac{C^2 L_{\mathrm{kl}} M_0}{R_{\mathrm{kl}}}\right)^{1/2}.
+\end{multline*}
+Since $(L_{\mathrm{kl}} M_0)^{1/2}(a' + C^2 R_{\mathrm{kl}}/(L_{\mathrm{kl}} M_0))^{7/64} = \bigl(a'(L_{\mathrm{kl}} M_0)^{32/7} + C^2 R_{\mathrm{kl}}(L_{\mathrm{kl}} M_0)^{25/7}\bigr)^{7/64}$ has strictly positive exponents $32/7, 25/7 > 0$, the supremum is attained at the largest $M_0 = \frac{E H' N_5}{E_0 N_0}$ and $L_{\mathrm{kl}} = \frac{C E^2 K_5 (\log x)^5}{D E_0}$, and smallest $S = 1$. At these maxima (with exact $R_{\mathrm{kl}} \asymp \frac{E^2 N_5^2}{E_0^2 N_0}$), both $E_0$ and $N_0$ cancel identically in $\frac{C^2 R_{\mathrm{kl}}}{L_{\mathrm{kl}} M_0} = \frac{C D N_5}{E H' K_5 (\log x)^5}$ and $\frac{L_{\mathrm{kl}} M_0}{R_{\mathrm{kl}}} = \frac{C E H' K_5 (\log x)^5}{D N_5}$; the prefactor $E_0^{-1} N_0^{-1}\bigl(\frac{1}{E_0} + \frac{H' N_0}{E N_5}\bigr)^{1/2}$ is strictly decreasing in $E_0, N_0 \ge 1$, and Terms~1--4 are nonincreasing in $E_0, N_0 \ge 1$. Hence the supremum occurs at $E_0 = N_0 = S = 1$. Using $H' \ll E N_5$, Term~4 ($C^2 E H' N_5$) is dominated by Term~1 ($C^2 E^2 N_5^2$) and Term~5 ($C^3 E H' K_5 / (D N_5)$) by Term~3 ($C^3 E^2 K_5 / D$), yielding
+\begin{multline}\label{eq:Bneq-final}
+\frac{D E_0}{C E^2} B_{\neq}'' \ll_{C_0} x^\eps \bigl(E^4 (H')^2 K_5 N_5^4\bigr)^{1/2} \\
+\times \left(a' + \frac{C D N_5}{E H' K_5}\right)^{7/64} \bigl(C D N_5^2 + a' E H' K_5 N_5 + C^2 K_5\bigr)^{1/2}.
+\end{multline}
+\end{itemize}
+
+\item \emph{All-$a$ Lemma~18.7 ($B_{=}''$):} From~\cite[proof of Lemma~18.7]{MayI} (retaining $(e_1' e_2', s_1 s_2) = 1$), $r = n e_1' e_2' \sim R_{\mathrm{kl}} \asymp E^2 N_5 / E_0^2$, $m_0 = h_1 e_1' - h_2 e_2' \sim M_0 \ll E H' / E_0$, $L_{\mathrm{kl}} \ll C E^2 K_5 (\log x)^5 / (D E_0)$, $(r, s_1 s_2) = 1$. Applying Lemma~\ref{lem:S1} and factoring $K = K_r K_s$ gives $K_s/S \le 4$, $K_s/S^2 \le 4$, exact $1/K_r$ outer shrinkage
+\begin{equation}\label{eq:Kr-eq}
+\#\{\text{outer tuples with } K_r \mid n e_1' e_2'\} \ll x^{o(1)} K_5 E_0 \cdot \frac{N_5}{k_n}\cdot\frac{E/E_0}{k_1}\cdot\frac{E/E_0}{k_2} = x^{o(1)} \frac{K_5 E^2 N_5}{E_0 K_r},
+\end{equation}
+and exact $1/n_2$ $L^2$-shrinkage $\sum_{\text{outer}} \|\tilde{b}'(n_2)\|_2^2 \ll x^{o(1)} \frac{E H' K_5 M_0 N_5}{n_2}\bigl(1 + \frac{E_0 H'}{E}\bigr)$. By Cauchy--Schwarz and~\eqref{eq:euler-prod}, the supremum occurs at $M_0 = E H' / E_0$, $L_{\mathrm{kl}} = C E^2 K_5 (\log x)^5 / (D E_0)$, $E_0 = S = 1$, yielding
+\begin{multline}\label{eq:Beq-final}
+\frac{D E_0}{C E^2} B_{=}'' \ll_{C_0} x^\eps \bigl(E^4 (H')^2 K_5^3 N_5^2\bigr)^{1/2}\left(1 + \frac{H'}{E}\right)^{1/2} \\
+\times \left(a' + \frac{C D N_5}{E H' K_5}\right)^{7/64} \bigl(C D N_5 + a' E H' K_5 + C^2 K_5\bigr)^{1/2}.
+\end{multline}
+\end{enumerate}
+
+\medskip
+\noindent\emph{Step 6: Exact miracle cancellation in~\cite[Lemma~18.9]{MayI}.}
+Substitute the parameters from Step~4:
+\begin{gather*}
+C \asymp K L, \qquad D \asymp K, \qquad N_5 \asymp L, \\
+H' \le H_{\max} := \frac{Q K L (\log x)^5}{x}, \qquad K_5 = R' \le R_{\max} := \frac{10 d K L}{E Q},
+\end{gather*}
+with $a' = |a|/d \le C_0 x / d$ and $d \le x^{\eta_0}$ ($\eta_0 = \eps/100$). In~\eqref{eq:Bneq-final}, the prefactor $(H')^1 K_5^{1/2} \bigl(a' + \frac{C D N_5}{E H' K_5}\bigr)^{7/64}$ has exponents $1 - 7/64 = 57/64 > 0$ and $1/2 - 7/64 = 25/64 > 0$, so it is strictly increasing in both $H'$ and $K_5$; similarly in~\eqref{eq:Beq-final} the exponents are $57/64 > 0$ and $3/2 - 7/64 = 89/64 > 0$, and every term inside $(\cdots)^{1/2}$ is nondecreasing in $(H', K_5)$. Hence the supremum over $H' \le H_{\max}$ and $K_5 \le R_{\max}$ is attained at $H' = H_{\max}$ and $K_5 = R_{\max}$, where
+\begin{equation}\label{eq:miracle}
+\frac{C D N_5}{E H_{\max} R_{\max}} \asymp \frac{(KL)(K)(L)}{E \cdot \bigl(\frac{Q K L (\log x)^5}{x}\bigr) \cdot \bigl(\frac{d K L}{E Q}\bigr)} = \frac{x}{d (\log x)^5}.
+\end{equation}
+Because $a' = |a|/d \le C_0 x / d$, \emph{both} $a'$-dependent factors cancel identically:
+\begin{enumerate}
+\item \emph{Term~2 absorbed by Term~1:} We have $\frac{a' E H_{\max} R_{\max}}{C D N_5} \ll_{C_0} \frac{(x/d)\cdot d(\log x)^5}{x} = (\log x)^5$, hence $a' E H_{\max} R_{\max} N_5 \ll_{C_0} (\log x)^5 C D N_5^2$ in~\eqref{eq:Bneq-final} and $a' E H_{\max} R_{\max} \ll_{C_0} (\log x)^5 C D N_5$ in~\eqref{eq:Beq-final}.
+\item \emph{Exceptional eigenvalue factor identical to~\cite[proof of Lemma~18.9]{MayI}:}
+\begin{equation}\label{eq:exc-cancel}
+\left(a' + \frac{C D N_5}{E H_{\max} R_{\max}}\right)^{7/64} \ll_{C_0} \left(\frac{x}{d} + \frac{x}{d (\log x)^5}\right)^{7/64} \ll_{C_0} \left(\frac{x}{d}\right)^{7/64} \le x^{7/64}.
+\end{equation}
+\end{enumerate}
+Finally, since $d \le x^{\eta_0}$ with $\eta_0 = \eps/100$, replacing $R_{\max}$ by $d \cdot (KL/(EQ))$ multiplies each term of~\cite[Lemma~18.9]{MayI} by at most $d^2 \le x^{\eps/50}$, completely absorbed by the $x^{-10\eps}$ slack in~\eqref{eq:thmB-cond}. Choosing $E = \max(K^2 L / x^{1-\eps}, 1)$ as in~\cite[proof of Lemma~18.9]{MayI} yields $B'(N, K, R', E, H', L) \ll_{C_0} K^2 L^3 x^{-\eps/4}$ uniformly for all $0 < |a| \le C_0 x$, proving Theorem~\ref{thm:B}.
+\end{proof}
+
+% ==============================================================================
+\section{All-\texorpdfstring{$a$}{a} Upgrade of BFI86 Theorem~5* (Factored Weights and \texorpdfstring{$R = 1$}{R = 1} Corollary)}\label{sec:thmA}
+% ==============================================================================
+
+\begin{thmA}\label{thm:A}
+Let $\eps, A > 0$, $C_0 \ge 1$, $M N \asymp x$ with $M, N \ge x^\eps$, and let $Q, R \ge 1$ satisfy
+\begin{equation}\label{eq:thmA-cond}
+\begin{gathered}
+Q < M x^{-\eps}, \qquad M^{71} > x^{7 + O(\eps)} Q^7 R^{78}, \qquad M^{39} > x^{-25 + O(\eps)} Q^{39} R^{142}, \\
+M^2 > x^{O(\eps)} Q R^2, \qquad M > x^{-2 + O(\eps)} Q^3 R^4.
+\end{gathered}
+\end{equation}
+In particular:
+\begin{itemize}
+\item For factored prime-pair moduli $Q = Q_2 = x^{1/2 + d - q_1}$, $R = Q_1 = x^{q_1}$ with $0 \le d \le 1/20$ and $q_1 < 1/6$, all five conditions of~\eqref{eq:thmA-cond} reduce to $M > Q_2 x^\eps$.
+\item At $R = 1$ ($Q = x^{1/2 + d}$ with $0 \le d < 1/6$), all five conditions of~\eqref{eq:thmA-cond} reduce strictly to $M > Q x^\eps = x^{1/2 + d + \eps}$.
+\end{itemize}
+Let $(\beta_n)_{n \sim N}$, $(\gamma_q)_{q \sim Q}$, $(\lambda_r)_{r \sim R}$ be complex sequences with $|\gamma_q| \le \tau(q)^{B_0}$, $|\lambda_r| \le \tau(r)^{B_0}$, $|\beta_n| \le \tau(n)^{B_0}$, and let $a_m \in \{\one_{m \in I_M},\, \one_{m \in I_M,\, \Pm(m) \ge z_0}\}$ for any interval $I_M \subseteq [M, 2M]$. Then uniformly for all nonzero integers $0 < |a| \le C_0 x$,
+\begin{equation}\label{eq:thmA-conc}
+\sum_{\substack{q \sim Q,\, r \sim R \\ (qr, a) = 1}} \gamma_q \lambda_r \sum_{m \sim M} \sum_{n \sim N} a_m \beta_n \left(\one_{mn \equiv a \pmod{qr}} - \frac{\one_{(mn, qr) = 1}}{\varphi(qr)}\right) \ll_{A, B_0, \eps, C_0} \frac{x}{(\log x)^A}.
+\end{equation}
+\end{thmA}
+
+\begin{remark}[Scope of factored modulus weights]
+For $R > 1$, \eqref{eq:thmA-conc} strictly requires the \emph{factored} modulus weight $\gamma_q \lambda_r$: removing an absolute value $|\Delta(qr; a)|$ produces a joint sign $\xi(q, r)$ that cannot be pulled outside the $(h, r)$-sum in Step~2 below. Setting $R = 1$ ($\lambda_1 = 1$, $\gamma_q$ the arbitrary unimodular sign of $\Delta(q; a)$) yields the following strictly legal absolute-value consequence.
+\end{remark}
+
+\begin{corA}\label{cor:A1}
+Under the hypotheses of Theorem~\ref{thm:A} with $R = 1$, $Q = x^{1/2 + d}$ ($0 \le d < 1/6$), and $M > Q x^\eps$, uniformly for all $0 < |a| \le C_0 x$,
+\begin{equation}\label{eq:corA1}
+\sum_{\substack{q \sim Q \\ (q, a) = 1}} \left|\sum_{m \sim M} \sum_{n \sim N} a_m \beta_n \left(\one_{mn \equiv a \pmod{q}} - \frac{\one_{(mn, q) = 1}}{\varphi(q)}\right)\right| \ll_{A, B_0, \eps, C_0} \frac{x}{(\log x)^A}.
+\end{equation}
+\end{corA}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A} and Corollary~\ref{cor:A1}]
+\emph{Step 1: Reduction to $1$-bounded weights and smooth $a_m = \one_{m \in I_M}$.}
+From~\eqref{eq:thmA-cond}, $M > Q$, $M < x$, and $M > x^{-2} Q^3 R^4$ imply $Q^3 R^4 < x^{3-\eps}$, hence $Q R < x^{1-\eps/3}$. Thus the single equality $m n = a$ contributes at most $\tau(|a|) Q R x^{o(1)} \ll x^{1 - \eps/3 + o(1)}$, power-saving negligible for all $(Q, R)$ satisfying~\eqref{eq:thmA-cond}. By the $|a|$-uniform~\cite[Lemma~8.9]{MayI} from Section~\ref{sec:thmB} Step~1, we reduce to $1$-bounded $|\gamma_q|, |\lambda_r|, |\beta_n| \le 1$.
+
+We establish the power-saving smooth bound $O_{C_0}(x^{1 - \eps/8} d^{-1/2})$ for $a_m = \one_{m \in I_{M/d}}$ ($d \le D_{\mathrm{fl}} := x^{\eps/20}$, $M' := M/d$, $N' := d N$, and $\beta'_{d, n'} := \one_{d \mid n'} \beta_{n'/d}$, which satisfies $\|\beta'_d\|_2 = \|\beta\|_2 \ll N^{1/2} = (N'/d)^{1/2}$) and arbitrary $1$-bounded factored weights $\gamma_q \lambda_r$ in Steps~2--4. To deduce~\eqref{eq:thmA-conc} for $a_m = \one_{m \in I_M,\, \Pm(m) \ge z_0}$:
+\begin{enumerate}
+\item Decompose $\gamma_q$, $\lambda_r$, and $\beta_n$ independently into four nonnegative real/imaginary parts each, obtaining $64$ nonnegative combinations that strictly preserve the product factorization $\gamma_q^{(j_1)} \lambda_r^{(j_2)}$.
+\item Apply the fundamental lemma of sieve~\cite[Lemma~4]{BFI86} with $z = z_0$ and $D_{\mathrm{fl}} = x^{\eps/20}$ (so $s = \frac{\eps}{20}(\log\log x)^3$ and $\exp(-s \log s) \ll_A (\log x)^{-A}$): pointwise for every $m$ and $(q, r, a)$, $(\lambda^- * 1)(m) \le \one_{\Pm(m) \ge z_0} \le (\lambda^+ * 1)(m)$ with $|\lambda^\pm(d)| \le 1$ supported on $d \le D_{\mathrm{fl}}$.
+\item On the main term, $(\lambda^+ - \lambda^-)*1$ contributes $\ll x \exp(-s \log s) \ll_A x (\log x)^{-A}$. For each individual $d \le D_{\mathrm{fl}}$, writing $m = d m'$ puts the discrepancy into the smooth form at scale $(M/d, d N)$ (absorbing $\one_{(d, q) = 1}$ into $\gamma_q^{(j_1)}$ and $\one_{(d, r) = 1}$ into $\lambda_r^{(j_2)}$, noting~\eqref{eq:thmA-cond} holds at $M' = M/d$ since $d \le x^{\eps/20}$). Summing $O(x^{1 - \eps/8} d^{-1/2})$ over $d \le D_{\mathrm{fl}}$ yields $\ll x^{1 - \eps/8} D_{\mathrm{fl}}^{1/2} = x^{1 - \eps/8 + \eps/40} \ll_A x (\log x)^{-A}$ (matching~\cite[\S12]{BFI86}).
+\end{enumerate}
+
+\medskip
+\noindent\emph{Step 2: Edge smoothing and Poisson summation in $m$.}
+Fix $d \le D_{\mathrm{fl}}$ and drop primes on $(M', N', \beta'_d)$ (remembering $\|\beta\|_2 \ll (N/d)^{1/2}$). Replace $\one_{m \in I_M}$ by a smooth majorant/minorant $a(m)$ equal to~$1$ on $I_M$, supported on an $x^{-\delta} M$-neighborhood of $I_M$ ($\delta = \eps/8$), with $\|a^{(j)}\|_\infty \ll_j (x^{-\delta} M)^{-j}$. The edge correction ($m \in I_{\mathrm{edge}}$ of length $\ll x^{-\delta} M$, with $n$ running over $O(N/d)$ multiples of $d$) contributes $\ll \tau(|a|) Q R \ll x^{1 - \eps/3 + o(1)}$ for $m n = a$, and $\ll x^{o(1)} (N/d)(x^{-\delta} M) \le x^{1 - \eps/8 + o(1)} d^{-1/2}$ for $m n \neq a$ (since $qr \mid (mn - a) \neq 0$ leaves $\le \tau(|mn - a|)$ choices), uniformly in $0 < |a| \le C_0 x$.
+
+Applying truncated Poisson summation~\cite[Lemma~2 and \S12]{BFI86} in $m$ with $H := x^{\eps_2} Q R / M$ ($\eps_2 := \eps/8$), separating $\widehat{a}(h/(qr)) = q \int a(q\xi) e(-h\xi/r)\,d\xi$, splitting $1 \le |h| \le H$ into $O(\log x)$ dyadic blocks $h \sim H' \le H$, and applying Cauchy--Schwarz over $(q \sim Q, n \sim N)$ gives
+\begin{multline*}
+|\text{LHS of~\eqref{eq:thmA-conc} at fixed } d| \\
+\ll x^{1 - \eps/8 + o(1)} d^{-1/2} + x^{o(1)} M Q^{-1/2} R^{-1} (N/d)^{1/2} \sup_{1 \le H' \le H} \cG(Q, N, H', R)^{1/2},
+\end{multline*}
+where
+\[
+\cG(Q, N, H', R) := \sum_{c \sim Q} \sum_{n_{\mathrm{var}} \sim N} \left|\sum_{\substack{h \sim H',\, r \sim R \\ (cr, n_{\mathrm{var}}) = 1}} \delta(h, r)\, e\!\left(\frac{a h \overline{n_{\mathrm{var}}}}{cr}\right)\right|^2, \qquad |\delta(h, r)| \le 1.
+\]
+To obtain $O(x^{1 - \eps/8} d^{-1/2})$, it suffices to show
+\begin{equation}\label{eq:thmA-target}
+\cG(Q, N, H', R) \ll_{C_0} x^{1 - 3\eps/8} M^{-1} Q R^2 \qquad \text{for every } 1 \le H' \le H.
+\end{equation}
+
+\medskip
+\noindent\emph{Step 3: Dyadic Mellin separation of the flat reciprocity phase.}
+By Bezout reciprocity, $e\!\left(\frac{a h \overline{n_{\mathrm{var}}}}{cr}\right) = e\!\left(-\frac{a h \overline{cr}}{n_{\mathrm{var}}}\right) e\!\left(\frac{a h}{c n_{\mathrm{var}} r}\right)$. Put $Y := \frac{a H'}{Q N R}$ and $t := \frac{h/H'}{(c/Q)(n_{\mathrm{var}}/N)(r/R)}$. On the dyadic box $(c \sim Q, n_{\mathrm{var}} \sim N, r \sim R, h \sim H')$, we have $t \in [1/16, 16]$ and
+\begin{equation}\label{eq:flat-Y}
+|Y| = \frac{|a| H'}{Q N R} \le \frac{|a|(x^{\eps_2} Q R / M)}{Q N R} \asymp \frac{|a|}{x} x^{\eps_2} \ll_{C_0} x^{\eps_2}.
+\end{equation}
+Fix $\psi \in C_c^\infty([1/32, 32])$ with $\psi \equiv 1$ on $[1/16, 16]$, and set $f_Y(t) := \psi(t) e(Y t)$. By Mellin inversion,
+\[
+e\!\left(\frac{a h}{c n_{\mathrm{var}} r}\right) = f_Y(t) = \frac{1}{2\pi} \int_{-\infty}^{\infty} \widetilde{f_Y}(i\tau)\left(\frac{h}{H'}\right)^{-i\tau}\left(\frac{c}{Q}\right)^{i\tau}\left(\frac{n_{\mathrm{var}}}{N}\right)^{i\tau}\left(\frac{r}{R}\right)^{i\tau} d\tau,
+\]
+where Cauchy--Schwarz and Plancherel with $T_0 := 1 + |Y|$ give $\int_{-\infty}^\infty |\widetilde{f_Y}(i\tau)|\,d\tau \ll T_0^{1/2}(\|f_Y\|_2 + T_0^{-1}\|t f_Y'\|_2) \ll (1 + |Y|)^{1/2} \ll_{C_0} x^{\eps_2/2}$. Applying Cauchy--Schwarz to the $\tau$-integral inside $|\cdot|^2$, pulling out $|(c/Q)^{i\tau}(n_{\mathrm{var}}/N)^{i\tau}| = 1$, absorbing $(h/H')^{-i\tau}(r/R)^{i\tau}$ into $\delta_\tau(h, r)$, inserting smooth nonnegative majorants $w_1(c/Q) w_2(n_{\mathrm{var}}/N)$, and expanding the square yields $\cG(Q, N, H', R) \ll_{C_0} x^{\eps_2} \sup_{\tau \in \mathbb{R}}(\cG_{\mathrm{diag}} + |\cG_{\mathrm{off}}(\tau)|)$.
+
+\medskip
+\noindent\emph{Step 4: Diagonal and off-diagonal via~\cite[Theorem~2.3]{ABL21}.}
+The diagonal $h_1 r_2 = h_2 r_1$ contributes $\cG_{\mathrm{diag}} \ll x^{o(1)} Q N H R = (x M^{-1} Q R^2)\cdot x^{\eps_2 + o(1)} Q/M$, meeting~\eqref{eq:thmA-target} whenever $Q < M x^{-\eps}$ (which also forces $H = x^{\eps_2} Q R / M < R$).
+
+On the off-diagonal $h_1 r_2 \neq h_2 r_1$, grouping by $n_0 := |h_1 r_2 - h_2 r_1| \in [1, 4 H' R]$ and $r_0 := r_1 r_2 \in [R^2, 4 R^2]$ gives (for each sign $\mp$)
+\[
+\cG_{\mathrm{off}}^\mp(\tau) = \sum_{n_0 \le 4 H' R} \sum_{r_0 \sim R^2} b_{n_0, r_0} \sum_{\substack{c \sim Q,\, n_{\mathrm{var}} \sim N \\ (r_0 c, n_{\mathrm{var}}) = 1}} w_1\!\left(\frac{c}{Q}\right) w_2\!\left(\frac{n_{\mathrm{var}}}{N}\right) e\!\left(\mp |a| n_0 \frac{\overline{r_0 c}}{n_{\mathrm{var}}}\right),
+\]
+with $b_{n_0, r_0} := \sum_{h_1 r_2 - h_2 r_1 = \pm n_0,\, r_1 r_2 = r_0} \delta_\tau(h_1, r_1)\overline{\delta_\tau(h_2, r_2)}$. To bound $\|b\|_2^2$, fix $(r_1', r_2')$ first partitioned by $g' := (r_1', r_2') \le 2R$ ($\le (2R/g')^2$ pairs); $r_1 r_2 = r_1' r_2'$ then determines $(r_1, r_2)$ up to $\tau(r_1' r_2') \ll x^{o(1)}$ choices, and for fixed $(h_1, h_2) \in (H', 2H']^2$ the congruence $h_1'(r_2'/g') \equiv (h_1 r_2 - h_2 r_1)/g' \pmod{r_1'/g'}$ leaves at most $1 + 2 H' g' / R$ choices for $h_1'$ (and unique $h_2'$). Since $H' \le H < R$,
+\[
+\|b\|_2^2 \ll x^{o(1)} \sum_{g' \le 2R} \frac{R^2}{(g')^2} (H')^2\left(1 + \frac{H' g'}{R}\right) \ll x^{o(1)} H^2 R^2.
+\]
+Apply~\cite[Theorem~2.3]{ABL21} verbatim with $q_{\mathrm{A}} = 1$, $a_{\mathrm{A}} = |a| \le C_0 x$, $C_{\mathrm{A}} = N$, $D_{\mathrm{A}} = Q$, $R_{\mathrm{A}} = R^2$, $S_{\mathrm{A}} = 1$, $N_{\mathrm{A}} = 4 H' R < 4 R_{\mathrm{A}}$, and $\theta = 7/64$. Bounding $\|\tilde{b}(n_2)\|_2^2 \le \|b\|_2^2$ trivially (no $n_2$-shrinkage needed!), $n_2^{2\theta} \le (2 N_{\mathrm{A}})^{7/32}$, and $\#\{n_2 \le 2 N_{\mathrm{A}} : n_2 \mid a^\infty\} \ll x^{o(1)}$ by Rankin's trick gives $|\cG_{\mathrm{off}}(\tau)|^2 \ll_{C_0} x^{O(\eps_2)} K^2$, where
+\[
+K^2 \ll x^{7/32}(HR)^{7/32}\bigl[N R^2(N + R^2 Q) + x H R^3\bigr] H^2 R^2 + \bigl[N^2 Q R^2 + Q^2 H R^3\bigr] H^2 R^2.
+\]
+Comparing all five monomials against $(x M^{-1} Q R^2)^2$ (with $N = x/M$, $H = Q R / M$) yields the exact five inequalities~\eqref{eq:thmA-cond}, whose reductions for $q_1 < 1/6$ (factored) and $R = 1$ (Corollary~\ref{cor:A1}) are immediate linear inequalities (also formally verified in Lean~\S\ref{sec:formal}).
+\end{proof}
+
+% ==============================================================================
+\section{Exact All-\texorpdfstring{$a$}{a} Threshold \texorpdfstring{$(25 - 128d)/192$}{(25 - 128d)/192} for BFI86 Theorem~3}\label{sec:prop41}
+% ==============================================================================
+
+\begin{proposition}\label{prop:41}
+Let $0 \le d < 1/100$, $C_0 \ge 1$, $Q = x^{1/2 + d}$, and let $(\alpha_n)_{n \sim N}$, $(\beta_m)_{m \sim M}$ with $M N \asymp x$ satisfy the hypotheses of~\cite[Theorem~3]{BFI86} ($\alpha_n$ supported on $\Pm(n) \ge z_0$ and satisfying Siegel--Walfisz, $|\alpha_n|, |\beta_m| \le \tau(n)^{B_0}$). Write $N = x^t$. If
+\begin{equation}\label{eq:prop41-cond}
+2d + \eps < t < \frac{25 - 128 d}{192} - \eps,
+\end{equation}
+then uniformly for all nonzero integers $0 < |a| \le C_0 x$,
+\[
+\sum_{\substack{q \sim Q \\ (q, a) = 1}} \left|\sum_{m \sim M} \sum_{n \sim N} \alpha_n \beta_m \left(\one_{mn \equiv a \pmod q} - \frac{\one_{(mn, q) = 1}}{\varphi(q)}\right)\right| \ll_{A, B_0, \eps, C_0} \frac{x}{(\log x)^A}.
+\]
+In particular, at $d = 0$, the exact all-$a$ limit is $t < 25/192 = 0.130208\ldots$ (strictly exceeding $1/8$).
+\end{proposition}
+
+\begin{proof}
+We work from~\cite[\S\S3--6 and \S10]{BFI86} at $R = 1$, $Q = x^{1/2+d}$, $N = x^t$, $M = x^{1-t}$, resolving every $|a|$-dependence point explicitly.
+
+\medskip
+\noindent\emph{Step 1: Squarefree reduction, $\cS_2$ at $R = 1$, and flat-phase Mellin repair of~\cite[(6.10)]{BFI86}.}
+Because $\Pm(n) \ge z_0$, restricting $n$ to squarefree integers (\cite[Lemma~8]{BFI86}) changes the sum by at most $O(x/z_0) \ll_A x(\log x)^{-A}$. In the dispersion decomposition~\cite[(3.4)]{BFI86}, $\cD^* = \cS_1 - 2\cS_2 + \cS_3$, the target is $O(x^{1+t}(\log x)^{-2A})$, and $\cS_3$ (\cite[\S4]{BFI86}) is independent of $a$.
+
+For $\cS_2$ (\cite[\S5]{BFI86} at $R = 1$), expand $(m, q_2) = 1$ via $\sum_{v \mid (m, q_2)} \mu(v)$:
+\begin{itemize}
+\item For $v > x^{2\eps_0}$: removing $v m n_1 = a$ costs $\ll \tau_3(|a|) Q N x^{o(1)} \ll x^{0.65}$; for $v m n_1 \neq a$, $q_1 \mid (v m n_1 - a) \neq 0$ leaves $\le \tau(|v m n_1 - a|) \ll x^{o(1)}$ choices, $\sum_{q_2 \sim Q,\, v \mid q_2} 1/\varphi(q_2) \ll (\log x)/v$, and $m \sim M/v$ gives $\ll x^{o(1)} \sum_{v > x^{2\eps_0}} v^{-2} M N^2 \ll x^{1 + t - 2\eps_0 + o(1)}$, uniformly in $|a| \le C_0 x$.
+\item For $v \le x^{2\eps_0}$: Poisson summation in $m \sim M/v$ modulo $q_1 \sim Q$ (\cite[Lemma~2]{BFI86}) has dual length $H_0 := x^{\eps_0} v Q / M \le x^{3\eps_0 + t + d - 1/2} < x^{-0.30} < 1$ (since $t < 25/192$ and $d < 1/100$). Thus there are \emph{zero} non-zero frequencies ($1 \le |h| \le H_0$ is empty), completely bypassing the fixed-$a$ reciprocity Taylor error in~\cite[\S5]{BFI86}!
+\end{itemize}
+
+For $\cS_1$ (\cite[\S6]{BFI86}): removing $m n_1 = a$ or $m n_2 = a$ costs at most $\tau(|a|)(Q^2 + Q N)x^{o(1)} \ll x^{1 + 2d + o(1)} \ll x^{1 + t - \eps}$ since $t > 2d + \eps$. With $q_0 = (q_1, q_2) \le Q_0 := x^{\eps_0}$ and $q_1, q_2 \sim Q/q_0$, Poisson summation in $m \sim M$ modulo $q_0 q_1 q_2 \sim Q^2/q_0$ has dual length $H := x^{\eps_0} Q^2/(q_0 M) = x^{t + 2d + \eps_0}/q_0$. On each dyadic block $h \sim H' \le H$, the residual reciprocity phase in~\cite[(6.10)]{BFI86} is flat:
+\[
+|Y_6| := \frac{|a| H'}{q_0 (Q/q_0)^2 N} \le \frac{|a|(x^{\eps_0} Q^2/(q_0 M))}{(Q^2/q_0) N} = \frac{|a|}{M N} x^{\eps_0} \ll_{C_0} x^{\eps_0}.
+\]
+Because $t_6 := \frac{h/H'}{(q_1/(Q/q_0))(q_2/(Q/q_0))(n_1/N)} \in [1/16, 16]$ is multiplicatively separated in $(h, q_1, q_2, n_1)$, dyadic Mellin separation (as in Theorem~\ref{thm:A}, Step~3) separates $e(-a h/(q_0 q_1 q_2 n_1))$ at cost $(1 + |Y_6|)^{1/2} \ll_{C_0} x^{\eps_0}$, absorbing $q_1^{i\tau}, q_2^{i\tau}$ into $\gamma$, $h^{-i\tau}$ into $e(\xi h)$, and $n_1^{i\tau}$ into $\beta_{n_1}$.
+
+\medskip
+\noindent\emph{Step 2: Reduction to~\cite[\S10]{BFI86} and airtight $L^2$-squared $n_2$-shrinkage.}
+Cauchy--Schwarz yields $|\cE_1| \ll_{C_0} x^{2\eps_0} M Q^{-1} \cG_B(Q, H, N)^{1/2}$ ($H = x^{\eps_0} Q^2 / M = x^{t + 2d + \eps_0}$), so beating $x^{1 + t - \eps}$ requires $\cG_B(Q, H, N) \ll x^{-\eps} Q^2 N^4 = x^{1 + 2d + 4t - \eps}$. The diagonal ($\ell = 0$, \cite[(10.6)]{BFI86}) contributes $\ll x^{o(1)} H Q^2 N^2$, which suffices iff $H < N^2 x^{-\eps}$, i.e.\ $t > 2d$.
+
+On the off-diagonal ($\ell \neq 0$, \cite[(10.5), (10.7)]{BFI86}), let $\delta_1 = (n_1, n_4)$, $\delta_2 = (n_2, n_3)$, $n_1' = n_1/\delta_1$, $n_2' = n_2/\delta_2$, $n_3' = n_3/\delta_2$, $n_4' = n_4/\delta_1$. Dividing~\cite[(10.5)]{BFI86} by $\delta_1 \delta_2$ and factoring $a$ out of $\ell$ gives
+\begin{equation}\label{eq:bfi3-eq}
+h_1 A' - h_2 B' = q_0 \ell, \qquad A' := (n_2 - n_1) n_3' n_4', \quad B' := (n_4 - n_3) n_1' n_2',
+\end{equation}
+with $(n_1, n_2) = (n_3, n_4) = 1$, $n_1 \neq n_2$, $n_3 \neq n_4$, $n_1 n_3 = s$, $n_2 n_4 = \delta_1 \delta_2 r$, and $|\ell| \le 8 H N^3$. This matches~\cite[Theorem~2.3]{ABL21} verbatim with $q_{\mathrm{A}} = 1$, $a_{\mathrm{A}} = |a| \le C_0 x$, $C_{\mathrm{A}} = D_{\mathrm{A}} = 3Q = x^{1/2+d}$, $R_{\mathrm{A}} = S_{\mathrm{A}} = 4 N^2 = x^{2t}$, $N_{\mathrm{A}} = 8 H N^3 = x^{4t + 2d + \eps_0}$, and squared target $K^2 < Q^4 N^8 x^{-2\eps} = x^{2 + 4d + 8t - 2\eps}$.
+
+We claim that for all $1 \le H \le N^2$ and every $u \ge 1$,
+\begin{equation}\label{eq:B-l2-shrink}
+\|\tilde{B}(u)\|_2^2 := \sum_{\substack{\ell \neq 0 \\ u \mid \ell}} \sum_{r, s} |B_{\ell, r, s}|^2 \ll x^{o(1)} \left(\frac{H^2 N^4}{u} + H N^4 + H^3 N\right).
+\end{equation}
+To prove~\eqref{eq:B-l2-shrink}, observe that for fixed $(r, s)$, the equations $n_1 n_3 = s$ and $n_2 n_4 = \delta_1 \delta_2 r$ ($\delta_1 \delta_2 \mid s$) admit at most $\tau(s)^3 \tau(\delta_1 \delta_2 r) \ll x^{o(1)}$ squarefree quadruples $(n_1, n_2, n_3, n_4)$. Applying Cauchy--Schwarz over these quadruples inside $|B_{\ell, r, s}|^2$ gives
+\[
+\|\tilde{B}(u)\|_2^2 \ll x^{o(1)} \sum_{\substack{n_1, n_2, n_3, n_4 \sim N \\ (n_1, n_2) = (n_3, n_4) = 1 \\ n_1 \neq n_2,\, n_3 \neq n_4}} \sum_{\substack{1 \le h_1, h_2 \le H \\ u \mid (h_1 A' - h_2 B')}} \sum_{\substack{1 \le h_1', h_2' \le H \\ h_1' A' - h_2' B' = h_1 A' - h_2 B'}} 1.
+\]
+Set $d_0 := (n_1 n_2, n_3 n_4) = \delta_1 \delta_2 \delta_3 \delta_4$ ($\delta_3 = (n_1', n_3')$, $\delta_4 = (n_2', n_4')$, using squarefreeness and $(n_1, n_2) = (n_3, n_4) = 1$).
+\begin{itemize}
+\item \emph{Inner $(h_1', h_2')$-collision multiplicity:} Since $(n_1' n_2', n_2 - n_1) = 1$, the part of $(A', B')$ dividing $n_1' n_2'$ divides $n_3' n_4'$, hence divides $\delta_3 \delta_4$, while the remainder divides $|n_4 - n_3|$. Thus $|B'|/(A', B') \ge n_1' n_2' / (\delta_3 \delta_4) = n_1 n_2 / d_0 \ge N^2 / d_0$, so $(h_1' - h_1) A' = (h_2' - h_2) B'$ has at most $1 + H d_0 / N^2$ solutions in $[1, H]^2$.
+\item \emph{Middle $(h_1, h_2)$-count:} Putting $g := (u, A', B')$ and $g_0 := (u, A')$, the congruence $h_1 A' \equiv h_2 B' \pmod u$ forces $(g_0/g) \mid h_2$ ($\le H g / g_0$ choices) and fixes $h_1 \pmod{u/g_0}$ ($\le H g_0/u + 1$ choices), giving at most $\frac{H^2 g}{u} + H$ pairs $(h_1, h_2)$.
+\item \emph{Factoring $g \mid (A', B')$:} For fixed $g \mid u$ ($\le \tau(u) \ll x^{o(1)}$ choices), let $g_a := (g, n_1' n_2')$ and $g_b := g/g_a$. Since $n_1, n_2, n_3, n_4$ are squarefree and $(n_1, n_2) = (n_3, n_4) = 1$, every prime $p \mid g_a$ divides $A' = (n_2 - n_1) n_3' n_4'$ and $(p, n_2 - n_1) = 1 \implies p \mid n_3' n_4' \implies p \nmid (n_4 - n_3)$, so $v_p(B') = 1$; hence $(g_a, g_b) = (g_b, n_1' n_2') = 1$ and $g_a \mid \delta_3 \delta_4 \mid d_0$. Then $g_b \mid B'$ with $(g_b, n_1' n_2') = 1$ forces $g_b \mid (n_4 - n_3)$, whence $(g_b, n_3' n_4') = 1$ and $g_b \mid A'$ forces $g_b \mid (n_2 - n_1)$; in particular $g_b < N$.
+\item \emph{Pair count $C(a_3, a_4, g_b)$:} Factoring $g_a = a_3 a_4$ ($a_3 \mid n_1$, $a_4 \mid n_2$; $\le \tau(g_a)$ choices) and assuming without loss of generality $a_4 \ge a_3$ (so $a_4 \ge g_a^{1/2}$), choosing $n_2 \sim N$ divisible by $a_4$ ($\le 2N/a_4$ choices) fixes $n_1 \pmod{a_3 g_b}$ since $(a_3, g_b) = 1$, giving
+\[
+C(a_3, a_4, g_b) := \#\bigl\{(n_1, n_2) \sim N : a_3 \mid n_1,\, a_4 \mid n_2,\, g_b \mid (n_2 - n_1),\, n_1 \neq n_2\bigr\} \le \frac{4 N^2}{g_a g_b} + \frac{2 N}{g_a^{1/2}}.
+\]
+\item \emph{Assembling $\left(\frac{H^2 g}{u} + H\right)\left(1 + \frac{H d_0}{N^2}\right)$:}
+  (i)~For the $+H$ piece, summing over $(n_1, n_2)$, $d_0 \mid n_1 n_2$, and $(n_3, n_4)$ with $d_0 \mid n_3 n_4$ (where $\sum_{n_3, n_4} d_0 \ll x^{o(1)} N^2$) gives $\ll x^{o(1)} H(N^4 + H N^2) \ll x^{o(1)} H N^4$ since $H \le N^2$.
+  (ii)~For the $\frac{H^2 g}{u}\cdot 1$ piece, $g_a g_b C^2 \le \frac{32 N^4}{g_a g_b} + 8 N^2 g_b \ll N^4$ (since $g_b < N$), giving $\ll x^{o(1)} H^2 N^4 / u$.
+  (iii)~For the $\frac{H^2 g}{u}\cdot \frac{H d_0}{N^2}$ piece, summing over $(n_1, n_2)$ first and using $\sum_{n_3, n_4} d_0 \ll x^{o(1)} N^2$ yields
+  \[
+  \ll x^{o(1)} \frac{H^3 g_a g_b}{u}\left(\frac{4 N^2}{g_a g_b} + \frac{2 N}{g_a^{1/2}}\right) = x^{o(1)}\left(\frac{4 H^3 N^2}{u} + \frac{2 H^3 N g_a^{1/2} g_b}{u}\right) \ll x^{o(1)}\left(\frac{H^2 N^4}{u} + H^3 N\right)
+  \]
+  (using $H \le N^2$ and $g_a^{1/2} g_b / u \le g_a^{-1/2} \le 1$). This proves~\eqref{eq:B-l2-shrink}.
+\end{itemize}
+
+\medskip
+\noindent\emph{Step 3: Exact~\cite[Theorem~2.3]{ABL21} optimization.}
+Writing $u = x^\alpha$ ($\alpha \in [0, 4t + 2d]$), \eqref{eq:B-l2-shrink} gives relative $L^2$-shrinkage exponent $\sigma(\alpha) := \min(\alpha,\, t + 2d,\, 2t - 2d)$ (since $\frac{H^2 N^4}{H^3 N} = \frac{N^3}{H} = x^{2t - 2d}$). Comparing all five terms of $K^2$ against $x^{2 + 4d + 8t}$ with $\theta = 7/64$:
+\begin{itemize}
+\item Term~1b: $6t + 4d - \alpha + \frac{7}{32}\alpha - \sigma(\alpha) < \frac{25}{32}$, maximized at $\alpha = 0$, giving $6t + 4d < \frac{25}{32} \iff t < \frac{25 - 128 d}{192}$.
+\item Term~1a and Term~2: $6t + 2d + \frac{7}{32}\alpha - \sigma(\alpha) < \frac{25}{32}$, maximized at $\alpha = 0$ ($6t + 2d < 25/32$) or $\alpha = 4t + 2d$: if $t \ge 4d$ then $\sigma(4t+2d) = t + 2d$, giving $\frac{47}{8}t + \frac{7}{16}d < \frac{25}{32}$ (strictly weaker than $\frac{25 - 128d}{192}$); if $2d < t < 4d$ then $\sigma(4t+2d) = 2t - 2d$, giving $\frac{39}{8}t + \frac{71}{16}d < \frac{383}{16}d < \frac{25}{32}$ for every $0 \le d < 25/766 \approx 0.0326$ (hence all $d < 1/100$).
+\item Terms~3 and~4: $3t + 4d < 1/2$ and $4t + 4d < 1$, both loose under~\eqref{eq:prop41-cond}.
+\end{itemize}
+All four inequalities are also kernel-checked in Lean (\texttt{prop41\_all\_terms\_hold}, \S\ref{sec:formal}).
+\end{proof}
+
+% ==============================================================================
+\section{Sharp All-\texorpdfstring{$a$}{a} Prime-Pair Equidistribution Collar \texorpdfstring{$(23/288, 1/10)$}{(23/288, 1/10)}}\label{sec:thm1}
+% ==============================================================================
+
+\begin{theorem}\label{thm:1}
+Let $f \in \{\Lambda, \mu, \lambda\}$. Fix any $q_1 \in \bigl(\frac{23}{288}, \frac{1}{10}\bigr)$ (note $\frac{23}{288} = 0.079861\ldots < \frac{1}{12} = \frac{24}{288}$) and any
+\begin{equation}\label{eq:dmax}
+0 \le d < d_{\max}(q_1) := \min\!\left(\frac{9}{37}\!\left(q_1 - \frac{23}{288}\right),\; \frac{1/2 - 5 q_1}{7},\; \frac{1}{700}\right).
+\end{equation}
+Set $Q_1 := x^{q_1}$ and $Q_2 := x^{1/2 + d - q_1}$. Then for every $A > 0$ and fixed $C_0 \ge 1$, uniformly for all nonzero integers $0 < |a| \le C_0 x$,
+\begin{equation}\label{eq:thm1}
+\sum_{\substack{p_1 \sim Q_1,\, p_2 \sim Q_2 \\ p_1, p_2 \text{ prime},\, (p_1 p_2, a) = 1}} \left|\sum_{\substack{n \sim x \\ n \equiv a \pmod{p_1 p_2}}} f(n) - \frac{1}{\varphi(p_1 p_2)} \sum_{\substack{n \sim x \\ (n, p_1 p_2) = 1}} f(n)\right| \ll_{A, q_1, d, C_0} \frac{x}{(\log x)^A}.
+\end{equation}
+Moreover, the lower endpoint $q_1 = 23/288$ is sharp for the combined peer-reviewed all-$a$ engine suite: across the entire remaining interval $q_1 \in (0, 23/288)$ (even at $d = 0$), the $k = 4$ Heath-Brown tuple
+\begin{equation}\label{eq:barrier-witness}
+\bigl(\tfrac{25}{192} + \eps,\; \tfrac{167}{576} - \tfrac{\eps}{3},\; \tfrac{167}{576} - \tfrac{\eps}{3},\; \tfrac{167}{576} - \tfrac{\eps}{3}\bigr)
+\end{equation}
+survives against all peer-reviewed all-$a$ engines, including Theorem~\ref{thm:A}, Theorem~\ref{thm:B}, Proposition~\ref{prop:41}, \cite[Proposition~12.2]{MayI}, \cite[Propositions~5.3 and~5.4]{MayIII}, \cite[Lemmas~20.6--20.7]{MayI} at all factorizations, and~\cite[Theorem~2]{BFI86} (capped by~\cite[(9.16)]{BFI86} at $t < \frac{3}{2}q_1 < \frac{1}{8} < \frac{25}{192}$).
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: Reduction of $f \in \{\Lambda, \mu, \lambda\}$ to $z_0$-rough Heath-Brown convolutions.}
+For $f \in \{\Lambda, \mu\}$, apply Heath-Brown's identity~\cite{HB82} (cf.~\cite[Lemma~8.8]{MayI}) with parameter $K_{\mathrm{HB}} = 16$, so every M\"obius variable has length $\le (2x)^{1/16}$. For $f = \lambda$, write $\lambda(n) = \sum_{u^2 m = n} \mu(m)$. Since any nonzero integer $|u^2 m - a| \le (C_0 + 2)x$ has at most $\lfloor 1/(23/288)\rfloor = 12$ prime factors $\ge x^{23/288}$ and at most $2$ prime factors $\ge x^{2/5}$, at most $24 = O(1)$ prime pairs $(p_1, p_2)$ divide $u^2 m - a$; hence truncating $u > (\log x)^{A+2}$ costs $\ll \sum_{u > (\log x)^{A+2}} x/u^2 \ll x/(\log x)^{A+2}$ (after discarding $u^2 m = a$ at cost $O(x^{3/5})$). For each fixed $u \le (\log x)^{A+2}$, apply Heath-Brown ($K_{\mathrm{HB}} = 16$) to $\mu(m)$ and fold $u^2$ into the arbitrary coefficient sequence $\beta$ (preserving $a$ unchanged and altering no exponent; in the degenerate $k = 1$ case where $N = u^2 < x^\eps$, the smooth sum over $m \sim x/u^2 \gg Q x^{0.48}$ with $\Pm(m) \ge z_0$ is handled directly by the pointwise fundamental lemma~\cite[Lemma~4]{BFI86}).
+
+Applying~\cite[Lemma~8.10]{MayI} (valid for all $0 < |a| \le C_0 x$ via Section~\ref{sec:thmB} Step~1) separates variables into $O((\log x)^{O(1)})$ independent dyadic/short-interval convolutions $n = m_1 \cdots m_j n_1 \cdots n_j$ ($m_i \le (2x)^{1/16}$, $n_i$ smooth intervals, with $\log n_1$ removed by partial summation). Factoring each variable into its $z_0$-smooth and $z_0$-rough parts, integers $n \sim x$ with a $z_0$-smooth divisor $> x^{\eps_2}$ have count $\ll_A x(\log x)^{-A}$ by Rankin's trick~\cite[\S9]{MayI}, contributing negligibly by $|a|$-uniform~\cite[Lemma~8.9]{MayI}.
+
+Every smooth $z_0$-rough interval $n \sim N \ge x^{2d + \eps_1}$ (and any product of smooth/M\"obius $z_0$-rough factors of total length $\ge x^{2d + \eps_1}$) satisfies the Siegel--Walfisz condition~\cite[(6.1)]{MayI}: integers $n \sim N$ with $\Pp(n) \le N^{1/\log\log N}$ have count $\ll N \exp(-(\log\log N)\log\log\log N) \ll_A N(\log N)^{-A}$ by Rankin's trick, and decomposing the remaining integers uniquely as $n = p m$ with $p = \Pp(n) > N^{1/\log\log N}$ and applying the classical Siegel--Walfisz theorem to $p$ for fixed $m$ yields~\cite[(6.1)]{MayI} directly.
+
+Greedily multiplying all small $z_0$-rough factors $\le x^{1/16}$ (including all M\"obius variables and any smooth variables $\le x^{2d + \eps_1}$): if their product ever enters
+\[
+\bigl(x^{2d + \eps_1},\, x^{1/16 + 2d + \eps_1}\bigr) \subset \bigl(x^{2d + \eps_1},\, x^{(25-128d)/192 - \eps_1}\bigr)
+\]
+(valid since $\frac{1}{16} + 2d < \frac{25 - 128d}{192}$ for $d < 1/100$), Proposition~\ref{prop:41} eliminates the convolution immediately. Otherwise, their entire product together with the $z_0$-smooth part forms a single tiny block $M_{\mathrm{small}}$ of exponent $\sigma \in [0, 2d + \eps_1 + \eps_2]$, leaving $k \ge 1$ smooth $z_0$-rough intervals of exponents $x_1 \ge \dots \ge x_k$ with $\sum_{i=1}^k x_i = 1 - \sigma$ and no non-empty subset sum in $(2d, t_0)$, where $t_0 := \frac{25 - 128d}{192}$. In particular, every $x_i \ge t_0$, so $8 t_0 > 1$ (for $d < 1/700$) immediately eliminates all $k \ge 8$.
+
+\medskip
+\noindent\emph{Step 2: Exhaustive elimination of $k \in \{1, \dots, 7\}$ using strictly legal absolute-value engines.}
+Let $Q = \frac{1}{2} + d$, $q_2 = Q - q_1 \in (\frac{2}{5} + d, \frac{121}{288} + d)$. Because~\eqref{eq:thm1} has absolute values $|\Delta_f(p_1 p_2; a)|$ inside the sum, we use \emph{only} five engines that genuinely hold with absolute values (never factored Theorem~\ref{thm:A} at $(Q_2, Q_1)$):
+\begin{itemize}
+\item \textbf{(E1) Proposition~\ref{prop:41}:} eliminates any non-empty subset sum $s \in (2d, t_0)$.
+\item \textbf{(E2) \cite[Proposition~5.3]{MayIII}} (which carries $\sup_{(a, q_1 q_2) = 1} |\Delta|$ inside the sum, at $(Q_1, Q_2) = (q_2, q_1)$): requires $7 q_2 + 12 q_1 < 4 \iff d < \frac{1/2 - 5 q_1}{7}$ (second term of~\eqref{eq:dmax}), and eliminates every non-empty $z_0$-rough subset sum $s \in (q_2 + 2d,\, 1 - q_2)$.
+\item \textbf{(E3$'$) Corollary~\ref{cor:A1}} (Theorem~\ref{thm:A} at $(Q, 1)$, strictly legal for $|\Delta|$): eliminates any single smooth factor $x_1 > Q = \frac{1}{2} + d$. Together with \textbf{(E2)}, this still eliminates \emph{every} $k \ge 2$ tuple with $x_1 > q_2$: if $x_1 > Q$ apply (E3$'$); if $x_1 \in (q_2 + 2d, Q] \subset (q_2 + 2d, 1 - q_2)$ apply (E2) to $x_1$; if $x_1 \in (q_2, q_2 + 2d]$ ($d > 0$) then the complementary smooth $z_0$-rough subproduct $N' := 1 - \sigma - x_1$ satisfies
+\[
+q_2 + 2d < 1 - 2d - (q_2 + 2d) \le N' \le 1 - x_1 < 1 - q_2
+\]
+(since $1 - 2 q_2 - 6d = 2 q_1 - 8d > 0$ for $q_1 > 23/288 \gg 4d$), so (E2) eliminates $(N', 1 - N')$ directly.
+\item \textbf{(E4) \cite[Proposition~5.4]{MayIII}} (strictly legal with $\sup_a |\Delta|$ and explicitly allowing $M = 1$): eliminates any tuple with $k \ge 3$ whose complementary mass satisfies $M_{\mathrm{rem}} < \min(q_1 - 4d,\, q_2/2 - 2d)$.
+\item \textbf{(E5) Theorem~\ref{thm:B}:} eliminates any 3-way partition $(K, L, M)$ ($K, L$ $z_0$-rough) satisfying~\eqref{eq:thmB-cond}. In particular, at the two critical tuples $(1/5)^5$ ($K = 2/5, L = 1/5$) and $(2/5, 1/5, 1/5, 1/5)$ ($K = 2/5, L = 1/5$) that survive all prior all-$a$ engines, Theorem~\ref{thm:B} holds across $0 \le d < 1/700$ with exact negative margins ($\max = -13/320 < 0$ at $d = 0$).
+\end{itemize}
+
+Every $k \in \{1, \dots, 7\}$ is eliminated:
+\begin{enumerate}
+\item $k = 1$: $x_1 = 1 - \sigma > Q$ is eliminated by (E3$'$) (or pointwise~\cite[Lemma~4]{BFI86} when $f = \lambda$ and $N = u^2 < x^\eps$).
+\item $k = 2$: $x_1 \ge (1 - \sigma)/2 > q_2$ is eliminated by (E3$'$) $+$ (E2).
+\item $k = 3$: $M_{\mathrm{rem}} = \sigma \le 2d < \min(q_1 - 4d,\, q_2/2 - 2d)$ is eliminated by (E4) (including $\sigma = 0$, $M = 1$).
+\item $k = 4$: If $x_1 > q_2$, (E3$'$) $+$ (E2) applies. At the extremal configuration $x_4 = t_0$, $x_1 = x_2 = x_3 = (1 - 2d - t_0)/3$, the sum $x_1 + x_4 = (1 - 2d + 2 t_0)/3$ lies in the (E2) window $(q_2 + 2d, 1 - q_2)$ iff
+\[
+\frac{1 - 2d + 2 \cdot \frac{25 - 128d}{192}}{3} > \frac{1}{2} + 3d - q_1 \iff d < \frac{9}{37}\!\left(q_1 - \frac{23}{288}\right)
+\]
+(the exact first term of~\eqref{eq:dmax}). As $x_4$ increases, Theorem~\ref{thm:B} (E5) takes over continuously.
+\item $k = 5, 6, 7$: Every tuple either has a subset sum in (E2) or is eliminated by Theorem~\ref{thm:B} (E5).
+\end{enumerate}
+The continuous simplices $\Delta_k(\sigma) = \{x_1 \ge \dots \ge x_k \ge t_0,\, \sum x_i = 1 - \sigma\}$ ($k = 1, \dots, 7$) are certified globally by exact-rational (\texttt{Fraction}) branch-and-bound in \texttt{checks/verify\us rough\us chen\us 21040.py} (\texttt{[TEST 2]}: $5{,}588$ continuous boxes across $8$ representative $(q_1, d)$ configurations spanning $(23/288, 1/10)$ with $d = 0$, $d > 0$, $\sigma \in \{0, d, 2d\}$, using strictly the five legal absolute-value engines above, yielding $0$ survivors).
+
+\medskip
+\noindent\emph{Step 3: Sharpness barrier on $(0, 23/288)$.}
+Fix any $q_1 \in (0, 23/288)$, $d = 0$, $q_2 = \frac{1}{2} - q_1$, and $0 < \eps < \min(10^{-3}, \frac{23}{288} - q_1)$, and set $t := \frac{25}{192} + \eps$, $u := \frac{1-t}{3} = \frac{167}{576} - \frac{\eps}{3}$. On the $k = 4$ tuple $(t, u, u, u)$:
+\begin{itemize}
+\item Proposition~\ref{prop:41} fails since the smallest subset sum is $t > 25/192$;
+\item \cite[Theorem~2]{BFI86} fails since diagonal condition~\cite[(9.16)]{BFI86} caps $t < \frac{3}{2} q_1 < \frac{23}{192} < \frac{1}{8} < \frac{25}{192} < t$;
+\item \cite[Proposition~12.2]{MayI} fails since $1/12 < t$;
+\item \cite[Proposition~5.3]{MayIII} fails since $t + u = \frac{121}{288} + \frac{2\eps}{3} < q_2$ and $1 - q_2 < 2u$;
+\item \cite[Proposition~5.4]{MayIII} fails since $M_{\mathrm{rem}} \ge t > q_1$;
+\item Theorem~\ref{thm:A} (even factored at $(q_2, q_1)$) fails since $u < q_2$;
+\item Theorem~\ref{thm:B} fails on every 3-way partition with $K + L > 1/2$: for $(K, L) = (u, u)$, $K + 4L + \frac{1}{2} = 5u + \frac{1}{2} > \frac{57}{32}$; for $K + L \in \{t + 2u, 3u\}$, $K + L + \frac{1}{14} > \frac{153}{224}$;
+\item \cite[Lemmas~20.6--20.7]{MayI} fail at all four factorizations $(1/2, 0), (q_2, q_1), (q_1, q_2), (0, 1/2)$ (as $2t + \frac{7}{4} > 2$ at $(1/2, 0)$ and $u < t + \frac{5}{2}Q_1 + 3Q_2 - 1$ at the other three).
+\end{itemize}
+Every one of these barrier inequalities is formally kernel-checked in Lean (\texttt{barrier\us witness\us survives\us all\us engines}, \S\ref{sec:formal}) and numerically re-checked across $200$ points in $(0, 23/288)$ ($0/200$ holes).
+\end{proof}
+
+% ==============================================================================
+\section{Unconditional Fixed-Centre Rough Chen Theorem with Exponent \texorpdfstring{$0.21040$}{0.21040}}\label{sec:thm2}
+% ==============================================================================
+
+\begin{theorem}\label{thm:2}
+Let $N$ be a sufficiently large even integer, $I := [N/2, 3N/4]$ ($|I| = N/4$), $H(N) := \frac{|I|\,\fS(N)}{(\log N)^2} = \frac{1}{4}\frac{\fS(N)\,N}{(\log N)^2}$, and
+\[
+C_g(N) := \#\bigl\{p \in I \text{ prime} : N - p \text{ is prime, or } N - p = p_1 p_2 \text{ with primes } p_1, p_2 > N^g\bigr\}.
+\]
+Keeping the exact Wu shell double-sieve constants ($h_3 = 0.007561690123$, $H_2 = 0.019442025575$), strip parameters ($b = 0.1532$, $a = 0.1898$), and debit parameters ($c = 0.43$, $\Theta_{\cD} = 0.5126$) of the $g = 0.20912$ framework unchanged, and replacing \cite[Proposition~5.3]{MayIII} alone by the maximum of \cite[Proposition~5.3]{MayIII} and Theorem~\ref{thm:B} on the switched $3$-prime and $4$-prime reverse sums, yields unconditionally (using strictly peer-reviewed published inputs):
+\begin{enumerate}
+\item At $g = 0.20912$: the certified constant $\mathcal{C}(g)$ in $C_g(N) \ge (\mathcal{C}(g) - o(1)) H(N)$ increases by a factor exceeding $89.3\times$, from $[1.0126 \times 10^{-4},\, 1.0899 \times 10^{-4}]$ to $[9.0424 \times 10^{-3},\, 9.6128 \times 10^{-3}]$ (so $C_{0.20912}(N) \ge c\,H(N)$ for every $c < 9.042 \times 10^{-3}$).
+\item At $g = 0.21036$: $\mathcal{C}(0.21036) \in [2.5804 \times 10^{-4},\, 7.2545 \times 10^{-4}]$, so $C_{0.21036}(N) \ge c\,H(N) = \frac{c}{4}\frac{\fS(N)N}{(\log N)^2}$ for every $c < 2.580 \times 10^{-4}$ ($c/4 < 6.451 \times 10^{-5}$), improving upon $g = 0.20912$ in both exponent and constant.
+\item At $g = 0.21040$: $\mathcal{C}(0.21040) \in [4.4309 \times 10^{-5},\, 3.4620 \times 10^{-4}]$, proving unconditionally that for every $c < 4.43 \times 10^{-5}$ (equivalently $c/4 < 1.107 \times 10^{-5}$ in units of $\frac{\fS(N)N}{(\log N)^2}$) and every sufficiently large even $N$,
+\begin{equation}\label{eq:thm2}
+C_{0.21040}(N) \ge c\,H(N) = \frac{c}{4}\,\frac{\fS(N)\,N}{(\log N)^2}.
+\end{equation}
+\end{enumerate}
+The result is ineffective (no explicit $N_0(c)$ is computed).
+\end{theorem}
+
+\subsection*{Drop-in switching lemma via Theorem~\ref{thm:B} (no well-factorability needed)}
+We work within Wu's localised shell double sieve on $\mathcal{A} = \{N - p : p \in [N/2, 3N/4]\text{ prime}\} \subset [N/4, N/2]$ (using~\cite[Lemmas~2.2, 2.3, 2.10, Propositions~1--2, Lemma~4.1]{Wu04}, \cite{Iwaniec80}, \cite{PanDing}, \cite{Buchstab}, \cite[Theorem~0(b)]{BFI86}, and~\cite[Proposition~5.3]{MayIII}, exactly as assembled in our companion \texttt{rough-chen-20912} note). On any switched $k$-prime box $B = \prod_{i=1}^k [P_i/\Delta, P_i)$ ($k \in \{3, 4\}$, $P_i > N^g$, $\Delta = 1 + (\log N)^{-4}$, $x := \prod_{i=1}^k P_i \in [N/4, N/2]$), we invoke the following replacement lemma whenever Theorem~\ref{thm:B} supplies a level $\theta_{\mathrm{B}}(x) > \theta_{\mathrm{M53}}(x)$.
+
+\begin{lemma}[Drop-in switching estimate via Theorem~\ref{thm:B}]\label{lem:Mprime}
+Let $k \in \{3, 4\}$, $g \ge 0.209$, and let $(K, L, M)$ be any $3$-way partition of the $k$ prime factors of $y = p_1 \cdots p_k \in B$ into three factors $y = k' \ell' m'$ ($k' \sim K$, $\ell' \sim L$, $m' \sim M$, $K L M \asymp x \in [N/4, N/2]$). Abusing notation by writing $K, L, M$ for $\log_N K, \log_N L, \log_N M$ (so $K + L + M = 1$ and $\min(K, L, M) \ge g$), define
+\begin{equation}\label{eq:thetaB}
+\theta_{\mathrm{B}}(K, L, M) := \min\!\left(\frac{7}{10},\; K + L,\; 1 - K,\; \frac{153}{32} - 7(K + L),\; \frac{57}{32} - K - 4L\right).
+\end{equation}
+Fix $\eta > 0$ small, let $\theta < \theta_{\mathrm{B}}(K, L, M) - \eta$, and let $\lambda^\pm(d)$ be \emph{arbitrary} $1$-bounded sieve weights supported on $d \le D$ (no Rosser--Iwaniec well-factorability is required). Then for every $A > 0$:
+\begin{enumerate}
+\item \emph{Unmarked remainder:}
+\[
+\left|\sum_{\substack{d \le N^{\theta - \eta} \\ (d, N) = 1}} \lambda^\pm(d)\,\Delta_B(d; N)\right| \ll_{A, \eta} \frac{N}{(\log N)^A}.
+\]
+\item \emph{Strip-marked remainder ($q \in [N^b, N^a)$ prime, $b = 0.1532$, $a = 0.1898$):}
+\[
+\left|\sum_{\substack{q \in [N^b, N^a) \\ q \text{ prime},\, (q, N) = 1}} \sum_{\substack{d \le N^{\theta - \eta}/q \\ (d, N) = 1}} \lambda_q^-(d)\,\Delta_B(q d; N)\right| \ll_{A, \eta} \frac{N}{(\log N)^A}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First note that combining $\theta < K + L$ and $\theta < \frac{153}{32} - 7(K + L)$ forces $8\theta < \frac{153}{32}$, i.e.\ $\theta_{\mathrm{B}}(K, L, M) \le \frac{153}{256} < \frac{3}{5}$ universally (formally checked in Lean, \texttt{theoremB\_universal\_ceiling}).
+
+Check all hypotheses of Theorem~\ref{thm:B}: every prime factor of $k', \ell', m'$ exceeds $N^g > N^{0.209} \gg z_0$, so $\Pm(k'), \Pm(\ell') \ge z_0$. The sequence $\eta_{k'}$ is either the indicator of a single prime in $[P_i/\Delta, P_i)$ (satisfying Siegel--Walfisz~\cite[(6.1)]{MayI} by the classical Siegel--Walfisz theorem) or, for $k = 4$, the Dirichlet convolution of two prime indicators on $[P_i/\Delta, P_i) \times [P_j/\Delta, P_j)$ (which satisfies~\cite[(6.1)]{MayI} directly: for any $q \le (\log N)^B$ and $(b_0, q) = 1$, fix $p_i \in [P_i/\Delta, P_i)$ with $(p_i, q) = 1$, apply the classical Siegel--Walfisz theorem to $p_j \equiv b_0 \overline{p_i} \pmod q$ in $[P_j/\Delta, P_j)$ since $P_j > N^g$, and sum over $p_i$). All coefficients satisfy $|\cdot| \le \tau(n) \le 2$, and on the shell $x \in [N/4, N/2]$ the residue $a = N \in [2x, 4x]$ is literally covered by Theorem~\ref{thm:B} with $C_0 = 4$.
+
+For~(1), bound the left-hand side by $\sum_{d \le N^{\theta - \eta},\, (d, N) = 1} |\Delta_B(d; N)|$ and split $d \le N^{\theta - \eta}$ into:
+\begin{itemize}
+\item $d \le N^{1/2}(\log N)^{-B_1}$: bounded by $O_A(N/(\log N)^A)$ via~\cite[Theorem~0(b)]{BFI86}, since $K, L, M \ge N^{0.209}$ yields an immediate balanced bilinear factorization.
+\item $O(\log N)$ dyadic blocks $d \sim Q \in [N^{1/2}(\log N)^{-B_1},\, N^{\theta - \eta}]$: because every inequality in~\eqref{eq:thmB-cond} is an \emph{upper bound} on $Q$, satisfaction at $Q_{\max} = N^{\theta - \eta}$ implies satisfaction on every smaller dyadic block $Q \le Q_{\max}$, so Theorem~\ref{thm:B} bounds each block by $O_A(N/(\log N)^A)$.
+\end{itemize}
+For~(2), fold $r = q d \le N^{\theta - \eta}$ inside absolute values:
+\[
+\left|\sum_{\substack{q \in [N^b, N^a) \\ q \text{ prime},\, (q, N) = 1}} \sum_{\substack{d \le N^{\theta - \eta}/q \\ (d, N) = 1}} \lambda_q^-(d)\,\Delta_B(q d; N)\right| \le \sum_{\substack{r \le N^{\theta - \eta} \\ (r, N) = 1}} \omega_{\mathrm{strip}}(r)\,|\Delta_B(r; N)|,
+\]
+where $\omega_{\mathrm{strip}}(r) := \#\{q \mid r : q \in [N^b, N^a)\text{ prime}\} \le \lfloor \theta / b \rfloor \le \lfloor 0.60 / 0.1532 \rfloor = 3$ (since $4 b = 0.6128 > 0.60$). Splitting $r \le N^{\theta - \eta}$ into $r \le N^{1/2}(\log N)^{-B_1}$ and $O(\log N)$ dyadic blocks exactly as in~(1) yields $O_A(N/(\log N)^A)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:2}]
+By Lemma~\ref{lem:Mprime}, every rank-3 and rank-4 box attains level
+\[
+\theta(x) = \max\bigl(\theta_{\mathrm{M53}}(x),\, \max_{(K, L, M)} \theta_{\mathrm{B}}(K, L, M)\bigr) \in [1/2,\, 153/256] \subset [0.50,\, 0.60].
+\]
+We verify all linear-sieve and strip parameter domains with unchanged $b = 0.1532$, $a = 0.1898$, $c = 0.43$, $\Theta_{\cD} = 0.5126$:
+\begin{enumerate}
+\item \emph{Upper sieve:} $s = \theta / b \in [3.2637,\, 3.9165] \subset [3, 5]$, where the linear-sieve upper-bound function~\cite[(11.132)]{FI10} is exact: $A(s) = 1 + \int_2^{s-1} \frac{\log(t-1)}{t}\,dt$, so $E(\theta) = \frac{2}{\theta}\int_2^{\theta/b - 1}\frac{\log(t-1)}{t}\,dt$ holds verbatim.
+\item \emph{Lower sieve:} For every $x_q \in [b, a]$, $s_q = (\theta - x_q)/b \in [2.0248,\, 2.9165] \subset [2, 4]$, where $a(s) = \log(s - 1)$ is exact, so $\cL(\theta) = \int_b^a \log\!\left(\frac{\theta - x}{b} - 1\right)\frac{dx}{x(\theta - x)}$ holds verbatim.
+\item \emph{Debit and forward bounds:} Completely unchanged. At $g = 0.21040$, $5g = 1.052 > 1$ (so rank $\ge 5$ vanishes, $I_5 = 0$), $4g = 0.8416 < 1$, $2g = 0.4208 < 1/2$, and $(\Theta_{\cD} - x_\ell)/2 \le (0.5126 - 0.21040)/2 = 0.1511 < g$ (sifting-limit reduction valid with strictly larger slack than at $g = 0.20912$).
+\end{enumerate}
+
+Thus the assembled lower bound takes the exact form
+\begin{equation}\label{eq:C-g}
+\frac{C_g(N)}{H(N)} \ge \mathcal{C}(g) - \kappa_1(\eps + \delta) - o(1), \qquad \mathcal{C}(g) := R(g) - 4 M(g) - \mathcal{D}(g) + T_3(g) + T_4(g),
+\end{equation}
+where
+\begin{align*}
+R(g) &:= 4\left(\log\frac{1/2 - g}{g} + h_3 + H_2 \log\frac{2g}{1/2 - g}\right), \qquad M(g) := I_3(g) + I_4(g), \\
+\mathcal{D}(g) &:= \frac{0.568}{2}\left(\int_b^a \frac{\log(y/b)\log(a/y)}{y^2}\,dy\right)\left(\frac{2}{3c - 1}\int_g^c \frac{c - h}{h(\Theta_{\cD} - h)}\,dh\right), \\
+T_k(g) &:= \int \Phi(\theta(x))\,d\mu_k(x), \qquad \Phi(\theta) := 4 - \frac{2}{\theta} + \bigl(\cL(\theta) - E(\theta)\bigr)_+.
+\end{align*}
+The script \texttt{checks/verify\_rough\_chen\_21040.py} (\texttt{[TEST 5]}) rigorously encloses $\mathcal{C}(g)$:
+\begin{itemize}
+\item All 1D terms ($R(g)$, $M(g)$, $\mathcal{D}(g)$, and the baseline Maynard~III Proposition~5.3 rank-3 integral $T_{3,\mathrm{M53}}(g)$) are computed in 128-bit \texttt{python-flint} Arb ball arithmetic (\texttt{acb.integral} with analytic branch checks).
+\item $\Phi(\theta)$ is enclosed across $12{,}000$ exact Arb interval balls $I_j = [\theta_j, \theta_{j+1}] \subset [0.50, 0.60]$ equipped with sparse-table range-minimum and range-maximum queries (requiring zero curvature or monotonicity assumptions and handling the corner where $\cL(\theta) - E(\theta)$ crosses $0$ near $\theta \approx 0.54615$).
+\item The nonnegative Theorem~\ref{thm:B} rank-3 increment $\Delta T_3(g)$ is enclosed on a grid-aligned $(x_1, x_3)$ mesh (up to $3200 \times 1600$ cells at $g = 0.21040$), and the 3D rank-4 integral $T_4(g)$ is enclosed on a monotone cell mesh (up to $180 \times 120 \times 80$ cells), both multiplied by a $1 \mp 10^{-9}$ IEEE-754 rounding guard and cross-checked against exact Arb Buchstab mass $M(g) = m_3 + m_4$.
+\end{itemize}
+Table~\ref{tab:rc} summarizes the certified enclosures, establishing all three parts of Theorem~\ref{thm:2}.
+\end{proof}
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Configuration & $g$ & $T_3$ / $T_4$ & $\mathcal{C}(g)$ (in $H(N)$) & $c/4$ (in $\frac{\fS(N)N}{\log^2 N}$) \\
+\midrule
+Baseline (\cite[Prop.~5.3]{MayIII}) & $0.20912$ & $[.045736,.045736]$ / $[.001832,.001840]$ & $[5.61, 15.50]\!\times\!10^{-5}$ & $> 2.531\!\times\!10^{-5}$ \\
+Theorem~\ref{thm:B} upgrade & $0.20912$ & $[.054489,.054902]$ / $[.002021,.002178]$ & $[9.042, 9.613]\!\times\!10^{-3}$ & $> 2.261\!\times\!10^{-3}$ \\
+Theorem~\ref{thm:B} upgrade & $0.21036$ & --- & $[2.580, 7.255]\!\times\!10^{-4}$ & $> 6.451\!\times\!10^{-5}$ \\
+Theorem~\ref{thm:B} upgrade & $0.21040$ & $[.052402,.052621]$ / $[.001845,.001927]$ & $[4.431, 34.62]\!\times\!10^{-5}$ & $> 1.108\!\times\!10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\caption{Certified enclosures for $\mathcal{C}(g)$ in~\eqref{eq:C-g} from \texttt{checks/verify\us rough\us chen\us 21040.py}. The baseline row at $g = 0.20912$ contains the companion enclosure $[1.0126, 1.0899]\times 10^{-4}$ ($c/4 > 2.531\times 10^{-5}$). At $g = 0.21040$, $M(g) \approx 0.346027$ and $\mathcal{D}(g) \approx 0.007360$.}\label{tab:rc}
+\end{table}
+
+% ==============================================================================
+\section{Formal Verification in Lean~4.32.1}\label{sec:formal}
+% ==============================================================================
+
+The accompanying directory \texttt{lean/} contains a self-contained Lean~4.32.1 project (\texttt{RoughChen21040}, pinned to Mathlib \texttt{v4.32.1}) that machine-checks the exact rational algebraic cores of this paper with zero \texttt{sorry}, zero \texttt{admit}, zero custom \texttt{axiom}, and zero \texttt{native\us decide}. Running \texttt{lake build} and \texttt{lake env lean Audit.lean} audits $27$ headline theorems, every one of which depends strictly on a subset of the three standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}:
+
+\begin{sloppypar}
+\begin{itemize}
+\item \texttt{RoughChen21040/DispersionExponents.lean} ($15$ theorems):
+  \begin{enumerate}
+  \item Lemma~\ref{lem:S1} Euler-product shrinkage exponents (\texttt{lemmaS1\us shrinkage\us exponents}: $-25/64 < 0$, $-7/64 < 0$);
+  \item Theorem~\ref{thm:B} exact Lemma~18.9 miracle cancellation identities for both off-diagonal and diagonal cases (\texttt{lemma189\us miracle\us identity\us neq}, \texttt{lemma189\us miracle\us identity\us eq}), preservation of the exceptional factor and absorption of Term~2 by Term~1 for all $a_0 \le 1$ (\texttt{theoremB\us exceptional\us factor\us preserved}, \texttt{theoremB\us term2\us dominated\us by\us term1}), strict positivity of $(H', K_5)$ monotonicity exponents (\texttt{theoremB\us monotonicity\us exponents}), and the universal ceiling $\theta_{\mathrm{B}} < 153/256 < 3/5$ (\texttt{theoremB\us universal\us ceiling});
+  \item Failure of naive~\cite{DI82} at $(1/5)^5$ (\texttt{way1\us naive\us DI82\us fails\us at\us fifth}: $T_4 = +3/10$, $T_5 = +1/4$), exact negative margins of all five terms under Theorem~\ref{thm:B} (\texttt{theoremB\us five\us terms\us margin\us at\us fifth}: $\max = -13/320 < 0$), and uniform elimination of $(1/5)^5$ and $(2/5, 1/5, 1/5, 1/5)$ across $0 \le d < 1/700$ (\texttt{theoremB\us eliminates\us critical\us witnesses});
+  \item Exact reductions of Theorem~\ref{thm:A} (\texttt{theoremA\us factored\us reduction}) and Corollary~\ref{cor:A1} (\texttt{corollaryA1\us absval\us reduction});
+  \item Exact verification of all four~\cite[Theorem~2.3]{ABL21} exponent inequalities in Proposition~\ref{prop:41} across $0 \le d < 1/100$, $2d < t < (25 - 128d)/192$, $0 \le \alpha \le 4t + 2d$, including the $2d < t < 4d$ check $\frac{39}{8}t + \frac{71}{16}d < \frac{383}{16}d < \frac{25}{32}$ (\texttt{prop41\us all\us terms\us hold}, \texttt{prop41\us small\us t\us regime}, \texttt{prop41\us boundary\us at\us d0}).
+  \end{enumerate}
+\item \texttt{RoughChen21040/CollarAndBarrier.lean} ($12$ theorems):
+  \begin{enumerate}
+  \item Collar geometry breaching $1/12$, width ratio $29/24$, symmetric span $29/720$, and positivity of $d_{\max}(q_1)$ (\texttt{collar\us breaches\us one\us twelfth}, \texttt{collar\us width\us ratio}, \texttt{dMaxCollar\us pos});
+  \item Theorem~\ref{thm:1} analytic steps: elimination of $k \ge 8$, $k = 3$ via~\cite[Proposition~5.4]{MayIII}, the strictly legal absolute-value gap repair for $x_1 > q_2$ via Corollary~\ref{cor:A1} and~\cite[Proposition~5.3]{MayIII} on $x_1$ or its complement $1 - \sigma - x_1$, and exact derivation of the extremal $k = 4$ boundary $23/288$ and slope $9/37$ (\texttt{collar\us k\us ge\us 8\us eliminated}, \texttt{collar\us k3\us mayIII\us prop54}, \texttt{collar\us x1\us gap\us repair}, \texttt{collar\us k4\us extremal\us boundary});
+  \item Sharp $(0, 23/288)$ barrier certification including the~\cite[(9.16)]{BFI86} cap $\frac{3}{2}q_1 < \frac{1}{8} < \frac{25}{192}$ and survival of~\eqref{eq:barrier-witness} against all peer-reviewed all-$a$ engines (\texttt{barrier\us bfi86\us 916\us cap}, \texttt{barrier\us witness\us survives\us all\us engines});
+  \item Exact Theorem~\ref{thm:2} strip mark multiplicity $\omega_{\mathrm{strip}}(r) \le 3$, linear-sieve domains $s \in [3, 5]$ and $s_q \in [2, 4]$, and $g = 0.21040$ sieve admissibility (\texttt{theorem2\us strip\us mark\us multiplicity}, \texttt{theorem2\us sieve\us domains}, \texttt{theorem2\us rough\us chen\us admissibility}).
+  \end{enumerate}
+\end{itemize}
+\end{sloppypar}
+
+\emph{Boundary of formalization:} Lean certifies the exact rational algebraic and exponent-inequality cores listed above. The analytic estimates (Kuznetsov trace formula, spectral large sieve, Poisson summation, Mellin inversion, and dispersion reductions in Sections~\ref{sec:lemmaS1}--\ref{sec:thm2}) are written proofs only; the continuous simplex branch-and-bound ($5{,}588$ exact-\texttt{Fraction} boxes) and rough-Chen integral enclosures (\texttt{python-flint} Arb + monotone IEEE-754 cells) are certified by \texttt{checks/verify\us rough\us chen\us 21040.py}.
+
+% ==============================================================================
+\section{Status, Provenance, and AI Disclosure}\label{sec:status}
+% ==============================================================================
+
+This paper, its Lean~4.32.1 formalization, and its Python verification script were produced with substantial assistance from AI systems (Google Gemini, Anthropic Claude, OpenAI Codex). Prior to staging, the proofs and numerical claims underwent an independent zero-shared-code adversarial AI audit that checked every step against the primary published literature, caught and required repairs to three substantive gaps (removing factored Theorem~\ref{thm:A} from the absolute-value sum~\eqref{eq:thm1}, repairing the flat-phase and $L^2$-squared shrinkage proofs in Proposition~\ref{prop:41}, and fixing the independent $64$-part decomposition and $g'$-partition in Theorem~\ref{thm:A}) as well as the $1/4$ shell-normalization display in Theorem~\ref{thm:2}; after all repairs were incorporated and re-audited, the audit returned a passing verdict.
+
+No human analytic number theory specialist has yet refereed this work. Before any journal submission or public priority claim, a human specialist should audit in particular: (i)~the $(a', rs) > 1$ oldform basis-completion step~\eqref{eq:spectral-factor} across Maa\ss, holomorphic, and Eisenstein spectra in Lemma~\ref{lem:S1}; (ii)~the pre-Poisson $d > x^{\eta_0}$ truncation~\eqref{eq:S4-tail} and zero-$+1$ outer shrinkage~\eqref{eq:Kr-shrink}--\eqref{eq:n2-shrink} in Theorem~\ref{thm:B}; and (iii)~the $L^2$-squared shrinkage~\eqref{eq:B-l2-shrink} in Proposition~\ref{prop:41}. Goldbach's conjecture remains open and no parity-barrier breach is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{ABL21} E.~Assing, V.~Blomer and J.~Li, \emph{Uniform Titchmarsh divisor problems}, Adv.\ Math.\ \textbf{393} (2021), 108076.
+
+\bibitem{AL78} A.~O.~L.~Atkin and W.-C.~W.~Li, \emph{Twists of newforms and pseudo-eigenvalues of $W$-operators}, Invent.\ Math.\ \textbf{48} (1978), 221--243.
+
+\bibitem{BM15} V.~Blomer and D.~Mili\'cevi\'c, \emph{The second moment of twisted modular $L$-functions}, Geom.\ Funct.\ Anal.\ \textbf{25} (2015), 453--516.
+
+\bibitem{BFI86} E.~Bombieri, J.~B.~Friedlander and H.~Iwaniec, \emph{Primes in arithmetic progressions to large moduli}, Acta Math.\ \textbf{156} (1986), 203--251.
+
+\bibitem{Buchstab} A.~A.~Buchstab, \emph{Asymptotische Absch\"atzung einer allgemeinen zahlentheoretischen Funktion}, Mat.\ Sb.\ (N.S.) \textbf{2(44)} (1937), no.~6, 1239--1246.
+
+\bibitem{Chen73} J.~R.~Chen, \emph{On the representation of a larger even integer as the sum of a prime and the product of at most two primes}, Sci.\ Sinica \textbf{16} (1973), 157--176.
+
+\bibitem{DI82} J.-M.~Deshouillers and H.~Iwaniec, \emph{Kloosterman sums and Fourier coefficients of cusp forms}, Invent.\ Math.\ \textbf{70} (1982/83), 219--288.
+
+\bibitem{Dr17} S.~Drappeau, \emph{Sums of Kloosterman sums in arithmetic progressions, and the error term in the dispersion method}, Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{114} (2017), 684--732.
+
+\bibitem{FI10} J.~B.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro}, American Mathematical Society Colloquium Publications \textbf{57}, Amer.\ Math.\ Soc., Providence, RI, 2010.
+
+\bibitem{HB82} D.~R.~Heath-Brown, \emph{Prime numbers in short intervals and a generalized Vaughan identity}, Canad.\ J.\ Math.\ \textbf{34} (1982), 1365--1377.
+
+\bibitem{Iwaniec80} H.~Iwaniec, \emph{A new form of the error term in the linear sieve}, Acta Arith.\ \textbf{37} (1980), 307--320.
+
+\bibitem{KS03} H.~H.~Kim and P.~Sarnak, \emph{Refined estimates towards the Ramanujan and Selberg conjectures}, Appendix~2 to H.~H.~Kim, \emph{Functoriality for the exterior square of $\GL_4$ and the symmetric fourth of $\GL_2$}, J.\ Amer.\ Math.\ Soc.\ \textbf{16} (2003), 139--183.
+
+\bibitem{KMV02} E.~Kowalski, P.~Michel and J.~VanderKam, \emph{Rankin--Selberg $L$-functions in the level aspect}, Duke Math.\ J.\ \textbf{114} (2002), 23--191.
+
+\bibitem{MayI} J.~Maynard, \emph{Primes in arithmetic progressions to large moduli I: Fixed residue classes}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{306} (2025), no.~1542; arXiv:2006.06572 (proposition and lemma numbering as in the arXiv version).
+
+\bibitem{MayIII} J.~Maynard, \emph{Primes in arithmetic progressions to large moduli III: Uniform residue classes}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{306} (2025), no.~1544; arXiv:2006.08250 (proposition numbering as in the arXiv version).
+
+\bibitem{PanDing} C.~D.~Pan and X.~X.~Ding, \emph{A new mean value theorem}, Sci.\ Sinica (1979), Special Issue II on Math., 149--161.
+
+\bibitem{Shiu80} P.~Shiu, \emph{A Brun--Titchmarsh theorem for multiplicative functions}, J.\ Reine Angew.\ Math.\ \textbf{313} (1980), 161--170.
+
+\bibitem{Wu04} J.~Wu, \emph{Chen's double sieve, Goldbach's conjecture and the twin prime problem}, Acta Arith.\ \textbf{114} (2004), no.~3, 215--273; arXiv:0705.1652.
+
+\bibitem{Y19} M.~P.~Young, \emph{Explicit calculations with Eisenstein series}, J.\ Number Theory \textbf{199} (2019), 1--48.
+
+\end{thebibliography}
+
+\end{document}

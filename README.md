@@ -5,10 +5,14 @@ Smaller projects, squeezed out when I was running low on usage.
 | Folder | What it is | Area | Lean |
 |---|---|---|---|
 | [dyadic-signs](dyadic-signs/) | Completely multiplicative ±1 signs with reflection symmetry at powers of two: a classification, with a formal proof of Vinogradov's theorem on the way | math | partial |
+| [corradikatai-powers-of-two](corradikatai-powers-of-two/) | Unconditional finite-range divisor-graph trace bounds, effective polynomial Corrádi–Kátai estimates at 2^k (k^{−6.25×10⁻⁵}), and the sharp 1/9 hypergraph barrier | math | partial |
 | [goldbach-obstructions](goldbach-obstructions/) | What a proof of binary Goldbach at a prescribed even number must use: a parity barrier and the cost of erasing a centre | math | partial |
+| [goldbach-obstructions-ii](goldbach-obstructions-ii/) | Four obstructions to parity-breaking Goldbach attacks (Companion II): exact-odd-parity rough pair-free sets, signed Ihara–Bass trace collapse, hybrid odd-prime-exact adversaries, and Takagi collar near-isometry | math | partial |
 | [structured-prime-summands](structured-prime-summands/) | Primes x² + ny² with x, y prime as summands in binary additive problems | math | — |
 | [akbari-signature-line-graphs](akbari-signature-line-graphs/) | Signature of line graphs: the minimum order of a counterexample is 14, and the unicyclic case | math | partial |
+| [rough-chen-21040](rough-chen-21040/) | Uniform residue-class dispersion upgrades (all-a Maynard I Prop. 8.3), the sharp prime-pair collar (23/288, 1/10), and an unconditional fixed-centre rough Chen theorem with exponent 0.21040 (superseding rough-chen-20912) | math | partial |
 | [rough-chen-20912](rough-chen-20912/) | A fixed-centre rough Chen theorem with exponent 0.20912 | math | — |
+| [smooth-shifted-liouville-bilinear](smooth-shifted-liouville-bilinear/) | Cubic δ³ savings for balanced reflected Liouville sums at smooth shifts and a four-rung shifted-convolution ladder on the balanced Bombieri–Vinogradov line α₂ = 1/2 | math | partial |
 | [fixed-centre-u-plus-qr](fixed-centre-u-plus-qr/) | A fixed-centre representation N = u + qr with two prescribed prime factors | math | — |
 | [chen-residue-classes](chen-residue-classes/) | Chen representations at a prescribed even centre in residue classes | math | partial |
 | [semiprime-fermat](semiprime-fermat/) | Fermat pseudoprimes with two prime factors: an X^{3/4} bound uniform in the base | math | yes |
@@ -44,6 +48,6 @@ Smaller projects, squeezed out when I was running low on usage.
 
 Lean: *yes* means the main result is kernel-checked; *partial* means some statements or finite cores are; each folder's README says exactly which.
 
-Commit dates reflect when each underlying result was completed, according to local records (see [DATES.md](DATES.md)); the folders, their READMEs and most of the Lean formalizations were packaged on 26 Nov 2026. Git dates are author-set. Most of this work was produced with AI assistance (Anthropic Claude, OpenAI Codex) under the author's direction, and none of it has been independently refereed. Each folder's README states its own status and the checks that were run.
+Commit dates reflect when each underlying result was completed, according to local records (see [DATES.md](DATES.md)); the original folders were packaged on 26 Nov 2026 and the four 28 Nov 2026 additions were packaged on 28–29 Nov 2026. Git dates are author-set. Most of this work was produced with AI assistance (Anthropic Claude, OpenAI Codex, Google Gemini) under the author's direction, and none of it has been independently refereed. Each folder's README states its own status and the checks that were run.
 
 Licences: see [LICENSE](LICENSE). Each folder carries its own licence files.

@@ -1,0 +1,719 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{inp}{Input}
+\renewcommand{\theinp}{P\arabic{inp}}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Sg}{\mathfrak{S}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\li}{\operatorname{li}}
+\newcommand{\Pm}{P^{-}}
+\newcommand{\Pp}{P^{+}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\fM}{\mathfrak{M}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\lam}{\lambda}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\chiP}{\chi_{0}}
+\newcommand{\sinc}{\operatorname{sinc}}
+
+\title[Fixed-centre Goldbach obstructions II]{What a proof of binary Goldbach at a prescribed even number must use~---~II:\\ exact-odd-parity barriers, algebraic trace collapse, odd-prime-exact bilinear adversaries, and Jacobi-collar spectral obstructions}
+\author{Maxwell Flanagan}
+\date{November 2026}
+
+\begin{document}
+
+\begin{abstract}
+Fix a large even integer $N$. The companion paper \cite{v1} (hereafter~\textbf{v1}) constructed exact-size pair-free competitors $F\subset[1,N)$ of cardinality $\pi(N)$ imitating the primes in reduced residue classes and initial segments below level $N^{1/2}$, quantified the edit cost of erasure at the Bombieri--Vinogradov level, established rowwise reflected obstructions at the quarter power, and analysed exact dyadic fibre profiles.
+
+This second paper establishes four sharper obstructions closing the next natural avenues beyond v1's class-equivalence barrier: higher-order additive combinatorics ($U^s$ norms and nilsequences) on exact-odd-parity source sets; non-backtracking graph spectra and higher-moment traces on the fixed-centre bilinear matrix $M_{u,v}=\lam(2^k-uv)$; finite-band odd-prime multiplicativity inside bilinear sums; and spectral or zero-side attacks on the Duke--Friedlander--Iwaniec Rank-2 Jacobi collar operator. Specifically:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Upgraded physical pair-free barrier} (Theorem~\ref{thm:A}, $A_{3,z}^{\mathrm{orb}}$): at fixed roughness $\delta=0.08<\delta_{\mathrm{crit}}=0.092034\dots$, a single orbit-coupled $\{0,1\}$-set $A_{3,z}^{\mathrm{orb}}\subset[1,N)$ of exact size $\pi(N)$ is pair-free at $N$, satisfies $\lam(n)\equiv -1$ on $100\%$ of its elements (zero semiprimes) with $\Pm(n)\ge N^{0.08}$ on non-primes, and simultaneously matches the primes in Bombieri--Vinogradov progressions ($\sigma<1/2$), all-order Gowers $U^s([N])$ norms and $(s-1)$-step nilsequences (unconditionally), binary Goldbach counts at almost all other even centres $M\neq N$ (unconditionally), all non-negative and signed sieve weights, and---conditionally on $[\mathrm{GRH}]$---every character sum $\psi(x,\chi)$ for $q\le 2\sqrt{N}$ (including $q=1$ via an exact-background density $\tilde{p}$ removing a prime-square Chebyshev bias), together with the sharp single-progression zero-class boundary.
+\item \emph{Algebraic collapse of signed non-backtracking traces} (Theorem~\ref{thm:B}, elementary): for every finite simple bipartite graph $G_0$ with $\pm 1$ edge signs, the signed Hashimoto matrix $B$ satisfies the cleared-denominator Signed Ihara--Bass identity in $\mathbb{Z}[t]$; on $K_{m,n}$ ($m,n\ge 2$), $\Tr(B^{2r})$ is an explicit integer polynomial in $(m,n)$ and $\Tr((MM^T)^1),\dots,\Tr((MM^T)^r)$; and the $2$-multiplicative adversary $g_{\mathrm{tower}}$ achieves exact rank-$1$ saturation on every dyadic box $4U_0V_0\le 2^{k-1}$ and $3$-tensor $8ABV\le 2^{k-1}$ (both sharp).
+\item \emph{Hybrid odd-prime-exact multiplicative adversary} (Theorem~\ref{thm:C}, $g_{P_0,\chi}$): a completely multiplicative adversary with zero odd-prime multiplicativity defects for $p\le P_0$ satisfies an exact pointwise bilinear factorization and $p$-adic local factor $\mu_p(\chi)$ obeying $|\mu_p(\chi)|\ge(1-1/p)/(1+1/p)$, unconditionally producing spectral outliers $\gg(\log P_0)^{-2}\gg(\log N)^{-5}$ for sub-exponential $P_0$ and forcing an unconditional Bombieri--Vinogradov dichotomy up to $P_0=N^{1-\eps}$.
+\item \emph{Takagi isometry of $K_{\mathrm{off}}^{(p)}$ and collar zero-shift obstructions} (Theorems~\ref{thm:D1}--\ref{thm:D2}): elementarily, the prime-collar Pintz--Jacobi matrix satisfies $M^{(p)}=\frac{p}{p-1}U^TDU$ with exact singular values $\frac{p}{p-1}$ (multiplicity $p-3$) and $\frac{p}{(p-1)^2}$ (multiplicity $1$), making $K_{\mathrm{off}}^{(p)}$ a $(1+O(1/p))$-isometry on a codimension-$1$ subspace; conditionally on $[\mathrm{GRH}]$, collar zero-shift adversaries $Z_\tau^{(f)}$ and low-zero-preserving $Z_\tau^{\mathrm{high}}$ preserve self-GUE, restricted-band cross-$L$ independence, and $2$nd--$4$th moments while spiking the $N$-centred Jacobi bilinear form exclusively at $M=N$ (verified on all $617$ collar-prime and $1{,}816$ $q\le 100$ PARI/GP primitive characters).
+\end{enumerate}
+
+The elementary algebraic cores of Theorems~\ref{thm:B}, \ref{thm:C} (Part~1), and~\ref{thm:D1} are formalized and kernel-checked in Lean~4 (v4.32.1, Mathlib~v4.32.1) with zero \texttt{sorry} and no non-standard axioms. \textbf{Goldbach's conjecture remains unproved:} nothing in this paper proves or disproves binary Goldbach at any prescribed even integer $N$, nor establishes any parity-breaking lower bound for $d(N)$. This work was produced with substantial AI assistance and has not been refereed by a human specialist; see \S\ref{sec:status}.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\section{Introduction and Summary of Theorems A--D}\label{sec:intro}
+
+\subsection{Beyond the class-equivalence barrier of v1}
+Fix a large even integer $N$. The companion paper \cite{v1} (hereafter \textbf{v1}, kept frozen alongside this work) asked which statistics of the primes $P=P_N\subset[1,N)$ a proof of binary Goldbach at a single prescribed centre $N$ must read. Its Barrier Theorem (v1, Theorem~3.1) constructed exact-size pair-free sets $F,F',F^+,F^-\subset[1,N)$ of cardinality $\pi(N)$ matching $P$ in every reduced residue class and initial segment to every fixed modulus level $N^\sigma$ ($\sigma<1/2$) and every power-of-logarithm accuracy, while controlling $\lam(N-a)$ on rough reflections and bounding the edit cost $|F\triangle P|$.
+
+Four natural questions arise directly beyond v1:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Can exact source-side odd parity ($\lam\equiv -1$), fixed-power roughness, higher-order additive uniformity ($U^s$ norms and nilsequences), $[\mathrm{GRH}]$-scale character sums, or multi-centre Goldbach counts break the barrier?} In v1 Theorem~3.1, inserted non-primes have roughness $N^{1/(g\log\log N)}$ and mixed Liouville parity, and Gowers $U^s$ norms, nilsequences, and $[\mathrm{GRH}]$ character sums were not addressed (fixed-power roughness appeared only as conditional Outline~10.5). Theorem~\ref{thm:A} resolves all of these simultaneously with a single pair-free $\{0,1\}$-set $A_{3,z}^{\mathrm{orb}}$ at $\delta=0.08$ whose elements \emph{all} satisfy $\lam(n)=-1$ (zero semiprimes) and whose non-primes all satisfy $\Pm(n)\ge N^{0.08}$. Unlike v1's small-edit splice, $|A_{3,z}^{\mathrm{orb}}\triangle P|\asymp\pi(N)$, so the two barriers are complementary.
+\item \emph{Can non-backtracking graph spectra or higher-moment traces break the fixed-centre Type~II bilinear matrix wall $M_{u,v}=\lam(2^k-uv)$?} Since v1 Corollary~4.1 rules out Type~I data below level $1/2$, bilinear attacks at $N=2^k$ reduce to bounding
+\begin{equation}\label{eq:T1}
+\left|\sum_{u\sim U_0}\sum_{\substack{v\sim V_0\\ uv<N}}\alpha_u\beta_v\lam(N-uv)\,w(N-uv)\right|\le \frac{N}{L^5}
+\qquad \bigl(N^{1/8}\le U_0\le N^{7/8},\ U_0V_0\le N\bigr),
+\end{equation}
+referred to below as target~\textup{(\textbf{T1})}. On complete dyadic boxes $4U_0V_0\le N$, the bipartite support graph of $M_{u,v}$ is dense ($K_{m,n}$). Theorem~\ref{thm:B} proves that passing from Gram traces $\Tr((MM^T)^j)$ to signed Hashimoto non-backtracking traces $\Tr(B^{2r})$ is an exact polynomial identity giving zero spectral leverage, and that every even-degree trace and $3$-tensor flattening is $100\%$ rank-$1$ saturated by the $2$-multiplicative tower adversary $g_{\mathrm{tower}}$ on $4U_0V_0\le 2^{k-1}$ (resp.\ $8ABV\le 2^{k-1}$).
+\item \emph{Does injecting finite-band odd-prime multiplicativity $\lam(pm)=-\lam(m)$ ($p\le P_0$) defeat $g_{\mathrm{tower}}$ and unlock~\textup{(\textbf{T1})}?} Factoring an odd prime $p\mid(2^k-uv)$ breaks $g_{\mathrm{tower}}$. Theorem~\ref{thm:C} constructs the completely multiplicative hybrid adversary $g_{P_0,\chi}$ with \emph{zero} odd-prime multiplicativity defects for all $p\le P_0$ (satisfying the exact Ramar\'e identity on $[3,P_0]\cap\PP$), yet still producing an explicit macroscopic spectral outlier $\gg(\log P_0)^{-2}\gg(\log N)^{-5}$ unconditionally for sub-exponential $P_0$, and forcing an unconditional Bombieri--Vinogradov dichotomy up to $P_0=N^{1-\eps}$.
+\item \emph{Can spectral decomposition, higher moments of Dirichlet $L$-functions, cross-$L$ independence, or low-lying zeros close the dual zero-side collar gate $(ZP_{\min}^{\mathrm{Jacobi}})$?} Under $[\mathrm{GRH}]$ and uniform $\mathrm{EH}_{1/2+\eps}$, binary Goldbach collapses to the $N$-centred Rank-2 Jacobi collar bilinear form $\widetilde{Z3}_{\mathrm{collar}}(\Lam_{\mathrm{II}},\Lam)$ on moduli $q\sim\sqrt{N}$. Theorem~\ref{thm:D1} proves elementarily that the prime-collar kernel $K_{\mathrm{off}}^{(p)}$ is a $(1+O(1/p))$-isometry on a codimension-$1$ subspace (no spectral gap or low-rank compression), while Theorem~\ref{thm:D2} shows that critical-line zero-shift adversaries ($Z_\tau^{(f)}$ and low-zero-preserving $Z_\tau^{\mathrm{high}}$ on $|\gamma|\ge 5.0$) preserve self-GUE, restricted-band cross-$L$ independence, $2$nd--$4$th moments, and low-zero proxies while spiking $\widetilde{Z3}_{\mathrm{collar}}$ exclusively at $M=N$.
+\end{enumerate}
+
+\subsection{Epistemic tiers and summary table}
+Every claim in this paper is strictly segregated into three epistemic tiers:
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Tier~0 (Elementary, Lean-certified):} self-contained finite linear algebra, combinatorics, and elementary arithmetic with zero analytic or unrefereed inputs (Lemma~\ref{lem:A1} change of variables; Theorem~\ref{thm:B}; Theorem~\ref{thm:C} Part~1; Theorem~\ref{thm:D1}). Their core algebraic theorems are kernel-checked in Lean~4.32.1 (\S\ref{sec:formal}).
+\item \textbf{Tier~1/2 (Unconditional analytic, peer-reviewed inputs only):} written proofs resting solely on published peer-reviewed theorems Inputs~\ref{in:P1}--\ref{in:P6} (Theorem~\ref{thm:A} Clauses~(1a), (2), (3a-uncond), (4a), (4b-$k=1$); Lemma~\ref{lem:A2}(1); Theorem~\ref{thm:C} Parts~2a--2b; unconditional self-GUE invariance in Theorem~\ref{thm:D2}(a)).
+\item \textbf{Tier~3 ($[\mathrm{GRH}]$-conditional or empirical):} statements explicitly conditional on the Generalized Riemann Hypothesis for Dirichlet $L$-functions ($[\mathrm{GRH}]$) and/or uniform $\mathrm{EH}_{1/2+\eps}$, or checked numerically on the shipped PARI/GP zero archive (Theorem~\ref{thm:A} Clauses~(1b), (3a-$[\mathrm{GRH}]$), (4b-$k\ge 2$); Lemma~\ref{lem:A2}(2); Theorem~\ref{thm:D2} and \S\ref{sec:emp}).
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{2.0cm}p{2.9cm}p{3.1cm}p{2.3cm}p{4.3cm}@{}}
+\toprule
+Result & Target & Mechanism & Tier & Headline content \\
+\midrule
+Theorem~\ref{thm:A} (\S\ref{sec:thmA}) & Pair-free sets $A_{3,z}^{\mathrm{orb}}\subset[1,N)$ & Exact-odd-parity orbit coupling at $\delta=0.08<\delta_{\mathrm{crit}}$ & Tier~1/2 + Tier~3 $[\mathrm{GRH}]$ & $|A|=\pi(N)$, $R(A;N)=0$, $100\%$ $\lam\equiv -1$, $\Pm\ge N^{0.08}$; matches BV, $U^s$/nilseq, almost-all $M$, $[\mathrm{GRH}]$ char sums. \\
+Theorem~\ref{thm:B} (\S\ref{sec:thmB}) & Non-backtracking traces on $M_{u,v}=\lam(2^k-uv)$ & Signed Ihara--Bass \& Chebyshev trace collapse + $g_{\mathrm{tower}}$ & \textbf{Tier~0 (Lean-certified core)} & Exact $\mathbb{Z}[t]$ det identity; $\Tr(B^{2r})\in\mathbb{Z}[m,n,T_1,\dots,T_r]$; $100\%$ rank-$1$ saturation on $4U_0V_0,8ABV\le 2^{k-1}$. \\
+Theorem~\ref{thm:C} (\S\ref{sec:thmC}) & Odd-prime multiplicativity ($p\le P_0$) on $M[f]$ & Hybrid $g_{P_0,\chi}$ + exact $\mu_p(\chi)$ + BV dichotomy & \textbf{Tier~0 (Part~1, Lean)} + Tier~1/2 (Part~2) & $0$ defects ($p\le P_0$); exact $\mu_p(\chi)$; outlier $\ge c_0(\log P_0)^{-2}$ (sub-exp $P_0$); BV dichotomy to $P_0=N^{1-\eps}$. \\
+Theorems~\ref{thm:D1}--\ref{thm:D2} (\S\ref{sec:thmD}) & Rank-2 Jacobi collar gate $(ZP_{\min}^{\mathrm{Jacobi}})$ & Takagi $M^{(p)}=\frac{p}{p-1}U^TDU$ + zero shifts $Z_\tau,Z_\tau^{\mathrm{high}}$ & \textbf{Tier~0 (D1, Lean)} + Tier~3 $[\mathrm{GRH}]$ (D2) & $K_{\mathrm{off}}^{(p)}$ is $(1+O(1/p))$-isometric on codim-$1$; $Z_\tau,Z_\tau^{\mathrm{high}}$ preserve GUE, cross-$L$, moments, low zeros while spiking $M=N$. \\
+\bottomrule
+\end{tabular}
+\caption{Overview of Theorems~A--D and their epistemic tiers.}
+\label{tab:summary}
+\end{table}
+
+\section{Notation, Published Inputs, and Conditional Flags}\label{sec:notation}
+
+We follow the notation of \cite{v1}: $N$ is a large even integer, $L:=\log N$, $P=P_N$ is the set of primes in $[1,N)$ ($|P|=\pi(N)$), $\Pm(n)$ and $\Pp(n)$ are the least and largest prime factors of $n$ ($\Pm(1)=\infty$, $\Pp(1)=1$), $\lam$ is the Liouville function, $\mu$ is the M\"obius function, $\Lam$ is the von Mangoldt function, $\tau$ is the divisor function, $\omega(n)$ is the number of distinct prime factors of $n$, and $\Omega(n)$ is the number of prime factors counted with multiplicity. The binary singular series is
+\[
+\Sg(N):=2\prod_{p>2}\Bigl(1-\frac{1}{(p-1)^2}\Bigr)\prod_{\substack{p\mid N\\ p>2}}\frac{p-1}{p-2},
+\qquad U=U(N):=\frac{\Sg(N)\,N}{L^2}.
+\]
+For $X\subset[1,N)$, write $X(t;q,r):=\#\{a\in X:a\le t,\ a\equiv r\pmod q\}$, $\psi_X(x;q,r):=\sum_{a\in X,\,a\le x,\,a\equiv r\,(q)}\log a$, $\psi_X(x,\chi):=\sum_{a\in X,\,a\le x}\chi(a)\log a$, and $R(X;M):=\#\{(a_1,a_2)\in X^2:a_1+a_2=M\}$ (ordered pairs; $X$ is \emph{pair-free at $N$} iff $R(X;N)=0$). Write $e(x):=\ee^{2\pi\ii x}$, $\varphi(q)$ for Euler's totient, and $\varphi^*(q)$ for the number of primitive Dirichlet characters modulo $q$.
+
+\subsection{Tier~1/2 published inputs (peer-reviewed)}
+\begin{inp}[Classical PNT, Siegel--Walfisz, and maximal Bombieri--Vinogradov \cite{Davenport,IK}]\label{in:P1}
+We have $\pi(x)=\li(x)+O(x\ee^{-c\sqrt{\log x}})$, $\sum_{n\le x}\lam(n)\chi(n)\ll_q x\ee^{-c_q\sqrt{\log x}}$ for any fixed Dirichlet character $\chi\bmod q$, and for every fixed $\sigma<1/2$, $K\ge 0$, and $A>0$,
+\[
+\sum_{q\le N^\sigma}\tau(q)^K\max_{(a,q)=1}\max_{x\le N}\bigl|\psi_\PP(x;q,a)-x/\varphi(q)\bigr|\ll_{\sigma,K,A}\frac{N}{L^A}.
+\]
+\end{inp}
+
+\begin{inp}[Bilinear Bombieri--Vinogradov {\cite[Theorem~17.4]{IK}}]\label{in:P2}
+Bilinear convolutions $\alpha*\beta$ supported on $m\sim M$, $k\sim K$ with $M,K\ge N^{\eta_0}$ and $\beta$ obeying Siegel--Walfisz equidistribute in reduced residue classes up to $q\le N^\sigma$ ($\sigma<1/2$) with saving $O_{\sigma,\eta_0,A}(NL^{-A})$.
+\end{inp}
+
+\begin{inp}[Fundamental Lemma of Sieve Theory and 2D Selberg Upper Sieve {\cite[Lemma~6.3]{IK}}]\label{in:P3}
+The fundamental lemma of sieve theory at level $D_2=P_0^s$ ($\kappa=1$) and the standard two-dimensional Selberg upper bound $\#\{u<N:\Pm(u(N-u))\ge N^\delta\}\ll_\delta \Sg(N)N/L^2$.
+\end{inp}
+
+\begin{inp}[Vinogradov bilinear exponential-sum bound {\cite[Theorem~13.10]{IK}}]\label{in:P4}
+Standard minor-arc bound on $\fm(L^B)$ for Type~II bilinear sums with factors in $[N^{\eta_0},N^{1-\eta_0}]$.
+\end{inp}
+
+\begin{inp}[Gowers $U^s$ and nilsequence orthogonality machinery \cite{GT10,GT12a,GT12b,GTZ12,TT25}]\label{in:P5}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em]
+\item Goldston--Y\i ld\i r\i m / Green--Tao pseudorandom majorant $\nu_{W,b}$ \cite[Appendix~D]{GT10}.
+\item Factorization of polynomial sequences on nilmanifolds and Quantitative Leibman \cite[Theorems~1.19 and~2.9]{GT12a}.
+\item Type~II bilinear nilsequence orthogonality \cite[\S\S3--4]{GT12b}.
+\item Relative inverse theorem for Gowers $U^s$ norms \cite[Theorem~1.3]{GTZ12} and $U^s$-uniformity of $W$-tricked primes $\|\Lam_{W,b}-1\|_{U^s([N_W])}=o_S(1)$ with $w=c_S\log\log N$ \cite[Theorem~1.2]{TT25}.
+\end{enumerate}
+\end{inp}
+
+\begin{inp}[Hoeffding and Bernstein concentration \cite{Hoeffding}]\label{in:P6}
+Hoeffding's inequality and the standard sub-exponential Bernstein inequality for sums of independent bounded zero-mean random variables.
+\end{inp}
+
+\subsection{Tier~3 conditional flags}
+\begin{itemize}[leftmargin=2em]
+\item \textbf{$[\mathrm{GRH}]$ (Generalized Riemann Hypothesis for Dirichlet $L$-functions):} every non-trivial zero $\rho=\beta+\ii\gamma$ of $L(s,\chi)$ ($\chi$ primitive mod $q\ge 1$) satisfies $\beta=1/2$ (at $q=1$ this is $[\mathrm{RH}]$). Every theorem or clause invoking $[\mathrm{GRH}]$ is explicitly tagged $[\mathrm{GRH}]$.
+\item \textbf{Uniform $\mathrm{EH}_{1/2+\eps}$:} invoked \emph{only} in Theorem~\ref{thm:D2}(c) when stating the equivalence of the minimal zero-side collar gate $(ZP_{\min}^{\mathrm{Jacobi}})$ to binary Goldbach (for $\Lam$ and Vaughan $\Lam_{\mathrm{II}}$ simultaneously).
+\end{itemize}
+
+\section{Upgraded Physical Pair-Free Barrier (\texorpdfstring{$A_{3,z}^{\mathrm{orb}}$}{A\_\{3,z\}\^{}orb})}\label{sec:thmA}
+
+\subsection{Exact smooth 3-prime density and local-density orbit coupling}
+Fix $\delta\in(0,1/3)$, set $z:=\lfloor N^\delta\rfloor+\tfrac12$ (a half-integer so no prime equals $z$), $a_0:=\lfloor 2\sqrt{N}\rfloor$, and define the exact-odd-parity universe
+\[
+\PP_3^{(\delta)}:=\bigl\{q_1q_2q_3\in(a_0,N-a_0):q_1\le q_2\le q_3\text{ primes}\ge z\bigr\},
+\qquad
+\cO_\delta:=\Bigl(\bigl(\PP\cup\PP_3^{(\delta)}\bigr)\cap(a_0,N-a_0)\Bigr)\setminus\{N/2\}.
+\]
+Since $\lam(p)=-1$ and $\lam(q_1q_2q_3)=(-1)^3=-1$ (whether or not the $q_i$ are distinct), every integer $n\in\cO_\delta$ satisfies $\lam(n)=-1$ ($100\%$ odd Liouville parity; zero semiprimes), and every non-prime $n\in\cO_\delta$ satisfies $\Pm(n)>z>N^\delta-1$.
+
+\begin{lemma}[Exact smooth 3-prime density identity; Tier~0 + Input~\ref{in:P1}]\label{lem:A1}
+For $x>z^3$, define
+\[
+\rho_3(x;z):=\frac{1}{6}\iint_{\substack{u,v\ge z\\ uv\le x/z}}\frac{du\,dv}{uv\log u\log v\log(x/(uv))}.
+\]
+Then $\rho_3(x;z)$ satisfies the exact identity (with zero lower-order $1/(\log x)^k$ terms)
+\begin{equation}\label{eq:rho3}
+\rho_3(x;z)=\frac{c_3\bigl(\frac{\log z}{\log x}\bigr)}{\log x},
+\qquad
+c_3(\alpha):=\frac{1}{3}\int_\alpha^{1-2\alpha}\frac{\log\bigl(\frac{1-u-\alpha}{\alpha}\bigr)}{u(1-u)}\,du
+\qquad\bigl(0<\alpha<\tfrac{1}{3}\bigr).
+\end{equation}
+Moreover, unconditionally \textup{(}Input~\ref{in:P1}\textup{)}, uniformly for all $x\in(a_0,N-a_0)$,
+\begin{equation}\label{eq:F3}
+F_3(x):=\#\bigl(\PP_3^{(\delta)}\cap(a_0,x]\bigr)=\int_{a_0}^x\frac{c_3(\log z/\log t)}{\log t}\,dt+O_\delta\bigl(N\ee^{-c'\sqrt{L}}\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Substituting $u=x^{u_1}$, $v=x^{u_2}$ ($\alpha:=\log z/\log x$) gives $du/(u\log u)=du_1/u_1$, $dv/(v\log v)=du_2/u_2$, and $1/\log(x/(uv))=1/((1-u_1-u_2)\log x)$, so
+\[
+\rho_3(x;z)=\frac{1}{6\log x}\int_\alpha^{1-2\alpha}\frac{du_1}{u_1}\int_\alpha^{1-\alpha-u_1}\frac{du_2}{u_2(1-u_1-u_2)}.
+\]
+By partial fractions $\frac{1}{u_2(1-u_1-u_2)}=\frac{1}{1-u_1}\bigl(\frac{1}{u_2}+\frac{1}{1-u_1-u_2}\bigr)$, the inner integral evaluates identically to $\frac{2}{1-u_1}\log\frac{1-u_1-\alpha}{\alpha}$, yielding \eqref{eq:rho3}. For \eqref{eq:F3}, the cycle-index identity for the third symmetric power gives
+\begin{equation}\label{eq:cycle}
+\mathbf{1}_{\PP_3^{(\delta)}}(n)=\frac{1}{6}\bigl(\mathbf{1}_{\PP_{\ge z}}*\mathbf{1}_{\PP_{\ge z}}*\mathbf{1}_{\PP_{\ge z}}\bigr)(n)+\frac{1}{2}\sum_{q_1\ge z}\mathbf{1}_{q_1^2\mid n}\,\mathbf{1}_{\PP_{\ge z}}(n/q_1^2)+\frac{1}{3}\mathbf{1}_{n=q^3,\,q\ge z}.
+\end{equation}
+The diagonal ($q_1^2q_2$) and cube ($q^3$) terms contribute $O_\delta(N^{1-\delta}/L+N^{1/3})\ll_\delta N\ee^{-c'\sqrt{L}}$. For the unordered triple convolution $\frac{1}{6}\sum_{q_1,q_2,q_3\ge z,\,q_1q_2q_3\le x}1$, applying $\pi(y)-\pi(z)=\int_z^y\frac{dt}{\log t}+O(y\ee^{-c\sqrt{\log z}})$ via threefold Stieltjes integration by parts yields \eqref{eq:F3}.
+\end{proof}
+
+\noindent\textbf{Orbit-coupling threshold.} Setting the smooth analytic local probability $p(n):=\bigl(1+c_3(\log z/\log n)\bigr)^{-1}$ on $(a_0,N-a_0)$, every unordered orbit $\{n,N-n\}$ ($a_0<n<N/2$) satisfies $\log n>\tfrac12 L+\log 2$ and $\log(N-n)>L-\log 2$. Since $c_3(\alpha)$ is strictly decreasing on $(0,1/3)$,
+\[
+\max_{a_0<n<N/2}\bigl(p(n)+p(N-n)\bigr)\le \frac{1}{1+c_3(2\delta)}+\frac{1}{1+c_3(\delta)}+O_\delta\!\left(\frac{1}{L}\right),
+\]
+which is strictly less than $1$ for large $N$ if and only if $c_3(\delta)c_3(2\delta)>1$. Exact bisection gives $\delta_{\mathrm{crit}}=0.092034\dots$. Fixing $\delta:=0.08$ yields $c_3(0.08)=2.2490$, $c_3(0.16)=0.7528$, $c_3(0.08)c_3(0.16)=1.6930>1$, and asymptotic $\max(p(n)+p(N-n))\le 0.8783+O(1/L)<1$ (safety margin $0.1217$).
+
+\noindent\textbf{Exact-background local density $\tilde{p}(n)$ (removing the $q=1$ prime-square bias).}
+While raw $p(n)=(1+c_3(\log z/\log n))^{-1}$ suffices for all unconditional clauses and all non-principal $[\mathrm{GRH}]$ character sums, at the principal character $q=1$ under $[\mathrm{RH}]$ the prime-square Chebyshev bias $R_\delta(1):=\sum_{z\le p\le N}p^{-1}-\int_z^N\frac{dt}{t\log t}=-\Theta(z^{-1/2}/\log z)$ creates a deterministic discrepancy $-\Theta_\delta(N^{1-\delta/2}/L^2)$ between $F_3(x)$ and $\int_{a_0}^x\rho_3(t;z)\,dt$, exceeding $O_\eps(N^{1/2+\eps})$.
+
+To close \emph{both} unconditional clauses and $[\mathrm{RH}]$ at $q=1$ with a single unconditionally defined density, set $\mu_I(t):=\frac{\mathbf{1}_{[z,N]}(t)}{\log t}$ and $d\nu_R(t):=\sum_{z\le p\le N}\delta_p(t)-\mu_I(t)\,dt$ (a signed Radon measure with $\int_z^N |d\nu_R(u)|/u\le 2\log(1/\delta)+O(1/L)=O_\delta(1)$), and define via multiplicative convolution $(f\star g)(t):=\int f(t/u)g(u)\,du/u$:
+\begin{align}
+\tilde{\rho}_3(t)&:=\frac{1}{6}(\mu_I\star\mu_I\star\mu_I)(t)+\frac{1}{2}(\mu_I\star\mu_I\star d\nu_R)(t)+\frac{1}{2}(\mu_I\star d\nu_R\star d\nu_R)(t)+\frac{1}{2}\sum_{z\le q_1\le\sqrt{t/z}}\frac{1}{q_1^2\log(t/q_1^2)}, \label{eq:tilde_rho3}\\
+\tilde{p}(n)&:=\frac{1/\log n}{1/\log n+\tilde{\rho}_3(n)}\qquad\bigl(n\in(a_0,N-a_0)\bigr). \label{eq:tilde_p}
+\end{align}
+
+\begin{lemma}[Properties of $\tilde{\rho}_3$ and $\tilde{p}$]\label{lem:A2}
+Let $\delta=0.08$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{\textup{(}Unconditional proximity and bounded variation; Tier~1/2\textup{)}:} Uniformly for all $t\in(a_0,N-a_0)$, $|\tilde{\rho}_3(t)-\rho_3(t;z)|\ll_\delta \ee^{-c'\sqrt{L}}/L$, hence $\tilde{p}(n)=p(n)(1+O_\delta(\ee^{-c'\sqrt{L}}))$ and $\max_{a_0<n<N/2}(\tilde{p}(n)+\tilde{p}(N-n))\le 0.8783+O_\delta(1/L)<1$. Moreover, $\TV_{[a_0,N-a_0]}(\tilde{\rho}_3)=O_\delta(1/L)$, $\TV_{[a_0,N-a_0]}(\tilde{p})=O_\delta(1)$, and $\TV_{[a_0,N-a_0]}(\tilde{p}\log)=O_\delta(L)$.
+\item \emph{\textup{(}Exact $[\mathrm{RH}]$ background cancellation; Tier~3 $[\mathrm{GRH}]$/$[\mathrm{RH}]$\textup{)}:} Assume $[\mathrm{RH}]$. Uniformly for all $x\in(a_0,N-a_0)$ and every $\eps>0$,
+\begin{equation}\label{eq:RH_cancel}
+\left|F_3(x)-\int_{a_0}^x\tilde{\rho}_3(t)\,dt\right|\ll_{\delta,\eps}N^{1/2+\eps}L^7,
+\qquad
+\left|\sum_{\substack{n\in\cO_\delta\\ a_0<n\le x}}\tilde{p}(n)-\bigl(\li(x)-\li(a_0)\bigr)\right|\ll_{\delta,\eps}N^{1/2+\eps}L^7.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The first term of $\tilde{\rho}_3$ is $\rho_3(t;z)$. In the second term, $\rho_2(y;z):=(\mu_I\star\mu_I)(y)=\frac{2}{\log y}\log\frac{\log y-\log z}{\log z}$ vanishes continuously at $y=z^2$ and has $\TV(\rho_2)=O_\delta(1/L)$, so by Input~\ref{in:P1} and Stieltjes integration by parts, the second term has magnitude $O_\delta(\ee^{-c'\sqrt{L}}/L)$ and total variation $\le\TV(\rho_2)\int_z^N|d\nu_R(u)|/u=O_\delta(1/L)$. In the third term, writing $M_2(w):=\iint_{u,v\ge z,\,uv\le w}\frac{d\nu_R(u)}{u}\frac{d\nu_R(v)}{v}=\int_z^{w/z}A(w/u)\frac{d\nu_R(u)}{u}$ where $A(y):=\int_z^y\frac{d\nu_R(v)}{v}=O_\delta(\ee^{-c'\sqrt{L}})$ uniformly for $y\ge z$ (Input~\ref{in:P1}), we obtain $|M_2(w)|\ll_\delta\ee^{-c'\sqrt{L}}$ and $\TV(M_2)\le(\int_z^N|d\nu_R(u)|/u)^2=O_\delta(1)$. Integration by parts gives $\frac{1}{2}(\mu_I\star d\nu_R\star d\nu_R)(t)=\frac{M_2(t/z)}{2\log z}-\frac{1}{2}\int_{z^2}^{t/z}\frac{M_2(w)}{w(\log(t/w))^2}\,dw$, which has pointwise size $O_\delta(\ee^{-c'\sqrt{L}}/L)$ and total variation $O_\delta(1/L)$. The diagonal sum has size and total variation $O(1/(zL))$. Thus $\TV(\tilde{\rho}_3)=O_\delta(1/L)$. Since $y\mapsto(1+y)^{-1}$ is $1$-Lipschitz on $[0,\infty)$ and $(\log t)\tilde{\rho}_3(t)\ge 0$, $\TV(\tilde{p})=O_\delta(1)$ and $\TV(\tilde{p}\log)=O_\delta(L)$.
+
+(2) Put $P_\delta(s):=\sum_{z\le p\le N}p^{-s}$, $I_\delta(s):=\int_z^N t^{-s}\frac{dt}{\log t}$, and $R_\delta(s):=P_\delta(s)-I_\delta(s)$. By \eqref{eq:cycle}--\eqref{eq:tilde_rho3} and $P_\delta^3-(P_\delta^3-R_\delta^3)=R_\delta^3$, the difference $\Delta(x):=F_3(x)-\int_{a_0}^x\tilde{\rho}_3(t)\,dt$ equals (up to $O(N^{1/3})$ from $q^3$ and the additive constant $-\Delta(a_0)=O_\eps(a_0^{1/2+\eps}L^7)=O_\eps(N^{1/4+\eps}L^7)$ at $a_0$)
+\[
+\frac{1}{2\pi\ii}\int_{(1+\eps)}R_\delta(s)^3\frac{x^s}{6s}\,ds+\frac{1}{2}\sum_{z\le q_1\le\sqrt{x/z}}\Bigl(\pi(x/q_1^2)-\li(x/q_1^2)-\pi(z)+\li(z)\Bigr).
+\]
+Under $[\mathrm{RH}]$, the diagonal sum is $O(\sqrt{x}L^2)$. To bound $R_\delta(s)$ uniformly on $s=\frac12+\eps+\ii t$ ($|t|\le N^2$), write $\log\zeta(z)=\sum_p p^{-z}+G_2(z)$ where $|G_2(z)|=O_\eps(1)$ on $\operatorname{Re}z\ge\frac12+\frac\eps2$ and $|\log\zeta(\frac12+\frac\eps2+\ii v)|\ll_\eps\log(|v|+2)$ under $[\mathrm{RH}]$. Representing $P_\delta(s)$ by truncated Perron of $\log\zeta(s+w)-G_2(s+w)$ against the entire kernel $\frac{(N+1/2)^w-z^w}{w}$ ($T_1=N^3$) and shifting from $\operatorname{Re}w=2$ to $\operatorname{Re}w=-\frac\eps2$ crosses no poles and picks up only the Hankel keyhole integral around the logarithmic branch cut $s+w\in[\frac12+\frac\eps2,1]$:
+\[
+\int_{1/2+\eps/2}^1\frac{(N+1/2)^{u-s}-z^{u-s}}{u-s}\,du=\int_z^{N+1/2}t^{-s}\frac{1-t^{-(1/2-\eps/2)}}{\log t}\,dt=I_\delta(s)+O_\eps(1).
+\]
+On the shifted line $\operatorname{Re}(s+w)=\frac12+\frac\eps2$, the integral is $O_\eps((\log(N(|t|+2)))^2)$, giving $|R_\delta(\frac12+\eps+\ii t)|\ll_\eps(\log(N(|t|+2)))^2$ uniformly for $|t|\le N^2$. Shifting the truncated Perron integral of $R_\delta(s)^3\frac{x^s}{6s}$ ($T=N$) to $\operatorname{Re}s=\frac12+\eps$ yields $O_\eps(N^{1/2+\eps}L^7)$, proving the first estimate in \eqref{eq:RH_cancel}. Writing $d\mu_{\cO_\delta}(t)=(\frac{1}{\log t}+\tilde{\rho}_3(t))\,dt+dE_{\mathrm{tot}}(t)$ with $|E_{\mathrm{tot}}(t)|\ll_{\delta,\eps}N^{1/2+\eps}L^7$ and integrating $\tilde{p}$ by parts using $\TV(\tilde{p})=O_\delta(1)$ yields the second estimate in \eqref{eq:RH_cancel} (and identically $|\sum_{n\in\cO_\delta,\,n\le x}\tilde{p}(n)\log n-(x-a_0)|\ll_{\delta,\eps}N^{1/2+\eps}L^8$).
+\end{proof}
+
+\noindent\textbf{Construction of $A_{3,z}^{\mathrm{orb}}$.} Assign independent $U_n\sim\mathrm{Unif}[0,1]$ to each unordered orbit $\{n,N-n\}$ ($a_0<n<N/2$). Set thresholds $t(n):=U_n/\tilde{p}(n)$ and $t(N-n):=(1-U_n)/\tilde{p}(N-n)$ for elements of $\cO_\delta$ (and $t(m):=+\infty$ outside $\cO_\delta$). Define $A_{3,z}^{\mathrm{orb}}$ as the exact $\pi(N)$ elements of $\cO_\delta$ with smallest thresholds $t(n)\le c^*$ (where $c^*$ is the $\pi(N)$-th order statistic). For deterministic $c>0$, write $A(c):=\{n\in\cO_\delta:t(n)\le c\}$. Whenever $c\max_{a_0<n<N/2}(\tilde{p}(n)+\tilde{p}(N-n))<1$, the intervals $[0,c\tilde{p}(n)]$ and $[1-c\tilde{p}(N-n),1]$ are disjoint for every orbit, so $A(c)$ is deterministically pair-free at $N$.
+
+\subsection{Statement and proof of Theorem A}
+
+\begin{theorem}[Upgraded physical pair-free barrier --- $A_{3,z}^{\mathrm{orb}}$]\label{thm:A}
+Fix $\delta=0.08$ and any integer $S\ge 2$. For every sufficiently large even integer $N$, with probability $1-o(1)$, the single $\{0,1\}$ orbit-coupled set $A=A_{3,z}^{\mathrm{orb}}\subset[1,N)$ satisfies the exact deterministic invariants
+\[
+|A|=\pi(N),\qquad R(A;N)=0,\qquad \lam(n)=-1\ \text{for all }n\in A,\qquad \Pm(n)\ge N^{0.08}\ \text{for all }n\in A\setminus\PP,
+\]
+and simultaneously satisfies:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Distribution in progressions and Dirichlet character sums:}
+\begin{enumerate}[label=\textup{(1\alph*)},leftmargin=2.2em]
+\item \emph{\textup{(}Unconditional Bombieri--Vinogradov; Tier~1/2\textup{)}:} For every fixed $\sigma\in(0,1/2)$, $K\ge 0$, and $A_0>0$,
+\begin{equation}\label{eq:A_BV}
+\sum_{q\le N^\sigma}\tau(q)^K\max_{(a,q)=1}\max_{x\le N}\bigl|\psi_A(x;q,a)-\psi_\PP(x;q,a)\bigr|\ll_{\sigma,K,A_0}\frac{N}{L^{A_0}},
+\end{equation}
+and the same bound holds for unweighted counts $\dist_{\sigma,K}(A,P)$.
+\item \emph{\textup{(}$[\mathrm{GRH}]$ character sums and sharp single-progression boundary; Tier~3 $[\mathrm{GRH}]$\textup{)}:} Assume $[\mathrm{GRH}]$. For every $\eps>0$, simultaneously for every $q\in[2,2\sqrt{N}]$, every non-principal character $\chi\bmod q$, and every $x\le N$,
+\begin{equation}\label{eq:A_GRH}
+\max_{x\le N}\bigl|\psi_A(x,\chi)\bigr|\ll_\eps N^{1/2+2\eps},
+\qquad
+\max_{x\le N}\bigl|\psi_A(x)-x\bigr|\ll_\eps N^{1/2+2\eps}.
+\end{equation}
+Consequently, for every $q\le 2\sqrt{N}$ having no prime factor in $[N^{0.08},N^{1/4}]$, every reduced class $(a,q)=1$ obeys $\max_{x\le N}|\psi_A(x;q,a)-\psi_\PP(x;q,a)|\ll_\eps N^{1/2+2\eps}$. \textup{(}\emph{Sharpness:} for prime moduli $\ell\in[N^{0.08},N^{1/4-\eps}]$, v1's exact zero-class identity forces a $-\Theta(N/\ell^2)$ deficit in reduced classes modulo $\ell$, exceeding $O(\sqrt{N}L^2)$.\textup{)}
+\end{enumerate}
+\item \emph{All-order Gowers $U^s$ uniformity and $(s-1)$-step nilsequence matching \textup{(}unconditional; Tier~1/2\textup{)}:}
+For every $2\le s\le S$, $W:=\prod_{p\le w}p$ with $w:=c_S\log\log N$, $(b,W)=1$, $N_W:=\lfloor(N-b)/W\rfloor$, and every $(s-1)$-step nilsequence $\psi(n)=F(g(n)\Gamma)$ of complexity $\le M$,
+\begin{equation}\label{eq:A_Us}
+\bigl\|f_{A,W,b}-\Lam_{W,b}\bigr\|_{U^s([N_W])}=o_S(1),\qquad
+\bigl\|\mathbf{1}_A-\mathbf{1}_\PP\bigr\|_{U^s([N])}=o_S\!\left(\frac{1}{\log N}\right),
+\end{equation}
+\begin{equation}\label{eq:A_nil}
+\frac{1}{N}\sum_{n<N}\bigl(\Lam(n)-(\log n)\mathbf{1}_A(n)\bigr)\psi(n)=o_{S,M}(1),
+\end{equation}
+where $f_{A,W,b}(m):=\frac{\varphi(W)}{W}(\log(Wm+b))\mathbf{1}_A(Wm+b)$ and $\Lam_{W,b}(m):=\frac{\varphi(W)}{W}\Lam(Wm+b)$.
+\item \emph{Other even Goldbach centres $M\in[N/2,3N/2]\setminus\{N\}$:}
+\begin{enumerate}[label=\textup{(3\alph*)},leftmargin=2.2em]
+\item \emph{\textup{(}Almost-all centres; Tier~1/2 unconditional, Tier~3 $[\mathrm{GRH}]$ exception count\textup{)}:} For every fixed $A_0>0$, outside at most $O_{A_0}(N/L^{A_0})$ exceptional even integers \textup{(}and at most $O_\eps(N^{1/2+\eps})$ under $[\mathrm{GRH}]$\textup{)},
+\begin{equation}\label{eq:A_otherM}
+R(A;M)=\bigl(1+o(1)\bigr)\,R_{\mathrm{HL}}^{[1,N)}(M),
+\qquad
+R_{\mathrm{HL}}^{[1,N)}(M):=\Sg(M)\int_{\max(2,\,M-N+2)}^{\min(N-2,\,M-2)}\frac{dt}{\log t\log(M-t)},
+\end{equation}
+which agrees with full Hardy--Littlewood $(1+o(1))R_{\mathrm{HL}}(M)$ for $M\in[N/2,N)$ and with the truncated prime count $R(\PP\cap[1,N);M)\sim\frac{2N-M}{M}R_{\mathrm{HL}}(M)$ for $M\in(N,3N/2]$.
+\item \emph{\textup{(}$K$ fixed centres $M_1,\dots,M_K\neq N$\textup{)}:} Simultaneously for all even $M\neq N$, $R(A;M)$ concentrates within $O(\sqrt{N}L^2)$ of its deterministic mean $R_{\mathrm{det}}(M)$ \textup{(}Tier~1/2\textup{)}; matching $R_{\mathrm{det}}(M)\sim R_{\mathrm{HL}}^{[1,N)}(M)$ at a single prescribed $M\neq N$ reduces identically to binary Hardy--Littlewood at $M$ \textup{(}unproved; checked numerically for $K=40$\textup{)}.
+\end{enumerate}
+\item \emph{Universal weight blindness and cross-conductor twisted $2k$-th moments:}
+\begin{enumerate}[label=\textup{(4\alph*)},leftmargin=2.2em]
+\item \emph{\textup{(}Tier~1/2\textup{)}:} For every real weight $W:[1,N)^2\to\mathbb{R}$, $\sum_{a_1+a_2=N}W(a_1,a_2)\mathbf{1}_A(a_1)\mathbf{1}_A(a_2)\equiv 0$, while $\mathbb{E}[r_2(n)/8]=\frac{1}{2}+O(\ee^{-c\sqrt{L}})$ matches $\PP$.
+\item \emph{\textup{(}Tier~1/2 for $k=1$; Tier~3 $[\mathrm{GRH}]$ for $k\ge 2$\textup{)}:} Comparing $A=A_{3,z}^{\mathrm{orb}}$ against the matched independent-orbit Goldbach-positive ensemble $A_{3,z}^{\mathrm{ind}}$ on any smooth window $W_0\in C_c^\infty([\eta,1-\eta])$ averaged over $q\sim\sqrt{N}$ ($q\not\equiv 2\pmod 4$) and coprime $a,b\le N^B$ at fixed $t\in\mathbb{R}$,
+\begin{align*}
+\bigl|\mathbb{E}[\cM_2(Q;a,b;A)]-\mathbb{E}[\cM_2(Q;a,b;A_{3,z}^{\mathrm{ind}})]\bigr|&\ll_\eps N^{-1/2+\eps}\quad\text{\textup{(unconditional)}},\\
+\bigl|\mathbb{E}[\cM_{2k}(Q;a,b;A)]-\mathbb{E}[\cM_{2k}(Q;a,b;A_{3,z}^{\mathrm{ind}})]\bigr|&\ll_{k,\eps,\eta,t} N^{-1/4+\eps}\quad\text{\textup{($\forall\,k\ge 2$, $[\mathrm{GRH}]$)}}.
+\end{align*}
+\textup{(}\emph{Caveat:} genuine primes $\PP$ exhibit Montgomery--Soundararajan underdispersion $\cM_2(\PP)\sim\frac{1}{2}\cM_2(A_{3,z}^{\mathrm{ind}})$ on smooth windows; the comparison is to Goldbach-positive $A_{3,z}^{\mathrm{ind}}$, not to $\PP$.\textup{)}
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Calibration and exact invariants.} By Lemmas~\ref{lem:A1}--\ref{lem:A2} and Input~\ref{in:P1}, $\mathbb{E}[|A(1)|]=\sum_{n\in\cO_\delta}\tilde{p}(n)=\pi(N)+O_\delta(N\ee^{-c'\sqrt{L}})$ unconditionally, and $\pi(N)+O_{\delta,\eps}(N^{1/2+\eps}L^7)$ under $[\mathrm{RH}]$. Since $|A(c)|$ is a sum of independent $\{0,1\}$-valued orbit variables for $c\le 1.05$, Hoeffding's inequality (Input~\ref{in:P6}) gives $||A(c)|-c\mathbb{E}[|A(1)|]|\le 4\sqrt{NL}$ simultaneously across the deterministic net $\cC:=\{1+jN^{-1/2}:|j|\le 0.05N^{1/2}\}$ with probability $1-O(N^{-10})$. Monotonicity of $c\mapsto |A(c)|$ implies $|c^*-1|\ll_\delta\ee^{-c'\sqrt{L}}$ unconditionally and $|c^*-1|\ll_{\delta,\eps}N^{-1/2+\eps}L^8$ under $[\mathrm{RH}]$. Hence $c^*\max(\tilde{p}(n)+\tilde{p}(N-n))<0.92<1$ for large $N$, proving $|A|=\pi(N)$, $R(A;N)=0$, $\lam\equiv -1$ on $A$, and $\Pm(n)\ge N^{0.08}$ on $A\setminus\PP$.
+
+\smallskip
+\noindent\emph{Proof of Clause~(1a).} Fix $\sigma\in(0,1/2)$, $K\ge 0$, and $A_0>0$. Discretizing $x\le N$ to a grid $\cX$ of spacing $NL^{-A_0-10}$ and applying Bernstein's inequality (Input~\ref{in:P6}) across $(c,q,a,x)\in\cC\times[1,N^\sigma]\times(\mathbb{Z}/q\mathbb{Z})^\times\times\cX$ yields summed random fluctuation $O(N^{(1+\sigma)/2}L^{O_K(1)})\ll NL^{-A_0}$; net transfer $c_-\le c^*\le c_+$ and $x$-grid rounding add $o(NL^{-A_0})$. By Lemma~\ref{lem:A2}(1), replacing $c^*\tilde{p}(n)$ by $p(n)$ changes the BV sum by $O_\delta(NL^{O_K(1)}\ee^{-c'\sqrt{L}})\ll NL^{-A_0}$. Removing smooth $p(n)\log n$ reduces \eqref{eq:A_BV} (after Cauchy--Schwarz to restore $\tau(q)^K$) to
+\[
+\sum_{q\le N^\sigma}\max_{(a,q)=1}\max_{x\in\cX}\left|\sum_{\substack{n\in\PP_3^{(\delta)}\\ n\le x,\,n\equiv a\,(q)}}1-\frac{1}{\varphi(q)}\int_{a_0}^x\rho_3(t;z)\,dt\right|\ll_{\sigma,A_1}\frac{N}{L^{A_1}}.
+\]
+By \eqref{eq:cycle}, the diagonal $q_1^2q_2$ and cube $q^3$ terms contribute $O(N^{1-\delta}L)$ summed over $q\le N^\sigma$. In the unordered triple sum $\frac{1}{6}\sum_{q_1,q_2,q_3\ge z,\,q_1q_2q_3\le x,\,q_1q_2q_3\equiv a\,(q)}1$, partition each $q_i\ge z$ into $O(L^{A_1+11})$ multiplicative boxes $(Q_i,(1+\Delta)Q_i]$ with $\Delta:=L^{-A_1-10}$, giving $O(L^{3A_1+33})$ box triples:
+\begin{itemize}[leftmargin=1.8em]
+\item On \emph{hyperbolic boundary boxes} ($Q_1Q_2Q_3\in[(1+\Delta)^{-3}x,x]$), all triples have $n\in[(1-3\Delta)x,x]$, contributing trivially at most $\frac{3\Delta x}{q}+1$ per class; summing over $q\le N^\sigma$ gives $O(\Delta NL+N^\sigma)\ll NL^{-A_1-9}$.
+\item On \emph{interior boxes} ($Q_1Q_2Q_3(1+\Delta)^3\le x$), reorder by symmetry so $Q_3=\max(Q_1,Q_2,Q_3)\gg N^{1/3}$ and $Q_1Q_2\in[N^{2\delta},N^{2/3}]$, and group $u=q_1q_2$, $v=q_3$ as a bilinear convolution $\alpha*\beta$ with $\beta=\mathbf{1}_{\PP\cap(Q_3,(1+\Delta)Q_3]}$ obeying Siegel--Walfisz (Input~\ref{in:P1}). Applying Input~\ref{in:P2} with saving $L^{-4A_1-50}$ to each of the $O(L^{3A_1+33})$ boxes closes the discrepancy to $O(NL^{-A_1-15})$.
+\item \emph{Coprimality exclusion $(q_i,q)>1$:} any prime $p\mid q$ with $p\ge z$ eliminates $O(N/(pL))$ triples, summing to $\ll\sum_{p\ge N^{0.08}}\frac{NL}{p^2}\ll N^{0.92}L\ll NL^{-A_1}$.
+\end{itemize}
+Unweighted counts follow by partial summation against $1/\log n$.
+
+\smallskip
+\noindent\emph{Proof of Clause~(1b) ($[\mathrm{GRH}]$).} At $q=1$, \eqref{eq:A_GRH} follows from Lemma~\ref{lem:A2}(2), $|c^*-1|\ll_{\delta,\eps}N^{-1/2+\eps}L^8$, and orbit Bernstein concentration. For non-principal $\chi\bmod q$ ($2\le q\le 2\sqrt{N}$), $L(z,\chi)$ is entire and satisfies $|\log L(\frac12+\frac\eps2+\ii v,\chi)|\ll_\eps\log(q(|v|+2))$ under $[\mathrm{GRH}]$. Representing $P_\delta(s,\chi):=\sum_{z\le p\le N}\chi(p)p^{-s}$ by truncated Perron of $\log L(s+w,\chi)-G_2(s+w,\chi)$ against $\frac{(N+1/2)^w-z^w}{w}$ ($T_1=N^3$) and shifting to $\operatorname{Re}w=-\frac\eps2$ crosses zero singularities and yields uniformly
+\begin{equation}\label{eq:Pdelta_GRH}
+\bigl|P_\delta(\tfrac12+\eps+\ii t,\chi)\bigr|\ll_\eps\bigl(\log(qN(|t|+2))\bigr)^2\qquad(|t|\le N^2).
+\end{equation}
+Shifting the Perron integral of $\frac{1}{6}P_\delta(s,\chi)^3\frac{x^s}{s}$ ($T=N$) directly to $\operatorname{Re}s=\frac12+\eps$ gives $O_\eps(N^{1/2+\eps}L^7)$; the diagonal contributes $O(\sqrt{x}L^3)$. Integrating by parts against $\tilde{p}(n)\log n$ using $\TV(\tilde{p}\log)=O_\delta(L)$, adding $\PP$ under $[\mathrm{GRH}]$, and applying orbit Bernstein concentration closes \eqref{eq:A_GRH}. By character orthogonality,
+\[
+\psi_A(x;q,a)-\psi_\PP(x;q,a)=\frac{\psi_A(x,\chi_{0,q})-\psi_\PP(x,\chi_{0,q})}{\varphi(q)}+\frac{1}{\varphi(q)}\sum_{\chi\neq\chi_0\bmod q}\overline{\chi}(a)\bigl(\psi_A(x,\chi)-\psi_\PP(x,\chi)\bigr).
+\]
+If $q\le 2\sqrt{N}$ has no prime factor in $[N^{0.08},N^{1/4}]$, every $p\mid q$ with $p\ge N^{0.08}$ obeys $p>N^{1/4}$ (at most $2$ such primes divide $q$, counted with multiplicity), contributing $O(N/(p\varphi(q)))\le O(N/p^2)=O(N^{1/2})$ to the principal term. Conversely, for any prime $\ell\in[N^{0.08},N^{1/4-\eps}]$, $A$ contains $\Theta(N/(\ell L))$ multiples of $\ell$ from $\ell q_2q_3\in\PP_3^{(\delta)}$, so v1's exact identity $\sum_{r=1}^{\ell-1}(\psi_A(N;\ell,r)-\psi_\PP(N;\ell,r))=(\psi_A(N)-\psi_\PP(N))+\log\ell-\sum_{a\in A,\,\ell\mid a}\log a=-\Theta(N/\ell)$ forces a $-\Theta(N/\ell^2)\gg N^{1/2+2\eps}$ reduced-class deficit.
+
+\smallskip
+\noindent\emph{Proof of Clause~(2).} Write $w_A(n):=(\log n)\mathbf{1}_A(n)=c^*\mu_{\mathrm{orb}}(n)+\xi_{\mathrm{orb}}(n)$ on $(a_0,N-a_0)$, where $\mu_{\mathrm{orb}}(n):=\tilde{p}(n)(\log n)(\mathbf{1}_\PP(n)+\mathbf{1}_{\PP_3^{(\delta)}}(n))$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+\item \emph{Orbit-noise vanishing:} At $c=1$, $\xi(n):=w_{A(1)}(n)-\mu_{\mathrm{orb}}(n)$ has $\mathbb{E}[\xi(n)]=0$, $|\xi(n)|\le L$, and independence across orbits $\{n,N-n\}$. Embedding $[N]$ into $\mathbb{Z}/N'\mathbb{Z}$ ($N'\in[4N,8N]$ prime), a cube $(x,\mathbf{h})$ has nonzero expectation in $\mathbb{E}[\|\xi\|_{U^s}^{2^s}]$ only if every vertex $v_\omega=x+\omega\cdot\mathbf{h}$ shares its orbit with another vertex $v_{\omega'}$. A single linear equation pairs \emph{all} vertices only on the $s$ hyperplanes $h_j=0$ or the reflection hyperplane $2x+\sum_{j=1}^s h_j=N$; every other full-pairing configuration has codimension $\ge 2$. Hence $\mathbb{E}[\|\xi\|_{U^s}^{2^s}]\ll_s (N')^{-1}L^{2^s}$, so $\|\xi_{W,b}\|_{U^s([N_W])}\ll_s N_W^{-2^{-s}}L$ with probability $1-o(1)$. For $c=1\to c^*$ ($|c^*-1|\le\eta_N:=C\ee^{-c'\sqrt{L}}$), $|w_A-w_{A(1)}|\le L\mathbf{1}_{V_{\eta_N}}$ with $\mathbb{E}[|V_{\eta_N}|]\ll\eta_N N/L$; fixing $s+1$ affinely independent cube vertices gives $\|h\|_{U^s}^{2^s}\le\|h\|_\infty^{2^s-(s+1)}(\|h\|_1/N)^{s+1}$, yielding $\|w_A-w_{A(1)}\|_{U^s}=O_s(\ee^{-c_s\sqrt{L}})$.
+\item \emph{$W$-tricked deterministic mean:} Replacing $\tilde{p}$ by smooth $p(n)=(1+c_3(\log z/\log n))^{-1}$ changes $\mu_{\mathrm{orb},W,b}$ by $O_\delta(\ee^{-c'\sqrt{L}})\nu_{W,b}$, where $\nu_{W,b}$ is the Goldston--Y\i ld\i r\i m / Green--Tao pseudorandom majorant of level $R=N^{\gamma_S}$ ($\gamma_S:=\frac{0.08}{100\cdot 2^S}$, Input~\ref{in:P5}(a)). Since $p(n)(1+g_3(n))\equiv 1$ ($g_3(n):=c_3(\log z/\log n)$),
+\[
+\mu_{\mathrm{orb},W,b}^{\mathrm{sm}}(m)-1=p(Wm+b)\bigl(\Lam'_{W,b}(m)-1\bigr)+p(Wm+b)\bigl(\Theta_{W,b}^{(3,\delta)}(m)-g_3(Wm+b)\bigr),
+\]
+with $0\le\Lam'_{W,b},\Theta_{W,b}^{(3,\delta)}\le C_{S,\delta}\nu_{W,b}$ pointwise. Applying a smooth cutoff $\chi_{\mathrm{sm}}\in C_c^\infty([\eta,1-\eta])$ (boundary strip $\ll_{S,\delta}\eta^{(s+1)/2^s}$ by linear forms for $\nu_{W,b}$), Fourier-expanding $C^2$ $p(Wm+b)\chi_{\mathrm{sm}}(m/N_W)$, and invoking Input~\ref{in:P5}(d) \cite[Theorem~1.2]{TT25} for $\Lam'_{W,b}-1$ reduces \eqref{eq:A_Us} to $\|\Theta_{W,b}^{(3,\delta)}-g_3(W\cdot+b)\|_{U^s([N_W])}=o_S(1)$.
+\item \emph{Type~II nilsequence orthogonality:} By Input~\ref{in:P5}(d) \cite[Theorem~1.3]{GTZ12}, this reduces to $\frac{1}{N_W}\sum_{m\le N_W}(\Theta_{W,b}^{(3,\delta)}(m)-g_3(Wm+b))F(g(m)\Gamma)=o(1)$ for fixed $(s-1)$-step nilsequences. Applying Input~\ref{in:P5}(b) \cite[Theorem~1.19]{GT12a} factors $g(m)=\eps(m)g_1(m)\gamma(m)$ with period $q_0=O(1)<w$, so $\rad(q_0)\mid W$ and $\varphi(Wq_0)=q_0\varphi(W)$. On the constant part $\int F$, Siegel--Walfisz (Input~\ref{in:P1}) on each prime $q_i$ matches $g_3$ to $O_A(NL^{-A})$. On the zero-mean totally equidistributed part $F_0$, truncating $m\le\eta N_W$ and using \eqref{eq:cycle} decouples $q_1\le q_2$ overlap; factoring $n=uv$ with $u=q_1\in[N^{0.08},N^{1/3}]$ and $v=q_2q_3\in[(\eta N)^{2/3},N^{0.92}]$, decomposing into $O_{\eps'}(L^3)$ boxes of ratio $1+\eps'$ and residue classes $u=Wq_0u'+r_1$, $v=Wq_0v'+r_2$, and applying Cauchy--Schwarz in $u'$ yields linear dilations handled by Input~\ref{in:P5}(c) \cite[\S\S3--4]{GT12b}, saving $O_A(NL^{-A})$ per box and closing \eqref{eq:A_nil}.
+\item \emph{Unweighted transfer:} Reassembling $W$-tricked blocks via Gowers--Cauchy--Schwarz weights the sum by $\|g_W\|_{U^s(\mathbb{Z}/W\mathbb{Z})}^{2^s}=\prod_{p\le w}(1+O_s(p^{-3}))=O_s(1)$ (as every $\le 3$-point subset of $\{0,1\}^s$ is affinely independent). Truncating $[1,N/L^{2^s}]$ and Fourier-expanding $1/\log n$ gives $\|\mathbf{1}_A-\mathbf{1}_\PP\|_{U^s([N])}=o_S(1/\log N)$.
+\end{enumerate}
+
+\smallskip
+\noindent\emph{Proof of Clause~(3).} For any even $M\in[N/2,3N/2]\setminus\{N\}$, the dependency graph on unordered $M$-pairs $\{m,M-m\}$ connecting pairs sharing an $N$-orbit has maximum degree $\le 2$, hence is $3$-colorable into $3$ sets of mutually independent bounded zero-mean variables. Bernstein's inequality (Input~\ref{in:P6}) plus 2D Selberg sieve (Input~\ref{in:P3}) for calibration transfer gives $|R(A;M)-R_{\mathrm{det}}(M)|\ll\sqrt{N}L^2+o(R_{\mathrm{HL}}^{[1,N)}(M))$ simultaneously for all $M\neq N$. Unconditionally, on major arcs $\fM(L^B)$ ($q\le L^B$, $|\beta|\le L^B/N$), Siegel--Walfisz recovers $R_{\mathrm{HL}}^{[1,N)}(M)$, while on minor arcs $\fm(L^B)$ Vinogradov's bilinear bound (Input~\ref{in:P4}) gives $\sup_{\fm}|S_{\PP_3^{(\delta)}}|\ll NL^{4-B/2}$, so Parseval and Chebyshev yield at most $O_{A_0}(NL^{-A_0})$ exceptions.
+
+Under $[\mathrm{GRH}]$, put $S(\alpha):=\sum_{n\in\cO_\delta}\tilde{p}(n)e(n\alpha)$ and define pairwise-disjoint symmetric major arcs $\fM':=\bigsqcup_{q\le N^{1/4}}\bigsqcup_{(a,q)=1}[\frac{a}{q}-\frac{1}{2qN^{1/2}},\frac{a}{q}+\frac{1}{2qN^{1/2}}]$ and $\fm':=[0,1]\setminus\fM'$. Because primes $\ell\in[N^{0.08},N^{1/4-\eps}]$ have $\Theta(N/(\ell L))$ multiples in $\PP_3^{(\delta)}$, we must include the $(n,q)>1$ contribution in the major-arc main term. For any $\alpha=a/q+\beta$ ($1\le q\le N^{1/2}$, $|\beta|\le(qN^{1/2})^{-1}$), decompose $n\in\cO_\delta$ by its exact $q$-part $d\in\cD(q):=\{d\ge 1:\rad(d)\mid q,\,\Pm(d)\ge z,\,\Omega(d)\le 3\}$ ($|\cD(q)|\le\binom{9}{3}=84$). Setting $g_d:=\gcd(d,q)$, $q_d:=q/g_d$, and expanding $\mathbf{1}_{(m,q)=1}e(m\cdot da/q)$ in characters mod $q$ (supported on lifts from $\psi\bmod q_d$) defines the $a$-independent modified main term
+\[
+S_{\mathrm{mod}}(q,\beta):=\frac{\mu(q)}{\varphi(q)}I_0(\beta)+\sum_{\substack{d\in\cD(q)\\ d>1}}\left(\frac{\mu(q_d)}{\varphi(q_d)}-\frac{\mu(q)}{\varphi(q)}\right)I_d(\beta;q)=:S_{\mathrm{std}}(q,\beta)+\Delta_{\mathrm{mod}}(q,\beta),
+\]
+where $I_0(\beta):=\int_{a_0}^{N-a_0}\frac{e(t\beta)}{\log t}\,dt$, $I_d\equiv 0$ for $\Omega(d)=3$, $I_d(\beta;q):=\frac{1}{d}\int_{\max(a_0,dz)}^{N-a_0}\tilde{p}(t)\frac{e(t\beta)}{\log(t/d)}\,dt$ for $\Omega(d)=2$, and for $d=\ell\mid q$ ($\Omega(d)=1$) $I_\ell(\beta;q):=\frac{1}{\ell}\int_{\max(a_0,\ell z^2)}^{N-a_0}\tilde{p}(t)\tilde{\rho}_2(t/\ell)e(t\beta)\,dt-\sum_{p\mid q,\,p\ge z}\frac{1}{\ell p}\int_{\max(a_0,\ell pz)}^{N-a_0}\tilde{p}(t)\frac{e(t\beta)}{\log(t/(\ell p))}\,dt$ with exact-background $\tilde{\rho}_2:=\frac{1}{2}(\mu_I\star\mu_I)+\mu_I\star d\nu_R$. Under $[\mathrm{GRH}]$, integrating $\tilde{p}$ by parts and applying Mellin stationary phase (truncated at $|\gamma|\le N^2$ using \eqref{eq:Pdelta_GRH} and Lemma~\ref{lem:A2}(2)) yields $|S(a/q+\beta)-S_{\mathrm{mod}}(q,\beta)|\ll_\eps N^{3/4+\eps}$ uniformly for all $1\le q\le N^{1/2}$, $|\beta|\le(qN^{1/2})^{-1}$. Since $|S_{\mathrm{mod}}(q,\beta)|\ll_\delta\frac{\log\log N}{qL}\min(N,|\beta|^{-1})$, we have $\sup_{\fm'}|S(\alpha)|\ll_\eps N^{3/4+\eps}$ and $\int_{\fM'}|S_{\mathrm{mod}}|^2\,d\alpha\ll_\delta N/L$. On $\fM'$, summing over $(a,q)=1$ extracts $c_q(M)$: $S_{\mathrm{std}}^2$ produces $(1+O_\eps(N^{-1/4+\eps}))R_{\mathrm{HL}}^{[1,N)}(M)$ uniformly, while $2S_{\mathrm{std}}\Delta_{\mathrm{mod}}+\Delta_{\mathrm{mod}}^2$ occurs only when $q$ has a prime factor $\ell\ge z>N^{0.08}$, shifting the singular series by at most $O(N^{-0.08})$ uniformly for every even $M\in[N/2,3N/2]$. Thus $R_{\fM'}^{\mathrm{mod}}(M):=\int_{\fM'}S_{\mathrm{mod}}^2 e(-M\alpha)\,d\alpha=(1+O(N^{-0.08}))R_{\mathrm{HL}}^{[1,N)}(M)$ uniformly. Parseval gives $\sum_M|R_{\mathrm{det}}(M)-R_{\fM'}^{\mathrm{mod}}(M)|^2\ll_\eps N^{5/2+2\eps}/L$, and Chebyshev yields at most $O_\eps(N^{1/2+\eps})$ exceptional even $M$.
+
+\smallskip
+\noindent\emph{Proof of Clause~(4).} (4a) is immediate from $R(A;N)=0$ and $r_2(q_1q_2q_3)=4\prod_{i=1}^3(1+\chi_{-4}(q_i))$ on distinct odd primes $q_1<q_2<q_3$. For (4b), writing $D_A(\frac12+\ii t,\chi;W_0)=D_{\mu_{\mathrm{orb}}}+D_\xi$, comparing $\mathbb{E}[|D_A|^{2k}]$ against $\mathbb{E}[|D_{A_{3,z}^{\mathrm{ind}}}|^{2k}]$ leaves two anti-diagonal orbit covariances over $u\in\cO_\delta\cap(N-\cO_\delta)$ ($\kappa(u):=\tilde{p}(u)\tilde{p}(N-u)\frac{(\log u)(\log(N-u))}{\sqrt{u(N-u)}}W_0(\frac{u}{N})W_0(\frac{N-u}{N})\ll L^2/N$, supported on $\ll\Sg(N)N/L^2$ pairs by Input~\ref{in:P3}):
+\[
+\Cov_{\mathrm{anti}}(\chi):=-\sum_u\kappa(u)\chi(u)\overline{\chi}(N-u),\qquad
+\Cov_{\mathrm{sym}}(\chi):=-\sum_u\kappa(u)\chi(u)\chi(N-u).
+\]
+At $k=1$, only $\Cov_{\mathrm{anti}}$ enters; averaging $\chi(a)\overline{\chi}(b)\Cov_{\mathrm{anti}}(\chi)$ over primitive $\chi\bmod q$ ($q\sim\sqrt{N}$, $q\not\equiv 2\pmod 4$) imposes $(a+b)u\equiv bN\pmod d$ ($d\mid q$), giving $O_\eps(N^{-1/2+\eps})$ unconditionally. For $k\ge 2$, both covariances enter. Character orthogonality gives $\mathbb{E}_{q,\chi}[|\Cov_{\mathrm{anti}}(\chi)|^2]\ll_\eps N^{-1/2+\eps}$ unconditionally. For $\Cov_{\mathrm{sym}}$, $u_1(N-u_1)\equiv u_2(N-u_2)\pmod d\iff(u_1-u_2)(N-u_1-u_2)\equiv 0\pmod d$; because $u\mapsto u(N-u)\bmod q$ is $2^{\omega(q)}$-to-$1$, Parseval produces a non-cancelling floor $(2^{\omega(q)}-1)S_\kappa^2/\varphi^*(q)$, yet $2^{\omega(q)}\le\tau(q)\ll_\eps N^\eps$ and composite $\gcd(2u_1-N,d)$ contributions sum to $\tau(d)^2L^4/d$, still yielding $\mathbb{E}_{q,\chi}[|\Cov_{\mathrm{sym}}(\chi)|^2]\ll_\eps N^{-1/2+\eps}$ unconditionally. Combining with pointwise $|\Cov|\ll\log\log N$, $r\ge 3$ single-orbit clusters ($O(N^{-1/2}L^{r-2})$), and Clause~(1b)'s $[\mathrm{GRH}]$ bound $|D_{\mu_{\mathrm{orb}}}(\frac12+\ii t,\chi;W_0)|\ll_{\eta,\eps}(1+|t|)N^{2\eps}$ closes all $k\ge 2$ to $O_{k,\eps,\eta,t}(N^{-1/4+\eps})$.
+\end{proof}
+
+\subsection{Finite-scale verification (\texttt{verify\_obstructions\_ii.py}, Suite~1)}
+\begin{itemize}[leftmargin=2em]
+\item \emph{Lemma~\ref{lem:A1} and $\delta_{\mathrm{crit}}$:} Direct 2D Gauss--Legendre quadrature at $x=10^{12}$, $\delta=0.08$ matches $c_3(\log z/\log x)/\log x$ to relative error $3.581\times 10^{-15}$ (and $\rho_2(y;z)$ to $9.308\times 10^{-16}$); bisection confirms $\delta_{\mathrm{crit}}=0.092034$, $c_3(0.08)c_3(0.16)=1.6930>1$, and $\max(p+p')=0.8783$.
+\item \emph{$q=1$ Chebyshev bias and exact-background repair:} At $N=200{,}000$, $z=5$, raw analytic $p(n)$ gives $|c^*-1|=0.04502$ and $\max|\psi-\psi_\PP|/\sqrt{N}=1.816$; replacing by exact-background $\tilde{p}$ reduces $|c^*-1|$ to $0.00019$ ($237\times$ reduction) and $\max|\psi-\psi_\PP|/\sqrt{N}$ to $0.219$.
+\item \emph{Full builds at $N=100{,}000$ ($\pi=9{,}592$) and $N=131{,}072$ ($\pi=12{,}251$, $z=3$):} Exact $|A|=\pi(N)$, $R(A;N)=0$ (vs.\ $R(\PP;N)=1{,}620,\,1{,}498$), $100\%$ $\lam\equiv -1$, v1 Eq.~(4.1) error $\le 2.91\times 10^{-11}$, BV$((q,3)=1)=4.823\,N/L$, collar $[\mathrm{GRH}]$ $\max|\psi|/\sqrt{N}=10.86,\,7.60$ (vs.\ $\PP: 4.42,\,4.07$), $W=6$ $U^2$ difference $0.349,\,0.385$, nilsequence correlations $\le 0.0116$, $K=40$ centres total ratio $1.0035,\,0.9926$, truncated check at $M\approx 1.4N$ ($\mathrm{trunc}=1.0483,\,0.9850$ vs.\ $\mathrm{full}=0.4232,\,0.3973$, theoretical $3/7=0.4286$), exact $\Cov_{\mathrm{anti}}/\Cov_{\mathrm{sym}}$ Parseval check (error $\le 6.51\times 10^{-19}$, $\Cov_{\mathrm{sym}}$ exceeding the $(2^{\omega(p)}-1)S_\kappa^2/\varphi^*(p)$ floor by $15.2\times/17.5\times$ over $\Cov_{\mathrm{anti}}$), and the modified major-arc $S_{\mathrm{mod}}$ check at $N=131{,}072$ ($|S_{\PP_3}(1/3)-\text{naive}|=12{,}145.5>N^{0.75}=6{,}888.6$ drops to $|S_{\PP_3}-S_{\mathrm{mod}}|=33.8$ with $\mathrm{Re\text{-}diff}=0.0$; at $\ell=5$, $6{,}129.2\to 72.5$).
+\end{itemize}
+
+\section{Algebraic Collapse of Signed Non-Backtracking Traces (Tier~0)}\label{sec:thmB}
+
+This section is $100\%$ elementary finite linear algebra and combinatorics (zero analytic inputs, zero conjectures); its algebraic core is kernel-checked in Lean~4.32.1 (\texttt{SignedIharaBass.lean}).
+
+\begin{theorem}[Signed Ihara--Bass trace collapse and rank-1 saturation; Tier~0]\label{thm:B}
+Let $G_0=(\cU\sqcup\cV,E)$ be any finite simple bipartite graph with $|\cU|=m$, $|\cV|=n$, $|V|=m+n$, vertex degree matrix $D_0=\operatorname{diag}(d_x)_{x\in V}$, and arbitrary $\pm 1$ edge signs $M\in\{0,\pm 1\}^{m\times n}$ supported on $E$ ($M_{u,v}\in\{\pm 1\}\iff(u,v)\in E$). Set $\cA:=\begin{pmatrix}0&M\\ M^T&0\end{pmatrix}\in\mathbb{Z}^{|V|\times|V|}$, and define the $2|E|\times 2|E|$ signed Hashimoto non-backtracking matrix
+\begin{equation}\label{eq:hashimoto}
+B_{(x\to y),(y'\to z)}:=\cA_{x,y}\,\delta_{y,y'}\,(1-\delta_{x,z}).
+\end{equation}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Exact cleared-denominator Signed Ihara--Bass identity:} In $\mathbb{Z}[t]$ \textup{(}for every finite simple bipartite graph $G_0$, regardless of whether $|E|\ge|V|$ or $|E|<|V|$\textup{)},
+\begin{equation}\label{eq:SIB}
+(1-t^2)^{|V|}\det(I_{2|E|}-tB)=(1-t^2)^{|E|}\det\bigl(I_{|V|}-t\cA+t^2(D_0-I_{|V|})\bigr).
+\end{equation}
+\item \emph{Exact $2$-cycle and $4$-cycle trace identities:} $\Tr(B^2)=0$ and
+\begin{equation}\label{eq:trB4}
+\frac{1}{2}\Tr(B^4)=\Tr\bigl((MM^T)^2\bigr)-\sum_{u\in\cU}d_u^2-\sum_{v\in\cV}d_v^2+|E|.
+\end{equation}
+\item \emph{Exact spectrum and polynomial trace reduction on $G_0=K_{m,n}$ ($m,n\ge 2$):} Assume $G_0=K_{m,n}$ with $m,n\ge 2$, let $k:=\min(m,n)$, $a:=m+n-2$, $b:=(m-1)(n-1)$, and let $\sigma_1\ge\dots\ge\sigma_k\ge 0$ be the singular values of $M$. Then the exact multiset of $2mn$ eigenvalues of $B$ consists of:
+\begin{itemize}[leftmargin=1.8em]
+\item $+1$ and $-1$, each with multiplicity $mn-m-n\ge 0$;
+\item $+\ii\sqrt{k-1}$ and $-\ii\sqrt{k-1}$ \textup{(}$k=\min(m,n)$, never $\max(m,n)$ when $m\neq n$\textup{)}, each with multiplicity $|m-n|$;
+\item for each $1\le i\le k$, the four roots $\mu$ of the quartic
+\begin{equation}\label{eq:quartic}
+(\mu^2+n-1)(\mu^2+m-1)-\sigma_i^2\mu^2=0.
+\end{equation}
+\end{itemize}
+In particular:
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Exact Ramanujan trichotomy:} All four roots of \eqref{eq:quartic} lie on the biregular Ramanujan circle $|\mu|=b^{1/4}$ iff $\sigma_i\in\bigl[|\sqrt{m-1}-\sqrt{n-1}|,\sqrt{m-1}+\sqrt{n-1}\bigr]$. Any top outlier $\sigma_i>\sqrt{m-1}+\sqrt{n-1}$ gives a real eigenvalue $\mu_i>b^{1/4}$ strictly increasing in $\sigma_i$ ($\sigma_1=\sqrt{mn}\iff\mu_1=\sqrt{b}$). When $m\neq n$, any small singular value $0\le\sigma_i<|\sqrt{m-1}-\sqrt{n-1}|$ yields purely imaginary eigenvalues breaching the Ramanujan circle up to $\sqrt{\max(m,n)-1}$ (attained at $\sigma_i=0$).
+\item \emph{Exact trace polynomial:} Define monic integer polynomials $p_r(x)=\sum_{j=0}^r c_{r,j}(a,b)x^j\in\mathbb{Z}[a,b,x]$ by $p_0(x)=2$, $p_1(x)=x-a$, and $p_r(x)=(x-a)p_{r-1}(x)-bp_{r-2}(x)$ ($r\ge 2$). Then for every $r\ge 1$, setting $T_j:=\Tr((MM^T)^j)$,
+\begin{equation}\label{eq:trB2r}
+\Tr(B^{2r})=2(mn-m-n)+2|m-n|\bigl(-(k-1)\bigr)^r+2k\,c_{r,0}(a,b)+2\sum_{j=1}^r c_{r,j}(a,b)\,T_j.
+\end{equation}
+\end{itemize}
+\item \emph{Even-degree gauge invariance and exact rank-$1$ saturation of $g_{\mathrm{tower}}$ and $f_8$:}
+\begin{itemize}[leftmargin=1.8em]
+\item For any finite bipartite multigraph $\cG=(A\sqcup B,E_\cG)$ in which every vertex has even degree, the contraction $T_\cG(M):=\sum_{\mathbf{u},\mathbf{v}}\prod_{(i,j)\in E_\cG}M_{u_i,v_j}$ (in particular $\Tr((MM^T)^r)$ and $\Tr(B^{2r})$) is invariant under every rank-$1$ gauge twist $M_{u,v}\mapsto\eps_u\eta_v M_{u,v}$ ($\eps_u,\eta_v\in\{\pm 1\}$).
+\item Define the exact $2$-multiplicative tower function $g_{\mathrm{tower}}(m):=\lam(2^{\lfloor\log_2 m\rfloor+1}-m)$ (obeying $g_{\mathrm{tower}}(2m)=-g_{\mathrm{tower}}(m)$ for all $m\ge 1$) and the completely multiplicative function $f_8(m):=(-1)^{v_2(m)}\chi_8(m_{\mathrm{odd}})$ ($\chi_8=(\frac{2}{\cdot})$).
+\item \emph{Matrix saturation ($4U_0V_0\le 2^{k-1}$, sharp):} For every $k\ge 3$ and dyadic box $\cU\subset[U_0,2U_0)$, $\cV\subset[V_0,2V_0)$ ($m,n\ge 2$) with $4U_0V_0\le 2^{k-1}$, $M_{u,v}^{\mathrm{tower}}:=g_{\mathrm{tower}}(2^k-uv)\equiv\lam(u)\lam(v)$ has exact rank~$1$, $\sigma_1=\sqrt{mn}$, $\Tr((M^{\mathrm{tower}}(M^{\mathrm{tower}})^T)^r)=(mn)^r$ for all $r\ge 1$, and $\rho(B(M^{\mathrm{tower}}))=\sqrt{(m-1)(n-1)}$ ($100\%$ saturation). Likewise $f_8(2^k-uv)\equiv f_8(u)f_8(v)$ on all odd $(u,v)$ with $uv<2^k$.
+\item \emph{$3$-Tensor saturation ($8ABV\le 2^{k-1}$, sharp):} For every dyadic $3$-box $\cA\subset(A,2A]$, $\cB\subset(B,2B]$, $\cV\subset(V,2V]$ with $8ABV\le 2^{k-1}$, $T_{a,b,v}^{(g_{\mathrm{tower}})}:=g_{\mathrm{tower}}(2^k-abv)\equiv\lam(a)\lam(b)\lam(v)$ has exact CP-rank~$1$ and flattening singular value $\sqrt{|\cA||\cB||\cV|}$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~(1).} Index the $2|E|$ directed edges by $\vec{E}=\{(x\to y):\{x,y\}\in E\}$ and define $L\in\mathbb{Z}^{|V|\times 2|E|}$, $R\in\mathbb{Z}^{2|E|\times|V|}$, and $J_{\mathrm{wt}}\in\mathbb{Z}^{2|E|\times 2|E|}$ by $L_{x,(x'\to y')}:=\delta_{x,x'}$, $R_{(x'\to y'),y}:=\delta_{y',y}\cA_{x',y'}$, and $(J_{\mathrm{wt}})_{(x\to y),(x'\to y')}:=\cA_{x,y}\delta_{x,y'}\delta_{y,x'}$. Direct entrywise multiplication gives $RL-J_{\mathrm{wt}}=B$, $LR=\cA$, $J_{\mathrm{wt}}^2=I_{2|E|}$, $LJ_{\mathrm{wt}}R=D_0$, and $\det(I_{2|E|}+tJ_{\mathrm{wt}})=(1-t^2)^{|E|}$ (via $2\times 2$ block Schur complement on $\vec{E}=E\sqcup E$). Over $\mathbb{Q}(t)$, $(I_{2|E|}+tJ_{\mathrm{wt}})^{-1}=(1-t^2)^{-1}(I_{2|E|}-tJ_{\mathrm{wt}})$, so $I_{2|E|}-tB=(I_{2|E|}-tRL(I_{2|E|}+tJ_{\mathrm{wt}})^{-1})(I_{2|E|}+tJ_{\mathrm{wt}})$. Taking determinants and applying Sylvester's identity $\det(I-AC)=\det(I-CA)$ gives
+\[
+\det(I_{2|E|}-tB)=(1-t^2)^{|E|}\det\Bigl(I_{|V|}-\frac{t\cA-t^2D_0}{1-t^2}\Bigr)=(1-t^2)^{|E|-|V|}\det\bigl(I_{|V|}-t\cA+t^2(D_0-I_{|V|})\bigr).
+\]
+Clearing denominators yields \eqref{eq:SIB} in $\mathbb{Z}[t]$.
+
+\emph{Part~(2).} No closed non-backtracking walk of length $2$ exists on a simple bipartite graph, giving $\Tr(B^2)=0$. Every closed non-backtracking walk of length $4$ alternates $\cU\to\cV\to\cU\to\cV\to\cU$ (or its shift starting in $\cV$), parametrized by $(u_1,v_1,u_2,v_2)$ with $u_1\neq u_2$ and $v_1\neq v_2$. Inclusion--exclusion using $M_{u,v}^2=\mathbf{1}_{(u,v)\in E}$ yields \eqref{eq:trB4}.
+
+\emph{Part~(3).} On $G_0=K_{m,n}$ ($m,n\ge 2$), $mn-m-n=(m-1)(n-1)-1\ge 0$, $d_u=n$ on $\cU$, and $d_v=m$ on $\cV$. Conjugating $I_{|V|}-t\cA+t^2(D_0-I_{|V|})$ by $\operatorname{diag}(U,V)$ from the real SVD $M=U\Sigma V^T$ splits it into $k$ blocks of size $2\times 2$ with determinant $(1+(n-1)t^2)(1+(m-1)t^2)-\sigma_i^2 t^2$ and $|m-n|$ blocks of size $1\times 1$ in the larger bipartition (degree $k$), each equal to $1+(k-1)t^2$. Substituting into \eqref{eq:SIB} and setting $t=\mu^{-1}$ yields the exact spectrum and \eqref{eq:quartic}. Writing $z:=\mu^2$ gives $z^2-(\sigma_i^2-a)z+b=0$ with discriminant $\Delta_i=(\sigma_i^2-(\sqrt{m-1}+\sqrt{n-1})^2)(\sigma_i^2-(\sqrt{m-1}-\sqrt{n-1})^2)$, from which all three branches of the Ramanujan trichotomy follow immediately. Newton's power-sum recurrence for $S_{i,r}:=z_{i,1}^r+z_{i,2}^r$ yields $S_{i,r}=p_r(\sigma_i^2)$, and summing $\mu^{2r}$ over all $2mn$ eigenvalues proves \eqref{eq:trB2r}.
+
+\emph{Part~(4).} Under $M_{u,v}\mapsto\eps_u\eta_v M_{u,v}$, every vertex contributes $\eps_{u_i}^{\deg(i)}=1$ or $\eta_{v_j}^{\deg(j)}=1$ by even degree. When $4U_0V_0\le 2^{k-1}$, every $(u,v)\in[U_0,2U_0)\times[V_0,2V_0)$ satisfies $0<uv<2^{k-1}$, so $m:=2^k-uv\in(2^{k-1},2^k)$ has $\lfloor\log_2 m\rfloor+1=k$, hence $g_{\mathrm{tower}}(2^k-uv)=\lam(2^k-(2^k-uv))=\lam(u)\lam(v)$. The $f_8$ and $3$-tensor $8ABV\le 2^{k-1}$ identities follow identically.
+\end{proof}
+
+\begin{remark}[Sharpness and Ramar\'e block collapse]\label{rem:B_sharp}
+(1)~\emph{Sharpness (Suite~2 of \texttt{verify\_\allowbreak obstructions\_\allowbreak ii.py}, and kernel-checked counterexamples in Lean):} on $K_{1,5}$, $B^2=0$ ($m,n\ge 2$ is necessary); on rank-deficient $K_{10,16}$ ($\sigma_{10}=0$), $\rho(B)=\sqrt{15}=3.872983>(9\cdot 15)^{1/4}=3.408658$; on $[64,128)\times[256,512)$ at $N=2^{16}$ ($U_0V_0=2^{14}\le 2^{15}$ but $4U_0V_0>2^{15}$), $g_{\mathrm{tower}}$ fails on $4{,}866/16{,}384$ entries ($\sigma_1/\sqrt{mn}=0.563125$, with explicit counterexample $(100,328)$); at $k=10$, $(A,B,V)=(4,4,7)$ ($4ABV=448\le 512$ but $8ABV=896>512$), $3$-tensor saturation fails on $19/112$ entries (flattening $0.8092$, with explicit counterexample $(5,8,14)$). (2)~\emph{Ramar\'e block collapse:} factoring an odd prime $p\mid(2^k-uv)$ breaks $g_{\mathrm{tower}}$, but $u_jv_j\equiv 2^k\equiv u_{j+1}v_j\pmod p$ forces $M^{\mathrm{ram},(p)}$ to be block-diagonal over $(\mathbb{Z}/p\mathbb{Z})^\times$, while the unfactored slice $\omega_\cP=0$ retains density $\prod_{p\in\cP}(1-\frac{p-1}{p^2})\asymp\frac{\log P_1}{\log P_2}$. This motivates Theorem~\ref{thm:C}.
+\end{remark}
+
+\section{Hybrid Odd-Prime-Exact Multiplicative Adversary (\texorpdfstring{$g_{P_0,\chi}$}{g\_\{P\_0,chi\}})}\label{sec:thmC}
+
+\subsection{Construction and statement}
+Fix $k\ge 4$, $N:=2^k$, a prime cutoff $P_0\ge 3$, and an even ($\chi(-1)=+1$) Dirichlet character $\chi\bmod 2^r$ ($3\le r\le k$; e.g.\ $\chi_8=(\frac{2}{\cdot})$ at $r=3$, or an even primitive character mod $2^k$ at $r=k$). Define the completely multiplicative \emph{hybrid adversary} $g_{P_0,\chi}:\mathbb{Z}_{>0}\to\mathbb{C}$ on primes by
+\begin{equation}\label{eq:gHybrid}
+g_{P_0,\chi}(p):=\begin{cases}-1&\text{if }p\le P_0,\\ \chi(p)&\text{if }p>P_0,\end{cases}
+\qquad g_{P_0,\chi}(ab)=g_{P_0,\chi}(a)g_{P_0,\chi}(b)\quad(\forall\,a,b\ge 1).
+\end{equation}
+For odd boxes $\cU=[U_0,2U_0)\cap(2\mathbb{Z}+1)$ ($m:=|\cU|$) and $\cV=[V_0,2V_0)\cap(2\mathbb{Z}+1)$ ($n:=|\cV|$) with $4U_0V_0\le 2^k$, set $M[f]_{u,v}:=f(2^k-uv)$ and $\overline{\chi}_\cU^T M[f]\overline{\chi}_\cV:=\sum_{u\in\cU}\sum_{v\in\cV}\overline{\chi(u)}M[f]_{u,v}\overline{\chi(v)}$.
+
+\begin{theorem}[Hybrid odd-prime-exact adversary $g_{P_0,\chi}$]\label{thm:C}
+\textbf{Part~1 \textup{(}Tier~0 elementary algebraic and $p$-adic core, Lean-certified\textup{)}:}
+\begin{enumerate}[label=\textup{(1.\arabic*)},leftmargin=2.4em]
+\item \emph{Zero prime defects and exact Ramar\'e identity:} For every prime $p\le P_0$ and every $a\ge 1$, $g_{P_0,\chi}(pa)=-g_{P_0,\chi}(a)$ identically. Putting $\cP:=[3,P_0]\cap\PP$ and $M^{\mathrm{ram},(p)}[f]_{u,v}:=\mathbf{1}_{p\mid(2^k-uv)}\frac{f((2^k-uv)/p)}{\omega_\cP((2^k-uv)/p)+1}$, on every $\cP$-squarefree entry $m=2^k-uv$,
+\[
+M[g_{P_0,\chi}]_{u,v}=-\sum_{p\in\cP}M^{\mathrm{ram},(p)}[g_{P_0,\chi}]_{u,v}+M^{\mathrm{miss}}[g_{P_0,\chi}]_{u,v}
+\]
+identically.
+\item \emph{Exact pointwise bilinear factorization:} For all odd $(u,v)$ with $uv<2^k$,
+\begin{equation}\label{eq:pt_factor}
+\overline{\chi(u)}\,g_{P_0,\chi}(2^k-uv)\,\overline{\chi(v)}=\prod_{3\le p\le P_0}\bigl(-\overline{\chi(p)}\bigr)^{v_p(2^k-uv)}.
+\end{equation}
+\item \emph{Exact $p$-adic local factor and universal lower bound:} For every odd prime $p\ge 3$ and $1\le r\le s$, a uniform pair $(u,v)\in(\mathbb{Z}/p^s\mathbb{Z})^2$ satisfies $\mathbb{P}(p^r\mid 2^k-uv)=\frac{p-1}{p^{r+1}}$, hence $\mathbb{P}(v_p=0)=1-\frac{p-1}{p^2}$ and $\mathbb{P}(v_p=r)=\frac{(p-1)^2}{p^{r+2}}$ ($r\ge 1$). Summing the geometric series yields
+\begin{equation}\label{eq:mu_p}
+\mu_p(\chi):=\mathbb{E}\Bigl[\bigl(-\overline{\chi(p)}\bigr)^{v_p(2^k-uv)}\Bigr]=\frac{1-\frac{1}{p}+\frac{1+\overline{\chi(p)}}{p^2}}{1+\frac{\overline{\chi(p)}}{p}},
+\end{equation}
+which satisfies the universal lower bound
+\begin{equation}\label{eq:mu_p_lb}
+|\mu_p(\chi)|\ge\frac{1-\frac{1}{p}}{1+\frac{1}{p}}>0\qquad(\forall\,p\ge 3,\ \forall\,\chi).
+\end{equation}
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Part~2 \textup{(}Unconditional analytic scaling; Tier~1/2\textup{)}:}
+\begin{enumerate}[label=\textup{(2\alph*)},leftmargin=2.4em]
+\item \emph{Direct spectral outlier for sub-exponential $P_0$ \textup{(}Input~\ref{in:P3}\textup{)}:} Whenever $3\le P_0\le\exp\!\left(\frac{\log\max(m,n)}{40\log\log N}\right)$ \textup{(}including every $P_0=(\log N)^C$\textup{)}, on every odd box $\cU\times\cV$ ($4U_0V_0\le 2^k$) satisfying the width lower bound $\min(m,n)\ge L^4(\log P_0)^7$ \textup{(}automatic on every \textup{(\textbf{T1})} box with $\min(U_0,V_0)\ge N^{\eta_0}$\textup{)} and every even $\chi\bmod 2^r$ ($3\le r\le k$),
+\begin{equation}\label{eq:C_rayleigh}
+\frac{\overline{\chi}_\cU^T M[g_{P_0,\chi}]\overline{\chi}_\cV}{mn}=\prod_{3\le p\le P_0}\mu_p(\chi)+O\!\left(\ee^{-s}(\log P_0)^{\ee}+\frac{(\log P_0)^5}{\min(m,n)}+\frac{1}{\max(m,n)^{1/2}}\right),
+\end{equation}
+where $s:=\max(C_0,10\log\log P_0)$ \textup{(}so the error is $\le\frac{1}{2}\prod_{3\le p\le P_0}|\mu_p(\chi)|$ for all $P_0\ge 3$\textup{)}, forcing a macroscopic singular-value outlier
+\begin{equation}\label{eq:C_sv}
+\frac{\sigma_1(M[g_{P_0,\chi}])}{\sqrt{mn}}\ge\frac{c_0}{(\log P_0)^2}\gg(\log N)^{-5}\qquad\Bigl(\text{and }\ge\frac{c_8}{\log P_0}\text{ for }\chi=\chi_8\Bigr),
+\end{equation}
+for absolute constants $c_0,c_8>0$. \textup{(}\emph{Sharpness of the width condition:} on $\cU=\{5,7\}$ ($m=2$), $n=8{,}192$ at $N=2^{18}$, $P_0=7$, $\chi_8$, the observed Rayleigh quotient is $0.875000=7/8$ vs.\ $\prod_{p\le 7}\mu_p(\chi_8)=0.785714=11/14$, a permanent $O(1/m)$ error of $0.0893$.\textup{)}
+\item \emph{Macroscopic Bombieri--Vinogradov dichotomy up to $P_0=N^{1-\eps}$ \textup{(}Input~\ref{in:P1}\textup{)}:} Fix any $\eps\in(0,1/8)$, set $P_0:=N^{1-\eps}$, and take any unbalanced odd box with $U_0\in[N^{1/8},N^{1/2-2\eps}]$ and $U_0V_0\in[\frac{1}{10}N,\frac{1}{5}N]$. Then unconditionally
+\begin{equation}\label{eq:C_BV}
+\begin{aligned}
+\frac{\overline{\chi_8}_\cU^T\bigl(M[g_{P_0,\chi_8}]-M[\lam]\bigr)\overline{\chi_8}_\cV}{mn}
+&=\frac{2\,C(\chi_8)}{\log N}+o\!\left(\frac{1}{\log N}\right),\\
+C(\chi_8)&:=\prod_{p\ge 3}\frac{p^2-p+1+\chi_8(p)}{(p-1)(p+\chi_8(p))}\approx 2.1131>0.
+\end{aligned}
+\end{equation}
+Consequently, \emph{either} $M[\lam]$ itself violates~\textup{(\textbf{T1})}, \emph{or} $M[g_{P_0,\chi_8}]$ \textup{(}having zero odd-prime multiplicativity defects for every $p\le N^{1-\eps}$\textup{)} violates~\textup{(\textbf{T1})} with $\sigma_1(M[g_{P_0,\chi_8}])/\sqrt{mn}\ge c/\log N\gg(\log N)^{-5}$. \textup{(}The upper limit $\eps>0$ is sharp: at $P_0\ge N$, $g_{P_0,\chi}\equiv\lam$ on $[1,N)$.\textup{)}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~1.} (1.1) follows directly from complete multiplicativity and $g_{P_0,\chi}(p)=-1$ ($p\le P_0$). For (1.2), factor odd $m:=2^k-uv=m_{\le P_0}m_{>P_0}$; since $m\equiv -uv\pmod{2^r}$ ($r\le k$), $\chi(-1)=+1$, and $|\chi(t)|=1$ on odd integers,
+\[
+g_{P_0,\chi}(m)=\Bigl(\prod_{3\le p\le P_0}(-1)^{v_p(m)}\Bigr)\chi(m)\overline{\chi(m_{\le P_0})}=\chi(u)\chi(v)\prod_{3\le p\le P_0}\bigl(-\overline{\chi(p)}\bigr)^{v_p(m)},
+\]
+giving \eqref{eq:pt_factor}. For (1.3), in $(\mathbb{Z}/p^s\mathbb{Z})^2$, $uv\equiv 2^k\pmod{p^r}$ forces $p\nmid u$ ($p^{s-1}(p-1)$ choices), and each such $u$ has $p^{s-r}$ lifts $v\equiv 2^k u^{-1}\pmod{p^r}$, giving probability $\frac{p-1}{p^{r+1}}$. Setting $\alpha:=-\overline{\chi(p)}$ ($|\alpha|=1$),
+\[
+\mu_p(\chi)=\Bigl(1-\frac{p-1}{p^2}\Bigr)+\frac{(p-1)^2}{p^2}\frac{\alpha/p}{1-\alpha/p}=\frac{1-\frac{1}{p}+\frac{1+\overline{\chi(p)}}{p^2}}{1+\frac{\overline{\chi(p)}}{p}}.
+\]
+Since $\operatorname{Re}(1+\overline{\chi(p)})\ge 0$, the numerator has modulus $\ge 1-1/p$ and the denominator has modulus $\le 1+1/p$, proving \eqref{eq:mu_p_lb}.
+
+\emph{Part~2a.} Assume w.l.o.g.\ $m\le n$, put $f_{\chi,P_0}(m):=\prod_{3\le p\le P_0}(-\overline{\chi(p)})^{v_p(m)}$, $s:=\max(C_0,10\log\log P_0)$ ($C_0$ large absolute constant), $D:=P_0^s$, and $D_2:=P_0^s$, so $DD_2=P_0^{2s}\le n^{1/2}$ for large $N$. Splitting odd $m_0=2^k-uv$ by its $P_0$-smooth part $a:=(m_0)_{\le P_0}$:
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Smooth tail $a>D$:} every such $m_0$ has an odd $P_0$-smooth divisor $d\in(D,DP_0]$ ($DP_0\le n$) with $\le 2mn/d$ solutions $(u,v)$. Rankin's trick at $\sigma=1/\log P_0$ bounds the tail fraction by $2D^{-\sigma}\prod_{3\le p\le P_0}(1-p^{-(1-\sigma)})^{-1}\ll\ee^{-s}(\log P_0)^{\ee}$.
+\item \emph{Main part $a\le D$:} apply Input~\ref{in:P3} ($\kappa=1$, level $D_2=P_0^s$) to each odd $a\le D$. For odd $q=ae\le DD_2\le n^{1/2}$, counting odd $u\in\cU$ with $(u,q)=1$ (error $O(2^{\omega(q)})$) and odd $v\equiv 2^ku^{-1}\pmod q$ (error $O(1)$ per $u$) gives $\frac{1}{mn}\#\{(u,v):ae\mid 2^k-uv\}=\frac{\varphi(a)}{a^2}\varrho_a(e)+O(\frac{1}{n}+\frac{2^{\omega(ae)}}{ae\,m})$, where $\varrho_a(p)=1/p$ ($p\mid a$) and $(p-1)/p^2$ ($p\nmid a$). The sieve main term sums over all $P_0$-smooth odd $a$ to $\prod_{3\le p\le P_0}\mu_p(\chi)$ (tail $a>D$ again $O(\ee^{-s}(\log P_0)^{\ee})$), the sieve error sums to $O(\ee^{-s})$, and the arithmetic remainder sums to $O(DD_2/n+m^{-1}\prod_{3\le p\le P_0}(1+\frac{2}{p-1})(1+\frac{2}{p}))=O(n^{-1/2}+(\log P_0)^5/m)$, proving \eqref{eq:C_rayleigh}.
+\end{itemize}
+Since $m\ge L^4(\log P_0)^7$ and $C_0$ is large, the error in \eqref{eq:C_rayleigh} is $\le\frac{1}{2}\prod_{3\le p\le P_0}|\mu_p(\chi)|$ for all $P_0\ge 3$. By Mertens' theorem and \eqref{eq:mu_p_lb}, $\prod_{3\le p\le P_0}|\mu_p(\chi)|\ge 2c_0(\log P_0)^{-2}$ (and $\ge 2c_8(\log P_0)^{-1}$ for $\chi_8$), giving \eqref{eq:C_sv}.
+
+\emph{Part~2b.} At $P_0=N^{1-\eps}$ ($\eps\in(0,1/8)$), every odd $m=2^k-uv\in[\frac{1}{5}N,\frac{9}{10}N]$ has at most one prime factor $p>P_0$. When $P^+(m)\le P_0$, $g_{P_0,\chi_8}(m)=\lam(m)$. When $m=pb$ with $p>P_0$ prime and odd $b<N^\eps$, $\chi_8(u)(g_{P_0,\chi_8}(pb)-\lam(pb))\chi_8(v)=\lam(b)\chi_8(b)(1+\chi_8(p))$, so
+\[
+\Delta:=\overline{\chi_8}_\cU^T\bigl(M[g_{P_0,\chi_8}]-M[\lam]\bigr)\overline{\chi_8}_\cV=\sum_{\substack{b<N^\eps\\ b\text{ odd}}}\lam(b)\chi_8(b)\sum_{\substack{u\in\cU\\ (u,b)=1}}\sum_{\substack{p\in I_{u,b}\\ pb\equiv 2^k\,(u)}}\bigl(1+\chi_8(p)\bigr),
+\]
+where $I_{u,b}:=(\max(P_0,\frac{2^k-2V_0u}{b}),\frac{2^k-V_0u}{b}]$. For every $b<N^\eps$, $X_b:=(2^k-V_0u)/b\ge\frac{1}{5}N^{1-\eps}$ while $q=8u\le 16U_0\le 16N^{1/2-2\eps}\ll X_b^{1/2-\eps/2}$ lies strictly below the Bombieri--Vinogradov threshold $1/2$. Applying maximal BV (Input~\ref{in:P1}) for each $b<N^\eps$ and dividing by $mn$: the $\chi_8(p)$ main term vanishes identically, BV errors sum to $O_A(L^{1-A})$, and the $1$ main term of $\Delta/(mn)$ equals $\frac{2}{\log N}\cdot\frac{1}{m}\sum_{u\in\cU}\frac{u}{\varphi(u)}\sum_{b<N^\eps,\,(b,2u)=1}\frac{\lam(b)\chi_8(b)}{b}w_u(b)$, where $w_u(b):=\frac{b\log N}{V_0u}[\li(\frac{2^k-V_0u}{b})-\li(\max(P_0,\frac{2^k-2V_0u}{b}))]$ obeys $w_u(b)=1+O(\frac{\log\log N}{L})$ on $b\le B_0:=L^{10}$ and $\TV_{[B_0,N^\eps]}(w_u)=O(1)$. On $b\le B_0$, $\frac{1}{m}\sum_{u\in\cU,\,(u,b)=1}\frac{u}{\varphi(u)}=c_{\mathrm{odd}}\psi(b)+O(N^{-1/9})$ with $c_{\mathrm{odd}}:=\prod_{p\ge 3}(1+\frac{1}{p(p-1)})$ and $\psi(p^r):=\frac{(p-1)^2}{p^2-p+1}$, and PNT for $\lam\chi_8$ (Input~\ref{in:P1}) evaluates the sum to $C(\chi_8)+O(\ee^{-c\sqrt{\log L}})$. On $B_0<b<N^\eps$, M\"obius inversion $\mathbf{1}_{(b,u)=1}=\sum_{e\mid(b,u)}\mu(e)$ separates $e>L^4$ ($O((\log\log N)L^{-3})$) from $e\le L^4$ (partial summation against PNT for $\lam\chi_8$ gives $O(\ee^{-c\sqrt{\log L}})$), proving \eqref{eq:C_BV}. The triangle inequality $\sigma_1(M[g_{P_0,\chi_8}])+\sigma_1(M[\lam])\ge|\Delta|/\sqrt{mn}$ completes the dichotomy.
+\end{proof}
+
+\subsection{Verification summary (\texttt{verify\_obstructions\_ii.py}, Suite~3)}
+Exact rational \texttt{Fraction} enumeration confirms $\mathbb{P}(p^r\mid 2^k-uv)=\frac{p-1}{p^{r+1}}$ and \eqref{eq:mu_p} for $p=3,5,7$ with zero error. On a $128\times 128$ odd box at $N=2^{18}$ ($L^{-5}=3.308\times 10^{-6}$), across $P_0\in\{13,47,101\}$ and both $\chi_8$ and primitive even $\chi_{2^{18}}$, odd-prime defects are $0$, pointwise error $\le 3.4\times 10^{-15}$, Ramar\'e error $\le 1.6\times 10^{-16}$, and observed Rayleigh quotients match $\prod_{3\le p\le P_0}|\mu_p(\chi)|$ to within $0.0008$--$0.0068$ ($\sigma_1/\sqrt{mn}\in[0.3483,0.7933]>10^5 L^{-5}$). On the $32\times 256$ unbalanced box at $N=2^{18}$, $2C(\chi_8)/L=0.3387$, and observed difference Rayleigh quotients are $0.3250$ ($P_0=N^{0.75}=11{,}585$) and $0.2756$ ($P_0=N^{0.85}=40{,}342$), with $\sigma_1(g_{P_0})/\sqrt{mn}=0.3726,\,0.3326$ vs.\ $\sigma_1(\lam)/\sqrt{mn}=0.2315$.
+
+\section{Takagi Isometry of \texorpdfstring{$K_{\mathrm{off}}^{(p)}$}{K\_off\^{}(p)} and Collar Spectral Obstructions}\label{sec:thmD}
+
+\subsection{Theorem D1: Exact Takagi factorization and near-isometry (Tier~0)}
+For an odd prime $p\ge 5$ with $p\nmid N$, set $\phi:=p-1$ and $\cX_p^*:=\{\chi\bmod p:\chi\neq\chi_0\}$ ($|\cX_p^*|=p-2$). Define the $(p-2)\times(p-2)$ complex symmetric Pintz--Jacobi collar matrix
+\begin{equation}\label{eq:Mp}
+M_{\chi_1,\chi_2}^{(p)}:=C_{\chi_1,\chi_2}(N):=\frac{\tau(\chi_1)\tau(\chi_2)\,G_p(\overline{\chi_1\chi_2},-N)}{\phi^2},
+\end{equation}
+where $\tau(\chi):=\sum_{a=1}^{p-1}\chi(a)e(a/p)$ and $G_p(\psi,h):=\sum_{a=1}^{p-1}\psi(a)e(ah/p)$. Note the exact $-N$ sign: when $\chi_2\neq\overline{\chi_1}$, $M_{\chi_1,\chi_2}^{(p)}=\frac{p}{\phi^2}(\chi_1\chi_2)(N)J(\chi_1,\chi_2)$; when $\chi_2=\overline{\chi_1}$, $G_p(\chi_0,-N)=-1$ and $\tau(\chi_1)\tau(\overline{\chi_1})=\chi_1(-1)p$, giving the anti-diagonal matrix $(M_{\mathrm{diag}}^{(p)})_{\chi_1,\overline{\chi_1}}=-\frac{\chi_1(-1)p}{\phi^2}$.
+
+\begin{theorem}[Takagi unitary factorization and codimension-1 near-isometry; Tier~0, Lean-certified]\label{thm:D1}
+Let $p\ge 5$ be a prime with $p\nmid N$, $\phi:=p-1$. Define $U\in\mathbb{C}^{\phi\times(\phi-1)}$ by $U_{a,\chi}:=\frac{\tau(\chi)\overline{\chi(a)}}{\sqrt{p\phi}}$ ($1\le a\le p-1$, $\chi\in\cX_p^*$) and the diagonal unitary matrix $D:=\operatorname{diag}(e(-aN/p))_{1\le a\le p-1}$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Exact unitary factorization:} $U^*U=I_{p-2}$ and
+\begin{equation}\label{eq:takagi_fac}
+M^{(p)}=\frac{p}{p-1}\,U^TDU.
+\end{equation}
+\item \emph{Exact singular values and Autonne--Takagi structure:} $M^{(p)}$ is complex symmetric with exact singular values
+\begin{equation}\label{eq:takagi_sv}
+\sigma_1(M^{(p)})=\dots=\sigma_{p-3}(M^{(p)})=\frac{p}{p-1},
+\qquad
+\sigma_{p-2}(M^{(p)})=\frac{p}{(p-1)^2},
+\end{equation}
+hence admits an Autonne--Takagi factorization $M^{(p)}=V^T\Sigma V$ ($V^*V=I_{p-2}$) with $\Sigma=\operatorname{diag}(\frac{p}{p-1},\dots,\frac{p}{p-1},\frac{p}{(p-1)^2})$.
+\item \emph{Codimension-$1$ near-isometry of $K_{\mathrm{off}}^{(p)}$:} Let $K_{\mathrm{off}}^{(p)}:=M^{(p)}-M_{\mathrm{diag}}^{(p)}$. Then $\|M_{\mathrm{diag}}^{(p)}\|_{\mathrm{op}}=\frac{p}{(p-1)^2}$, and
+\begin{equation}\label{eq:Koff_weyl}
+\sigma_j\bigl(K_{\mathrm{off}}^{(p)}\bigr)\in\left[\frac{p}{p-1}-\frac{p}{(p-1)^2},\;\frac{p}{p-1}+\frac{p}{(p-1)^2}\right]=1+O\!\left(\frac{1}{p}\right)\qquad(1\le j\le p-3),
+\end{equation}
+while $\sigma_{p-2}(K_{\mathrm{off}}^{(p)})\le\frac{2p}{(p-1)^2}$. Thus $K_{\mathrm{off}}^{(p)}$ has no spectral gap and no low-rank approximation: it acts as a $(1+O(1/p))$-isometry on the $(p-3)$-dimensional subspace $(\overline{\mathbf{c}})^\perp$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct expansion $(U^TDU)_{\chi_1,\chi_2}=\frac{\tau(\chi_1)\tau(\chi_2)}{p\phi}\sum_{a=1}^{p-1}\overline{\chi_1(a)\chi_2(a)}e(-aN/p)=\frac{\phi}{p}M_{\chi_1,\chi_2}^{(p)}$ proves \eqref{eq:takagi_fac}. Prepend $\mathbf{e}_0:=\phi^{-1/2}(1,\dots,1)^T\in\mathbb{C}^\phi$ to form $\tilde{U}:=[\mathbf{e}_0,U]$. Because $|\tau(\chi)|=\sqrt{p}$ for every $\chi\in\cX_p^*$, Dirichlet character orthogonality gives $\tilde{U}^*\tilde{U}=I_\phi$ (in particular $U^*U=I_{p-2}$). Hence $W:=\tilde{U}^TD\tilde{U}$ is both complex symmetric and unitary ($W^*W=I_\phi$). Partitioning
+\[
+W=\begin{pmatrix}w_{00}&\mathbf{c}^T\\ \mathbf{c}&M_0\end{pmatrix},\qquad M_0:=U^TDU,\qquad w_{00}=\frac{1}{\phi}\sum_{a=1}^{p-1}e\!\left(-\frac{aN}{p}\right)=-\frac{1}{p-1}
+\]
+(using $p\nmid N$), $W^*W=I_\phi$ gives $\|\mathbf{c}\|_2^2=1-\frac{1}{(p-1)^2}$ and $M_0^*M_0=I_{p-2}-\overline{\mathbf{c}}\mathbf{c}^T$. Since $\overline{\mathbf{c}}\mathbf{c}^T$ is Hermitian of rank~$1$ with nonzero eigenvalue $\|\mathbf{c}\|_2^2$ and $(p-3)$-dimensional kernel $(\overline{\mathbf{c}})^\perp=\{x\in\mathbb{C}^{p-2}:\mathbf{c}^Tx=0\}$, $M_0^*M_0$ has $(p-3)$ eigenvalues equal to $1$ and $1$ eigenvalue equal to $\frac{1}{(p-1)^2}$. Scaling by $\frac{p}{p-1}$ proves \eqref{eq:takagi_sv}. Finally, $M_{\mathrm{diag}}^{(p)}$ has one nonzero entry of modulus $\frac{p}{(p-1)^2}$ per row and column, so $\|M_{\mathrm{diag}}^{(p)}\|_{\mathrm{op}}=\frac{p}{(p-1)^2}$, and Weyl's singular-value inequality yields \eqref{eq:Koff_weyl}.
+\end{proof}
+
+\subsection{Theorem D2: \texorpdfstring{$[\mathrm{GRH}]$}{[GRH]}-conditional cross-\texorpdfstring{$L$}{L} invariance and spectral collar obstruction}
+Every statement in \S\ref{sec:thmD}.2--\S\ref{sec:emp} involving $Z(\chi)$ or $(ZP_{\min}^{\mathrm{Jacobi}})$ is \textbf{Tier~3} and assumes $[\mathrm{GRH}]$, except self-GUE invariance of rigid shifts (which is unconditional).
+
+Let $Q:=\sqrt{N}$ and let $f:[1,N]\to\mathbb{R}$ be a real arithmetic sequence (specifically Vaughan's Type~II piece $\Lam_{\mathrm{II}}$). Under $[\mathrm{GRH}]$, for each primitive $\chi\bmod q$, let $Z(\chi):=\{\gamma\in\mathbb{R}:L(\frac12+\ii\gamma,\chi)=0\}$ ($Z(\bar\chi)=-Z(\chi)$) and $\Phi_\chi(0;Z):=-\sum_{\gamma\in Z(\bar\chi)}\frac{N^{1/2+\ii\gamma}-1}{1/2+\ii\gamma}$. For a smooth DFI collar weight $\omega(q):=\frac{1}{Q}w(q/Q)$ ($w\in C_c^\infty((1/2,2))$, $\int w=1$), define the $M$-centred prime-collar Rank-2 Jacobi bilinear form
+\begin{align*}
+\cJ_f(M;Z)&:=\sum_{\substack{p\in(Q,2Q]\\ p\nmid M}}\frac{\omega(p)}{p}\sum_{\substack{\chi_1,\chi_2\in\cX_p^*\\ \chi_2\neq\overline{\chi_1}}}C_{\chi_1,\chi_2}(M)\,S_f(0,\overline{\chi_1})\,\Phi_{\chi_2}(0;Z)\\
+&=\sum_{p\in(Q,2Q]}\frac{\omega(p)}{p}\sum_{\chi\in\cX_p^*}g_\chi^{\mathrm{Z3}}(M)\,\Phi_\chi(0;Z),
+\end{align*}
+where $g_\chi^{\mathrm{Z3}}(M):=(K_{\mathrm{off}}^{(p)}(M)\mathbf{s}_f)_\chi$. Define the \emph{collar-supported zero-shift adversary} $Z_\tau^{(f)}$ by setting $\tau_\chi:=0$ for all $q\le Q$ and all real characters, and for each complex primitive pair $\{\chi,\bar\chi\}$ on $q\in(Q,2Q]$ setting
+\[
+\theta_\chi:=-\arg\bigl(g_\chi^{\mathrm{Z3}}(N)\Phi_\chi(0;Z)\bigr)\in(-\pi,\pi],\qquad
+\tau_\chi:=-\frac{\theta_\chi}{L}\in\left[-\frac{\pi}{L},\,\frac{\pi}{L}\right],\qquad
+Z_\tau^{(f)}(\chi):=Z(\chi)+\tau_\chi.
+\]
+Since $f$ is real, $\tau_{\bar\chi}=-\tau_\chi$, preserving exact conjugate symmetry $Z_\tau^{(f)}(\bar\chi)=-Z_\tau^{(f)}(\chi)$ while rotating $\Phi_\chi(0;Z_\tau^{(f)})\approx\ee^{\ii\theta_\chi}\Phi_\chi(0;Z)$ into coherent alignment at $M=N$. Similarly, for any low-zero cutoff $\Gamma_0>0$ (concretely $\Gamma_0=5.0$), define the \emph{low-zero-preserving adversary} $Z_\tau^{\mathrm{high}}$ by leaving every zero $|\gamma|<\Gamma_0$ identically fixed and applying a rigid shift $\tau_\chi^{\mathrm{high}}\in[-\pi/L,\pi/L]$ exclusively to $|\gamma|\ge\Gamma_0$, aligned to $-\arg(g_\chi^{\mathrm{Z3}}(N)\Phi_\chi^{\mathrm{high}}(0;Z))$.
+
+For distinct primitive $\chi_1\neq\chi_2$ ($q_1,q_2\in(Q,2Q]$), smooth $w(\gamma)=w_0(\gamma/T)$ ($w_0\in C_c^\infty([-1,1])$ nonnegative, $1\le T\ll Q^{O(1)}$), and Schwartz $\Phi\in\mathcal{S}(\mathbb{R})$, define
+\[
+R_2^{\mathrm{cross}}(Z;\chi_1,\chi_2;\Phi):=\sum_{\gamma_1\in Z(\chi_1)}\sum_{\gamma_2\in Z(\chi_2)}w(\gamma_1)w(\gamma_2)\,\Phi\bigl((\gamma_1-\gamma_2)\log Q\bigr),
+\]
+with Poissonian main term $R_2^{\mathrm{Poisson}}(\chi_1,\chi_2;\Phi):=\frac{\widehat{\Phi}(0)}{\log Q}\int_{\mathbb{R}}w(\gamma)^2\rho_1(\gamma)\rho_2(\gamma)\,d\gamma\asymp_{w_0}\widehat{\Phi}(0)T\log Q$.
+
+\begin{theorem}[{${[\mathrm{GRH}]}$-conditional cross-$L$ invariance, moment invariance, and minimal collar gate; Tier~3}]\label{thm:D2}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{Uniform per-pair and ensemble cross-$L$ independence \textup{(}$[\mathrm{GRH}]$ on the Rudnick--Sarnak band; self-GUE unconditional\textup{)}:} Assume $[\mathrm{GRH}]$ and $1\le T\ll Q^{O(1)}$. Let $\Phi\in\mathcal{S}(\mathbb{R})$ satisfy $\operatorname{supp}(\widehat{\Phi})\subset(-A,A)$ with $Q^{2\pi A}\le T/(\log Q)^2$. Then uniformly over every pair of distinct primitive characters $\chi_1\neq\chi_2$ ($q_1,q_2\in(Q,2Q]$) and every shift assignment $|\tau_\chi|\le\pi/\log N$,
+\begin{equation}\label{eq:crossL}
+R_2^{\mathrm{cross}}\bigl(Z_\tau^{(f)};\chi_1,\chi_2;\Phi\bigr)=R_2^{\mathrm{Poisson}}(\chi_1,\chi_2;\Phi)+O_{\Phi,A,w_0}\!\left(T\frac{(\log\log Q)^2}{\log Q}+Q^{2\pi A}\log Q+\frac{(\log(QT))^2}{\log Q}\right),
+\end{equation}
+so the relative error is $O_{\Phi,A,w_0}\bigl(\frac{(\log\log Q)^2}{(\log Q)^2}+\frac{Q^{2\pi A}}{T}+\frac{(\log(QT))^2}{T(\log Q)^2}\bigr)=o(1)$. For $\chi_1=\chi_2$, rigid shifts cancel identically ($\tau_\chi-\tau_\chi\equiv 0$), preserving GUE self-repulsion unconditionally up to $O((\log(QT))^2/\log Q)$. Moreover, for fixed $a>1$ coprime to $q_1,q_2$, the $a$-twisted distinct-modulus correlation obeys $\cR_2^{\mathrm{cross,tw}}(a;\Phi;Z_\tau^{(f)})/R_2^{\mathrm{Poisson}}=o(1)$ \textup{(}with subleading $O(\frac{\Lam(a)^2}{a\log^2 Q})$ diagonal attenuated by $\approx\sinc^2(\frac{\log a}{\log N})$\textup{)}.
+\item \emph{Moment invariance and zero-side Cauchy--Schwarz floor \textup{(}$[\mathrm{GRH}]$\textup{)}:} Under $[\mathrm{GRH}]$, shifting $\gamma\mapsto\gamma+\tau_\chi$ ($|\tau_\chi|\le\pi/L$) replaces $\Phi_\chi(0;Z)$ by $\ee^{\ii\theta_\chi}\Phi_\chi(0;Z)+O(\sqrt{N})$, preserving every moment $\sum_{\chi\in\cX_p^*}|\Phi_\chi(0)|^m$ ($m=2,3,4$) up to relative error $O(1/L)$. By Theorem~\ref{thm:D1} ($\|K_{\mathrm{off}}^{(p)}\mathbf{s}_f\|_2=(1+O(1/p))\|\mathbf{s}_f\|_2$ on $(\overline{\mathbf{c}})^\perp$), separated Cauchy--Schwarz or H\"older bounds on $\cJ_f$ hit an unavoidable floor $\gg N(\log N)^{1/2}$ \textup{(}for $\tau$, $\tau_3$, or Rademacher $\alpha*\beta$\textup{)} and $\gg N\log N$ \textup{(}for $\alpha*\Lam_K$\textup{)}, exceeding $N/L^2$ by $L^{5/2}$ to $L^3$.
+\item \emph{One-sided minimal collar equivalence \textup{(}$[\mathrm{GRH}]$ and uniform $\mathrm{EH}_{1/2+\eps}$ for $\Lam,\Lam_{\mathrm{II}}$\textup{)}:} For Vaughan parameters $UV\le N^{1/2-\eps}$, assume $[\mathrm{GRH}]$ and uniform $\mathrm{EH}_{1/2+\eps}$ for both $\Lam$ and $\Lam_{\mathrm{II}}$. Letting $\widetilde{Z3}_{\mathrm{collar}}(\Lam_{\mathrm{II}},\Lam)$ denote the full all-$q$, all-$g$ ($q\in(\sqrt{N}L^{-7},2\sqrt{N}]$, $g\mid q$, $\chi_2\neq\overline{\chi_1}\chi_{0,q}$) collar Jacobi bilinear form, the one-sided inequality
+\begin{equation}\label{eq:ZPmin}
+\widetilde{Z3}_{\mathrm{collar}}(\Lam_{\mathrm{II}},\Lam)<(\Sg(N)-\eps)\,N
+\end{equation}
+is necessary and sufficient for $R_\Lam(N)>\eps N$ \textup{(}while $|\widetilde{Z3}_{\mathrm{collar}}|<(\Sg(N)-\eps)N$ is sufficient for binary Goldbach and $|\widetilde{Z3}_{\mathrm{collar}}|=o(N)$ is equivalent to $R_\Lam(N)\sim\Sg(N)N$\textup{)}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~(a).} Set $\Delta_j:=\tau_j\log Q\in[-\pi/2,\pi/2]$ and $\Delta_{12}:=\Delta_1-\Delta_2\in[-\pi,\pi]$. Weight perturbation $|w(\gamma_1+\tau_1)w(\gamma_2+\tau_2)-w(\gamma_1)w(\gamma_2)|\ll_{w_0}(T\log Q)^{-1}$ contributes $|E_{\mathrm{wt}}|\ll_{\Phi,w_0}(\log(QT))^2/\log Q$ by Riemann--von Mangoldt. By Fourier inversion with $\Psi_{\Delta_{12}}(\xi):=\widehat{\Phi}(\xi)\ee^{2\pi\ii\xi\Delta_{12}}$ and $S_w(\chi;X):=\sum_{\gamma\in Z(\chi)}w(\gamma)X^{\ii\gamma}$,
+\[
+R_2^{\mathrm{cross}}-E_{\mathrm{wt}}=\int_{-A}^A\Psi_{\Delta_{12}}(\xi)\,S_w(\chi_1;Q^{2\pi\xi})\,\overline{S_w(\chi_2;Q^{2\pi\xi})}\,d\xi.
+\]
+By the Weil explicit formula ($u:=2\pi\xi\log Q$, $\widehat{w}(v)=T\widehat{w_0}(Tv)$), decompose $S_w(\chi_j;\ee^u)=M_w^{\mathrm{const}}(\chi_j;u)+M_w^\Gamma(\chi_j;u)+S_w^{\mathrm{prime}}(\chi_j;\ee^u)$, where $M_w^{\mathrm{const}}$ is localized to $|u|\ll\log(QT)/T$ and $|M_w^\Gamma(\chi_j;u)|\ll_{w_0}\min(T\log T,|u|^{-1}\ee^{-|u|/4})$ (note $M_w^\Gamma$ is not localized to $|u|\ll 1/T$ when $w_0(0)\neq 0$). In the four cross-terms ($X:=Q^{2\pi A}$):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+\item \emph{Peak $\times$ Peak:} $|\Psi_{\Delta_{12}}(\xi)-\widehat{\Phi}(0)|\ll_\Phi|\xi|$ recovers $R_2^{\mathrm{Poisson}}+O_{\Phi,w_0}(\log(QT))$ by Plancherel, and the $M_w^\Gamma$ tail contributes $O(\log T/(\log Q)^2)$.
+\item \emph{Peak $\times$ Prime:} $|M_w^\Gamma(\chi_1;\log n)|\ll n^{-1/4-\mathfrak{a}_1/2}$ yields $O(Q^{\pi A/2}/\log Q+T/\log Q)$.
+\item \emph{Prime $\times$ Prime diagonal ($m=n$):} integrating $u=2\pi\xi\log Q$ gives
+\[
+\frac{T\|w_0\|_2^2}{(2\pi)^2\log Q}\sum_{n\le X}\frac{\Lam(n)^2}{n}\psi_{12}(n)\,\Psi_{\Delta_{12}}\!\left(\frac{\log n}{2\pi\log Q}\right)
+\]
+(plus its conjugate twin), where $\psi_{12}:=\chi_1\bar\chi_2$ is non-principal mod $\operatorname{lcm}(q_1,q_2)\le 4Q^2$. Splitting at $Y:=(\log Q)^5$ bounds $n\le Y$ by $O_\Phi((\log\log Q)^2)$ and $Y<n\le X$ by $O_{\Phi,A}((\log Q)^{-1/2}\log\log Q)$ via partial summation against $[\mathrm{GRH}]$ $|\psi(x,\psi_{12})|\ll\sqrt{x}(\log(Qx))^2$, yielding $O_{\Phi,A,w_0}(T(\log\log Q)^2/\log Q)$.
+\item \emph{Prime $\times$ Prime off-diagonal ($m\neq n$):} since $Q^{2\pi A}\le T/(\log Q)^2$, $T|\log(m/n)|\ge\frac{1}{2}(\log Q)^2\gg 1$, so rapid decay of $\widehat{w}$ yields $O_{\Phi,A,w_0}(Q^{2\pi A}\log Q)$.
+\end{enumerate}
+This proves \eqref{eq:crossL}; averaging against $\overline{\chi_1}(a)\chi_2(a)$ kills $R_2^{\mathrm{Poisson}}$ by $\frac{\mu(q_1)\mu(q_2)}{\varphi^*(q_1)\varphi^*(q_2)}$ for $a>1$.
+
+\emph{Parts~(b)--(c).} Since $\bigl|\frac{1}{1/2+\ii(\gamma+\tau_\chi)}-\frac{1}{1/2+\ii\gamma}\bigr|\ll\frac{1}{L(\gamma^2+1/4)}$, summing via Riemann--von Mangoldt gives $|\Phi_\chi(0;Z_\tau)-\ee^{\ii\theta_\chi}\Phi_\chi(0;Z)|\ll\sqrt{N}$ against typical $|\Phi_\chi(0;Z)|\asymp\sqrt{N}L$, preserving moments $m=2,3,4$ to relative error $O(1/L)$. In (c), Vaughan's decomposition $\Lam=\Lam_0+\Lam_{\mathrm{I}}-\Lam_{\mathrm{II}}$ with $UV\le N^{1/2-\eps}$, uniform $\mathrm{EH}_{1/2+\eps}$ for $\Lam,\Lam_{\mathrm{II}}$, and $[\mathrm{GRH}]$ collapses all remaining DFI terms to $o(N)$, leaving $R_\Lam(N)=\Sg(N)N-\widetilde{Z3}_{\mathrm{collar}}(\Lam_{\mathrm{II}},\Lam)+o(N)$, whence \eqref{eq:ZPmin}.
+\end{proof}
+
+\subsection{Empirical PARI/GP verification (\texttt{verify\_obstructions\_ii.py}, Suites~4--5)}\label{sec:emp}
+Theorem~\ref{thm:D1} is verified numerically across all $22$ primes $5\le p\le 89$ ($p=5$ at $N=2{,}502$; all $21$ primes $7\le p\le 89$ at $N=2{,}500$): $\max\|\tilde{U}^*\tilde{U}-I\|=9.970\times 10^{-14}$, $\max\|M^{(p)}-\frac{p}{p-1}U^TDU\|_{\max}=2.797\times 10^{-16}$, $\max\|M_0^*M_0-(I-\overline{\mathbf{c}}\mathbf{c}^T)\|=9.803\times 10^{-14}$, and exact SVD error $=5.640\times 10^{-14}$. At $p=89$, the top $86$ singular values of $K_{\mathrm{off}}^{(89)}$ lie in $[0.99988,1.02283]$ (Weyl bounds $[0.99987,1.02286]$ around $89/88=1.01136$) with minimal singular value $0.01136$.
+
+Theorem~\ref{thm:D2} is verified on the self-contained PARI/GP Dirichlet $L$-function zero archive \texttt{checks/data/zeros\_q100.json.gz} ($1{,}816$ primitive characters for $q\le 100$: $471$ on $q\le 50$ and $1{,}345$ on $q\in(50,100]$; exactly $617$ characters---$608$ complex and $9$ real---across the $9$ collar primes $\{53,59,61,67,71,73,79,83,89\}$, yielding $190{,}036$ distinct pairs and $168{,}636$ distinct-modulus $q_1\neq q_2$ pairs; multiplicativity error $1.17\times 10^{-15}$, conjugation error $1.20\times 10^{-15}$) at $N=2{,}500$, $Q=50$, $T=50$ ($N/L^2=40.84$, Vaughan $U=V=7$ on primes and $U=V=13$ on the composite collar). Table~\ref{tab:parigp} reports both textbook DFI ($\sum_{q\le 2Q}\omega(q)=1$) and collar-normalized ($\sum_{q\in(Q,2Q]}\omega_{\mathrm{col}}(q)=1$, ratio $1.2591\times$) normalizations.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{5.1cm}rrr@{}}
+\toprule
+Statistic ($617$ chars, $N=2{,}500$, $T=50$, $N/L^2=40.84$) & True $Z$ & Full $Z_\tau^{(\Lam_{\mathrm{II}})}$ & High $Z_\tau^{\mathrm{high}}$ ($|\gamma|\ge 5$) \\
+\midrule
+Rank-2 Jacobi $\cJ_{\Lam_{\mathrm{II}}}(2500)$ [DFI $\sum_{q\le 2Q}\omega=1$] & $+9.75$ ($+0.24\times$) & $\mathbf{+621.89}$ ($\mathbf{+15.23\times}$) & $\mathbf{+266.79}$ ($\mathbf{+6.53\times}$) \\
+Rank-2 Jacobi $\cJ_{\Lam_{\mathrm{II}}}(2500)$ [collar $\sum\omega_{\mathrm{col}}=1$] & $+12.28$ ($+0.30\times$) & $\mathbf{+783.04}$ ($\mathbf{+19.17\times}$) & $\mathbf{+335.92}$ ($\mathbf{+8.23\times}$) \\
+Off-$N$ $\max|\cJ(M)|$, $20$ even $M\in[2480,2520]\setminus\{2500\}$ & (mean $33.45$ for $Z_\tau$) & $78.12$ ($7.96\times$ spike) & $62.02$ ($4.30\times$ spike) \\
+2nd moment $|\Phi_\chi(0)|^2$: mean ($617$-char sum) & $4{,}622.8$ ($2.852\cdot 10^6$) & $4{,}565.4$ ($r=0.9876$) & --- \\
+3rd moment $|\Phi_\chi(0)|^3$: mean ($617$-char sum) & $4.260\cdot 10^5$ ($2.629\cdot 10^8$) & $4.107\cdot 10^5$ ($r=0.9641$) & --- \\
+4th moment $|\Phi_\chi(0)|^4$: mean ($617$-char sum) & $4.441\cdot 10^7$ ($2.740\cdot 10^{10}$) & $4.142\cdot 10^7$ ($r=0.9327$) & --- \\
+Self-GUE off-diag.\ (Gaussian $\Phi$, err $5.61\cdot 10^{-14}$) & $0.05962$ & $0.05964$ ($+0.000022$) & (unshifted $|\gamma|<5$) \\
+Cross-$L$ across $168{,}636$ distinct-modulus pairs & $0.89397$ & $0.89389$ ($-0.000079$) & --- \\
+Untwisted low-zero proxy $\sum_\gamma(1/4+\gamma^2)^{-1}$ & $1{,}194.56$ & $1{,}230.39$ ($3.00\%$) & $\mathbf{1{,}194.88}$ ($\mathbf{0.027\%}$) \\
+Twisted low-zero proxy $\sum_\gamma\cos(\gamma\log 7)(1/4+\gamma^2)^{-1}$ & $198.27$ & $247.02$ ($24.59\%$) & $\mathbf{196.49}$ ($\mathbf{0.902\%}$) \\
+\bottomrule
+\end{tabular}
+\caption{Prime-collar verification of $Z_\tau^{(\Lam_{\mathrm{II}})}$ and low-zero-preserving $Z_\tau^{\mathrm{high}}$ on $617$ PARI/GP characters.}
+\label{tab:parigp}
+\end{table}
+
+\begin{itemize}[leftmargin=2em]
+\item \emph{Subleading $a$-twisted attenuation:} Measured ratios across distinct-modulus pairs match $\sinc^2(\frac{\log a}{\log N})$: $0.978$ vs.\ $0.937$ ($a=3$), $0.821$ vs.\ $0.812$ ($a=7$), $0.693$ vs.\ $0.693$ ($a=13$), and $0.476$ vs.\ $0.469$ ($a=37$).
+\item \emph{Full composite-collar all-$g$ coupling ($1{,}816$ chars, $U=V=13$):} Leaving all $471$ small-$q^*$ ($q^*\le 50$) characters untouched (induced share $-9.08=-0.22\times N/L^2$ [DFI]) and shifting only the $1{,}345$ collar characters ($q^*\in(50,100]$) drives full all-$g$ $\widetilde{Z3}_{\mathrm{comp}}$ from $+116.24$ ($+2.85\times$) to $+1{,}163.92$ ($+28.50\times N/L^2$) [DFI] and $+1{,}465.51$ ($+35.88\times N/L^2$) collar-normalized. \emph{Asymptotic caveat:} bounding the induced $q_2^*\le Q_0$ share inside composite collar moduli $q=rq_2^*$ against physical $S_{\Lam_{\mathrm{II}}}$ requires lowering $Q_0\le\sqrt{N}L^{-12}$ or invoking physical recombination; it does not follow from the uncoupled small-modulus bound alone.
+\item \emph{Genuine FFT minor-arc $L^2$ Cauchy--Schwarz floor:} Directly evaluating $\bigl(\int_{\fm}|S_{\Lam_{\mathrm{II}}}|^2\int_{\fm}|S_\Lam|^2\bigr)^{1/2}$ ($Q_{\mathrm{maj}}=\lfloor L^2\rfloor$, half-width $Q_{\mathrm{maj}}/(qN)$) gives $102{,}125.1$ ($1.45\times\Sg(N)N$, $\mathrm{meas}(\fM)=0.411$) at $N=40{,}000$ ($U=V=14$) and $382{,}667.8$ ($2.17\times\Sg(N)N$, $\mathrm{meas}(\fM)=0.233$) at $N=100{,}000$ ($U=V=18$), strictly smaller than the crude $0.5\|\Lam_{\mathrm{II}}\|_2\|\Lam\|_2$ proxy ($3.27\times$ and $3.84\times\Sg(N)N$) yet still strictly exceeding $\Sg(N)N$ and growing with $N$.
+\end{itemize}
+
+\section{Status, Formal Verification, Related Work, and Disclosures}\label{sec:status}
+
+\subsection{Formal verification in Lean~4}\label{sec:formal}
+The three Tier~0 elementary algebraic cores of this paper have been formalized and kernel-checked in Lean~4 (version \texttt{4.32.1}, Mathlib \texttt{v4.32.1}) in the companion library \texttt{lean/GoldbachObstructionsII}. Every declaration in \texttt{lean/Audit.lean} is proved without \texttt{sorry}, \texttt{admit}, \texttt{axiom}, or \texttt{native\_decide}, and \texttt{\#print axioms} reports strictly subsets of \texttt{[propext, Classical.choice, Quot.sound]}:
+\begin{itemize}[leftmargin=2em]\sloppy
+\item \texttt{GoldbachObstructionsII/\allowbreak SignedIharaBass.lean} (Theorem~\ref{thm:B}): exact Gram-trace gauge invariance (\texttt{gaugeTwist\_\allowbreak trace\_\allowbreak gram\_\allowbreak pow}), general even-degree bipartite multigraph contraction gauge invariance (\texttt{even\_\allowbreak degree\_\allowbreak contraction\_\allowbreak gauge\_\allowbreak invariant}), the exact cleared-denominator Signed Ihara--Bass polynomial identity in $\mathbb{Z}[X]$ (\texttt{signed\_\allowbreak ihara\_\allowbreak bass\_\allowbreak poly}), exact $\Tr(B^2)=0$ and general-graph $\Tr(B^4)$ (\texttt{hashimoto\_\allowbreak trace\_\allowbreak sq}, \texttt{hashimoto\_\allowbreak trace\_\allowbreak pow\_\allowbreak four}), exact Chebyshev polynomial matching on $K_{m,n}$ (\texttt{chebTraceFormula\_\allowbreak one}, \texttt{chebTraceFormula\_\allowbreak two}, \texttt{complete\_\allowbreak bipartite\_\allowbreak trace\_\allowbreak pow\_\allowbreak four}), $2$-multiplicativity and exact rank-$1$ / trace saturation of $g_{\mathrm{tower}}$ on $4U_0V_0\le 2^{k-1}$ and $3$-tensors $8ABV\le 2^{k-1}$ (\texttt{gTower\_\allowbreak two\_\allowbreak mul}, \texttt{gTower\_\allowbreak rank\_\allowbreak one\_\allowbreak box}, \texttt{gTower\_\allowbreak box\_\allowbreak trace\_\allowbreak saturation}, \texttt{gTower\_\allowbreak rank\_\allowbreak one\_\allowbreak 3tensor}), odd-box saturation of $f_8$ (\texttt{f8Int\_\allowbreak rank\_\allowbreak one\_\allowbreak odd}), and both explicit sharpness counterexamples (\texttt{gTower\_\allowbreak box\_\allowbreak sharpness\_\allowbreak counterexample}, \texttt{gTower\_\allowbreak 3tensor\_\allowbreak sharpness\_\allowbreak counterexample}). \emph{Not formalized:} the real-SVD eigenvalue decomposition of \eqref{eq:quartic} and general-$r$ spectral induction \eqref{eq:trB2r} for $r\ge 3$ (written proof + numerical Suite~2).
+\item \texttt{GoldbachObstructionsII/\allowbreak HybridAdversary.lean} (Theorem~\ref{thm:C}, Part~1): complete multiplicativity (\texttt{gHybrid\_\allowbreak mul}), zero prime multiplicativity defects for $p\le P_0$ (\texttt{gHybrid\_\allowbreak zero\_\allowbreak defects}), the exact Ramar\'e identity on $\cP$-squarefree integers (\texttt{gHybrid\_\allowbreak ramare\_\allowbreak identity}), exact pointwise bilinear factorization \eqref{eq:pt_factor} (\texttt{gHybrid\_\allowbreak bilinear\_\allowbreak factorization}), exact $p$-adic divisibility cardinality $p^{2s-r-1}(p-1)$ on $(\mathbb{Z}/p^s\mathbb{Z})^2$ (\texttt{padic\_\allowbreak divisibility\_\allowbreak card}), exact geometric-series sum to the closed-form local factor \eqref{eq:mu_p} for unit-modulus $z\in\mathbb{C}$ (\texttt{localFactor\_\allowbreak hasSum}) and rational identity (\texttt{localFactor\_\allowbreak real\_\allowbreak rat\_\allowbreak eq}), and the universal lower bound \eqref{eq:mu_p_lb} (\texttt{localFactor\_\allowbreak norm\_\allowbreak lower\_\allowbreak bound}).
+\item \texttt{GoldbachObstructionsII/\allowbreak TakagiCollar.lean} (Theorem~\ref{thm:D1}): the abstract unitary symmetric block projection identity $M_0^*M_0=I-\overline{\mathbf{c}}\mathbf{c}^T$ (\texttt{unitary\_\allowbreak sym\_\allowbreak block\_\allowbreak identities}), exact dimension $|V|-1$ of $(\overline{\mathbf{c}})^\perp$ (\texttt{orthSubspace\_\allowbreak finrank}), exact eigenspaces $1$ and $1-\|\mathbf{c}\|_2^2$ (\texttt{M0\_\allowbreak gram\_\allowbreak eigen\_\allowbreak orth}, \texttt{M0\_\allowbreak gram\_\allowbreak eigen\_\allowbreak parallel}), abstract exact singular values and codimension-$1$ near-isometry (\texttt{collar\_\allowbreak exact\_\allowbreak sv\_\allowbreak and\_\allowbreak near\_\allowbreak isometry}), and the complete concrete instantiation for the Pintz--Jacobi collar matrix $M^{(p)}$ and $K_{\mathrm{off}}^{(p)}$ for every prime $p\ge 5$ with $p\nmid N$ (\texttt{card\_\allowbreak nonPrin}, \texttt{unitaryUTilde\_\allowbreak conjTranspose\_\allowbreak mul\_\allowbreak self}, \texttt{collarMatrix\_\allowbreak eq\_\allowbreak U\_\allowbreak transpose\_\allowbreak D\_\allowbreak U}, \texttt{collar\_\allowbreak theorem\_\allowbreak D1}).
+\end{itemize}
+All analytic inputs (Inputs~\ref{in:P1}--\ref{in:P6}), all asymptotic estimates in Theorem~\ref{thm:A} and Theorem~\ref{thm:C} Part~2, and all $[\mathrm{GRH}]$-conditional statements in Theorem~\ref{thm:D2} are written proofs only (not formalized in Lean).
+
+\subsection{Prior-art caveats and what is not claimed}
+As in \cite{v1}, ``not found'' means not found in the literature we consulted and is not a novelty claim; no human specialist has screened this paper.
+\begin{itemize}[leftmargin=2em]
+\item \emph{Theorem~\ref{thm:A}:} Three-prime parity models, random thinning, and Green--Tao / Tao--Ter\"av\"ainen $U^s$-orthogonality \cite{FM,GT10,GT12a,GT12b,GTZ12,TT25} are individually well known. What is consolidated here is a single $\{0,1\}$ pair-free set of exact size $\pi(N)$ with $\lam\equiv -1$ everywhere and fixed-power roughness $N^{0.08}$, together with Lemma~\ref{lem:A1}, $\delta_{\mathrm{crit}}=0.092034$, the exact-background $q=1$ repair Lemma~\ref{lem:A2}, and the sharp GRH zero-class boundary.
+\item \emph{Theorem~\ref{thm:B}:} Unsigned and weighted/signed Ihara--Bass identities are classical in spectral graph theory \cite{Bass,Hashimoto,Ihara,KS}. The specialization to complete bipartite $\pm 1$ matrices $M$ collapsing $\Tr(B^{2r})$ polynomially to $\Tr((MM^T)^j)$ and pairing it with $g_{\mathrm{tower}}$ saturation on $4U_0V_0\le 2^{k-1}$ and $8ABV\le 2^{k-1}$ rules out non-backtracking lifts of~\textup{(\textbf{T1})}.
+\item \emph{Theorem~\ref{thm:C}:} Pretentious modifications of Dirichlet characters at small primes are standard; applying $g_{P_0,\chi}$ to $M_{u,v}=f(2^k-uv)$ yields exact $O(1/p^2)$ local factors and an unconditional BV dichotomy to $P_0=N^{1-\eps}$.
+\item \emph{Theorems~\ref{thm:D1}--\ref{thm:D2}:} Unitary Gauss--Fourier matrices and Autonne--Takagi factorization are classical linear algebra; the collar bilinear form comes from the Duke--Friedlander--Iwaniec $\delta$-method \cite{DFI} and Pintz's zero-pair formalism \cite{Pintz}. Theorem~\ref{thm:D2}(a) uses standard Rudnick--Sarnak restricted-band explicit-formula analysis \cite{RS}; unrestricted cross-$L$ independence is not claimed.
+\end{itemize}
+\emph{What is not claimed:} Nothing here proves or disproves binary Goldbach at any $N$, establishes~\textup{(\textbf{T1})}, or proves any lower bound on $d(N)$. None of the adversaries is a counterexample to any conjecture about primes or true $L$-zeros. We do not claim that $A_{3,z}^{\mathrm{orb}}$ matches $\PP$ on smooth-window cross-conductor $2k$-th moments or achieves small edit distance $|A\triangle P|$.
+
+\section*{Acknowledgement and AI Disclosure}
+This companion paper, its proofs, its Lean~4 formalizations, and its standalone Python verification script were produced with substantial assistance from AI systems (Google Gemini, Anthropic Claude, and OpenAI Codex models), which proposed constructions, drafted and cross-checked proofs, wrote the Lean~4 modules, and ran numerical checks. The Lean statements listed in \S\ref{sec:formal} are kernel-checked; the written analytic proofs are not. No human specialist has yet refereed this paper, and the author takes responsibility for every statement.
+
+\bibliographystyle{amsplain}
+\sloppy\begin{thebibliography}{99}
+
+\bibitem{Bass} H.~Bass, \emph{The Ihara--Selberg zeta function of a tree lattice}, Internat. J. Math. \textbf{3} (1992), 717--797.
+
+\bibitem{Davenport} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Grad. Texts in Math. \textbf{74}, Springer, 2000.
+
+\bibitem{DFI} W.~Duke, J.~Friedlander and H.~Iwaniec, \emph{Bounds for automorphic $L$-functions}, Invent. Math. \textbf{112} (1993), 1--8.
+
+\bibitem{v1} M.~Flanagan, \emph{What a proof of binary Goldbach at a prescribed even number must use: a parity barrier and the cost of erasing a centre}, companion draft, November 2026 (\texttt{goldbach-obstructions}).
+
+\bibitem{FM} K.~Ford and J.~Maynard, \emph{On the theory of prime producing sieves}, arXiv:2407.14368 (2024).
+
+\bibitem{GT10} B.~Green and T.~Tao, \emph{Linear equations in primes}, Ann. of Math. \textbf{171} (2010), 1753--1850.
+
+\bibitem{GT12a} B.~Green and T.~Tao, \emph{The quantitative behaviour of polynomial orbits on nilmanifolds}, Ann. of Math. \textbf{175} (2012), no.~2, 465--540.
+
+\bibitem{GT12b} B.~Green and T.~Tao, \emph{The M\"obius function is strongly orthogonal to nilsequences}, Ann. of Math. \textbf{175} (2012), no.~2, 541--566.
+
+\bibitem{GTZ12} B.~Green, T.~Tao and T.~Ziegler, \emph{An inverse theorem for the Gowers $U^{s+1}[N]$-norm}, Ann. of Math. \textbf{176} (2012), no.~2, 1231--1372.
+
+\bibitem{Hashimoto} K.~Hashimoto, \emph{Zeta functions of finite graphs and representations of $p$-adic groups}, in: Automorphic Forms and Geometry of Arithmetic Varieties, Adv. Stud. Pure Math. \textbf{15}, Academic Press, 1989, 211--280.
+
+\bibitem{Hoeffding} W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+
+\bibitem{Ihara} Y.~Ihara, \emph{On discrete subgroups of the two by two projective linear group over $\mathfrak{p}$-adic fields}, J. Math. Soc. Japan \textbf{18} (1966), 219--235.
+
+\bibitem{IK} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, Amer. Math. Soc. Colloq. Publ. \textbf{53}, 2004.
+
+\bibitem{KS} M.~Kotani and T.~Sunada, \emph{Zeta functions of finite graphs}, J. Math. Sci. Univ. Tokyo \textbf{7} (2000), 7--25.
+
+\bibitem{Pintz} J.~Pintz, \emph{Explicit formulas and the Goldbach conjecture}, in: Number Theory and Related Fields, Springer Proc. Math. Stat. \textbf{43}, 2013, 309--322.
+
+\bibitem{RS} Z.~Rudnick and P.~Sarnak, \emph{Zeros of principal $L$-functions and random matrix theory}, Duke Math. J. \textbf{81} (1996), 269--322.
+
+\bibitem{TT25} T.~Tao and J.~Ter\"av\"ainen, \emph{Quantitative bounds for Gowers uniformity of the M\"obius and von Mangoldt functions}, J. Eur. Math. Soc. (JEMS) \textbf{27} (2025), no.~4, 1321--1384, arXiv:2107.02158.
+
+\end{thebibliography}
+
+\end{document}

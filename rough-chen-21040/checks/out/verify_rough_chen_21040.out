@@ -1,0 +1,68 @@
+
+========================================================================================
+[TEST 1] LEMMA S1, THEOREM A (ALL-a BFI5*), THEOREM B (ALL-a M1-8.3), BFI3 25/192
+========================================================================================
+  [1A] Cusp Kloosterman identity S_{inf,1/s}(ell,n;cs*sqrt(r)) == e(n*sbar/r)*S(n*rbar,ell;cs):
+       Verified across 624 tuples (r,s,c,ell,n) with max_err = 5.97e-13 -> PASS
+  [1B] ABL Lemma 3.1 phase identity e(-n*alpha/(L*P2)) == e(n*sbar/r) (indep. of Q1,d,f):
+       Verified across 2511 non-squarefree level tuples (r,s,Q1,d) with max_err = 3.14e-13 -> PASS
+  [1C] Theorem B (All-a M1 Prop 8.3) exact miracle identities:
+       Lem 18.6 & 18.7: C^2 R / (L M_0) == x^1 identically; a' L M_0 / (C^2 R) == a'/x <= 1;
+       Exceptional factor: (a' + C^2 R / (L M_0))^(7/64) == (a' + x)^(7/64) << x^(7/64);
+       Shrinkage exponents: n_2^(-25/64), K^(-7/64) -> Euler prod x^o(1)!
+       At (1/5)^5: Way 1 naive DI82 FAILS (T4=+3/10, T5=+1/4);
+                   Theorem B PASSES ALL 5 TERMS (max margin = -13/320 < 0)!
+  [1D] Theorem A (factored, q1 < 1/6 -> m > q2) & Corollary A.1 (R=1, |Delta|, m > Q = 1/2+d):
+       Flat phase |a|H/(CDR) == |a|/x <= C_0; ZERO n_2-shrinkage needed -> PASS
+  [1E] Proposition 4.1 (BFI3 + ABL 2.3) airtight sigma(a)=min(a, t+2d, 2t-2d): t < (25 - 128d)/192;
+       Brute-force L^2 check of (4.4) (N=6, H=9, u in [1,150]): max ratio = 0.1964 (at u=10) < 1 -> PASS
+
+========================================================================================
+[TEST 2] CONTINUOUS EXACT-FRACTION PROOF ON (23/288, 1/10) (STRICTLY LEGAL SUITE)
+========================================================================================
+  [2A] Counter-witness kill test across ALL 50 points in (23/288, 1/10) (d=0 & d>0):
+       Without Thm A/B   : (1/5)^5 survives 50/50, (2/5, 1/5^3) survives 50/50 (baseline barrier)
+       LEGAL Abs-Val Suite: (1/5)^5 survives 0/50, (2/5, 1/5^3) survives 0/50 -> BOTH KILLED 50/50!
+  [2B] CONTINUOUS exact-Fraction B&B proof across ALL k=1..7 simplices (8 (q1,d) pts, sigma in {0,d,2d}):
+       Collar: (23/288, 1/10) = (0.079861, 0.100000); sym span = 29/720 (4.0278%), 1.2083x over (1/12, 1/10)
+       Total continuous B&B boxes certified: 5,588 -> REAL SURVIVORS = 0 (STRICTLY LEGAL ABS-VAL SUITE)!
+       Legal engine breakdown: {'CorA.1-ThmA(Q,1)': 108, 'M3-Prop5.3': 1558, 'M3-Prop5.4': 176, 'TheoremB-All-a-M1-8.3': 916}
+  [2C] Critical gap tuple x1 = q2 + d in (q2, q2+2d) at (q1=1/12, d=1/2500, sigma=2d):
+       Killed legally without factored Theorem A via: M3-Prop5.3 (on complement 1 - sigma - x1) -> REPAIR VERIFIED!
+
+========================================================================================
+[TEST 3] SHARP BARRIER CERTIFICATION ON (0, 23/288) (ALL GENUINE ALL-a ENGINES + THM A/B)
+========================================================================================
+  [3] Witness [25/192 + eps, ((1 - t)/3)^3] across 200 points in (0, 23/288):
+      Against ALL genuine All-a engines INCLUDING Theorem A & Theorem B -> holes = 0/200 -> SHARP BARRIER CERTIFIED!
+
+========================================================================================
+[TEST 4] PRIOR ALL-a INPUTS (WITHOUT THEOREM B) ON THE g = 0.20912 BASELINE
+========================================================================================
+  [4A] BFI3 + ABL 2.3 cap: 25/192 = 0.130208 < g = 0.20912 -> 0 rank-3/rank-4 slots upgraded!
+  [4B] M1 Prop 12.2 cap  : 1/12   = 0.083333 < g = 0.20912 -> 0 rank-3/rank-4 slots upgraded!
+  [4C] M1 Lem 20.6/20.7  : requires 3 smooth factors (inapplicable to prime products T_3, T_4) -> 0 slots upgraded!
+  [4D] ABL 2.1 / BFI86 s13: requires smooth modulus weight gamma(q) (inapplicable to linear sieve weights) -> 0 slots!
+  [4E] Baseline verdict  : 0 upgraded switched prime slots in T_3, T_4 without Theorem B.
+       (Side note: M3 Prop 5.2 adds at most +0.00303 near v=0.40 ONLY if triply well-factorable weights are used.)
+
+========================================================================================
+[TEST 5] RIGOROUS ARB + MONOTONE CELL CERTIFICATION OF ROUGH-CHEN UPGRADE TO g = 0.21040
+========================================================================================
+  [5A] Certified arb interval-ball table for Phi(theta) = max(4-2/th, 4-2/th+L-E) on [0.50, 0.60]:
+       12000 exact arb interval bins + sparse-table range min/max (monotone_lo=True, 2.0s) -> PASS
+  [5B] Baseline parity (M3 Prop 5.3 only) at g=0.20912:
+       Enclosure [lo, hi] = [5.607679e-05, 1.549910e-04] (midpoint 1.055339e-04, contains [1.0126e-4, 1.0899e-4]!)
+  [5C] Theorem B upgrade at g=0.20912 (zero changes to h3, H2, b, a, c, Theta_D):
+       Enclosure [lo, hi] = [9.042443e-03, 9.612838e-03] (> 89.3x boost over rough-chen-20912!)
+       T3=[0.054489, 0.054902] (was [0.045736, 0.045736]), T4=[0.002021, 0.002178]
+  [5D] CERTIFIED UNCONDITIONAL ROUGH-CHEN EXPONENT g = 0.21036 (beats 0.20912 in BOTH g and c!):
+       Enclosure for C(g) in H(N)=|I|S(N)/log^2(N): [2.580381e-04, 7.254512e-04] -> c < 2.5804e-04 (c/4 < 6.4510e-05 in S(N)N/log^2 N)!
+  [5E] CERTIFIED NEW UNCONDITIONAL ROUGH-CHEN EXPONENT g = 0.21040 (published inputs only, ZERO Lichtman v1!):
+       Enclosure for C(g) in H(N)=|I|S(N)/log^2(N): [4.430925e-05, 3.461982e-04] -> STRICTLY POSITIVE!
+       C_g(N) >= c*H(N) = (c/4)*S(N)N/log^2(N) for c < 4.4309e-05 (c/4 < 1.1077e-05 in units of S(N)N/log^2 N)!
+       T3=[0.052402, 0.052621], T4=[0.001845, 0.001927], M=0.346027, D=0.007360
+
+========================================================================================
+ALL 5 TESTS PASSED in 56.07s (EXIT CODE 0)
+========================================================================================

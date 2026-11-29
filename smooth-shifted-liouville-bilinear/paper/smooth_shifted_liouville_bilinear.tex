@@ -1,0 +1,766 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\numberwithin{equation}{section}
+\emergencystretch=1.5em
+
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\fa}{\mathfrak{a}}
+\newcommand{\fb}{\mathfrak{b}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\sm}{\mathrm{sm}}
+
+\title[Balanced Reflected Liouville Sums and Balanced-Wall Convolutions]{Balanced Reflected Liouville Sums for Smooth Shifts and Shifted Bilinear Convolutions on the Balanced Bombieri--Vinogradov Line}
+\author{Maxwell Flanagan}
+\date{November 2026}
+
+\begin{document}
+
+\begin{abstract}
+We establish two unconditional theorems on shifted bilinear and divisor-weighted convolutions of arithmetic functions, proved strictly from peer-reviewed analytic number theory without assuming unrefereed preprints, the Generalized Riemann Hypothesis, or the Ramanujan--Petersson conjecture. Binary Goldbach remains completely open, and no parity break is claimed.
+
+First, for smooth even integers $N$ satisfying $P^+(N) \le N^{\eta_0(\delta)}$ (with $\eta_0(\delta) \asymp \delta / \log(1/\delta)$), small $\delta \in (0, 10^{-3}]$, and balanced dyadic scales $U_0 \le \frac{1}{4} N^{1/2-\delta}$, $V_0 \asymp N^{1/2+\delta}$ straddling the Bombieri--Vinogradov threshold, we prove that
+\[
+\left|\sum_{u \sim U_0} \sum_{\substack{v \sim V_0 \\ uv < N}} (\log u)\,\tau(v)\,\lambda(N - uv)\right|
+\;\ll\; \delta^3\, N (\log N)^2 + O_{\delta, A}\!\left(\frac{N}{(\log N)^A}\right)
+\]
+for every $A > 0$. This improves the trivial bound $O(N (\log N)^2)$ by a clean cubic power $\delta^3$ with zero $\log(1/\delta)$ losses, and yields a matching $\delta^3 N (\log N)^2$ bound for the box-wise and signed cumulative discrepancy of $\Lambda$ in arithmetic progressions $n \equiv N \pmod{v_1 v_2}$ up to $N^{1/2+\delta}$.
+
+Second, for the shifted bilinear convolution $\sum_{a_1 b_1 + a_2 b_2 = N} \alpha(a_1) \beta_1(b_1) \beta_2(a_2) \beta_3(b_2)$ with one arbitrary sequence $|\alpha(a_1)| \ll_\eps N^{\eps'}$ supported on $a_1 \sim N^{\alpha_1}$ and three smooth bump weights $\beta_1, \beta_2, \beta_3$ ($A_2 = N^{\alpha_2}$), we observe first that the Multiplicative Large Sieve combined with Poisson summation already covers $100\%$ of the two-dimensional area $(0, 1)^2 \setminus \{\alpha_2 = \frac{1}{2}\}$ unconditionally for \emph{all} even $N$ with strict power saving $O_\eps(N^{1 - c(\eps)})$. The genuine arithmetic frontier therefore lies strictly on the one-dimensional balanced Bombieri--Vinogradov wall $\alpha_2 = \frac{1}{2}$ ($A_2 \asymp B_2 \asymp N^{1/2}$). Breaking the square-root barrier on this balanced line via Bombieri--Friedlander--Iwaniec~\cite{BFI86} and Assing--Blomer--Li~\cite{ABL21}, we establish a sharp four-rung ladder in $\alpha_1 \in (0, 1)$: coverage on $(0, \frac{2}{3}) \cup (\frac{71}{96}, 1)$ ($89/96 \approx 92.71\%$, residual gap $[\frac{2}{3}, \frac{71}{96}]$) for \emph{all} even $N$; $(0, \frac{2}{3}) \cup (\frac{103}{144}, 1)$ ($137/144$) for composite $N$ with a factor $\asymp N^{1/3}$; $(0, \frac{2}{3}) \cup (\frac{45}{64}, 1)$ ($185/192$) for balanced semiprimes $N = 2 p_1 p_2$; and $100\%$ of the balanced line $\alpha_1 \in (0, 1)$ for smooth even $N$. We also prove quantitative barrier results at $(1/4)^4$ and on $[\frac{2}{3}, \frac{71}{96}] \times \{\frac{1}{2}\}$, and ship Lean~4.32.1 machine-checked proofs of the exact rational and parity-counterexample cores together with an independent Python verification script. This manuscript was produced with substantial AI assistance and has not been refereed by a human specialist; see Section~\ref{sec:formal}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}@{}}
+\toprule
+Result & Shift Class $N$ & Foundation & Quantitative Bound / Coverage \\
+\midrule
+\textbf{Theorem~\ref{thm:liouville}} (Balanced reflected Liouville sum) & Smooth even $N$ ($P^+(N) \le N^{\eta_0(\delta)}$) & Published inputs + Props.~\ref{prop:smooth-ls}--\ref{prop:na-m83}, Lem.~\ref{lem:type1} & $|Q(U_0, V_0; N)| \ll \delta^3 N (\log N)^2 + O_{\delta,A}(N (\log N)^{-A})$ (zero $\log(1/\delta)$ loss) \\
+\addlinespace
+\textbf{Corollary~\ref{cor:lambda}} (Box-wise \& signed $\Lambda$-in-AP) & Smooth even $N$ ($P^+(N) \le N^{\eta_0(\delta)}$) & Published inputs + Props.~\ref{prop:smooth-ls}--\ref{prop:na-m83}, Lem.~\ref{lem:type1} & $\sum_{V_1 V_2 \le N^{1/2+\delta}} |\sum_{v_i \sim V_i} \Delta_\Lambda| \ll \delta^3 N (\log N)^2 + O_\delta(N \log N \log\log N)$ \\
+\addlinespace
+\textbf{Proposition~\ref{prop:offline}} (Off-line $\alpha_2 \neq \frac{1}{2}$, 3 smooth vars) & \textbf{All} even $N$ & Multiplicative Large Sieve + Poisson summation & Covers \textbf{100\% of 2D area} $(0,1)^2 \setminus \{\alpha_2 = \frac{1}{2}\}$ with strict power saving $O_\eps(N^{1-c(\eps)})$ \\
+\addlinespace
+\textbf{Theorem~\ref{thm:balanced}(1)} (Balanced wall $\alpha_2 = \frac{1}{2}$) & \textbf{All} even $N$ & Selberg--Hooley + \cite{BFI86} \S13 + \cite{ABL21} Thm.~2.3 & $\alpha_1 \in (0, \frac{2}{3}) \cup (\frac{71}{96}, 1)$ (\textbf{$89/96 \approx 92.71\%$}, residual 1D gap $[\frac{2}{3}, \frac{71}{96}]$ of length $\frac{7}{96}$) \\
+\addlinespace
+\textbf{Theorem~\ref{thm:balanced}(2)} (Composite / semiprime $N$, $\alpha_2 = \frac{1}{2}$) & Even $N = d_1 a_0$, $(d_1, a_0) = 1$, $d_1 \asymp N^\beta$ & \cite{BFI86} \S13 + composite \cite{ABL21} transfer & $137/144$ ($\beta = \frac{1}{3}$, gap $\frac{7}{144}$); $185/192$ ($\beta = \frac{1}{2}$, gap $\frac{7}{192}$) \\
+\addlinespace
+\textbf{Theorem~\ref{thm:balanced}(3)} (Smooth $N$, $\alpha_2 = \frac{1}{2}$) & Smooth even $N$ ($P^+(N) \le N^{\eta_0(\alpha_1 - 2/3)}$) & \cite{BFI86} \S13 + Prop.~\ref{prop:smooth-ls} & \textbf{100\% of the balanced line} $\alpha_1 \in (0, 1)$ (gap $= 0$) \\
+\addlinespace
+\textbf{Section~\ref{sec:barriers}} (Sharpness \& barriers) & Smooth \& All even $N$ & Exact rational proofs (Lean-certified cores) & $(1/4)^4$ survives all engines even at $\Theta = 0$; 1D wall on $[\frac{2}{3}, \frac{71}{96}] \times \{\frac{1}{2}\}$ \\
+\bottomrule
+\end{tabular}
+\caption{Overview of main results. Every positive theorem uses strictly peer-reviewed published analytic number theory; Binary Goldbach remains open and no parity break is claimed.}\label{tab:overview}
+\end{table}
+
+\subsection{Balanced Reflected Liouville Sums Near the Square-Root Threshold}\label{sec:intro-liouville}
+
+Consider the shifted divisor-weighted Liouville bilinear sum
+\[
+Q(U_0, V_0; N) \;:=\; \sum_{u \sim U_0} \sum_{\substack{v \sim V_0 \\ uv < N}} (\log u)\,\tau(v)\,\lambda(N - uv),
+\]
+where $u \sim U_0$ denotes $U_0 < u \le 2 U_0$, $\tau(v) = \sum_{v_1 v_2 = v} 1$ is the binary divisor function, and $\lambda(n) = (-1)^{\Omega(n)}$ is the Liouville function. Sums of this shape arise naturally when decomposing shifted prime sums $\sum_{p < N} (\log p)\tau(N - p)$ or reflected multiplicative correlations via Dirichlet's hyperbola method and Vaughan's identity. The trivial upper bound is
+\[
+|Q(U_0, V_0; N)| \;\ll\; U_0 V_0 (\log N)^2 \;\ll\; N (\log N)^2.
+\]
+
+When $V_0 \le N^{1/2}(\log N)^{-B(A)}$, rewriting $n = N - uv \equiv N \pmod v$ reduces $Q(U_0, V_0; N)$ to the Bombieri--Vinogradov theorem for $\lambda$ in arithmetic progressions, giving arbitrary polylogarithmic cancellation $O_A(N (\log N)^{-A})$. Immediately above the square-root threshold---at $U_0 \le \frac{1}{4} N^{1/2-\delta}$ and $V_0 \asymp N^{1/2+\delta}$ for small $\delta > 0$---every modulus $v \sim V_0$ exceeds $\sqrt{N}$, and the binary divisor weight $\tau(v)$ is \emph{not} well-factorable: the only factorizations available for $v = v_1 v_2$ are $(v_1, v_2)$, $(v_2, v_1)$, and the unfactored modulus $v$.
+
+Combining non-Archimedean transfers of the Bombieri--Friedlander--Iwaniec~\cite{BFI86} dispersion theorems with Maynard's~\cite{MayI,MayIII} trilinear and ternary-divisor estimates clears every divisor configuration $v_1 \sim N^{\alpha_1}, v_2 \sim N^{\alpha_2}$ ($\alpha_1 \le \alpha_2$, $\alpha_1 + \alpha_2 = \frac{1}{2} + \delta$) outside three thin critical bands of width $O(\delta)$ around $\alpha_1 \in \{\frac{1}{6}, \frac{1}{5}, \frac{1}{4}\}$. Bounding those bands trivially gives $|Q(U_0, V_0; N)| \ll \delta N (\log N)^2 + O_{\delta, A}(N (\log N)^{-A})$. Our first main result upgrades this linear $\delta$-saving to a clean \emph{cubic saving $\delta^3$} with no $\log(1/\delta)$ losses and arbitrary polylogarithmic secondary error.
+
+\begin{theorem}[Balanced Reflected Liouville Sum for Smooth Even $N$]\label{thm:liouville}
+Let $\delta \in (0, 10^{-3}]$ and $A > 0$. Define the smoothness exponent
+\[
+k(\delta) \;:=\; \left\lceil \frac{\log(8000 / \delta)}{\log(25/7)} \right\rceil + 2, \qquad
+\eta_0(\delta) \;:=\; \frac{\delta}{1750\, k(\delta)} \;\asymp\; \frac{\delta}{\log(1/\delta)}.
+\]
+Let $N$ be a sufficiently large even integer satisfying $P^+(N) \le N^{\eta_0(\delta)}$ (for instance, $N = 2^m$, any fixed $S$-unit, or any primorial $\prod_{p \le y} p$). Then uniformly for all $U_0 \le \frac{1}{4} N^{1/2-\delta}$ and $V_0 \asymp N^{1/2+\delta}$ ($\frac{1}{2} N^{1/2+\delta} \le V_0 \le 2 N^{1/2+\delta}$),
+\[
+\left|\sum_{u \sim U_0} \sum_{\substack{v \sim V_0 \\ uv < N}} (\log u)\,\tau(v)\,\lambda(N - uv)\right|
+\;\ll\; \delta^3\, N (\log N)^2 + O_{\delta, A}\!\left(\frac{N}{(\log N)^A}\right),
+\]
+where the implied constant in $\delta^3 N (\log N)^2$ is absolute and the secondary error depends only on $\delta$ and $A$.
+\end{theorem}
+
+\begin{remark}[Error term and roughness cutoff $z_0$ vs.\ fixed $z = N^\eta$]\label{rem:cutoff}
+Theorem~\ref{thm:liouville} achieves the arbitrary polylogarithmic error $O_{\delta, A}(N (\log N)^{-A})$ (and hence $+ O_\delta(N (\log N)^{2-c})$ for every $c > 0$) by using the slowly growing Fundamental Lemma cutoff $z_0 := N^{1/(\log\log N)^3}$ after applying Maynard's reduction lemma (\cite{MayIII}, Lemma~6.2) to $z_2$-rough factors with $z_2 = N^{1/7+\delta}$. Applying the Fundamental Lemma at a fixed power $z = N^\eta$ ($\eta = \eta(\delta) > 0$) would instead leave an $O(\delta^4 N (\log N)^2)$ Fundamental-Lemma remainder rather than $O_{\delta, A}(N (\log N)^{-A})$. Moreover, because the global smooth-part decomposition at $z_1 = N^{2\delta + 10\eps_1}$ and $z_2 = N^{1/7+\delta}$ is an exact arithmetic identity, all reduced-class main terms telescope linearly back to the untruncated macroscopic interval, eliminating Buchstab ODE remainders entirely.
+\end{remark}
+
+The same method applied to the von Mangoldt function $\Lambda$ yields the matching cubic saving for the box-wise and signed cumulative discrepancy of primes in arithmetic progressions modulo binary divisor products $v = v_1 v_2 \le N^{1/2+\delta}$.
+
+\begin{corollary}[Matching Box-Wise and Signed Cumulative $\Lambda$-in-AP Bound]\label{cor:lambda}
+Under the same hypotheses $\delta \in (0, 10^{-3}]$ and $P^+(N) \le N^{\eta_0(\delta)}$, we have
+\begin{multline*}
+\sum_{\substack{V_1, V_2 \text{ dyadic} \\ V_1 V_2 \le N^{1/2+\delta}}}
+\left|\sum_{\substack{v_1 \sim V_1,\, v_2 \sim V_2 \\ (v_1 v_2, N) = 1}}
+\left(\sum_{\substack{n < N \\ n \equiv N \pmod{v_1 v_2}}} \Lambda(n) - \frac{N}{\varphi(v_1 v_2)}\right)\right| \\
+\;\ll\; \delta^3\, N (\log N)^2 + O_\delta\!\left(N (\log N)\log\log N\right),
+\end{multline*}
+and in particular
+\[
+\left|\sum_{\substack{v \le N^{1/2+\delta} \\ (v, N) = 1}} \tau(v)
+\left(\sum_{\substack{n < N \\ n \equiv N \pmod v}} \Lambda(n) - \frac{N}{\varphi(v)}\right)\right|
+\;\ll\; \delta^3\, N (\log N)^2 + O_\delta\!\left(N (\log N)\log\log N\right).
+\]
+\end{corollary}
+
+\begin{remark}[Absolute-value placement and single-scale $\Lambda$ boxes]\label{rem:absval}
+Two distinctions are important:
+\begin{enumerate}
+\item In Corollary~\ref{cor:lambda}, the absolute value is placed \emph{outside} each smooth dyadic box $(v_1, v_2) \sim (V_1, V_2)$ rather than pointwise inside $\sum_{v \le N^{1/2+\delta}} \tau(v)|\psi(N; v, N) - N/\varphi(v)|$. Pointwise absolute values introduce an unfactorable sign $\theta_{v_1 v_2} = \operatorname{sgn}(\Delta_\Lambda(N; v_1 v_2, N))$ that cannot be separated into $\gamma_{v_1} \delta_{v_2}$ or smoothed in $v_2$, disqualifying \cite{BFI86} Theorems~1, 5*, 6, and 7*. Box-wise absolute values preserve smooth factored modulus weights and suffice for all bilinear and reflected Titchmarsh applications.
+\item In Theorem~\ref{thm:liouville}, $Q(U_0, V_0; N)$ carries $\log u \asymp \log N$ at a single dyadic scale $V_0 \asymp N^{1/2+\delta}$, and the factor $\delta^3$ comes from $\sum_{v \text{ in }\frac{1}{4}\text{-band}} \tau(v)/\varphi(v) \ll \delta \log N$, $\sum_{s_0 \le z_1} 1/s_0 \ll \delta \log N$, and one confined factor $\sum_{y_1} 1/y_1 \ll \delta$. In Corollary~\ref{cor:lambda}, $\Lambda$ has $s_0 \equiv 1$ and carries $\log y_1 \asymp \log N$, giving $O((d + \eps)^2 N \log N)$ at each dyadic scale $V_1 V_2 \sim N^{1/2+d}$ ($\eps = \delta/100$, fixed $\eta_0(\delta)$); summing over $d \in (0, \delta]$ yields $\sum_{d_j \le \delta} (d_j + \eps)^2 N \log N \ll \delta^3 N (\log N)^2$. (For a \emph{single} $\log u$-weighted dyadic $\Lambda$-box at scale $V_0 \asymp N^{1/2+\delta}$, the corresponding bound is $O(\delta^2 N (\log N)^2) + O_{\delta, A}(N (\log N)^{-A})$.)
+\end{enumerate}
+\end{remark}
+
+\subsection{Shifted Bilinear Convolutions with Three Smooth Variables on the Balanced Line}\label{sec:intro-balanced}
+
+Consider now the shifted bilinear convolution
+\[
+\cS_3(N; \alpha, \beta_1, \beta_2, \beta_3) \;:=\;
+\sum_{\substack{a_1 b_1 + a_2 b_2 = N \\ a_1 \sim A_1,\; b_1 \sim B_1 \\ a_2 \sim A_2,\; b_2 \sim B_2}}
+\alpha(a_1)\,\beta_1(b_1)\,\beta_2(a_2)\,\beta_3(b_2),
+\]
+where $A_1 = N^{\alpha_1}$, $B_1 \asymp N^{1-\alpha_1}$, $A_2 = N^{\alpha_2}$, $B_2 \asymp N^{1-\alpha_2}$ with $(\alpha_1, \alpha_2) \in (0, 1)^2$. Here $\alpha(a_1)$ is an \emph{arbitrary} sequence supported on $[A_1, 2A_1]$ with $|\alpha(a_1)| \ll_\eps N^{\eps'}$, while $b_1, a_2, b_2$ carry \emph{three smooth bump weights} $\beta_i(n) = W_i(n / X_i)$ for fixed $W_1, W_2, W_3 \in C_c^\infty((0, \infty))$.
+
+For each fixed $a_1 \sim A_1$, the congruence $a_2 b_2 \equiv N \pmod{a_1}$ (or equivalently, for each $a_2 \sim A_2$, $a_1 b_1 \equiv N \pmod{a_2}$) has expected reduced-class main term
+\[
+\cM_3(N) \;:=\; \sum_{a_1 \sim A_1} \alpha(a_1)
+\sum_{\substack{a_2 \ge 1 \\ g := (a_1, a_2) \mid N}}
+\frac{g}{a_1 a_2}\,\beta_2(a_2) \int_0^\infty \beta_1\!\left(\frac{t}{a_1}\right) \beta_3\!\left(\frac{N - t}{a_2}\right) dt.
+\]
+
+A crucial structural observation separates the two-dimensional exponent square $(0, 1)^2$ into two sharply distinct regimes:
+\begin{itemize}
+\item \emph{Off the balanced line ($|\alpha_2 - \frac{1}{2}| \ge \eps$):} By $a_2 \leftrightarrow b_2$ symmetry, one may assume $q := \min(\alpha_2, 1-\alpha_2) \le \frac{1}{2} - \eps$. Combining the Multiplicative Large Sieve with Poisson summation already establishes $\cS_3(N) = \cM_3(N) + O_\eps(N^{1 - c(\eps)})$ across $100\%$ of the two-dimensional area $(0, 1)^2 \setminus \{\alpha_2 = \frac{1}{2}\}$ unconditionally for \emph{all} even $N$ (Proposition~\ref{prop:offline}).
+\item \emph{On the one-dimensional balanced Bombieri--Vinogradov wall ($\alpha_2 = \frac{1}{2}$, i.e., $A_2 \asymp B_2 \asymp N^{1/2}$):} Here Bombieri--Vinogradov and the Multiplicative Large Sieve hit their $Q = N^{1/2}$ wall, while classical Selberg--Hooley / Weil's bound covers only $\alpha_1 \in (0, \frac{2}{3})$.
+\end{itemize}
+
+Our second main theorem breaks the square-root wall on the balanced line $\alpha_2 = \frac{1}{2}$ via \cite{BFI86} \S13 and \cite{ABL21} Theorem~2.3 (together with Proposition~\ref{prop:smooth-ls} for smooth shifts), establishing a sharp four-rung ladder across $\alpha_1 \in (0, 1)$.
+
+\begin{theorem}[Shifted Bilinear Convolution with Three Smooth Variables on $\alpha_2 = \frac{1}{2}$]\label{thm:balanced}
+Let $\eps > 0$, let $A_1 = N^{\alpha_1}$, $B_1 \asymp N^{1-\alpha_1}$ ($\eps \le \alpha_1 \le 1 - \eps$), and $A_2 \asymp B_2 \asymp N^{1/2}$ ($\alpha_2 = \frac{1}{2}$). Suppose $\beta_1, \beta_2, \beta_3$ are fixed smooth bumps $W_i(\cdot / X_i)$ ($W_i \in C_c^\infty((0, \infty))$) and $|\alpha(a_1)| \ll_\eps N^{\eps'}$ for sufficiently small $\eps' = \eps'(\eps) > 0$. Then there exists $c(\eps) > 0$ such that
+\[
+\cS_3(N; \alpha, \beta_1, \beta_2, \beta_3) \;=\; \cM_3(N) + O_\eps\!\left(N^{1 - c(\eps)}\right)
+\]
+holds on the following subsets of the balanced line $\alpha_1 \in (0, 1)$, setting $\Theta := \frac{7}{32}$ (Kim--Sarnak~\cite{KS03}):
+\begin{enumerate}
+\item \textbf{All even integers $N$:} For all $\alpha_1 \in (0, \frac{2}{3} - \eps) \cup (\frac{71}{96} + \eps, 1)$. As $\eps \to 0$, this covers $89/96 \approx 92.71\%$ of the balanced line, leaving only the explicit one-dimensional residual interval
+\[
+\cI_{\mathrm{All}} \;:=\; \left[\frac{2}{3},\; \frac{71}{96}\right] \times \left\{\frac{1}{2}\right\}
+\]
+of exact length $\frac{7}{96} \approx 0.07292$.
+\item \textbf{Composite even integers $N = d_1 a_0$ with $(d_1, a_0) = 1$, $d_1 \asymp N^\beta$ ($\beta \in [0, \frac{1}{2}]$):} The upper threshold improves to $\alpha_1 > 1 - \frac{1 - (1-\beta)\Theta}{3} + \eps$, yielding:
+\begin{itemize}
+\item for $\beta = \frac{1}{3}$: $\alpha_1 \in (0, \frac{2}{3} - \eps) \cup (\frac{103}{144} + \eps, 1)$ (1D coverage $137/144 \approx 95.14\%$, residual gap length $\frac{7}{144}$);
+\item for balanced semiprimes $\beta = \frac{1}{2}$ (e.g., $N = 2 p_1 p_2$ with $p_1 \asymp p_2 \asymp N^{1/2}$): $\alpha_1 \in (0, \frac{2}{3} - \eps) \cup (\frac{45}{64} + \eps, 1)$ (1D coverage $185/192 \approx 96.35\%$, residual gap length $\frac{7}{192}$).
+\end{itemize}
+\item \textbf{Smooth even integers $N$:} For every $\eta_1 > 0$, whenever $\alpha_1 \ge \frac{2}{3} + \eta_1$ and $P^+(N) \le N^{\eta_0(\eta_1)}$ (with $\eta_0(\eta_1) = c_1 \eta_1 / \log(1/\eta_1)$ from Proposition~\ref{prop:smooth-ls}), the upper region covers all $\alpha_1 > \frac{2}{3} + \eta_1$, giving $100\%$ coverage of the balanced line $\alpha_1 \in (0, 1)$ as $\eta_1 \to 0^+$ (with explicit smoothness dependence $P^+(N) \le N^{\eta_0(\alpha_1 - 2/3)}$ as $\alpha_1 \to \frac{2}{3}^+$).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Off-line vs.\ balanced-line geometry]\label{rem:geometry}
+Every exponent pair $(\alpha_1, \alpha_2) \in (\eps, 1-\eps)^2$ with $|\alpha_2 - \frac{1}{2}| \ge \eps$ is already covered unconditionally for all even $N$ with strict power saving by Proposition~\ref{prop:offline}, so smooth shifts $N$ are \emph{not} required to achieve $100\%$ two-dimensional area coverage of $(0, 1)^2$. (Without the Multiplicative Large Sieve / Bombieri--Vinogradov, purely elementary Weil and 1D Poisson methods leave a 2D kite of area $\int_{2/3}^{4/5} \frac{2\alpha_1 - 1}{3}\,d\alpha_1 + \int_{4/5}^1 (1 - \alpha_1)\,d\alpha_1 = \frac{14}{675} + \frac{1}{50} = \frac{11}{270}$, which \cite{BFI86} \S13 + \cite{ABL21} shrinks to $\frac{91}{9216}$; incorporating Proposition~\ref{prop:offline} collapses the entire off-line interior to zero and isolates the exact 1D balanced wall $\alpha_2 = \frac{1}{2}$ as the sole unconditional frontier.) Note also that Theorem~\ref{thm:balanced}'s proof via \cite{BFI86} \S13 + \cite{ABL21} Theorem~2.3 applies uniformly across the entire transition band $A_2 \in [N^{1/2}(\log N)^{-B}, 2 N^{1/2}]$ where Bombieri--Vinogradov loses control.
+\end{remark}
+
+\begin{remark}[Extension to Siegel--Walfisz $\beta_1$ supported on $(b_1, N) = 1$]\label{rem:sw}
+Proposition~\ref{prop:offline} (via classical 1965 Bombieri--Vinogradov, \cite{BFI86} eq.~(1.5)) and the \emph{upper range} $\alpha_1 > 1 - \frac{1 - a_{\mathrm{eff}}\Theta}{3} + \eps$ of Theorem~\ref{thm:balanced} (via \cite{BFI86} \S13 + \cite{ABL21} Theorem~2.3) also extend---with error $O_{\eps, A}(N (\log N)^{-A})$ and reduced-class main term $\cM_3(N)$---to divisor-bounded sequences $\alpha$ ($|\alpha(a_1)| \le \tau(a_1)^C$) and $\beta_1$ satisfying Siegel--Walfisz \textup{(A2)} provided \emph{$\beta_1$ is supported on $(b_1, N) = 1$} (which forces $g_2 = 1$ in $g = (a_2, N) = g_1 g_2$, preserving \textup{(A2)} with no dilation, and forces $n_2 \mid N^\infty \implies n_2 = 1$, avoiding \cite{ABL21} Proposition~4.1 $e^2$-splitting). Both restrictions are genuinely necessary: without $(b_1, N) = 1$, the \textup{(A2)} pair $\alpha(a_1) = \chi_4(a_1)$, $\beta_1(b_1) = \chi_4(b_1/2)\1_{2 \mid b_1}$ for $N \equiv 2 \pmod 8$ creates a constant-sign bias $\alpha(a_1)\beta_1(b_1) = \chi_4(N/2) = +1$ whenever $8 \mid a_2$ (and $0$ on all other parities), giving $|\cS_3(N) - \cM_3(N)| \gg N$ at every $(\alpha_1, \alpha_2) \in (0, 1)^2$ (formally verified in Lean in \texttt{ParityCounterexample.lean}); and in the lower range $\alpha_1 < \frac{2}{3} - \eps$, 2D Poisson summation plus Weil requires $\beta_1$ to be smooth.
+\end{remark}
+
+\section{Notation, Published Inputs, and Self-Contained Transfers}\label{sec:transfers}
+
+\subsection{Notation and Published Black-Box Inputs}\label{sec:notation}
+
+Throughout, $N \ge 3$ is a large even integer, $L := \log N$, and $u \sim U_0$ denotes $U_0 < u \le 2 U_0$. We write $P^-(n)$ and $P^+(n)$ for the least and greatest prime factors of $n > 1$ (with $P^-(1) = \infty$, $P^+(1) = 1$), $\tau_k(n)$ for the $k$-fold divisor function ($\tau = \tau_2$), $\varphi$ for Euler's totient, $\mu$ for M\"obius, $\lambda$ for Liouville, and $\Lambda$ for von Mangoldt. We set $\theta_{\mathrm{KS}} := \frac{7}{64}$ and $\Theta := 2\theta_{\mathrm{KS}} = \frac{7}{32}$. We denote the Fundamental Lemma roughness scale by $z_0 := N^{1/(\log\log N)^3}$. For a sequence $\alpha$ supported on $n \sim X$ and modulus $q$ with $(q, a) = 1$, we write
+\[
+\Delta(\alpha; q, a) \;:=\; \sum_{n \equiv a \pmod q} \alpha(n) - \frac{1}{\varphi(q)} \sum_{(n, q) = 1} \alpha(n).
+\]
+
+Every external theorem cited in this paper is peer-reviewed and published (Table~\ref{tab:inputs}); in particular, \cite{BFI86} is used strictly excluding the retracted BFI~II Lemma~2.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}@{}}
+\toprule
+Ref. & Published Source & Specific Result Used & Shift-$a$ Scope \\
+\midrule
+\cite{DI82} & Deshouillers--Iwaniec (1982) & Thms.~1, 2, 5, 6, 9 (Kuznetsov \& spectral large sieve on $\Gamma_0(q)$) & Arbitrary (spectral) \\
+\cite{BFI86} & Bombieri--Friedlander--Iwaniec (1986) & Eq.~(1.5) (bilinear BV), \S\S3--14, Thms.~1, 3, 4, 5*, 6, 7* & (1.5) all $a$; \S\S8--14 Smooth-$N$ (Prop.~\ref{prop:na-bfi}) \\
+\cite{KS03} & Kim--Sarnak (2003) & $\theta_{\mathrm{KS}} = 7/64$, $\Theta = 2\theta_{\mathrm{KS}} = 7/32$ & Universal \\
+\cite{BHM07} & Blomer--Harcos--Michel (2007) & Lemma~2.1 (Atkin--Lehner $W_r$ \& Hecke on oldforms) & Universal \\
+\cite{Iw02} & Iwaniec (2002) & Theorem~9.3 (Kuznetsov trace formula) & Universal \\
+\cite{AL70} & Atkin--Lehner (1970) & Zero-phase Atkin--Lehner involution $W_r$ & Universal \\
+\cite{Del74} & Deligne (1974) & Ramanujan--Petersson for holomorphic cusp forms & Universal \\
+\cite{Shiu80} & Shiu (1980) & Brun--Titchmarsh for multiplicative functions in APs & Universal \\
+\cite{BC18} & Bettin--Chandee (2018) & Theorem~1 (trilinear Kloosterman sums; \S\ref{sec:barriers}) & Arbitrary $a$ \\
+\cite{ABL21} & Assing--Blomer--Li (2021) & Thm.~2.3 (quintilinear Kloosterman), Lem.~3.1, Props.~4.1--4.2 & \textbf{All} $a \neq 0$ \\
+\cite{MayI} & Maynard~I (2025) & Prop.~8.3, Prop.~14.4, \S18 (Lems.~18.1--18.9), Prop.~12.2, Lems.~20.6--20.7 & Fixed $a$ in Prop.~8.3; \textbf{All} $0 < |a| \le x$ (Prop.~\ref{prop:na-m83}) \\
+\cite{MayIII} & Maynard~III (2025) & Prop.~5.3, Prop.~5.4, Lem.~6.2 (reduction to FL), Lem.~6.3 & \textbf{All} $a$ (uniform in $\sup_{(a,qr)=1}$) \\
+\cite{Weil48,Hooley57,Est61} & Weil (1948), Hooley (1957), Estermann (1961) & Kloosterman bound $|S(m, n; q)| \le \tau(q) q^{1/2} (m, n, q)^{1/2}$ \& $\tau_2$ in APs to $x^{2/3-\eps}$ & \textbf{All} $a \neq 0$ \\
+\bottomrule
+\end{tabular}
+\caption{Peer-reviewed published inputs used in this paper.}\label{tab:inputs}
+\end{table}
+
+\subsection{Self-Contained Non-Archimedean Transfers and Divisor-Side Type I Lemma}\label{sec:self-contained}
+
+Published \cite{BFI86} Theorems~1, 3, 4, 5*, 6, 7* and \cite{MayI} Proposition~8.3 are stated in their primary sources for fixed shifts $|a| = O(1)$ (or $|a| \le (\log x)^B$). Because our applications set $a = N \asymp x$, we state and prove the exact transfers required---keeping careful track of which results require $P^+(N) \le N^{\eta_0}$ and which hold for \emph{all} nonzero integers $0 < |a| \le x$.
+
+\begin{proposition}[Finite $k$-Step Smooth Spectral Large Sieve and Zero-Shrinkage Quintilinear Bound]\label{prop:smooth-ls}
+Let $\eps > 0$, $\eps_0 > 0$, and $k := \lceil \frac{\log(4/\eps)}{\log(25/7)} \rceil + 2$. Let $a$ be a nonzero integer with $0 < |a| \le x^{1 + c\eps}$ and $P^+(a) \le x^{\eta}$, where $\eta := \frac{\eps}{4 k \Theta}$ ($\Theta = \frac{7}{32}$).
+\begin{enumerate}
+\item \emph{(Finite $k$-Step Smooth Non-Archimedean DI Theorem~6)} For any $(e_0, L) = 1$ with $P^+(L) \le x^\eta$ and $e_0 Y_\infty L N \le Q^2$ ($Y_\infty \ge 1$), the exceptional-spectrum large sieve at level $q \sim Q$ ($e_0 \mid q$) satisfies
+\[
+\sum_{\substack{q \sim Q \\ e_0 \mid q}} \sum_{\lambda_j < 1/4}^{(q)} Y_\infty^{2i\kappa_j} |\lambda_j(L)|^2 \left|\sum_{n \sim N} a_n \rho_{j, 0}(n)\right|^2
+\;\ll_{\eps}\; (Q N Y_\infty L)^{\eps} \left(\frac{Q}{e_0} + \frac{N}{e_0} (Y_\infty L)^\Theta + \frac{Y_\infty L N}{Q}\right) \|a\|_2^2
+\]
+(with no radical bound on $L$), and identically for the regular spectrum $|\kappa_j| \le K$ with $Y_\infty = 1$ and $N / e_0$ divided by $K^2$.
+\item \emph{(Zero-Shrinkage Smooth Quintilinear Kloosterman Bound)} Let $C, D, \cN, \cR, \cS \ge 1$ satisfy $X_{\max}^2 := \frac{|a| \cN}{C D \cR \cS} \ll x^{O(\eps_0)}$, let $(b_{n, r, s})$ be an arbitrary sequence supported on $[1, \cN] \times [\cR, 2\cR] \times [\cS, 2\cS]$ with $(r, s) = (rs, a) = 1$, and let $g$ be a smooth weight on $(C, 2C] \times (D, 2D] \times \mathbb{R}_{>0}^3$ satisfying the derivative bounds of \cite{ABL21} Theorem~2.3. Put $Q_{\mathrm{lev}} := \cR\cS$, $M_{\mathrm{dual}} := \max(1, C\cS/D)$, $\Lambda_n := \max(1, \cN/Q_{\mathrm{lev}})$, and
+\[
+\cM_{\mathrm{yl}}^+ \;:=\; \max\!\left(M_{\mathrm{dual}},\; \frac{|a|\, M_{\mathrm{dual}}\, \cN}{Q_{\mathrm{lev}}},\; C^2 \cS\right).
+\]
+Then, with \emph{zero} $a^\infty$-shrinkage assumption on $(b_{n,r,s})$ (using only $\|\tilde{b}(n'')\|_2 \le \|b\|_2$), the quintilinear sum $\cK := \sum_{(rd, sc)=1} b_{n,r,s}\, g(c,d,n,r,s)\, e\!\left(a n \frac{\overline{r d}}{s c}\right)$ satisfies
+\begin{multline*}
+|\cK|^2 \;\ll_{\eps, \eps_0}\; x^{\eps + O(\eps_0)} \Biggl[ D^2 \cR\,\Lambda_n \Biggl(Q_{\mathrm{lev}} M_{\mathrm{dual}} + M_{\mathrm{dual}}^{2-\Theta} (\cM_{\mathrm{yl}}^+)^\Theta \\
++ Q_{\mathrm{lev}} M_{\mathrm{dual}} \left(\frac{\cM_{\mathrm{yl}}^+}{Q_{\mathrm{lev}}^2}\right)^\Theta\Biggr) + D^2 \cN \cR \Biggr] \|b\|_2^2.
+\end{multline*}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For Part~(1), define the recursion $(a_0, b_0, c_0, d_0) = (\Theta, 0, 1, -1)$ and
+\[
+a_{j+1} = 1 + \Theta - 2\Theta\frac{b_j}{a_j}, \qquad
+b_{j+1} = 1 - \Theta\frac{b_j}{a_j}, \qquad
+c_{j+1} = \Theta\frac{b_j}{a_j}, \qquad
+d_{j+1} = 1 - 2\Theta\frac{b_j}{a_j}.
+\]
+By induction, $b_j + c_j = 1$, $d_j = 2b_j - 1$, $a_j - d_j = \Theta$ ($j \ge 1$), and $r_j := a_j / b_j$ satisfies $0 < r_j - 1 \le \frac{7}{32}(7/25)^{j-1}$ (this exact inductive invariant is formally verified in Lean as \texttt{prop21\_rec\_invariants}). At step $j = 0$, Deshouillers--Iwaniec~\cite{DI82} Theorem~2 and Kim--Sarnak~\cite{KS03} give $\ll_\eps x^{\eps/100k^2} (Q/e_0 + (N/e_0)(Y_\infty L)^\Theta + Q(Y_\infty L)^\Theta / e_0)\|a\|_2^2$ directly. To pass from step $j$ to step $j+1$, apply inverse Kuznetsov (\cite{DI82} Thm.~1 / \cite{Iw02} Thm.~9.3) with Atkin--Lehner $W_q$ (\cite{AL70}, \cite{BHM07} Lem.~2.1), factor $L$ into two divisors $L_0' \mid L_0 \mid L$ with $L_0 \le B_0 < L_0 P^+(L)$ via the 2-term universal Hecke monotonicity bound $|\lambda_g(L)|^2 \le \tau(L)^2 (L/L_0)^\Theta(|\lambda_g(L_0)|^2 + |\lambda_g(L_0')|^2)$ (which avoids any $2^{\omega(L)}$ loss even for primorials), invert coprimality $(q, L) = 1$ on the geometric side via exact multi-prime M\"obius inversion (producing $\le \tau(L)^3$ tuples with prefactor $\mu(e)\mu(d_1)\mu(e_2)\mu(e_3)/(d_1 u)$), apply \cite{DI82} Theorem~1 back to the dual spectral side, and optimize the cutoff $B_0$ using the step-$j$ bound (the dual induction hypothesis $e_0 B_0 N \le Q_{\mathrm{dual}}^2$ holds automatically since $B_0^{1 - r_j} \le 1$). Each step costs at most $P^+(L)^\Theta$, so after $k$ steps the residual factor $P^+(L)^{(k-1)\Theta} (Y_\infty L)^{a_k - b_k} \le x^{k\Theta\eta + (r_k - 1)} \le x^{\eps/2}$, giving Part~(1).
+
+For Part~(2), apply Poisson summation in $d$ (giving dual variable $m \sim M_{\mathrm{dual}} = \max(1, C\cS/D)$ plus the $m = 0$ diagonal $D^2 \cN\cR\|b\|_2^2$). On $m \neq 0$, write $n = n'' n'$ and $m = m'' m'$ with $n'', m'' \mid a^\infty$ and $(n' m', a) = 1$. By Rankin's trick at $\sigma = 1/\log\log x$, the number of pairs $(n'', m'') \le 4x^2$ supported on primes dividing $a$ is $x^{o(1)}$ uniformly for all $a \le x^2$ (including primorials). Transfer $a n'' m''$ onto the level-independent spectral side via \cite{AL70,BHM07} (at level $Q_{\mathrm{lev}} = \cR\cS$, since $(rs, a) = 1$). Put $\cN_0 := \cN/n''$, $M_0 := M_{\mathrm{dual}} / m''$, and $R_n := Q_{\mathrm{lev}} / \cN_0 = n'' (Q_{\mathrm{lev}}/\cN)$.
+\begin{itemize}
+\item If $R_n \ge 1$: because $P^+(a) \le x^\eta$, factor $L_{\mathrm{new}} = |a| m'' n'' = L_1 L_2$ with $L_2 \le R_n$ maximal (within a factor $P^+(a) \le x^\eta$). Routing $L_2$ onto the $n'$-side gives $(1 + L_2 \cN_0 / Q_{\mathrm{lev}})\|\tilde{b}(n'')\|_2^2 \le 2 \|b\|_2^2$ on both regular and exceptional spectra via \cite{DI82} Theorem~2 (with $X_0 = Q_{\mathrm{lev}}/(L_2 \cN_0)$), while $n''$ cancels \emph{identically} from $Y_1 L_1 M_0 \le x^\eta \cM_{\mathrm{yl}}^+$.
+\item If $R_n < 1$: then $n'' < \cN/Q_{\mathrm{lev}} = \Lambda_n$. Setting $L_2 = 1$, $L_1 = L_{\mathrm{new}}$ yields $Y_1 L_1 M_0 \le x^\eta \cM_{\mathrm{yl}}^+$ and $(1 + \cN_0 / Q_{\mathrm{lev}})\|\tilde{b}(n'')\|_2^2 \le 2 \Lambda_n \|b\|_2^2$.
+\end{itemize}
+To bound the $m'$-side spectral sum $\sum_{q \sim Q_{\mathrm{lev}}} \sum_{\lambda_j < 1/4} Y_1^{2i\kappa_j} |\lambda_j(L_1)|^2 |\sum_{m' \sim M_0} \alpha_{m'} \rho_{j, \infty}(m')|^2$ (where $Y_1 L_1 M_0 \le x^\eta \cM_{\mathrm{yl}}^+$):
+\begin{itemize}
+\item If $Y_1 L_1 M_0 \le Q_{\mathrm{lev}}^2$, Part~(1) applies directly, producing $Q_{\mathrm{lev}} M_0 + M_0^2 (Y_1 L_1)^\Theta + Y_1 L_1 M_0^2 / Q_{\mathrm{lev}} \ll Q_{\mathrm{lev}} M_{\mathrm{dual}} + M_{\mathrm{dual}}^{2-\Theta} (\cM_{\mathrm{yl}}^+)^\Theta$.
+\item If $Y_1 L_1 M_0 > Q_{\mathrm{lev}}^2$ and $M_0 \le Q_{\mathrm{lev}}^2$, factor $Y_1 L_1 = Y_{\mathrm{in}} Y_{\mathrm{out}}$ smoothly at $Y_{\mathrm{in}} \approx Q_{\mathrm{lev}}^2 / M_0 \ge 1$ (within $P^+(a) \le x^\eta$ via the 2-term Hecke bound), pull out $Y_{\mathrm{out}}^\Theta \ll x^\eta (\cM_{\mathrm{yl}}^+ / Q_{\mathrm{lev}}^2)^\Theta$ by Kim--Sarnak, and apply Part~(1) to $Y_{\mathrm{in}}$ (noting $Y_{\mathrm{in}} M_0 \le Q_{\mathrm{lev}}^2$), which produces $(Q_{\mathrm{lev}} M_0 + M_0^2 Y_{\mathrm{in}}^\Theta) Y_{\mathrm{out}}^\Theta \ll x^\eta \bigl(Q_{\mathrm{lev}} M_{\mathrm{dual}} (\cM_{\mathrm{yl}}^+ / Q_{\mathrm{lev}}^2)^\Theta + M_{\mathrm{dual}}^{2-\Theta} (\cM_{\mathrm{yl}}^+)^\Theta\bigr)$.
+\item If $M_0 > Q_{\mathrm{lev}}^2$, apply \cite{DI82} Theorem~2 and Kim--Sarnak directly, giving $(Q_{\mathrm{lev}} + M_0) M_0 (Y_1 L_1)^\Theta \ll M_0^2 (Y_1 L_1)^\Theta \le M_{\mathrm{dual}}^{2-\Theta} (\cM_{\mathrm{yl}}^+)^\Theta$.
+\end{itemize}
+Combining all three regimes by Cauchy--Schwarz over the spectrum yields Part~(2). Notice that whenever $X_{\max}^2 \le 1$, we have $\frac{|a| M_{\mathrm{dual}} \cN}{Q_{\mathrm{lev}}} = X_{\max}^2 C D M_{\mathrm{dual}} \le \max(C^2 \cS, C D)$.
+\end{proof}
+
+\begin{proposition}[Smooth-$N$ Transfers of \cite{BFI86} Dispersion Theorems 1, 3, 4, 5*, 6, 7*]\label{prop:na-bfi}
+Let $\eps > 0$, $A > 0$, and let $a$ be a nonzero integer with $0 < |a| \le x^{1 + c\eps}$ and $P^+(a) \le x^{\eta_0(\eps)}$, where $\eta_0(\eps) = \frac{\eps}{40 k(\eps) \Theta}$ from Proposition~\ref{prop:smooth-ls}. Let $(\alpha_m)_{m \sim M}$ and $(\beta_n)_{n \sim N}$ ($M N \asymp x$) satisfy \cite{BFI86}'s hypotheses \textup{(A1)--(A4)} (with $P^-(n) > z_0$ or squarefree $n$ coprime to $a$). In \cite{BFI86} \S\S5--14, replace the smooth boundary width $x^{-\eps}$ in \cite{BFI86} (6.9)/(12.1) by $\Delta = (\log x)^{-B_0}$ ($B_0 = A + 20$) so that $H = (\log x)^{O(1)} Q^2 R / x$ (resp.\ $(\log x)^{O(1)} Q R / M$), remove $m n = a$ pre-Cauchy--Schwarz (cost $O(Q R x^{o(1)})$), handle $(c, a) = 1$ in the inner sum trivially by positivity in \S\S8, 11, 12 and via Rankin truncation $\delta_1, \delta_2 \le x^{\eps/20}$ in \S\S10, 13, 14, and decouple the reciprocity phase $e\!\left(\frac{-a h}{q_0 q_1 q_2 r n_1}\right)$ in \cite{BFI86} (6.10) (as well as \cite{BFI86} \S5 $\cS_2$ and \cite{BFI86} Lemma~9) via 1D Mellin inversion---admissible at polylogarithmic cost $O((\log x)^{O(1)})$ because $\frac{|a| H}{Q^2 R N} \ll \frac{|a|}{x} (\log x)^{O(1)} \ll (\log x)^{O(1)}$. Invoking Proposition~\ref{prop:smooth-ls}(2) (noting $X_{\max}^2 = \frac{|a|}{x} \le 1$ identically in all six cases) gives
+\[
+\sum_{\substack{r \sim R \\ (r, a) = 1}} \delta_r \sum_{\substack{q \sim Q \\ (q, a) = 1}} \gamma_q \,\Delta(\alpha * \beta; q r, a) \;\ll_{\eps, A}\; \frac{x}{(\log x)^A}
+\]
+(writing $q = \log_x Q$, $r = \log_x R$, $t = \log_x N$, $m = \log_x M = 1 - t$):
+\begin{enumerate}
+\item \textbf{\textup{NA-BFI-3} (\cite{BFI86} \S10, $R = 1$, $Q = x^{1/2+\delta}$, arbitrary $\gamma_q$):} Holds for all
+\[
+\max(0, 2\delta) + \eps \;<\; t \;<\; \frac{1}{6} - \frac{71}{75}\max(0, \delta) - \eps \qquad \left(\frac{71}{75} = \frac{4 + 2\Theta}{6(1-\Theta)}\right).
+\]
+\item \textbf{\textup{T6+} (\cite{BFI86} \S13, smooth $\gamma_q$, arbitrary $\delta_r$, $Q^2 R \le x^{1+\eps}$):} Holds for all $r + \eps < t < \frac{1 - r}{3} - \eps$.
+\item \textbf{\textup{NA-BFI Thm~1} (\cite{BFI86} \S8, factored arbitrary $\gamma_q \delta_r$):} Holds for all
+\[
+r + \eps \;<\; t \;<\; \min\!\left(\frac{1 - q}{2},\; 2 - 5q - r - 2\Theta\max(0, t - q)\right) - \eps.
+\]
+In particular, for all $t \le q$, $\cM_{\mathrm{yl}}^+ = x^{2q+2t} \le x^{4q} = Q_{\mathrm{lev}}^2$, so classical \cite{BFI86} (8.5)--(8.6) ($2t + q < 1$, $5q + r + t < 2$) holds with \emph{zero} Kim--Sarnak penalty.
+\item \textbf{\textup{NA-BFI Thm~4} (\cite{BFI86} \S11, unfactored $Q$, trilinear $M N L = x$ with $s_0$ in $M$):} Holds whenever $n + l > q + \eps$, $2n + 3l < 1 + q - \eps$, $5n + 2l < 2 - \eps$, and $4n + 3l < 2 - \eps$.
+\item \textbf{\textup{NA-BFI Thm~5*} (\cite{BFI86} \S12, smooth/FL-sifted $\alpha_m = \1_{P^-(m) > z_0}$, arbitrary $\beta_n$, factored $\gamma_q \delta_r$):} Assuming $q + 2r < 1 - \eps$ (or swapping $c \leftrightarrow d$ before Poisson summation whenever $N < Q$), Proposition~\ref{prop:smooth-ls}(2) yields the upgraded Kim--Sarnak threshold
+\[
+m \;>\; \max\!\left(q,\;\; 3q + 4r - 2,\;\; q + 4r - 1,\;\; \frac{2r + \Theta(q + 1)}{2 + \Theta},\;\; \frac{q + 4(1-\Theta)r + 2\Theta - 1}{1 + 2\Theta}\right) + \eps.
+\]
+At the balanced corner $(q, r) = (\frac{1}{4}, \frac{1}{4})$, this reaches $m > \frac{99}{284} \approx 0.34859$, strictly beating classical \cite{BFI86} Theorem~5* ($Q^{1/2} R \implies m > \frac{3}{8} = 0.375$).
+\item \textbf{\textup{T7+} (\cite{BFI86} \S14, smooth $\gamma_q$, two smooth/FL-sifted variables $M, N$ with $m \ge n$, and arbitrary $L$, $L M N = x$):} Assuming $Q^2 R \le x^{1+\eps}$, holds whenever
+\[
+l + r < \frac{1}{2} - \eps, \qquad \frac{1}{2} l + r < m - \eps, \qquad (1 + \Theta) m > \Theta + r + (1 - \Theta)(l - q) + \eps.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In each of \cite{BFI86} \S\S8, 10, 11, 12, 13, 14, the dispersion reduction produces a quintilinear Kloosterman sum $\cK(C, D, \cN_{\mathrm{kl}}, \cR_{\mathrm{kl}}, \cS_{\mathrm{kl}})$ with $X_{\max}^2 = |a|/x \le 1$:
+\begin{itemize}
+\item \S10 (\textup{NA-BFI-3}): $C = D = Q$, $\cR = \cS = N^2$, $H = Q^2 N / x$, $\cN_{\mathrm{kl}} = H N^3$, $\|B\|_2^2 \ll H^2 N^4$ (handling $g = (n_1 n_3, n_2 n_4)$ and $e_g \mid (q_2, g)$ via M\"obius inversion, contracting to $g = e_g = 1$); comparing Proposition~\ref{prop:smooth-ls}(2) against target $Q^4 N^4$ yields Term~3 $Q^{4+2\Theta} N^{6-6\Theta} < x^3 \iff t < \frac{1}{6} - \frac{71}{75}\delta$.
+\item \S8 (\textup{NA-BFI Thm~1}): $C = N Q$, $D = N$, $\cR = Q^2$, $\cS = 1$, $H = Q^2 R / M$, $K = N/R$, $\cN_{\mathrm{kl}} = H K Q$, $\|B\|_2^2 \ll K(H^2 Q^2 + H^3 Q)$, diagonal $2t + q < 1$ (which automatically forces $H < Q$ and Term~2 $\le$ Term~3), and $\cM_{\mathrm{yl}}^+ = N^2 Q^2 = x^{2q+2t}$, giving $5q + r + t + 2\Theta\max(0, t - q) < 2$.
+\item \S11 (\textup{NA-BFI Thm~4}): $C = N L$, $D = L$, $\cR = N^2$, $\cS = 1$, $H = Q / M$, $K = N L / Q$, $\cN_{\mathrm{kl}} = H K N$, $\|B\|_2^2 \ll H^2(H K + N) N^{-1} \|\beta\|_2^4$ (\cite{BFI86} (9.18)), target $Q N^2 L$, reproducing \cite{BFI86} (11.6)--(11.8) identically (exact equality at $4n + 3l = 2$).
+\item \S12 (\textup{NA-BFI Thm~5*}): $C = N = x/M$, $D = Q$, $\cR = R^2$, $\cS = 1$, $H = Q R / M$, $\cN_{\mathrm{kl}} = H R$, $\|B\|_2^2 \ll H^2 R^2 + H^3 R$, target $x Q R^2 / M$, and $\Lambda_n = 1$ (since $Q_{\mathrm{lev}} / \cN_{\mathrm{kl}} = M / Q > 1$). When $1 - m \ge q$ ($N \ge Q$), $M_{\mathrm{dual}} = N/Q$ and $\cM_{\mathrm{yl}}^+ = N^2 = x^{2-2m}$, yielding the five-term maximum in~(5); when $1 - m < q$ ($N < Q$), $M_{\mathrm{dual}} = 1$, and Term~1 requires $q + 2r < 1 - \eps$ (otherwise $c \leftrightarrow d$ may be swapped before Poisson summation). The balanced corner $99/284 < 3/8$ and necessity of $q + 2r < 1$ are certified in Lean (\code{naBfi5_corner_99_284}, \code{naBfi5_counterexample_q_add_2r_ge_1}).
+\item \S13 (\textup{T6+}): $C = D = Q$, $\cR = \cS = N$, $\cN_{\mathrm{kl}} = Q^2 N^2 / x$, $\|B\|_2^2 \ll Q^2 N^3 / (R x)$, target $x Q^2 N / R$, reproducing \cite{BFI86} Theorem~6 directly via Proposition~\ref{prop:smooth-ls}(2).
+\item \S14 (\textup{T7+}): \cite{BFI86} eq.~(14.2) reduces $A_0(M, N, L, Q, R)$ to $M (Q R)^{-1} \cK(N, Q, H, R, L)$ with true \S14 parameters $C = N$, $D = Q$, $\cN_{\mathrm{kl}} = H = Q R / M$, $\cR = R$, $\cS = L$, $\|B\|_2^2 \ll H L R$, and target $x Q R / M = Q R N L$. Whenever $H > 1$ (else the off-diagonal sum is empty), $Q^2 R \le x^{1+\eps}$ and $N \le M$ automatically imply $Q < N L$ ($M_{\mathrm{dual}} = N L / Q$), $H \le R L$ ($\Lambda_n = 1$), and $\cM_{\mathrm{yl}}^+ = N^2 L$; Proposition~\ref{prop:smooth-ls}(2) then reduces Term~1 to $l + r < \frac{1}{2} - \eps$, Term~3 to $(1-\Theta)(2l+2r-1) + \Theta(1 - 2m - l) < 0$ (automatic from $l + r < \frac{1}{2}$ and $m \ge n$), and Term~2 to $(1 + \Theta) m > \Theta + r + (1 - \Theta)(l - q) + \eps$.
+\end{itemize}
+Every identity $X_{\max}^2 = 1$ and every exact rational boundary above is verified in \code{checks/verify_smooth_shifted_bilinear.py} (\texttt{[TEST 1.0--1e-T7]}).
+\end{proof}
+
+We next establish the transfer of \cite{MayI} Proposition~8.3 to large shifts $0 < |a| \le x$. Remarkably, this transfer requires \emph{zero smoothness} on $a$ and holds for \emph{all} nonzero integers $|a| \le x$.
+
+\begin{proposition}[All-$a$ Transfer of \cite{MayI} Proposition~8.3 to $0 < |a| \le x$]\label{prop:na-m83}
+Fix $\eps > 0$ and $A > 0$. Let $x \ge 2$, and let $a \in \mathbb{Z}$ be \emph{any} nonzero integer with $0 < |a| \le x$. Let $\alpha, \beta, \gamma$ be divisor-bounded arithmetic sequences supported on $[K, 2K]$, $[L, 2L]$, $[M, 2M]$ respectively, with $K L M \asymp x$, $\min(K, L, M) > x^\eps$, $\alpha$ satisfying Siegel--Walfisz \textup{(A2)}, and $P^-(k) > z_0$, $P^-(\ell) > z_0$ ($z_0 = x^{1/(\log\log x)^3}$) on the supports of $\alpha, \beta$. Let $x^{1/2}(\log x)^{-A} < Q < x^{7/10 - \eps}$ satisfy the \cite{MayI} Proposition~8.3 polytope:
+\[
+Q < K L x^{-\eps}, \qquad Q K < x^{1 - 2\eps}, \qquad K L Q^{1/7} < x^{\frac{153}{224} - 10\eps}, \qquad K L^4 Q < x^{\frac{57}{32} - 10\eps}.
+\]
+Then
+\[
+\sum_{\substack{q \sim Q \\ (q, a) = 1}} \bigl|\Delta(\alpha * \beta * \gamma;\, q, a)\bigr| \;\ll_{A, \eps}\; \frac{x}{(\log x)^A}.
+\]
+Moreover, for any divisor-bounded modulus weight $c_q$ (such as $c_q = \sum_{q_1 q_2 = q} W_1(q_1/Q_1) W_2(q_2/Q_2) \le \tau(q)$), Cauchy--Schwarz and Shiu's theorem~\cite{Shiu80} immediately yield $\sum_{q \sim Q, (q, a)=1} c_q |\Delta(\alpha * \beta * \gamma; q, a)| \ll_{A, \eps} x (\log x)^{-A}$.
+\end{proposition}
+
+\begin{proof}
+Follow \cite{MayI} (Proposition~14.4 and Section~18, Lemmas~18.1--18.9), modifying the six points where Maynard uses $|a| = O(1)$:
+\begin{enumerate}
+\item \emph{Pre-dispersion removal of $(k\ell, a) > 1$ and $k\ell m = a$:} Because $P^-(k), P^-(\ell) > z_0$, every prime $p \mid (k\ell, a)$ satisfies $p > z_0$, and there are at most $\frac{\log x}{\log z_0} \ll (\log\log x)^3$ such primes dividing $a$. Writing $k\ell m = p r$ ($r \le x/p$, $r \neq a/p$), the congruence $p r \equiv a \pmod q$ with $(q, a) = 1$ implies $q \mid (r - a/p)$, so Cauchy--Schwarz and Shiu's theorem~\cite{Shiu80} bound the $(k\ell, a) > 1$ contribution by $\ll \sum_{p \mid a,\, p > z_0} \frac{x (\log x)^{O(1)}}{p} \ll_A x (\log x)^{-A}$. The degenerate equation $k\ell m = a$ contributes at most $O(Q \tau_3(a)) \ll x^{7/10 + o(1)} \ll_A x (\log x)^{-A}$. Hence $(k\ell, a) = 1$ holds identically.
+\item \emph{Prime amplifier $e \sim E$ coprime to $a$:} In \cite{MayI} \S14, restrict the auxiliary variable $e \sim E$ ($E = \max(x^{\eps/3}, K^2 L / x^{1-\eps/3})$) to primes $e \nmid a$. Since $\omega(a) \ll \frac{\log x}{\log\log x} = o(E/\log E)$, the prime count is $\gg E/\log E$ uniformly for all $|a| \le x$ (including primorials), and $(e, a) = 1$ holds automatically.
+\item \emph{Mellin separation of the B\'ezout phase in Lemmas~18.3 and~18.4:} In both \cite{MayI} Lemma~18.3 and Lemma~18.4, the reciprocity error phase $e\!\left(\frac{a h}{n_1 q}\right)$ has argument $\left|\frac{a h}{n_1 q}\right| \ll \frac{|a| Q N (\log x)^5}{x N Q} = \frac{|a|}{x} (\log x)^5 \ll (\log x)^5$. Replacing Maynard's Taylor expansion by 1D Mellin separation over $|\tau| \le (\log x)^7$ decouples $(h, n_1, q)$ at cost $O((\log x)^{O(1)})$ with zero power loss; in Lemma~18.3, $(n_1, a) = 1$ ensures $(a h f_1 f_2, n_1) = (h, n_1)$ identically in the Weil incomplete-sum bound.
+\item \emph{Tracking $d_0 \mid (q, a)$ outside in Lemmas~18.4--18.7:} After M\"obius-inverting $(q, a) = 1$ via $\sum_{d_0 \mid (q, a)} \mu(d_0)$, keep $d_0 \mid a$ fixed outside the dispersion sum (summing over $d_0 \mid a$ costs $\tau(a) \ll x^{o(1)}$) and write $q = d_0 q'$, $a = d_0 a'$. Because $d_0 q' e r' = n_1 - n_2$, the parameter $K_{\mathrm{lem}} = KL/(QE)$ is un-inflated, while the congruence modulus in Lemma~18.5 becomes $d_0 k e_0 e'_1 e'_2$ (noting $(k, d_0) > 1$ causes no obstruction because $(c, d_0 k e_0) = 1$ is removed in Step~5 by a single M\"obius sum $\sum_{s^* \mid (c, d_0 k e_0)} \mu(s^*)$ with at most $\tau(d_0 k e_0) \ll x^{o(1)}$ terms). Upon Poisson summation in $d$ (\cite{MayI} Lemma~13.5), the factor $d_0 k e_0$ cancels identically from the Kloosterman numerator, leaving $r = a'(h_1 e'_1 n_2 - h_2 e'_2 n_1) \overline{n_1 n_2 e'_1 e'_2}$, dual length $L_{\mathrm{dual}} = d_0 C E^2 K_{\mathrm{lem}} / (D E_0)$, outer prefactor multiplied by $d_0^{-1}$, and off-diagonal congruence density in $B''_{\neq}$ (Lemma~18.6) multiplied by $d_0^{-1}$. In the zero-frequency term $B_3'$, the Ramanujan sum satisfies $\sum_{c \sim C} (c, r) \le 2C\tau(r) \ll C x^{o(1)}$, absorbed into the strict power-saving margin of $B_3'$.
+\item \emph{Exact $p$-adic Kloosterman inversion for non-coprime $s_{\mathrm{bad}} = (s^*, a')$:} Removing $(c, d_0 k e_0) = 1$ via $\sum_{s^* \mid (c, d_0 k e_0)} \mu(s^*)$ and writing $s^* = s_{\mathrm{good}} s_{\mathrm{bad}}$ with $s_{\mathrm{bad}} := (s^*, a')$ (squarefree), note $(a', r_2 s_{\mathrm{good}}) = 1$ holds identically (since $(a', r_2) = 1$ by Steps~1--2). Factoring $m_0 = m_0^{(s)} m_0'$, $\ell = \ell^{(s)} \ell'$ with $m_0^{(s)}, \ell^{(s)} \mid s_{\mathrm{bad}}^\infty$ ($x^{o(1)}$ pairs), at each prime $p \mid s_{\mathrm{bad}}$ with $a_p = v_p(a' m_0^{(s)}) \ge 1$ and $b_p = v_p(\ell^{(s)}) \ge 0$, twisted multiplicativity of Kloosterman sums gives the exact recursion for $\cA_p(a, b; F) := \sum_{(c, pr_2)=1} S(p^a A \overline{r_2}, p^b B; c) F(c)$ and $\cB_p(a, b; F) := \sum_{(c, r_2)=1} S(p^a A \overline{r_2}, p^b B; c) F(c)$:
+\begin{align*}
+\cD_p(a, b; F) &= \cB_p(a, b; F) - \cA_p(a, b; F) \\
+&= \sum_{t=1}^{\min(a,b)} \varphi(p^t)\,\cA_p(a-t, b-t; F(p^t\cdot)) - \1_{a\ge b+2} p^b \cA_p(a-b-2, 0; F(p^{b+1}\cdot)) \\
+&\quad - \1_{a=b+1} p^b \cA_p^{(pr_2)}(0, 0; F(p^{b+1}\cdot)) - \1_{b\ge a+1} p^a \cA_p^{(pr_2)}(0, b-a-1; F(p^{a+1}\cdot)) \\
+&\quad + \1_{a=b} p^a \cD_p(0, 0; F(p^a\cdot)).
+\end{align*}
+Inverting $1 + \sum_{t \ge 1} \varphi(p^t) X^t = \frac{1-X}{1-pX}$ via generating functions collapses all coefficients into $\{p-1, +1, -1\}$ and expresses $\cD_p(a_p, b_p; F)$ as a linear combination of at most $a_p + 2$ terms (so $\prod_{p \mid s_{\mathrm{bad}}}(a_p + 2) \le 3^{\omega(a)}\tau(a)\tau(m_0) = x^{o(1)}$ terms total), every output term satisfies $(a_{\mathrm{final}}, q_0^{\mathrm{final}}) = 1$ identically, and every term contracts strictly under \cite{DI82} Theorem~9 (worst $\log_p$ ratio $-31/64 < 0$, verified in \code{checks/verify_smooth_shifted_bilinear.py} \texttt{[TEST 1g]}).
+\item \emph{Hecke--Kuznetsov transfer at cusp $1/s_{\mathrm{good}}$ and exact cancellation:} On each reduced sum $\sum_{m_0, \ell, c'} b_{m_0} \lambda_\ell g_0(c'/C') S(a' m_0 \overline{r_2}, \ell; c' s_{\mathrm{good}})$ with $(a', r_2 s_{\mathrm{good}}) = 1$, apply Kuznetsov (\cite{DI82} Thm.~9) on $\Gamma_0(r_2 s_{\mathrm{good}})$ between cusps $\infty$ (carrying $\ell$) and $1/s_{\mathrm{good}}$ (carrying $a' m_0$). Because the nebentypus is trivial and $(a', r_2 s_{\mathrm{good}}) = 1$, the Atkin--Lehner cusp factorization of \cite{ABL21} Lemma~3.1 ($K = 1$) expresses $\rho_{f_d, 1/s_{\mathrm{good}}}(n) = \delta_{L \mid n} C_{f, s, d} e(n \overline{s_{\mathrm{good}}} / r_2) \rho_{g, \infty}(n/L)$ for an arithmetically normalized level-$Q_1$ newform $g$ ($Q_1 \mid r_2 s_{\mathrm{good}}$, $(a', Q_1) = 1$, and analogously for holomorphic forms and Eisenstein series). Applying the standard Hecke relation to $\rho_{g, \infty}(a' m_0 / L)$ yields the exact identity (with zero $a^\infty$-shrinkage loss):
+\begin{multline*}
+\sqrt{a' m_0}\,\rho_{f_d, 1/s_{\mathrm{good}}}(a' m_0) \;=\;
+\sum_{g_0 \mid (a',\, m_0)} \mu(g_0)\,\lambda_g\!\left(\frac{a'}{g_0}\right) \\
+\times e\!\left((a' - g_0^{-1}) m_0 \frac{\overline{s_{\mathrm{good}}}}{r_2}\right)
+\sqrt{\frac{m_0}{g_0}}\,\rho_{f_d, 1/s_{\mathrm{good}}}\!\left(\frac{m_0}{g_0}\right).
+\end{multline*}
+For each $g_0 \mid a'$ ($\le \tau(a') = x^{o(1)}$), the $(f, d)$-independent phase $e((a' - g_0^{-1}) m_0 \overline{s_{\mathrm{good}}} / r_2)$ absorbs into $b_{m_0}$ (preserving $\|b\|_2$), while Kim--Sarnak~\cite{KS03} bounds $|\lambda_g(a'/g_0)| \le \tau(a') |a'|^{7/64}$ on both regular and exceptional spectra. Because the Bessel argument is $X^2 = \frac{|a'| M_0 L_{\mathrm{dual}}}{C^2 R_2}$ while the spectral large sieve (\cite{DI82} Thm.~2) acts on $m_0 / g_0 \sim M_0 / g_0$ (without $|a'|$), \cite{DI82} Theorem~9 receives $|a'|$ \emph{solely} in the $X^2$-term $|a'| M_0 L_{\mathrm{dual}}$:
+\begin{multline*}
+\ll x^{o(1)} \left(|a'| + \frac{C^2 R_2}{M_0 L_{\mathrm{dual}}}\right)^{7/64} L_{\mathrm{dual}}^{1/2} \|b_{m_0}\|_2 \\
+\times \left(C^2 R_2 + |a'| M_0 L_{\mathrm{dual}} + \frac{C^2 (M_0 + L_{\mathrm{dual}})}{S^*} + \frac{C^2 M_0 L_{\mathrm{dual}}}{R_2 (S^*)^2}\right)^{1/2}.
+\end{multline*}
+Substituting Maynard's \S18 dictionary ($C = KL$, $D = K$, $K_{\mathrm{lem}} = KL/(QE)$, $H = QKL/x$, $N_{\mathrm{lem}} = L$, and in Lemma~18.6 $L_{\mathrm{dual}} = d_0 C E^2 K_{\mathrm{lem}}/(D E_0)$, $M_0 = H E N_{\mathrm{lem}}/(E_0 N_0)$, and true level $R_2 = E^2 N_{\mathrm{lem}}^2/(E_0^2 N_0)$ from $r_2 = n_0 n_1' n_2' e_1' e_2'$) yields the exact $N_0$-independent cancellation identity
+\begin{align*}
+\frac{|a'|\, M_0 L_{\mathrm{dual}}}{C^2 R_2} &\;=\; \frac{|a|}{x} \;\le\; 1, \\
+\left(|a'| + \frac{C^2 R_2}{M_0 L_{\mathrm{dual}}}\right)^{7/64} &\;=\; d_0^{-7/64}\left(|a| + x\right)^{7/64} \;\ll\; d_0^{-7/64} x^{7/64}.
+\end{align*}
+Thus Maynard's $a = 1$ factor $x^{7/64}$ absorbs the regular-spectrum Kim--Sarnak factor $|a'|^{7/64}$ identically for all $N_0 \ge 1$. Moreover, in the diagonal case \cite{MayI} Lemma~18.7 ($B''_=$, where $n_1 = n_2$ gives zero congruence saving from $d_0$), the net $d_0$-exponent across the outer prefactor $d_0^{-1}$, the spectral factor $d_0^{-7/64}$, and all five terms of the inner bracket (at most $L_{\mathrm{dual}}^{1/2} \cdot L_{\mathrm{dual}}^{1/2} \propto d_0^{+1}$) is still at most $d_0^{-1} \cdot d_0^{-7/64} \cdot d_0^{+1} = d_0^{-7/64} \le 1$ (both the exact $N_0$-cancellation and the full Lemma~18.7 $d_0^{-7/64}$-contraction are formally verified in Lean as \code{prop23_n0_cancellation} and \code{prop23_lemma18_7_d0_contraction}). Checking all $3{,}526$ exact rational cases across the Proposition~8.3 polytope confirms strict power-saving everywhere (\code{checks/verify_smooth_shifted_bilinear.py} \texttt{[TEST 1f]}). \qedhere
+\end{enumerate}
+\end{proof}
+
+Finally, we record the elementary divisor-side Type~I estimate used in Theorem~\ref{thm:liouville} (holding for \emph{all} even $N$).
+
+\begin{lemma}[Divisor-Side Type I Estimate via 2D Poisson Summation and Weil's Bound]\label{lem:type1}
+Let $\eps > 0$, $A > 0$, and let $N$ be any large even integer. Let $V_1 = N^{\alpha_1}$, $V_2 = N^{\alpha_2}$ ($\alpha_1 + \alpha_2 = \frac{1}{2} + \delta$, $\alpha_2 \ge \frac{1}{4}$), $U_0 \asymp N / (V_1 V_2)$, and $M_1 M_2 \asymp N$ with $M_1 = N^{\mu_1}$. Let $W_0, W_2, W_3 \in C_c^\infty((0, \infty))$ be smooth bumps of relative width $\Delta \ge (\log N)^{-B}$, and let $\alpha(v_1)$ ($v_1 \sim V_1$, $(v_1, N) = 1$) and $\beta(m_2)$ ($m_2 \sim M_2$) be arbitrary divisor-bounded sequences. Whenever
+\[
+\mu_1 \;>\; \frac{1 + 2\alpha_1}{3} + \eps,
+\]
+we have
+\begin{multline*}
+\sum_{\substack{v_1 \sim V_1,\, v_2 \sim V_2 \\ (v_1 v_2, N) = 1}} \alpha(v_1)\, W_2\!\left(\frac{v_2}{V_2}\right)
+\sum_{\substack{u \sim U_0,\, m_1, m_2 \\ u v_1 v_2 + m_1 m_2 = N}} W_0\!\left(\frac{u}{U_0}\right) W_3\!\left(\frac{m_1}{M_1}\right) \beta(m_2) \\
+\;=\; \cM_{\mathrm{Type\,I}} + O_{\eps, A}\!\left(\frac{N}{(\log N)^A}\right),
+\end{multline*}
+where $\cM_{\mathrm{Type\,I}}$ agrees identically with the reduced-class main term
+\[
+\sum_{(v_1 v_2, N)=1} \frac{\alpha(v_1) W_2(v_2/V_2)}{\varphi(v_1 v_2)} \sum_{(m_1 m_2, v_1 v_2)=1} W_0\!\left(\frac{N - m_1 m_2}{U_0 v_1 v_2}\right) W_3\!\left(\frac{m_1}{M_1}\right)\beta(m_2)
+\]
+up to $O_{\eps, A}(N (\log N)^{-A})$.
+\end{lemma}
+
+\begin{proof}
+Remove $(v_2, N) = 1$ via $\sum_{c \mid (v_2, N)} \mu(c)$, truncating $c > N^{\eps/20}$ by Rankin's trick (cost $O(N^{1-\eps/40})$, uniform even for primorials). For each fixed $c \le N^{\eps/20}$, $v_1 \sim V_1$, and $m_2 \sim M_2$, put $d := (c, m_2) \mid N$, write $c v_1 = d v_1'$, $m_2 = d m_2'$, $N = d N'$ with $(v_1', m_2') = 1$ (noting $(v_1, N) = 1$ forces $(v_1, m_2') = 1$ for any solution), and rewrite $u v_1' v_2'' + m_1 m_2' = N'$ as the congruence $u v_2'' \equiv N' \overline{v_1'} \pmod{m_2'}$ with smooth weight $F(u, v_2'') := W_0(u/U_0) W_2(c v_2'' / V_2) W_3((N' - u v_1' v_2'')/(m_2' M_1))$ varying at natural scales $(U_0, V_2/c)$. Applying 2D Poisson summation in $(u, v_2'') \pmod{m_2'}$ truncates dual frequencies at $|h_1| \le H_1 := N^{\eps/10} m_2' / U_0$ and $|h_2| \le H_2 := N^{\eps/10} c m_2' / V_2$, while the complete exponential sum over $x y \equiv N' \overline{v_1'} \pmod{m_2'}$ splits by $e = (x, m_2') \mid (N', m_2')$ into $\sum_{e \mid (N', m_2')} e\,\1_{e \mid h_2} S(h_1, (h_2/e)(N'/e)\overline{v_1'}; m_2'/e)$:
+\begin{itemize}
+\item The zero frequency $(h_1, h_2) = (0, 0)$ yields density $\frac{1}{c (m_2')^2} \sum_{e \mid (N', m_2')} e \varphi(m_2'/e)$; summing over $c \mid N$ telescopes every prime $p \mid N$ to $\frac{\varphi(p^{v_p(m_2)})}{p^{2 v_p(m_2)}}$ (for $p \mid m_2$) or $1 - 1/p$ (for $p \nmid m_2$), matching the reduced-class main term $\cM_{\mathrm{Type\,I}}$ identically.
+\item For $h_1 h_2 \neq 0$, Weil's bound~\cite{Weil48} gives $\ll N^{\eps/2} (m_2')^{1/2}$ per $(c, v_1, m_2)$, summing over $(c, v_1, m_2)$ to $\ll N^{\eps} V_1 M_2^{3/2} = N^{\alpha_1 + \frac{3}{2}(1 - \mu_1) + \eps} \ll N^{1 - \eps/2}$ whenever $\mu_1 > \frac{1 + 2\alpha_1}{3} + \eps$.
+\item For $h_1 = 0, h_2 \neq 0$ (resp.\ $h_1 \neq 0, h_2 = 0$), the Ramanujan sum gives $\ll N^{\eps/2} \frac{U_0}{m_2'}(N', m_2')$ (resp.\ $\frac{V_2}{c m_2'}(N', m_2')$), summing over $(c, v_1, m_2)$ to $\ll N^{\eps}(U_0 V_1 + V_1 V_2) \ll N^{3/4 + \eps}$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:liouville} and Corollary~\ref{cor:lambda}}\label{sec:proof-thm1}
+
+Fix $\delta \in (0, 10^{-3}]$ and $A > 0$. Set $\eps_1 := \delta/200$, $\eps := 2\eps_1 = \delta/100$,
+\[
+z_1 \;:=\; N^{2\delta + 10\eps_1}, \qquad z_2 \;:=\; N^{\frac{1}{7} + \delta}, \qquad z_0 \;:=\; N^{1/(\log\log N)^3},
+\]
+and choose $\eta_0(\delta) = \frac{\delta}{1750 k(\delta)}$ so that Proposition~\ref{prop:smooth-ls} and Proposition~\ref{prop:na-bfi} apply with error exponent $\eps_{\mathrm{DI}} = \eps_1/10 = \delta/2000$.
+
+\subsection*{Step 1: Reduction, Boundary Trimming, Abel Summation, and \texorpdfstring{$\gcd(N, v)$}{gcd(N, v)} Extraction}
+
+If $U_0 \le \delta^3 N^{1/2-\delta}$, the trivial bound already gives $|Q(U_0, V_0; N)| \ll U_0 V_0 (\log N)^2 \ll \delta^3 N (\log N)^2$. Assume therefore that $\delta^3 N^{1/2-\delta} < U_0 \le \frac{1}{4} N^{1/2-\delta}$ and $\frac{1}{2} N^{1/2+\delta} \le V_0 \le 2 N^{1/2+\delta}$.
+
+First, discard any pair $(u, v)$ with $n = N - uv \le \delta^3 N$; for each $v \sim V_0$, there are at most $\frac{\delta^3 N}{v} + 1$ such integers $u$, contributing in total $\ll \sum_{v \sim V_0} \tau(v) (\log N)(\frac{\delta^3 N}{v} + 1) \ll \delta^3 N (\log N)^2$. Thus we may restrict to $n \in (\delta^3 N, N)$, where $n \asymp_\delta N$ and $\log n = \log N + O_\delta(1)$.
+
+Next, write $\tau(v) = 2\sum_{v_1 v_2 = v,\, v_1 < v_2} 1 + \1_{v = \square}$ (the squares $v = m^2$ contribute $O(U_0 V_0^{1/2} \log N) \ll N^{3/4}$). Remove the smooth factor $\log u$ by Abel summation:
+\[
+\log u \;=\; \log U_0 + \int_{U_0}^{2 U_0} \1_{u > t}\,\frac{dt}{t},
+\]
+so that it suffices to bound the unweighted sum over $u \in (U_1, 2U_0]$ (for any $U_1 \in [U_0, 2U_0]$) multiplied by $\log N$ (discarding $2 U_0 - U_1 \le \delta^3 U_0$ trivially at cost $O(\delta^3 N (\log N)^2)$). Partition the ranges of $v_1 \sim V_1$ and $v_2 \sim V_2$ ($V_1 \le V_2$, $V_1 V_2 \asymp V_0$, with exponents $\alpha_1 = \log_N V_1 \le \alpha_2 = \log_N V_2$, $\alpha_1 + \alpha_2 = \frac{1}{2} + \delta$) into smooth short intervals of relative width $\Delta := (\log N)^{-C}$ ($C = A + 20$) using \cite{MayIII} Lemma~6.3. On each $\Delta$-box $(v_1, v_2)$, the $v$-dependent interval $n = N - uv \in I(v) = (\max(\delta^3 N, N - 2U_0 v), N - U_1 v]$ freezes to a fixed macroscopic interval $I_0 \subset (\delta^3 N, N)$ of length $|I_0| \asymp (2U_0 - U_1) V_0 \ge \delta^6 N$ up to boundary error $O(\Delta N (\log N)^2) = O_A(N (\log N)^{-A})$.
+
+Now split by $g := \gcd(N, v)$. For $g > T_0 := N^{\eps_1/10}$, Rankin's trick at $\sigma = \frac{1}{2}$ bounds the tail by
+\begin{align*}
+\sum_{\substack{v \sim V_0 \\ (N, v) > T_0}} \tau(v)\, U_0 \log N
+&\;\le\; T_0^{-1/2} N (\log N)^2 \sum_{g \mid N} \frac{\tau(g)}{g^{1/2}} \\
+&\;\ll\; N^{1 - \eps_1/20} \exp\!\left(O(\sqrt{\log N})\right)
+\;\ll_{\delta, A}\; \frac{N}{(\log N)^A},
+\end{align*}
+since even for a primorial $N$, $\sum_{p \mid N} p^{-1/2} \ll (\log N)^{1/2}/\log\log N$. For each fixed $g \mid N$ with $g \le T_0$, write $N = g N'$, $v = g v'$, and $n = g n'$ with $(N', v') = 1$ and $\lambda(N - uv) = \lambda(g)\lambda(n')$, factoring $g = g_1 g_2$ canonically into $v_1, v_2$ ($\sum_{g \mid N} \tau_3(g)/g \ll (\log\log N)^3$). Because $g \le N^{\eps_1/10}$, the rescaled exponent $\delta' := \frac{\log(V_0/g)}{\log(N/g)} - \frac{1}{2} = \frac{\delta - (\log_N g)/2}{1 - \log_N g}$ satisfies $|\delta' - \delta| \le \frac{\eps_1}{10} \ll \eps$, completely absorbed into our safety margins.
+
+\subsection*{Step 2: Global \texorpdfstring{$s_0$}{s0}-Split at \texorpdfstring{$z_1 = N^{2\delta + 10\eps_1}$}{z1} and Buchstab Extraction up to \texorpdfstring{$z_2 = N^{1/7 + \delta}$}{z2}}
+
+Every integer $n' \in I_0' = I_0 / g$ factors uniquely as
+\[
+n' \;=\; s_0\, r_{\mathrm{big}}, \qquad P^+(s_0) \;\le\; z_1 \;<\; P^-(r_{\mathrm{big}}), \qquad \lambda(n') = \lambda(s_0)\,\lambda(r_{\mathrm{big}}).
+\]
+We partition $Q(U_0, V_0; N)$ (after Step~1's $O_{\delta, A}(N L^{-A})$ reductions) into \emph{three exact disjoint pieces} $Q = Q_A + Q_{B1} + Q_{B2}$:
+\begin{itemize}
+\item \textbf{Part A ($s_0 > z_1$):} First remove $\sm(n'; y_2) > N^{\eps_1}$ where $y_2 := \exp((\log N)^{2/3})$ (by Rankin at $\sigma = \frac{1}{2\log y_2}$ + Cauchy--Schwarz against $\tau_3$, this contributes $\ll N L^4 \exp(-c\eps_1 (\log N)^{1/3}) \ll_{\delta, A} N L^{-A}$) and remove $p^2 \mid n'$ for $p > y_2$ (cost $O(N L^3 / y_2) \ll_A N L^{-A}$ via Shiu~\cite{Shiu80}). On all remaining terms of Part~A, the $(y_2, z_1]$-smooth part $\tilde{s}_0$ of $s_0$ is squarefree and satisfies $\tilde{s}_0 > z_1 N^{-\eps_1} = N^{2\delta + 9\eps_1}$. Ordering its primes $p_1 < \dots < p_t \le z_1$ and taking the \emph{minimal prefix} $b_1 = p_1 \cdots p_j > z_1 N^{-\eps_1}$ (which always exists since $\tilde{s}_0 > z_1 N^{-\eps_1}$) yields a unique factorization $n' = b_1 m_1$ with $b_1$ squarefree, $p_j = P^+(b_1) \in (y_2, z_1]$, and
+\[
+N^{2\delta + 9\eps_1} \;<\; b_1 \;\le\; z_1^2 N^{-\eps_1} \;=\; N^{4\delta + 19\eps_1}.
+\]
+Subdividing $(y_2, z_1]$ into short intervals $I_r = [P_r, P_r(1 + L^{-A-10})]$ decouples $b_1 = b_1' p_j$ from $m_1$ (pairs $p_j, q \in I_r$ contribute $O_A(N L^{-A})$, and subdividing $b_1$ into short intervals of width $L^{-20}$ decouples $s_0 = b_1 \cdot \sm(m_1; z_1) > z_1$ at boundary cost $O_A(N L^{-A})$). Since $P_r > y_2 = \exp((\log N)^{2/3})$, classical Siegel--Walfisz on $p_j \in I_r$ supplies \textup{(A2)} for $b_1$. Because $[2\delta + 9\eps_1, 4\delta + 19\eps_1] \subset (2\delta' + \eps, \frac{1}{6} - \frac{71}{75}\delta' - \eps)$ for all $\delta \le 10^{-3}$ (clearing the lower edge $2\delta' + 2\eps_1$ by $+7\eps_1$), \textup{NA-BFI-3} (Proposition~\ref{prop:na-bfi}(1)) evaluates Part~A globally across \emph{all} $v' \sim V_0/g$ to its exact reduced-class main term $M_A$ plus $O_{\delta, A}(N L^{-A})$.
+\item \textbf{Part B1 ($s_0 \le z_1$ and $z_1 < P^-(r_{\mathrm{big}}) \le z_2$):} First remove $p^2 \mid r_{\mathrm{big}}$ ($p > z_1$, cost $O(N L^3 / z_1) \ll_{\delta, A} N L^{-A}$ via Shiu~\cite{Shiu80}). On all remaining terms, let $p := P^-(r_{\mathrm{big}}) \in (z_1, z_2]$ be the unique smallest prime factor of $r_{\mathrm{big}}$, writing $n' = p \cdot (s_0 r_{\mathrm{big}}')$ with $P^+(s_0) \le z_1$ and $P^-(r_{\mathrm{big}}') > p$. Subdividing $p \in (z_1, z_2]$ into short intervals $[P_r, P_r(1 + L^{-A-10})]$ decouples $p$ from $m = s_0 r_{\mathrm{big}}'$, keeping $\lambda(s_0)$ inside the arbitrary coefficient of $m$ (avoiding any $\sqrt{s_0}$ dispersion loss). Because $p$ is prime and
+\[
+2\delta + 10\eps_1 \;<\; \log_N p \;\le\; \frac{1}{7} + \delta \;<\; \frac{1}{6} - \frac{71}{75}\delta - \eps \qquad (\forall\, \delta \le 10^{-3}),
+\]
+\textup{NA-BFI-3} (Proposition~\ref{prop:na-bfi}(1)) evaluates Part~B1 globally to its exact reduced-class main term $M_{B1}$ plus $O_{\delta, A}(N L^{-A})$.
+\item \textbf{Part B2 ($s_0 \le z_1$ and $P^-(r_{\mathrm{big}}) > z_2 = N^{1/7 + \delta}$):} Removing $p^2 \mid r_{\mathrm{big}}$ ($p > z_2$, cost $O(N L^3/z_2)$) makes $r_{\mathrm{big}}$ squarefree, so $\lambda(r_{\mathrm{big}}) = \mu(r_{\mathrm{big}})$.
+\end{itemize}
+
+\subsection*{Step 3: Exact Linnik \texorpdfstring{$k = 7$}{k = 7} Identity and \texorpdfstring{\cite{MayIII}}{Maynard III} Lemma~6.2 Smoothness Reduction}
+
+Because $1 < r_{\mathrm{big}} \le N < z_2^7 = N^{1 + 7\delta}$ and $P^-(r_{\mathrm{big}}) > z_2$, the generating function $\zeta_{> z_2}(s)^{-1} = \bigl(1 + (\zeta_{> z_2}(s) - 1)\bigr)^{-1} = \sum_{r = 0}^\infty (-1)^r (\zeta_{> z_2}(s) - 1)^r$ truncates identically at $r = 6$, yielding the exact one-line Linnik identity
+\begin{equation}\label{eq:linnik-mu}
+\mu(r_{\mathrm{big}})\,\1_{P^-(r_{\mathrm{big}}) > z_2} \;=\; \sum_{m=1}^{6} (-1)^m \sum_{\substack{y_1 \cdots y_m = r_{\mathrm{big}} \\ y_i > 1,\; P^-(y_i) > z_2}} 1 \qquad (1 < r_{\mathrm{big}} < z_2^7).
+\end{equation}
+(Unlike general Heath-Brown decompositions, \eqref{eq:linnik-mu} has zero truncated M\"obius factors $n_i > 1$ and coefficients literally $(-1)^m$; verified on all $1{,}666$ $z_2$-rough integers up to $5{,}000$ in \code{checks/verify_smooth_shifted_bilinear.py} \texttt{[TEST 2a]}.)
+
+Decompose each $y_i > 1$ into dyadic/short boxes $y_i \sim N^{\beta_i}$ ($P^-(y_i) > z_2$, so $\beta_i \ge \zeta_2 := \frac{1}{7} + \delta$, ordered $\beta_1 \le \dots \le \beta_m$, with $\sum_{i=1}^m \beta_i + \sigma_0 = 1$ and $0 \le \sigma_0 = \log_N s_0 \le y_1 := 2\delta + 10\eps_1$).
+
+Whenever an engine requires \emph{smooth} (or $z_0$-rough Fundamental-Lemma-sifted) factors---namely \textup{NA-BFI Thm~5*}, Lemma~\ref{lem:type1}, \textup{T7+}, or \cite{MayIII} Proposition~5.4---we \emph{never} impose $P^-(y_i) > z_2$ directly inside the smooth variable. Instead, we invoke \cite{MayIII} Lemma~6.2 with parameters $y = z_1 = N^{2\delta + 10\eps_1}$, $z_{\mathrm{lo}} = z_0 = N^{1/(\log\log N)^3}$, and $z_{\mathrm{hi}} = z_2 = N^{1/7+\delta}$:
+\begin{equation}\label{eq:maynard-62}
+\1_{P^-(y_i) > z_2} \;=\; \sum_{\substack{d m_i' = y_i \\ d \le z_1}} \alpha_d\, \1_{P^-(m_i') > z_0}
+\;+\; \sum_{\substack{d p m_i' = y_i \\ d \le z_1 < d p \\ z_0 < p \le z_2,\; P^-(d) \ge p}} \beta_d\, \1_{P^-(m_i') > p},
+\end{equation}
+where $|\alpha_d|, |\beta_d| \le 1$ are supported on $P^-(d) \ge z_0$.
+\begin{itemize}
+\item In the \emph{second sum} of \eqref{eq:maynard-62} (and every cross-term containing at least one second sum when \eqref{eq:maynard-62} is applied to $1, 2$, or $3$ variables simultaneously), the extracted divisor $k := d p$ satisfies
+\[
+z_1 \;<\; k \;\le\; z_1 z_2 \;=\; N^{\frac{1}{7} + 3\delta + 10\eps_1} \;<\; N^{\frac{1}{6} - \frac{71}{75}\delta - \eps} \qquad (\forall\, \delta \le 10^{-3}).
+\]
+Decoupling $p$ via short intervals of width $L^{-A-10}$ (noting $p > z_0 = N^{1/(\log\log N)^3}$ gives Siegel--Walfisz \textup{(A2)} on $k = dp$), \textup{NA-BFI-3} evaluates the entire second sum to its exact reduced-class main term plus $O_{\delta, A}(N L^{-A})$.
+\item In the \emph{first sum} of \eqref{eq:maynard-62}, the small divisor $d \le z_1$ (or $d_1 d_2 \le z_1^2$ for \textup{T7+}, or $d_1 d_2 d_3 \le z_1^3$ for \cite{MayIII} Prop.~5.4) is absorbed into the arbitrary $M$-slot alongside $\lambda(s_0)$, giving $M_{\mathrm{eff}} \le s_0 z_1^r \le N^{(2 + 2r)\delta + (10 + 10r)\eps_1}$ ($r \in \{1, 2, 3\}$), while each remaining factor $m_i'$ carries only the Fundamental-Lemma condition $\1_{P^-(m_i') > z_0}$.
+\item Finally, to replace $\1_{P^-(m_i') > z_0}$ by smooth bumps inside \textup{NA-BFI Thm~5*}, Lemma~\ref{lem:type1}, \textup{T7+}, or \cite{MayIII} Prop.~5.4: split the arbitrary $M$-slot coefficient $c_m = c_m^+ - c_m^-$ into non-negative parts ($|c_m^{\pm}| \le |c_m|$), and apply the $r$-variable Fundamental Lemma sandwich ($a_1^- \le a_1 \le a_1^+$ for $r = 1$; $a_1^- a_2^+ + a_1^+ a_2^- - a_1^+ a_2^+ \le a_1 a_2 \le a_1^+ a_2^+$ for $r = 2$; $a_1^- a_2^+ a_3^+ + a_1^+ a_2^- a_3^+ + a_1^+ a_2^+ a_3^- - 2 a_1^+ a_2^+ a_3^+ \le a_1 a_2 a_3 \le a_1^+ a_2^+ a_3^+$ for $r = 3$, valid for all $a_i^- \le a_i \le a_i^+$ with $a_i^+ \ge 0$ even when $a_i^- < 0$) with sieve level $D_{\mathrm{FL}} := N^{\eps_1/10}$ ($s_{\mathrm{FL}} = \frac{\log D_{\mathrm{FL}}}{\log z_0} = \frac{\eps_1}{10}(\log\log N)^3$). Absorbing $e_1 \cdots e_r \le D_{\mathrm{FL}}^r \le N^{3\eps_1/10}$ into $M_{\mathrm{eff}}$ allows the smooth-variable engine to evaluate every sandwich term to its main term $+ O_{\delta, A}(N L^{-A})$, while the upper--lower main-term gap is $\ll N (\log N)^{O(1)} \exp(-s_{\mathrm{FL}} \log s_{\mathrm{FL}}) \ll_{\delta, A} N (\log N)^{-A}$.
+\end{itemize}
+
+\subsection*{Step 4: Complete 6-Regime Classification Across All \texorpdfstring{$\alpha_1 \in [0, \frac{1}{4} + \frac{\delta}{2}]$}{alpha1 in [0, 1/4 + delta/2]} and \texorpdfstring{$m \in \{1, \dots, 6\}$}{m in \{1, ..., 6\}}}
+
+We now classify every box $(\alpha_1, \alpha_2)$ ($\alpha_1 \le \alpha_2$, $\alpha_1 + \alpha_2 = \frac{1}{2} + \delta$) and every Part~B2 tuple $(\beta_1 \le \dots \le \beta_m, \sigma_0)$ ($m \in \{1, \dots, 6\}$, $\beta_i \ge \zeta_2 = \frac{1}{7} + \delta$, $\sigma_0 \le y_1 = 2\delta + 10\eps_1$). For Type~II engines (\textup{NA-BFI-3}, \textup{T6+}, \textup{NA-BFI Thm~1}, \cite{MayIII} Prop.~5.3), any proper nonempty subset $S \subsetneq \{1, \dots, m\}$ ensures both sides contain at least one $z_2$-rough factor (guaranteeing Siegel--Walfisz \textup{(A2)} on either side, while $\lambda(s_0)$ sits in the arbitrary slot). For Proposition~\ref{prop:na-m83} (\textup{NA-Maynard-8.3}), we always place $s_0$ in the $M$-slot so that $P^-(k), P^-(\ell) > z_2 \gg z_0$ holds automatically.
+
+\medskip
+\noindent\textbf{First, low $\alpha_1 \in [0, 2\delta]$:}
+\begin{itemize}
+\item If $\alpha_1 \le \delta - \eps_1$: swapping the roles of $u$ and $v_2$ makes $q' := u v_1 \sim N^{1/2 - (\delta - \alpha_1)} \le N^{1/2 - \eps_1}$, which lies strictly below $N^{1/2}$ and is evaluated to $O_{\delta, A}(N L^{-A})$ directly by the Bombieri--Vinogradov theorem for $\lambda$.
+\item If $\alpha_1 \in (\delta - \eps_1, 2\delta]$: swapping $u$ and $v_2$ gives modulus $q' = u v_1 \sim N^{1/2 + \delta'}$ with $\delta' := \alpha_1 - \delta \in (-\eps_1, \delta]$ and small factor $r' = v_1 \sim N^{\alpha_1}$ (noting $2(q' - r') + r' = 1 + 2\delta' - \alpha_1 = 1 + \alpha_1 - 2\delta \le 1$). Then \textup{NA-BFI-3} ($\max(0, 2\delta') + \eps, \frac{1}{6} - \frac{71}{75}\max(0, \delta') - \eps$) and \textup{T6+} ($(\alpha_1 + \eps, \frac{1-\alpha_1}{3} - \eps)$) overlap, covering $(2\delta' + \eps, \frac{1-\alpha_1}{3} - \eps) \supset [\frac{1}{7}+\delta, \frac{1}{4}]$ and killing all $m \in \{4, 5, 6\}$; Lemma~\ref{lem:type1} (threshold $\frac{1+2\alpha_1}{3} + y_1 + \eps \le \frac{1}{3} + 4\delta$) kills $m \in \{1, 2\}$; and \textup{T7+} (Proposition~\ref{prop:na-bfi}(6), requiring $2(q'-r') + r' \le 1$, $L + \alpha_1 < \frac{1}{2} - \eps$, $\frac{1}{2}L + \alpha_1 < M - \eps$, and $(1 + \Theta)M > \Theta + \alpha_1 + (1 - \Theta)(L - (q' - r')) + \eps$, all satisfied with margin $> 0.14$) kills $m = 3$. Hence \emph{zero} tuples survive for $\alpha_1 \in [0, 2\delta]$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Second, universal elimination of $m = 1, 2, 3$ for all $\alpha_1 \in [2\delta, \frac{1}{4} + \frac{\delta}{2}]$:}
+\begin{itemize}
+\item $m = 1$: $\beta_1 - y_1 \ge 1 - 5\delta > \frac{1}{2} + \delta$, killed immediately by \textup{NA-BFI Thm~5*} (with $q = \alpha_2, r = \alpha_1 \implies q + 2r = \frac{1}{2} + \delta + \alpha_1 \le \frac{3}{4} + \frac{3}{2}\delta < 1 - \eps$) or Lemma~\ref{lem:type1}.
+\item $m = 2$: $\beta_2 - y_1 \ge \frac{1}{2} - 4\delta$. For $\alpha_1 \le \frac{1}{5}$, Lemma~\ref{lem:type1} has threshold $\frac{1 + 2\alpha_1}{3} \le \frac{7}{15} < \frac{1}{2} - 4\delta$; for $\alpha_1 \ge \frac{1}{5}$, \textup{NA-BFI Thm~5*} with $(q, r) = (\alpha_2, \alpha_1)$ ($q + 2r < 1 - \eps$) has threshold $\le \frac{3}{8} + \delta < \frac{1}{2} - 4\delta$. Hence $m = 2$ is killed everywhere.
+\item $m = 3$: For $\alpha_1 \in [2\delta, 15\delta]$, \textup{NA-BFI-3} $\cup$ \textup{T6+} kills any $\beta_i < \frac{1-\alpha_1}{3} - \eps$ and Lemma~\ref{lem:type1} kills any $\beta_i > \frac{1+2\alpha_1}{3} + y_1 + \eps$; on the remaining region $\beta_i \approx \frac{1}{3}$, \textup{T7+} (Proposition~\ref{prop:na-bfi}(6)) with $q = \alpha_2$, $r = \alpha_1$, $M = \beta_3 - y_1$, $N = \beta_2 - y_1$, $L = \beta_1 + \sigma_0 + 2 y_1$ satisfies $2\alpha_2 + \alpha_1 = 1 + 2\delta - \alpha_1 \le 1$, $L + \alpha_1 \le \frac{1}{3} + 26\delta < \frac{1}{2} - \eps$, $\frac{1}{2}L + \alpha_1 < M - \eps$, and $(1+\Theta)M - (\Theta + \alpha_1 + (1-\Theta)(L - \alpha_2)) > 0.25$. For $\alpha_1 \in [13\delta, \frac{1}{4} + \frac{\delta}{2}]$, applying \eqref{eq:maynard-62} to all three factors puts $M_{\mathrm{eff}} \le \sigma_0 + 3 y_1 + \frac{3}{10}\eps_1 \le 8\delta + 41\eps_1 < \min(\alpha_1 - 4\delta, \frac{\alpha_2}{2} - 2\delta) - \eps$, so \cite{MayIII} Proposition~5.4 kills $m = 3$ across the entire interval $[13\delta, \frac{1}{4} + \frac{\delta}{2}]$. Since $[2\delta, 15\delta]$ and $[13\delta, \frac{1}{4}+\frac{\delta}{2}]$ overlap, $m = 3$ is killed everywhere.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Third, classification of $m \in \{4, 5, 6\}$ across the six regimes of $\alpha_1 \in [2\delta, \frac{1}{4} + \frac{\delta}{2}]$:}
+\begin{enumerate}
+\item \emph{Sub-critical band $\alpha_1 \in [2\delta,\, \frac{1}{6} - \frac{71}{75}\delta - 3\eps)$:} \textup{NA-BFI-3} and \textup{T6+} overlap strictly (by at least $+\eps$), covering $(2\delta + \eps, \frac{1-\alpha_1}{3} - \eps) \supset [\zeta_2, \frac{1}{4}]$. Every $m \ge 4$ tuple has $\beta_1 \le \frac{1}{4}$, so $0$ survivors.
+\item \emph{Critical band 1 (near $\frac{1}{6}$): $\alpha_1 \in [\frac{1}{6} - \frac{71}{75}\delta - 3\eps,\, \frac{1}{6} + 3\delta + 4\eps]$:} \textup{NA-BFI-3} kills $(2\delta + \eps, \frac{1}{6} - \frac{71}{75}\delta - \eps)$, \textup{T6+} kills $(\alpha_1 + \eps, \frac{1-\alpha_1}{3} - \eps)$, \textup{NA-BFI Thm~1} $(r = \alpha_2, q = \alpha_1)$ kills $(\alpha_2 + \eps, \frac{1-\alpha_1}{2} - \eps)$, and \textup{NA-BFI Thm~5*} $(q = \alpha_2, r = \alpha_1)$ kills $\beta_i > \frac{1}{3} + 4\delta$. Thus every surviving $\beta_i$ lies in $P_1 := [\frac{1}{6} - 2\delta, \frac{1}{6} + 4\delta]$ or $P_2 := [\frac{5}{18} - 2\delta, \frac{1}{3} + 4\delta]$.
+\begin{itemize}
+\item For $m = 6$, $\sum \beta_i \le 1$ forces all six $\beta_i \in P_1$, confined within $O(\delta)$ of $((1/6)^6)$.
+\item For $m = 5$, $\sum \beta_i \approx 1$ forces $\beta_1, \dots, \beta_4 \in P_1$ and $\beta_5 \in [\frac{1}{3} - 18\delta, \frac{1}{3} + 10\delta]$, confined within $O(\delta)$ of $((1/6)^4, 1/3)$.
+\item For $m = 4$, a single factor $\beta_1 \in P_1$ and three factors $\beta_2, \beta_3, \beta_4 \in P_2$ satisfies $\beta_2 + \beta_3 + \beta_4 \le \frac{5}{6} + 2\delta$, so taking $N = \beta_2, L = \beta_3$ in \textup{NA-BFI Thm~4} (Proposition~\ref{prop:na-bfi}(4)) satisfies $N + L > \frac{5}{9} - 4\delta > Q$, $2N + 3L \le \frac{5}{3}\cdot\frac{5}{6} < \frac{3}{2}$, and $5N + 2L \le 4N + 3L \le \frac{7}{3}\cdot\frac{5}{6} = \frac{35}{18} < 2$, killing every $(1 \text{ in } P_1,\, 3 \text{ in } P_2)$ tuple. The only survivors have $\beta_1, \beta_2 \in P_1$ and $\beta_3, \beta_4 \in [\frac{1}{3} - 12\delta, \frac{1}{3} + 4\delta]$, confined within $O(\delta)$ of $((1/6)^2, (1/3)^2)$.
+\end{itemize}
+\item \emph{Intermediate gap I: $\alpha_1 \in (\frac{1}{6} + 3\delta + 4\eps,\, \frac{1}{5} - 2\delta - 3\eps)$:} Surviving factors lie in $\fa = [\frac{1}{6} - \frac{71}{75}\delta - \eps, \alpha_1 + \eps]$ or $\fb = [\frac{1-\alpha_1}{3} - \eps, \alpha_2 + \eps]$ with $2\alpha_1 < \frac{1-\alpha_1}{2} - \eps$ and crucially $2(\frac{1}{6} - \frac{71}{75}\delta - \eps) > \alpha_2 + \eps$ (precisely because $\alpha_1 > \frac{1}{6} + \frac{217}{75}\delta + 3\eps$, so every pair of factors in $\fa$ sums strictly above $\alpha_2 + \eps$ into \textup{NA-BFI Thm~1}). Greedy merging of pairs in $\fa$ reduces every remaining $m \in \{4, 5, 6\}$ box to $4$ chunks $\lambda_1, \lambda_2, \lambda_3 \in \fb$, $\lambda_4 \in \fa$, all killed by \textup{NA-BFI Thm~4} (since $\frac{7}{3}(1 - \frac{1}{6} + \frac{71}{75}\delta) < 2$ for $\delta < \frac{25}{994}$). Hence $0$ survivors.
+\item \emph{Critical band 2 (near $\frac{1}{5}$): $\alpha_1 \in [\frac{1}{5} - 2\delta - 3\eps,\, \frac{1}{5} + \frac{6}{5}\delta + 3\eps]$:} \textup{NA-BFI Thm~1} $(r = \alpha_1, q = \alpha_2)$ covers $(\alpha_1 + \eps, 4\alpha_1 - \frac{1}{2} - 5\delta - \eps) \supset (\frac{1}{5} + 2\delta, \frac{3}{10} - 15\delta)$ (zero Kim--Sarnak penalty since $t \le \alpha_2 = q$), while \textup{NA-BFI Thm~1} $(r = \alpha_2, q = \alpha_1)$ covers $(\alpha_2 + \eps, \frac{1-\alpha_1}{2} - \eps) \supset (\frac{3}{10} + 4\delta, \frac{2}{5} - 2\delta)$ and \textup{NA-BFI Thm~5*} covers $\beta_i > 0.35$. Thus every $\beta_i$ lies in $Q_1 := [\frac{1}{6} - 2\delta, \frac{1}{5} + 2\delta]$ or $Q_2 := [\frac{3}{10} - 15\delta, \frac{3}{10} + 4\delta]$.
+\begin{itemize}
+\item For $m = 6$, $\beta_1 + \beta_2 \in [\frac{1}{3} - 4\delta, \frac{2}{5} - 4\delta]$ lands inside \textup{NA-BFI Thm~1} $(r = \alpha_2, q = \alpha_1)$, leaving $0$ survivors.
+\item For $m = 5$, any factor in $Q_2$ forces $\beta_1 + \beta_2 \in [\frac{1}{3} - 4\delta, 0.365]$ inside \textup{NA-BFI Thm~1}, while all five $\beta_i \in Q_1$ gives $\beta_1 \le \frac{1}{5}$, $\beta_2 + \beta_3 \in [\frac{3}{8}, \frac{2}{5} + 4\delta]$, killed by Proposition~\ref{prop:na-m83} (\textup{NA-Maynard-8.3}) with $K = \beta_2 + \beta_3$, $L = \beta_1$ (which holds up to $Q < \frac{93}{160}$), leaving $0$ survivors.
+\item For $m = 4$, sum constraints exclude $(3, 1)$ and $(1, 3)$ distributions between $(Q_1, Q_2)$, forcing $\beta_1, \beta_2 \in [\frac{1}{5} - 16\delta, \frac{1}{5} + 2\delta]$ and $\beta_3, \beta_4 \in Q_2$, confined within $O(\delta)$ of $((1/5)^2, (3/10)^2)$.
+\end{itemize}
+\item \emph{Intermediate gap II: $\alpha_1 \in (\frac{1}{5} + \frac{6}{5}\delta + 3\eps,\, \frac{1}{4} - \frac{1}{2}\delta - 5\eps_1)$:} Because $5\alpha_1 > 1 + 6\delta + 15\eps$, \textup{NA-BFI Thm~1} $(r = \alpha_1, q = \alpha_2)$ reaches past $\alpha_2 + \eps$, overlapping \textup{NA-BFI Thm~1} $(r = \alpha_2, q = \alpha_1)$ and closing the entire Type~II interval $(\alpha_1 + \eps, \frac{1-\alpha_1}{2} - \eps)$; meanwhile \textup{NA-BFI Thm~5*} closes $\beta_i > \frac{99}{284} + O(\delta) < \frac{1-\alpha_1}{2} - \eps$. Thus every surviving $\beta_i \le \alpha_1 + \eps$.
+\begin{itemize}
+\item For $m = 4$, $\sum_{i=1}^4 \beta_i \le 4\alpha_1 + 4\eps < 1 - 2\delta - 10\eps_1 \le 1 - \sigma_0$, impossible.
+\item For $m = 6$, $\beta_1 + \beta_2 \in [\frac{2}{7} + 2\delta, \frac{1}{3}] \subset (\alpha_1 + \eps, \frac{1-\alpha_1}{2} - \eps)$, killed by \textup{NA-BFI Thm~1}.
+\item For $m = 5$, if $\beta_1 + \beta_2 < \frac{1-\alpha_1}{2} - \eps$ then \textup{NA-BFI Thm~1} kills it; otherwise $\beta_1 + \beta_2 \ge \frac{1-\alpha_1}{2} - \eps \ge \frac{3}{8} - \eps$. Taking $K = \beta_2 + \beta_3$ and $L = \beta_1$ in Proposition~\ref{prop:na-m83} (\textup{NA-Maynard-8.3}, with $s_0$ in $M$) gives: (i) $K + L = \beta_1 + \beta_2 + \beta_3 \ge \frac{3}{2}(\beta_1 + \beta_2) \ge \frac{9}{16} - \frac{3}{2}\eps > Q$; (ii) $Q + K \le \frac{1}{2} + \delta + \frac{2}{5} + \frac{1}{20} < 1 - 2\eps$; (iii) $K + L + \frac{Q}{7} \le \frac{3}{5} + \frac{1}{14} + \frac{\delta}{7} = \frac{47}{70} + \frac{\delta}{7} < \frac{153}{224} - 10\eps$; (iv) $K + 4L + Q = (\beta_1 + \beta_2 + \beta_3) + 3\beta_1 + Q \le \frac{3}{5} + \frac{3}{5} + \frac{1}{2} + \delta = \frac{17}{10} + \delta < \frac{57}{32} - 10\eps$. Hence $0$ survivors.
+\end{itemize}
+\item \emph{Critical band 3 (near $\frac{1}{4}$): $\alpha_1 \in [\frac{1}{4} - \frac{1}{2}\delta - 5\eps_1,\, \frac{1}{4} + \frac{\delta}{2}]$:} \textup{NA-BFI Thm~1} covers $(\alpha_1 + \eps, \frac{1-\alpha_1}{2} - \eps) \supset (\frac{1}{4} + \frac{\delta}{2} + \eps, \frac{3}{8} - \frac{\delta}{4} - \eps)$, while \textup{NA-BFI Thm~5*} (Proposition~\ref{prop:na-bfi}(5)) covers every smooth factor $\beta_i > \frac{99}{284} + O(\delta) \approx 0.3486 + O(\delta) \ll \frac{3}{8} - \frac{\delta}{4} - \eps$ (overlapping \textup{NA-BFI Thm~1} by $> 0.024$). Thus every surviving $\beta_i \le \alpha_1 + \eps \le \frac{1}{4} + \frac{\delta}{2} + \eps$. As in regime~5, $m = 6$ is killed by \textup{NA-BFI Thm~1} and $m = 5$ is killed by \textup{NA-BFI Thm~1} $\cup$ Proposition~\ref{prop:na-m83}. For $m = 4$, $\sum_{i=1}^4 \beta_i = 1 - \sigma_0 \ge 1 - 2\delta - 10\eps_1$ and $\beta_i \le \frac{1}{4} + \frac{\delta}{2} + \eps$ immediately confine every coordinate to
+\[
+\frac{1}{4} - \frac{7}{2}\delta - 13\eps_1 \;\le\; \beta_i \;\le\; \frac{1}{4} + \frac{\delta}{2} + \eps \qquad (1 \le i \le 4),
+\]
+i.e., within $O(\delta)$ of $((1/4)^4)$.
+\end{enumerate}
+
+Every non-confined Part~B2 cell is thus evaluated to its reduced-class main term plus $O_{\delta, A}(N L^{-A})$ (certified across $100\%$ of the continuum $\alpha_1 \in [2\delta, \frac{1}{4}+\frac{\delta}{2}]$ by interval-arithmetic branch-and-bound in \code{checks/verify_smooth_shifted_bilinear.py} \texttt{[TEST 2c]}).
+
+\subsection*{Step 5: Selberg Upper-Bound Sieve on the Five Confined Canonical Configurations}
+
+On each surviving confined cell in Part~B2, every factor $y_i$ satisfies $P^-(y_i) > z_2 = N^{1/7 + \delta}$, so for any $O(\delta)$-window $[N^{\alpha - c\delta}, N^{\alpha + c\delta}]$ with $\alpha \ge \frac{1}{7} + \delta$, the upper-bound Selberg sieve gives $\#\{y \sim Y : P^-(y) > z_2\} \ll Y / \log z_2 \asymp Y / \log N$ on each of the $O(\delta \log N)$ dyadic blocks, hence
+\[
+\sum_{\substack{y \in [N^{\alpha - c\delta}, N^{\alpha + c\delta}] \\ P^-(y) > z_2}} \frac{1}{y} \;\ll\; (\delta \log N) \cdot \frac{1}{\log N} \;=\; O(\delta)
+\]
+(pure $z_2$-roughness suffices---no primality assumption on $y_i$ is needed, and every $r'' \mid r_{\mathrm{big}}$ has $\Omega(r'') \le 6$, so $\tau_k(r'') \le k^6 = O(1)$).
+
+\begin{itemize}
+\item \textbf{Critical band 3 ($(1/4)^4$, $m = 4$):} Pull out $k = 1$ confined factor $y_1 \in [N^{1/4 - 4\delta}, N^{1/4 + \delta}]$ ($\sum 1/y_1 \ll \delta$). For fixed $v'$, $s_0 \le z_1$, and $y_1$, the remaining product $r'' = y_2 y_3 y_4$ lies in the arithmetic progression $r'' \equiv N' \overline{s_0 y_1} \pmod{v'}$ inside an interval of length $\frac{(2U_0 - U_1) v'}{s_0 y_1} \ge v' \cdot \delta^6 N^{1/4 - 4\delta} \gg v' N^{1/5}$ and satisfies $P^-(r'') > z_2$. Selberg's upper-bound sieve at level $D_{\mathrm{sel}} = N^{1/12}$ bounds the count of such $r''$ by $\ll \frac{U_0 v' / (s_0 y_1)}{\varphi(v') \log N}$. Using $\varphi(g v') \le g \varphi(v')$, we have $\frac{v'}{\varphi(v')} \le \frac{v}{\varphi(v)}$ (so $g$ is absorbed back into $v = g v'$ with no extra $g$-loss). Multiplying by $\log N$ (from Abel summation of $\log u$, cancelling $\frac{1}{\log N}$), summing $s_0 \le z_1$ ($\sum_{s_0 \le z_1} 1/s_0 \ll \delta \log N$), summing $y_1$ ($\ll \delta$), and summing $v \sim V_0$ in critical band~3 ($\sum_{v \text{ in band 3}} \frac{\tau_{\mathrm{band}}(v) v}{\varphi(v) V_0} \ll \delta \log N$) gives
+\[
+\text{Band 3 confined} \;\ll\; (\delta) \cdot (\delta \log N) \cdot (\delta \log N) \cdot U_0 V_0 \;\ll\; \delta^3 N (\log N)^2.
+\]
+\item \textbf{Critical bands 1 and 2 ($(1/6)^6$, $(1/6)^4(1/3)$, $(1/6)^2(1/3)^2$, $(1/5)^2(3/10)^2$):} Every confined tuple has at least two confined factors $y_1, y_2 \le N^{1/5 + O(\delta)}$, so pulling out $k = 2$ factors $y_1, y_2$ ($\sum 1/(y_1 y_2) \ll \delta^2$) still leaves $r'' = r_{\mathrm{big}}/(y_1 y_2)$ in an interval of length $\ge v' \cdot \delta^6 N^{1/10 - 5\delta} \gg v' N^{1/12}$, where Selberg's sieve at level $D_{\mathrm{sel}} = N^{1/30}$ saves $1/\log N$. Thus critical bands~1 and~2 contribute at most $O(\delta^4 N (\log N)^2)$.
+\end{itemize}
+
+\subsection*{Step 6: Exact Global Main-Term Telescoping Identity}
+
+Because Part~A $+$ Part~B1 $+$ Part~B2, the Linnik identity~\eqref{eq:linnik-mu}, and \cite{MayIII} Lemma~6.2~\eqref{eq:maynard-62} are all \emph{exact arithmetic identities}, the reduced-class main terms of all evaluated pieces telescope linearly:
+\[
+M_A + M_{B1} + M_{B2, \mathrm{nonconf}} \;=\; M_{\mathrm{TOTAL}} - M_{B2, \mathrm{conf}} + O_{\delta, A}\!\left(\frac{N}{(\log N)^A}\right),
+\]
+where:
+\begin{enumerate}
+\item $M_{\mathrm{TOTAL}} = \sum_{g \le T_0,\, g \mid N} \lambda(g) \sum_{v' \sim V_0/g,\, (v', N')=1} \frac{\tau_{\mathrm{box}}(g v')}{\varphi(v')} \sum_{n' \in I_0',\, (n', v')=1} \lambda(n')$ (weighted by $\log N$ from Abel summation) vanishes to $O_{\delta, A}(N (\log N)^{-A})$. Indeed, the Dirichlet series of $\lambda(n')\1_{(n', v') = 1}$ is
+\[
+F_{v'}(s) \;=\; \frac{\zeta(2s)}{\zeta(s)} \prod_{p \mid v'} \left(1 + p^{-s}\right)
+\]
+(since $\sum_{k \ge 0} (-1)^k p^{-ks} = (1 + p^{-s})^{-1}$). Applying Perron's formula on the classical zero-free contour $\sigma = 1 - \frac{c}{\sqrt{\log N}}$, $|t| \le \exp(\sqrt{\log N})$ (without expanding the $\tau(v')$ divisors of $v'$) yields $\prod_{p \mid v'} (1 + p^{-\sigma}) \ll \exp\!\left(\sum_{p \le \log N} p^{-\sigma}\right) \ll (\log\log N)^2$ uniformly for \emph{all} $v' \le N$ (including primorials), so $\sum_{n' \le X, (n', v')=1} \lambda(n') \ll X \exp(-c' \sqrt{\log N})$ uniformly in $v' \le N$; and
+\item On $M_{B2, \mathrm{conf}}$, there is no congruence modulus $v'$ restricting $r_{\mathrm{big}}$, so we may pull $m - 1 \ge 3$ confined $z_2$-rough factors ($\ll \delta^3$) and apply Selberg's upper sieve to the single remaining factor $y_m \ge N^{1/6 - O(\delta)}$ ($\ll 1/\log N$), yielding $|M_{B2, \mathrm{conf}}| \ll \delta^3 \cdot (\delta \log N) \cdot (\delta \log N) \cdot N = O(\delta^5 N (\log N)^2)$.
+\end{enumerate}
+
+Combining Steps~1--6 completes the proof of Theorem~\ref{thm:liouville}. \hfill$\square$
+
+\subsection*{Step 7: Proof of Corollary~\ref{cor:lambda} (Box-Wise and Signed Cumulative \texorpdfstring{$\Lambda$}{Lambda}-in-AP)}
+
+Set $Q_0 := N^{1/2}(\log N)^{-B(A)}$. For dyadic boxes with $V_1 V_2 \le Q_0$, Cauchy--Schwarz and Bombieri--Vinogradov~\cite{Bom65,Vin65} give $O_A(N (\log N)^{-A})$. For boxes with $Q_0 < V_1 V_2 \le N^{1/2}$, Brun--Titchmarsh bounds the contribution by $\ll N \sum_{Q_0 < v \le N^{1/2}} \frac{\tau(v)}{\varphi(v)} \ll N (\log N) \log\log N$. For each dyadic scale $V_1 V_2 \sim N^{1/2 + d}$ with $d \in (0, \delta]$, prime powers $p^k$ ($k \ge 2$) and $(n, N) > 1$ contribute $O(N^{1/2 + \eps})$, so $\Lambda(n)$ is supported on primes $p > z_2 = N^{1/7 + d}$ (thus $s_0 \equiv 1$ and Parts~A, B1 are identically zero). Replacing \eqref{eq:linnik-mu} by the exact Linnik identity for $\Lambda$ (verified in \code{checks/verify_smooth_shifted_bilinear.py} \texttt{[TEST 2a]}):
+\[
+\Lambda(n)\,\1_{P^-(n) > z_2} \;=\; \sum_{m=1}^{6} (-1)^{m-1} \sum_{\substack{y_1 \cdots y_m = n \\ y_i > 1,\; P^-(y_i) > z_2}} \log y_1 \qquad (1 < n < z_2^7),
+\]
+Steps~3--6 apply verbatim at fixed $\eps = \delta/100$ and a single fixed smoothness threshold $\eta_0(\delta)$ to every box $(V_1, V_2)$ (note $\log y_1$ is a smooth weight on $y_1$). All boxes outside the three critical bands cancel to $O_{\delta, A}(N (\log N)^{-A})$, while the surviving confined $(1/4)^4$ boxes at scale $V_1 V_2 \sim N^{1/2 + d}$ have band width $O(d + \eps)$ and yield $\sum_{v \text{ in band 3}(d)} \frac{\tau(v)}{\varphi(v)} \sum_{y_1} \frac{\log y_1}{y_1} \cdot \frac{N}{\log N} \ll ((d + \eps)\log N)^2 \cdot \frac{N}{\log N} = O((d + \eps)^2 N \log N)$ (and $O((d + \eps)^3 N \log N)$ in bands~1--2). Summing over the $\ll \delta \log N$ dyadic scales $d_j \in (0, \delta]$ gives $\sum_j (d_j + \eps)^2 N \log N \ll (\delta^3 + \eps^2 \delta) N (\log N)^2 \ll \delta^3 N (\log N)^2$, proving Corollary~\ref{cor:lambda}. \hfill$\square$
+
+\section{Proof of Off-Line Coverage and Theorem~\ref{thm:balanced}}\label{sec:proof-thm2}
+
+\subsection{Complete Off-Line 2D Coverage for All Even \texorpdfstring{$N$}{N} (\texorpdfstring{$\alpha_2 \neq \frac{1}{2}$}{alpha2 != 1/2})}\label{sec:offline}
+
+\begin{proposition}[Unconditional 100\% Off-Line Coverage of $(0, 1)^2 \setminus \{\alpha_2 = \frac{1}{2}\}$ for All Even $N$]\label{prop:offline}
+Let $\eps > 0$ and $(\alpha_1, \alpha_2) \in (\eps, 1-\eps)^2$ with $|\alpha_2 - \frac{1}{2}| \ge \eps$. Suppose $\beta_1, \beta_2, \beta_3$ are fixed smooth bumps $W_i(\cdot / X_i)$ and $|\alpha(a_1)| \ll_\eps N^{\eps'}$ for sufficiently small $\eps' = \eps'(\eps) > 0$. Then there exists $c(\eps) > 0$ such that, for \emph{every} sufficiently large even integer $N$,
+\[
+\cS_3(N; \alpha, \beta_1, \beta_2, \beta_3) \;=\; \cM_3(N) + O_\eps\!\left(N^{1 - c(\eps)}\right).
+\]
+\end{proposition}
+
+\begin{proof}
+By $a_2 \leftrightarrow b_2$ symmetry, assume $q := \min(\alpha_2, 1-\alpha_2) \le \frac{1}{2} - \eps$, so $Q := A_2 \le N^{1/2 - \eps}$. Apply 3D $\Delta^3$-box decoupling on $(a_1, b_1, a_2)$ of relative width $\Delta = N^{-\eta}$ to freeze $\beta_3((N - a_1 b_1)/a_2)$ on each interior box (boundary cost $O(\Delta N^{1 + \eps'})$). Extract $g := \gcd(a_2, N)$, truncating $g > N^{\eta_g}$ via Rankin's trick (cost $O(N^{1 - \eta_g/2 + o(1)})$, uniform even for primorials), and for each $g \le N^{\eta_g}$ factor $g = g_1 g_2$ canonically by $g_1 := \gcd(a_1, g)$ (so $(a_1', g_2) = 1$, $a_2 = g a_2'$, $N = g N'$ with $(a_2', N') = 1$, and $b_1' = b_1 / g_2$ carries no additional coprimality restriction).
+
+Expand $\1_{a_1' b_1' \equiv N' \pmod{a_2'}}$ into Dirichlet characters $\chi \pmod{a_2'}$ induced by primitive $\chi^* \pmod d$ ($a_2' = d k$, $d > 1$), and M\"obius-invert $(b_1', k) = 1$ via $\sum_{u \mid (b_1', k)} \mu(u)$ and $(a_1', k) = 1$ via $\sum_{v \mid (a_1', k)} \mu(v)$, writing $k = [u, v] w$. Set $A_1^* := \Delta A_1 / g_1$ and $B_1^* := \Delta B_1 / g_2$.
+\begin{itemize}
+\item Whenever $u d \le B_1^* N^{-\eta_p}$, Poisson summation on the smooth bump $W_1^{\mathrm{box}}(b_1'' / (B_1^*/u))$ modulo $d$ kills the $h = 0$ frequency (since $\chi^*$ is non-principal) and yields $\widehat{W}_1^{\mathrm{box}}(h B_1^* / (u d)) \ll_A N^{-A}$ for all $h \neq 0$.
+\item Whenever $u d > B_1^* N^{-\eta_p}$, Cauchy--Schwarz and the Multiplicative Large Sieve over primitive $\chi^* \pmod d$ ($d \sim D \le Q' / [u, v]$) bound the contribution per $\Delta^3$-box by
+\[
+\ll (\log N)^3 N^{\eps'} \sum_{\substack{u, v \ge 1 \\ u D > B_1^* N^{-\eta_p}}} \frac{(A_1^* B_1^*)^{1/2}}{D [u, v] (u v)^{1/2}}
+\left(D^2 + D\left(\frac{A_1^*}{v}\right)^{1/2} + D\left(\frac{B_1^*}{u}\right)^{1/2} + \frac{(A_1^* B_1^*)^{1/2}}{(u v)^{1/2}}\right).
+\]
+Using $\sum \frac{(u,v)^2}{(uv)^{5/2}} = O(1)$, $\sum \frac{(u,v)}{u^{3/2} v^2} = O(1)$, and $\sum_{u, v \le N} \frac{(u,v)}{u v^2} \ll \log N$ (with $D > B_1^* N^{-\eta_p} / u$ in Term~4), summing over all $\Delta^{-3}$ boxes with $\eta = \eta_g = \eta_p = \frac{1}{10}\min(\frac{1}{2} - q, 1 - \alpha_1, \alpha_1)$ and $\eps' = \frac{1}{100}\min(\frac{1}{2} - q, 1 - \alpha_1, \alpha_1)$ saves a strict power of $N$ in all four terms (verified across $323$ exact rational off-line points in \code{checks/verify_smooth_shifted_bilinear.py} \texttt{[TEST 3b]}).
+\end{itemize}
+Finally, under the hypotheses of Remark~\ref{rem:sw} ($\beta_1$ divisor-bounded \textup{(A2)} supported on $(b_1, N) = 1$, $|\alpha(a_1)| \le \tau(a_1)^C$), we have $g_2 = 1$ identically (formally checked in Lean as \code{remark15_coprime_forces_g2_eq_one}), so taking $\Delta = (\log N)^{-B_0}$ and applying classical 1965 Bombieri--Vinogradov (\cite{BFI86}, eq.~(1.5)) to each of the $\Delta^{-3}$ boxes immediately gives $O_{\eps, A}(N (\log N)^{-A})$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:balanced} on the Balanced Bombieri--Vinogradov Line \texorpdfstring{$\alpha_2 = \frac{1}{2}$}{alpha2 = 1/2}}\label{sec:balanced-proof}
+
+Now let $\alpha_2 = \frac{1}{2}$ ($A_2 \asymp B_2 \asymp N^{1/2}$) and $\alpha_1 \in [\eps, 1 - \eps]$.
+
+\medskip
+\noindent\textbf{1. Lower Range $\alpha_1 < \frac{2}{3} - \eps$ (All Even $N$, Selberg--Hooley / Weil).}
+Writing $a_2 b_2 = N - a_1 b_1 \equiv N \pmod{a_1}$ and substituting the smooth weight $\beta_1((N - a_2 b_2)/a_1)$, the inner sum over $(a_2, b_2)$ is a smoothed binary divisor sum in the arithmetic progression $a_2 b_2 \equiv N \pmod{a_1}$. By 2D Poisson summation in $(a_2, b_2) \pmod{a_1}$ and Weil's Kloosterman bound $|S(N, h_1 h_2; a_1)| \le \tau(a_1) a_1^{1/2} (N, a_1)^{1/2}$ (\cite{Weil48,Hooley57,Est61}), each $a_1 \sim A_1$ contributes error $\ll_\eps N^\eps a_1^{1/2} (N, a_1)^{1/2}$. Summing over $a_1 \sim A_1$ (using $\sum_{a_1 \sim A_1} (N, a_1)^{1/2} \le \sum_{d \mid N} d^{1/2} (A_1 / d) \ll A_1 N^{o(1)}$) yields total error $\ll_\eps N^{\eps + \eps'} A_1^{3/2} \ll N^{1 - \eps/2}$ for all $\alpha_1 < \frac{2}{3} - \eps$ and \emph{all} even $N$.
+
+\medskip
+\noindent\textbf{2. Upper Range $\alpha_1 > 1 - \frac{1 - a_{\mathrm{eff}}\Theta}{3} + \eps$ (\cite{BFI86} \S13 + \cite{ABL21} Theorem~2.3 / Composite / Smooth-$N$).}
+Set $q := \frac{1}{2}$ ($Q = A_2 \asymp N^{1/2}$) and $t := 1 - \alpha_1 \in (0, \frac{1}{3}]$.
+\begin{itemize}
+\item \emph{3D $\Delta^3$-box decoupling on $(a_1, b_1, a_2)$:} Partition $(a_1, b_1, a_2)$ simultaneously into smooth boxes of relative width $\Delta = N^{-\eta}$ (since $\beta_1$ is smooth, Poisson summation on the $h = 0$ main-term sum saves $O_A(N^{-A})$). On every interior $\Delta^3$-box, $b_2 = (N - a_1 b_1)/a_2$ freezes to $\beta_3(\widetilde{B}_2)$ up to boundary error $O(\Delta N^{1 + \eps'})$.
+\item \emph{Primorial $\delta_0$-truncation and \cite{ABL21} Proposition~4.1 squarefree reduction:} On each $\Delta^3$-box, we confront $a_1 b_1 \equiv N \pmod{a_2}$ with $a_1 \sim M = N^{1-t}$ (arbitrary), $b_1 \sim N_{\mathrm{var}} = N^t$ (smooth bump), and $a_2 \sim Q \asymp N^{1/2}$ (smooth weight \textup{(A7)}, $R = 1$). Let $\delta_0 := \gcd(a_2, N)$. Truncate $\delta_0 > N^\eta$ via Rankin's trick (cost $O(N^{1-\eta/2 + o(1)})$, uniform even for primorial $N$), divide $N, a_2, a_1 b_1$ by $\delta_0$ so $(a_2', N') = 1$ (handling the small coprimality splitting via \cite{ABL21} Prop.~4.2), and apply \cite{ABL21} Proposition~4.1 to write $b_1' = e^2 b_1''$ with $b_1''$ squarefree ($e > N^\eta$ is negligible, while $e \le N^\eta$ absorbs into $a_1'' = e^2 a_1'$).
+\item \emph{Application of \cite{BFI86} \S13 (Theorem~6) and \cite{ABL21} Theorem~2.3:} Applying Cauchy--Schwarz in $a_1''$ and Poisson summation (\cite{BFI86} \S13) yields a quintilinear Kloosterman sum $\cK(C, D, \cN_{\mathrm{kl}}, \cR, \cS)$ with
+\[
+C = D = Q \asymp N^{1/2}, \qquad \cR = \cS = N_{\mathrm{var}} = N^t, \qquad H = N^t, \qquad \cN_{\mathrm{kl}} = H N_{\mathrm{var}} = N^{2t}
+\]
+(at $A_2 \le 2 N^{1/2}$, violating $Q^2 \le N$ by an $O(1)$ constant is harmless). We have the exact identities $X_{\max}^2 = \frac{N \cdot \cN_{\mathrm{kl}}}{C D \cR \cS} = 1$, $\cN_{\mathrm{kl}} = N^{2t} = Q_{\mathrm{lev}}$, and target $K^2 / \|B\|_2^2 < N Q^2 N_{\mathrm{var}} = N^{2 + t}$. Because $b_1''$ is squarefree, \cite{ABL21} Proposition~4.1 provides full $n_2$-shrinkage $\|\tilde{b}(n_2)\|_2^2 \ll N^{o(1)} \|b\|_2^2 / n_2$ for $n_2 \mid N^\infty$, so the $n_2$-sum in \cite{ABL21} Theorem~2.3 is maximized at $n_2 = 1$ (since $n_2^{\Theta - 1} \le 1$). Writing $a_{\mathrm{eff}} \in \{1, 1-\beta, 0\}$ for the unfactored shift exponent ($a_{\mathrm{eff}} = 1$ for general even $N$ via published \cite{ABL21} Theorem~2.3 directly; $a_{\mathrm{eff}} = 1 - \beta$ for composite $N = d_1 a_0$ with $d_1 \asymp N^\beta$ via Atkin--Lehner $W_r$ plus 1-step smooth spectral large sieve routing $d_1$ onto the $n$-side; and $a_{\mathrm{eff}} = 0$ for $N^{\eta_0(\eta_1)}$-smooth $N$ via Proposition~\ref{prop:smooth-ls}(2)), the four terms of \cite{ABL21} Theorem~2.3 compare against target $2 + t$ (at $q = \frac{1}{2}$) as:
+\begin{itemize}
+\item Term~1 ($a^{2\theta_{\mathrm{KS}}} C S (R S)(C + R D)$): $a_{\mathrm{eff}}\Theta + (1 + 4t) - (2 + t) = a_{\mathrm{eff}}\Theta + 3t - 1 < 0$;
+\item Term~2 ($a^{2\theta_{\mathrm{KS}}} a S \cN_{\mathrm{kl}} R$): $a_{\mathrm{eff}}\Theta + (1 + 4t) - (2 + t) = a_{\mathrm{eff}}\Theta + 3t - 1 < 0$;
+\item Term~3 ($C^2 D S \sqrt{R(RS + \cN_{\mathrm{kl}})}$): $(\frac{3}{2} + \frac{5}{2} t) - (2 + t) = \frac{3}{2} t - \frac{1}{2} < 0$;
+\item Term~4 ($D^2 \cN_{\mathrm{kl}} R$): $(1 + 3t) - (2 + t) = 2t - 1 < 0$.
+\end{itemize}
+All four inequalities hold simultaneously on $\alpha_2 = \frac{1}{2}$ (and uniformly for all $q \le \frac{1}{2}$ in the transition band near $N^{1/2}$) if and only if
+\[
+t \;<\; \frac{1 - a_{\mathrm{eff}}\Theta}{3} \;\Longleftrightarrow\; \alpha_1 \;>\; 1 - \frac{1 - a_{\mathrm{eff}}\Theta}{3}.
+\]
+Plugging in $a_{\mathrm{eff}} = 1$ (all even $N$), $a_{\mathrm{eff}} = \frac{2}{3}$ ($\beta = \frac{1}{3}$), $a_{\mathrm{eff}} = \frac{1}{2}$ ($\beta = \frac{1}{2}$), and $a_{\mathrm{eff}} = 0$ (smooth $N$) gives the exact cutoffs $\alpha_1 > \frac{71}{96}, \frac{103}{144}, \frac{45}{64}, \frac{2}{3}$ respectively, with residual 1D gap lengths $\frac{7}{96}, \frac{7}{144}, \frac{7}{192}, 0$ and 1D coverages $\frac{89}{96}, \frac{137}{144}, \frac{185}{192}, 1$. (Under Remark~\ref{rem:sw}'s Siegel--Walfisz extension on $(b_1, N) = 1$, taking $\Delta = (\log N)^{-B_0}$ preserves \textup{(A2)} on $b_1$ since $g_2 = 1$ and forces $n_2 = 1$ directly without \cite{ABL21} Prop.~4.1 $e^2$-splitting, yielding $O_{\eps, A}(N (\log N)^{-A})$ on the same upper ranges.) Every inequality and boundary of this four-rung ladder is certified in Lean (\texttt{BalancedWall.lean}) and in \code{checks/verify_smooth_shifted_bilinear.py} (\texttt{[TEST 3a]}). \hfill$\square$
+\end{itemize}
+
+\section{Sharpness and Quantitative Method Barriers}\label{sec:barriers}
+
+\subsection{The \texorpdfstring{$(1/4)^4$}{(1/4)\^{}4} Structural Barrier in Theorem~\ref{thm:liouville}}\label{sec:barrier-thm1}
+
+Why does Theorem~\ref{thm:liouville} stop at $\delta^3 N (\log N)^2$ rather than $O(\delta^4 N (\log N)^2)$ or $O_{\delta, A}(N (\log N)^{-A})$? The sole bottleneck is the balanced four-factor configuration $\beta = (\frac{1}{4}, \frac{1}{4}, \frac{1}{4}, \frac{1}{4})$ at $(\alpha_1, \alpha_2) = (\frac{1}{4} + \frac{\delta}{4}, \frac{1}{4} + \frac{3\delta}{4})$ ($Q = \frac{1}{2} + \delta$). As formally certified for all $0 < \delta \le \frac{1}{100}$ and $0 \le \Theta \le \frac{7}{32}$ in Lean (\texttt{quarter\_power\_four\_barrier}) and numerically tabulated in Table~\ref{tab:quarter-barrier} (\code{checks/verify_smooth_shifted_bilinear.py} \texttt{[TEST 2d]}), every peer-reviewed dispersion, spectral, and trilinear Kloosterman engine has strictly positive excess at $(1/4)^4$---\emph{even under the Ramanujan--Petersson limit $\Theta = 0$}.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.44\textwidth}cc@{}}
+\toprule
+Engine & Obstruction at $(1/4)^4$, $(\alpha_1, \alpha_2) = (\frac{1}{4}+\frac{\delta}{4}, \frac{1}{4}+\frac{3\delta}{4})$ & Excess ($\Theta = \frac{7}{32}$) & Excess ($\Theta = 0$) \\
+\midrule
+\textup{NA-BFI-3} (\cite{BFI86} \S10) & $t = 1/4 > 1/6 - \frac{4+2\Theta}{6(1-\Theta)}\delta$ & $+0.08712$ & $+0.08600$ \\
+\textup{NA-BFI Thm~1} (\cite{BFI86} \S8) & $t = 1/4 < \alpha_1$ and $t = 1/2 > \frac{1-\alpha_1}{2}$ & $+0.00100$ & $+0.00100$ \\
+\textup{NA-BFI Thm~5*} (\cite{BFI86} \S12) & $m = 1/4 < \max(\alpha_2, \frac{2\alpha_1 + \Theta(\alpha_2+1)}{2+\Theta})$ & $+0.09979$ & $+0.00300$ \\
+\textup{NA-BFI Thm~4} (\cite{BFI86} \S11) & $n + l = 1/2 < Q = 1/2 + \delta$ fails (11.8) & $+0.00400$ & $+0.00400$ \\
+\cite{MayIII} Prop.~5.4 & $M = 1/4 > \min(\alpha_1 - 4\delta, \frac{\alpha_2}{2} - 2\delta)$ & $+0.13150$ & $+0.13150$ \\
+Prop.~\ref{prop:na-m83} (\textup{NA-Maynard-8.3}) & $K = 1/2, L = 1/4 \implies K + 4L + Q = 2 + \delta > 57/32$ & $+0.22275$ & $+0.22275$ \\
+\cite{BC18} \textup{Type I $\times$ Type I} & $+\frac{17}{80} + \frac{7}{10}\delta$ & $+0.21530$ & $+0.21530$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact excesses at $(1/4)^4$ evaluated at $\delta = 1/250$ under both Kim--Sarnak ($\Theta = 7/32$) and Ramanujan ($\Theta = 0$).}\label{tab:quarter-barrier}
+\end{table}
+
+Thus, pushing Theorem~\ref{thm:liouville} past $\delta^3 N (\log N)^2$ (even for $N = 2^m$) requires a genuinely new method capable of canceling four-prime products $p_1 p_2 p_3 p_4 \equiv N \pmod{v_1 v_2}$ with $p_i \asymp v_j \asymp N^{1/4}$, which lies beyond current Kuznetsov/Deligne technology even assuming Selberg's eigenvalue conjecture.
+
+\subsection{The 1D Balanced-Wall Barrier \texorpdfstring{$[\frac{2}{3}, \frac{71}{96}] \times \{\frac{1}{2}\}$}{[2/3, 71/96] x \{1/2\}} in Theorem~\ref{thm:balanced} (All Even \texorpdfstring{$N$}{N})}\label{sec:barrier-thm2}
+
+While every off-line point $\alpha_2 \neq \frac{1}{2}$ is unconditionally covered for all even $N$ by Proposition~\ref{prop:offline}, on the balanced line $\alpha_2 = \frac{1}{2}$ ($A_2 \asymp B_2 \asymp N^{1/2}$) the residual 1D interval $\cI_{\mathrm{All}} = [\frac{2}{3}, \frac{71}{96}] \times \{\frac{1}{2}\}$ (of length $\frac{7}{96}$) is locked for general even $N$ (in particular $N = 2p$ with $p$ prime) by a sharp wall of exact obstructions (certified in Lean in \texttt{BalancedWall.lean} and in \code{checks/verify_smooth_shifted_bilinear.py} \texttt{[TEST 3c]}):
+\begin{itemize}
+\item \textbf{Bombieri--Vinogradov / Multiplicative Large Sieve (Proposition~\ref{prop:offline}):} Stops strictly at $Q = A_2 = N^{1/2}$ ($\alpha_2 = \frac{1}{2}$).
+\item \textbf{Selberg--Hooley / Weil's bound:} Stops strictly at $\alpha_1 < \frac{2}{3}$.
+\item \textbf{Elementary trilinear CS + Weil:} At $(\frac{2}{3}, \frac{1}{2})$, caps at $\alpha_2 < \frac{4}{9}$ (an $\alpha_2$-gap of $+\frac{1}{18}$, corresponding to dispersion deficit $+\frac{1}{12}$).
+\item \textbf{Bettin--Chandee~\cite{BC18} Theorem~1 (\textup{Type I $\times$ Type I}):} At $\alpha_2 = \frac{1}{2}$, the direct \textup{BC-TI$\times$TI} condition $19\alpha_1 + 7 < 17$ caps at $\alpha_1 < \frac{10}{19} \approx 0.5263$ (note that $\frac{17}{33}$ is only the symmetric $\alpha_1 = \alpha_2$ limit), leaving a deficit of $+\frac{2}{15}$ at $(\frac{2}{3}, \frac{1}{2})$. Substituting Bettin--Chandee into \cite{BFI86} \S13 at $(\frac{71}{96}, \frac{1}{2})$ fails by deficit $+\frac{71}{160}$ (even if $d = n_2 - n_1$ is treated as fixed outside).
+\item \textbf{Cauchy--Schwarz + 1D Poisson in $a_1$:} Hits dual length $H = N^{1/3}$ at $(\frac{2}{3}, \frac{1}{2})$, saving nothing past $\min(\alpha_2, 1-\alpha_2) \ge \frac{\alpha_1}{2}$.
+\item \textbf{Ternary-divisor methods (\cite{MayIII} Prop.~5.4, \cite{MayI} Lemma~20.7):} Require three smooth factors on the product side and stop at $\frac{4}{7} < \frac{2}{3}$ and $\frac{6}{11} < \frac{2}{3}$ respectively.
+\item \textbf{Exact Kim--Sarnak tie:} On \cite{BFI86} \S13 + \cite{ABL21} Theorem~2.3, $\Theta + 3(1 - \frac{71}{96}) = \frac{7}{32} + \frac{75}{96} = 1$ identically. Shrinking $\cI_{\mathrm{All}} = [\frac{2}{3}, \frac{71}{96}] \times \{\frac{1}{2}\}$ for all even $N$ therefore requires either a breakthrough on the Kim--Sarnak exponent $\Theta < \frac{7}{32}$ (note that $\Theta \to 0$ collapses $\frac{71}{96} \to \frac{2}{3}$) or a genuinely new trilinear mechanism beyond current literature.
+\end{itemize}
+
+\section{Prior-Art Positioning, Scope Caveats, and Formal Verification}\label{sec:formal}
+
+\subsection{Prior-Art Positioning and Scope Caveats}\label{sec:prior-art}
+
+\begin{enumerate}
+\item \textbf{Bombieri--Friedlander--Iwaniec~\cite{BFI86} and Fouvry~\cite{Fou85}:} \cite{BFI86} proved dispersion theorems for fixed $a = O(1)$ (used for primes in APs up to $4/7$ for well-factorable weights and $1/2 + \delta$ for individual/factored moduli, and for the classical Titchmarsh divisor problem $\sum_{p \le x} \tau(p - a)$), while Fouvry~\cite{Fou85} evaluated $\sum_{x^{2/3+\eps} < q < x^{1-\eps}} |\Delta(\tau_2; q, a)| \ll_A x (\log x)^{-A}$ for fixed small $a$. Proposition~\ref{prop:na-bfi} transfers \cite{BFI86} Theorems~1, 3, 4, 5*, 6, 7* to large smooth shifts $a = N$ ($P^+(N) \le N^{\eta_0}$) via the finite $k$-step smooth spectral large sieve (Proposition~\ref{prop:smooth-ls}), improving \cite{BFI86} Theorem~3's slope from $-\frac{4}{3}$ to $-\frac{71}{75}$ and upgrading \cite{BFI86} Theorem~5* via Kim--Sarnak from $Q^{1/2} R$ ($3/8$ at the balanced corner) to $\frac{2r + \Theta(q+1)}{2 + \Theta}$ ($99/284$); meanwhile Theorem~\ref{thm:balanced} treats the large shift $a = N$ on the balanced Bombieri--Vinogradov wall $\alpha_2 = \frac{1}{2}$ of $a_1 b_1 + a_2 b_2 = N$ ($89/96$ for all even $N$, $100\%$ for smooth even $N$).
+\item \textbf{Assing--Blomer--Li~\cite{ABL21} and Shifted Divisor Literature~\cite{Lin61,Dra17,Top18}:} Assing--Blomer--Li~\cite{ABL21} introduced Theorem~2.3 for quintilinear Kloosterman sums with arbitrary shift $a$ and proved uniform Titchmarsh asymptotics $\sum_{p \le x} \tau(p - a)$ for large $a$. Theorem~\ref{thm:balanced} applies \cite{ABL21} Theorem~2.3 and Proposition~4.1 inside \cite{BFI86} \S13 on the balanced line $\alpha_2 = \frac{1}{2}$ of $a_1 b_1 + a_2 b_2 = N$ (complementing classical Bombieri--Vinogradov / Multiplicative Large Sieve off the balanced line), achieving $89/96$ coverage of the balanced line for all even $N$ and $100\%$ for smooth even $N$.
+\item \textbf{Maynard~I--III~\cite{MayI,MayIII}:} \cite{MayI} Proposition~8.3 treats trilinear convolutions modulo unfactored $q \sim Q$ for fixed $a = O(1)$, while \cite{MayIII} Proposition~5.4 and Lemma~6.2 are already uniform in $a$. Proposition~\ref{prop:na-m83} gives a self-contained transfer of \cite{MayI} Proposition~8.3 to \emph{all} $0 < |a| \le x$ (no smoothness required), and the proof of Theorem~\ref{thm:liouville} combines \cite{MayIII} Lemma~6.2 and Proposition~5.4 with the exact Linnik $k = 7$ identity and global main-term telescoping to eliminate all $\log(1/\delta)$ losses.
+\item \textbf{Honest Scope Caveats:}
+\begin{itemize}
+\item Theorem~\ref{thm:liouville} and Corollary~\ref{cor:lambda} require $P^+(N) \le N^{\eta_0(\delta)}$; for general unfactorable even $N$ (such as $N = 2p$), our current techniques do not achieve $o(N (\log N)^2)$ at $U_0 = N^{1/2 - \delta}, V_0 = N^{1/2 + \delta}$, leaving a macroscopic uncovered proportion ($\frac{3}{5} + O(\delta)$ of the trivial bound).
+\item Theorem~\ref{thm:liouville} does \emph{not} break the parity barrier or prove Binary Goldbach; it bounds a balanced divisor-weighted reflection of $\lambda$ above $\sqrt{N}$ up to $O(\delta^3 N (\log N)^2)$, leaving the full sum over all scales $U_0 \in [N^{1/8}, \sqrt{N}]$ and the balanced $(1/4)^4$ barrier open.
+\end{itemize}
+\end{enumerate}
+
+\subsection{Formal Verification, Computational Checks, and AI Disclosure}\label{sec:formal-verif}
+
+The accompanying folder ships two independent verification layers alongside this paper:
+
+\begin{enumerate}
+\item \textbf{Lean 4.32.1 + Mathlib v4.32.1 formalization (\code{lean/SmoothShiftedBilinear}):} Two kernel-checked modules with zero \code{sorry}, \code{admit}, custom \code{axiom}, or \code{native_decide} (every declaration audited by \code{lean/Audit.lean} depends solely on subsets of \code{[propext, Classical.choice, Quot.sound]}):
+\begin{itemize}
+\item \code{SmoothShiftedBilinear.BalancedWall} (24 audited theorems): exact inductive invariants and $(7/25)^{j-1}$ geometric contraction of Proposition~\ref{prop:smooth-ls}(1) (\code{prop21_rec_invariants}); the exact four-rung 1D balanced-wall ladder of Theorem~\ref{thm:balanced} (\code{bfi13_balanced_threshold_iff}, \code{balanced_ladder_all_even}, \code{balanced_ladder_composite_third}, \code{balanced_ladder_semiprime_half}, \code{balanced_ladder_smooth}, plus direct Proposition~\ref{prop:smooth-ls}(2) certification \code{na_abl23_plus_smooth_balanced}); exact Section~\ref{sec:barrier-thm2} obstructions (\code{bc_tixti_cap_half}, \code{bc_tixti_deficit_on_gap}, \code{ks_tie_all_even}, \code{cs_weil_gap_half}); the upgraded \textup{NA-BFI Thm~5*} corner $99/284 < 3/8$ and $q + 2r < 1$ counterexample (\code{naBfi5_corner_99_284}, \code{naBfi5_corner_strict_saving}, \code{naBfi5_counterexample_q_add_2r_ge_1}); parametric Section~\ref{sec:barrier-thm1} $(1/4)^4$ barriers across all $0 < \delta \le \frac{1}{100}$ and $0 \le \Theta \le \frac{7}{32}$ (\code{quarter_power_four_barrier}, \code{bc_quarter_barrier_pos}); and Proposition~\ref{prop:na-m83}'s exact $N_0$-independent cancellation and full Lemma~18.7 $d_0^{-7/64}$-contraction (\code{prop23_n0_cancellation}, \code{prop23_ks_factor_eq}, \code{prop23_lemma18_7_cancellation}, \code{prop23_lemma18_7_d0_contraction}).
+\item \code{SmoothShiftedBilinear.ParityCounterexample} (11 audited theorems): exact elementary proof of the Remark~\ref{rem:sw} counterexample for $N \equiv 2 \pmod 8$, proving $\alpha(a_1)\beta_1(b_1) = \chi_4(N/2) = +1$ on all odd $a_1$, even $b_1$, $8 \mid a_2$ solutions (\code{remark15_bias_eq_one}) and non-negativity across all $8 \mid a_2$ solutions (\code{remark15_product_nonneg_on_eight_dvd}), exact periodic cancellation of $\beta_1$ in every arithmetic progression (\code{remark15_beta1_even_mod_zero}, \code{remark15_beta1_odd_period_involution}, \code{remark15_beta1_odd_block_sum_zero}), and proof that $(b_1, N) = 1$ forces $g_2 = 1$ and eliminates the counterexample (\code{remark15_coprime_forces_g2_eq_one}, \code{remark15_coprime_eliminates_counterexample}).
+\end{itemize}
+\item \textbf{Standalone Python verification (\code{checks/verify_smooth_shifted_bilinear.py}):} Pure standard-library script verifying all exact rational identities, $3{,}526$ Proposition~\ref{prop:na-m83} polytope cases, $40$ exact $p$-adic Kloosterman DP pairs, $2{,}988$ \textup{T7+} points, full-continuum interval-arithmetic branch-and-bound across $\alpha_1 \in [2\delta, \frac{1}{4}+\frac{\delta}{2}]$ ($0$ survivors across all three complement intervals; $100\%$ canonical confinement across all three critical bands), $323$ exact off-line power-saving points, and finite-$N$ sanity tests.
+\end{enumerate}
+
+The analytic steps (spectral trace formulas, dispersion decompositions, sieve asymptotics, and cited published theorems of Table~\ref{tab:inputs}) are written proofs only and are not formalized in Lean.
+
+\medskip
+\noindent\textbf{AI Disclosure.}
+This manuscript, its proofs, its Lean formalization, and its Python verification script were produced with substantial assistance from AI systems. All review to date has been performed by AI systems (including an independent hostile audit against the primary published sources); no human specialist has refereed this work. The 35 Lean declarations in \texttt{lean/SmoothShiftedBilinear} are kernel-checked; the surrounding analytic proofs are not machine-checked.
+
+\begin{thebibliography}{99}
+
+\bibitem{ABL21}
+E.~Assing, V.~Blomer and J.~Li, \emph{Uniform Titchmarsh divisor problems}, Adv.\ Math.\ \textbf{393} (2021), 108076; arXiv:2005.13915.
+
+\bibitem{AL70}
+A.~O.~L.~Atkin and J.~Lehner, \emph{Hecke operators on $\Gamma_0(m)$}, Math.\ Ann.\ \textbf{185} (1970), 134--160.
+
+\bibitem{BC18}
+S.~Bettin and V.~Chandee, \emph{Trilinear forms with Kloosterman fractions}, Adv.\ Math.\ \textbf{328} (2018), 1234--1262.
+
+\bibitem{BHM07}
+V.~Blomer, G.~Harcos and P.~Michel, \emph{A Burgess-like subconvex bound for twisted $L$-functions} (with Appendix~2 by Z.~Mao), Forum Math.\ \textbf{19} (2007), 61--105.
+
+\bibitem{Bom65}
+E.~Bombieri, \emph{On the large sieve}, Mathematika \textbf{12} (1965), 201--225.
+
+\bibitem{BFI86}
+E.~Bombieri, J.~B.~Friedlander and H.~Iwaniec, \emph{Primes in arithmetic progressions to large moduli}, Acta Math.\ \textbf{156} (1986), 203--251.
+
+\bibitem{Del74}
+P.~Deligne, \emph{La conjecture de Weil.~I}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{43} (1974), 273--307.
+
+\bibitem{DI82}
+J.-M.~Deshouillers and H.~Iwaniec, \emph{Kloosterman sums and Fourier coefficients of cusp forms}, Invent.\ Math.\ \textbf{70} (1982), 219--288.
+
+\bibitem{Dra17}
+S.~Drappeau, \emph{Sums of Kloosterman sums in arithmetic progressions, and the error term in the dispersion method}, Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{114} (2017), 684--732.
+
+\bibitem{Est61}
+T.~Estermann, \emph{On Kloosterman's sum}, Mathematika \textbf{8} (1961), 83--86.
+
+\bibitem{Fou85}
+\'E.~Fouvry, \emph{Sur le probl\`eme des diviseurs de Titchmarsh}, J.\ Reine Angew.\ Math.\ \textbf{357} (1985), 51--76.
+
+\bibitem{Hooley57}
+C.~Hooley, \emph{An asymptotic formula in the theory of numbers}, Proc.\ London Math.\ Soc.\ (3) \textbf{7} (1957), 396--413.
+
+\bibitem{Iw02}
+H.~Iwaniec, \emph{Spectral Methods of Automorphic Forms}, 2nd ed., Grad.\ Stud.\ Math.\ \textbf{53}, Amer.\ Math.\ Soc., Providence, RI, 2002.
+
+\bibitem{KS03}
+H.~H.~Kim, \emph{Functoriality for the exterior square of $\mathrm{GL}_4$ and the symmetric fourth of $\mathrm{GL}_2$} (with Appendix~1 by D.~Ramakrishnan and Appendix~2 by H.~H.~Kim and P.~Sarnak), J.\ Amer.\ Math.\ Soc.\ \textbf{16} (2003), 139--183.
+
+\bibitem{Lin61}
+Yu.~V.~Linnik, \emph{The Dispersion Method in Binary Additive Problems}, Transl.\ Math.\ Monogr.\ \textbf{4}, Amer.\ Math.\ Soc., Providence, RI, 1963 (Russian original, 1961).
+
+\bibitem{MayI}
+J.~Maynard, \emph{Primes in arithmetic progressions to large moduli~I: Fixed residue classes}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{306} (2025), no.~1542; arXiv:2006.06572.
+
+\bibitem{MayIII}
+J.~Maynard, \emph{Primes in arithmetic progressions to large moduli~III: Uniform residue classes}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{306} (2025), no.~1544; arXiv:2006.08250.
+
+\bibitem{Shiu80}
+P.~Shiu, \emph{A Brun--Titchmarsh theorem for multiplicative functions}, J.\ Reine Angew.\ Math.\ \textbf{313} (1980), 161--170.
+
+\bibitem{Top18}
+B.~Topacogullari, \emph{The shifted convolution of generalized divisor functions}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2018}, no.~24, 7681--7724.
+
+\bibitem{Vin65}
+A.~I.~Vinogradov, \emph{The density hypothesis for Dirichlet $L$-series}, Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{29} (1965), 903--934.
+
+\bibitem{Weil48}
+A.~Weil, \emph{On some exponential sums}, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{34} (1948), 204--207.
+
+\end{thebibliography}
+
+\end{document}

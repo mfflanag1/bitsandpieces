@@ -1,0 +1,101 @@
+================================================================================
+SUITE 1 [Theorem A]: Upgraded Physical Pair-Free Barrier A_{3,z}^{orb}
+================================================================================
+  [1A] Lemma A1 (x=1e12, delta=0.08): rel_err = 3.581e-15 | rho_2 factor-of-2 rel_err = 9.308e-16
+       delta_crit = 0.092034; at delta=0.08: c3(0.08)=2.2490, c3(0.16)=0.7528,
+       c3(0.08)*c3(0.16) = 1.6930 > 1, asymp max(p(n)+p(N-n)) = 0.8783 < 1.
+  [1B] q=1 Chebyshev bias diagnostic (N=200000, z=5, pi_int=17760):
+       Raw analytic c_3:  |c*-1| = 0.04502, max|psi-psi_P|/sqrt(N) = 1.816
+       Repaired bg tilde: |c*-1| = 0.00019, max|psi-psi_P|/sqrt(N) = 0.219
+  [1C] N=100000 (pi=9592, z=3): |A|=9592, R(A;N)=0 (R(P;N)=1620, R(A_ind;N)=1826), 100% lam=-1
+       max_orb_sum=0.9531, c*=1.0229, BV((q,3)=1)=4.823 N/L, Eq(4.1)_err=2.91e-11
+       [GRH] collar max|psi|/sqrt(N): P=4.419 vs A_orb=10.858
+       W=6 U^2 diff=0.3486 | nilseq (quad/cub/Heis)=(0.0111, 0.0116, 0.0113)
+       K=40 centres sum ratio=1.0035 | M=1.4N check: trunc=1.0483 vs full=0.4232 (pred 3/7=0.4286)
+       Cov Parseval (p=317): Cov_anti L2=0.000218 (err=6.51e-19), Cov_sym L2=0.003328 >= floor 0.002897 (15.2x Cov_anti)
+  [1C] N=131072 (pi=12251, z=3): |A|=12251, R(A;N)=0 (R(P;N)=1498, R(A_ind;N)=2286), 100% lam=-1
+       max_orb_sum=0.9316, c*=1.0228, BV((q,3)=1)=4.823 N/L, Eq(4.1)_err=7.28e-12
+       [GRH] collar max|psi|/sqrt(N): P=4.071 vs A_orb=7.602
+       W=6 U^2 diff=0.3849 | nilseq (quad/cub/Heis)=(0.0047, 0.0065, 0.0065)
+       K=40 centres sum ratio=0.9926 | M=1.4N check: trunc=0.9850 vs full=0.3973 (pred 3/7=0.4286)
+       Cov Parseval (p=367): Cov_anti L2=0.000147 (err=1.90e-19), Cov_sym L2=0.002582 >= floor 0.002299 (17.5x Cov_anti)
+       [S_mod major-arc check, ell=3]: |S_P3(1/3) - naive|=12145.5 (N^0.75=6888.6) -> |S_P3 - S_mod|=33.8 (Re_diff=0.0)
+       [S_mod major-arc check, ell=5]: |S_P3(1/5) - naive|=6129.2 (N^0.75=6888.6) -> |S_P3 - S_mod|=72.5 (Re_diff=49.8)
+  SUITE 1 PASSED (5.20s).
+
+================================================================================
+SUITE 2 [Theorem B]: Signed Ihara-Bass Collapse & Exact Rank-1 Saturation
+================================================================================
+  [2A] Cleared-denom Signed Ihara-Bass det across 5 graphs: max_rel_err = 2.324e-14
+       K_{10,16}: +i*sqrt(9) present (mult=6, dist=9.64e-16); +i*sqrt(15) ABSENT (dist=0.7713)
+       Rank-deficient K_{10,16}: rho(B)=3.872983 == sqrt(15) > Ramanujan radius 3.408658; Star K_{1,5}: B^2 == 0
+  [2B] Exact Tr(B^{2r}) polynomial (r=1..4 on K_{12,12}, K_{10,16}): max_rel_err = 0.000e+00
+       Part 2 Tr(B^4) on trimmed graph (|E|=122): direct=928.0 == formula=928.0
+  [2C] Matrix 64x128 (4 U0 V0 = 2^15): lam=(s1=0.2143, r16=0.2173, rho=0.1221)
+       g_tower=(s1=1.000000, r4=1.000000, r16=1.000000, rho=1.000000) | f_8 odd=(s1=1.000000, rho=1.000000)
+       4 U0 V0 <= 2^{k-1} sharpness counterexample [64,128)x[256,512): 4866/16384 fails, s1/sqrt(mn)=0.563125
+       3-Tensor (8 A B V = 2^15): g_tower flat=1.000000 vs lam flat=0.4073
+       8 A B V <= 2^{k-1} sharpness counterexample k=10 (4,4,7): 19/112 fails, flat=0.8092
+  SUITE 2 PASSED (0.73s).
+
+================================================================================
+SUITE 3 [Theorem C]: Hybrid Odd-Prime-Exact Multiplicative Adversary g_{P0, chi}
+================================================================================
+  [3A] Exact Fraction check of P(p^r | 2^k - uv) == (p-1)/p^{r+1} & mu_p(chi) (p=3,5,7): EXACT (0 error)
+  [3B] Hybrid Adversary g_{P0, chi} on 128x128 odd box at N=2^18 (L^-5 = 3.308e-06):
+       P0= 13 (chi_8   ): defects=0, pt_err=0.0e+00, ram_err=0.0e+00 | Ray=0.7839 (exact_prod=0.7857, naive=0.7500), s1/triv=0.7933, univ_LB=0.1786
+       P0= 13 (chi_2^18): defects=0, pt_err=3.4e-15, ram_err=1.6e-16 | Ray=0.4920 (exact_prod=0.4939, naive=0.4017), s1/triv=0.5306, univ_LB=0.1786
+       P0= 47 (chi_8   ): defects=0, pt_err=0.0e+00, ram_err=0.0e+00 | Ray=0.5632 (exact_prod=0.5564, naive=0.5229), s1/triv=0.5726, univ_LB=0.0946
+       P0= 47 (chi_2^18): defects=0, pt_err=3.4e-15, ram_err=1.6e-16 | Ray=0.3823 (exact_prod=0.3800, naive=0.3053), s1/triv=0.4181, univ_LB=0.0946
+       P0=101 (chi_8   ): defects=0, pt_err=0.0e+00, ram_err=0.0e+00 | Ray=0.4882 (exact_prod=0.4923, naive=0.4619), s1/triv=0.4990, univ_LB=0.0699
+       P0=101 (chi_2^18): defects=0, pt_err=3.4e-15, ram_err=1.6e-16 | Ray=0.3154 (exact_prod=0.3162, naive=0.2533), s1/triv=0.3483, univ_LB=0.0699
+  [3B-width] Sharpness of min(m,n) >= L^4(log P0)^7 (U={5,7}, n=8192, P0=7, chi_8): Ray=0.875000 (7/8) vs Eq.(5.5)=0.785714 (11/14), perm_err=0.0893
+  [3C] Macroscopic P0 = N^{1-eps} BV Dichotomy (N=2^18, 32x256 odd box, 2*C(chi_8)/L = 0.3387, C(chi_8)=2.1131):
+       P0=11585 (N^0.75): diff_Ray=0.3250 vs BV_pred=0.3387 | s1(g_P0)/triv=0.3726 vs s1(lam)/triv=0.2315 (ray_lam=+0.0100)
+       P0=40342 (N^0.85): diff_Ray=0.2756 vs BV_pred=0.3387 | s1(g_P0)/triv=0.3326 vs s1(lam)/triv=0.2315 (ray_lam=+0.0100)
+  SUITE 3 PASSED (6.67s).
+
+================================================================================
+SUITE 4 [Theorem D Part 1]: Takagi Unitary Factorization & K_off^{(p)} Isometry
+================================================================================
+  [4A] Verified across ALL 22 primes 5 <= p <= 89 (p=5 at N=2502; all 21 primes 7<=p<=89 at N=2500):
+       max ||U_tilde^* U_tilde - I|| = 9.970e-14
+       max ||M^(p) - (p/(p-1)) U^T D U|| = 2.797e-16
+       max ||M0^* M0 - (I - bar(c) c^T)|| = 9.803e-14
+       max SVD error vs exact (p/(p-1), p/(p-1)^2) = 5.640e-14
+  [4B] At p=89: top 86 SVs of K_off^(89) in [0.99988, 1.02283] (Weyl [0.99987, 1.02286], p/(p-1)=1.01136); min SV = 0.01136
+  SUITE 4 PASSED (0.23s).
+
+================================================================================
+SUITE 5 [Theorem D Part 2]: 617-Char Real PARI/GP Z_tau & Z_tau^high + True FFT
+================================================================================
+  [5A] PARI/GP zero archive loaded (mult_err=1.17e-15, conj_err=1.20e-15):
+       Total q<=100: 1816 | q<=50: 471 | collar q in (50,100]: 1345
+       9 collar primes [53..89]: 617 chars (608 complex + 9 real), 190,036 pairs (168,636 distinct-modulus q1!=q2)
+  [5B] Prime-collar Z_tau^(Lam_II) (617 chars, N=2500, T=50.0, N/L^2=40.84, col_scale=1.2591):
+       J(N) [DFI sum_all=1]: true=+9.75 (+0.24x) -> Z_tau=+621.89 (+15.23x N/L^2!)
+       J(N) [collar sum=1 ]: true=+12.28 (+0.30x) -> Z_tau=+783.04 (+19.17x N/L^2!)
+       Off-N (20 centres, DFI): max|J_tau|=78.12 (1.91x), mean=33.45 -> spike=7.96x max
+       Moments |Phi0|^m across 617 chars (mean | sum | ratio):
+         m=2: mean 4622.8 -> 4565.4 | sum 2852260.2 -> 2816871.1 | ratio=0.98759
+         m=3: mean 426049.8 -> 410747.8 | sum 262872714.3 -> 253431388.7 | ratio=0.96408
+         m=4: mean 44411686.1 -> 41423786.6 | sum 27402010298.1 -> 25558476349.7 | ratio=0.93272
+       Self-GUE (quad_err=5.61e-14): 0.05962 -> 0.05964 (diff=+0.000022)
+       Cross-L 168,636 q1!=q2 pairs: 0.89397 -> 0.89389 (diff=-0.000079); same-p: 0.88696 -> 0.89081
+       a-twisted attenuation: a=3: 0.978 (sinc^2=0.937), a=7: 0.821 (sinc^2=0.812), a=13: 0.693 (sinc^2=0.693), a=37: 0.476 (sinc^2=0.469)
+  [5C] Low-zero-preserving Z_tau^high (|gamma| >= 5.0 ONLY, 617 chars):
+       Untwisted sum 1/(1/4+g^2): true=1194.56 -> Z_tau=1230.39 (rel=0.02999) -> Z_tau^high=1194.88 (rel=0.00027)
+       Twisted cos(g log 7):      true=198.27 -> Z_tau=247.02 (rel=0.24585) -> Z_tau^high=196.49 (rel=0.00902)
+       Rank-2 Jacobi J(N; Z_tau^high) [DFI]: +266.79 (+6.53x N/L^2) vs off-N max=62.02; [collar]: +335.92 (+8.23x N/L^2)
+  [5D] Composite-collar all-g coupling (q in (50,100], U=V=13, 1,816 PARI/GP chars):
+       Small-q* (q*<=50) induced share [DFI] = -9.08 (-0.22x N/L^2)
+       Full all-g Z3_comp [DFI]:    true=+116.24 (+2.85x) -> Z_tau(q*>50 ONLY)=+1163.92 (+28.50x N/L^2!)
+       Full all-g Z3_comp [collar]: true=+146.36 (+3.58x) -> Z_tau(q*>50 ONLY)=+1465.51 (+35.88x N/L^2!)
+  [5E] Genuine FFT Minor-Arc L^2 CS Floor vs 0.5*||Lam_II||_2*||Lam||_2 proxy (arc width Q_maj/(qN)):
+       N= 40000 (U=V=14, Q_maj=112, maj_meas=0.411): true FFT minor-arc CS =  102125.1 (1.45x S(N)N) vs proxy 0.5*L2 =  230517.8 (3.27x S(N)N)
+       N=100000 (U=V=18, Q_maj=132, maj_meas=0.233): true FFT minor-arc CS =  382667.8 (2.17x S(N)N) vs proxy 0.5*L2 =  676654.8 (3.84x S(N)N)
+  SUITE 5 PASSED (29.60s).
+
+================================================================================
+ALL 5 SUITES PASSED CLEANLY (EXIT 0, TOTAL RUNTIME 42.49s <= 180s).
+================================================================================

@@ -1,0 +1,68 @@
+import RoughChen21040
+
+/-! Axiom audit of every headline declaration in `RoughChen21040`.
+Run after `lake build`: `lake env lean Audit.lean`.
+Each `#print axioms` must list only a subset of `[propext, Classical.choice, Quot.sound]`. -/
+
+set_option pp.fullNames true
+set_option pp.unicode.fun true
+
+-- Check statements of headline theorems
+#check @RoughChen21040.DispersionExponents.lemmaS1_shrinkage_exponents
+#check @RoughChen21040.DispersionExponents.lemma189_miracle_identity_neq
+#check @RoughChen21040.DispersionExponents.lemma189_miracle_identity_eq
+#check @RoughChen21040.DispersionExponents.theoremB_exceptional_factor_preserved
+#check @RoughChen21040.DispersionExponents.theoremB_term2_dominated_by_term1
+#check @RoughChen21040.DispersionExponents.theoremB_monotonicity_exponents
+#check @RoughChen21040.DispersionExponents.theoremB_universal_ceiling
+#check @RoughChen21040.DispersionExponents.way1_naive_DI82_fails_at_fifth
+#check @RoughChen21040.DispersionExponents.theoremB_five_terms_margin_at_fifth
+#check @RoughChen21040.DispersionExponents.theoremB_eliminates_critical_witnesses
+#check @RoughChen21040.DispersionExponents.theoremA_factored_reduction
+#check @RoughChen21040.DispersionExponents.corollaryA1_absval_reduction
+#check @RoughChen21040.DispersionExponents.prop41_all_terms_hold
+#check @RoughChen21040.DispersionExponents.prop41_small_t_regime
+#check @RoughChen21040.DispersionExponents.prop41_boundary_at_d0
+
+#check @RoughChen21040.CollarAndBarrier.collar_breaches_one_twelfth
+#check @RoughChen21040.CollarAndBarrier.collar_width_ratio
+#check @RoughChen21040.CollarAndBarrier.dMaxCollar_pos
+#check @RoughChen21040.CollarAndBarrier.collar_k_ge_8_eliminated
+#check @RoughChen21040.CollarAndBarrier.collar_k3_mayIII_prop54
+#check @RoughChen21040.CollarAndBarrier.collar_x1_gap_repair
+#check @RoughChen21040.CollarAndBarrier.collar_k4_extremal_boundary
+#check @RoughChen21040.CollarAndBarrier.barrier_bfi86_916_cap
+#check @RoughChen21040.CollarAndBarrier.barrier_witness_survives_all_engines
+#check @RoughChen21040.CollarAndBarrier.theorem2_strip_mark_multiplicity
+#check @RoughChen21040.CollarAndBarrier.theorem2_sieve_domains
+#check @RoughChen21040.CollarAndBarrier.theorem2_rough_chen_admissibility
+
+-- Axiom audit of all 27 headline theorems
+#print axioms RoughChen21040.DispersionExponents.lemmaS1_shrinkage_exponents
+#print axioms RoughChen21040.DispersionExponents.lemma189_miracle_identity_neq
+#print axioms RoughChen21040.DispersionExponents.lemma189_miracle_identity_eq
+#print axioms RoughChen21040.DispersionExponents.theoremB_exceptional_factor_preserved
+#print axioms RoughChen21040.DispersionExponents.theoremB_term2_dominated_by_term1
+#print axioms RoughChen21040.DispersionExponents.theoremB_monotonicity_exponents
+#print axioms RoughChen21040.DispersionExponents.theoremB_universal_ceiling
+#print axioms RoughChen21040.DispersionExponents.way1_naive_DI82_fails_at_fifth
+#print axioms RoughChen21040.DispersionExponents.theoremB_five_terms_margin_at_fifth
+#print axioms RoughChen21040.DispersionExponents.theoremB_eliminates_critical_witnesses
+#print axioms RoughChen21040.DispersionExponents.theoremA_factored_reduction
+#print axioms RoughChen21040.DispersionExponents.corollaryA1_absval_reduction
+#print axioms RoughChen21040.DispersionExponents.prop41_all_terms_hold
+#print axioms RoughChen21040.DispersionExponents.prop41_small_t_regime
+#print axioms RoughChen21040.DispersionExponents.prop41_boundary_at_d0
+
+#print axioms RoughChen21040.CollarAndBarrier.collar_breaches_one_twelfth
+#print axioms RoughChen21040.CollarAndBarrier.collar_width_ratio
+#print axioms RoughChen21040.CollarAndBarrier.dMaxCollar_pos
+#print axioms RoughChen21040.CollarAndBarrier.collar_k_ge_8_eliminated
+#print axioms RoughChen21040.CollarAndBarrier.collar_k3_mayIII_prop54
+#print axioms RoughChen21040.CollarAndBarrier.collar_x1_gap_repair
+#print axioms RoughChen21040.CollarAndBarrier.collar_k4_extremal_boundary
+#print axioms RoughChen21040.CollarAndBarrier.barrier_bfi86_916_cap
+#print axioms RoughChen21040.CollarAndBarrier.barrier_witness_survives_all_engines
+#print axioms RoughChen21040.CollarAndBarrier.theorem2_strip_mark_multiplicity
+#print axioms RoughChen21040.CollarAndBarrier.theorem2_sieve_domains
+#print axioms RoughChen21040.CollarAndBarrier.theorem2_rough_chen_admissibility

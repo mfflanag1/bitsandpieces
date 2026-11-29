@@ -1,0 +1,39 @@
+=== SUITE 1: Combinatorial & Graph-Trace Primitives (Section 2) ===
+  [1a] Lemma 2.1 exact Fraction block-compression & trace (N=16, 11, thinned 42; m=1,2): PASS
+  [1b] Lemma 2.2 & Lemma 2.4 exhaustive check (h=16>P0=5; 104 qual, 104 prim): PASS
+  [1c] Lemma 2.7 forest path-hitting (<2t marks, 200 random trees): PASS
+  [1d] Lemma 2.9 two-block rerooting (150 trials, 78 reversed-order hits): PASS
+  [1e] Lemma 2.13 finite-cylinder Mobius truncation & chain bound (150 families x 32 states x 3 t): PASS
+  [1f] Lemma 2.18 (max bad/(r*+1)=2.60<=10) & Lemma 2.19 exact percolation (160 cases): PASS
+
+=== SUITE 2: Sharp Lemma 2.21, Double Bonferroni, & Grid-Shift Averaging ===
+  [2a] Sharp Lemma 2.21 exact Fraction (300 trials, max/ub=0.4917<1): PASS
+  [2b] Lemma 2.16 Bonferroni (max_err=8.57e-16), binomial identity, & Active-Set: PASS
+  [2c] Truncation scales K_cut ~ B(log B)^2, r_C ~ B(log B)^2, r_Z ~ B(log B)^2 loglogB: PASS
+  [2d] Exact finite-X W/W^2 moments (X=1..2000) & Grid-Shift Averaging (err=0.0e+00): PASS
+  [2e] Non-periodic M_r probe (M<<Q_S=15015): mu1(128)=0.2403, mu1(256)=0.2396, max||Mr||/L0=0.0858: PASS
+
+=== SUITE 3: Parameter Regimes (I, II, III, III-Bilin) & Effective Analytic Chain ===
+  [3a] Regime I (Symmetric baseline):
+       Iwaniec-Eff=2.500000e-07, KMT13-Abel=4.426385e-04, z1=0.000377<0.005000, R_coeff=388.00, A_rad=1.99976, exc_exp=0.9774, loglogB0=8.000e+08
+  [3a] Regime II (Asymmetric th/2):
+       Iwaniec-Eff=1.475000e-05, KMT13-Abel=2.026447e-03, z1=0.004857<0.004994, R_coeff=38.00, A_rad=1.99686, exc_exp=0.7086, loglogB0=6.557e+08
+  [3a] Regime III (Sharp 1/9 headline):
+       Iwaniec-Eff=6.250000e-05, KMT13-Abel=8.541752e-03, z1=0.004883<0.004994, R_coeff=18.00, A_rad=1.99663, exc_exp=0.7070, loglogB0=1.136e+08
+  [3a] Regime III-Bilin (FC-Bilin):
+       Iwaniec-Eff=6.000000e-05, KMT13-Abel=8.094299e-03, z1=0.004947<0.004994, R_coeff=16.00, A_rad=1.99660, exc_exp=0.7032, loglogB0=1.290e+08
+  [3b-c] Effective KMT margins, 2-scale LP, Lemma 3.6 (b=4..24), Prop. 3.5 Abel (err=2.2e-15), sum(phi^-2)=3.3892<4: PASS
+
+=== SUITE 4: Theorem 4 — Sharp 1/9 Universal Architectural Barrier ===
+  [4a] r=2-uniform hypergraph bound: f_2^*=0.250000 (max random=0.249249): PASS
+  [4a] r=3-uniform hypergraph bound: f_3^*=0.148148 (max random=0.140888): PASS
+  [4a] r=4-uniform hypergraph bound: f_4^*=0.105469 (max random=0.083082): PASS
+  [4a] r=5-uniform hypergraph bound: f_5^*=0.081920 (max random=0.051190): PASS
+  [4a] r=6-uniform hypergraph bound: f_6^*=0.066980 (max random=0.033037): PASS
+  [4b] Exact ceilings (Iwaniec-Eff / KMT13-Abel):
+       Old  1/41 (2/41): Iw=1.592813e-05 (1/62782), KMT13=2.126528e-03 (4/1881)
+       Mid  1/21 (2/21): Iw=3.054181e-05 (1/32742), KMT13=4.077472e-03 (4/981)
+       Sharp 1/9  (2/9): Iw=6.794401e-05 (1/14718), KMT13=9.070295e-03 (4/441) [4.266x boost]
+       K=1..5 multi-band simplex barrier <= 1/9: PASS
+
+ALL 4 VERIFICATION SUITES PASSED CLEANLY in 25.21s (exit code 0)

@@ -1,0 +1,1126 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\fM}{\mathfrak{M}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bE}{\mathbb{E}}
+\newcommand{\bP}{\mathbb{P}}
+\newcommand{\bD}{\mathbb{D}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\cut}{\mathrm{cut}}
+\newcommand{\good}{\mathrm{good}}
+\newcommand{\bad}{\mathrm{bad}}
+\newcommand{\odd}{\mathrm{odd}}
+\newcommand{\qual}{\mathrm{qual}}
+\newcommand{\sing}{\mathrm{sing}}
+\newcommand{\bg}{\mathrm{bg}}
+\newcommand{\Cen}{\operatorname{Cen}}
+
+\numberwithin{equation}{section}
+
+\title[Effective Polynomial Corr\'adi--K\'atai at $2^k$ and the $1/9$ Barrier]{Unconditional Finite-Range Divisor-Graph Trace Bounds and Effective Polynomial Corr\'adi--K\'atai Estimates at Powers of Two}
+\author{Maxwell Flanagan}
+\date{November 2026}
+
+\begin{document}
+
+\begin{abstract}
+We establish a completely self-contained, finite-range, non-periodic divisor-graph trace theorem (Theorem~\ref{thm:np-graph}) requiring only elementary combinatorics, the Chinese Remainder Theorem, Chebyshev's bound, and Mertens' theorem, eliminating all logical dependence on unrefereed preprints and replacing periodic modulus thresholds of size $\exp(e^B)$ by the finite-range threshold $\exp(B^2(\log B)^3)$. Opening the tree-cylinder trace ledger simultaneously removes three factor-of-$2$ losses in the earlier two-band architecture, raising the relative graph-saving ratio $\gamma_{\gr}/\eps$ from $1/41$ to the sharp ceiling $1/9$. Pairing Theorem~\ref{thm:np-graph} with a completely effective opening of the Klurman--Mangerel--Ter\"av\"ainen character-variance theorem via Iwaniec's smooth-modulus zero-free region (1974), Landau--Page, Dirichlet's class-number lower bound, and Balog--Granville--Soundararajan, we obtain an unconditional, fully effective, GRH-free, Siegel-free polynomial-in-$k$ bound for the Corr\'adi--K\'atai correlation of the Liouville function at powers of two:
+\[
+\Bigl|\sum_{0 < m < 2^k} \lambda(m)\lambda(2^k - m)\Bigr| \;\le\; C_{\eff}(\delta)\, 2^k\, k^{-6.2500\times 10^{-5} + \delta}
+\]
+for every $\delta > 0$ and all $k \ge k_0^{\eff}(\delta)$ (Theorem~\ref{thm:ck-rate}), together with effective linear, bilinear, small-radical, rough-odd, and power-exceptional extensions (Theorem~\ref{thm:downstream}). Finally, we prove that $\gamma_{\gr}/\eps \le 1/9$ (and the corresponding rate ceilings $1/14718$ and $4/441$) is a sharp universal barrier across all $r$-uniform ($r \ge 2$) divisor-hypergraph trace architectures with arbitrary positive vertex/edge weights and arbitrary multi-band core partitions (Theorem~\ref{thm:barrier}).
+
+Nothing in this paper proves or disproves binary Goldbach's conjecture; every positive theorem concerns correlations of the Liouville function~$\lambda$. Elementary combinatorial, linear-programming, and parameter-certificate cores are formally verified in Lean~4.32.1 with Mathlib~v4.32.1 (zero \texttt{sorry}, standard axioms only). This manuscript was produced with substantial AI assistance and has been reviewed only by AI systems; see Section~\ref{sec:status}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, External Inputs, and Main Theorems}\label{sec:intro}
+
+\subsection{Scope, Goldbach non-claim, and prior art}
+Let $\lambda(n) := (-1)^{\Omega(n)}$ be the Liouville function, where $\Omega(n)$ counts the prime factors of $n$ with multiplicity. For an integer $N \ge 2$, the \emph{Corr\'adi--K\'atai sum} is
+\[
+C(N) \;:=\; \sum_{0 < m < N} \lambda(m)\lambda(N - m).
+\]
+Corr\'adi and K\'atai~\cite{CK69} conjectured that $C(N) = o(N)$ as $N \to \infty$ (the finite-interval analogue of Chowla's conjecture for shifted binary correlations). Previously known unconditional results include the nontrivial bound $|C(N)| < N - 1$ for every $N \ge 2$ due to Mangerel~\cite{Man24}, the qualitative bound $|C(N)| \le \delta N$ outside $O_\delta(X/(\log X)^A)$ exceptions due to Krishnamoorthy~\cite{Kri26}, and constant-factor savings along powers of two via the Klurman--Mangerel--Ter\"av\"ainen theorem~\cite{KMT23}.
+
+\medskip
+\noindent\textbf{Goldbach Conjecture Status (Unproved).}
+Nothing in this paper breaks the parity barrier for binary Goldbach or estimates $\sum_{p < N} \lambda(N - p)$ at a fixed even centre $N$. Every positive result proved below concerns correlations of the Liouville function $\lambda$ (the Corr\'adi--K\'atai sum $C(N)$ and its linear and bilinear variants).
+
+\medskip
+\noindent\textbf{Attribution and self-containedness.}
+The two-band divisor-graph and conditional tree-cylinder trace architecture in Section~\ref{sec:np-graph} originates in the unrefereed OpenAI preprint~\cite{OpenAI26} (Sections~10 and~13--17), which adapts the divisibility-graph framework of Helfgott--Radziwi\l\l~\cite{HR21} and Pilatte~\cite{Pil26}. We give full scholarly attribution to~\cite{OpenAI26, HR21, Pil26} for this architecture. At the same time, our logical proof does \emph{not} appeal to~\cite{OpenAI26} or any other unrefereed preprint as a black box: Section~\ref{sec:np-graph} proves the complete finite-range, non-periodic divisor-graph trace theorem (Theorem~\ref{thm:np-graph}) from scratch using only elementary combinatorics, the Chinese Remainder Theorem (CRT), Chebyshev's prime upper bound~\cite{Cheb1852, RS62}, and Mertens' theorem~\cite{Mert1874}.
+
+Opening the trace ledger achieves three simultaneous advances over the periodic formulation in~\cite{OpenAI26}:
+\begin{enumerate}
+\item \emph{Finite-range localization without $Q_S$-periodicity:} Replacing periodic re-indexing over $\bZ/Q_S\bZ$ (which requires $X \ge Q_B \approx \exp(e^B)$) by exact block compression (Lemma~\ref{lem:block-trace}), Active-Set Conditioning with Double Bonferroni truncation at scale $B(\log B)^2$ (Proposition~\ref{prop:localization}), exact finite-$X$ multiplicative moments \eqref{eq:finite-moments}, and grid-shift averaging (Section~\ref{subsec:np-complete}) brings the threshold down to $N, X \ge \exp(B^2(\log B)^3)$.
+\item \emph{Elimination of three factor-of-$2$ losses:} Sharpening the good-edge signed cancellation bound from $\theta/2$ to $\theta\ell/P_0$ (Lemma~\ref{lem:sharp-primewise}), closing the trace bound for every $c_{\tr} < \delta_{\good}$ (Lemma~\ref{lem:sharp-closure}), and running Markov's inequality at $\gamma_{\gr} < c_{\tr}$ (Section~\ref{subsec:np-complete}) raises the graph-saving ratio $\gamma_{\gr}/\eps$ from $1/41$ to the sharp universal ceiling $1/9$ (a $4.556\times$ gain in ratio and $>4.26\times$ gain in the final exponent).
+\item \emph{Complete effectiveness:} Every external theorem invoked in Section~\ref{sec:analytic} is a journal-refereed, fully effective result (Table~\ref{tab:inputs}); neither the Generalized Riemann Hypothesis, nor Siegel's theorem, nor the Siegel--Walfisz theorem is used.
+\end{enumerate}
+
+\subsection{Complete inventory of published external inputs}
+Every theorem in this manuscript depends logically \emph{only} on the twelve journal-refereed, fully effective published results listed in Table~\ref{tab:inputs} (together with elementary combinatorics and CRT).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\bfseries}c >{\raggedright\arraybackslash}p{0.58\textwidth} >{\raggedright\arraybackslash}p{0.31\textwidth}@{}}
+\toprule
+ID & Published Theorem (Journal-Refereed, 100\% Effective) & Where Used \\
+\midrule
+E1 & Chebyshev (1852) / Rosser--Schoenfeld (1962)~\cite{Cheb1852, RS62}: $\pi(x) \le 2x/\log x$ ($x \ge 2$). & Lemma~\ref{lem:pivot} (core pivot bound). \\
+E2 & Mertens (1874)~\cite{Mert1874}: $\sum_{p \le x} 1/p = \log\log x + M_0 + O(1/\log x)$ and $\prod_{p \le x}(1 - 1/p) \asymp (\log x)^{-1}$. & \S\S\ref{subsec:setup}, \ref{subsec:sharp-trace}, \ref{subsec:raw}, \ref{subsec:major-arcs}. \\
+E3 & P\'olya--Vinogradov (1918)~\cite{Dav00}: $\max_u |\sum_{n \le u} \chi^*(n)| \le \sqrt{q^*}\log q^*$ for non-principal primitive $\chi^* \bmod q^*$. & \S\ref{subsec:kmt-open} (effective Lemma 7.8 Case~1a). \\
+E4 & Dirichlet (1839) class-number bound~\cite{Dav00}: $L(1,\chi^*) \gg (q^*)^{-1/2}(\log 2q^*)^{-1}$, giving $1 - \beta \gg (q^*)^{-1/2}(\log 2q^*)^{-2}$ for real zeros. & \S\ref{subsec:major-arcs} (Lemma~\ref{lem:lemmaQ}), \S\ref{subsec:kmt-open} (Prop.~\ref{prop:claimV}). \\
+E5 & Landau--Page theorem (1918/1935)~\cite{Dav00, MV07, Ten15}: effective zero-free region $1 - \beta \ge c_{\mathrm{LP}}/\log(Q(T+2))$ with at most one real simple zero. & \S\ref{subsec:major-arcs} (Lemma~\ref{lem:lemmaQ}), \S\ref{subsec:kmt-open} (Prop.~\ref{prop:claimV}), Thm.~\ref{thm:downstream}(4). \\
+E6 & Classical effective PNT, Vinogradov--Korobov, explicit formula, Riemann--von Mangoldt, and Montgomery--Vaughan Lemma~11.1~\cite{Dav00, MV07}. & \S\ref{subsec:major-arcs} (Lemma~\ref{lem:lemmaQ}), \S\ref{subsec:kmt-open} (Perron \& Hadamard). \\
+E7 & Vinogradov (1937) prime exponential-sum bound and classical Type~II bilinear bound~\cite{Dav00, Vau97}. & \S\ref{subsec:major-arcs} (Lemma~\ref{lem:lemmaQ} Case~II). \\
+E8 & Iwaniec (1974, \emph{Invent.\ Math.}\ 23, Thm.~2, p.~98)~\cite{Iwa74}: effective smooth-modulus zero-free region for $\chi \bmod q$ without Siegel zero (in particular whenever $16 \mid \operatorname{cond}(\chi)$). & \S\ref{subsec:kmt-open} (Prop.~\ref{prop:claimV}: $\cQ$-membership, Subcase~1b, Lemma~$M'$). \\
+E9 & Huxley (1972/1975) \& Jutila (1977)~\cite{Hux72, Hux75, Jut77}: log-free zero-density estimate $\sum_{q \le Q}\sum^*_{\chi \bmod q} N(\sigma, T, \chi) \ll_\delta (Q^2 T)^{(12/5+\delta)(1-\sigma)}$. & \S\ref{subsec:kmt-open}--\ref{subsec:assembly} (KMT Lemmas~7.3, 7.9, 8.1; Thm.~\ref{thm:downstream}(4)). \\
+E10 & Balog--Granville--Soundararajan (2013, \emph{Ann.\ Math.\ Qu\'e.}\ 37, Cor.~2.2)~\cite{BGS13} \& Shiu (1980, Thm.~1)~\cite{Shiu80}: effective Hal\'asz-type mean-value inequality and multiplicative upper bound. & \S\ref{subsec:kmt-open} (Prop.~\ref{prop:claimV} at $q = 1$; KMT Lemma~6.6, Prop.~8.3). \\
+E11 & Koukoulopoulos (2013, \emph{Compos.\ Math.}\ 149, Lemmas~3.2 \& 4.2)~\cite{Kou13}: effective truncated Euler-product bounds for $L_y(s, f)$ and $L_y(s, \chi)$. & \S\ref{subsec:kmt-open} (Prop.~\ref{prop:claimV}; KMT Lemmas~7.1--7.2, 8.2). \\
+E12 & Klurman--Mangerel--Ter\"av\"ainen (2023)~\cite{KMT23}: Lemmas~6.1, 6.4--6.7, 7.1--7.5, 8.1--8.2, Props.~8.3, 8.5, 9.2 (with its two ineffective §7.3 calls replaced effectively in \S\ref{subsec:kmt-open}). & \S\ref{subsec:kmt-open} (Prop.~\ref{prop:claimV}). \\
+\bottomrule
+\end{tabular}
+\caption{Complete inventory of external published theorems invoked in this paper.}\label{tab:inputs}
+\end{table}
+
+\subsection{General parameter setup}\label{subsec:setup}
+Fix an admissible \emph{graph-parameter tuple} $(\eps, \eta, \gamma_{\gr}, c_{\tr}, \theta_{\cut}, \alpha_{\mathrm{in}}, \kappa, \rho, \tau)$ satisfying
+\begin{equation}\label{eq:params}
+\begin{aligned}
+&0 < \eta < \eps < \frac{1}{100}, \qquad 8\eps < \rho < \frac{1}{10}, \qquad 1 < \tau < 2, \qquad 0 \le \alpha_{\mathrm{in}} < \theta_{\cut} < 1, \\
+&A_C := A := e^{2\kappa}, \qquad A_Z := 1, \qquad \beta_C := (1 + A)^{-1}, \qquad \beta_Z := \frac{1}{2}, \qquad \theta := \beta_Z^2 = \frac{1}{4}, \\
+&\delta_{\good} := \frac{1}{4}\eps - \frac{5}{4}\eta, \qquad 0 < \gamma_{\gr} < c_{\tr} < \delta_{\good}, \\
+&R_{\mathrm{coeff}} := \kappa\eta(1 - \theta_{\cut}) - 12 - 11\delta_{\good} - 10\theta(\eps - \eta) > 0.
+\end{aligned}
+\end{equation}
+Because $8\eps < \rho < 1/10$, we automatically have $\rho > \eps$, $4\eps < \rho/2$, $(1 - 4\rho)/8 > 0.075 > 2\eps$, $\rho > 2\eps$, and $1 - 8\rho > 0.2 > 2\eps$. (The original symmetric cutoff $k_d(x) \ge v_C - T\sqrt{v_C}$ of~\cite{OpenAI26} corresponds to $\theta_{\cut} = 0$ with $(1 - \theta_{\cut})v_C$ replaced by $v_C - T\sqrt{v_C}$.)
+
+For a large real scale $B \ge B_0$ and an optional forbidden prime set $\cP_{\bad} \subset [P_0, e^B]$ satisfying $\sum_{p \in \cP_{\bad}} 1/p \le B^{-2}$ (in particular $\cP_{\bad} = \{p \in S : p \mid N\}$ for any integer $N$ with $B \le (\log N)^{1/2}(\log\log N)^{-2}$, since $\sum_{p \in S,\, p \mid N} 1/p \le \frac{\log N}{P_0\log 2} \le \exp(-\frac{1}{2} B^{1-\eps}) \ll B^{-2}$), define
+\begin{equation}\label{eq:bands}
+\begin{aligned}
+P_0 &:= \exp(B^{1-\eps}), \quad C := \{p \notin \cP_{\bad} : B^{1-\eta} < \log p \le B\}, \quad Z := \{p \notin \cP_{\bad} : B^{1-\eps} < \log p \le B^{1-\eta}\}, \\
+S &:= C \cup Z, \qquad Q_S := \prod_{p \in S} p, \qquad v_a := \sum_{p \in P_a} \frac{1}{p} \quad (a \in \{C, Z\},\ P_C = C,\ P_Z = Z), \\
+W(x) &:= \prod_{a \in \{C, Z\}} \beta_a^{-\omega_a(x)} = \prod_{p \in C}(1 + A\ind_{p \mid x}) \prod_{p \in Z}(1 + \ind_{p \mid x}), \qquad L_0 := \prod_{p \in C}\Bigl(1 + \frac{A}{p}\Bigr) \prod_{p \in Z}\Bigl(1 + \frac{1}{p}\Bigr),
+\end{aligned}
+\end{equation}
+where $\omega_a(x) := \#\{p \in P_a : p \mid x\}$. By Mertens' theorem (E2) and $\sum_{p \in \cP_{\bad}} 1/p \le B^{-2}$,
+\begin{equation}\label{eq:mertens-v}
+v_C = \eta\log B + O(1), \qquad v_Z = (\eps - \eta)\log B + O(1).
+\end{equation}
+Fix $C_0 \ge 1$ and set $J := \lceil C_0\log B\rceil$. An \emph{admissible divisor family} $\cD$ at scale $(B, H, \tau, C_0)$ ($1 \le H \le e^{C_0 B}$) is any finite set of squarefree $S$-products $d > 1$ with $H < d \le \tau H$ and $\omega(d) \le J$. For each $d \in \cD$, write $d_C := \prod_{p \mid d,\, p \in C} p$, $k_d(x) := \#\{p \in C : p \mid x,\ p \nmid d\}$, and call $w_d : \bZ \to [0, 1]$ an \emph{admissible divisibility-indicator cutoff} if $w_d(x) = \tilde{w}_d((\ind_{p \mid x})_{p \in C})$ depends only on the core divisibility indicators of $x$ and satisfies
+\begin{equation}\label{eq:cutoff}
+w_d(x) = 0 \qquad\text{unless}\qquad k_d(x) \ge (1 - \theta_{\cut}) v_C.
+\end{equation}
+In particular $w_d(-x) = w_d(x)$ for all $x \in \bZ$. Define the symmetric real edge kernel
+\begin{equation}\label{eq:kernel}
+g_d(x, y) := w_d(x) w_d(y)\, A^{\omega_C(d)}\, \ind_{d_C \mid x} \prod_{\substack{p \mid d \\ p \in Z}} \Bigl(\ind_{p \mid x} - \frac{\theta}{p}\Bigr) \qquad (y \equiv \pm x \pmod{d}).
+\end{equation}
+
+\subsection{Statements of the main theorems}
+
+\begin{theorem}[Unconditional Self-Contained Finite-Range Centered-Graph Bound]\label{thm:np-graph}
+Fix an admissible parameter tuple~\eqref{eq:params} and $C_0 \ge 1$. There exists an effectively computable threshold $B_0 = B_0(\eps, \eta, \gamma_{\gr}, c_{\tr}, \theta_{\cut}, \kappa, \rho, \tau, C_0)$ (with $\log\log B_0 = 2\kappa + \log(\kappa + 10) + \log((c_{\tr} - \gamma_{\gr})^{-1}) + O(1)$ when $C_0 \asymp A$) such that for every $B \ge B_0$, every $\cP_{\bad}$ with $\sum_{p \in \cP_{\bad}} 1/p \le B^{-2}$, every admissible divisor family $\cD$ at $(B, H, \tau, C_0)$, all admissible divisibility-indicator cutoffs $w_d$, all complex coefficients $|a_d| \le 1$, and all functions $F, G : \bN \to \{z \in \bC : |z| \le 1\}$:
+\begin{enumerate}
+\item \emph{(Fixed-Centre Form).} For every integer $N \ge \exp(B^2(\log B)^3)$ with $\gcd(N, Q_S) = 1$ (in particular, taking $\cP_{\bad} = \{p \in S : p \mid N\}$ for any integer $N$ with $B \in [B_0, (\log N)^{1/2}(\log\log N)^{-2}]$),
+\begin{equation}\label{eq:thm1-cen}
+\Bigl|\sum_{d \in \cD} a_d \sum_{0 < n < dN} F(n)\, G(dN - n)\, g_d(n, dN - n)\Bigr| \;\le\; 3\tau\, H\, N\, L_0\, B^{-1 - \gamma_{\gr}}.
+\end{equation}
+\item \emph{(Finite-Interval Shifted Form).} For every integer $1 \le h \le B^8$ with $\gcd(h, Q_S) = 1$ and every real $X \ge \exp(B^2(\log B)^3)$,
+\begin{equation}\label{eq:thm1-shift}
+\frac{1}{X}\Bigl|\sum_{1 \le x \le X} \sum_{d \in \cD} a_d\, F(x)\, G(x + hd)\, g_d(x, x + hd)\Bigr| \;\le\; 2\, L_0\, B^{-1 - \gamma_{\gr}}.
+\end{equation}
+More generally, \eqref{eq:thm1-shift} holds for $1 \le h \le \exp(o(B\log B))$ with $(h, Q_S) = 1$ provided $X \ge h\exp(B^2(\log B)^3)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Effective Polynomial-in-$k$ Corr\'adi--K\'atai Bound at $2^k$]\label{thm:ck-rate}
+Relying exclusively on Theorem~\ref{thm:np-graph} (proved in Section~\ref{sec:np-graph}) and the effective journal-refereed theorems \emph{E1--E12} of Table~\ref{tab:inputs}: for every $\delta > 0$, there exist effectively computable constants $C_{\eff}(\delta), k_0^{\eff}(\delta) > 0$ such that for all integers $k \ge k_0^{\eff}(\delta)$,
+\begin{equation}\label{eq:thm2-rate}
+|C(2^k)| \;=\; \Bigl|\sum_{0 < m < 2^k} \lambda(m)\lambda(2^k - m)\Bigr| \;\le\; C_{\eff}(\delta)\, 2^k\, k^{-6.2500\times 10^{-5} + \delta}.
+\end{equation}
+Specifically, three explicit parameter regimes yield effective bounds $C_{\eff}(\delta)\, 2^k\, k^{-\gamma_{\gr}/2 + \delta}$ with onset $\log\log k_0^{\eff} \ge 2\kappa + \log(\kappa + 10) + \log((c_{\tr} - \gamma_{\gr})^{-1}) + O(1)$:
+\begin{itemize}
+\item \emph{Regime I (Symmetric baseline):} $\gamma_{\gr}/2 = 2.5000\times 10^{-7}$ ($\log\log k_0^{\eff} \ge 8.00\times 10^8$).
+\item \emph{Regime II (Asymmetric $\theta/2$ regime):} $\gamma_{\gr}/2 = 1.4750\times 10^{-5}$ ($\log\log k_0^{\eff} \ge 6.56\times 10^8$).
+\item \emph{Regime III (Sharp $1/9$ regime, $\theta_{\cut} = 0.996$, $\alpha_{\mathrm{in}} = 0.9955$):} $\gamma_{\gr}/2 = 6.2500\times 10^{-5}$ ($\log\log k_0^{\eff} \ge 1.14\times 10^8$, approaching the exact $1/9$ ceiling $1/14718 \approx 6.7944\times 10^{-5}$).
+\end{itemize}
+\end{theorem}
+
+\begin{theorem}[Downstream Effective Linear, Bilinear, Radical, and Power-Exceptional Bounds]\label{thm:downstream}
+Under the same effective published inputs \emph{E1--E12} (with Regime~III parameters $\eps = 1.20\times 10^{-3}$, $\eta = 1.32\times 10^{-4}$, $\gamma_{\gr} = 1.25\times 10^{-4}$, $\kappa_Z = 1.26\times 10^{-4}$, or the bilinear tuple in Part~2):
+\begin{enumerate}
+\item \emph{(Linear correlations).} For any fixed integers $1 \le u_1 < u_2$ and $(c_1, c_2] \subset (0, 1/u_2)$,
+\[
+\Bigl|\sum_{c_1 2^k < m \le c_2 2^k} \lambda(2^k - u_1 m)\lambda(2^k - u_2 m)\Bigr| \;\le\; C_{\eff}(u_1, u_2, \delta)\, 2^k\, k^{-3.1250\times 10^{-5} + \delta}.
+\]
+\item \emph{(Bilinear correlations).} With $\eps = 1.125\times 10^{-3}$, $\eta = 1.24\times 10^{-4}$, $\theta_{\cut} = 0.9965$, $\alpha_{\mathrm{in}} = 0.9960$, $\gamma_{\gr} = 1.20\times 10^{-4}$, $c_{\tr} = 1.23\times 10^{-4}$, $\kappa_Z = 2.41\times 10^{-4} > 2\gamma_{\gr}$, $\kappa = 8000/\eta$, at height $U(k) = \lfloor k^{2.0000\times 10^{-5} - \delta}\rfloor$ and $V = \lfloor 2^k/(8 U(k))\rfloor$,
+\[
+\sup_{|\alpha_u|, |\beta_v| \le 1} \Bigl|\sum_{u \sim U(k)} \sum_{v \sim V} \alpha_u \beta_v \lambda(2^k - uv)\Bigr| \;\le\; C_{\eff}(\delta)\, U(k) V\, k^{-1.0000\times 10^{-5} + \delta}.
+\]
+\item \emph{(Small-radical centres).} Let $\cN_{\rad}(P_1, A) := \{N \ge 2 : \prod_{p \mid N,\, p > P_1} (1 - 1/p) \ge 1/2,\ \rad(N) \le (\log N)^A\}$. For every $A < 2 - 2\eta - \frac{4.75\eps + 4\kappa_Z}{2}$ ($= 1.996634$ in Regime~III; $1.99686$ in Regime~II; $1.99976$ in Regime~I) and every $\delta > 0$,
+\[
+|C(N)| \;\le\; C_{\eff}(P_1, A, \delta)\, N\, (\log N)^{-6.2500\times 10^{-5} + \delta} \qquad (\forall\, N \in \cN_{\rad}(P_1, A),\ N \ge N_0^{\eff}(P_1, A, \delta)).
+\]
+(For $A \ge 2$, the same rate holds conditionally on Siegel's ineffective theorem.)
+\item \emph{(Rough-odd and power-exceptional bounds).} For fixed $\delta, \delta' > 0$ and large $X \ge X_0^{\eff}$ (with $B = (\log X)^{1/2}(\log\log X)^{-2}$):
+\begin{itemize}
+\item On $\cR_{\odd}(X, \delta) := \{N \in [X/2, X] : P^-(\odd(N)) > X^\delta\}$, the bound $|C(N)| \le C_{\eff}(\delta, \delta')\, N\, (\log N)^{-6.2500\times 10^{-5} + \delta'}$ holds outside at most $O_{\delta, \delta'}(X\exp(-(\log X)^{0.7070 - \delta'}))$ exceptions (or $0.97738 - \delta'$ at the Regime~I rate $2.50\times 10^{-7}$).
+\item On $\cN(P_1) \cap [X/2, X]$ (where $\cN(P_1) := \{N \ge 2 : \prod_{p \mid N,\, p > P_1}(1 - 1/p) \ge 1/2\}$): let $q_{\mathrm{LS}}^{(1)}(X) \in (8 Q_0(B), \exp(B^{1.5})]$ be the at-most-one Landau--Page exceptional modulus at scale $Q_1 = \exp(B^{1.5})$ (height $T = C_2 \eps_K^{-1}(\log B)^4$), and let $q_{\mathrm{LS}}^{(2)}(X) \in (\exp(B^{1.5}), X^{\eps_1^{120}}]$ be the at-most-one Landau--Page exceptional modulus at scale $Q_2 = X^{\eps_1^{120}}$ (height $(\log X)^{100}$). In Regime~III, excluding only those $N$ divisible by $q_{\mathrm{LS}}^{(1)}(X)/g$ for any $g \mid q_{\mathrm{LS}}^{(1)}(X)$ with $g \le Q_0(B)$ (multiples of $q_{\mathrm{LS}}^{(2)}(X)/g$ number $\ll X\exp(-(\log X)^{0.75 - o(1)})$ and are absorbed automatically into the exceptional set), $|C(N)| \le C_{\eff}(P_1, \delta')\, N\, (\log N)^{-6.2500\times 10^{-5} + \delta'}$ holds outside at most $O_{P_1, \delta'}(X\exp(-(\log X)^{0.7070 - \delta'}))$ exceptions. (In Regime~I at rate $2.50\times 10^{-7}$ outside $O_{P_1, \delta'}(X\exp(-(\log X)^{0.97738 - \delta'}))$, both $q_{\mathrm{LS}}^{(1)}(X)/g$ and $q_{\mathrm{LS}}^{(2)}(X)/g$ are excluded explicitly.)
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharp $1/9$ Universal Architectural Barrier]\label{thm:barrier}
+Within the class of $r$-uniform ($r \ge 2$) divisor-hypergraph trace architectures on arbitrary disjoint prime subsets $C_{\mathrm{tot}} \sqcup Z \subset [P_0, e^B]$ with arbitrary positive vertex/edge weights $A_1(p), \dots, A_r(p) > 0$ (including $K$-band or interleaved core partitions $C_{\mathrm{tot}} = C_1 \sqcup \dots \sqcup C_K$ and asymmetric vertex normalizations) paired with the Mertens pivot ceiling (Lemma~\ref{lem:pivot}) and the $C_{\mathrm{tot}}$-free density barrier $\gamma_{\gr} \le \eta_{\mathrm{tot}}$:
+\begin{enumerate}
+\item Every single good $r$-hyperedge contributes at most
+\[
+\max_{A_1, \dots, A_r > 0} \frac{\bigl(\prod_{j=1}^r A_j\bigr)^{1/r}}{\prod_{j=1}^r (1 + A_j)} \;=\; \frac{(r - 1)^{r - 1}}{r^r} \;\le\; \frac{1}{4},
+\]
+uniquely maximized at $r = 2$, $A_1 = A_2 = 1$.
+\item Consequently, the relative graph saving $\gamma_{\gr}$ obeys the sharp universal ceiling
+\begin{equation}\label{eq:barrier}
+\gamma_{\gr} \;\le\; \min\Bigl(\frac{1}{4}\eps - \frac{5}{4}\eta_{\mathrm{tot}},\; \eta_{\mathrm{tot}}\Bigr) \;\le\; \frac{1}{9}\eps,
+\end{equation}
+attained uniquely as $r = 2$, $A_Z = 1$, $\eta_{\mathrm{tot}} \to \frac{1}{9}\eps$, capping the effective Iwaniec/KMT Proposition~9.2 exponent at $1/14718 \approx 6.7944\times 10^{-5}$ and the KMT Theorem~1.3 Abel exponent at $4/441 \approx 9.0703\times 10^{-3}$.
+\end{enumerate}
+\end{theorem}
+
+\section{Self-Contained Proof of Theorem~\ref{thm:np-graph}}\label{sec:np-graph}
+
+Every lemma in this section is proved completely from first principles, invoking only Chebyshev's bound (E1), Mertens' theorem (E2), and CRT. We attribute the underlying two-band tree-cylinder framework to~\cite{OpenAI26, HR21, Pil26}.
+
+Set the walk-length and sieve parameters:
+\begin{equation}\label{eq:walk-params}
+\ell := 2\lfloor B \rfloor, \qquad m := \frac{\ell}{2} = \lfloor B \rfloor, \qquad L := \lfloor B^{1-\rho} \rfloor, \qquad t_0 := \lceil B^{4\eps} \rceil, \qquad M_0 := t_0 (L J + 1), \qquad N_{\mathrm{exc}} := \lfloor B^{1-\rho/2} \rfloor.
+\end{equation}
+A \emph{closed line} of length $\ell$ with step multiplier $h \ge 1$ ($\gcd(h, Q_S) = 1$) is a tuple $\mathbf{d} = ((\eps_i, d_i))_{i=1}^\ell$ with $\eps_i \in \{-1, 1\}$, $d_i \in \cD$, whose scaled offsets $\tilde{b}_0 := 0$, $\tilde{b}_j := \sum_{i=1}^j \eps_i d_i$ ($1 \le j \le \ell$) satisfy $\tilde{b}_\ell = 0$. Write $b_j := h\tilde{b}_j$ and define the normalized walk product
+\begin{equation}\label{eq:Kd}
+K_{\mathbf{d}}(n; h) \;:=\; \prod_{i=1}^\ell \frac{g_{d_i}(n + h\tilde{b}_{i-1},\, n + h\tilde{b}_i)}{W(n + h\tilde{b}_{i-1})}.
+\end{equation}
+
+\subsection{Exact block-compression identity}
+
+\begin{lemma}[Exact Block-Trace Identity]\label{lem:block-trace}
+Let $N \ge 1$ satisfy $\gcd(N, Q_S) = 1$, set $J_0 := \lceil \tau H \rceil$, and let $Y \subseteq \bZ$ be any negation-invariant set ($Y = -Y$). For each residue $r \in \{0, 1, \dots, N - 1\}$, define
+\[
+U_r := \{r + jN : 0 \le j < J_0\} \cap (0, \infty), \qquad V_r := \{iN - r : 1 \le i \le J_0\},
+\]
+and define the matrix $M_r : \ell^2(V_r) \to \ell^2(U_r)$ by
+\[
+M_r(x, y) := \ind_Y(x)\ind_Y(y)\, \frac{a_d\, g_d(x, y)}{\sqrt{W(x)W(y)}} \quad\text{if } x + y = dN \text{ for some } d \in \cD, \qquad M_r(x, y) := 0 \text{ otherwise.}
+\]
+Then:
+\begin{enumerate}
+\item For $u_r(x) := \overline{F(x)}\sqrt{W(x)}$ ($x \in U_r$) and $v_r(y) := G(y)\sqrt{W(y)}$ ($y \in V_r$),
+\begin{equation}\label{eq:block-bilin}
+\sum_{r=0}^{N-1} \langle u_r, M_r v_r \rangle \;=\; \sum_{d \in \cD} a_d \sum_{\substack{0 < n < dN \\ n \in Y,\ dN - n \in Y}} F(n)\, G(dN - n)\, g_d(n, dN - n).
+\end{equation}
+\item For every integer $m \ge 1$ ($\ell = 2m$),
+\begin{equation}\label{eq:block-trace}
+\frac{1}{N}\sum_{r=0}^{N-1} \Tr\bigl((M_r^* M_r)^m\bigr) \;=\; \sum_{\substack{\mathbf{d} \in \cD^{\ell, \mathrm{alt}},\; \tilde{b}_\ell = 0 \\ I(\mathbf{d}) \neq \emptyset}} \alpha(\mathbf{d})\, \frac{|I(\mathbf{d})|}{N} \cdot \Bigl(\frac{1}{|I(\mathbf{d})|}\sum_{n \in I(\mathbf{d})} K_{\mathbf{d}}(n; N) \prod_{s=0}^\ell \ind_Y(n + N\tilde{b}_s)\Bigr) \;+\; \cR_{\mathrm{end}},
+\end{equation}
+where $\cD^{\ell, \mathrm{alt}}$ denotes lines with alternating signs $\eps_u = (-1)^u$, $|\alpha(\mathbf{d})| \le 1$, each nonempty $I(\mathbf{d}) := ((L(\mathbf{d}) - 1)N, U(\mathbf{d})N] \cap \bZ$ is an integer interval of length $|I(\mathbf{d})| \in [N, J_0 N]$ (an exact multiple of $N$), and $|\cR_{\mathrm{end}}| \le \frac{\ell |\cD|^\ell A^{\ell J}}{2N}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Every pair $(n, dN - n)$ with $d \in \cD$ and $0 < n < dN$ writes uniquely as $n = r + jN$ ($0 \le r < N$, $0 \le j < d \le J_0$, $n > 0 \implies n \in U_r$) and $dN - n = (d - j)N - r \in V_r$ (since $1 \le d - j \le d \le J_0$). Conversely, any $(x, y) \in U_r \times V_r$ with $x + y = dN$ has $0 < x < dN$ and $y = dN - x$. Summing $\overline{u_r(x)} M_r(x, y) v_r(y)$ over $r$ yields~\eqref{eq:block-bilin} identically.
+
+(2) Expanding the trace gives
+\[
+\sum_{r=0}^{N-1} \Tr\bigl((M_r^* M_r)^m\bigr) = \sum_{r=0}^{N-1} \sum_{y_0, \dots, y_{m-1} \in V_r} \sum_{x_1, \dots, x_m \in U_r} \prod_{j=1}^m \overline{M_r(x_j, y_{j-1})} M_r(x_j, y_j) \qquad (y_m := y_0).
+\]
+A nonzero term specifies $d_{2j-1}, d_{2j} \in \cD$ with $x_j + y_{j-1} = d_{2j-1} N$ and $x_j + y_j = d_{2j} N$. Set $n := y_0 = i_0 N - r$. As $(i_0, r)$ runs over $\{1, \dots, J_0\} \times \{0, \dots, N - 1\}$, $n$ runs bijectively over $\{1, 2, \dots, J_0 N\}$ (with $i_0 = \lceil n/N \rceil$). Inductively along the walk $v_0 = y_0, v_1 = x_1, v_2 = y_1, \dots, v_\ell = y_0$, we have $v_s = (-1)^s(n + N\tilde{b}_s)$ where $\tilde{b}_s = \sum_{u=1}^s (-1)^u d_u$, so $v_\ell = v_0 \iff \tilde{b}_\ell = 0$. The containment conditions $v_s \in V_r$ (even $s$) and $v_s \in U_r$ (odd $s$) read:
+\begin{itemize}
+\item for even $s$: $1 \le i_0 + \tilde{b}_s \le J_0 \iff 1 - \tilde{b}_s \le i_0 \le J_0 - \tilde{b}_s$;
+\item for odd $s$: $0 \le -i_0 - \tilde{b}_s < J_0$ and $v_s > 0 \iff 1 - \tilde{b}_s - J_0 \le i_0 \le -\tilde{b}_s$ and $n \neq -\tilde{b}_s N$.
+\end{itemize}
+Putting $L(\mathbf{d}) := \max(\{1 - \tilde{b}_s : s\text{ even}\} \cup \{1 - \tilde{b}_s - J_0 : s\text{ odd}\})$ and $U(\mathbf{d}) := \min(\{J_0 - \tilde{b}_s : s\text{ even}\} \cup \{-\tilde{b}_s : s\text{ odd}\})$, the valid $n$ form $I(\mathbf{d}) \setminus \{-\tilde{b}_s N : s\text{ odd}\}$ with $I(\mathbf{d}) = ((L(\mathbf{d}) - 1)N, U(\mathbf{d})N] \cap \bZ$. For each $n$, because $Y = -Y$, $W(-x) = W(x)$, $w_d(-x) = w_d(x)$, and $p \mid (-x) \iff p \mid x$, we have $g_{d_i}(v_{i-1}, v_i) = g_{d_i}(n + N\tilde{b}_{i-1}, n + N\tilde{b}_i)$, $\prod_{i=1}^\ell \sqrt{W(v_{i-1})W(v_i)} = \prod_{s=0}^{\ell-1} W(n + N\tilde{b}_s)$, and $\prod_{s=0}^\ell \ind_Y(v_s) = \prod_{s=0}^\ell \ind_Y(n + N\tilde{b}_s)$. The scalar factor $\alpha(\mathbf{d}) = \prod_{j=1}^m \overline{a_{d_{2j-1}}} a_{d_{2j}}$ has $|\alpha(\mathbf{d})| \le 1$. Finally, each of the $\le \ell/2$ omitted $r = 0$ points $n = -\tilde{b}_s N$ has $|K_{\mathbf{d}}(n; N)| \le A^{\ell J}$ (since $W \ge 1$, $0 \le w_d \le 1$, $|\ind_{p \mid x} - \theta/p| \le 1$), bounding $|\cR_{\mathrm{end}}| \le \frac{\ell |\cD|^\ell A^{\ell J}}{2N}$.
+\end{proof}
+
+\subsection{Forbidden path specifications and arithmetic constraints}
+Fix any integer step scale $h \ge 1$ with $\gcd(h, Q_S) = 1$ (either $h = N$ for Theorem~\ref{thm:np-graph}(1), or $1 \le h \le B^8$ for Theorem~\ref{thm:np-graph}(2)).
+
+\begin{definition}[Path Specifications and Deleted Set $Y$]\label{def:specs}
+A \emph{specification} $\sigma$ consists of:
+\begin{itemize}
+\item a path of distinct integer offsets $z_0 = 0, z_1, \dots, z_m$ ($1 \le m \le L$) with $z_i - z_{i-1} = \eps_i h e_i$, $e_i \in \cD$, $\eps_i \in \{-1, 1\}$ (write $\tilde{z}_i := z_i / h$);
+\item an \emph{extra prime} $p \in S$ dividing none of $e_1, \dots, e_m$;
+\item a suffix index $i_0 \in \{1, \dots, m\}$ such that $p \mid (z_m - z_{i_0 - 1})$ (equivalently $p \mid (\tilde{z}_m - \tilde{z}_{i_0 - 1})$, since $p \nmid h$).
+\end{itemize}
+The specification $\sigma$ \emph{qualifies at $x \in \bZ$} if $p \mid x$ and $e_i \mid (x + z_{i-1})$ for all $1 \le i \le m$. Its \emph{prime support} is $\Pi(\sigma) := \{p\} \cup \{q : q \mid \prod_{i=1}^m e_i\}$, and its \emph{cylinder} is the set of $x \in \bZ$ at which it qualifies (either empty, or a single residue class modulo $q_\sigma := \prod_{q \in \Pi(\sigma)} q$). A specification $\sigma$ is \emph{primitive} if its cylinder is nonempty and no shorter nonempty contiguous subpath $z_a, \dots, z_b$ ($0 \le a < b \le m$, $b - a < m$), in either orientation (translated to start at $0$ and tested at $x + z_a$ or $x + z_b$), can be paired with an extra prime $q \in \Pi(\sigma)$ absent from its edge labels to form a specification qualifying on the cylinder of $\sigma$. Define
+\begin{equation}\label{eq:Y-def}
+Y \;:=\; \{x \in \bZ : \text{no primitive specification qualifies at } x\}.
+\end{equation}
+\end{definition}
+
+Note that $Y = -Y$ identically: sending $(\eps_i) \mapsto (-\eps_i)$ negates all offsets $z_i \mapsto -z_i$, preserves distinctness, divisibility by $p$ and $e_i$, and primitivity, so $\sigma$ qualifies at $x \iff (-\sigma)$ qualifies at $-x$.
+
+\begin{lemma}[Descent to a Primitive Path]\label{lem:descent}
+If a specification $\sigma$ qualifies at $x$, then a primitive specification with prime support contained in $\Pi(\sigma)$ qualifies at $x + z_j$ for some vertex $z_j$ along a contiguous subpath of $\sigma$ in one of the two orientations.
+\end{lemma}
+
+\begin{proof}
+Full edge divisibility survives reversal: $e_i \mid (x + z_{i-1})$ and $z_i = z_{i-1} + \eps_i h e_i$ imply $e_i \mid (x + z_i)$. Every subpath qualification test uses only the primes of $\Pi(\sigma)$, so it is constant on the cylinder of $\sigma$. If $\sigma$ is not primitive, pass to a shorter qualifying contiguous subpath (in allowed orientation) with support $\Pi' \subseteq \Pi(\sigma)$. Because the positive path length strictly decreases, descent terminates at a primitive specification.
+\end{proof}
+
+\begin{lemma}[Finite-Interval Density of $Y^c$]\label{lem:Yc-density}
+Uniformly over all $h \ge 1$ with $\gcd(h, Q_S) = 1$, all admissible $\cD$, and every integer interval $I \subset \bZ$ of length $|I| \ge \exp(B^2(\log B)^3)$ (as well as on $\bZ/Q_S\bZ$),
+\begin{equation}\label{eq:Yc-density}
+\bP_{Q_S}(Y^c) \;\le\; P_0^{-1 + o(1)}, \qquad \frac{1}{|I|}\sum_{x \in I} \ind_{Y^c}(x) \;\le\; P_0^{-1 + o(1)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every $x \in Y^c$ satisfies at least one specification $\sigma$, so $\ind_{Y^c}(x) \le \sum_\sigma \ind_{\sigma\;\qual}(x)$ and
+\[
+\frac{1}{|I|}\sum_{x \in I} \ind_{Y^c}(x) \;\le\; \sum_{\sigma:\, \mathrm{cyl}(\sigma) \neq \emptyset} \Bigl(\frac{1}{q_\sigma} + \frac{1}{|I|}\Bigr).
+\]
+For the $\sum_\sigma 1/q_\sigma$ sum (which also bounds $\bP_{Q_S}(Y^c)$): fix the length $m \le L$, signs $\eps \in \{\pm 1\}^m$, suffix $i_0 \le m$, factor counts $\omega(e_i) \le J$, and a partition of the $\le LJ$ edge-prime slots into $k \le LJ$ equality classes; this costs at most $L \cdot 2^L \cdot L \cdot J^L \cdot (LJ)^{LJ} = \exp(O_{C_0}(LJ\log B))$ patterns. Fix numerical values in $S$ for the $k$ distinct edge-prime variables. Because $\tilde{D} := \tilde{z}_m - \tilde{z}_{i_0 - 1} \neq 0$ (distinct offsets) satisfies $|\tilde{D}| \le L\tau H$ and $p \nmid h$, summing the extra prime $p \in S$, $p \mid h\tilde{D} \iff p \mid \tilde{D}$ first yields
+\[
+\sum_{\substack{p \in S \\ p \mid \tilde{D}}} \frac{1}{p} \;\le\; \frac{\log(|\tilde{D}| + 2)}{P_0\log 2} \;\le\; \frac{\log(L\tau H + 2)}{P_0\log 2} \;\ll_{C_0}\; \frac{B}{P_0}.
+\]
+Dropping bin and distinctness restrictions to sum the $k$ remaining prime variables independently over $S$ costs at most $(1 + v_C + v_Z)^k = \exp(O_{C_0}(LJ\log\log B))$. Since $LJ\log B = O_{C_0}(B^{1-\rho}(\log B)^2) = o(B^{1-\eps}) = o(\log P_0)$ (as $\rho > \eps$), we obtain $\sum_\sigma 1/q_\sigma \le P_0^{-1}\exp(O_{C_0}(LJ\log B)) = P_0^{-1+o(1)}$.
+
+For the finite-interval CRT error $\sum_\sigma 1/|I|$: each of the $\le LJ + 1$ prime slots of $\sigma$ takes at most $\pi(e^B) \le e^B$ values, so the total number of specifications is at most $\exp(O_{C_0}(LJ\log B))\cdot e^{B(LJ + 1)} = \exp(O_{C_0}(B^{2-\rho}\log B))$. Since $2 - \rho < 2$ and $|I| \ge \exp(B^2(\log B)^3)$, we have $\#\{\sigma\}/|I| \ll \exp(-\frac{1}{2} B^2(\log B)^3) \ll P_0^{-1}$.
+\end{proof}
+
+\begin{lemma}[Prime Intervals and Final Constant Block]\label{lem:prime-intervals}
+For $B$ sufficiently large (so $P_0 > L$) and $\gcd(h, Q_S) = 1$, let $\sigma$ be a primitive specification with edge labels $e_1, \dots, e_m$, extra prime $p \in S$, and suffix starting at $i_0$. Then:
+\begin{enumerate}
+\item For every edge prime $q$, the indices $i \in \{1, \dots, m\}$ with $q \mid e_i$ form a contiguous interval.
+\item Let $b \in \{1, \dots, m\}$ be the start of the final maximal constant block $e_b = \dots = e_m$. Then $b > 1$, the signs $\eps_b, \dots, \eps_m$ are equal, and there exists a prime $r \mid e_b$ with $r \nmid e_{b-1}$. Every such $r$ occurs only in $\{b, \dots, m\}$. For any prime $q$ occurring only in $\{b, \dots, m\}$, its coefficient as a linear variable in the scaled suffix displacement $\tilde{z}_m - \tilde{z}_{i_0 - 1}$ is nonzero modulo $p$.
+\item For any prime $q$ occurring at some index $< b$ and any $r$ as in (2), the coefficient of $q$ in the scaled prefix displacement $\tilde{z}_{b-1} - \tilde{z}_0$ is nonzero modulo $r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $q \mid e_i$, $q \mid e_j$ ($i < j$) and $q \nmid e_u$ for all $i < u < j$, then $e_i \mid (x + z_{i-1}) \implies q \mid (x + z_i)$ and $e_j \mid (x + z_{j-1}) \implies q \mid (x + z_{j-1})$. The subpath $z_i, \dots, z_{j-1}$ has length $j - 1 - i \in [1, m - 2]$, avoids $q$, starts at an active vertex for $q$, and has displacement $z_{j-1} - z_i \equiv 0 \pmod{q}$. With extra prime $q \in \Pi(\sigma)$ and whole-path suffix, it contradicts primitivity.
+
+(2) Within a constant block, adjacent opposite signs would repeat an offset, so all signs agree. If $b = 1$, then $\tilde{z}_m - \tilde{z}_{i_0 - 1} = \pm k e_m$ with $k = m - i_0 + 1 \in \{1, \dots, L\}$; since $p \nmid e_m$, $p \nmid h$, and $p > P_0 > L \ge k$, $p \nmid (\tilde{z}_m - \tilde{z}_{i_0 - 1})$, contradiction. Hence $b > 1$. Because $e_b \neq e_{b-1}$ are squarefree in $(H, \tau H]$ with $\tau < 2$, $e_b$ cannot divide $e_{b-1}$ (otherwise $e_{b-1}/e_b \ge 2 > \tau$), so some $r \mid e_b$ satisfies $r \nmid e_{b-1}$. By (1), $r$ cannot occur before $b$. For any tail-only prime $q$, its occurrences in the suffix $\{i_0, \dots, m\}$ are precisely $\{\max(b, i_0), \dots, m\}$ (size $k' \in \{1, \dots, L\}$), all with label $e_b$ and the same sign, so its coefficient in $\tilde{z}_m - \tilde{z}_{i_0 - 1}$ is $\pm k'(e_b/q)$, which is nonzero modulo $p$ because $p \nmid e_b$ and $p > L \ge k'$.
+
+(3) By (1), the occurrence interval of $q$ intersects $\{1, \dots, b - 1\}$ in a nonempty interval $\{i, \dots, j\}$ ($1 \le i \le j \le b - 1$). Since $r$ occurs only on $\{b, \dots, m\}$, $q \neq r$. The sum of $q$-terms in $\tilde{z}_{b-1} - \tilde{z}_0$ is $\tilde{S} := \tilde{z}_j - \tilde{z}_{i-1} = q \cdot c_q \neq 0$ (distinct offsets). If $r \mid c_q$, then $r \mid \tilde{S}$. Reversing the subpath from $z_{b-1}$ back to $z_{i-1}$ gives a path of length $b - i \in [1, m - 1]$ avoiding $r$, starting at $x + z_{b-1}$ (divisible by $r$ since $r \mid e_b$ and $e_b \mid (x + z_{b-1})$), with suffix from $z_j$ to $z_{i-1}$ having displacement $-h\tilde{S} \equiv 0 \pmod{r}$. By survival of edge divisibility under reversal, this shorter qualifying specification contradicts primitivity. Hence $r \nmid c_q$.
+\end{proof}
+
+\subsection{Finite-interval reciprocal counting and triangular saving}
+Call a line occurrence $(i, p)$ ($p \mid d_i$) \emph{lit} at $n$ if $p \mid (n + h\tilde{b}_{i-1})$ and \emph{unlit} otherwise. A \emph{slot pattern} records factor counts, signs, bands, equality classes of all prime slots on a line of length $\ell$ and up to $2 t_0$ attached specifications (each of length $\le L$), attachment indices, extra-prime slots, suffix indices, lit/unlit statuses of line occurrences, and a recorded tree / destination vertex for each step among $\le \ell + 1$ vertices.
+
+\begin{lemma}[Finite-Interval Absolute Reciprocal Counting]\label{lem:recip-count}
+Consider a closed line $\mathbf{d}$ of length $\ell$ with at most $2 t_0$ attached specifications $\mathcal{A}$ (each of length $\le L$) and step multiplier $h$ ($\gcd(h, Q_S) = 1$). Then:
+\begin{enumerate}
+\item There are at most $\exp(O_{C_0}(B(\log B)^2))$ slot patterns.
+\item For any assigned pattern and numerical prime values, any event $E$ imposing the recorded occurrence statuses, and any integer interval $I$ of length $|I| \ge \exp(B^2(\log B)^3)$ (or $\bE_{Q_S}$),
+\begin{equation}\label{eq:recip-count}
+\frac{1}{|I|}\sum_{n \in I} |K_{\mathbf{d}}(n; h)|\, \ind_E(n) \prod_{\sigma \in \mathcal{A}} \ind_{\sigma\;\qual}(n) \;\le\; A^{\ell J} \Bigl(\prod_{p\text{ used}} \frac{1}{p} + \frac{1}{|I|}\Bigr) \cdot \begin{cases} P_0^{-t_0/2} & \text{if $\ge t_0$ repeated-center unlit occs}, \\ 1 & \text{otherwise.} \end{cases}
+\end{equation}
+\item Summed over all slot patterns and numerical prime assignments, the total contribution of configurations with $\ge t_0$ unlit occurrences among repeated center primes is $O(\exp(-B^{1+\eps/2}))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The total number of prime slots is $R \le \ell J + 2 t_0 (LJ + 1) = O_{C_0}(B\log B)$ (since $4\eps < \rho$). The number of partitions of $R$ slots is $\le R^R = \exp(O_{C_0}(B(\log B)^2))$, and all auxiliary indices have $B^{O(1)}$ choices per slot/step, giving $\exp(O_{C_0}(B(\log B)^2))$ patterns.
+
+(2) Drop $w_{d_i} \in [0, 1]$ and $W^{-1} \in (0, 1]$, and bound core weights by $A^{\ell J}$. For each distinct used prime $p \in U$ ($|U| \le R$):
+\begin{itemize}
+\item If $p$ has a lit line occurrence or belongs to some $\sigma \in \mathcal{A}$, then $E \cap \bigcap_{\sigma \in \mathcal{A}} \{\sigma\;\qual\}$ is either empty or fixes a unique residue $n \equiv a_p \pmod{p}$ (since $\gcd(h, p) = 1$). If $p \in Z$ is a repeated center prime with $u_p \ge 1$ unlit occurrences and at least one lit occurrence, each unlit occurrence contributes $|0 - \theta/p| = \theta/p \le 1/p$, giving $(\theta/p)^{u_p}\ind_{n \equiv a_p (p)}$.
+\item If $p$ appears only on unlit line occurrences: if $p \in C$, the product vanishes; if $p \in Z$ has $m_p \ge 1$ unlit occurrences, it supplies $(\theta/p)^{m_p} \le p^{-m_p}$ deterministically (saving $p^{-(m_p - 1)} \le p^{-m_p/2}$ beyond $1/p$ when $m_p \ge 2$).
+\end{itemize}
+Let $U_{\mathrm{fix}} \subseteq U$ be the primes with a retained residue indicator $\ind_{n \equiv a_p(p)}$, and $Q_{\mathrm{fix}} := \prod_{p \in U_{\mathrm{fix}}} p$. On any interval $I$, $\frac{1}{|I|}\sum_{n \in I} \prod_{p \in U_{\mathrm{fix}}} \ind_{n \equiv a_p(p)} \le \frac{1}{Q_{\mathrm{fix}}} + \frac{1}{|I|}$. Multiplying by the deterministic unlit factors gives~\eqref{eq:recip-count} (with $\frac{1}{|I|}$ replaced by $0$ for $\bE_{Q_S}$).
+
+(3) For the main term $\prod 1/p$, summing each of the $\le R$ unrestricted prime variables over $S$ gives $\le (1 + v_C + v_Z)^R = \exp(O_{C_0}(B\log B\log\log B))$. Multiplying by $A^{\ell J} = \exp(O_{\kappa, C_0}(B\log B))$, pattern entropy $\exp(O_{C_0}(B(\log B)^2))$, and the saving $P_0^{-t_0/2} = \exp(-\frac{1}{2} B^{1+3\eps})$ gives $O(\exp(-B^{1+\eps/2}))$. For the CRT error term $\frac{1}{|I|}$, there are at most $\pi(e^B)^R \le \exp(O_{C_0}(B^2\log B))$ numerical assignments per pattern, so the total CRT error is at most $\exp(O_{C_0}(B^2\log B))/|I| \ll \exp(-\frac{1}{2} B^2(\log B)^3) \ll \exp(-B^{1+\eps/2})$ since $|I| \ge \exp(B^2(\log B)^3)$ and $B \ge B_0(\kappa, C_0)$.
+\end{proof}
+
+\begin{lemma}[Finite-Interval Triangular Arithmetic Saving]\label{lem:triangular}
+In the positive count of Lemma~\ref{lem:recip-count} (on any interval $I$ with $|I| \ge \exp(B^2(\log B)^3)$ and $\gcd(h, Q_S) = 1$), suppose every configuration in a class supplies $k \ge B^{2\eps}$ distinct prime variables $q_1, \dots, q_k$ and tests such that Test $j$ uses only $q_j$, the earlier variables $q_1, \dots, q_{j-1}$, and nonselected variables, and has one of two forms:
+\begin{enumerate}
+\item $q_j \mid \tilde{D}_j$, where $\tilde{D}_j \neq 0$ is independent of $q_j$ and $\log(|\tilde{D}_j| + 2) = O_{C_0}(B\log B)$; or
+\item $\tilde{a}_j q_j + \tilde{c}_j \equiv 0 \pmod{r_j}$, where $\tilde{a}_j, \tilde{c}_j, r_j$ are independent of $q_j$, $r_j \in S$ is an earlier or nonselected prime variable, and $\tilde{a}_j \not\equiv 0 \pmod{r_j}$.
+\end{enumerate}
+Assume the test descriptions and variable order have $\exp(O_{C_0}(B(\log B)^2))$ choices (in particular allowing one common scaled integer offset $\tilde{K} \in [-\ell\tau H, \ell\tau H]$ of $\exp(O_{C_0}(B))$ choices, after fixing which its defining equation is dropped while retaining $\tilde{D}_j \neq 0$ and $\tilde{a}_j \not\equiv 0 \pmod{r_j}$). Then the total absolute contribution of the class (including finite-interval CRT error) is $O(\exp(-B^{1+\eps/2}))$.
+\end{lemma}
+
+\begin{proof}
+The finite-interval CRT error from~\eqref{eq:recip-count} summed over all patterns and numerical assignments is already $\exp(O_{C_0}(B^2\log B))/|I| \ll \exp(-B^{1+\eps/2})$ as in Lemma~\ref{lem:recip-count}(3). For the main term $A^{\ell J}\prod_{p\text{ used}} 1/p$, fix the slot pattern, test descriptions, $\tilde{K}$, and all nonselected prime variables. Drop divisor-bin restrictions (keeping $\tilde{D}_j \neq 0$ and $\tilde{a}_j \not\equiv 0 \pmod{r_j}$; every label product of $\le J$ primes $\le e^B$ still has log $\le BJ = O_{C_0}(B\log B)$). Sum $q_k, q_{k-1}, \dots, q_1$ in reverse order:
+\begin{itemize}
+\item For Type~1: $\sum_{q \in S,\, q \mid \tilde{D}_j} \frac{1}{q} \le \frac{\log(|\tilde{D}_j| + 2)}{P_0\log 2} \ll_{C_0} \frac{B\log B}{P_0}$.
+\item For Type~2: invertibility leaves one residue class $a_0 \bmod r_j$; comparing with $\int_{P_0}^{e^B} \frac{dx}{r_j x}$ along the progression $n \equiv a_0 \pmod{r_j}$ in $(P_0, e^B]$ gives
+\[
+\sum_{\substack{q \in S \\ q \equiv a_0 (r_j)}} \frac{1}{q} \;\le\; \frac{1}{P_0} + \frac{B - \log P_0}{r_j} \;\le\; \frac{1 + B}{P_0}.
+\]
+\end{itemize}
+Backward induction supplies $(O_{C_0}(B\log B)/P_0)^k$. Multiplying by the unrestricted nonselected harmonic sums $\exp(O_{C_0}(B\log B\log\log B))$, $A^{\ell J}$, pattern/test entropy $\exp(O_{C_0}(B(\log B)^2))$, and $\tilde{K}$-count $\exp(O_{C_0}(B))$, the total log is at most $O_{\kappa, C_0}(B(\log B)^2) - k\log P_0 \le O_{\kappa, C_0}(B(\log B)^2) - B^{1+\eps} \le -B^{1+\eps/2}$ for $B \ge B_0$.
+\end{proof}
+
+\subsection{Connected activity on the first-visit tree}
+For a closed line $\mathbf{d}$, construct its rooted \emph{first-visit tree} $T$ on the distinct offsets $\{b_0, \dots, b_\ell\}$: start at root $b_0 = 0$; each step reaching a previously unvisited offset adds that vertex and edge to $T$; all other steps are \emph{returns} (count $r^*$; thus $|E(T)| = \ell - r^*$). Write $b(v) = h\tilde{b}(v)$ for the offset of $v \in V(T)$. Define the \emph{fixed prime set}
+\begin{equation}\label{eq:fixed-set}
+F \;:=\; \{p \in S : p\text{ occurs on }\mathbf{d}\text{ and }(p \in C \text{ or } p\text{ occurs }\ge 2\text{ times on }\mathbf{d})\},
+\end{equation}
+and write $n_F := (n \bmod p)_{p \in F}$. For a fixed tree prime $p \in F$, let $V_p := \{v \in V(T) : p \mid (n + b(v))\}$ be its active vertex set (whose components are those of the induced subgraph of $T$ on $V_p$). A nonfixed tree prime $p \notin F$ occurs on a unique edge $e_p$ of the entire line; call $p$ \emph{corrupted} if some tree vertex $w \in V(T)$ outside the endpoints of $e_p$ has $\tilde{b}(w) \equiv \tilde{b}(\text{endpoints of } e_p) \pmod{p}$.
+
+\begin{lemma}[Hitting Paths in a Forest]\label{lem:forest-hit}
+Let $\cF$ be a finite family of nonempty edge paths in a finite forest. If $\cF$ contains no $t$ pairwise edge-disjoint paths, some set of fewer than $2t$ edges meets every path in $\cF$.
+\end{lemma}
+
+\begin{proof}
+Root each tree component. Repeatedly select a surviving path $P \in \cF$ whose top (nearest vertex to the root) has maximum depth, mark the $\le 2$ edges of $P$ incident with its top, and delete all paths meeting a marked edge. Any path sharing an edge with $P$ must hit a marked edge (otherwise it stays strictly inside a subtree below a marked edge and would have a strictly deeper top). The chosen paths are pairwise edge-disjoint, so $< t$ stages occur, producing $\le 2(t - 1) < 2t$ marked edges.
+\end{proof}
+
+\begin{lemma}[Connected Activity on Blocks]\label{lem:blocks}
+On any interval $I$ with $|I| \ge \exp(B^2(\log B)^3)$ (or $\bE_{Q_S}$), except for configurations of zero contribution or total absolute contribution $O(\exp(-B^{1+\eps/2}))$, one can cut $< 3 t_0$ edges of $T$ and cover the resulting forest by $O(B^\rho)$ connected blocks of diameter $\le L$ covering all vertices and surviving edges such that on every block, $V_p \cap \mathrm{block}$ is connected or empty for every fixed tree prime $p$. Consequently every fixed tree prime has $O(B^\rho)$ whole-tree active components.
+\end{lemma}
+
+\begin{proof}
+Discard configurations with an unlit core occurrence ($K_{\mathbf{d}} = 0$) or a primitive specification supported on $F$ qualifying at a trace vertex ($\prod \ind_Y = 0$). By Lemma~\ref{lem:recip-count}(3), configurations with $\ge t_0$ unlit repeated center occurrences contribute $O(\exp(-B^{1+\eps/2}))$. Cut every tree edge having an unlit fixed occurrence ($< t_0$ cuts). Call a path in the remaining forest a \emph{gap} for a fixed tree prime $p$ if it has length $\le L$, active endpoints, and $\ge 1$ interior vertices, all inactive for $p$. A gap contains no $p$-edge (an active endpoint forces the other endpoint active; an inactive $p$-edge was cut). Every gap contains a nonfixed prime label: otherwise all its edges are fixed and lit, avoid $p$, and its nonzero displacement is divisible by $p$, yielding a qualifying specification supported in $F$, which by Lemma~\ref{lem:descent} produces a forbidden primitive specification at a trace vertex. If $\ge t_0$ edge-disjoint gaps exist, pick one nonfixed prime $q_j$ on each gap $j$ (occurring once on the line, hence absent from all other gaps); gap $j$'s scaled displacement gives a Type-2 congruence in $q_j$ modulo its gap prime $p_j$ with coefficient invertible mod $p_j$ (since the gap is $p_j$-free and $p_j \nmid h$). Since $t_0 \ge B^{2\eps}$, Lemma~\ref{lem:triangular} discards this class. Otherwise Lemma~\ref{lem:forest-hit} gives $< 2 t_0$ further edge cuts hitting every gap. Taking an Euler tour of each surviving component (traversing each edge twice) and splitting into segments of $\le L$ steps produces $O(\ell/L + t_0 + 1) = O(B^\rho)$ connected blocks of diameter $\le L$ (as $4\eps < \rho$). Any disconnected $V_p$ inside a block would leave a surviving gap, impossible. Each block meets at most one whole-tree component of $V_p$, proving the component bound.
+\end{proof}
+
+\begin{lemma}[Rerooting Two Blocks]\label{lem:reroot}
+Let $B_1, B_2$ be two connected blocks of $T$ and let $m$ distinct fixed primes $p$ have nonempty connected intersections $A_{j,p} := V_p \cap B_j$ lying in distinct whole-tree components of $V_p$, such that inside each $B_j$ an edge has both endpoints in $A_{j,p}$ iff $p$ divides its label, and every edge has $\le J$ prime factors. Then there exist roots $c_j \in B_j$, a subset of $\gg m^{1/8}/(2J + 1)$ retained primes, and a total order on them such that for each retained $p$ with nearest vertex $x_{j,p} \in A_{j,p}$ to $c_j$: (a) $x_{1,p} \neq x_{2,p}$; (b) both paths $c_j \to x_{j,p}$ avoid $p$; and (c) every retained prime dividing any edge on either path precedes $p$ in the order.
+\end{lemma}
+
+\begin{proof}
+Pick arbitrary initial roots $c_1, c_2$. In any tree, a connected set $A_{j,p}$ has a unique nearest vertex $x_{j,p}$ to $c_j$; the path $c_j \to x_{j,p}$ avoids $p$-edges, and if a retained label $q$ occurs on it, both endpoints of that edge lie in $A_{j,q}$, making $x_{j,q}$ a strict ancestor of $x_{j,p}$. Thus dependencies lie inside the two strict ancestor partial orders $\prec_1, \prec_2$. By Mirsky's lemma (partitioning a $u$-element poset by maximum chain length ending at each element yields a chain or antichain of size $\ge \sqrt{u}$), applied first to $\prec_1$ and then to $\prec_2$: if an antichain arises in either block (size $\ge m^{1/2}$ or $m^{1/4}$), there are no dependencies from that block and depth order in the other block suffices. Otherwise we obtain chains of size $\ge m^{1/4}$ in both $\prec_1$ and $\prec_2$. By the Erd\H{o}s--Szekeres theorem (mapping each position to the pair of longest increasing and decreasing subsequence lengths ending there is injective, so one length is $\ge \sqrt{u}$), we extract $\ge m^{1/8}$ indices where the two total orders either agree (done) or are exact reverses.
+
+In the reversed case, let $P$ be the path in $B_2$ from $c_2$ to the farthest selected $x_{2,p}$. Each $I_p := A_{2,p} \cap P$ is a closed sub-interval of $P$ with left endpoint $x_{2,p}$ (all distinct). At any vertex $v \in P$, at most one interval equals $\{v\}$, and every other interval containing $v$ contains one of the $\le 2$ edges of $P$ incident with $v$ (each carrying $\le J$ primes); thus at most $2J + 1$ intervals contain $v$. Greedy coloring in left-endpoint order uses $\le 2J + 1$ colors, retaining $\ge m^{1/8}/(2J + 1)$ pairwise vertex-disjoint intervals. Reroot $B_2$ at the far end $c_2'$ of $P$: for every $w \in A_{2,p}$, its projection onto $P$ lies on the path $x_{2,p} \to w \subset A_{2,p}$, hence in $I_p$, so the new nearest point $x_{2,p}'$ is the right endpoint of $I_p$. Because the intervals are vertex-disjoint, the right-endpoint order from $c_2'$ reverses the left-endpoint order and therefore agrees with $\prec_1$. Each $x_{2,p}'$ remains in $A_{2,p}$, so $x_{1,p} \neq x_{2,p}'$.
+\end{proof}
+
+\begin{lemma}[Few Disconnected Fixed Labels]\label{lem:few-disc}
+Among configurations retained by Lemma~\ref{lem:blocks}, those with $\ge B^{1-2\rho}$ fixed tree primes having $\ge 2$ active components have total absolute contribution $O(\exp(-B^{1+\eps/2}))$.
+\end{lemma}
+
+\begin{proof}
+Each such prime selects two of the $O(B^\rho)$ blocks meeting distinct whole-tree components; pigeonhole over $O(B^{2\rho})$ ordered pairs gives one pair $(B_1, B_2)$ serving $m \gg B^{1-4\rho}$ primes. Apply Lemma~\ref{lem:reroot} to obtain $k \gg B^{(1-4\rho)/8}/(2J + 1) > B^{2\eps}$ retained primes (since $(1 - 4\rho)/8 > 2\eps$). Specify the common scaled offset $\tilde{K} := \tilde{b}(c_2) - \tilde{b}(c_1) \in [-\ell\tau H, \ell\tau H]$. Each retained prime $p$ satisfies the Type-1 test
+\[
+p \;\mid\; \tilde{K} + \bigl(\tilde{b}(x_{2,p}) - \tilde{b}(c_2)\bigr) - \bigl(\tilde{b}(x_{1,p}) - \tilde{b}(c_1)\bigr) \;\neq\; 0,
+\]
+independent of $p$ and using only earlier retained primes (nonvanishing holds because $x_{1,p} \neq x_{2,p}$ have distinct offsets). Lemma~\ref{lem:triangular} yields $O(\exp(-B^{1+\eps/2}))$.
+\end{proof}
+
+\begin{lemma}[Few Corrupted Singleton Labels]\label{lem:few-corrupt}
+Lines with $\ge B^{1-2\rho}$ corrupted nonfixed tree primes have total absolute contribution $O(\exp(-B^{1+\eps/2}))$.
+\end{lemma}
+
+\begin{proof}
+For each corrupted nonfixed prime $p$ (sole edge $e_p$), pick a witnessing vertex $w_p \in V(T) \setminus e_p$ with $p \mid (\tilde{b}(w_p) - \tilde{b}(\text{endpoint of } e_p))$. Put $D := \lfloor B^{1-3\rho} \rfloor$.
+
+\emph{Case 1 ($\ge \frac{1}{2} B^{1-2\rho}$ witnesses at tree distance $\le D$ from $e_p$).} The tree path from the nearer endpoint of $e_p$ to $w_p$ avoids $e_p$, has length $\le D$, and uses $\le JD$ other prime labels. Draw directed edges $p \to q$ if $q$ appears on $p$'s path (outdegree $\le JD$). Every induced subgraph of the underlying undirected graph has average degree $\le 2JD$, so greedily picking a min-degree vertex and deleting its neighbors yields an independent set of size $\ge \frac{1}{2} B^{1-2\rho}/(2JD + 1) \gg B^\rho/J > B^{2\eps}$ (since $\rho > 2\eps$) with mutually independent Type-1 tests. Apply Lemma~\ref{lem:triangular}.
+
+\emph{Case 2 (otherwise).} Cover $T$ by $O(\ell/D + 1) = O(B^{3\rho})$ Euler-tour traversal blocks of diameter $\le D$; pigeonhole gives an ordered pair $(B_1, B_2)$ serving $\gg B^{1-8\rho} > B^{2\eps}$ primes with $e_p \subset B_1$ and $w_p \in B_2$. No selected prime edge $e_q$ can touch $B_2$ (otherwise $\operatorname{dist}_T(w_q, e_q) \le \operatorname{diam}(B_2) \le D$). Root $B_1, B_2$ at $c_1, c_2$, let $x_{1,p} \in B_1$ be the nearer endpoint of $e_p$ to $c_1$, and $x_{2,p} = w_p$. Any selected $q$ on $c_1 \to x_{1,p}$ has $x_{1,q}$ a strict ancestor of $x_{1,p}$, while $c_2 \to w_p$ carries no selected primes. Specifying $\tilde{K} = \tilde{b}(c_2) - \tilde{b}(c_1)$ gives $\gg B^{1-8\rho} > B^{2\eps}$ triangular Type-1 tests in depth order of $x_{1,p}$; apply Lemma~\ref{lem:triangular}.
+\end{proof}
+
+\begin{proposition}[Retained Configurations]\label{prop:retained}
+For each closed line $\mathbf{d}$, there is a predicate $R_{\mathbf{d}}(n_F) \in \{0, 1\}$ depending only on $\mathbf{d}$ and $n_F$ such that whenever $R_{\mathbf{d}}(n_F) = 1$: (1) all core line occurrences are lit, no primitive specification with support $\subseteq F$ qualifies at any trace vertex, and $< t_0$ repeated center occurrences are unlit; (2) every fixed tree prime has $O(B^\rho)$ active components and $< B^{1-2\rho}$ fixed tree primes have $> 1$ active component; (3) $< B^{1-2\rho}$ nonfixed tree primes are corrupted. Moreover, uniformly over any choice of intervals $I(\mathbf{d})$ of lengths $|I(\mathbf{d})| \ge \exp(B^2(\log B)^3)$ (and on $\bZ/Q_S\bZ$),
+\begin{equation}\label{eq:retained}
+\sum_{\mathbf{d}} \frac{1}{|I(\mathbf{d})|}\sum_{n \in I(\mathbf{d})} |K_{\mathbf{d}}(n; h)| \Bigl(\prod_{j=0}^\ell \ind_Y(n + h\tilde{b}_j)\Bigr)\bigl(1 - R_{\mathbf{d}}(n_F)\bigr) \;\ll\; \exp(-B^{1+\eps/2}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Define $R_{\mathbf{d}}(n_F)$ as the indicator that the conditions of Lemmas~\ref{lem:blocks}, \ref{lem:few-disc}, and~\ref{lem:few-corrupt} all hold; every test depends only on $\mathbf{d}$ and $n_F$. Summing the excluded bounds from those three lemmas gives~\eqref{eq:retained}.
+\end{proof}
+
+\subsection{Self-contained conditional cylinder sieve}
+
+\begin{lemma}[Finite-Cylinder M\"obius Truncation]\label{lem:mobius}
+Let $\Omega = \prod_{p \in P} \Omega_p$ be a finite product ($|\Omega_p| \ge 2$) and let $\cE$ be a finite family of proper nonempty exact cylinders of width $\le w \ge 1$ (duplicates identified). Let $\cP$ be the poset of nonempty intersections of subfamilies of $\cE$ (including $\hat{0} = \Omega$), ordered by reverse inclusion ($I \le J \iff I \supseteq J$). For $I \in \cP$, define the intersection rank
+\[
+\rk(I) \;:=\; \max\Bigl\{|\mathcal{A}| : \mathcal{A} \subseteq \{E \in \cE : I \subseteq E\},\text{ each } E \in \mathcal{A} \text{ has a private coordinate absent from all other } E' \in \mathcal{A}\Bigr\}.
+\]
+For an integer $t \ge 1$, put $M := tw$ and $\cH_t := \{J \in \cP : \rk(J) \ge t,\ J\text{ generated by }\le t\text{ events of }\cE\}$. Then:
+\begin{enumerate}
+\item $\rk$ is nondecreasing on $\cP$, every $I \in \cP$ is generated by $\le \rk(I)$ events, and $|\supp(I)| \le w\rk(I)$.
+\item The M\"obius function $\mu(\hat{0}, I)$ of $\cP$ satisfies $|\mu(\hat{0}, I)| \le \max(1, |\supp(I)|^{|\supp(I)| + 1})$.
+\item For every $x \in \Omega$,
+\begin{equation}\label{eq:mobius-trunc}
+\Bigl|\ind_{x \notin \bigcup_{E \in \cE} E} - \sum_{\rk(I) < t} \mu(\hat{0}, I)\ind_I(x)\Bigr| \;\le\; 2^M \max(1, M^{M+1}) \sum_{K \in \cH_t} \ind_K(x).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Monotonicity is immediate since $I \le J \implies \{E : I \subseteq E\} \subseteq \{E : J \subseteq E\}$. In any inclusion-minimal generating subfamily for $I$, every member must have a private coordinate (otherwise its compatible prescriptions already follow from the remaining members and it could be dropped), so its size is $\le \rk(I)$ and $|\supp(I)| \le w\rk(I)$.
+
+(2) Fix $J \in \cP$ with $m = |\supp(J)|$. Every $I \in [\hat{0}, J]$ is uniquely determined by $\supp(I) \subseteq \supp(J)$ (since its prescribed values are restrictions of $J$'s), so $|[\hat{0}, J]| \le 2^m$. On the finite poset $[\hat{0}, J]$, let $N_{I, I'} := \ind_{I < I'}$ (strictly upper triangular). Along any strict chain $\hat{0} = I_0 < I_1 < \dots < I_k = J$, supports grow strictly by $\ge 1$ per step, so $k \le m$ and $N^{m+1} = 0$. The zeta matrix is $\zeta = \mathrm{Id} + N$, so $\mu = \zeta^{-1} = \sum_{k=0}^m (-1)^k N^k$. Thus $\mu(\hat{0}, \hat{0}) = 1$, and for $m \ge 1$, $\mu(\hat{0}, J) = \sum_{k=1}^m (-1)^k \#\{\text{strict chains } \hat{0} = I_0 < \dots < I_k = J\}$. Each $k$-step chain is uniquely determined by recording, for each coordinate $p \in \supp(J)$, the step $s(p) \in \{1, \dots, k\}$ at which $p$ enters $\supp(I_{s(p)})$, giving at most $k^m$ chains. Hence $|\mu(\hat{0}, J)| \le \sum_{k=1}^m k^m \le m^{m+1}$.
+
+(3) For $x \in \Omega$, let $J_x \in \cP$ be the intersection of all $E \in \cE$ containing $x$ ($J_x = \hat{0}$ if none). Since $x \in I \iff I \le J_x$, $\sum_{I \in \cP} \mu(\hat{0}, I)\ind_I(x) = \sum_{I \le J_x} \mu(\hat{0}, I) = \ind_{J_x = \hat{0}} = \ind_{x \notin \bigcup \cE}$. If $\rk(J_x) < t$, monotonicity gives $[\hat{0}, J_x] \subseteq \{\rk < t\}$, so the LHS of~\eqref{eq:mobius-trunc} is $0$. If $\rk(J_x) \ge t$, then $\ind_{x \notin \bigcup \cE} = 0$. Given any $I \le J_x$ with $\rk(I) < t$, successively intersect $I$ with events satisfied at $x$ until reaching $J_x$; let $K$ be the first element with $\rk(K) \ge t$, and $K^-$ its immediate predecessor ($\rk(K^-) \le t - 1$). Replacing $K^-$'s generators by an inclusion-minimal family ($\le t - 1$ events) and adjoining the single event producing $K$ shows $K \in \cH_t$, $|\supp(K)| \le tw = M$, and $I \le K \le J_x$. Each $K \in \cH_t$ has $|[\hat{0}, K]| \le 2^M$ predecessors $I$, each with $|\mu(\hat{0}, I)| \le \max(1, M^{M+1})$. Summing over $K \in \cH_t$ with $x \in K$ yields~\eqref{eq:mobius-trunc}.
+\end{proof}
+
+\begin{lemma}[Constraints from Private Primes]\label{lem:private-primes}
+Let $\mathbf{d}$ be a closed line with fixed set $F$ and step scale $h$ ($\gcd(h, Q_S) = 1$). Suppose $t_0$ primitive specifications $\sigma_1, \dots, \sigma_{t_0}$ attached at line indices $0 \le k_1 \le \dots \le k_{t_0} \le \ell$ qualify simultaneously, and each $\sigma_j$ has a private prime $q_j \notin F$ absent from all $\sigma_{j'}$ ($j' \neq j$). Then their numerical labels satisfy a triangular system of $\ge t_0/20 > B^{2\eps}$ constraints of Lemma~\ref{lem:triangular}.
+\end{lemma}
+
+\begin{proof}
+Let $p_j$ be the extra prime of $\sigma_j$ and $r_j$ a tail-only prime of $\sigma_j$ from Lemma~\ref{lem:prime-intervals}(2). Notice $q_1, \dots, q_{t_0}$ are distinct and each occurs at most once on $\mathbf{d}$ (as $q_j \notin F$). Divide into three exhaustive cases:
+\begin{itemize}
+\item \emph{Case 1 ($\ge t_0/10$ witnesses have $q_j = p_j$ or $q_j$ tail-only in $\sigma_j$).} If $q_j = p_j$, $q_j$ divides $\sigma_j$'s nonzero scaled suffix displacement (Type~1); if $q_j$ is tail-only, Lemma~\ref{lem:prime-intervals}(2) gives a Type-2 suffix congruence in $q_j \bmod p_j$. By privateness, no other selected $q_{j'}$ appears anywhere in $\sigma_j$ (mutually independent).
+\item \emph{Case 2 ($\ge t_0/10$ witnesses have $r_j$ absent from all earlier witnesses, or $\ge t_0/10$ absent from all later witnesses).} In the first subcase, order selected witnesses increasingly; the selected $r_j$ are distinct (otherwise the later one appears in an earlier witness), and Lemma~\ref{lem:prime-intervals}(2) gives a Type-2 suffix congruence in $r_j \bmod p_j$ avoiding all later selected $r_s$ (triangular in increasing order). The second subcase is identical in decreasing order.
+\item \emph{Case 3 (otherwise).} Fewer than $3 t_0/10$ witnesses fall in Cases~1--2, leaving $\ge 7 t_0/10 \ge t_0/2$ witnesses where $q_j$ occurs strictly before $\sigma_j$'s constant tail (so $q_j \neq r_j, p_j$) and $r_j$ occurs in both an earlier and a later witness. Since $q_j \notin F$ occurs $\le 1$ time on $\mathbf{d}$, it is absent either from steps $1, \dots, k_j$ or from steps $k_j + 1, \dots, \ell$; retain $\ge t_0/4$ sharing the same absence side. In the first subcase (absent from $1, \dots, k_j$), order increasingly by $j$; for each retained $j$, pick an earlier witness $i = i(j) < j$ using $r_j$, let $h\tilde{T}_i$ be an $r_j$-active offset in $\sigma_i$, and $h\tilde{P}_j$ the prefix displacement of $\sigma_j$ before its constant tail. Joint qualification and $r_j \nmid h$ yield
+\[
+\tilde{b}_{k_j} - \tilde{b}_{k_i} + \tilde{P}_j - \tilde{T}_i \;\equiv\; 0 \pmod{r_j}.
+\]
+Privateness excludes $q_j$ from $\sigma_i$ and the absence condition excludes $q_j$ from steps $k_i + 1, \dots, k_j$, so its coefficient is its coefficient in $\tilde{P}_j$, nonzero mod $r_j$ by Lemma~\ref{lem:prime-intervals}(3). Any later selected $q_s$ ($s > j$, hence $k_s \ge k_j$) is excluded from $\sigma_i, \sigma_j$ by privateness and from steps $1, \dots, k_s \supseteq \{k_i + 1, \dots, k_j\}$ by its own absence condition. Moreover $r_j \notin \{q_s\}$ (since $r_j \neq q_j$ is tail-only and $r_j \neq q_s$ by privateness of $q_s$). Thus the system is triangular (Type~2). The second subcase is symmetric in decreasing order comparing against a later witness $i(j) > j$.
+\end{itemize}
+Every case produces $\ge t_0/20 > B^{2\eps}$ triangular constraints within the $\exp(O_{C_0}(B(\log B)^2))$ description budget of Lemma~\ref{lem:triangular}.
+\end{proof}
+
+\begin{proposition}[Finite-Interval Short-List Reduction]\label{prop:short-list}
+Let $\cL_{<t_0}(\mathbf{d})$ denote the set of ordered lists $L$ of fewer than $t_0$ primitive specifications attached at line indices $0, \dots, \ell$, and $I_L(n)$ their joint qualification indicator ($I_\emptyset \equiv 1$). Put $C_B := 2^{M_0}\max(1, M_0^{M_0+1}) = \exp(O(M_0\log B))$. Uniformly over any choice of intervals $I(\mathbf{d})$ with $|I(\mathbf{d})| \ge \exp(B^2(\log B)^3)$ and $\gcd(h, Q_S) = 1$,
+\begin{multline}\label{eq:short-list}
+\sum_{\mathbf{d}} \Bigl|\frac{1}{|I(\mathbf{d})|}\sum_{n \in I(\mathbf{d})} R_{\mathbf{d}}(n_F) K_{\mathbf{d}}(n; h) \prod_{j=0}^\ell \ind_Y(n + h\tilde{b}_j)\Bigr| \\
+\le\; C_B \sum_{\mathbf{d}} \sum_{L \in \cL_{<t_0}(\mathbf{d})} \sum_{\substack{a_F \bmod Q_F \\ R_{\mathbf{d}}(a_F) = 1}} \Bigl|\frac{1}{|I(\mathbf{d})|}\sum_{\substack{n \in I(\mathbf{d}) \\ n \equiv a_F (Q_F)}} K_{\mathbf{d}}(n; h)\, I_L(n)\Bigr| \;+\; O\bigl(\exp(-B^{1+\eps/2})\bigr),
+\end{multline}
+where $Q_F := \prod_{p \in F} p$.
+\end{proposition}
+
+\begin{proof}
+For each $\mathbf{d}$, split by residue class $a_F \bmod Q_F$ with $R_{\mathbf{d}}(a_F) = 1$ using the triangle inequality. Fix $(\mathbf{d}, a_F)$ with $R_{\mathbf{d}}(a_F) = 1$. Every primitive specification attached at some $n + h\tilde{b}_j$ that is compatible with $a_F$ restricts to a nonempty proper exact cylinder on $\Omega = \prod_{p \in S \setminus F} (\bZ/p\bZ)$ of width $\le LJ + 1$ (no whole-space cylinder exists by Proposition~\ref{prop:retained}(1)). Apply Lemma~\ref{lem:mobius} pointwise to $n \bmod Q_{S \setminus F}$ with $t = t_0$, $w = LJ + 1$, $M = M_0$:
+\begin{itemize}
+\item Each low-rank intersection $I$ ($\rk(I) < t_0$) is generated by $< t_0$ residual cylinders; selecting one realizing primitive specification per generator gives an injective map $I \mapsto L(I) \in \cL_{<t_0}(\mathbf{d})$ with $\ind_I(n) = I_{L(I)}(n)$ on $n \equiv a_F \pmod{Q_F}$ and $|\mu(\hat{0}, I)| \le C_B$. Applying the triangle inequality, bounding by the nonnegative sum over all $L \in \cL_{<t_0}(\mathbf{d})$, and interchanging $\sum_{a_F}$ and $\sum_L$ yields the main term of~\eqref{eq:short-list}.
+\item Each $K \in \cH_{t_0}$ is generated by $\le t_0$ events and has $t_0$ rank-witnessing events with private primes outside $F$; adjoining realizing specifications yields a list of $\le 2 t_0$ jointly qualifying specifications including $t_0$ private-prime witnesses. Dropping $R_{\mathbf{d}}$ in this nonnegative sum and applying Lemmas~\ref{lem:recip-count}, \ref{lem:private-primes}, and~\ref{lem:triangular} bounds the error sum (times $C_B = \exp(o(B))$) by $O(\exp(-B^{1+\eps/2}))$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Active-set conditioning and multilinear double Bonferroni localization}
+We now bridge the finite-interval inner average in~\eqref{eq:short-list} to the exact product-space average on $\bZ/Q_S\bZ$, without requiring $|I(\mathbf{d})| \ge Q_S$.
+
+\begin{lemma}[Multilinear Bonferroni and Exact Binomial Identity]\label{lem:bonferroni}
+\begin{enumerate}
+\item For any $\delta_1, \dots, \delta_K \in [0, 1]$ and any even integer $r \ge 0$, writing $B_r(\delta) := \sum_{|J| \le r} (-1)^{|J|} \prod_{p \in J} \delta_p$,
+\begin{equation}\label{eq:bonferroni}
+0 \;\le\; B_r(\delta) - \prod_{p=1}^K (1 - \delta_p) \;\le\; \sum_{|J| = r+1} \prod_{p \in J} \delta_p.
+\end{equation}
+\item For all integers $y, k, j \ge 0$, $\binom{y}{k}\binom{y - k}{j} = \binom{k + j}{k}\binom{y}{k + j} \le 2^{k+j}\binom{y}{k + j}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The functions $f(\delta) := B_r(\delta) - \prod_{p=1}^K (1 - \delta_p)$ and $g(\delta) := \sum_{|J|=r+1}\prod_{p \in J}\delta_p - f(\delta)$ are affine-linear in each coordinate $\delta_p$ on $[0, 1]^K$, so their minima occur at vertices $\delta \in \{0, 1\}^K$. At a vertex with $s = \sum_p \delta_p$ ones: for $s = 0$, $f = g = 0$; for $s \ge 1$, $f = \sum_{j=0}^r (-1)^j \binom{s}{j} = (-1)^r \binom{s - 1}{r} = \binom{s - 1}{r} \ge 0$ (as $r$ is even), and $g = \binom{s}{r+1} - \binom{s - 1}{r} = \binom{s - 1}{r+1} \ge 0$ (with $\binom{a}{b} = 0$ if $a < b$).
+
+(2) Direct factorial identity: $\frac{y!}{k!(y - k)!}\frac{(y - k)!}{j!(y - k - j)!} = \frac{(k + j)!}{k! j!}\frac{y!}{(k + j)!(y - k - j)!}$, and $\binom{k+j}{k} \le 2^{k+j}$. (Part~2 is also formally verified in Lean~4; see Section~\ref{sec:status}.)
+\end{proof}
+
+\begin{proposition}[Non-Periodic Localization to $\bZ/Q_S\bZ$]\label{prop:localization}
+Assume $|I(\mathbf{d})| \ge \exp(B^2(\log B)^3)$ for every $\mathbf{d}$, $\gcd(h, Q_S) = 1$, and that every cutoff $w_d(x) = \tilde{w}_d((\ind_{p \mid x})_{p \in C})$ is an admissible divisibility-indicator cutoff. Then for $B \ge B_0(\kappa, C_0)$,
+\begin{multline}\label{eq:localization}
+C_B \sum_{\mathbf{d}} \sum_{L \in \cL_{<t_0}(\mathbf{d})} \sum_{\substack{a_F \bmod Q_F \\ R_{\mathbf{d}}(a_F) = 1}} \Bigl|\frac{1}{|I(\mathbf{d})|}\sum_{\substack{n \in I(\mathbf{d}) \\ n \equiv a_F (Q_F)}} K_{\mathbf{d}}(n; h)\, I_L(n)\Bigr| \\
+\le\; C_B \sum_{\mathbf{d}} \sum_{L \in \cL_{<t_0}(\mathbf{d})} \bE_F\Bigl[R_{\mathbf{d}}(n_F)\, \bE_{C'}\bigl|\bE_{Z'}[K_{\mathbf{d}}(n; h)\, I_L(n)]\bigr|\Bigr] \;+\; O(B^{-10\ell}),
+\end{multline}
+where $C' := C \setminus F$ and $Z' := Z \setminus F$.
+\end{proposition}
+
+\begin{proof}
+Fix $\mathbf{d}$, $L \in \cL_{<t_0}(\mathbf{d})$, and $a_F \bmod Q_F$ with $R_{\mathbf{d}}(a_F) = 1$. If $I_L$ is incompatible with $a_F$, the inner sum vanishes identically. Otherwise, set $F_L := F \cup \supp(L)$, $Q_{F_L} := \prod_{p \in F_L} p$, $C'' := C \setminus F_L$, and $Z'' := Z \setminus F_L$; then $a_F$ and $I_L$ jointly pin $n$ to a unique residue class $n \equiv a_{F_L} \pmod{Q_{F_L}}$. Note $|F_L| \le \ell J + t_0(LJ + 1) = O_{C_0}(B\log B)$, so $Q_{F_L} \le \exp(O_{C_0}(B^2\log B))$. Partition $Z'' = Z''_{\sing} \sqcup Z''_{\bg}$, where $Z''_{\sing}$ consists of the $\le \ell J$ primes of $Z''$ occurring on $\mathbf{d}$ (each on a single step, since all repeated primes lie in $F$). On $n \equiv a_{F_L} \pmod{Q_{F_L}}$, we have the exact factorization
+\[
+K_{\mathbf{d}}(n; h)\, I_L(n) \;=\; \Psi_{F_L}(a_{F_L}) \cdot \Phi_{C''}(n) \cdot \Theta_{Z''}(n),
+\]
+where:
+\begin{itemize}
+\item $\Psi_{F_L}(a_{F_L})$ is constant in $n$ with $|\Psi_{F_L}(a_{F_L})| \le A^{\ell J}$;
+\item $\Phi_{C''}(n) \in [0, 1]$ is the product of all $2\ell$ cutoffs $w_{d_i}$ times $\prod_{p \in C''} \beta_C^{\nu_p(n)}$, depending only on the indicators $(\ind_{p \mid n + h\tilde{b}_s})_{p \in C'',\, 0 \le s < \ell}$;
+\item $\Theta_{Z''}(n) = \Theta_{\sing}(n)\Theta_{\bg}(n)$, with $\Theta_{\sing}(n) := \prod_{p \in Z''_{\sing}} \theta_p(n)$ ($|\theta_p(n)| \le \ind_{p \mid n + h\tilde{b}_{i_p - 1}} + \theta/p$) and $\Theta_{\bg}(n) := \prod_{p \in Z''_{\bg}}(1 - \delta_p^{(Z)}(n))$, where $\delta_p^{(Z)}(n) := 1 - \beta_Z^{\nu_p(n)} \in [0, E_p(n)]$ and $E_p(n) := \ind_{p \mid \prod_{s=0}^{\ell-1}(n + h\tilde{b}_s)}$.
+\end{itemize}
+For each $p \in C'' \cup Z''$, let $\cR_p := \{a \bmod p : p \mid \prod_{s=0}^{\ell-1}(a + h\tilde{b}_s)\}$ ($|\cR_p| \le \ell$). Put $I_C(n) := \{p \in C'' : E_p(n) = 1\}$ and $I_{Z_{\bg}}(n) := \{p \in Z''_{\bg} : E_p(n) = 1\}$. Choose even truncation degrees scaling with $B(\log B)^2$ so that all tails strictly beat Lemma~\ref{lem:recip-count}'s $\exp(O(B(\log B)^2))$ slot entropy:
+\begin{equation}\label{eq:trunc-deg}
+K_{\cut} := 2\lceil C_1 B(\log B)^2 \rceil, \qquad r_C := 2\lceil C_2 B(\log B)^2 \rceil, \qquad r_Z := 2\lceil C_3 B(\log B)^2 \log\log B \rceil,
+\end{equation}
+with explicit constants $C_1 := 100(\kappa + 10)C_0$, $C_2 := 10 C_1$, $C_3 := 100 C_2$.
+
+\emph{Step 1 (Active-Set Conditioning on $|I_C(n)| \le K_{\cut}$).} For every $n$ with $|I_C(n)| \le K_{\cut}$, the indicator product $(\prod_{p \in I_C}\ind_{n \equiv a_p(p)})\prod_{p \in C'' \setminus I_C}(1 - E_p(n))$ equals $1$ at the unique active pair $(I_C, \mathbf{a}) = (I_C(n), (n \bmod p)_{p \in I_C(n)})$, which completely determines all divisibility indicators $(\ind_{p \mid n + h\tilde{b}_s})_{p \in C''}$ (and hence determines $\Phi_{C''}(n) = \Phi_{C''}(I_C, \mathbf{a}) \in [0, 1]$). Therefore, identically for all $n \in \bZ$,
+\begin{equation}\label{eq:active-set}
+\ind_{|I_C(n)| \le K_{\cut}}\, \Phi_{C''}(n) \;=\; \sum_{\substack{I_C \subset C'' \\ |I_C| \le K_{\cut}}} \sum_{\mathbf{a} \in \prod_{p \in I_C}\cR_p} \Phi_{C''}(I_C, \mathbf{a}) \Bigl(\prod_{p \in I_C}\ind_{n \equiv a_p(p)}\Bigr) \prod_{p \in C'' \setminus I_C}(1 - E_p(n)).
+\end{equation}
+Splitting $\Phi_{C''}(n)$ at $|I_C(n)| \gtrless K_{\cut}$ and pulling the nonnegative weights $\Phi_{C''}(I_C, \mathbf{a}) \ge 0$ outside $|\cdot|$ gives
+\begin{multline*}
+\Bigl|\frac{1}{|I(\mathbf{d})|}\sum_{\substack{n \in I(\mathbf{d}) \\ n \equiv a_{F_L}(Q_{F_L})}} \Psi_{F_L} \Phi_{C''} \Theta_{Z''}\Bigr| \\
+\le\; \mathcal{T}_1 \;+\; \sum_{|I_C| \le K_{\cut}} \sum_{\mathbf{a}} \Phi_{C''}(I_C, \mathbf{a}) \Bigl|\frac{1}{|I(\mathbf{d})|}\sum_{n \in I(\mathbf{d})} \mathcal{M}_{I_C, \mathbf{a}}(n)\Bigl(\prod_{p \in C'' \setminus I_C}(1 - E_p(n))\Bigr)\Psi_{F_L}\Theta_{Z''}(n)\Bigr|,
+\end{multline*}
+where $\mathcal{M}_{I_C, \mathbf{a}}(n) := \ind_{n \equiv a_{F_L}(Q_{F_L})}\prod_{p \in I_C}\ind_{n \equiv a_p(p)}$ and $\mathcal{T}_1$ is the tail $|I_C(n)| > K_{\cut}$ keeping $|\Psi_{F_L}|\prod_{p \in Z''_{\sing}}(\ind_{p \mid n + h\tilde{b}_{i_p - 1}} + \theta/p)$.
+
+\emph{Step 2 (Double Bonferroni Reduction).} Inside $|\cdot|$, approximate $\prod_{p \in C'' \setminus I_C}(1 - E_p(n))$ by $B_{r_C}(n) := \sum_{J_C \subset C'' \setminus I_C,\, |J_C| \le r_C} (-1)^{|J_C|}\prod_{p \in J_C} E_p(n)$ and $\Theta_{\bg}(n)$ by $B_{r_Z}(n) := \sum_{J_Z \subset Z''_{\bg},\, |J_Z| \le r_Z} (-1)^{|J_Z|}\prod_{p \in J_Z}\delta_p^{(Z)}(n)$. Using $AB - B_{r_C}\Theta_{\sing} B_{r_Z} = (A - B_{r_C})B + B_{r_C}\Theta_{\sing}(\Theta_{\bg} - B_{r_Z})$ and Lemma~\ref{lem:bonferroni}(1), the error is bounded by two nonnegative tails $\mathcal{T}_C$ and $\mathcal{T}_Z$, leaving the truncated main term
+\[
+\mathcal{S}_{\mathrm{trunc}}(I_C, \mathbf{a}) \;:=\; \Bigl|\frac{1}{|I(\mathbf{d})|}\sum_{n \in I(\mathbf{d})} \mathcal{M}_{I_C, \mathbf{a}}(n)\, B_{r_C}(n)\, \Psi_{F_L}(a_{F_L})\, \Theta_{\sing}(n)\, B_{r_Z}(n)\Bigr|.
+\]
+
+\emph{Step 3 (CRT Passage and Tail Verification).} Write each $\theta_p(n) = -\theta/p + \sum_{a \in \cR_p}(\theta_p(a) + \theta/p)\ind_{n \equiv a(p)}$ ($p \in Z''_{\sing}$; $\le \ell + 1$ terms per prime, total $(\ell + 1)^{\ell J} = \exp(O_{C_0}(B(\log B)^2))$ terms, modulus dividing $Q_{Z''_{\sing}} \le \exp(O_{C_0}(B^{2-\eta}\log B))$). Every expanded residue class in $\mathcal{S}_{\mathrm{trunc}}, \mathcal{T}_1, \mathcal{T}_C, \mathcal{T}_Z$ has:
+\begin{itemize}
+\item primes in $C''$: at most $K_{\cut} + r_C + 1 = O_{\kappa, C_0}(B(\log B)^2)$ primes $\le e^B$, so modulus and subset count $\le \exp(O_{\kappa, C_0}(B^2(\log B)^2))$;
+\item primes in $Z''_{\bg}$: at most $r_Z + 1 = O_{\kappa, C_0}(B(\log B)^2\log\log B)$ primes $\le \exp(B^{1-\eta})$, so modulus and subset count $\le \exp(O_{\kappa, C_0}(B^{2-\eta}(\log B)^2\log\log B)) \ll \exp(O(B^2(\log B)^2))$;
+\item lines $\mathbf{d}$, lists $L$, and residues $a_{F_L}$: $\le (2\tau H)^\ell \cdot \exp(O_{C_0}(t_0 B^{2-\rho}\log B)) \cdot Q_{F_L} \le \exp(O_{C_0}(B^2\log B))$.
+\end{itemize}
+Thus replacing $\frac{1}{|I(\mathbf{d})|}\sum_{n \in I(\mathbf{d})}$ by $\bE_{Q_S}$ across all terms in $\mathcal{S}_{\mathrm{trunc}}, \mathcal{T}_1, \mathcal{T}_C, \mathcal{T}_Z$ summed over all $\mathbf{d}, L, a_F$ incurs a total CRT error of at most
+\[
+\frac{\exp\bigl(O_{\kappa, C_0}(B^2(\log B)^2)\bigr)}{\min_{\mathbf{d}} |I(\mathbf{d})|} \;\le\; \exp\Bigl(-\frac{1}{2} B^2(\log B)^3\Bigr) \;\ll\; B^{-10\ell}
+\]
+for $B \ge B_0(\kappa, C_0)$ (since $\log B_0 \gg \kappa C_0$).
+
+On $\bZ/Q_S\bZ$, the prime blocks $F_L \cup Z''_{\sing}$, $C''$, and $Z''_{\bg}$ are mutually independent. Summing the three tails over all $\mathbf{d}, L, a_F$ using Lemma~\ref{lem:recip-count} (keeping $|\Psi_{F_L}|\prod_{p \in Z''_{\sing}}(\ind_{p \mid \dots} + \theta/p)$ so that each $p \in Z''_{\sing}$ contributes $\frac{1+\theta}{p} \le \frac{2}{p}$, giving prefactor $C_B \cdot (2A)^{\ell J} \cdot \exp(O_{C_0}(B(\log B)^2)) = \exp(O_{\kappa, C_0}(B(\log B)^2))$):
+\begin{enumerate}
+\item \emph{Tail $\mathcal{T}_1$:} Using $\ind_{|I_C| > K_{\cut}} \le \binom{|I_C|}{K_{\cut} + 1}$,
+\[
+\bE_{C''}\Bigl[\binom{|I_C|}{K_{\cut} + 1}\Bigr] \;\le\; \frac{(\ell v_C)^{K_{\cut} + 1}}{(K_{\cut} + 1)!} \;\le\; \Bigl(\frac{e \cdot 2B\log B}{2 C_1 B(\log B)^2}\Bigr)^{K_{\cut}} \;\le\; \exp\bigl(-C_1 B(\log B)^2 \log\log B\bigr),
+\]
+which crushes $\exp(O_{\kappa, C_0}(B(\log B)^2))$ by $\log\log B$ down to $\ll B^{-10\ell}$.
+\item \emph{Tail $\mathcal{T}_C$:} Summing over $|I_C| \le K_{\cut}$ and $\mathbf{a}$ via Lemma~\ref{lem:bonferroni}(2) gives $\sum_{k=0}^{K_{\cut}} \binom{y}{k}\binom{y - k}{r_C + 1} \le 2^{K_{\cut} + r_C + 1}\sum_{m=r_C+1}^{r_C + 1 + K_{\cut}} \binom{y}{m}$. Its $\bE_{C''}$-expectation is $\le 2^{K_{\cut} + r_C + 1}\sum_{m \ge r_C + 1} \frac{(\ell v_C)^m}{m!} \le \exp(-r_C\log\log B + O(r_C))$, again crushing $\exp(O_{\kappa, C_0}(B(\log B)^2))$ down to $\ll B^{-10\ell}$.
+\item \emph{Tail $\mathcal{T}_Z$:} Using $|B_{r_C}(n)| \le \sum_{j=0}^{r_C} \binom{|I_C(n)\setminus I_C|}{j}$ and Lemma~\ref{lem:bonferroni}(2), the $C''$-factor has $\bE_{C''}$-expectation at most $(K_{\cut} + 1) 2^{K_{\cut} + r_C} e^{\ell v_C} = \exp(O_{\kappa, C_0}(B(\log B)^2))$. Multiplying by $\bE_{Z''_{\bg}}[\binom{|I_{Z_{\bg}}|}{r_Z + 1}] \le \frac{(\ell v_Z)^{r_Z + 1}}{(r_Z + 1)!} \le \exp(-r_Z\log\log B) = \exp(-2 C_3 B(\log B)^2(\log\log B)^2)$ crushes it by $(\log\log B)^2$ down to $\ll B^{-10\ell}$.
+\end{enumerate}
+Finally, on $\bZ/Q_S\bZ$, reversing the $Z$-Bonferroni, $C$-Bonferroni, and $|I_C| \le K_{\cut}$ truncations on $\mathcal{S}_{\mathrm{trunc}}^{\bZ/Q_S\bZ}$ incurs the exact same $O(B^{-10\ell})$ tails and yields
+\[
+\sum_{a_F:\, R_{\mathbf{d}}(a_F) = 1} \frac{1}{Q_F} \cdot \frac{1}{Q_{\supp(L)\setminus F}}\, \bE_{C''}\Bigl[\Phi_{C''} \bigl|\bE_{Z''}[\Psi_{F_L}(a_{F_L})\Theta_{Z''}]\bigr|\Bigr] \;=\; \bE_F\Bigl[R_{\mathbf{d}}(n_F)\, \bE_{C'}\bigl|\bE_{Z'}[K_{\mathbf{d}}(n; h) I_L(n)]\bigr|\Bigr]
+\]
+identically (because every $p \in \supp(L)\setminus F$ has its residue fixed by $I_L$, contributing $1/p$ inside or outside $|\cdot|$). This proves~\eqref{eq:localization}.
+\end{proof}
+
+\subsection{Sharp trace summation on \texorpdfstring{$\bZ/Q_S\bZ$}{Z/Q\_S Z}}\label{subsec:sharp-trace}
+We now bound the right-hand side of~\eqref{eq:localization}, establishing the sharp exponent $\delta_{\good} = \frac{1}{4}\eps - \frac{5}{4}\eta$.
+
+For a vertex $v \in V(T)$, let $s(v)$ be its number of children in $T$. Call a tree edge $u \to v$ \emph{good} if $s(u) = s(v) = 1$, $u$ is not the root, and neither $u$ nor $v$ is an endpoint (origin or destination) of any return step. Write $G \subseteq E(T)$ for the set of good edges.
+
+\begin{lemma}[Tree Geometry and Topology Count]\label{lem:tree-geom}
+For a closed line of length $\ell$ with $r^*$ returns:
+\begin{enumerate}
+\item The topology of first visits and returns together with all step signs has at most $4^\ell (\ell + 1)^{r^*}$ possibilities.
+\item Once tree-edge labels and topology/signs are specified, every return label is uniquely determined.
+\item $|E(T) \setminus G| \le 8 r^* + 5 \le 10(r^* + 1)$ and $\ell = |E(T)| + r^*$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1)--(2) Each of $\ell$ steps records new/return and sign $\pm 1$ ($4^\ell$ choices); each of $r^*$ returns records a destination among $\le \ell + 1$ vertices ($(\ell + 1)^{r^*}$ choices). Tree-edge labels determine all offsets $b(v)$, forcing each return label to equal $|b(v) - b(u)|/h$.
+
+(3) Adding steps occur in $\le r^* + 1$ downward runs, so the leaf count satisfies $q \le r^* + 1$. Since $\sum_{v \in V(T)} (s(v) - 1) = -1$, the number $b$ of branch vertices ($s(v) \ge 2$) satisfies $b \le q - 1$ and $\sum_{s(v) \ge 2} s(v) = q + b - 1$. Edges incident with a leaf or branch vertex number at most $q + b + (q + b - 1) \le 4q - 3 \le 4(r^* + 1)$. At most $2 r^*$ vertices touch returns; those not already counted have $s(v) = 1$ and touch $\le 2$ tree edges ($\le 4 r^*$ edges). The root adds $\le 1$ edge. Total $|E(T) \setminus G| \le 8 r^* + 5 \le 10(r^* + 1)$.
+\end{proof}
+
+For $a \in \{C, Z\}$ and any connected subtree $Q \subseteq T$ with $|E(Q)| \ge 1$, define
+\begin{equation}\label{eq:u-weights}
+u_a(Q) \;:=\; A_a^{|E(Q)|} \prod_{v \in V(Q)} \beta_a^{s(v)}, \qquad S_a(T) \;:=\; \sum_{v \in V(T)} \bigl(1 - \beta_a^{s(v)}\bigr).
+\end{equation}
+
+\begin{lemma}[Weighted-Subtree Percolation Identity]\label{lem:percolation}
+For every finite rooted tree $T$ and every $A_a > 0$ with $\beta_a = (1 + A_a)^{-1}$,
+\begin{equation}\label{eq:percolation}
+\sum_{Q:\, |E(Q)| \ge 1} u_a(Q) \;=\; S_a(T) \;\le\; |V(T)|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a top vertex $v \in V(T)$. Run independent percolation starting from $v$: at every reached vertex $w$, include each child edge independently with probability $A_a\beta_a$ and exclude it with probability $\beta_a$. A given connected subtree $Q$ with top $v$ occurs with probability $(A_a\beta_a)^{|E(Q)|} \beta_a^{\sum_{w \in V(Q)} s(w) - |E(Q)|} = u_a(Q)$, while the edge-free outcome $\{v\}$ has probability $\beta_a^{s(v)}$. Thus $\sum_{Q:\, \mathrm{top}(Q) = v,\, |E(Q)| \ge 1} u_a(Q) = 1 - \beta_a^{s(v)}$. Summing over all $v \in V(T)$ proves~\eqref{eq:percolation}.
+\end{proof}
+
+\emph{Sharp modified center weights.} Set $\tilde{u}_C := u_C$. For $a = Z$, put
+\begin{equation}\label{eq:sharp-weights}
+\tilde{u}_Z(Q) \;:=\; \begin{cases} \dfrac{\theta\ell}{P_0} & \text{if } Q \text{ is a single good edge } (|E(Q)| = 1,\ E(Q) \subset G), \\[6pt] u_Z(Q) + \theta & \text{if } Q \text{ is a single non-good edge } (|E(Q)| = 1,\ E(Q) \not\subset G), \\[4pt] u_Z(Q) & \text{if } |E(Q)| \ge 2. \end{cases}
+\end{equation}
+Because every single good edge $Q = (u, v)$ has $s(u) = s(v) = 1$ and $A_Z = 1$, we have $u_Z(Q) = \beta_Z^2 = \theta$, so Lemma~\ref{lem:percolation} gives the exact sharp cancellation identity
+\begin{equation}\label{eq:sharp-cancel}
+\sum_{Q:\, |E(Q)| \ge 1} \tilde{u}_Z(Q) - S_Z(T) \;=\; -\Bigl(1 - \frac{\ell}{P_0}\Bigr)\theta |G| \;+\; \theta |E(T) \setminus G|.
+\end{equation}
+
+\emph{Token records.} Fix a retained line $\mathbf{d}$, $L \in \cL_{<t_0}(\mathbf{d})$, and $n_F$ with $R_{\mathbf{d}}(n_F) = 1$. Tag a tree prime $p$ if: (i) $p \in \supp(L)$; or (ii) $p \in F$ has $> 1$ active component or an unlit occurrence anywhere on $\mathbf{d}$; or (iii) $p \notin F$ is corrupted. For each tagged fixed prime, record one subtree token (weight $u_a(Q)$) per nontrivial active component and one ghost single-edge token (weight $2$) per unlit tree occurrence; for each tagged nonfixed prime, record its sole tree edge as a ghost token (weight $2$). Group tokens sharing a tagged prime together. For each untagged tree prime, record one token of weight $\tilde{u}_a(Q)$ (its unique active subtree if $p \in F$, or its sole edge if $p \notin F$). Record all list slots and their equalities to tagged groups.
+
+\begin{lemma}[Token Record Properties]\label{lem:tokens}
+For retained data ($R_{\mathbf{d}}(n_F) = 1$): (i) the token records, topology, signs, and list metadata uniquely recover $\mathbf{d}$ and $L$; (ii) the total number of tagged tokens and list prime slots is $\le N_{\mathrm{exc}} = \lfloor B^{1-\rho/2} \rfloor$ for large $B$; (iii) no untagged fixed center prime can have a single good edge as its token.
+\end{lemma}
+
+\begin{proof}
+(i) Adjacent active vertices force $p \mid h d_e \implies p \mid d_e$ (since $p \nmid h$), and every lit tree occurrence has both endpoints active, while ghosts record unlit tree occurrences; multiplying token primes on each tree edge recovers all tree labels, hence all return labels (Lemma~\ref{lem:tree-geom}(2)).
+
+(ii) By Proposition~\ref{prop:retained}, disconnected fixed primes give $O(B^{1-2\rho} B^\rho) = O(B^{1-\rho})$ tokens, unlit fixed occurrences give $O(t_0)$ tokens, corrupted singletons give $O(B^{1-2\rho})$ ghosts, and $L$ gives $O(M_0) = O(B^{1-\rho+4\eps}\log B)$ slots/tokens; since $8\eps < \rho$, the sum is $\le N_{\mathrm{exc}}$ for large $B$.
+
+(iii) An untagged fixed center prime $p \in Z \cap F$ occurs $\ge 2$ times on $\mathbf{d}$, has all occurrences lit, and has a single connected active component. If its tree token is a single edge $e = (u, v)$, its entire active vertex set is $\{u, v\}$, so its second occurrence must be a return step with both endpoints in $\{u, v\}$, contradicting goodness of $e$.
+\end{proof}
+
+Skip every good edge whose origin is the top of a tagged core subtree token ($\le N_{\mathrm{exc}}$ skipped edges). Among remaining good edges, let $U$ be the set of origins $u$ at which no untagged core token has top $u$ (hence no core subtree token at all has top $u$, and $s(u) = 1$). Partition $\{n_F : R_{\mathbf{d}}(n_F) = 1\}$ by complete assigned token record $R$, and set $I(R) := \bE_F[\ind_R(n_F)\,\bE_{C'}|\bE_{Z'}[K_{\mathbf{d}}(n; h) I_L(n)]|]$.
+
+\begin{lemma}[Sharp Primewise Integration]\label{lem:sharp-primewise}
+Uniformly over retained lines, lists, and assigned records $R$,
+\begin{multline}\label{eq:sharp-primewise}
+I(R) \;\le\; \exp\bigl(o(1) - \kappa(1 - \theta_{\cut}) v_C (r^* + |U|)\bigr) \exp\bigl(-v_C S_C(T) - v_Z S_Z(T) + v_C \beta_C(e^\kappa - 1)|U|\bigr) \\
+\times\; \Bigl(\prod_{\substack{p\text{ distinct} \\ p\text{ in tree or list}}} \frac{1}{p}\Bigr) \Bigl(\prod_{\text{tagged tokens}} \text{weight}\Bigr) \Bigl(\prod_{\substack{\text{untagged tokens} \\ (a, Q)}} \tilde{u}_a(Q)\Bigr),
+\end{multline}
+using the sharp modified weights $\tilde{u}_Z(Q)$ of~\eqref{eq:sharp-weights}.
+\end{lemma}
+
+\begin{proof}
+Inside $\bE_{C'}|\bE_{Z'}[K_{\mathbf{d}} I_L]|$, all core coordinates (hence all cutoffs $w_{d_i}$) are held fixed while integrating $Z'$, so the signed center-prime averages factor over $p \in Z'$.
+
+(1) \emph{Cutoff charges and return normalizations.} Charge the origin cutoff at each of the $r^*$ return steps and the terminal cutoff at $u$ of the unique incoming tree edge for each $u \in U$. Because vertices of $U$ touch no return and incoming tree edges have distinct children $u$, all $r^* + |U|$ charged cutoffs are distinct factors of $K_{\mathbf{d}}$. By~\eqref{eq:cutoff}, every charged cutoff with label $d$ satisfies pointwise
+\[
+w_d(x) \;\le\; \exp\bigl(-\kappa(1 - \theta_{\cut}) v_C\bigr) \exp\Bigl(\kappa \sum_{p \in C,\, p \nmid d} \ind_{p \mid x}\Bigr);
+\]
+all other cutoffs are bounded by $1$. Allocate $W(n + b_{i-1})^{-1}$ at each return step $i$ to that return. For any core prime $p$, its return multiplier is $A\beta_C < 1$ if $p \mid d_i$ and lit, $0$ if $p \mid d_i$ and unlit, and $\le \max(1, \beta_C e^\kappa) = 1$ if $p \nmid d_i$ (as $A = e^{2\kappa} \implies \beta_C e^\kappa = \frac{e^\kappa}{1 + e^{2\kappa}} < 1$). Every center-prime return multiplier has modulus $\le 1$. Retain return factors for untagged good singletons (below); discard them ($\le 1$) for all other primes.
+
+(2) \emph{Fixed tree primes ($p \in F$ on a tree edge).} If $p \in C$, each nontrivial active component $Q$ gives $A^{|E(Q)|}\prod_{v \in V(Q)} \beta_C^{s(v)} = u_C(Q)$. At any $u \in U$, if $p \mid d_{e_{\mathrm{in}}(u)}$ then $p$ is excluded from the $e^\kappa$ charge; if $p \nmid d_{e_{\mathrm{in}}(u)}$ and $p$ is active at $u$, then $u$ cannot lie in a nontrivial component (its top would be $u$, excluded by definition of $U$), so $u$ is isolated with factor $\beta_C^{s(u)} e^\kappa = \beta_C e^\kappa < 1$. All other isolated active vertices give $\le 1$. By $R_{\mathbf{d}} = 1$, $p$ has a lit tree occurrence; retaining one deterministic lit residue indicator supplies $1/p$. For $p \in Z \cap F$, active components give $\prod u_Z(Q)$ (by Lemma~\ref{lem:tokens}(iii), if $p$ is untagged its token is never a single good edge, so $u_Z(Q) \le \tilde{u}_Z(Q)$), ghosts have weight $\le 2$, and either one lit occurrence fixes a residue ($1/p$) or one unlit occurrence supplies $\theta/p \le 1/p$ directly.
+
+(3) \emph{Nonfixed tree primes ($p \in Z \setminus F$, sole edge $e_p$).}
+\begin{itemize}
+\item Tagged: absolute integral $\le 1/p + \theta/p \le 2/p$.
+\item Untagged, non-good edge $Q = \{e_p\}$: lit residue gives $\le u_Z(Q)/p$, remaining residues give $\le \theta/p$, total $\le (u_Z(Q) + \theta)/p = \tilde{u}_Z(Q)/p$.
+\item \emph{Untagged, good edge $Q = \{e_p = (u, v)\}$ (sharp signed cancellation).} The prime $p$ occurs nowhere else on $\mathbf{d}$, not in $L$, and is not corrupted. Let $a_0 \bmod p$ be its unique lit residue ($a_0 + b(u) \equiv a_0 + b(v) \equiv 0 \pmod{p}$), and let $\nu_p(a) := \#\{0 \le j < \ell : a + b_j \equiv 0 \pmod{p}\}$. By noncorruption, no tree vertex outside $\{u, v\}$ is active at $a_0$; by goodness, neither $u$ nor $v$ is the root or touches any return, and $s(u) = s(v) = 1$, so $\nu_p(a_0) = 2$ identically. Including all return factors, the exact prime-$p$ multiplier is $(1 - \theta/p)\beta_Z^2 = \theta(1 - \theta/p)$ at $a = a_0$ and $-(\theta/p)\beta_Z^{\nu_p(a)}$ at every $a \neq a_0$. Averaging over $a \in \bZ/p\bZ$ gives identically
+\begin{equation}\label{eq:good-exact}
+\bE_p[M_p] \;=\; \frac{\theta}{p}\Bigl(1 - \frac{\theta}{p}\Bigr) - \frac{\theta}{p^2}\sum_{a \neq a_0} \beta_Z^{\nu_p(a)} \;=\; \frac{\theta}{p^2}\Bigl(1 - \theta + \sum_{\substack{a \neq a_0 \\ \nu_p(a) > 0}} \bigl(1 - \beta_Z^{\nu_p(a)}\bigr)\Bigr).
+\end{equation}
+There are at most $|V(T)| - 2 \le \ell - 1$ terms in the inner sum, each in $(0, 1)$, so
+\begin{equation}\label{eq:good-sharp-ub}
+0 \;<\; \bE_p[M_p] \;\le\; \frac{\theta(\ell - \theta)}{p^2} \;<\; \frac{\theta\ell}{p^2} \;\le\; \frac{\theta\ell}{P_0} \cdot \frac{1}{p} \;=\; \frac{\tilde{u}_Z(Q)}{p}.
+\end{equation}
+\end{itemize}
+
+(4) \emph{List-only and background primes.} A list prime absent from $T$ gets $1/p$ from its fixed list residue (all tree activities are isolated, giving $\le 1$ even at $u \in U$). For any background prime $p$ absent from both $T$ and $L$, dropping return factors leaves tree multiplier $\prod_{v\text{ active}} \beta_a^{s(v)} e^{\kappa \ind_{a=C, v \in U}} \le 1$. If all tree offsets are distinct mod $p$, its exact mean is $1 - \frac{S_a(T) - \ind_{a=C}\beta_C(e^\kappa - 1)|U|}{p}$ (nonnegative numerator since $\beta_C e^\kappa < 1$); if two offsets collide mod $p$ (which includes every return-only prime), bound its mean by $1$. The omitted primes (tree, list, and divisors $> P_0$ of $\le \ell^2$ nonzero differences $|\tilde{b}(v_1) - \tilde{b}(v_2)| \le \ell\tau H$) number $O_{C_0}(B^{2+\eps})$, so $(\ell + 1)$ times their reciprocal mass is $O_{C_0}(B^{3+\eps}/P_0) = o(1)$. Applying $1 - x \le e^{-x}$ and enlarging the nonnegative integral by dropping remaining group constraints proves~\eqref{eq:sharp-primewise}.
+\end{proof}
+
+\begin{lemma}[Ancestor-First Pivot Saving]\label{lem:pivot}
+Fix topology, signs, tagged/list metadata, and untagged multiplicities $j_{a, Q} \ge 0$. Replacing each unordered set of $j_{a, Q}$ untagged primes of type $(a, Q)$ by named slots $1, \dots, j_{a, Q}$ and dividing by $\prod_{a, Q} j_{a, Q}!$, select deterministically for each non-skipped good origin $u \notin U$ the first named slot of the first core type $(C, Q_u)$ with top $u$ and $j_{C, Q_u} \ge 1$. Summing the prime assignments of Lemma~\ref{lem:sharp-primewise} with the divisor-bin conditions $H < d_e \le \tau H$ retained on these edges yields an extra factor $O_\tau(B^{-1+\eta})$ per selected slot while retaining $v_a$ for every prime variable. Combined with the cutoff charge exponent in~\eqref{eq:sharp-primewise}, the total saving is bounded by
+\begin{equation}\label{eq:pivot-save}
+B^{-(\kappa\eta(1 - \theta_{\cut}) - o(1)) r^*} \exp(O_\tau(\ell))\, B^{-(1 - \eta)(|G| - N_{\mathrm{exc}})}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Permuting primes within any untagged type $(a, Q)$ preserves all tree labels, return labels, bin conditions, and $L$, so dividing by $\prod j_{a, Q}!$ is exact before dropping distinctness to enlarge the nonnegative sum. Distinct non-skipped good origins $u \notin U$ have distinct tops, hence distinct selected slots. Order these origins $u_1, \dots, u_s$ ancestor-first in $T$. Because $s(u_i) = 1$, every nontrivial subtree with top $u_i$ covers the unique edge $e_i$ leaving $u_i$, and any selected slot covering $e_i$ has top at $u_i$ or a strict ancestor of $u_i$ (index $\le i$). Thus $d_{e_i} = p_i D_i(p_1, \dots, p_{i-1}, \text{unselected})$ with $p_i \in (H/D_i, \tau H/D_i] \cap C$. For $x = H/D_i$, meeting $C$ forces $\tau x > \exp(B^{1-\eta})$, so Chebyshev's bound (E1, $\pi(y) \le 2y/\log y$) yields
+\[
+\sum_{\substack{x < p \le \tau x \\ p \in C}} \frac{1}{p} \;\le\; \frac{\pi(\tau x)}{x} \;\le\; \frac{2\tau}{\log(\tau x)} \;\le\; 2\tau B^{-1+\eta} \;\le\; 2\tau B^{-1+\eta} v_C
+\]
+(as $v_C \ge 1$ for large $B$). Eliminating $p_s, \dots, p_1$ in reverse order gives $(2\tau B^{-1+\eta})^s$ while preserving $v_a$ for all variables. Finally, in~\eqref{eq:sharp-primewise} the charge exponent is $-\kappa(1 - \theta_{\cut}) v_C r^* - (\kappa(1 - \theta_{\cut}) - \beta_C(e^\kappa - 1)) v_C |U|$. Because $\beta_C(e^\kappa - 1) < e^{-\kappa}$ and $\kappa\eta(1 - \theta_{\cut}) > 12 > 1 - \eta$ by~\eqref{eq:params}, every $u \in U$ pays at least $B^{-(1-\eta)}$ as well, while $\le N_{\mathrm{exc}}$ good edges were skipped. Absorbing $(2\tau)^s \le \exp(O_\tau(\ell))$ yields~\eqref{eq:pivot-save}.
+\end{proof}
+
+\begin{lemma}[Sharp Trace Closure]\label{lem:sharp-closure}
+Under~\eqref{eq:params} (so $c_{\tr} < \delta_{\good} = \frac{1}{4}\eps - \frac{5}{4}\eta$ and $R_{\mathrm{coeff}} > 0$), for all $B \ge B_0$ the right-hand side of~\eqref{eq:localization} is at most $B^{-(1 + c_{\tr})\ell}$.
+\end{lemma}
+
+\begin{proof}
+Fix topology, signs, and $r = r^*$. Summing tagged/list metadata costs $\exp(O(N_{\mathrm{exc}}\log B))$; unrestricted tagged/list prime sums cost $(1 + v_C + v_Z)^{O(N_{\mathrm{exc}})}$; tagged subtree shapes sum via~\eqref{eq:percolation} to $\le (\ell + 1)^{O(N_{\mathrm{exc}})}$, ghosts to $(2\ell)^{O(N_{\mathrm{exc}})}$. Together with $C_B = \exp(O(M_0\log B))$ and the $\le N_{\mathrm{exc}}$ skipped good edges, their total log is $O((N_{\mathrm{exc}} + M_0)\log B) = O(B^{1-\rho/2}\log B) = o(\ell)$.
+
+For untagged tokens, summing over all $j_{a, Q} \ge 0$ with $1/j_{a, Q}!$ gives $\prod_{a, Q} \sum_{j \ge 0} \frac{(v_a \tilde{u}_a(Q))^j}{j!} = \exp(v_C \sum_Q u_C(Q) + v_Z \sum_Q \tilde{u}_Z(Q))$. Combined with $\exp(-v_C S_C(T) - v_Z S_Z(T))$ in~\eqref{eq:sharp-primewise}, the core terms cancel identically by~\eqref{eq:percolation}, and the center terms give by~\eqref{eq:sharp-cancel}:
+\[
+\exp\Bigl(-\Bigl(1 - \frac{\ell}{P_0}\Bigr)\theta v_Z |G| + \theta v_Z |E(T) \setminus G|\Bigr) \;=\; B^{-(\frac{1}{4}(\eps - \eta) - o(1))|G| + (\theta(\eps - \eta) + o(1))|E(T) \setminus G|}.
+\]
+Write $g = |G|$, $b = |E(T) \setminus G|$, $r = r^*$ ($\ell = g + b + r$, $b \le 10(r + 1)$ by Lemma~\ref{lem:tree-geom}). Combining with~\eqref{eq:pivot-save} and the topology bound $4^\ell(\ell + 1)^r = B^{o(\ell) + (1 + o(1))r}$, the negative base-$B$ exponent is at least
+\[
+\bigl(1 + \delta_{\good} - o(1)\bigr) g \;+\; \bigl(\kappa\eta(1 - \theta_{\cut}) - 1 - o(1)\bigr) r \;-\; \bigl(\theta(\eps - \eta) + o(1)\bigr) b \;-\; o(\ell).
+\]
+Substituting $g = \ell - b - r$ and then $b \le 10(r + 1)$ yields
+\[
+\bigl(1 + \delta_{\good} - o(1)\bigr)\ell \;+\; \bigl(R_{\mathrm{coeff}} - o(1)\bigr) r \;-\; 10\bigl(1 + \delta_{\good} + \theta(\eps - \eta)\bigr) \;-\; o(\ell).
+\]
+Since $R_{\mathrm{coeff}} > 0$ and $\delta_{\good} - c_{\tr} > 0$, summing over the $\le \ell + 1$ values of $r$ gives $\le B^{-(1 + c_{\tr})\ell}$ for $B \ge B_0$.
+\end{proof}
+
+\subsection{Completion of Theorem~\ref{thm:np-graph} (Parts 1 and 2)}\label{subsec:np-complete}
+We use two elementary finite-interval facts requiring no $Q_S$-periodicity:
+\begin{enumerate}
+\item \emph{Exact finite-$X$ moments of $W$:} Expanding $W(x) = \sum_{m \mid Q_S} (\prod_{p \mid m} A_{a(p)})\ind_{m \mid x}$ and $W(x)^2 = \sum_{m \mid Q_S} (\prod_{p \mid m}(2A_{a(p)} + A_{a(p)}^2))\ind_{m \mid x}$ (all coefficients strictly positive), $\frac{1}{X}\sum_{1 \le x \le X}\ind_{m \mid x} = \frac{\lfloor X/m \rfloor}{X} \le \frac{1}{m}$ yields for every $X \ge 1$:
+\begin{equation}\label{eq:finite-moments}
+\frac{1}{X}\sum_{1 \le x \le X} W(x) \;\le\; L_0, \qquad \frac{1}{X}\sum_{1 \le x \le X} W(x)^2 \;\le\; \bE_{Q_S}[W^2] \;\le\; \exp\bigl((A^2 + 2A)v_C + 3 v_Z\bigr) \;=\; B^{O_A(1)}.
+\end{equation}
+(Formally verified in Lean~4; see Section~\ref{sec:status}.)
+\item \emph{Absolute degree bound:} Dropping cutoffs and extending to all squarefree $S$-products gives, for every $x \in \bZ$ and either sign,
+\begin{equation}\label{eq:abs-degree}
+\sum_{d \in \cD} |g_d(x, x \pm hd)| \;\le\; \prod_{p \in C}(1 + A\ind_{p \mid x}) \prod_{p \in Z}\Bigl(1 + \Bigl|\ind_{p \mid x} - \frac{\theta}{p}\Bigr|\Bigr) \;\le\; W(x)\, e^{\theta v_Z},
+\end{equation}
+since for $p \in Z$, $1 + |1 - \theta/p| = 2 - \theta/p \le 2 = 1 + A_Z$, while $1 + \theta/p \le e^{\theta/p}$.
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:np-graph}(1) (Fixed-Centre Form)]
+Combine Lemma~\ref{lem:block-trace}(2), Proposition~\ref{prop:retained}, Proposition~\ref{prop:short-list}, Proposition~\ref{prop:localization}, and Lemma~\ref{lem:sharp-closure} (with $|I(\mathbf{d})|/N \le J_0$ factored out):
+\[
+\frac{1}{N}\sum_{r=0}^{N-1} \|M_r\|_{\op}^\ell \;\le\; \frac{1}{N}\sum_{r=0}^{N-1} \Tr\bigl((M_r^* M_r)^m\bigr) \;\le\; J_0\bigl(B^{-(1 + c_{\tr})\ell} + O(\exp(-B^{1+\eps/2})) + O(B^{-10\ell})\bigr) + |\cR_{\mathrm{end}}| \;\le\; 2 J_0 B^{-(1 + c_{\tr})\ell}
+\]
+for $B \ge B_0$. Let $\sigma := c_{\tr} - \gamma_{\gr} > 0$ and define the exceptional block set $\cE := \{r \in \{0, \dots, N - 1\} : \|M_r\|_{\op} > B^{-1 - \gamma_{\gr}}\}$. By Markov's inequality,
+\[
+\delta_{\cE} \;:=\; \frac{|\cE|}{N} \;\le\; \frac{2 J_0 B^{-(1 + c_{\tr})\ell}}{B^{-(1 + \gamma_{\gr})\ell}} \;=\; 2 J_0 B^{-\sigma\ell} \;=\; \exp\bigl(C_0 B - 2\sigma B\log B + O(1)\bigr) \;=\; \exp\bigl(-\Omega(B\log B)\bigr)
+\]
+once $\sigma\log B > 2 C_0$. Split the sum in~\eqref{eq:thm1-cen} into three parts:
+\begin{itemize}
+\item \emph{Nonexceptional $Y \times Y$ edges ($r \notin \cE$):} By Lemma~\ref{lem:block-trace}(1), Cauchy--Schwarz across $r$, and~\eqref{eq:finite-moments} at $X = J_0 N$,
+\[
+\Bigl|\sum_{r \notin \cE} \langle u_r, M_r v_r \rangle\Bigr| \;\le\; B^{-1 - \gamma_{\gr}} \Bigl(\sum_{1 \le x \le J_0 N} W(x)\Bigr)^{1/2} \Bigl(\sum_{1 \le y \le J_0 N} W(y)\Bigr)^{1/2} \;\le\; J_0 N L_0 B^{-1 - \gamma_{\gr}}.
+\]
+\item \emph{Exceptional blocks ($r \in \cE$):} The union $\bigsqcup_{r \in \cE} U_r \subset [1, J_0 N]$ has cardinality $\le \delta_{\cE} J_0 N$. By~\eqref{eq:abs-degree}, Cauchy--Schwarz, and~\eqref{eq:finite-moments}, its contribution is at most
+\[
+e^{\theta v_Z} (\delta_{\cE} J_0 N)^{1/2} \Bigl(\sum_{1 \le x \le J_0 N} W(x)^2\Bigr)^{1/2} \;\le\; e^{\theta v_Z} \delta_{\cE}^{1/2} (\bE_{Q_S}[W^2])^{1/2} J_0 N \;=\; \exp\bigl(-\Omega(B\log B)\bigr) J_0 N \;\ll\; J_0 N L_0 B^{-10}.
+\]
+\item \emph{Deleted vertices ($n \in Y^c$ or $dN - n \in Y^c$):} By~\eqref{eq:abs-degree}, symmetry $g_d(n, dN - n) = g_d(dN - n, n)$, Cauchy--Schwarz, Lemma~\ref{lem:Yc-density} on $[1, J_0 N]$ ($J_0 N \ge \exp(B^2(\log B)^3)$), and~\eqref{eq:finite-moments}, their contribution is at most
+\[
+2 e^{\theta v_Z} \bigl(P_0^{-1+o(1)} J_0 N\bigr)^{1/2} \bigl(\bE_{Q_S}[W^2] J_0 N\bigr)^{1/2} \;=\; B^{O_A(1)} P_0^{-1/2 + o(1)} J_0 N \;\ll\; J_0 N L_0 B^{-10}
+\]
+(once $\frac{1}{2} B^{1-\eps} \gg A^2\eta\log B$, i.e.\ $\log B \ge \frac{4\kappa}{1 - \eps} + O(1)$).
+\end{itemize}
+Summing the three contributions and using $J_0 = \lceil \tau H \rceil \le 2\tau H$ yields $|\Cen'(N)| \le 3\tau H N L_0 B^{-1 - \gamma_{\gr}}$, proving~\eqref{eq:thm1-cen}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:np-graph}(2) (Finite-Interval Shifted Form via Grid-Shift Averaging)]
+Choose a power of two $D_0 \in [B^{10} H, 2 B^{10} H)$ (hence $\gcd(D_0, Q_S) = 1$, and $D_0 \le 2 B^{10} e^{C_0 B}$). For each grid shift $t \in \{0, 1, \dots, D_0 - 1\}$, partition $[1, X + \tau h H]$ into blocks $I_k^{(t)} := \{k D_0 + t + 1, \dots, (k + 1)D_0 + t\}$ ($-1 \le k \le K := \lfloor(X + \tau h H)/D_0\rfloor + 1$; note $K \ge \exp(\frac{1}{2} B^2(\log B)^3)$). On each block $I_k^{(t)}$, define the directed matrix $M_k^{(t)}(x, y) := \ind_Y(x)\ind_Y(y) \frac{a_d g_d(x, y)}{\sqrt{W(x)W(y)}}$ for $y = x + hd$ ($d \in \cD$), $0$ otherwise. For fixed $t$ and initial intra-block position $r \in \{1, \dots, D_0\}$, as $k$ runs over $[-1, K]$, the starting vertex $k D_0 + t + r$ runs over an arithmetic progression of step $D_0$ coprime to $Q_S$ and length $K + 2 \ge \exp(\frac{1}{2} B^2(\log B)^3)$, so CRT transfers Propositions~\ref{prop:retained}, \ref{prop:short-list}, \ref{prop:localization} and Lemma~\ref{lem:sharp-closure} verbatim (the only change is $K$ in place of $|I(\mathbf{d})|$) to give
+\[
+\frac{1}{K + 2}\sum_{k=-1}^{K} \Tr\bigl(((M_k^{(t)})^* M_k^{(t)})^m\bigr) \;\le\; 2 D_0 B^{-(1 + c_{\tr})\ell}.
+\]
+By Markov as above, exceptional blocks $\cE^{(t)} := \{k : \|M_k^{(t)}\|_{\op} > B^{-1 - \gamma_{\gr}}\}$ have fraction $\delta_{\cE^{(t)}} \le 2 D_0 B^{-\sigma\ell} = \exp(-\Omega(B\log B))$. Writing $\mathrm{Bd}^{(t)} := \bigcup_k \{x \in I_k^{(t)} : x > (k + 1)D_0 + t - \lceil \tau h H \rceil\}$ for the forward boundary strip, decomposing the target sum $S(X)$ on the $t$-shifted grid via~\eqref{eq:finite-moments}--\eqref{eq:abs-degree} and Lemma~\ref{lem:Yc-density} on $[1, X + \tau h H]$ gives, for every $t \in \{0, \dots, D_0 - 1\}$,
+\[
+|S(X)| \;\le\; \bigl(1 + o(1)\bigr) L_0 B^{-1 - \gamma_{\gr}} X \;+\; e^{\theta v_Z} \sum_{x \in \mathrm{Bd}^{(t)} \cap [1, X]} W(x).
+\]
+Now average this deterministic inequality over all $t \in \{0, 1, \dots, D_0 - 1\}$. Every integer $x \in [1, X]$ lies in $\mathrm{Bd}^{(t)}$ for \emph{exact} count $\lceil \tau h H \rceil$ of shifts $t \in \{0, \dots, D_0 - 1\}$. Hence, using~\eqref{eq:finite-moments} without any $Q_S$-periodicity,
+\[
+\frac{1}{D_0}\sum_{t=0}^{D_0 - 1} \sum_{x \in \mathrm{Bd}^{(t)} \cap [1, X]} W(x) \;=\; \frac{\lceil \tau h H \rceil}{D_0} \sum_{1 \le x \le X} W(x) \;\le\; \frac{\lceil \tau h H \rceil}{D_0} L_0 X \;\ll\; h B^{-10} L_0 X.
+\]
+(This exact identity and its combination with~\eqref{eq:finite-moments} are formally verified in Lean~4; see Section~\ref{sec:status}.) Multiplying by $e^{\theta v_Z} \ll B^{\eps/4}$ gives $\ll h B^{-10 + \eps/4} L_0 X \le B^{-2 + \eps/4} L_0 X = o(L_0 B^{-1 - \gamma_{\gr}} X)$ for all $1 \le h \le B^8$. Thus $|S(X)| \le 2 L_0 B^{-1 - \gamma_{\gr}} X$, proving~\eqref{eq:thm1-shift}. For larger $h \le \exp(o(B\log B))$, pick $D_0 \in [B^{10} h H, 2 B^{10} h H)$ and require $X \ge h\exp(B^2(\log B)^3)$ so $K \ge \exp(\frac{1}{2} B^2(\log B)^3)$ still holds.
+\end{proof}
+
+\section{Effective Analytic Chain (Theorems~\ref{thm:ck-rate} and~\ref{thm:downstream})}\label{sec:analytic}
+
+We now pair Theorem~\ref{thm:np-graph} with a completely effective, GRH-free, Siegel-free analytic centering chain at scale
+\begin{equation}\label{eq:B-scale}
+B \;=\; L^{1/2}(\log L)^{-2}, \qquad L := \log N \qquad \bigl(\text{for } N = 2^k,\ B \asymp k^{1/2}(\log k)^{-2},\ \log N \asymp B^2(\log B)^4\bigr).
+\end{equation}
+Since $\log N \gg B^2(\log B)^4 \gg B^2(\log B)^3$, Theorem~\ref{thm:np-graph}(1) applies for all $B \ge B_0$.
+
+\subsection{Divisor interval and \texorpdfstring{$Q_S$}{Q\_S}-free Rankin--Bonferroni raw lower bound}\label{subsec:raw}
+
+\begin{lemma}[Divisor Interval Carrying Mass]\label{lem:divisor-mass}
+Fix $\tau = 3/2$. There exist explicit constants $C_0 \ge 8A$ and $c_{\cD} > 0$ (independent of $B$) such that for all large $B$ and any $\cP_{\bad}$ with $\sum_{p \in \cP_{\bad}} 1/p \le B^{-2}$, there is $H \in [1, e^{C_0 B}]$ for which the admissible family $\cD$ of all squarefree $S$-products $d \in (H, \tau H]$ with $d > 1$ and $\omega(d) \le J = \lceil C_0\log B \rceil$ satisfies
+\begin{equation}\label{eq:VD}
+V_{\cD} \;:=\; \sum_{d \in \cD} A^{\omega_C(d)} \;\ge\; H \sum_{d \in \cD} \frac{A^{\omega_C(d)}}{d} \;\ge\; c_{\cD}\, \frac{H L_0}{B}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Under the probability law $\bP_{\mathrm{div}}(d) = L_0^{-1} A^{\omega_C(d)}/d$ on squarefree $S$-products (each $p \in P_a$ included independently with probability $\frac{A_a}{p + A_a} \le \frac{A_a}{p}$), Mertens' and Chebyshev's bounds (E1--E2) give $\bE_{\mathrm{div}}[\omega(d)] \le A(v_C + v_Z) \ll A\log B$ and $\bE_{\mathrm{div}}[\log d] \le A\sum_{p \le e^B} \frac{\log p}{p} \le 2 A B$. Choosing $C_0 := 16 A$ (so $C_0 \ge 8A$), Markov's inequality gives $\bP_{\mathrm{div}}(\omega(d) > J) \le 1/4$ and $\bP_{\mathrm{div}}(\log d > C_0 B) \le 1/8$, while $\bP_{\mathrm{div}}(d = 1) = L_0^{-1} = o(1)$. Hence the remaining divisors carry mass $\ge L_0/2$. Pigeonholing over the $\le 1 + C_0 B/\log\tau$ intervals $(\tau^r, \tau^{r+1}]$ meeting $(1, e^{C_0 B}]$ yields~\eqref{eq:VD} with $c_{\cD} = \frac{\log\tau}{4 C_0}$.
+\end{proof}
+
+\emph{Smooth asymmetric cutoff.} Fix $\varphi_0 \in C_c^\infty(\bR)$ with $0 \le \varphi_0 \le 1$, $\supp(\varphi_0) \subseteq [1 - \theta_{\cut}, 4]$, and $\varphi_0 \equiv 1$ on $[1 - \alpha_{\mathrm{in}}, 3]$. Because $\alpha_{\mathrm{in}} < \theta_{\cut}$ strictly, the transition width $\theta_{\cut} - \alpha_{\mathrm{in}} > 0$ is fixed independently of $B$, so $\|\widehat{\varphi_0}\|_1 = O_{\theta_{\cut}, \alpha_{\mathrm{in}}}(1)$ is an explicit constant independent of $B$. Define $w_d(x) := \varphi_0(k_d(x)/v_C)$; then $w_d$ is an admissible divisibility-indicator cutoff satisfying~\eqref{eq:cutoff}.
+
+\begin{lemma}[$Q_S$-Free Rankin--Bonferroni Raw Lower Bound]\label{lem:raw-lb}
+Define $g_{\mathrm{lo}}(\alpha) := \alpha + (1 - \alpha)\log(1 - \alpha)$ and assume $g_{\mathrm{lo}}(\alpha_{\mathrm{in}})\eta > \gamma_{\gr}$. For any $N \ge \exp(B^2(\log B)^3)$ with $\gcd(N, Q_S) = 1$, set $R(N) := \sum_{d \in \cD} A^{\omega_C(d)} \sum_{0 < n < dN,\, d \mid n} \lambda(n)\lambda(dN - n) w_d(n) w_d(dN - n)$. Then
+\begin{equation}\label{eq:raw-lb}
+\Bigl|\frac{R(N)}{N V_{\cD}} - \frac{C(N)}{N}\Bigr| \;\ll\; B^{-g_{\mathrm{lo}}(\alpha_{\mathrm{in}})\eta} \;=\; o\bigl(B^{-\gamma_{\gr}}\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Writing $n = dm$ ($0 < m < N$), complete multiplicativity of $\lambda$ gives $\lambda(dm)\lambda(d(N - m)) = \lambda(m)\lambda(N - m)$ identically, and $k_d(dm) = k_d(m)$, $k_d(d(N - m)) = k_d(N - m)$. For any $d \in \cD$, $w_d(dm) w_d(d(N - m)) \neq 1$ implies $k_d(m) \notin [(1 - \alpha_{\mathrm{in}})v_C, 3 v_C]$ or similarly for $N - m$. Both $m$ and $N - m$ run over $\{1, \dots, N - 1\}$:
+\begin{itemize}
+\item \emph{Upper tail ($k_d(m) > 3 v_C$):} Put $t = \log 3 > 0$. Expanding $3^{k_d(m)} = \prod_{p \in C,\, p \nmid d}(1 + 2\ind_{p \mid m})$ has strictly positive coefficients, so $\frac{1}{N - 1}\sum_{m < N} \ind_{q \mid m} = \frac{\lfloor (N - 1)/q \rfloor}{N - 1} \le \frac{1}{q}$ gives $\frac{1}{N - 1}\sum_{m < N} 3^{k_d(m)} \le \prod_{p \in C}(1 + 2/p) \le e^{2 v_C}$ for every $N \ge 2$. By Markov, the upper-tail share is $\le 3^{-3 v_C} e^{2 v_C} = \exp(-(3\log 3 - 2)v_C) \ll B^{-1.2958\eta} \ll B^{-g_{\mathrm{lo}}(\alpha_{\mathrm{in}})\eta}$.
+\item \emph{Lower tail ($k_d(m) < (1 - \alpha_{\mathrm{in}})v_C$):} Put $t = -\log(1 - \alpha_{\mathrm{in}}) > 0$ (so $e^{-t} = 1 - \alpha_{\mathrm{in}}$). By Lemma~\ref{lem:bonferroni}(1) with $\delta_p = \alpha_{\mathrm{in}}\ind_{p \mid m}$ at even degree $r := 2\lceil 10 B \rceil$,
+\[
+e^{-t k_d(m)} = \prod_{\substack{p \in C \\ p \nmid d}} (1 - \alpha_{\mathrm{in}}\ind_{p \mid m}) \;\le\; \sum_{|I| \le r} (-\alpha_{\mathrm{in}})^{|I|} \prod_{p \in I} \ind_{p \mid m}.
+\]
+Averaging over $1 \le m < N$, each term has modulus $\le e^{r B}$ and $\sum_{j \le r}\binom{|C|}{j} \le e^{2r B}$ terms, so CRT gives main term $\sum_{|I| \le r} (-\alpha_{\mathrm{in}})^{|I|}\prod_{p \in I}\frac{1}{p}$ plus CRT error $\le e^{2r B}/N \ll e^{-B^2}$ (since $N \ge \exp(B^2(\log B)^3)$). Applying Lemma~\ref{lem:bonferroni}(1) directly to $\delta_p = \alpha_{\mathrm{in}}/p$ ($p \in C, p \nmid d$) bounds this main term by $\prod_{p \in C,\, p \nmid d}(1 - \alpha_{\mathrm{in}}/p) + \frac{(\alpha_{\mathrm{in}} v_C)^{r+1}}{(r + 1)!} \le e^{-\alpha_{\mathrm{in}} v_C + O(J/P_0)} + O(e^{-10 B})$ (since $r = 2\lceil 10 B \rceil$ and $v_C = O(\log B)$). Multiplying by $e^{t(1 - \alpha_{\mathrm{in}})v_C}$ gives lower-tail share $\le \exp(-g_{\mathrm{lo}}(\alpha_{\mathrm{in}})v_C + O(1)) \ll B^{-g_{\mathrm{lo}}(\alpha_{\mathrm{in}})\eta}$.
+\end{itemize}
+Summing the upper and lower tails at $m$ and $N - m$ proves~\eqref{eq:raw-lb}.
+\end{proof}
+
+\subsection{Effective major-arc localization and Abel-summation reduction}\label{subsec:major-arcs}
+Expanding $\prod_{p \mid d,\, p \in Z}(\ind_{p \mid n} - \theta/p) - \ind_{d_Z \mid n}$ gives $d = uw$ ($w > 1$ squarefree in $Z$, $(u, w) = 1$, $u$ containing $d_C$). Writing $n = uz$ ($0 < z < wN$), $\lambda(uz)\lambda(u(wN - z)) = \lambda(z)\lambda(wN - z)$, and applying Fourier inversion to $\varphi_0$ in both cutoffs yields
+\begin{equation}\label{eq:R-minus-Cen}
+|R(N) - \Cen'(N)| \;\le\; \|\widehat{\varphi_0}\|_1^2 \sum_u A^{\omega_C(u)} \sup_{t_1, t_2 \in \bR} |T_u(N)|, \qquad T_u(N) := \sum_{m_0 < w \le \tau m_0} \frac{c_w}{w} \sum_{0 < z < wN} b_1(z) b_2(wN - z),
+\end{equation}
+where $m_0 := H/u \in [P_0/\tau, e^{C_0 B}]$, $c_w = (-\theta)^{\omega(w)}$ on admissible $w$ ($0$ otherwise), and $b_i(n) := \lambda(n) e(t_i \#\{p \in C,\, p \nmid u : p \mid n\}/v_C)$ is $1$-bounded, multiplicative, agrees with $\lambda$ outside $C$, and satisfies $b_i(gn) = \lambda(g) b_i(n)$ whenever $(g, Q_C) = 1$.
+
+Set $J_1 := \lceil \tau m_0 \rceil$, $A_r(j) := b_1(r + jN)$ ($0 \le j < J_1$, $A_0(0) := 0$), $B_r(i) := b_2((N - r) + iN)$ ($0 \le i < J_1$), $Q(\alpha) := \sum_{m_0 < w \le \tau m_0} \frac{c_w}{w} e(w\alpha)$, and $Q^*(\alpha) := \sum_w \frac{c_w}{w} e(-(w - 1)\alpha)$ ($|Q^*(\alpha)| = |Q(-\alpha)|$). Orthogonality gives
+\begin{equation}\label{eq:Tu-ortho}
+T_u(N) \;=\; \sum_{r=0}^{N-1} \int_0^1 \widehat{A}_r(\alpha)\widehat{B}_r(\alpha) Q^*(\alpha)\, d\alpha.
+\end{equation}
+
+\begin{lemma}[Self-Contained Rough-Number Multiplier Bound]\label{lem:Q-inf}
+For all $m_0 \in [P_0/\tau, e^{C_0 B}]$,
+\begin{equation}\label{eq:Q-inf}
+\|Q\|_\infty \;\le\; \sum_{\substack{m_0 < w \le \tau m_0 \\ P^-(w) > P_0}} \frac{1}{w} \;\le\; C_Q B^{-1+\eps}\log B.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $s := 2\lceil 100\log B \rceil$ and $z_0 := P_0^{1/(100 s)}$. By even inclusion--exclusion (Lemma~\ref{lem:bonferroni}(1) with $\delta_p = \ind_{p \mid w}$ for $p < z_0$), the count $R$ of $z_0$-rough integers in $(m_0, \tau m_0]$ satisfies
+\[
+R \;\le\; (\tau - 1) m_0 \sum_{j=0}^s (-1)^j E_j((1/p)) + O\Bigl(\sum_{j=0}^s \binom{\pi(z_0)}{j}\Bigr) \;\le\; m_0\Bigl(\prod_{p < z_0}\Bigl(1 - \frac{1}{p}\Bigr) + B^{-10}\Bigr) + O(P_0^{1/5}),
+\]
+since $\sum_{p < z_0} 1/p \le 2\log B$, $(2e\log B / s)^s \le B^{-10}$, and $(s + 1) z_0^s \le P_0^{1/5}$. By Mertens (E2), $\prod_{p < z_0}(1 - 1/p) \ll (\log z_0)^{-1} \ll B^{-1+\eps}\log B$, and $P_0^{1/5} \ll m_0 B^{-10}$. Dividing by $m_0$ gives~\eqref{eq:Q-inf}.
+\end{proof}
+
+Fix a centering saving exponent $\kappa_Z > \gamma_{\gr}$ (for bilinear correlations in Theorem~\ref{thm:downstream}(2), $\kappa_Z \ge 2\gamma_{\gr}$) and define
+\begin{equation}\label{eq:major-arcs}
+\begin{aligned}
+t_B &:= B^{-1-\kappa_Z}, \qquad Q_1 := B^{20}, \qquad Q_0 := B^{\eps + \kappa_Z}(\log B)^2, \qquad W := 8 C_Z B^{1.25\eps + \kappa_Z}(\log B)^2, \\
+W_q &:= \max\Bigl(1,\, \frac{W}{\varphi(q)}\Bigr), \qquad \fM^* := \bigsqcup_{q \le Q_0} \fM_q, \qquad \fM_q := \bigcup_{\substack{1 \le a \le q \\ (a, q) = 1}} \Bigl\{\frac{a}{q} + \beta : |\beta| \le \frac{W_q}{m_0}\Bigr\},
+\end{aligned}
+\end{equation}
+where $C_Z \ge 2$ is an explicit constant with $e^{\theta v_Z} \le C_Z B^{\eps/4}$. The arcs $\fM_q$ are pairwise disjoint since $m_0 \ge P_0/\tau \gg Q_0^2 W$.
+
+\begin{lemma}[Effective Siegel-Free Major-Arc Localization]\label{lem:lemmaQ}
+For $B \ge B_0$ effective, $E := \{\alpha \in \bR/\bZ : |Q^*(\alpha)| > t_B\} \subseteq \fM^*$. Moreover, on $\fM_q$ ($q \le Q_0$, $\alpha = a/q + \beta$), $|Q^*(\alpha)| \le \frac{C_Q B^{-1+\eps}\log B}{\varphi(q)} + \frac{1}{2} t_B$ for $|\beta| \le 1/m_0$ and $|Q^*(\alpha)| \le \frac{2 C_Z B^{-1+1.25\eps}}{\varphi(q)|\beta| m_0} + \frac{1}{2} t_B$ for $1/m_0 < |\beta| \le W_q/m_0$.
+\end{lemma}
+
+\begin{proof}
+Because $\fM^*$ is symmetric under $\alpha \mapsto -\alpha$, work with $Q(\alpha) = \sum_{\nu=1}^J \frac{(-\theta)^\nu}{\nu!} \sum_{p_1, \dots, p_\nu \in Z \setminus \{p \mid u\}\text{ dist.}} \frac{e(\alpha p_1 \cdots p_\nu)}{p_1 \cdots p_\nu}\ind_{m_0 < p_1 \cdots p_\nu \le \tau m_0}$. By Dirichlet's approximation theorem, pick $a/q$ with $q \le m_0/Q_1$ and $|\alpha - a/q| \le Q_1/(q m_0)$:
+\begin{itemize}
+\item \emph{Case (II) ($Q_1 < q \le m_0/Q_1$).} Here $|\alpha - a/q| \le 1/q^2$. For $\nu = 1$, Vinogradov (E7) and partial summation give $\ll B^{-10}(C_0 B)^4$. For $\nu \ge 2$, the sum is bilinear in $p_1 > P_0$ and $w' = p_2 \cdots p_\nu > P_0$; removing $m_0 < p_1 w' \le \tau m_0$ (cost $O(\log m_0)$) and splitting dyadically ($O(B^2)$ boxes), the classical Type~II bound (E7) gives $\ll (q^{-1} + P_0^{-1} + q/m_0)^{1/2} B^{O(1)} \ll B^{-5}$. Hence $|Q(\alpha)| \le B^{-4} < t_B$.
+\item \emph{Case (I) ($q \le Q_1$, $\alpha = a/q + \beta$, $|\beta| \le Q_1/m_0$) --- Effective Gauss-Sum Dichotomy.} Every $w$ in $Q$ has $P^-(w) > P_0 > Q_1 \ge q$, so $(w, q) = 1$, giving
+\[
+Q\Bigl(\frac{a}{q} + \beta\Bigr) \;=\; \frac{\mu(q)}{\varphi(q)}\, Q(\beta) \;+\; \frac{1}{\varphi(q)}\sum_{\substack{\chi \bmod q \\ \chi \neq \chi_0}} \tau(\chi)\overline{\chi}(a)\, Q_\chi(\beta), \qquad Q_\chi(\beta) := \sum_w \frac{c_w\overline{\chi}(w)}{w} e(w\beta).
+\]
+By effective Landau--Page (E5), among all primitive characters of conductor $\le Q_1 = B^{20}$, at most one real primitive $\chi_{\mathrm{LS}} \bmod q_{\mathrm{LS}}$ has a real zero $\beta_{\mathrm{LS}} > 1 - c_{\mathrm{LP}}/\log(Q_1(|t| + 2))$. Every non-exceptional $\chi \neq \chi_0$ satisfies $|Q_\chi(\beta)| \ll Q_1 e^{v_Z}\exp(-c\sqrt{\log P_0}) \le \exp(-B^{0.49})$ via the classical effective zero-free region (E6) summed over $p_1$ first, contributing $\le B^{-10}$ total. For the at-most-one exceptional term $\chi = \chi_{\mathrm{LS}}\chi_{0, q}$ (only if $q_{\mathrm{LS}} \mid q$), split at $q_{\mathrm{LS}} \gtrless B^{4\eps + 4\kappa_Z}$:
+\begin{itemize}
+\item If $q_{\mathrm{LS}} > B^{4\eps + 4\kappa_Z}$: since $|\tau(\chi_{\mathrm{LS}}\chi_{0,q})| \le \sqrt{q_{\mathrm{LS}}}$, $\varphi(q) \ge \varphi(q_{\mathrm{LS}}) \gg q_{\mathrm{LS}}/\log\log q_{\mathrm{LS}}$, and $|Q_\chi(\beta)| \le C_Q B^{-1+\eps}\log B$ (Lemma~\ref{lem:Q-inf}), the term is $\ll B^{-2\eps - 2\kappa_Z}(\log\log B)\cdot B^{-1+\eps}\log B = B^{-1-\eps-2\kappa_Z}(\log B)\log\log B < \frac{1}{4} t_B$.
+\item If $q_{\mathrm{LS}} \le B^{4\eps + 4\kappa_Z}$: by Dirichlet's effective bound (E4), $1 - \beta_{\mathrm{LS}} \gg B^{-2\eps - 2\kappa_Z}(\log B)^{-2}$, so $(1 - \beta_{\mathrm{LS}})\log P_0 \gg B^{1 - 3\eps - 2\kappa_Z}(\log B)^{-2} \gg B^{0.99}$, making the Siegel-zero term $\ll B^{21}\exp(-c B^{0.99}) \ll B^{-100} < \frac{1}{4} t_B$.
+\end{itemize}
+Thus $|Q(a/q + \beta) - \frac{\mu(q)}{\varphi(q)} Q(\beta)| \le \frac{1}{2} t_B$. Consequently $|Q(a/q + \beta)| > t_B \implies \varphi(q) < 2 C_Q B^{\eps + \kappa_Z}\log B \implies q \le Q_0$.
+\item \emph{Case (III) ($q \le Q_0$, $1/m_0 \le |\beta| \le Q_1/m_0$).} Summing $p_1$ first by effective PNT (E6) gives $\int e(\beta s)\frac{ds}{s\log(s/w')} + O(Q_1\exp(-c\sqrt{\log P_0}))$ over a subinterval of $(m_0, \tau m_0]$; by the second mean value theorem this is $\le \frac{1}{|\beta| m_0 B^{1-\eps}} + O(e^{-B^{0.49}})$. Summing $w'$ multiplies by $\le e^{\theta v_Z} \le C_Z B^{\eps/4}$, giving $|Q(\beta)| \le \frac{2 C_Z B^{-1 + 1.25\eps}}{|\beta| m_0}$. For $|\beta| > W_q/m_0 \ge W/(\varphi(q) m_0)$, $\frac{|Q(\beta)|}{\varphi(q)} \le \frac{2 C_Z B^{-1 + 1.25\eps}}{W} < \frac{1}{4} t_B$, so $|Q(a/q + \beta)| < \frac{3}{4} t_B < t_B$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[Abel-Summation Reduction to Progression Variance]\label{prop:abel}
+Set $\eps_K := c_0 B^{-3.75\eps - 3\kappa_Z}(\log B)^{-6}$ (with a small explicit constant $c_0 > 0$). Suppose that for every $q \le Q_0$, every $u$, every $t_1 \in \bR$, and every integer $w \in [1, J_1]$, the progression variance satisfies
+\begin{equation}\label{eq:claimV}
+V(w) \;:=\; \sum_{\rho \bmod qN} \Bigl|\sum_{\substack{1 \le n < wN \\ n \equiv \rho (qN)}} b_1(n)\Bigr|^2 \;\le\; \frac{5 C_1 \eps_K N J_1^2}{q}
+\end{equation}
+(and identically for $b_2$). Then $|T_u(N)| \ll m_0 N B^{-1 - \kappa_Z}$, and hence $|R(N) - \Cen'(N)| \ll H N L_0 B^{-1 - \kappa_Z}$.
+\end{proposition}
+
+\begin{proof}
+On $(\bR/\bZ) \setminus E$, Cauchy--Schwarz and Parseval give $\le t_B N J_1 \le 2\tau m_0 N B^{-1 - \kappa_Z}$. On $E \subset \fM^*$, Cauchy--Schwarz with weight $|Q^*|$ bounds the integral by $(\sum_r \int_{\fM^*} |Q^*| |\widehat{A}_r|^2)^{1/2} (\sum_r \int_{\fM^*} |Q^*| |\widehat{B}_r|^2)^{1/2}$. Fix $\alpha = a/q + \beta \in \fM_q$. Split $j \equiv c \pmod{q}$ and apply exact discrete Stieltjes/Abel summation on $[0, J_1]$ using $e(j\beta) = e(J_1\beta) - 2\pi i\beta \int_j^{J_1} e(v\beta)\, dv$ and $S_w(\rho) := \sum_{1 \le n < wN,\, n \equiv \rho (qN)} b_1(n)$: for every $0 \le r < N$, every real $v \in (0, J_1]$, and every integer $j \ge 0$, $j < v \iff j \le \lceil v \rceil - 1 \iff r + jN < \lceil v \rceil N$ (and $A_0(0) = 0$ excludes $n = 0$ identically), giving the exact identity
+\[
+\widehat{A}_r\Bigl(\frac{a}{q} + \beta\Bigr) \;=\; \sum_{c=0}^{q-1} e\Bigl(\frac{ac}{q}\Bigr) \Bigl(e(J_1\beta) S_{J_1}(r + cN) - 2\pi i\beta \int_0^{J_1} e(v\beta) S_{\lceil v \rceil}(r + cN)\, dv\Bigr).
+\]
+By Cauchy--Schwarz in $c$ and $v$ and the bijection $(r, c) \mapsto r + cN \pmod{qN}$, \eqref{eq:claimV} applied at integer $\lceil v \rceil \in [1, J_1]$ gives
+\[
+\sum_{r=0}^{N-1} \Bigl|\widehat{A}_r\Bigl(\frac{a}{q} + \beta\Bigr)\Bigr|^2 \;\le\; 2q V(J_1) + 8\pi^2 q|\beta|^2 J_1 \int_0^{J_1} V(\lceil v \rceil)\, dv \;\le\; 10 C_1 \eps_K N J_1^2 \bigl(1 + 4\pi^2 |\beta|^2 J_1^2\bigr).
+\]
+Integrate against $|Q^*(a/q + \beta)|$ using Lemma~\ref{lem:lemmaQ} over all $\varphi(q)$ arcs of $\fM_q$ and sum over $q \le Q_0$:
+\begin{itemize}
+\item $|\beta| \le 1/m_0$ contributes $\ll \eps_K N J_1^2 \frac{1}{m_0} \sum_{q \le Q_0}(B^{-1+\eps}\log B + \varphi(q) t_B) \ll \eps_K m_0 N (B^{-1+2\eps+\kappa_Z}(\log B)^3 + B^{-1+2\eps+\kappa_Z}(\log B)^4)$;
+\item $1/m_0 < |\beta| \le W_q/m_0$ contributes $\ll \eps_K N J_1^2 \frac{1}{m_0} \sum_{q \le Q_0}\bigl(B^{-1+1.25\eps} W_q^2 + \varphi(q) t_B W_q^3\bigr)$. Since $\sum_{q=1}^\infty \varphi(q)^{-2} < 4$ and $W_q \le W/\varphi(q) + 1$, we have $\sum_{q \le Q_0} W_q^2 \ll W^2 + Q_0 \ll B^{2.5\eps + 2\kappa_Z}(\log B)^4$ and $\sum_{q \le Q_0} \varphi(q) t_B W_q^3 \ll t_B(W^3 + Q_0^2) \ll B^{-1 + 3.75\eps + 2\kappa_Z}(\log B)^6$.
+\end{itemize}
+Multiplying by $\eps_K = c_0 B^{-3.75\eps - 3\kappa_Z}(\log B)^{-6}$ gives $\sum_r \int_{\fM^*} |Q^*| |\widehat{A}_r|^2 \ll m_0 N B^{-1 - \kappa_Z}$, and identically for $\widehat{B}_r$. Substituting into~\eqref{eq:R-minus-Cen} (using $\sum_u A^{\omega_C(u)}/u \le L_0$) completes the proof.
+\end{proof}
+
+\subsection{Effective opening of KMT Proposition~9.2}\label{subsec:kmt-open}
+We now prove~\eqref{eq:claimV} effectively for $N = 2^k$ at $B = L^{1/2}(\log L)^{-2}$, provided our parameter tuple satisfies the KMT Proposition~9.2 floor:
+\begin{equation}\label{eq:kmt-floor}
+z \;:=\; 3.75\eps + 3\kappa_Z, \qquad \eps_1 \;:=\; \eps_K^{1.001}, \qquad z_1 \;:=\; 1.001 z \;<\; \frac{1 - \eps}{200}.
+\end{equation}
+
+\begin{lemma}[Absence of Real Primitive Characters for $16 \mid q^*$]\label{lem:no-real-16}
+For every integer $b \ge 4$, $1 + 2^{b-1} \equiv (5^{2^{b-4}})^2 \pmod{2^b}$ is a square in $(\bZ/2^b\bZ)^\times$. Consequently, no real primitive Dirichlet character exists of conductor $q^*$ divisible by $16$.
+\end{lemma}
+
+\begin{proof}
+By induction on $b \ge 4$, $5^{2^{b-3}} \equiv 1 + 2^{b-1} \pmod{2^b}$: base $b = 4$, $5^2 = 25 = 1 + 2^3 + 16 \equiv 1 + 8 \pmod{16}$; inductive step, $(1 + 2^{b-1} + 2^b m)^2 = 1 + 2^b + 2^{2b-2} + 2^{b+1} m(1 + 2^{b-1}) + 2^{2b} m^2 \equiv 1 + 2^b \pmod{2^{b+1}}$ since $2b - 2 \ge b + 1$ for $b \ge 3$. Thus $1 + 2^{b-1} = (5^{2^{b-4}})^2 \pmod{2^b}$ generates $\ker((\bZ/2^b\bZ)^\times \to (\bZ/2^{b-1}\bZ)^\times)$ and is a square, so every real character mod $2^b$ evaluates to $+1$ on this kernel and is imprimitive. (Formally verified in Lean~4; see Section~\ref{sec:status}.)
+\end{proof}
+
+\begin{proposition}[Effective Progression Variance Bound at $N = 2^k$]\label{prop:claimV}
+Under~\eqref{eq:kmt-floor}, $B = L^{1/2}(\log L)^{-2}$, and $N = 2^k$, estimate~\eqref{eq:claimV} holds for all $k \ge k_0^{\eff}$ using only the effective published theorems \emph{E1--E12}.
+\end{proposition}
+
+\begin{proof}
+\emph{Small $w$.} If $w \le v_0 := \sqrt{\eps_K} J_1$, trivially $V(w) \le q N (w/q + 1)^2 \le \frac{2\eps_K N J_1^2}{q}$ (since $v_0/q \ge \sqrt{\eps_K} P_0/(\tau Q_0) \gg 1$).
+
+\emph{Large $w > v_0$.} Split $\rho \bmod qN$ by $g := \gcd(\rho, qN)$. Setting $n = g n'$, $q' := qN/g$, $x' := wN/g$, every prime of $g$ is $\le Q_0 < P_0$, so $b_1(gn') = \lambda(g) b_1(n')$.
+\begin{itemize}
+\item \emph{Small $q' < N^{1/4}$:} Contributes at most $\sum_{q' < N^{1/4}} \varphi(q')(x'/q' + 1)^2 \le N^{1/2}(w/q + 1)^2 \ll \frac{\eps_K N J_1^2}{q}$ since $N^{1/2} \gg Q_0 \eps_K^{-1}$.
+\item \emph{Large $q' \ge N^{1/4}$:} Write $q' = q_{\odd}\cdot 2^{k-a}$ with $q_{\odd} \le Q_0(B)$ and $\log x' \ge \log q' \ge \frac{1}{4}\log N \asymp B^2(\log B)^4$, while $x'/q' = w/q \ge v_0/Q_0 \ge \exp(\frac{1}{2} B^{1-\eps})$.
+\begin{enumerate}
+\item \emph{Typicality and parameter checks:} Every prime divisor of $q'$ is $\le Q_0(B) \ll (x'/q')^{\eps_1}$, so $\Delta(q', (x'/q')^{\eps_1}) = 0$ identically. By~\eqref{eq:kmt-floor}, $\eps_1 \ge (\log(x'/q'))^{-1/200}$ (exponent $z_1 < \frac{1-\eps}{200}$), KMT Proposition~8.5's hypothesis $\eps_1^2 > (\log x')^{-1/30}$ holds cleanly (even conservatively against $\log(x'/q')$: $z_1 < \frac{1-\eps}{60}$), and KMT Lemma~8.2(i)'s hypothesis $(\log x')^{-1/50} \le \eps_1^6$ holds ($6 z_1 < 0.04$).
+\item \emph{Direct verification of $q' \in \cQ_{x', \eps_1^6, \eps_1^{-80}}$ via Iwaniec (E8):} Every $\chi \bmod q'$ with primitive conductor $q^* > (x')^{\eps_1^{120}}$ has $q^*_{\odd} \le Q_0(B) \ll (x')^{\eps_1^{120}}$, forcing $16 \mid q^*$ (hence no real character by Lemma~\ref{lem:no-real-16}) and $\rad(q^*) \le 2 Q_0(B)$. By Iwaniec~\cite[Theorem~2]{Iwa74} (E8), $L(s, \chi)$ is zero-free in
+\begin{equation}\label{eq:iwaniec-zfr}
+\operatorname{Re} s \;\ge\; 1 - \sigma_I, \qquad |\operatorname{Im} s| \le 3 x', \qquad \sigma_I := \frac{c_I}{\log(2 Q_0(B)) + (\log(4 x')\log\log(4 x'))^{3/4}} \;\gg\; \frac{1}{(\log x')^{3/4}(\log\log x')^{3/4}}.
+\end{equation}
+Because $\eps_1^{-80} \le B^{80 z_1}(\log B)^{481}$ and $80 z_1 < 0.40 < 0.50$ while $(\log x')^{1/4} \asymp B^{1/2}\log B$, we have $\sigma_I > \frac{\eps_1^{-80}\log\log x'}{\log x'}$, proving $q' \in \cQ_{x', \eps_1^6, \eps_1^{-80}}$ effectively and unconditionally.
+\item \emph{Effective opening of KMT Proposition~9.2~\cite{KMT23} (E12):} Inside the proof of KMT Proposition~9.2 (which combines Lemmas~6.1, 6.4--6.7, 7.1--7.5, 8.2, Propositions~8.3 and~8.5, and Corollary~8.4), every step is already effective except two calls in~\cite[\S7.3]{KMT23}, which we replace effectively for $q'$:
+\begin{itemize}
+\item \emph{Effective KMT Lemma~7.9 Case~2 inside Proposition~8.5:} Here $T = \{0\}$ ($t = 0$), $P \in [(x')^{\eps_1^8}, 3x']$ ($\log P \gg B^{2 - 8 z_1}(\log B)^4 \gg B^{1.95}$), and $2 \le q^* \le (\log P)^{10}$. Apply the explicit formula (E6) at $T_0 = (\log P)^{100}$:
+\[
+\sum_n \Lambda(n)\chi^*(n) h(n/P) = -\sum_{\substack{L(\rho, \chi^*) = 0 \\ |\gamma| \le T_0,\, 0 \le \beta \le 1}} P^\rho \tilde{h}(\rho) + O_h\Bigl(\frac{P}{(\log P)^{97}}\Bigr), \qquad N(0, T_0, \chi^*) \ll (\log P)^{101}.
+\]
+By effective Landau--Page (E5) at scale $(\log P)^{10} T_0$, every character $\chi^* \bmod q^*$ with $2 \le q^* \le (\log P)^{10}$ except at most one real $\xi_1$ has zero-free width $1 - \beta \gg (\log\log P)^{-1}$, giving zero sum $\ll_h (\log P)^{101} P\exp(-c\frac{\log P}{\log\log P}) \ll_h P(\log P)^{-100}$; and the at-most-one $\xi_1$ contributes $\ll_h P$, which is precisely the single allowed $\ind_{\chi_1\overline{\chi}_2 = \xi_1} P$ term of KMT Proposition~8.5~(44). (Moreover, for $q' \mid q\cdot 2^k$, if $q^* \le 8 Q_0(B)$ then Dirichlet (E4) gives $1 - \beta_{\mathrm{LS}} \gg B^{-0.01} = \min(B^{-0.01}, (\log\log P)^{-1})$, killing even $\xi_1$ since $B^{-0.01}\log P \gg B^{1.94} \gg \log\log P$; if $8 Q_0(B) < q^* \le (\log P)^{10}$ then $16 \mid q^*$ rules out $\xi_1$ via Lemma~\ref{lem:no-real-16} and Iwaniec (E8).)
+\item \emph{Effective KMT Lemma~7.8 Case~1 inside Lemma~8.2(ii):} In KMT Proposition~9.2 (Remark~8.1), Lemma~8.2(ii) tests only non-principal $\chi \bmod q'$ with $2 \le q^* \le (x')^{\eps_1^{120}}$ and $|t_0| \le 2\log x'$ (while $|t_0| > 2\log x'$ is handled effectively by KMT Lemma~7.8 Case~2 via E11 at $y = q^* V_{10x'}$). For $|t_0| \le 2\log x'$:
+\begin{itemize}
+\item \emph{Subcase 1a ($2 \le q^* \le 8 Q_0(B)$):} By E11 (KMT Lemma~7.1 at $y = 2$), $\sum_{p \mid q'} 1/p \le \frac{1}{2} + \sum_{p \le Q_0(B)} 1/p = \log\log B + O(1)$, and P\'olya--Vinogradov (E3) split at $N_0 = q^*(|t_0| + 2)$ (giving $|L(1 + \frac{1}{\log x'} + it_0, \chi^*)| \ll \log(2q^*(|t_0| + 2))$),
+\[
+\bD_{q'}(\chi, n^{it_0}; x')^2 \;\ge\; \log\log x' - \log\log\bigl(16 Q_0(B)(2\log x' + 2)\bigr) - 2\log\log B - O(1) \;=\; (2 - o(1))\log B \;\gg\; 33 z_1 \log B.
+\]
+\item \emph{Subcase 1b ($8 Q_0(B) < q^* \le (x')^{\eps_1^{120}}$):} Here $16 \mid q^*$ (no real character) and $\rad(q^*) \le 2 Q_0(B)$. Set $y_0 := \exp((\log x')^{0.76})$. For every $P \in [y_0, x']$, Perron's formula (E6) at $T = (\log x')^{1000}$ shifted to $\operatorname{Re} s = 1 - \sigma_I/2$ using Iwaniec~\eqref{eq:iwaniec-zfr} and Montgomery--Vaughan Lemma~11.1 (E6) gives $|\sum_{n \le P}\Lambda(n)\chi^*(n) n^{-it_0}| \ll P^{1-\sigma_I/2}(\log x')^2\log T + P(\log P)^{-100} \ll P(\log P)^{-100}$ (since $\sigma_I\log y_0 \gg (\log x')^{0.01}/(\log\log x')^{3/4} \gg \log\log x'$). Partial summation and Mertens (E2) over $(y_0, x']$ yield $\bD_{q'}(\chi, n^{it_0}; x')^2 \ge \log(\frac{\log x'}{\log y_0}) - O(1) = 0.24\log\log x' - O(1) = (0.48 - o(1))\log B \gg 33 z_1\log B$ (valid in all regimes without needing $y_0 \ge q^*$).
+\end{itemize}
+\end{itemize}
+Thus KMT Proposition~9.2 (with Parseval orthogonality) gives effectively
+\[
+\sum_{a \bmod q'}^{*} \Bigl|\sum_{\substack{n' \le x' \\ n' \equiv a(q')}} b_1(n')\Bigr|^2 \;\le\; 2 C_1 \eps_1 \varphi(q')\Bigl(\frac{x'}{q'}\Bigr)^2 \frac{q'}{\varphi(q')} \;+\; \frac{2}{\varphi(q')} |S_1|^2 \;\le\; 2 C_1 \eps_K \varphi(q')\Bigl(\frac{w}{q}\Bigr)^2 + \frac{2}{\varphi(q')} |S_1|^2,
+\]
+where $S_1 = \sum_{n \le x'} b_1(n)\overline{\chi_1}(n)$ (even with the literal printed factor $\varphi(q')/q'$ in KMT~(49), the extra $q'/\varphi(q') \ll \log B$ is absorbed by $\eps_1 = \eps_K^{1.001} \ll \eps_K(\log B)^{-1}$).
+\item \emph{Effective Hal\'asz bound on the single exceptional character $S_1$ via BGS (E10):} We need $|S_1| \le \sqrt{C_1\eps_K}\,\varphi(q')\frac{x'}{q'}$. Apply Balog--Granville--Soundararajan~\cite[Corollary~2.2]{BGS13} (E10, at modulus~$1$) to $n \mapsto b_1(n)\overline{\chi_1}(n)$ with $T := C_2 \eps_K^{-1}(\log B)^4$; it suffices to show $M := \inf_{|t| \le T} \bD(b_1\overline{\chi_1}, n^{it}; x')^2 \ge \frac{1}{2}\log(1/\eps_K) + O(\log\log B) = (\frac{1}{2} z + o(1))\log B$. Since $b_1(p) = -1$ outside $C$ and $\sum_{p \mid q'} 1/p \le \log\log B + O(1)$, we have $\bD(b_1\overline{\chi_1}, n^{it}; x')^2 \ge \bD(\lambda\overline{\chi^*}, n^{it}; x')^2 - 2 v_C - 2\log\log B - O(1)$:
+\begin{itemize}
+\item If $q^* = 1$: Vinogradov--Korobov (E6) gives $\bD(\lambda, n^{it}; x')^2 \ge (\frac{1}{3} - o(1))\log\log x' = (\frac{2}{3} - o(1))\log B \gg (\frac{1}{2} z + 2\eta)\log B$.
+\item If $2 \le q^* \le 8 Q_0(B)$: By E11 (KMT Lemma~7.1 at $y = 2$), $\bD(\lambda\overline{\chi^*}, n^{it}; x')^2 = \log\log x' + \log|L(1 + \frac{1}{\log x'} - it, \chi^*)| + O(1)$. Integrating Hadamard's formula from $\sigma_x = 1 + \frac{1}{\log x'}$ to $u_1 = 1 + \frac{c_{\mathrm{LP}}}{2\log(q^*(T + 2))}$ using Landau--Page (E5) and Dirichlet (E4) gives $\log|L(\sigma_x - it, \chi^*)| \ge -\frac{1}{2}\log q^* - O(\log\log(q^* T))$ (cf.\ \cite[Ch.~14]{Dav00}), hence $M \ge (2 - \frac{\eps + \kappa_Z}{2} - 2\eta - o(1))\log B \gg \frac{1}{2} z\log B$.
+\item If $q^* > 8 Q_0(B)$: Then $16 \mid q^*$ (Lemma~\ref{lem:no-real-16}); the Perron + Iwaniec argument of Subcase~1b on $(y_0, x']$ ($y_0 = \exp((\log x')^{0.76})$) gives $|\sum_{y_0 < p \le x'} \chi^*(p) p^{it}/p| = O(1)$, so $M \ge (0.48 - 2\eta - o(1))\log B \gg \frac{1}{2} z\log B$.
+\end{itemize}
+\end{enumerate}
+\end{itemize}
+Summing over $g \mid qN$ using $\sum_{g \mid qN} \varphi(qN/g) = qN$ gives $V(w) \le \frac{5 C_1 \eps_K N J_1^2}{q}$, proving~\eqref{eq:claimV}.
+\end{proof}
+
+\subsection{Assembly of Theorems~\ref{thm:ck-rate} and~\ref{thm:downstream}}\label{subsec:assembly}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ck-rate}]
+Set $N = 2^k$ and $B = L^{1/2}(\log L)^{-2} \asymp k^{1/2}(\log k)^{-2}$. Combining Theorem~\ref{thm:np-graph}(1), Lemma~\ref{lem:divisor-mass}, Lemma~\ref{lem:raw-lb}, Proposition~\ref{prop:abel}, and Proposition~\ref{prop:claimV} yields
+\[
+\Bigl|\frac{C(2^k)}{2^k}\Bigr| \;\le\; \Bigl|\frac{R(2^k)}{2^k V_{\cD}} - \frac{C(2^k)}{2^k}\Bigr| + \frac{|\Cen'(2^k)| + |R(2^k) - \Cen'(2^k)|}{2^k V_{\cD}} \;\ll\; B^{-g_{\mathrm{lo}}(\alpha_{\mathrm{in}})\eta} + B^{-\gamma_{\gr}} + B^{-\kappa_Z} \;\ll\; B^{-\gamma_{\gr}}.
+\]
+Since $B = (k\log 2)^{1/2}(\log(k\log 2))^{-2}$, we obtain $|C(2^k)| \le C_{\eff}(\delta)\, 2^k\, k^{-\gamma_{\gr}/2 + \delta}$ effectively. Table~\ref{tab:regimes} lists the explicit admissible parameter tuples (all rational inequalities and the real lower-tail inequality $g_{\mathrm{lo}}(\alpha_{\mathrm{in}})\eta > \gamma_{\gr}$ are formally certified in Lean~4 in \texttt{ParameterCerts.lean}; see Section~\ref{sec:status}). In Regime~III, $\gamma_{\gr}/2 = 6.2500\times 10^{-5}$.
+\end{proof}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Regime & $\eps$ & $\eta$ & $\gamma_{\gr}$ & $c_{\tr}$ & $\kappa_Z$ & $\theta_{\cut}$ & $\alpha_{\mathrm{in}}$ & $\kappa\eta$ & $\gamma_{\gr}/2$ \\
+\midrule
+I (Sym.) & $1.00\!\times\!10^{-4}$ & $1.00\!\times\!10^{-6}$ & $5.00\!\times\!10^{-7}$ & $1.00\!\times\!10^{-6}$ & $5.10\!\times\!10^{-7}$ & $0$ & $0.85$ & $400$ & $2.50\!\times\!10^{-7}$ \\
+II ($\theta/2$) & $1.27\!\times\!10^{-3}$ & $3.05\!\times\!10^{-5}$ & $2.95\!\times\!10^{-5}$ & $5.90\!\times\!10^{-5}$ & $3.00\!\times\!10^{-5}$ & $0.995$ & $0.9948$ & $10000$ & $1.475\!\times\!10^{-5}$ \\
+III ($1/9$) & $1.20\!\times\!10^{-3}$ & $1.32\!\times\!10^{-4}$ & $1.25\!\times\!10^{-4}$ & $1.30\!\times\!10^{-4}$ & $1.26\!\times\!10^{-4}$ & $0.996$ & $0.9955$ & $7500$ & $6.25\!\times\!10^{-5}$ \\
+III-Bilin & $1.125\!\times\!10^{-3}$ & $1.24\!\times\!10^{-4}$ & $1.20\!\times\!10^{-4}$ & $1.23\!\times\!10^{-4}$ & $2.41\!\times\!10^{-4}$ & $0.9965$ & $0.9960$ & $8000$ & $6.00\!\times\!10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\caption{Admissible parameter regimes ($\rho = 1/20$, $\tau = 3/2$ throughout). All inequalities are certified in Lean~4 (\texttt{ParameterCerts.lean}) and verified in \texttt{verify\_corradikatai.py}.}\label{tab:regimes}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:downstream}]
+\emph{(1) Linear and (2) Bilinear correlations.} For $u_1 < u_2$ ($g = \gcd(u_1, u_2)$, $u_0 = u_1/g$, $v_0 = u_2/g$, $d_0 = v_0 - u_0$, $M'_0 = d_0 2^k$), pigeonhole $\cD$ into $O(B/\Delta)$ narrow sub-bins $\cD_q = \cD \cap (H_q, (1 + \Delta)H_q]$ ($\Delta \in (0, 1/2]$), each admissible at fixed $\tau = 3/2$, obtaining $V_{\cD_q} \ge c_1 \frac{\Delta H_q L_0}{B}$. Direct block compression on $v_0 n_1 - u_0 n_2 = \delta M'_0$ with $U_r = \{(r + j_1 M'_0)/v_0 \in \bZ_{>0}\}$, $V_r = \{(r + j_2 M'_0)/u_0 \in \bZ_{>0}\}$, and pulled-back deleted sets $Y_U := \{x : v_0 x \in Y\}$ and $Y_V := \{y : u_0 y \in Y\}$ (where $Y$ is defined in the $z$-coordinate at step $h = M'_0$, so $v_0 n_1, u_0 n_2 \in Y$ corresponds directly to walk vertices $z_s \in Y$) restricts each closed walk to at most one residue class $\bmod u_0 v_0$ (coprime to $Q_S$ for $u_2 < P_0$), giving $|\Cen_{u_1, u_2}(2^k)| \le C\sqrt{v_0/u_0}\, H_q 2^k L_0 B^{-1 - \gamma_{\gr}}$ via Theorem~\ref{thm:np-graph}. For fixed $(u_1, u_2)$, optimizing $\Delta = B^{-\gamma_{\gr}/2}$ gives $B^{-\gamma_{\gr}/2} \asymp k^{-\gamma_{\gr}/4 + \delta} = k^{-3.1250\times 10^{-5} + \delta}$.
+
+For bilinear correlations ($u_1, u_2 \sim U$, $(c_1, c_2) = (\frac{1}{8U}, \frac{1}{4U})$), Cauchy--Schwarz over $v \sim V = \lfloor 2^k/(8U) \rfloor$ gives $|S_{\mathrm{bil}}|^2/(UV)^2 \ll U^{-1} + \max_{u_1 < u_2 \sim U} V^{-1}|\sum_{v \sim V} \lambda(2^k - u_1 v)\lambda(2^k - u_2 v)|$. Balancing the diagonal $U^{-1}$, the $v$-boundary strip $16\Delta$, and the centered graph $U B^{-\gamma_{\gr}}/\Delta$ yields $\Delta = B^{-\gamma_{\gr}/3}$ at $U = B^{\gamma_{\gr}/3}$ (target off-diagonal saving $B^{-\gamma_{\gr}/3}$). In Proposition~\ref{prop:abel}, dividing $(2U)^3 B^{-\kappa_Z}$ by $\Delta/(8U) = \frac{1}{8} B^{-\frac{2}{3}\gamma_{\gr}}$ yields $B^{\frac{5}{3}\gamma_{\gr} - \kappa_Z}$, which matches the target $B^{-\gamma_{\gr}/3}$ if and only if $\kappa_Z \ge 2\gamma_{\gr}$. Using Regime~III-Bilin of Table~\ref{tab:regimes} ($\kappa_Z = 2.41\times 10^{-4} > 2\gamma_{\gr}$, $R_{\mathrm{coeff}} > 15.99$, $z_1 = 0.0049467 < \frac{1-\eps}{200} = 0.0049944$, $g_{\mathrm{lo}}(0.9960)\eta > \gamma_{\gr}$), we obtain $U(k) = \lfloor k^{\gamma_{\gr}/6 - \delta}\rfloor = \lfloor k^{2.0000\times 10^{-5} - \delta}\rfloor$ and saving $k^{-\gamma_{\gr}/12 + \delta} = k^{-1.0000\times 10^{-5} + \delta}$.
+
+\emph{(3) Small-radical centres.} For $N \in \cN_{\rad}(P_1, A)$, take $\cP_{\bad} = \{p \in S : p \mid N\}$ in Theorem~\ref{thm:np-graph}(1) ($\sum_{p \in \cP_{\bad}} 1/p \ll \exp(-\frac{1}{2} B^{1-\eps})$) and note $\varphi(q')/q' \gg_{P_1} (\log B)^{-1}$. Any real primitive $\chi^* \bmod q^*$ dividing $q' \mid qN$ satisfies $q^* \le 8 Q_0(B)\rad(N) \ll B^{\eps + \kappa_Z + 2A + o(1)} \ll B^{4.1} \ll \exp(B^{1.5}) \ll (x')^{\eps_1^{120}}$, so every $\chi^*$ with $q^* > \exp(B^{1.5})$ is automatically complex with $\rad(q^*) \le 2 Q_0(B)\rad(N) \ll B^{O(1)}$, whence Iwaniec (E8) proves $q' \in \cQ_{x', \eps_1^6, \eps_1^{-80}}$ effectively. Effective KMT Lemma~7.9 Case~2 holds via Landau--Page + Riemann--von Mangoldt (absorbing at most one $\xi_1$ into KMT Proposition~8.5~(44)). Effective KMT Lemma~7.8 Case~1 holds via P\'olya--Vinogradov for $q^* \le \exp(B^{1.5})$ and Perron + Iwaniec for $q^* > \exp(B^{1.5})$ (complex). Finally, in the Hal\'asz bound for $S_1$: for complex $\chi^*$ (including all $q^* > \exp(B^{1.5})$), Perron + Iwaniec on $(\exp((\log x')^{0.76}), x']$ gives $(0.48 - 2\eta - o(1))\log B \gg \frac{1}{2} z\log B$; for real non-principal $\chi^*$ ($q^* \le 8 Q_0(B)\rad(N)$), Hadamard + Landau--Page + Dirichlet (E4) gives $\log|L(\sigma_x - it, \chi^*)| \ge -\frac{1}{2}\log q^* - O(\log\log B) \ge -(A + \frac{\eps + \kappa_Z}{2} + o(1))\log B$, so $M \ge (2 - A - 2\eta - \frac{\eps + \kappa_Z}{2} - o(1))\log B$ exceeds $\frac{1}{2} z\log B = \frac{3.75\eps + 3\kappa_Z}{2}\log B$ iff
+\begin{equation}\label{eq:A-rad}
+A \;<\; 2 - 2\eta - \frac{4.75\eps + 4\kappa_Z}{2} \qquad \bigl(= 1.996634 \text{ in Regime~III}\bigr).
+\end{equation}
+
+\emph{(4) Rough-odd and power-exceptional bounds.} At scale $X$, set $B = (\log X)^{1/2}(\log\log X)^{-2}$. Pin the scale-$X$ Jutila exceptional conductor set $\mathcal{B}(X) \subset [X^{\frac{1}{4}\eps_1^{120}}, X^2]$ (KMT Lemma~8.1 via E9, $|\mathcal{B}(X)| \ll (\log X)^{10\eps_1^{-80}}$): the number of $N \in [X/2, X]$ divisible by $m/g$ for some $m \in \mathcal{B}(X)$ and $g \mid m$ ($g \le Q_0(B)$) is $\le Q_0(B)^2 (\log X)^{10\eps_1^{-80}} X^{1 - \frac{1}{4}\eps_1^{120}} = O(X\exp(-(\log X)^{1 - 60 z_1 - \delta'}))$ (since $1 - 60 z_1 > 40 z_1 \iff 100 z_1 < 1$, giving $1 - 60 z_1 = 0.707027 > 0.7070$ in Regime~III).
+\begin{itemize}
+\item On $\cR_{\odd}(X, \delta)$ outside $\mathcal{B}(X)$: any $q^* \le X^\delta$ has $q^*_{\odd} \le Q_0(B)$, so $q^* \le 8 Q_0(B)$ or $16 \mid q^*$; KMT Lemma~7.9 Case~2, Lemma~7.8 Case~1, and the Hal\'asz bound on $S_1$ follow identically as in Proposition~\ref{prop:claimV} (while $q^* > X^\delta \ge (x')^{\eps_1^{120}}$ is zero-free by avoiding $\mathcal{B}(X)$).
+\item On $\cN(P_1) \cap [X/2, X]$: apply effective Landau--Page (E5) separately at two scales:
+\begin{enumerate}
+\item \emph{Scale $Q_1 = \exp(B^{1.5})$, height $T = C_2 \eps_K^{-1}(\log B)^4$:} yields at most one exceptional real modulus $q_{\mathrm{LS}}^{(1)}(X) \in (8 Q_0(B), \exp(B^{1.5})]$; exclude all $N$ divisible by $q_{\mathrm{LS}}^{(1)}(X)/g$ ($g \mid q_{\mathrm{LS}}^{(1)}(X)$, $g \le Q_0(B)$). Every remaining $q^* \in (8 Q_0(B), \exp(B^{1.5})]$ dividing $qN$ satisfies the full scale-$Q_1$ zero-free width $1 - \beta \ge c_{\mathrm{LP}}/\log(Q_1(T + 2)) \asymp B^{-1.5}$.
+\item \emph{Scale $Q_2 = X^{\eps_1^{120}}$, height $(\log X)^{100}$:} yields at most one exceptional real modulus $q_{\mathrm{LS}}^{(2)}(X) \in (\exp(B^{1.5}), X^{\eps_1^{120}}]$; exclude all $N$ divisible by $q_{\mathrm{LS}}^{(2)}(X)/g$ ($g \mid q_{\mathrm{LS}}^{(2)}(X)$, $g \le Q_0(B)$). In Regime~III ($1 - 60 z_1 < 0.75$), the count of excluded multiples of $q_{\mathrm{LS}}^{(2)}(X)/g$ is at most $Q_0(B)^2 X/\exp(B^{1.5}) \ll X\exp(-(\log X)^{0.75 - o(1)}) \ll X\exp(-(\log X)^{0.7070 - \delta'})$, so $q_{\mathrm{LS}}^{(2)}(X)$ is absorbed automatically into the exceptional set (leaving only $q_{\mathrm{LS}}^{(1)}(X)$ explicitly excluded; in Regime~I where $1 - 60 z_1 > 0.75$, both are excluded explicitly).
+\end{enumerate}
+With both scales excluded together with $\mathcal{B}(X)$: KMT Lemma~7.9 Case~2 holds effectively via Landau--Page + Riemann--von Mangoldt (at most one $\xi_1$ absorbed in Proposition~8.5). For KMT Lemma~7.8 Case~1 ($|t_0| \le 2\log x'$): P\'olya--Vinogradov (E3) handles $2 \le q^* \le \exp(B^{1.5})$ (giving $(0.5 - o(1))\log B \gg 33 z_1\log B$), while for $\exp(B^{1.5}) < q^* \le (x')^{\eps_1^{120}}$ we have $q^* \neq q_{\mathrm{LS}}^{(2)}(X)$ so scale-$Q_2$ Landau--Page + Jutila (E9, KMT Lemma~7.9 Case~3 summed via a smooth dyadic partition of unity on $[(x')^{\eps_1^{60}}, x']$ matching its smooth weight $h(n/P)$) gives $60\log(1/\eps_1) - O(1) > 33\log(1/\eps_1)$. For the Hal\'asz bound on $S_1$: $q^* = 1$ uses Vinogradov--Korobov (E6); $2 \le q^* \le 8 Q_0(B)$ uses Hadamard + Landau--Page + Dirichlet (E4), giving $(1.999 - o(1))\log B$; $8 Q_0(B) < q^* \le \exp(B^{1.5})$ has $q^* \neq q_{\mathrm{LS}}^{(1)}(X)$, so scale-$Q_1$ Landau--Page gives $1 - \beta \ge c_{\mathrm{LP}}/\log(Q_1(T + 2))$ and Hadamard yields $\log|L(\sigma_x - it, \chi^*)| \ge -\log\log(2 Q_1 T) - O(1) \ge (-1.5 - o(1))\log B$, hence $M \ge (0.5 - 2\eta - o(1))\log B$; $\exp(B^{1.5}) < q^* \le (x')^{\eps_1^{120}}$ uses scale-$Q_2$ Landau--Page + Jutila (via smooth dyadic partition on $[(x')^{\eps_1^{60}}, x']$), giving $60\log(1/\eps_1) - 2v_C$; and $q^* > (x')^{\eps_1^{120}}$ avoids $\mathcal{B}(X)$, giving $33\log(1/\eps_1) - 2v_C$. Every case is completely effective. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:barrier} (Sharp \texorpdfstring{$1/9$}{1/9} Universal Barrier)}\label{sec:barrier}
+
+\begin{proof}[Proof of Theorem~\ref{thm:barrier}]
+\emph{Step 1 (Single-hyperedge optimization across $r \ge 2$ and variable/asymmetric weights).}
+Consider an $r$-uniform ($r \ge 2$) centered divisor-hypergraph kernel on primes $p \in Z$, where vertices carry part-dependent normalizations $\beta_{j,p} = (1 + A_{j,p})^{-1}$ ($1 \le j \le r$, $A_{j,p} > 0$) and hyperedges carry raw weight $c_p > 0$ on $p \mid d$. For the branching-process identity (Lemma~\ref{lem:percolation}) to cover all fixed-prime multi-hyperedge subtrees $Q$ of arbitrary size $|E(Q)| \ge 2$, the hyperedge weight $c_p$ must satisfy $c_p \le \bar{A}_p := (\prod_{j=1}^r A_{j,p})^{1/r}$ (otherwise $c_p^{|E(Q)|}$ exceeds $\bar{A}_p^{|E(Q)|}$ exponentially). Cancelling the $O(1/p)$ term on a good $r$-hyperedge (Lemma~\ref{lem:sharp-primewise}) forces $\theta_p = \prod_{j=1}^r \beta_{j,p}$, giving optimal sharp saving $\tilde{u}_{Z,p}(Q) - u_{Z,p}(Q) = -(1 - o(1)) \bar{A}_p \prod_{j=1}^r (1 + A_{j,p})^{-1}$ per $1/p$, while Cauchy--Schwarz across $r$ vertex parts carries $(\prod_j L_{0,j})^{1/r} \ge \prod_{p \in Z}(1 + \bar{A}_p/p) \ge L_0^{(g)}$ (incurring an additional nonnegative mismatch loss $\frac{1}{r}\sum_j A_{j,p} - c_p \ge 0$).
+
+For every $r \ge 2$ and every $A_{1,p}, \dots, A_{r,p} > 0$, the $r$-term AM--GM inequality (equivalently Bernoulli's inequality applied to $1 + A_{j,p} = \frac{r}{r - 1}(1 + \frac{(r - 1)A_{j,p} - 1}{r})$) gives
+\[
+1 + A_{j,p} \;=\; (r - 1)\cdot \frac{1}{r - 1} + A_{j,p} \;\ge\; r\Bigl(\frac{A_{j,p}}{(r - 1)^{r - 1}}\Bigr)^{1/r}.
+\]
+Multiplying over $j = 1, \dots, r$ yields the exact universal bound
+\[
+\frac{\bar{A}_p}{\prod_{j=1}^r (1 + A_{j,p})} \;=\; \prod_{j=1}^r \frac{A_{j,p}^{1/r}}{1 + A_{j,p}} \;\le\; \frac{(r - 1)^{r - 1}}{r^r} \;=:\; f_r^*,
+\]
+with equality if and only if $A_{1,p} = \dots = A_{r,p} = \frac{1}{r - 1}$. Moreover, $f_r^*$ is strictly decreasing for $r \ge 2$: writing $x = -1/r^2 \ge -1$, Bernoulli's inequality gives $(1 - 1/r^2)^r \ge 1 - 1/r = (r - 1)/r$, so $(r + 1)(r^2 - 1)^r \ge (r + 1)(r - 1) r^{2r - 1} > (r - 1) r^{2r}$, whence $(r + 1)^{r+1}(r - 1)^{r-1} > r^{2r}$ and $f_{r+1}^* < f_r^*$. Therefore $f_r^*$ is uniquely maximized at $r = 2$, $A_1 = A_2 = c_p = 1$, with exact value $f_2^* = 1/4$ ($f_3^* = 4/27$, $f_4^* = 27/256$, \dots).
+
+\emph{Step 2 (Generalized $K$-band Mertens-pivot and $C_{\mathrm{tot}}$-free charging barrier).}
+Let $C_{\mathrm{tot}} \sqcup Z \subset [P_0, e^B]$ be any disjoint pair of prime subsets (allowing arbitrary $K$-band or interleaved partitions $C_{\mathrm{tot}} = C_1 \sqcup \dots \sqcup C_K$), with $v_{C_{\mathrm{tot}}} = (\eta_{\mathrm{tot}} + o(1))\log B$ and $v_Z = (\eps_Z + o(1))\log B$. By Mertens' theorem (E2), $\eta_{\mathrm{tot}} + \eps_Z \le \eps$. Setting $P_{\min} := \min C_{\mathrm{tot}}$, Mertens gives $(\eta_{\mathrm{tot}} + o(1))\log B = \sum_{p \in C_{\mathrm{tot}}} 1/p \le \log(B/\log P_{\min}) + O(1)$, so $\log P_{\min} \le B^{1 - \eta_{\mathrm{tot}} + o(1)}$. Every band participating in core pivots/cutoffs allows an adversary walk realizing a pivot near $P_{\min}$ (limiting Lemma~\ref{lem:pivot}'s worst-case saving to $B^{-1 + \eta_{\mathrm{tot}}}$), while any sub-band $C' \subset C_{\mathrm{tot}}$ excluded from pivots/cutoffs contributes $0$ pivot saving and $0$ good-edge center saving (strictly losing to moving $C'$ into $Z$). Combining the sharp Lemma~\ref{lem:sharp-primewise} + Lemma~\ref{lem:sharp-closure} bound ($\gamma_{\gr} \le f_r^*\,\eps_Z - \eta_{\mathrm{tot}} \le f_r^*(\eps - \eta_{\mathrm{tot}}) - \eta_{\mathrm{tot}}$) with the $C_{\mathrm{tot}}$-free integer density barrier $\prod_{p \in C_{\mathrm{tot}}}(1 - 1/p) = B^{-\eta_{\mathrm{tot}} + o(1)}$ (forcing $\gamma_{\gr} \le \eta_{\mathrm{tot}}$) yields
+\[
+(2 + f_r^*)\,\gamma_{\gr} \;\le\; f_r^*\,\eps \implies \frac{\gamma_{\gr}}{\eps} \;\le\; \frac{f_r^*}{2 + f_r^*} \;\le\; \frac{1/4}{2 + 1/4} \;=\; \frac{1}{9},
+\]
+with equality uniquely at $r = 2$, $\eta_{\mathrm{tot}} = \frac{1}{9}\eps$, $\eps_Z = \frac{8}{9}\eps$. Feeding $\gamma_{\gr} \le \frac{1}{9}\eps$ and $\kappa_Z \ge \gamma_{\gr}$ into the KMT Proposition~9.2 floor $\frac{15}{4}\eps + 3\kappa_Z \le \frac{1 - \eps}{200}$ gives $7359\,\gamma_{\gr} \le 1$, hence $\gamma_{\gr}/2 \le \frac{1}{14718} \approx 6.7944\times 10^{-5}$ (attained at $\eps = \frac{3}{2453}$, $\gamma_{\gr} = \kappa_Z = \frac{1}{7359}$), and $\frac{\gamma_{\gr}}{3(\frac{15}{4}\eps + 3\kappa_Z)} \le \frac{4}{441} \approx 9.0703\times 10^{-3}$ for the KMT Theorem~1.3 Abel ceiling. (All algebraic, AM--GM, linear-programming, and exact rational ceiling steps of this proof are formally verified in Lean~4; see Section~\ref{sec:status}.)
+\end{proof}
+
+\section{Formal Verification, Numerical Checks, and Status}\label{sec:status}
+
+\subsection{Lean 4.32.1 formal verification}
+The accompanying Lean~4 project in \texttt{lean/} (pinned to Lean~4.32.1 and Mathlib~v4.32.1 in \texttt{lean/lake-manifest.json}) formally verifies the elementary combinatorial, linear-programming, modular-arithmetic, and parameter-certificate cores of this paper with zero \texttt{sorry}, \texttt{admit}, custom \texttt{axiom}, or \texttt{native\_decide}. Running \texttt{lake build} and \texttt{lake env lean Audit.lean} kernel-checks 38 headline declarations across three modules, all depending exclusively on subsets of the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}:
+\begin{itemize}
+\item \texttt{CorradiKatai/HypergraphBarrier.lean} (21 audited declarations): formalizes Theorem~\ref{thm:barrier} in full --- the general $r$-term AM--GM bound ($r \ge 2$) for arbitrary positive weights $A : \mathrm{Fin}\ r \to \bR$, strict inequality away from $A_j = 1/(r - 1)$, attainment at $A_j = 1/(r - 1)$, strict decrease $f^*(r + 1) < f^*(r)$ and unique maximality $f^*(r) = 1/4 \iff r = 2$, the 2-band and $K$-band charging LP barriers $\gamma_{\gr}/\eps \le f^*(r)/(2 + f^*(r)) \le 1/9$ ($c^*/\eps \le 2/9$), the exact rational ceilings $1/14718$ (Iwaniec-Effective) and $4/441$ (KMT-1.3 Abel) with attainment, and the $> 4.26\times$ gain over the unsharpened $1/41$ ceilings ($1/62782$ and $4/1881$).
+\item \texttt{CorradiKatai/GridShiftAverage.lean} (9 audited declarations): formalizes the exact finite-sum Grid-Shift Averaging identity of Theorem~\ref{thm:np-graph}(2) (\texttt{card\_boundary\_shifts}, \texttt{grid\_shift\_average\_exact}), the exact finite-$X$ multiplicative moment bound~\eqref{eq:finite-moments} without $Q_S$-periodicity (\texttt{finite\_X\_W\_moment\_le}) and their combination (\texttt{grid\_shift\_average\_W\_bound}), the exact binomial identity and bound of Lemma~\ref{lem:bonferroni}(2) (\texttt{binomial\_double\_choose\_eq}, \texttt{binomial\_double\_choose\_le}), and Lemma~\ref{lem:no-real-16} proving $(5^{2^{b-4}})^2 \equiv 1 + 2^{b-1} \pmod{2^b}$ for all $b \ge 4$ and consequent imprimitivity of real characters (\texttt{five\_pow\_two\_pow\_mod}, \texttt{one\_add\_two\_pow\_is\_square\_mod}, \texttt{real\_char\_imprimitive\_mod\_sixteen\_dvd}).
+\item \texttt{CorradiKatai/ParameterCerts.lean} (8 audited declarations): formalizes exact rational verification of all admissibility, return-coefficient ($R_{\mathrm{coeff}} > 0$), KMT Proposition~9.2 ($z_1 < (1 - \eps)/200$), bilinear ($\kappa_Z \ge 2\gamma_{\gr}$), small-radical ($A_{\rad}$), and two-scale exceptional-exponent ($1 - 60 z_1$) inequalities across Regimes~I, II, III, and III-Bilin, together with the real lower-tail inequality $g_{\mathrm{lo}}(\alpha_{\mathrm{in}})\eta > \gamma_{\gr}$ (\texttt{raw\_lower\_bound\_all\_regimes}) via \texttt{Real.log} and \texttt{Real.exp\_one\_gt\_d9}.
+\end{itemize}
+\emph{Boundary of formalization.} The Lean project does \emph{not} formalize the full asymptotic graph-trace induction of Section~\ref{sec:np-graph}, the Fourier/circle-method analysis of Section~\ref{sec:analytic}, or any of the published external theorems E1--E12 in Table~\ref{tab:inputs}. Those steps are written proof only, complemented by the standalone Python standard-library test suite \texttt{checks/verify\_corradikatai.py} (exact rational \texttt{Fraction} checks of Lemmas~\ref{lem:block-trace}, \ref{lem:descent}, \ref{lem:prime-intervals}, \ref{lem:forest-hit}, \ref{lem:reroot}, \ref{lem:mobius}, \ref{lem:tree-geom}, \ref{lem:percolation}, \ref{lem:sharp-primewise}, \ref{lem:bonferroni}, \ref{lem:no-real-16}, Proposition~\ref{prop:abel}, finite-range spectral probes, and barrier stress tests).
+
+\subsection{Provenance and AI disclosure}
+This manuscript, its proofs, its Lean~4 formalization, and its Python verification script were produced with substantial assistance from AI systems (Google Gemini, building on earlier research notes drafted with Anthropic Claude and OpenAI Codex). All review to date has been performed by AI systems, including an independent adversarial audit of the proof and parameter inequalities whose downstream fixes (the $\kappa_Z \ge 2\gamma_{\gr}$ condition in Theorem~\ref{thm:downstream}(2), the two-scale Landau--Page argument in Theorem~\ref{thm:downstream}(4), and the exact $\lceil v \rceil$ Abel endpoint in Proposition~\ref{prop:abel}) are incorporated above. No human specialist has refereed this work. The Lean statements are kernel-checked; the written analytic proofs are not.
+
+\begin{thebibliography}{99}
+
+\bibitem{BGS13} A.~Balog, A.~Granville and K.~Soundararajan, \emph{Multiplicative functions in arithmetic progressions}, Ann.\ Math.\ Qu\'e.\ \textbf{37} (2013), no.~1, 3--30.
+
+\bibitem{Cheb1852} P.~L.~Chebyshev, \emph{M\'emoire sur les nombres premiers}, J.\ Math.\ Pures Appl.\ \textbf{17} (1852), 366--390.
+
+\bibitem{CK69} K.~Corr\'adi and I.~K\'atai, \emph{Some problems concerning the number of prime factors of an integer}, Acta Sci.\ Math.\ (Szeged) \textbf{30} (1969), 153--156.
+
+\bibitem{Dav00} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H.~L.~Montgomery, Graduate Texts in Mathematics \textbf{74}, Springer-Verlag, New York, 2000.
+
+\bibitem{HR21} H.~A.~Helfgott and M.~Radziwi\l\l, \emph{Expansion, divisibility and parity}, arXiv:2103.06853, 2021.
+
+\bibitem{Hux72} M.~N.~Huxley, \emph{On the difference between consecutive primes}, Invent.\ Math.\ \textbf{15} (1972), 164--170.
+
+\bibitem{Hux75} M.~N.~Huxley, \emph{Large values of Dirichlet polynomials III}, Acta Arith.\ \textbf{26} (1975), 435--444.
+
+\bibitem{Iwa74} H.~Iwaniec, \emph{On zeros of Dirichlet's $L$ series}, Invent.\ Math.\ \textbf{23} (1974), 97--104.
+
+\bibitem{Jut77} M.~Jutila, \emph{On Linnik's constant}, Math.\ Scand.\ \textbf{41} (1977), no.~1, 45--62.
+
+\bibitem{KMT23} O.~Klurman, A.~P.~Mangerel and J.~Ter\"av\"ainen, \emph{Multiplicative functions in short arithmetic progressions}, Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{127} (2023); arXiv:1909.12280.
+
+\bibitem{Kou13} D.~Koukoulopoulos, \emph{Pretentious multiplicative functions and the prime number theorem for arithmetic progressions}, Compos.\ Math.\ \textbf{149} (2013), no.~7, 1129--1149.
+
+\bibitem{Kri26} A.~Krishnamoorthy, \emph{Almost-all binary correlations of the Liouville function}, preprint, 2026.
+
+\bibitem{Man24} A.~P.~Mangerel, \emph{On the non-vanishing and sign changes of binary correlations of the Liouville function}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2024}, no.~16, 11865--11877.
+
+\bibitem{Mert1874} F.~Mertens, \emph{Ein Beitrag zur analytischen Zahlentheorie}, J.\ Reine Angew.\ Math.\ \textbf{78} (1874), 46--62.
+
+\bibitem{MV07} H.~L.~Montgomery and R.~C.~Vaughan, \emph{Multiplicative Number Theory I.\ Classical Theory}, Cambridge Studies in Advanced Mathematics \textbf{97}, Cambridge University Press, Cambridge, 2007.
+
+\bibitem{OpenAI26} OpenAI, \emph{Ordinary two-point correlations of multiplicative functions}, unrefereed preprint, September 2026 (attributed for the two-band tree-cylinder framework; not used as a logical dependency).
+
+\bibitem{Pil26} C.~Pilatte, \emph{Divisibility graphs and correlations of multiplicative functions}, preprint, 2026.
+
+\bibitem{RS62} J.~B.~Rosser and L.~Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J.\ Math.\ \textbf{6} (1962), 64--94.
+
+\bibitem{Shiu80} P.~Shiu, \emph{A Brun--Titchmarsh theorem for multiplicative functions}, J.\ Reine Angew.\ Math.\ \textbf{313} (1980), 161--170.
+
+\bibitem{Ten15} G.~Tenenbaum, \emph{Introduction to Analytic and Probabilistic Number Theory}, 3rd ed., Graduate Studies in Mathematics \textbf{163}, Amer.\ Math.\ Soc., Providence, RI, 2015.
+
+\bibitem{Vau97} R.~C.~Vaughan, \emph{The Hardy--Littlewood Method}, 2nd ed., Cambridge Tracts in Mathematics \textbf{125}, Cambridge University Press, Cambridge, 1997.
+
+\end{thebibliography}
+
+\end{document}
