@@ -18,7 +18,7 @@ Smaller projects, squeezed out when I was running low on usage.
 | [semiprime-fermat](semiprime-fermat/) | Fermat pseudoprimes with two prime factors: an X^{3/4} bound uniform in the base | math | yes |
 | [signed-mobius-reflections](signed-mobius-reflections/) | Truncated Möbius divisor sums on prime reflections at a fixed even centre | math | — |
 | [woodall-conflict-graphs](woodall-conflict-graphs/) | Minimum-dicut conflict graphs at τ = 3 (Woodall's conjecture) | math | — |
-| [missing-primitive-lemma-O1](missing-primitive-lemma-O1/) | Lemma O1 for 3 ≤ n ≤ 6: parity uniquely maximizes DTsize / BDD\* | math | — |
+| [missing-primitive-lemma-O1](missing-primitive-lemma-O1/) | Lemma O1 for every n ≥ 3: parity uniquely maximizes DTsize / BDD\* | math | — |
 | [convergence-common-increment](convergence-common-increment/) | When convergence is arithmetic: a common-increment benchmark for productivity | econ | — |
 | [adaptivity-speed-limit](adaptivity-speed-limit/) | An adaptivity speed limit, Θ(B^{2/(k+2)}), for parallel AI research | econ | — |
 | [evaluation-accepted-output](evaluation-accepted-output/) | The cost of an accepted output: failed attempts, repeated runs and selected success in AI agent evaluations | econ | — |

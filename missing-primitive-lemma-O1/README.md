@@ -1,6 +1,6 @@
-# Lemma O1 for n ≤ 6: parity uniquely maximizes DTsize / BDD\*
+# Lemma O1: parity uniquely maximizes DTsize / BDD\*
 
-**Status: PROVED, computer-assisted, for 3 ≤ n ≤ 6.** The proof is a hand argument plus exhaustive computations. Two separate implementations agree on every computation. **The general statement for n ≥ 7 is OPEN.** AI review only; no human referee yet.
+**Status: PROVED for every n ≥ 3.** The [all-dimensions proof](O1-all-dimensions.md) is analytic and uses ordinary reduced OBDDs without complemented edges. It was independently reviewed by a second AI worker, but has not been human-refereed or formally verified. The original computer-assisted result for 3 ≤ n ≤ 6 and its checks are preserved below.
 
 Maxwell Flanagan. Prepared with AI assistance (Anthropic Claude: Claude Fable 5, Claude Opus 5.5; OpenAI Codex: gpt-5.6-sol) under the author's direction; not independently refereed.
 
@@ -11,11 +11,11 @@ For f : {0,1}^n → {0,1}:
 - DTsize(f) is the size of a smallest decision tree, counting internal nodes;
 - BDD\*(f) is the smallest reduced-OBDD size over all variable orders, counting non-terminal nodes.
 
-For 3 ≤ n ≤ 6, the ratio DTsize/BDD\* is maximized exactly by ⊕_n and ¬⊕_n, where it equals (2^n − 1)/(2n − 1).
+For every n ≥ 3, the ratio DTsize/BDD\* is maximized exactly by ⊕_n and ¬⊕_n, where it equals (2^n − 1)/(2n − 1).
 
 **Correction to the original statement.** The source program stated O1 "for every n", but at n = 2 uniqueness fails: all 14 non-constant functions tie at ratio 1. The right range is n = 1 and n ≥ 3.
 
-`note.md` has the exact statement, the proof structure, the list of computed facts the proof uses, and what is open.
+`O1-all-dimensions.md` gives the current proof. `note.md` is the historical November note, including the then-open status and the finite proof. Run `python3 -I -B checks/check_o1_all_dimensions.py` to replay the sanity checks for the new proof.
 
 ## What was checked, and how (26 Nov 2026)
 
