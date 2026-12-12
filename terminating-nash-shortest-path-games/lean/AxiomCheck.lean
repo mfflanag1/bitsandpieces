@@ -15,3 +15,5 @@ open TerminatingNash
 #print axioms TerminatingNash.limitData_of_discounted
 #print axioms TerminatingNash.main
 #print axioms TerminatingNash.main_unconditional
+#print axioms TerminatingNash.biSP_conjecture5
+#print axioms TerminatingNash.terminalNE_iff_common_finiteShortestPath
