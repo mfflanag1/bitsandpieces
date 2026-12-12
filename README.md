@@ -19,6 +19,7 @@ Smaller projects, squeezed out when I was running low on usage.
 | [signed-mobius-reflections](signed-mobius-reflections/) | Truncated Möbius divisor sums on prime reflections at a fixed even centre | math | — |
 | [woodall-conflict-graphs](woodall-conflict-graphs/) | Minimum-dicut conflict graphs at τ = 3 (Woodall's conjecture) | math | — |
 | [missing-primitive-lemma-O1](missing-primitive-lemma-O1/) | Lemma O1 for every n ≥ 3: parity uniquely maximizes DTsize / BDD\* | math | — |
+| [erdos-151-cut-certificates](erdos-151-cut-certificates/) | Erdős #151: partial cut certificates for disjoint biclique interfaces | math | — |
 | [convergence-common-increment](convergence-common-increment/) | When convergence is arithmetic: a common-increment benchmark for productivity | econ | — |
 | [adaptivity-speed-limit](adaptivity-speed-limit/) | An adaptivity speed limit, Θ(B^{2/(k+2)}), for parallel AI research | econ | — |
 | [evaluation-accepted-output](evaluation-accepted-output/) | The cost of an accepted output: failed attempts, repeated runs and selected success in AI agent evaluations | econ | — |
@@ -28,7 +29,7 @@ Smaller projects, squeezed out when I was running low on usage.
 | [measured-intangibles-slowdown](measured-intangibles-slowdown/) | How much of the US growth slowdown measured intangible capital can explain (about 3%) | econ | — |
 | [rotation-curve-reach-bias](rotation-curve-reach-bias/) | Rotation-curve reach bias: a paired depth test and a DDO 168 known-answer test | astro | — |
 | [dwarf-galaxy-feasibility-negatives](dwarf-galaxy-feasibility-negatives/) | Feasibility negatives for Sculptor, Draco and GD-1 | astro | — |
-| [terminating-nash-shortest-path-games](terminating-nash-shortest-path-games/) | Terminal Nash equilibria in two-person positive shortest-path games (Boros–Elbassioni–Gurvich–Vyalyi Conjectures 2 and 5) | games | partial |
+| [terminating-nash-shortest-path-games](terminating-nash-shortest-path-games/) | Terminal Nash equilibria in two-person positive shortest-path games (Boros–Elbassioni–Gurvich–Vyalyi Conjectures 2 and 5) | games | yes (gaps stated) |
 | [triangle-core-empty](triangle-core-empty/) | Asymptotic core emptiness in a random three-sided assignment market | games | partial |
 | [withholding-production-networks](withholding-production-networks/) | The cost of destruction-proofness and withholding-proofness in production games | games | yes (gaps stated) |
 | [tree-cycle-core-maxima](tree-cycle-core-maxima/) | Protecting individual core maxima in multi-sided assignment markets: cycles, trees and subsidies | games | yes (gaps stated) |

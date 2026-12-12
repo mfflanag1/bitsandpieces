@@ -1,6 +1,6 @@
 # Lean statements
 
-These files were built with Lean 4.32.1 and Mathlib. Build with `lake build`; print the axioms with `lake env lean AxiomCheck.lean`.
+These files were built with Lean 4.32.2 and Mathlib v4.32.2. Build with `lake build`; print the axioms with `lake env lean AxiomCheck.lean`.
 
 - No `sorry`, no `admit`, no `native_decide`, and no new axioms.
 - Every theorem listed in `AxiomCheck.lean` depends only on `propext`, `Classical.choice` and `Quot.sound` (see `axioms_output.txt`).
@@ -45,9 +45,13 @@ These files were built with Lean 4.32.1 and Mathlib. Build with `lake build`; pr
 | `limitData_of_discounted` | if `DiscEq` solutions exist for every `γ ∈ (0,1)`, then some `LimitData` exists. Proof: compactness and a subsequence `γ → 1`. |
 | `main` | **Theorem 1 of the note, conditional.** Assumes `[Nonempty E]`, positive costs and `hfix : ∀ γ, 0 < γ → γ < 1 → ∃ p W, DiscEq … γ p W`. Concludes that every live `s` has a pure stationary terminal NE. |
 
-## What is assumed, not proved
+## Unconditional entry point and remaining gaps
 
-`hfix` is the classical existence of stationary equilibria in finite discounted stochastic games (Fink 1964; Takahashi 1964), applied to the game restricted to live vertices. Its proof needs Brouwer's or Kakutani's fixed-point theorem, and Mathlib has neither, so it is an explicit hypothesis of `main`.
+`TerminatingNash.main_unconditional` in `ResultsNash/Unconditional.lean` discharges `hfix`. A fixed point of a joint map on local probabilities and bounded discounted values supplies the exact `DiscEq` fields. The domain is nonempty, compact and convex; its self-map and reduction to the game result are kernel-checked in `ResultsNash/JointFixed.lean`. The last step uses `brouwer_fixed_point` from the MIT-licensed [pinned harfe library](https://github.com/harfe/fixed-point-theorems-lean4/tree/9571dd7e0ff0af9c9e9becb2738a309cf48387c1). Its proof and the application are compiled together. The conclusion is for a profile depending on the specified live start, not a single profile valid as an equilibrium from every start.
+
+## Legacy conditional interface
+
+`hfix` is the classical existence of stationary equilibria in finite discounted stochastic games (Fink 1964; Takahashi 1964), applied to the game restricted to live vertices. It remains an explicit hypothesis of the original `main` for compatibility, but not of `main_unconditional`.
 
 Everything after it is checked:
 

@@ -7,7 +7,7 @@ This is Conjecture 2, and equivalently the Bi-SP Conjecture 5, of Boros, Elbassi
 | Part | Status |
 |---|---|
 | Theorem (paper proof, `note.pdf`) | **PROVED**. The proof originated with an AI system and has had AI review only; no human referee. |
-| Lean formalization | **CONDITIONAL**. Everything after the Brouwer step is machine-checked. The existence of discounted stationary equilibria (Fink 1964; Takahashi 1964) is an explicit hypothesis, because Mathlib has no Brouwer or Kakutani theorem. |
+| Lean formalization | **KERNEL-CHECKED**. `TerminatingNash.main_unconditional` proves the terminating Nash theorem without the previous discounted-equilibrium hypothesis. It uses a pinned external Lean proof of Brouwer's theorem. See the scope and replay below. |
 | Random-game checks | **CHECKED-NUMERICALLY**. The final Nash test is exact rational arithmetic. The equilibrium search that feeds it is floating point. |
 
 ## The proof in three steps
@@ -36,8 +36,8 @@ Corrections and clarifications relative to the AI draft:
 ## Contents
 
 - `note.tex`, `note.pdf`: the revised note, with statement, proof, relation to BEGV, open questions and a verification summary.
-- `lean/`: Lean 4.32.1 + Mathlib.
-  - Files: `ResultsNash/Rounding.lean` and `ResultsNash/Limit.lean`.
+- `lean/`: Lean 4.32.2 + Mathlib 4.32.2.
+  - Files: `ResultsNash/Rounding.lean`, `ResultsNash/Limit.lean`, `ResultsNash/JointFixed.lean`, and `ResultsNash/Unconditional.lean`.
   - `STATEMENTS.md` maps each Lean name to the mathematics.
   - `axioms_output.txt`: every listed theorem uses only `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry` and no `native_decide`.
   - Main results:
@@ -45,7 +45,8 @@ Corrections and clarifications relative to the AI draft:
     - `LimitData.toRoundingData`: the averaging step.
     - `DiscEq.bound`: the bound independent of `γ`.
     - `limitData_of_discounted`: the limit `γ → 1`.
-    - `main`: the theorem, given the discounted-equilibrium hypothesis `hfix`.
+    - `main`: the original conditional interface, retained for compatibility.
+    - `main_unconditional`: the same theorem under the original graph and cost hypotheses only.
 - `checks/check_construction.py`: random small games (2–6 nonterminals, out-degree ≤ 3, loops and parallel arcs allowed). For each game it:
   1. computes discounted equilibria numerically;
   2. checks the bound;
@@ -83,7 +84,7 @@ python3 check_construction.py random 600 20261127
 cd ../lean && lake build && lake env lean AxiomCheck.lean
 ```
 
-Requirements: Python 3 with numpy, scipy and mpmath. The Lean build uses Mathlib at the revision pinned in `lake-manifest.json`.
+Requirements: Python 3 with numpy, scipy and mpmath. The Lean build uses the pinned Mathlib and [fixed-point-theorems](https://github.com/harfe/fixed-point-theorems-lean4/tree/9571dd7e0ff0af9c9e9becb2738a309cf48387c1) dependencies in `lake-manifest.json`. The older `note.pdf` describes the earlier conditional build.
 
 ## Literature and priority
 
@@ -91,7 +92,6 @@ The manuscript now traces proper Nash-solvability to Boros and Gurvich and the e
 
 ## Open checks
 
-- **Brouwer in Lean.** Formalizing Brouwer/Kakutani, or the Fink–Takahashi theorem, would take months.
 - **Bi-SP corollary and Remarks 6–7.** These are short paper arguments and are not formalized.
 - **Human read.** No human expert has read the proof.
 

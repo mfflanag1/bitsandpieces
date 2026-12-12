@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Tactic
+import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Topology.Sequences
+import Mathlib.Topology.Algebra.Order.Field
+import Mathlib.Order.Filter.AtTopBot.Archimedean
 
 /-!
 # Potential rounding for two-player positive shortest-path games

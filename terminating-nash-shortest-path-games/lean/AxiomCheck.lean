@@ -14,3 +14,4 @@ open TerminatingNash
 #print axioms TerminatingNash.uniform_bound
 #print axioms TerminatingNash.limitData_of_discounted
 #print axioms TerminatingNash.main
+#print axioms TerminatingNash.main_unconditional
