@@ -1,0 +1,7 @@
+{
+  families: 9624,
+  footprint: 9581,
+  count: 57744,
+  validFirstHits: 41769,
+  contractions: 3836
+}

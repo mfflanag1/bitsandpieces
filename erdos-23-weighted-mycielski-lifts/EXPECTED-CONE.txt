@@ -1,0 +1,7 @@
+{
+  nominalN: '441',
+  nominalEdges: '25410',
+  constructiveCut: '6690',
+  perturbations: 46,
+  coneSlack: '15304/1000000'
+}

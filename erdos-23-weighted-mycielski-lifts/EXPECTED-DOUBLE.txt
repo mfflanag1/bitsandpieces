@@ -1,0 +1,7 @@
+{
+  pairs: 140,
+  chosenA: 9,
+  chosenB: 131,
+  disc: '-1074231',
+  discAfterMinusNine: '-95031'
+}

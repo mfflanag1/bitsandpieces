@@ -1,0 +1,1 @@
+{"tests":3000,"cuts":12000,"anchors":3273,"quot":3829,"eq":346081,"fixtureEarlier":1,"fixtureHubLater":12}
