@@ -1,0 +1,12 @@
+# A 625-draw exact separation
+Use one distinguished draw D and 624 independent decoys. Each decoy is s=9/20 with probability p=3/1250, otherwise zero. D equals s except for probability ε=1/100000 of H=s+(1−s)/ε. It is always a maximum and E[D]=1, so the offline and every labeled announced-order benchmark both equal 1. The 625 draws arrive by a uniform permutation, and labels are not revealed.
+
+Rejecting every zero and accepting any H immediately loses nothing. Consider one specific length-k prefix with h occurrences of s and no H. Write m(k,h)=p^h(1−p)^(k−h). Its unconditional probability times n is
+(n−k)m(k,h) + h(1−ε)m(k−1,h−1),
+with the second term zero for h=0. The two terms correspond to D still unseen and D being one of the h positive observations. In these same units, a stop at s yields S(k,h), equal to s times this probability weight. Let V(k,h) be the best future reward attributable to the prefix if its most recent observation is declined, already multiplied by the unconditional probability and n. Then V(n,h)=0 and
+V(k,h) = (1−s+εs)m(k,h) + V(k+1,h) + max(S(k+1,h+1), V(k+1,h+1)).
+The first term accepts H next, the second is the continuation after zero, and the maximum chooses at an ambiguous positive. Each term already includes the appropriate unconditional probabilities. No normalization by a zero-probability prefix is needed. The root answer is V(0,0)/n.
+
+The replay computes the full triangular recurrence with exact integers, using scale dKb^n for s=c/d, p=a/b and ε=1/K. It verifies the strict rational inequality 40 V(0,0) < 33 n (with scale accounted for) and prints floor(10^20 times the optimum) = 82499702860436206996. A separate bounded-count interval computation with a binomial factorial-moment tail gives an upper bound of 0.8249970286071579, consistent with the exact computation. The full calculation does not rely on a probability-tail approximation.
+
+For any larger n, add deterministic zero draws. To simulate a policy for the padded game in the original game, choose the original-arrival positions uniformly independently and supply zero observations elsewhere. If the padded policy chooses an inserted zero, stop with payoff zero. This is a valid randomized original policy; randomization cannot improve its optimal expectation. The labeled and offline benchmarks stay unchanged because D is still a maximum. Thus for every n≥625 the worst-case guarantee is strictly below 33/40, with no claim of smallest witness size or unrestricted sharpness.
