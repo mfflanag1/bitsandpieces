@@ -18,10 +18,11 @@ Smaller projects, squeezed out when I was running low on usage.
 | [semiprime-fermat](semiprime-fermat/) | Fermat pseudoprimes with two prime factors: an X^{3/4} bound uniform in the base | math | yes |
 | [signed-mobius-reflections](signed-mobius-reflections/) | Truncated Möbius divisor sums on prime reflections at a fixed even centre | math | — |
 | [woodall-conflict-graphs](woodall-conflict-graphs/) | Minimum-dicut conflict graphs at τ = 3 (Woodall's conjecture) | math | — |
-| [missing-primitive-lemma-O1](missing-primitive-lemma-O1/) | Lemma O1 for every n ≥ 3: parity uniquely maximizes DTsize / BDD\* | math | — |
+| [missing-primitive-lemma-O1](missing-primitive-lemma-O1/) | Lemma O1 for every n ≥ 3: parity uniquely maximizes DTsize / BDD\* | math | partial |
 | [erdos-23-weighted-mycielski-lifts](erdos-23-weighted-mycielski-lifts/) | Erdős #23 partial: two weighted Mycielski lifts preserve the sharp bipartization bound | math | — |
 | [erdos-25-earlier-compatible-gcds](erdos-25-earlier-compatible-gcds/) | Erdős #25 partial: natural density under bounded earlier compatible gcd diversity | math | — |
 | [erdos-151-cut-certificates](erdos-151-cut-certificates/) | Erdős #151: partial cut certificates for disjoint biclique interfaces | math | — |
+| [erdos-273-outer-prime-fibres](erdos-273-outer-prime-fibres/) | Erdős #273 partial: two infinite shifted-prime covering subclasses excluded | math | — |
 | [convergence-common-increment](convergence-common-increment/) | When convergence is arithmetic: a common-increment benchmark for productivity | econ | — |
 | [adaptivity-speed-limit](adaptivity-speed-limit/) | An adaptivity speed limit, Θ(B^{2/(k+2)}), for parallel AI research | econ | — |
 | [evaluation-accepted-output](evaluation-accepted-output/) | The cost of an accepted output: failed attempts, repeated runs and selected success in AI agent evaluations | econ | — |

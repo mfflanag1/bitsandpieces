@@ -1,0 +1,24 @@
+Fresh extraction of the seven checksummed source/config/documentation entries.
+Existing pinned Mathlib package cache linked; local target build directory absent.
+lake build: exit 0, Build completed successfully (3002 jobs).
+Each of O1PathCounts, O1Unfolding, O1ReachableSweep:
+  lake env lean <module>.lean: exit 0 (audit listed below).
+  LEAN_NUM_THREADS=1 lake env leanchecker --verbose <module>: exit 0.
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+'O1PathCounts.TwoBound.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1PathCounts.rootCount_le_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1PathCounts.rootCount_le_fib_of_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1PathCounts.rootCount_le_paper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1PathCounts.ReadyLayers.deficit_le_singletons' depends on axioms: [propext, Quot.sound]
+'O1PathCounts.small_budget_ratio_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1PathCounts.small_budget_strict_of_unfolding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.RankedBDD.unfold_eval' depends on axioms: [Quot.sound]
+'O1Unfolding.RankedBDD.unfold_leaves' depends on axioms: [Quot.sound]
+'O1Unfolding.RankedBDD.unfold_represents' depends on axioms: [propext, Quot.sound]
+'O1Unfolding.RankedBDD.decisionTreeMinimum_add_one_le_leafCount' depends on axioms: [propext, Quot.sound]
+'O1Unfolding.RankedBDD.small_budget_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.RankedBDD.eval_eq_of_missing' depends on axioms: [Quot.sound]
+'O1Unfolding.RankedBDD.descendingLayers_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.RankedBDD.branchFinset_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.RankedBDD.certifiedSweepOfEssential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.RankedBDD.small_budget_strict_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]

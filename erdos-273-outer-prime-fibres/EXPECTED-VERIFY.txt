@@ -1,0 +1,1 @@
+29 exact rectangles; q>=11: core + rounded tail <= 56923/57024. One-prime support projection gap >= 1/128.

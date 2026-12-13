@@ -1,0 +1,1 @@
+{"tests":128,"coreRows":1548,"integerRows":1816620,"completeFibres":1,"negativeControl":"repeated modulus breaks small-box budget"}
