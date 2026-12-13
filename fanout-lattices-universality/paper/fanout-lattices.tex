@@ -1,0 +1,319 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.06in,top=1.02in,bottom=1.05in,headheight=15pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,newtxmath,microtype}
+\usepackage{booktabs,array,enumitem,xcolor,fancyhdr}
+\usepackage{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\definecolor{ink}{HTML}{123252}
+\definecolor{accent}{HTML}{00645C}
+\hypersetup{pdftitle={Fanout representations of finite lattices: universality, minimum rotations, good chains and width},
+pdfauthor={Maxwell Flanagan},colorlinks=true,citecolor=accent,linkcolor=accent,urlcolor=accent,bookmarksnumbered}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Maxwell Flanagan}
+\fancyhead[R]{\small\color{ink}Fanout representations of finite lattices}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyfoot[C]{\small\thepage}
+\setlist{leftmargin=1.65em,itemsep=3pt,topsep=5pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Mi}{\mathrm{Mi}}
+\newcommand{\PN}{\mathsf{PN}}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{20}{24}\selectfont\bfseries\color{ink} Fanout representations of finite lattices:\\[3pt] universality, minimum rotations, good chains and width\par}
+\vspace{11pt}
+{\large Maxwell Flanagan\par}
+\vspace{3pt}
+{\small Preprint 1, 13 December 2026}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+\noindent
+Thomas introduced fanout lattices to describe the lattice of priority-neutral matchings, and conjectured that without his good chain property every lattice has a fanout representation. We prove this for every finite lattice, which is the setting of his definition. The minimum number of rotations in a representation equals the number of meet-irreducible elements, and at this minimum the family of admissible sets is unique up to relabeling. Different fanout rules can give the same family. A representation with the good chain property exists exactly when that number equals the length of the lattice. Without the good chain property two tail elements per fanout always suffice. With it, the necessary tail size is unbounded, even among lattices that arise as priority-neutral lattices of matching markets. The last statement uses Thomas's movement-graph theorem. A Lean~4 development checks the abstract representation, the minimum and the good chain criterion. It does not cover the width results or any statement about matching markets. This note is AI-assisted and has not been refereed.
+\end{abstract}
+
+\section{The question and the results}
+
+\paragraph{Thomas's question.}
+In a matching market with applicants and institutions, the priority-neutral matchings introduced by Reny form a lattice, written $\PN$. Thomas \cite{thomas} studies which lattices arise in this way. Section~4.3 of \cite{thomas} introduces an abstract class, the \emph{fanout lattices}, and shows that every $\PN$ lattice is a fanout lattice with an additional \emph{good chain property}. Just before Section~4.3.1 the paper says: ``we conjecture that every lattice has a representation as a fanout multigraph without the good chain property, so we suspect that some such notion of acyclicity must be assumed to achieve even a partial characterization which rules out some lattices.''
+
+A fanout multigraph has a finite set of rotations, so only finite lattices can be represented. We prove the conjecture for all finite lattices and determine what the good chain property costs.
+
+\paragraph{Definitions.}
+The following is Definition~4.13 of \cite{thomas} with the matching data removed. Let $R$ be a finite set. Its elements are called \emph{rotations} or \emph{coordinates}. A \emph{fanout} is a pair $e=(r,T)$ with $r\in R$ and $\varnothing\ne T\subseteq R$. We call $r$ the \emph{pivot} and $T$ the \emph{tail}. The fanout \emph{corrects} a set $X\subseteq R$ if $r\in X$ and $X\cap T=\varnothing$. For a set $E$ of fanouts,
+\[
+ F(E)=\{X\subseteq R:\ \text{no } e\in E \text{ corrects } X\},
+\]
+ordered by inclusion. This is the abstract fanout lattice $F_{\mathsf{abs}}(G)$ of \cite{thomas}. It contains $\varnothing$ and $R$ and is closed under unions, so it is a lattice in which joins are unions \cite[Proposition~4.14]{thomas}. Meets need not be intersections. The \emph{width} of $E$ is the largest size of a tail, and zero if $E$ is empty.
+
+An ordering $\rho_1,\dots,\rho_N$ of $R$ has the \emph{good chain property} for $E$ if every fanout $(\rho_j,T)\in E$ has some $\rho_i\in T$ with $i<j$.
+
+A \emph{fanout presentation} of a lattice $L$ is a set $E$ of fanouts on some finite $R$ together with an order isomorphism from $L$ onto $F(E)$.
+
+Throughout, $L$ is a finite lattice with least element $0$ and greatest element $1$. An element $m\ne1$ is \emph{meet-irreducible} if $m=a\wedge b$ implies $m=a$ or $m=b$. Equivalently, $m$ has exactly one upper cover $m^{+}$, and then every element strictly above $m$ is at least $m^{+}$. Let $\Mi(L)$ be the set of meet-irreducible elements. The \emph{length} $\ell(L)$ is the number of steps in a longest chain $x_0<x_1<\dots<x_\ell$.
+
+\paragraph{Results.}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{Universality} (\cref{thm:universal}). Every finite lattice has a fanout presentation. This is Thomas's conjecture in the finite setting.
+\item \textbf{Minimum rotations} (\cref{thm:minimum}). Every fanout presentation of $L$ uses at least $|\Mi(L)|$ rotations. This minimum is attained. At the minimum, the family $F(E)$ is unique up to relabeling the rotations. The rules $E$ may vary.
+\item \textbf{Good chains} (\cref{thm:good}). $L$ has a fanout presentation with the good chain property if and only if $\ell(L)=|\Mi(L)|$.
+\item \textbf{Width without good chains} (\cref{thm:binary}). Every finite lattice has a fanout presentation of width at most two. Width at most one is possible exactly for distributive lattices.
+\item \textbf{Width with good chains} (\cref{thm:width}). For every $k\ge2$ there is a lattice $F_k$ with a good-chain presentation, all of whose good-chain presentations have width at least $k$.
+\item \textbf{Matching markets} (\cref{prop:literal,prop:pn}). Every abstract fanout lattice is realized by actual rotations in a market, in the literal sense of Definition~4.13. Each $F_k$ is the priority-neutral lattice of a market, by Thomas's Proposition~5.7.
+\end{enumerate}
+
+\paragraph{Three levels, kept apart.}
+The table records what kind of object each statement is about and what has been machine-checked.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.38\linewidth}@{}}
+\toprule
+Statement & About & Checked in Lean\\ \midrule
+\Cref{thm:universal,thm:minimum,thm:good} & set families and fanouts only & yes, see \cref{sec:lean}\\
+\addlinespace[3pt]
+\Cref{thm:binary,thm:width} & width of fanout presentations & no\\
+\addlinespace[3pt]
+\Cref{prop:literal} & rotations in a market, fanouts given as data & no\\
+\addlinespace[3pt]
+\Cref{prop:pn} & priority-neutral lattices of markets & no. It relies on \cite[Proposition~5.7]{thomas}. The cases $k=2,3$ are confirmed by enumeration.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What is not claimed.}
+The good chain criterion concerns fanout lattices. It does not characterize priority-neutral lattices: Thomas's Theorem~5.9 does that with movement lattices, and his Proposition~5.10 shows that the lattice $N_5$ has a good-chain fanout presentation and is not a $\PN$ lattice. Nothing here gives an algorithm that decides priority neutrality from raw preferences, and the tight running time asked about in Section~5.3 of \cite{thomas} is untouched. The order-theoretic ingredients are classical, as described in \cref{sec:credit}. No priority is claimed.
+
+\section{Universality}
+
+\begin{lemma}\label[lemma]{lem:union}
+Let $R$ be finite and let $\mathcal F$ be a family of subsets of $R$ that contains $\varnothing$ and $R$ and is closed under unions. Then $\mathcal F=F(E)$ for a set $E$ of fanouts on $R$ in which no pivot lies in its own tail.
+\end{lemma}
+\begin{proof}
+Let $S\subseteq R$ with $S\notin\mathcal F$. Let $U$ be the union of all members of $\mathcal F$ contained in $S$. Then $U\in\mathcal F$, so $U\ne S$. Choose $r\in S\setminus U$ and put $e_S=(r,R\setminus S)$. The tail is nonempty because $S\ne R$, and it does not contain $r$. The fanout $e_S$ corrects $S$. It corrects no $X\in\mathcal F$: if $r\in X$ and $X\cap(R\setminus S)=\varnothing$, then $X\subseteq S$, so $X\subseteq U$ and $r\in U$, a contradiction. Let $E$ consist of the fanouts $e_S$.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:code}
+For $x\in L$ put $X_x=\{m\in\Mi(L):\ x\not\le m\}$. Then $X_x\subseteq X_y$ if and only if $x\le y$. Moreover $X_{x\vee y}=X_x\cup X_y$, $X_0=\varnothing$ and $X_1=\Mi(L)$.
+\end{lemma}
+\begin{proof}
+Since $x\vee y\le m$ holds exactly when $x\le m$ and $y\le m$, we get $X_{x\vee y}=X_x\cup X_y$. The values at $0$ and $1$ are clear, as $1\notin\Mi(L)$. If $x\le y$ then $X_x\subseteq X_y$. Suppose $x\not\le y$. Choose $m$ maximal with $m\ge y$ and $x\not\le m$. Every element strictly above $m$ is at least $x$, hence at least $m\vee x>m$. So $m\vee x$ is the least element strictly above $m$, and $m$ is meet-irreducible. It lies in $X_x\setminus X_y$.
+\end{proof}
+
+\begin{theorem}[Universality]\label{thm:universal}
+Every finite lattice $L$ has a fanout presentation on the set $R=\Mi(L)$, given by $x\mapsto X_x$.
+\end{theorem}
+\begin{proof}
+By \cref{lem:code} the map $x\mapsto X_x$ is an order isomorphism onto a family that contains $\varnothing$ and $R$ and is closed under unions. Apply \cref{lem:union}.
+\end{proof}
+
+We call $x\mapsto X_x$ the \emph{canonical code}. A \emph{canonical presentation} is the canonical code together with any set $E$ of fanouts on $\Mi(L)$, with pivots outside tails, such that $F(E)$ is the image of the code. For the one-element lattice there are no coordinates and no fanouts.
+
+\section{The minimum number of rotations}
+
+\begin{theorem}[Minimum rotations]\label{thm:minimum}
+Let $x\mapsto Y_x$ be an order isomorphism from $L$ onto $F(E)$ for a set $E$ of fanouts on $R$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $|R|\ge|\Mi(L)|$.
+\item If $|R|=|\Mi(L)|$ there is a bijection $\sigma:\Mi(L)\to R$ with $Y_x=\sigma(X_x)$ for all $x$.
+\end{enumerate}
+The canonical presentation attains the minimum.
+\end{theorem}
+\begin{proof}
+The family $F(E)$ has least element $\varnothing$ and greatest element $R$, and its joins are unions. An order isomorphism preserves these, so $Y_0=\varnothing$, $Y_1=R$ and $Y_{x\vee y}=Y_x\cup Y_y$.
+
+Fix $r\in R$. The set $\{x:\ r\notin Y_x\}$ contains $0$, omits $1$, is closed downward and is closed under joins. Hence it is the set of elements below some $m_r<1$, namely the join of its members.
+
+Let $m\in\Mi(L)$ with upper cover $m^{+}$. Since $Y_m\subsetneq Y_{m^{+}}$ there is $r\in Y_{m^{+}}\setminus Y_m$. Then $m\le m_r$ and $m^{+}\not\le m_r$. If $m<m_r$ then $m^{+}\le m_r$, which is false. So $m_r=m$. Thus $r\mapsto m_r$ maps a subset of $R$ onto $\Mi(L)$, which gives (a).
+
+If $|R|=|\Mi(L)|$, the map $r\mapsto m_r$ is a bijection from $R$ to $\Mi(L)$. Let $\sigma$ be its inverse. Then $\sigma(m)\in Y_x$ exactly when $x\not\le m$, that is, when $m\in X_x$.
+\end{proof}
+
+Part (b) fixes the family $F(E)$ up to relabeling. It does not fix the set $E$ of fanouts, which is far from unique.
+
+\section{Good chains}
+
+\begin{lemma}\label[lemma]{lem:prefix}
+Let $E$ be a set of fanouts on $R$ and let $\rho_1,\dots,\rho_N$ be an ordering of $R$. If the ordering has the good chain property then every prefix $\{\rho_1,\dots,\rho_j\}$, $0\le j\le N$, belongs to $F(E)$. The converse holds if no fanout in $E$ has its pivot in its tail.
+\end{lemma}
+\begin{proof}
+Let $(\rho_i,T)\in E$ with $i\le j$. Under the good chain property $T$ contains some $\rho_{i'}$ with $i'<i\le j$, so the fanout does not correct the prefix. Conversely, if the prefix ending at $\rho_j$ is not corrected by $(\rho_j,T)$, then $T$ meets $\{\rho_1,\dots,\rho_j\}$, and it meets $\{\rho_1,\dots,\rho_{j-1}\}$ when $\rho_j\notin T$.
+\end{proof}
+
+A fanout whose pivot lies in its tail never corrects any set, so deleting such fanouts does not change $F(E)$. The literal good chain condition can fail for such a fanout, for instance for $(\rho_1,\{\rho_1\})$. The canonical presentations have no such fanouts.
+
+\begin{theorem}[Good chains]\label{thm:good}
+For every finite lattice, $\ell(L)\le|\Mi(L)|$. The following are equivalent.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $L$ has a fanout presentation with the good chain property.
+\item Every canonical presentation of $L$ has the good chain property for a suitable ordering.
+\item $\ell(L)=|\Mi(L)|$.
+\end{enumerate}
+In a presentation as in \textup{(a)} the number of rotations is exactly $|\Mi(L)|$.
+\end{theorem}
+\begin{proof}
+A chain in $L$ maps under the canonical code to a strictly increasing chain of subsets of $\Mi(L)$, so $\ell(L)\le|\Mi(L)|$.
+
+(a) implies (c). By \cref{lem:prefix} the prefixes form a chain with $|R|$ steps in $F(E)$, so $\ell(L)\ge|R|$. By \cref{thm:minimum}, $|R|\ge|\Mi(L)|$. With the first sentence this gives $\ell(L)=|R|=|\Mi(L)|$.
+
+(c) implies (b). Take a chain with $|\Mi(L)|$ steps. Its image under the canonical code runs from $\varnothing$ to $\Mi(L)$ and adds exactly one coordinate at each step. Order the coordinates in the order in which they are added. All prefixes are in the family, and the canonical fanouts have their pivots outside their tails, so \cref{lem:prefix} gives the good chain property.
+
+(b) implies (a) is clear.
+\end{proof}
+
+\begin{remark}\label[remark]{rem:extremal}
+Condition (c) involves meet-irreducibles only. Markowsky \cite{markowsky92} calls a lattice extremal when the numbers of join-irreducibles and of meet-irreducibles both equal the length. The lattices $F_k$ of \cref{sec:width} satisfy (c) and have $2k$ join-irreducibles against length $k+1$, so (c) is strictly weaker than extremality. The lattice $M_3$ has three meet-irreducibles and length two, so it has no good-chain presentation, in agreement with \cite[Proposition~4.17]{thomas}. The lattice $N_5$ has three meet-irreducibles and length three, so it has one, as \cite[Proposition~5.10]{thomas} notes.
+\end{remark}
+
+\begin{remark}[Testing]\label[remark]{rem:testing}
+Given the Hasse diagram, condition (c) can be tested in time linear in its size: count the elements other than $1$ with exactly one upper cover, and compute a longest path. Given a set $E$ of fanouts with pivots outside tails, a good ordering can be found greedily, by repeatedly appending any unused rotation all of whose fanouts already have a tail element in the list. If a good ordering exists the procedure never gets stuck: the first rotation of that ordering which is still unused has all its required tail elements in the list. These remarks concern data that is already given. They are not algorithms for markets.
+\end{remark}
+
+\section{Width}\label{sec:width}
+
+\begin{theorem}[Two tail elements suffice]\label{thm:binary}
+Every finite lattice $L$ has a fanout presentation on $R=L\setminus\{1\}$ of width at most two, with fewer than $|L|^2$ fanouts. It has a presentation of width at most one if and only if it is distributive, and then one with the good chain property.
+\end{theorem}
+\begin{proof}
+For $S\subseteq R$ write $Y=(R\setminus S)\cup\{1\}$. Take the fanouts $(n,\{m\})$ for all $m<n<1$ and $(m\wedge n,\{m,n\})$ for all incomparable $m,n\in R$. The first kind is not corrected by $S$ exactly when $m\in Y$ implies $n\in Y$. The second is not corrected exactly when $m,n\in Y$ implies $m\wedge n\in Y$. Here $m\wedge n\in R$ and it differs from $m$ and $n$. So $S$ is admitted exactly when $Y$ is closed upward and under meets, that is, when $Y=\{y:\ y\ge x\}$ for $x=\bigwedge Y$. The sets $S_x=\{r\in R:\ r\not\ge x\}$ satisfy $S_x\subseteq S_y$ exactly when $x\le y$. This is a presentation of width at most two.
+
+If all tails are singletons, a fanout $(r,\{t\})$ says that $r\in X$ implies $t\in X$. The admitted sets are then closed under unions and intersections, so $F(E)$ is a sublattice of a Boolean lattice and is distributive. Conversely, by Birkhoff's theorem \cite{birkhoff} a finite distributive lattice is isomorphic to the lattice of down-sets of its poset $J$ of join-irreducibles. Take $R=J$ and the fanouts $(j,\{j'\})$ for $j'<j$. Any linear extension of $J$ is a good ordering.
+\end{proof}
+
+For $k\ge2$ let $R_k=\{p,a_1,\dots,a_k\}$ and let $F_k$ be the family of all subsets of $R_k$ except $\{p\}$. It contains $\varnothing$ and $R_k$ and is closed under unions, so it is a lattice with $2^{k+1}-1$ elements. It equals $F(E)$ for the single fanout $(p,\{a_1,\dots,a_k\})$.
+
+\begin{theorem}[Width under the good chain property]\label{thm:width}
+Let $k\ge2$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $F_k$ has exactly $k+1$ meet-irreducibles, namely the sets $R_k\setminus\{r\}$, and length $k+1$.
+\item The fanout $(p,\{a_1,\dots,a_k\})$ with the ordering $a_1,\dots,a_k,p$ is a good-chain presentation of width $k$.
+\item Every fanout presentation of $F_k$ with the good chain property has width at least $k$.
+\end{enumerate}
+By \cref{thm:binary}, $F_k$ has a presentation of width two without the good chain property. That presentation uses $2^{k+1}-2$ rotations.
+\end{theorem}
+\begin{proof}
+(a) Each $R_k\setminus\{r\}$ is in $F_k$ and has the single upper cover $R_k$. Let $X\in F_k$ miss at least two coordinates. If $X\ne\varnothing$, adding either missing coordinate gives a member of $F_k$, so $X$ has two upper covers. The empty set has the $k\ge2$ upper covers $\{a_i\}$. So there are no other meet-irreducibles. The chain $\varnothing\subset\{a_1\}\subset\{a_1,a_2\}\subset\dots\subset\{a_1,\dots,a_k\}\subset R_k$ has $k+1$ steps, and $\ell\le|\Mi|$ by \cref{thm:good}.
+
+(b) The tail contains $a_1$, which precedes $p$.
+
+(c) Let $E$ on $R$ be a good-chain presentation. By \cref{thm:good}, $|R|=k+1$. By \cref{thm:minimum}(b) the family $F(E)$ is the canonical family after relabeling. The canonical code of $S\in F_k$ is the set of $R_k\setminus\{r\}$ with $r\in S$. So after renaming the coordinates, $F(E)=F_k$. Some fanout $(r,T)\in E$ corrects $\{p\}$. Then $r=p$ and $p\notin T$. For each $i$ the set $\{p,a_i\}$ is admitted, so $T$ meets it, and $a_i\in T$. Hence $|T|\ge k$.
+\end{proof}
+
+The join-irreducibles of $F_k$ are the $k$ sets $\{a_i\}$ and the $k$ sets $\{p,a_i\}$.
+
+\section{Matching markets}\label{sec:markets}
+
+We use the notation of \cite{thomas}. A rotation $\rho=[(h_1,d_1),\dots,(h_t,d_t)]$ is valid at a matching $\mu$ if $\mu(h_i)=d_i$ for all $i$, and eliminating it moves each $d_i$ to $h_{i+1}$, indices modulo $t$. Definition~4.13 of \cite{thomas} defines a fanout multigraph as a base matching $\mu$, an ordered set $R$ of rotations and a set $E$ of fanouts over $R$. It requires that for every $X\in F(E)$ the rotations of $X$ can be eliminated in order starting from $\mu$, and it defines the matching fanout lattice as the set of resulting matchings $\mathsf{match}(X)$.
+
+\begin{proposition}[Literal realization]\label[proposition]{prop:literal}
+Let $E$ be any set of fanouts on a finite set $R$. There are a market, a base matching and one rotation for each $r\in R$ such that the requirement of Definition~4.13 holds for every ordering of $R$, the map $X\mapsto\mathsf{match}(X)$ is injective on subsets of $R$, and every applicant weakly prefers $\mathsf{match}(X)$ to $\mathsf{match}(Y)$ exactly when $X\supseteq Y$.
+\end{proposition}
+\begin{proof}
+For each $r$ take applicants $d_r,d'_r$ and institutions $h_r,h'_r$. The base matching has $\mu(h_r)=d_r$ and $\mu(h'_r)=d'_r$. Each applicant prefers the other institution of the block to their own, and each institution gives highest priority to its base applicant. The rotation $\rho_r=[(h_r,d_r),(h'_r,d'_r)]$ exchanges the two applicants. Blocks are disjoint, so each rotation is valid whatever other rotations have been eliminated, and $\mathsf{match}(X)$ exchanges exactly the blocks in $X$.
+\end{proof}
+
+With \cref{thm:universal} this realizes every finite lattice as a matching fanout lattice in the literal sense of Definition~4.13. The set $E$ is supplied as data, as that definition allows. \Cref{prop:literal} says nothing about the priority-neutral lattice of the market it constructs, and we do not claim that this lattice is $F(E)$.
+
+Genuine priority-neutral lattices are a different matter. For them we use Thomas's characterization.
+
+\begin{proposition}[The lattices $F_k$ are priority-neutral lattices]\label[proposition]{prop:pn}
+For every $k\ge2$ there is a market with $2k+3$ applicants and $2k+3$ institutions whose priority-neutral lattice is isomorphic to $F_k$.
+\end{proposition}
+\begin{proof}
+We use the movement graphs of \cite[Definition~5.1]{thomas}. Take rotations $p,a_1,\dots,a_k$, one terminal pair $z$, the single predecessor edge $p\to z$ and the movement edges
+\[
+ z\to a_1\to a_2\to\dots\to a_k\to z .
+\]
+There are no predecessor edges between rotations. No edge enters $p$, so the displayed cycle $C$ is the only directed cycle. By the definition, $C$ is a PCA cycle correcting a set $S$ of rotations when (1) some terminal on $C$ is the head of a predecessor edge from a rotation in $S$, which here means $p\in S$, and (2) no movement edge of $C$ leaves a rotation in $S$, which here means that no $a_i$ is in $S$. So the only corrected set is $\{p\}$, and the abstract movement lattice is $F_k$. For the ordering $a_1,\dots,a_k,p$ no prefix is corrected, which is the good chain property for movement graphs. By \cite[Proposition~5.7]{thomas} there is a profile of preferences and priorities with $\PN$ equal to the movement lattice of this graph.
+\end{proof}
+
+\paragraph{The market.}
+Carrying out the construction in the proof of \cite[Proposition~5.7]{thomas} for this graph gives the following profile. Index the rotations by $i=0,1,\dots,k$ with $0$ for $p$ and $i$ for $a_i$. The applicants are $d_i,d'_i$ and $d_z$. The institutions are $h_i,h'_i$ and $h_z$.
+\begin{center}\small
+\begin{tabular}{@{}ll@{\qquad\qquad}ll@{}}
+\toprule
+Applicant & Preferences & Institution & Priorities\\ \midrule
+$d'_i$ & $h_i\succ h'_i$ & $h'_i$ & $d'_i\succ d_i\succ\cdots$\\
+$d_0$ & $h'_0\succ h_0$ & $h_0$ & $d_0\succ d_z\succ d'_0\succ\cdots$\\
+$d_1$ & $h'_1\succ h_z\succ h_1$ & $h_i$, $i\ge1$ & $d_i\succ d'_i\succ\cdots$\\
+$d_i$, $i\ge2$ & $h'_i\succ h_{i-1}\succ h_i$ & $h_z$ & $d_z\succ\cdots$\\
+$d_z$ & $h_0\succ h_k\succ h_z$ & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+Institutions not listed by an applicant are unacceptable to that applicant. Priorities continue in any fixed order. The rotation with index $i$ exchanges $d_i$ and $d'_i$ between $h_i$ and $h'_i$. We compared this table with the construction in \cite{thomas} entry by entry. For $k=2$ and $k=3$ the script \code{replay.cjs} enumerates every matching of this market and confirms that the priority-neutral matchings are exactly the $7$ and $15$ matchings obtained from the sets in $F_k$. For larger $k$ the statement rests on \cite[Proposition~5.7]{thomas}. For $k=2$ the lattice is the example of Figures~2 and~4 of \cite{thomas}.
+
+\begin{corollary}\label[corollary]{cor:pn}
+Among lattices that arise as priority-neutral lattices, the width needed by fanout presentations with the good chain property is unbounded, while width two always suffices without it.
+\end{corollary}
+\begin{proof}
+Combine \cref{prop:pn} with \cref{thm:width,thm:binary}.
+\end{proof}
+
+\begin{remark}[Checking a supplied movement graph]\label[remark]{rem:scc}
+Given a movement graph and a set $S$ of rotations, delete the movement edges that leave rotations in $S$ and mark each terminal that is the head of a predecessor edge from a rotation in $S$. A PCA cycle corrects $S$ exactly when a marked terminal lies on a directed cycle of the remaining graph. One computation of strongly connected components decides this. The remark takes the movement graph as given and says nothing about the cost of building it from preferences.
+\end{remark}
+
+\section{What the Lean development checks}\label{sec:lean}
+
+The folder \code{lean} contains five Lean~4 files, built with Lean 4.32.2 and a pinned Mathlib, in the namespace \code{FanoutLattice}. The lattice $L$ is a finite type with \code{Lattice} and \code{BoundedOrder} instances. The coordinate set $R$ is a finite type. A \code{RawRule} is a pivot with a nonempty tail, as in Definition~4.13. A \code{Rule} also requires the pivot to lie outside the tail. A set $X$ is allowed when every rule whose pivot lies in $X$ has a tail element in $X$. Meet-irreducibles are the elements with a least strictly larger element, and the file proves that this agrees with the definition by meets. An ordering is good when every rule has a tail element strictly before its pivot. The height is the largest $n$ admitting a strictly increasing map from $\{0,\dots,n\}$ to $L$.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.39\linewidth}>{\raggedright\arraybackslash}p{.56\linewidth}@{}}
+\toprule
+Lean declaration & Statement\\ \midrule
+\code{canonical\_raw\_order\_iso} & An order isomorphism from $L$ onto the sets allowed by the canonical raw rules on $\Mi(L)$. This is \cref{thm:universal}.\\
+\addlinespace[3pt]
+\code{of\_union\_closed} & \Cref{lem:union}.\\
+\addlinespace[3pt]
+\code{arbitrary\_fanout\_minimum} & \Cref{thm:minimum}(a), for sets of rules with pivots outside tails.\\
+\addlinespace[3pt]
+\code{exists\_coordinate\_relabeling} & \Cref{thm:minimum}(b), for an order embedding that turns joins into unions, sends $0$ to $\varnothing$ and $1$ to $R$, and has $|R|=|\Mi(L)|$. By \code{fromFanoutOrder} every presentation by rules with pivots outside tails is of this kind.\\
+\addlinespace[3pt]
+\code{goodOrder\_iff\_prefix} & \Cref{lem:prefix} with its converse, for rules with pivots outside tails.\\
+\addlinespace[3pt]
+\code{canonical\_raw\_good\_iff\_}\allowbreak\code{height\_eq} & The canonical raw rules admit a good ordering if and only if the height equals $|\Mi(L)|$. The canonical rules are all rules with pivot outside the tail that hold on every set of the canonical family.\\
+\addlinespace[3pt]
+\code{raw\_good\_any\_presentation} & If any set of raw rules presents $L$ and admits a good ordering, the height equals $|\Mi(L)|$.\\
+\addlinespace[3pt]
+\code{normalized\_allows}, \code{normalized\_good} & Deleting rules whose pivot lies in the tail keeps the allowed sets and keeps a good ordering good.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Rows six and seven give the equivalences of \cref{thm:good}. The first sentence of that theorem is the declaration \code{height\_le\_meetIrred\_count}. Its last sentence is \code{good\_fanout\_forces\_minimum}, stated for rules with pivots outside tails. The reported declarations depend only on the axioms \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+
+\textbf{Not formalized:} \cref{thm:binary,thm:width}, the lattices $F_k$, \cref{prop:literal,prop:pn}, \cref{cor:pn}, and \cref{rem:extremal,rem:testing,rem:scc}. The Lean files contain no matchings, rotations, preferences or priorities. They do not assert that a set of raw rules with a pivot in its own tail has a good ordering whenever its normalization has one.
+
+\section{Finite checks and reproduction}
+
+The script \code{replay.cjs} needs only Node.js. It rebuilds the canonical fanouts for the Boolean lattice with eight elements, $M_3$ and $N_5$ and checks the admitted families. It checks for $k=2,\dots,8$ that a fanout with pivot $p$ and tail avoiding $p$ corrects no member of $F_k$ only when its tail is $\{a_1,\dots,a_k\}$. It enumerates the markets above for $k=2$ and $k=3$: $1{,}536$ and $12{,}904$ matchings in which each applicant is unmatched or at a listed institution, of which $10$ and $18$ are perfect and $7$ and $15$ are priority-neutral. These are checks of examples. The theorems do not depend on them. The file \code{README.md} gives the commands for the script and for the Lean replay.
+
+\section{Sources and credit}\label{sec:credit}
+
+The definitions, the conjecture, the movement graphs and the realization theorem are due to Thomas \cite{thomas}. Representing a finite lattice through its irreducible elements goes back to Markowsky \cite{markowsky75}, and the relation between length and the numbers of irreducibles to \cite{markowsky92}. Presenting a closure system by implications is standard, and underlies \cref{lem:union,thm:binary}. What this note adds is the use of these tools for Thomas's fanout question, the good chain criterion, and the width separation for a family of genuine priority-neutral lattices. The note does not address the representation of lattices as congruence lattices or the generalized stable matching representations of other authors.
+
+\section*{Authorship, AI use and review}
+Maxwell Flanagan directed the work. It was produced with AI assistance. The repository's top-level README names the tools used across the collection (Anthropic Claude, OpenAI Codex, Google Gemini); the split for this folder is not recorded here. For this release Claude Code (Anthropic) typeset this note from \code{PROOF.md}, compared the definitions and the market with the text of \cite{thomas}, wrote \cref{sec:lean} against the Lean files, and replayed the checks. The file \code{INDEPENDENT\_AUDIT.md} records a second check made during preparation. It is not an external referee report. OpenAI Codex clarified the scope of uniqueness at the minimum. No human specialist has refereed the argument. Corrections are welcome through the repository's issue tracker.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{5pt}
+\bibitem{birkhoff} G. Birkhoff. Rings of sets. \emph{Duke Mathematical Journal} 3 (1937), 443--454.
+
+\bibitem{markowsky75} G. Markowsky. The factorization and representation of lattices. \emph{Transactions of the American Mathematical Society} 203 (1975), 185--200. \href{https://doi.org/10.1090/S0002-9947-1975-0360386-3}{doi:10.1090/S0002-9947-1975-0360386-3}.
+
+\bibitem{markowsky92} G. Markowsky. Primes, irreducibles and extremal lattices. \emph{Order} 9 (1992), 265--290. \href{https://doi.org/10.1007/BF00383950}{doi:10.1007/BF00383950}.
+
+\bibitem{thomas} C. Thomas. Characterization of priority-neutral matching lattices. \href{https://arxiv.org/abs/2404.02142v2}{arXiv:2404.02142v2}. Numbering follows the HTML version, \url{https://arxiv.org/html/2404.02142v2}.
+\end{thebibliography}
+\end{document}
