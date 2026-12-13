@@ -1,13 +1,11 @@
 # Erdős #25: bounded earlier-compatible-gcd density in Lean
 
 A formal proof of the uniform approximation, natural density, and logarithmic
-complement density for Bits and Pieces'
-[published earlier-compatible-gcd partial theorem](https://github.com/mfflanag1/bitsandpieces/blob/main/erdos-25-earlier-compatible-gcds/THEOREM.md)
-(source Git blob `071e7449bc46bef4ab39b66d67f48262652c5fdc`). Not a solution to
-unrestricted Erdős #25. The nine natural-density proof sources are copied
-byte-for-byte from the frozen natural-density archive (SHA-256
-`3767888e67ab46d7cb4f4f8005caff18a488d9be0f08c64d6cfabc7d02114e70`).
-None of the existing archives were modified.
+complement density for the
+[earlier-compatible-gcd partial theorem](../THEOREM.md)
+(Git blob `071e7449bc46bef4ab39b66d67f48262652c5fdc`), typeset as
+[the note](../paper/erdos-25-earlier-gcds.pdf). Not a solution to
+unrestricted Erdős #25.
 
 ## Main statements
 
@@ -49,3 +47,8 @@ fresh online workspace can use `lake exe cache get` first. Recorded
 verification linked only the exact cached third-party dependencies,
 freshly built all ten local modules from extraction, and kernel-replayed
 each separately. No dependency object is included.
+
+`VERIFICATION.log` is the recorded output of 13 December 2026. The opening
+paragraph of this README was reworded afterwards, so the `README.md: OK`
+line of that log refers to the earlier wording. The Lean sources and every
+other file are unchanged since that run.

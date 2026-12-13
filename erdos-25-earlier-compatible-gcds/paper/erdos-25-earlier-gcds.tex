@@ -1,0 +1,266 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.06in,top=1.02in,bottom=1.05in,headheight=15pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,newtxmath,microtype}
+\usepackage{booktabs,array,enumitem,xcolor,fancyhdr}
+\usepackage{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\definecolor{ink}{HTML}{123252}
+\definecolor{accent}{HTML}{00645C}
+\hypersetup{pdftitle={Erdos Problem 25: natural density under bounded earlier compatible gcd diversity},
+pdfauthor={Maxwell Flanagan},colorlinks=true,citecolor=accent,linkcolor=accent,urlcolor=accent,bookmarksnumbered}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Maxwell Flanagan}
+\fancyhead[R]{\small\color{ink}Erd\H{o}s Problem 25 under bounded earlier compatible gcd diversity}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyfoot[C]{\small\thepage}
+\setlist{leftmargin=1.65em,itemsep=3pt,topsep=5pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Zhat}{\widehat{\mathbb Z}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\code}[1]{\texttt{#1}}
+\DeclareMathOperator{\lcm}{lcm}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{20}{24}\selectfont\bfseries\color{ink} Erd\H{o}s Problem 25: natural density under\\[3pt] bounded earlier compatible gcd diversity\par}
+\vspace{11pt}
+{\large Maxwell Flanagan\par}
+\vspace{3pt}
+{\small Preprint 1, 13 December 2026\quad $\cdot$\quad partial progress, not a solution of the problem}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+\noindent
+Erd\H{o}s Problem 25 asks whether the set of integers avoiding one activated residue class for each modulus of an arbitrary increasing sequence must have a logarithmic density. We prove that it has a natural density, and hence a logarithmic density, whenever the congruences can be listed so that each one meets at most $K$ distinct nontrivial gcds among the earlier congruences compatible with it, for one fixed $K$. The gcd values themselves and the number of prime factors of the moduli may be unbounded. The condition contains the pairwise coprime case, the bounded pairwise gcd case and the case of a bounded number of prime factors counted with multiplicity. The unrestricted problem remains open. A Lean~4 development checks the density statements, with the limit defined through finite periodic footprints. This note is AI-assisted and has not been refereed.
+\end{abstract}
+
+\section{The problem and the result}
+
+\paragraph{Problem 25.}
+Let $1\le n_1<n_2<\cdots$ be integers, each with a residue class $a_i \pmod{n_i}$. Let $A$ be the set of positive integers $n$ such that, for every $i$, either $n<n_i$ or $n\not\equiv a_i\pmod{n_i}$. Must $A$ have a logarithmic density? See \cite{ep25}. The condition $n<n_i$ means that a congruence only acts on integers at least as large as its modulus. We call this \emph{activation}.
+
+\paragraph{Setup.}
+We work slightly more generally. Let $(q_i,a_i)_{i\ge1}$ be a finite or infinite list of distinct pairs of integers with $q_i\ge1$ and $0\le a_i<q_i$. We call the pairs \emph{rows}. The order of the list matters for the hypothesis below and need not be increasing in the moduli. Different rows may share a modulus. Put
+\[
+ B_i=\{n\ge q_i:\ n\equiv a_i \!\!\pmod{q_i}\},\qquad B=\bigcup_i B_i,\qquad A=\N\setminus B .
+\]
+For Problem 25 the moduli are distinct and increasing, and $A$ is the set in the problem.
+
+Let $\mu$ be Haar probability measure on the profinite integers $\Zhat$, and let $C_i=[a_i]_{q_i}\subseteq\Zhat$ be the full residue class, so $\mu(C_i)=1/q_i$. The \emph{footprint} of the list is
+\[
+ \beta=\mu\Bigl(\bigcup_i C_i\Bigr)=\sup_{F\text{ finite}} d\Bigl(\bigcup_{i\in F}\{n:\ n\equiv a_i \!\!\pmod{q_i}\}\Bigr),
+\]
+where $d$ is the density of a periodic set. The two expressions agree because a finite union of classes is periodic and $\mu$ is continuous along increasing unions.
+
+Rows $i$ and $j$ are \emph{compatible} if $C_i\cap C_j\ne\varnothing$, that is, if $a_i\equiv a_j \pmod{\gcd(q_i,q_j)}$. Then $\mu(C_i\cap C_j)=1/\lcm(q_i,q_j)$. For a row $i$ define its set of \emph{earlier compatible gcds}
+\[
+ D_i^-=\bigl\{\gcd(q_i,q_j):\ j<i,\ C_i\cap C_j\ne\varnothing,\ \gcd(q_i,q_j)>1\bigr\}.
+\]
+
+\begin{theorem}\label{thm:main}
+Suppose there is an integer $K\ge0$ with $|D_i^-|\le K$ for every row $i$. Then for every $\varepsilon>0$ there is a finite set $F$ of rows such that $B\setminus\bigcup_{i\in F}B_i$ has upper natural density less than $\varepsilon$. Consequently $B$ has natural density $\beta$, and $A$ has natural density and logarithmic density $1-\beta$.
+\end{theorem}
+
+The set $B$ does not depend on the order of the list. The hypothesis asks only that \emph{some} listing has the stated property. It counts distinct gcd values. The number of compatible predecessors of a row can be arbitrarily large, even for $K=1$. It places no restriction on later rows, on the size of the gcds or on the factorization of the moduli.
+
+\paragraph{What is not claimed.}
+\Cref{thm:main} is a sufficient condition. It does not resolve Problem 25, and \cref{rem:tower} gives simple families it does not cover. No priority is claimed for the result. The comparison in \cref{sec:compare} was made against the public sources cited there, read on 13 December 2026.
+
+\section{Relation to earlier partial results}\label{sec:compare}
+
+This section was written for the release of this note. It records how the hypothesis of \cref{thm:main} sits relative to the partial results we know of. The first three are contained in it.
+
+\begin{proposition}\label[proposition]{prop:contain}
+Each of the following implies the hypothesis of \cref{thm:main}, in any order of the rows.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The moduli are pairwise coprime. Then $K=0$.
+\item There is $G$ with $\gcd(q_i,q_j)\le G$ for all $i\ne j$. Then $K=G-1$.
+\item There is $r$ with $\Omega(q_i)\le r$ for all $i$, where $\Omega$ counts prime factors with multiplicity. Then $K=2^r-1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In (a) every $D_i^-$ is empty. In (b) every element of $D_i^-$ lies in $\{2,\dots,G\}$. In (c) every element of $D_i^-$ is a divisor of $q_i$ greater than one, and $q_i$ has at most $2^{\Omega(q_i)}$ divisors.
+\end{proof}
+
+Case (a) is one of the two cases in Chojecki's note \cite{chojecki}; the other is $\sum_i1/q_i<\infty$. Case (b) is the result of the working report \cite{epad25} of July 2026, which obtains the density as an explicit finite sum of infinite products and concludes that any counterexample to Problem 25 must have unbounded pairwise gcds. Case (c) is the theorem stated on the public bounded prime rank page \cite{rank}. \Cref{thm:main} gives the existence of the density in all three cases at once. It does not reproduce the explicit formula of \cite{epad25}.
+
+\begin{example}[A family covered by \cref{thm:main} and by none of the cases above]\label[example]{ex:separate}
+Choose pairwise coprime squarefree integers $c_1,c_2,\dots$ such that $c_i$ has exactly $i$ prime factors and $\sum_i i/c_i<1$. Choose their prime factors sparsely enough that the sum of the reciprocals of all these primes converges. The remaining primes still have divergent reciprocal sum, so distributing successive finite blocks of reciprocal sum at least one in rounds among the first $m$ pairs $(i,b)$ at round $m$ gives the following choice. For each $i$ and each $b\in\{0,1,\dots,i-1\}$ choose a set $P_{i,b}$ of primes with $\sum_{p\in P_{i,b}}1/p=\infty$. Take these sets pairwise disjoint and disjoint from the primes dividing the $c_j$. The rows are
+\[
+ (q,a)=(c_i\,p,\ b)\qquad(i\ge1,\ 0\le b<i,\ p\in P_{i,b}).
+\]
+The moduli are distinct, so in increasing order this is an instance of Problem 25.
+
+Two rows from different $i$ have coprime moduli. Two rows $(c_ip,b)$ and $(c_ip',b')$ have gcd $c_i$. They are compatible exactly when $b\equiv b'\pmod{c_i}$, that is, when $b=b'$, because $0\le b,b'<i<2^i\le c_i$. Hence $D^-\subseteq\{c_i\}$ for every row with first factor $c_i$, in any order, and \cref{thm:main} applies with $K=1$. The footprint is at most $\sum_i i/c_i<1$, so $A$ has positive density.
+
+On the other hand the gcd values $c_i$ are unbounded, so (b) fails. The moduli are not pairwise coprime, so (a) fails. Since $\Omega(c_ip)=i+1$, (c) fails. All $i+1$ prime factors of $c_ip$ divide it exactly once, so the bounded exponent-one hypothesis of \cite{plasma}, discussed in \cref{rem:tower}, fails as well. Finally $\sum 1/(c_ip)=\infty$. These failures persist after deleting any set of rows with convergent reciprocal sum, because for each $i$ and $b$ the rows $(c_ip,b)$ have divergent reciprocal sum. Nor is the family a finite union of translates of sets of multiples up to such a subfamily: one profinite shift matches at most one residue $b$ for each $i$, so finitely many shifts miss a whole set $P_{i,b}$ once $i$ exceeds their number.
+
+This example illustrates that the hypotheses differ. It is not a claim that other methods fail on it.
+\end{example}
+
+\begin{remark}[Families not covered]\label[remark]{rem:tower}
+\Cref{thm:main} does not contain the summable case, nor the later results recorded in \cite{rank,plasma}. Those pages claim the density when a bounded number of primes divide each modulus exactly once, and in particular when the moduli have a bounded number of distinct prime factors. For instance let the rows be $(2^e p,\,0)$ for $e\ge1$ and $p\in P_e$, with pairwise disjoint sets $P_e$ of odd primes of divergent reciprocal sum. At most two primes divide each modulus exactly once. But in every listing some row has more than $K$ earlier compatible gcds: pick rows $k_1<k_2<\dots<k_{K+2}$ of the listing whose exponents of $2$ increase strictly, which is possible because each exponent that occurs is exceeded by rows arbitrarily late in the listing. All residues are zero, so all rows are compatible, and row $k_{K+2}$ has the $K+1$ distinct earlier gcds $2^{e}$ with $e$ the exponents of rows $k_1,\dots,k_{K+1}$. So the two kinds of hypothesis are logically independent: \cref{ex:separate} satisfies ours only, and this family satisfies theirs only. For a summable example keep just one prime $p_e$ from each $P_e$. The reciprocal sum is at most $\sum_{e\ge1}2^{-e}=1$, while the same increasing-subsequence argument still applies.
+\end{remark}
+
+\paragraph{Credit for the method.}
+The development \cite{rank} already assigns each deleted integer to its first covering class, bounds a second moment on $\Zhat$ through the Chinese remainder theorem, uses a zero--one law for the classes whose moduli have no small prime factor, and descends by an affine contraction along a common small prime. The proof below follows that outline. Two points are specific to it. In the second moment each compatible pair is charged to its later row, so only the distinct earlier gcds of a row are counted (\cref{lem:finite}). In the descent the anchors form an initial segment of the list, which makes the count of earlier gcds drop by one in every quotient family.
+
+\section{A uniform bound for finite families}
+
+\begin{lemma}\label[lemma]{lem:finite}
+Let a finite list of rows satisfy $|D_i^-|\le K$ for all $i$, and let $\beta$ be its footprint. For every integer $X\ge1$ put $\alpha=|B\cap[1,X]|/X$. Then
+\[
+ \alpha\le(2K+2)\,\beta,\qquad\text{and}\qquad \alpha\le\frac{(2K+1)\,\beta}{1-\beta}\quad\text{if }\beta<1 .
+\]
+The first bound holds for infinite lists as well.
+\end{lemma}
+\begin{proof}
+Assign each $n\in B\cap[1,X]$ to the first row $i$ with $n\in B_i$. Let $c_i$ be the number of integers assigned to row $i$, divided by $X$. Then $\alpha=\sum_ic_i$. The elements of $B_i$ are $a_i+q_it$ with $t\ge1$, so at most $\lfloor X/q_i\rfloor$ of them are at most $X$, and
+\begin{equation}\label{eq:qc}
+ q_ic_i\le1 .
+\end{equation}
+Put $Z=\sum_i q_ic_i\one_{C_i}$ on $(\Zhat,\mu)$. Then $\E Z=\sum_ic_i=\alpha$, and
+\[
+ \E Z^2=\sum_{i,j}q_iq_jc_ic_j\,\mu(C_i\cap C_j)=\sum_{(i,j)\text{ compatible}}c_ic_j\gcd(q_i,q_j),
+\]
+the sum running over ordered pairs. We bound it in three parts.
+
+The diagonal terms are $c_i^2q_i\le c_i$ by \eqref{eq:qc}, with total at most $\alpha$. The pairs $i\ne j$ with $\gcd(q_i,q_j)=1$ contribute at most $\sum_{i,j}c_ic_j=\alpha^2$.
+
+Each remaining unordered pair is compatible with gcd greater than one. Count it once in its later row and double the result. Fix a row $i$ and a value $d\in D_i^-$, and consider the rows $j<i$ compatible with $i$ with $\gcd(q_i,q_j)=d$. An integer $n$ assigned to such a row satisfies $n\equiv a_j\equiv a_i\pmod d$, because $d\mid q_j$ and the rows are compatible, and $n\ge q_j\ge d$. Integers assigned to different rows are different. Hence the integers assigned to all these rows together number at most $\lfloor X/d\rfloor$, and $\sum_jc_j\le1/d$ over these $j$. Their contribution $\sum_j c_ic_jd$ is at most $c_i$. Summing over $d\in D_i^-$ and then over $i$ gives at most $K\alpha$, and $2K\alpha$ after doubling. Therefore
+\[
+ \E Z^2\le\alpha^2+(2K+1)\alpha .
+\]
+Since $Z$ vanishes outside $\bigcup_iC_i$, the Cauchy--Schwarz inequality gives $\alpha^2=(\E Z)^2\le\beta\,\E Z^2$. Hence $\alpha^2\le\beta\alpha^2+(2K+1)\beta\alpha$. If $\alpha=0$ there is nothing to prove. Otherwise divide by $\alpha$ to get $\alpha(1-\beta)\le(2K+1)\beta$, which is the second bound. For the first, use $\alpha\le1$ in the form $\alpha^2\le\alpha$ on the right: $\alpha^2\le\beta\alpha+(2K+1)\beta\alpha$.
+
+For an infinite list and a fixed $X$, only rows with $q_i\le X$ can delete an integer up to $X$. There are finitely many, since each modulus carries finitely many residues. In the inherited order they satisfy the hypothesis with the same $K$, and their footprint is at most $\beta$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:main}}
+
+A finite set $F$ of rows deletes the set $\bigcup_{i\in F}B_i$, which differs from the periodic set $\bigcup_{i\in F}\{n\equiv a_i\pmod{q_i}\}$ by finitely many integers. So it has a natural density, equal to $\mu(\bigcup_{i\in F}C_i)$. These densities have supremum $\beta$, which gives lower density at least $\beta$ for $B$. The approximation statement of the theorem gives upper density at most $\beta+\varepsilon$ for every $\varepsilon$. Hence $B$ has natural density $\beta$ and $A$ has natural density $1-\beta$. A set with a natural density has the same logarithmic density, by partial summation. It remains to prove the approximation statement, which we do by induction on $K$.
+
+\paragraph{The case $\beta=1$.}
+Choose a finite $F$ with $\mu(\bigcup_{i\in F}C_i)>1-\varepsilon$. The complement of $\bigcup_{i\in F}B_i$ has density less than $\varepsilon$, and it contains $B\setminus\bigcup_{i\in F}B_i$.
+
+\paragraph{Rough moduli.}
+Assume $\beta<1$. Then every $q_i\ge2$. For an integer $y\ge2$ let $U_y$ be the union of the classes $C_i$ whose moduli have no prime factor at most $y$. Identify $\Zhat$ with the product of the rings $\mathbb Z_p$, whose coordinates are independent under $\mu$. The set $U_y$ depends only on the coordinates with $p>y$. The sets $U_y$ decrease as $y$ grows, so their intersection belongs to the tail $\sigma$-field of the coordinates. It has measure at most $\beta<1$, hence measure zero by Kolmogorov's zero--one law. So $\mu(U_y)\to0$. The rows with such moduli, in the inherited order, satisfy the hypothesis with the same $K$ and have footprint $\mu(U_y)$. By \cref{lem:finite} they delete at most $(2K+2)\mu(U_y)X$ integers up to $X$, for every $X$. Fix $y$ with $(2K+2)\mu(U_y)<\varepsilon/4$.
+
+\paragraph{Groups and anchors.}
+Every other row has a prime factor at most $y$. Put it in the group of its least prime factor $p$. There are at most $\pi(y)$ groups. Fix a group, in its inherited order, and let $V$ be the union of its classes. Let $\eta>0$. Choose a finite initial segment $F$ of the group with
+\[
+ \mu\Bigl(V\setminus\bigcup_{j\in F}C_j\Bigr)<\eta .
+\]
+This is possible because the unions over initial segments increase to $V$. We call the rows of $F$ \emph{anchors}.
+
+A row of the group outside $F$ that is incompatible with every anchor has its class inside $V\setminus\bigcup_{j\in F}C_j$. These rows have footprint less than $\eta$, so by \cref{lem:finite} they delete at most $(2K+2)\eta X$ integers up to $X$.
+
+Every other row $i$ of the group outside $F$ is compatible with some anchor. Choose one, say $j$. Since $F$ is an initial segment and $i\notin F$, we have $j<i$. Since $p$ divides both moduli, $d=\gcd(q_i,q_j)>1$. Call $i$ \emph{linked} to $(j,d)$. There are finitely many pairs $(j,d)$.
+
+If $K=0$ no row is linked, because a linked row has $d\in D_i^-$. So for $K=0$ the proof is complete at this point, with the choice of $\eta$ made below. This is the base of the induction.
+
+\paragraph{Contraction.}
+Let $K\ge1$ and consider the rows linked to a fixed pair $(j,d)$. Let $b$ be the residue of $a_j$ modulo $d$, with $0\le b<d$. Every linked row $i$ has $a_i\equiv b\pmod d$ by compatibility. Write
+\[
+ q_i=d\,m_i,\qquad a_i=b+d\,h_i,\qquad 0\le h_i<m_i .
+\]
+Every element of $B_i$ is congruent to $b$ modulo $d$. Write it as $n=b+dt$. Then $n\equiv a_i\pmod{q_i}$ exactly when $t\equiv h_i\pmod{m_i}$, and $n\ge q_i$ exactly when $t\ge m_i$, because $0\le b<d$. Thus
+\[
+ B_i=b+d\,B_i',\qquad B_i'=\{t\ge m_i:\ t\equiv h_i\!\!\pmod{m_i}\},
+\]
+and $B_i'$ is the set deleted by the row $(m_i,h_i)$. These \emph{quotient rows} are distinct, and we keep the inherited order.
+
+For two linked rows $i,i'$ we have $\gcd(m_i,m_{i'})=\gcd(q_i,q_{i'})/d$, and the quotient rows are compatible exactly when the original rows are. Fix a linked row $i$. Each nontrivial earlier compatible gcd $g$ of its quotient row comes from an earlier linked row, and $dg$ is then an element of $D_i^-$ different from $d$. Distinct $g$ give distinct $dg$. The value $d$ itself lies in $D_i^-$ because of the anchor $j<i$. Hence the quotient row has at most $K-1$ earlier compatible gcds. The quotient family satisfies the hypothesis with $K-1$.
+
+By induction, for every $\varepsilon'>0$ there is a finite set $F'$ of linked rows such that the quotient family misses upper density less than $\varepsilon'$ outside $F'$. Multiplying by $d$ and adding $b$, the linked rows outside $F'$ delete a set of upper density less than $\varepsilon'/d$ beyond $\bigcup_{i\in F'}B_i$.
+
+\paragraph{Assembly.}
+Choose $\eta$ so that $\pi(y)(2K+2)\eta<\varepsilon/4$. This fixes the anchors and the finitely many pairs $(j,d)$ in all groups. Choose the sets $F'$ so that the errors $\varepsilon'/d$ sum to less than $\varepsilon/2$. Let $F^{*}$ be the union of all anchor sets and all sets $F'$. An integer of $B$ outside $\bigcup_{i\in F^{*}}B_i$ is deleted by a rough row, by a row incompatible with the anchors of its group, or by a linked row outside its $F'$. These are finitely many sets, of total upper density less than $\varepsilon/4+\varepsilon/4+\varepsilon/2$. Only finite subadditivity of upper density is used. \qed
+
+\section{Ordered and symmetric diversity}
+
+The hypothesis counts earlier rows only. The two examples below show that this is strictly weaker than bounding the gcds a row meets among all compatible rows, and that no finite partition of the rows repairs the difference. They separate the two conditions. They are not claims that other methods fail on these families.
+
+\begin{example}[Unbounded later diversity]\label[example]{ex:hub}
+Choose pairwise disjoint finite sets of large primes $\{p_{i1},\dots,p_{ir_i}\}$ with $r_i\ge2$ unbounded and $\sum_{i,j}1/p_{ij}<1/4$. Put $Q_i=\prod_jp_{ij}$. For each $(i,j)$ choose a set $L_{ij}$ of primes larger than $Q_i$ with divergent reciprocal sum, pairwise disjoint and disjoint from the $p$'s. This is possible by handing out finite blocks of unused primes of reciprocal mass at least one, in rounds that visit every $(i,j)$ infinitely often. The rows are the \emph{hubs} $(Q_i,0)$ and the \emph{leaves} $(p_{ij}\ell,0)$ for $\ell\in L_{ij}$, in increasing order of modulus. No modulus divides another.
+
+A leaf comes after its hub. Its only nontrivial gcd with an earlier row is $p_{ij}$, shared with its hub and with earlier leaves of the same $(i,j)$. A hub has no nontrivial gcd with an earlier row. So $K=1$. But hub $i$ has the $r_i$ distinct gcds $p_{i1},\dots,p_{ir_i}$ with later rows. The reciprocal sum of the moduli diverges, and the footprint is at most $\sum_{i,j}1/p_{ij}+\sum_i1/Q_i<1/2$.
+\end{example}
+
+\begin{example}[No finite partition helps]\label[example]{ex:partition}
+For each $r$ take a block of distinct primes $s_1,\dots,s_r,t_1,\dots,t_r$, with different blocks using different primes, and rows with moduli
+\[
+ q_j=t_j\prod_{k=j}^{r}s_k\qquad(1\le j\le r),
+\]
+where the $t_j$ are chosen so that $q_1<\dots<q_r$. Let the residue of row $j$ be $0$ modulo every $s_k$ dividing $q_j$ and $1$ modulo $t_j$. For $i<j$ the rows are compatible with $\gcd(q_i,q_j)=\prod_{k\ge j}s_k$. So row $j$ meets a single value among earlier rows, and $K=1$. Row $1$ meets a different value for each later row. If the rows are split into finitely many classes, some class contains unboundedly many rows of a single block as $r$ grows, and its earliest row in that block meets unboundedly many distinct gcds within the class. The primes can be chosen with convergent reciprocal sum.
+\end{example}
+
+\section{What the Lean development checks}\label{sec:lean}
+
+The folder \code{lean-density} contains ten Lean~4 files, built with Lean 4.32.2 and a pinned Mathlib. The statements are as follows. The input is a pair of functions $q,a:\N\to\N$ with all $q_i>0$, an arbitrary index set $I\subseteq\N$, and a number $K$ such that, for every $i\in I$, the set
+\[
+ \bigl\{\gcd(q_i,q_j):\ j\in I,\ j<i,\ \gcd(q_i,q_j)\mid a_i-a_j,\ \gcd(q_i,q_j)>1\bigr\}
+\]
+has at most $K$ elements. Residues need not be reduced and pairs need not be distinct. The order is the order of the indices.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.38\linewidth}>{\raggedright\arraybackslash}p{.57\linewidth}@{}}
+\toprule
+Lean declaration & Statement\\ \midrule
+\code{finite\_bounds}, \code{uniform\_cutoff\_bound} & Both bounds of \cref{lem:finite} for finite lists, and the first for an arbitrary index set at every cutoff $X\ge1$.\\
+\addlinespace[4pt]
+\code{uniform\_approximation} & For every $\varepsilon>0$ a finite $S\subseteq I$ misses fewer than $\varepsilon X$ of the deleted integers in $[1,X]$, for every $X\ge1$.\\
+\addlinespace[4pt]
+\code{ordered\_gcd\_\allowbreak natural\_density} & $|B\cap[1,X]|/X\to\beta_{\mathrm{fin}}$.\\
+\addlinespace[4pt]
+\code{ordered\_gcd\_complement\_\allowbreak natural\_density} & $|A\cap[1,X]|/X\to1-\beta_{\mathrm{fin}}$.\\
+\addlinespace[4pt]
+\code{natural\_density\_implies\_\allowbreak log\_density} & For any set $E$ of positive integers, if $|E\cap[1,X]|/X\to\delta$ then $\frac1{\log X}\sum_{n\in E,\,n\le X}\frac1n\to\delta$.\\
+\addlinespace[4pt]
+\code{ordered\_gcd\_complement\_\allowbreak log\_density} & $\frac1{\log X}\sum_{n\in A,\,n\le X}\frac1n\to1-\beta_{\mathrm{fin}}$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $\beta_{\mathrm{fin}}$ is defined inside Lean without measure theory. For a finite $S\subseteq I$ let $L=\prod_{i\in S}q_i$ and let $\rho(S)$ be the proportion of $n\in\{0,\dots,L-1\}$ with $n\equiv a_i\pmod{q_i}$ for some $i\in S$. Then
+\[
+ \beta_{\mathrm{fin}}=\sup\{\rho(S):\ S\subseteq I\text{ finite}\}.
+\]
+This is the second expression for the footprint in Section 1. Its equality with the Haar measure $\mu(\bigcup_iC_i)$ is standard but is \emph{not} part of the formalization.
+
+The formal proof follows the induction above with one change. For the rough moduli it uses a finite Chinese remainder computation in place of the zero--one law, so no product measure is needed. The reported declarations depend only on the axioms \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The formalization does not cover \cref{prop:contain}, the examples, or \cref{rem:tower}.
+
+\section{Finite checks and reproduction}
+
+Two Node.js scripts, \code{verify.cjs} and \code{independent.cjs}, test the finite bound, the activation rule, the contraction and the drop in earlier gcds on several thousand small families with exact integer arithmetic. They are regression checks. The theorem does not depend on them. The file \code{README.md} gives the commands for these scripts and for the Lean replay.
+
+\section*{Authorship, AI use and review}
+Maxwell Flanagan directed the work. It was produced with AI assistance. The repository's top-level README names the tools used across the collection (Anthropic Claude, OpenAI Codex, Google Gemini); the split for this folder is not recorded here. For this release Claude Code (Anthropic) typeset this note from \code{THEOREM.md}, wrote \cref{sec:compare} and \cref{sec:lean} against the cited sources and the Lean files, and replayed the checks. The file \code{INDEPENDENT-REVIEW.md} records a second check made during preparation. It is not an external referee report. OpenAI Codex clarified the counting condition and added the summable example in Remark 4. No human specialist has refereed the argument. Corrections are welcome through the repository's issue tracker.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{5pt}
+\bibitem{ep25} T. F. Bloom. Erd\H{o}s Problem \#25. \url{https://www.erdosproblems.com/25}.
+
+\bibitem{chojecki} P. Chojecki. Truncated congruence sieves and Erd\H{o}s Problem 25. Note of 19 March 2026. \url{https://www.ulam.ai/research/erdos25.pdf}. Cited for the summable and pairwise coprime cases as described in \cite{epad25,wiki}.
+
+\bibitem{epad25} Erd\H{o}s Problem a Day. Erd\H{o}s problem 25, working report (wave 7a), dated 27 July 2026. \url{https://erdosproblemaday.com/report/25}. Labelled by the site as an AI working report.
+
+\bibitem{rank} Erd\H{o}s Problems wiki. Bounded prime rank. Research page, updated 24 September 2026. \url{https://erdosproblems.ai/wiki/research/erdos_25/bounded_prime_rank}.
+
+\bibitem{plasma} Erd\H{o}s Problems wiki. Problem 25, claim page of 19 October 2026 (Plasma AI). \url{https://erdosproblems.ai/wiki/problems/integer_sequences/E0025/claims/2026_10_19_plasma_ai}.
+
+\bibitem{wiki} Erd\H{o}s Problems wiki. Problem 25. Updated 5 December 2026. \url{https://erdosproblems.ai/wiki/problems/integer_sequences/E0025}.
+\end{thebibliography}
+\end{document}
