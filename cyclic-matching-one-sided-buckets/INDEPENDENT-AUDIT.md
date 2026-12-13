@@ -1,0 +1,3 @@
+# Independent review
+
+Root-level mathematical review checked the top-choice and removal-time argument: strict improvement by the nonclosing sides forces strict decreases in removal times, and the common bucket cannot survive for enough later rounds. A separate implementation rebuilt the symmetric width-four preference profile, checked its unique initial six-cycle and found strict blockers for each of all 12 orientation/completion cases. The package replay independently verifies a stable outcome on that same profile, so this is a greedy-policy obstruction and not nonexistence. Atashbar's no-stable size-seven theorem and limited size-six Report E are not subsumed or claimed by this result.

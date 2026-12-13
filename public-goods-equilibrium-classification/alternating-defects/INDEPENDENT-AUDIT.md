@@ -1,0 +1,2 @@
+# Independent review
+The root and worker independently checked the leading-zero connector choices, defect spike and NAND/parity reductions, and the exhaustive split of leading-one defects. The prefix plateau and exceptional asymmetric twin gadgets were separately checked by their auxiliary equations. Private exact replay tests every branch category and both small truth tables. No claim is made that the cited finite-pattern classification uses many-one reductions in all cases.

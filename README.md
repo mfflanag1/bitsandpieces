@@ -4,6 +4,8 @@ Smaller projects, squeezed out when I was running low on usage.
 
 | Folder | What it is | Area | Lean |
 |---|---|---|---|
+| [public-goods-equilibrium-classification](public-goods-equilibrium-classification/) | Complexity classification for fixed strict homogeneous undirected binary public-goods rules; Lean checks the eventually-one SAT reduction | games | [partial](public-goods-equilibrium-classification/lean-cofinite/) |
+| [cyclic-matching-one-sided-buckets](cyclic-matching-one-sided-buckets/) | Weakly stable cyclic matching when one side shares a bucket order and bucket width is at most the number of sides | games | [checked](cyclic-matching-one-sided-buckets/lean/) |
 | [dyadic-signs](dyadic-signs/) | Completely multiplicative ±1 signs with reflection symmetry at powers of two: a classification, with a formal proof of Vinogradov's theorem on the way | math | partial |
 | [corradikatai-powers-of-two](corradikatai-powers-of-two/) | Unconditional finite-range divisor-graph trace bounds, effective polynomial Corrádi–Kátai estimates at 2^k (k^{−6.25×10⁻⁵}), and the sharp 1/9 hypergraph barrier | math | partial |
 | [goldbach-obstructions](goldbach-obstructions/) | What a proof of binary Goldbach at a prescribed even number must use: a parity barrier and the cost of erasing a centre | math | partial |

@@ -1,0 +1,12 @@
+name = "cyclic_bucket_peel"
+version = "0.1.0"
+defaultTargets = ["CyclicBucketPeel"]
+
+[[lean_lib]]
+name = "CyclicBucketPeel"
+roots = ["Elimination", "TopCycle", "Stage", "Plan", "Matching", "Unique", "Barrier"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "905b95818eb32af7874a58b427f50c1711a5e96c"

@@ -1,0 +1,176 @@
+BaseEquiv.lean: OK
+BaseGirth.lean: OK
+BaseTransfer.lean: OK
+CofiniteCompose.lean: OK
+Copies.lean: OK
+CoreEq.lean: OK
+CycleOps.lean: OK
+Equality.lean: OK
+Gadgets.lean: OK
+Girth.lean: OK
+Graph.lean: OK
+Guard.lean: OK
+GuardTransport.lean: OK
+LastZero.lean: OK
+PinCycle.lean: OK
+PinGirth.lean: OK
+PinTransport.lean: OK
+Runs.lean: OK
+Switch.lean: OK
+TrackGirth.lean: OK
+Tracks.lean: OK
+Weighted.lean: OK
+Wiring.lean: OK
+README.md: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+replay.sh: OK
+ℹ [2997/3020] Built Runs (2.1s)
+info: Runs.lean:49:0: 'CofiniteGoods.maximal_adjacent_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2998/3020] Built Graph (2.2s)
+info: Graph.lean:49:0: 'CofiniteGoods.identical_neighbor_actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Graph.lean:50:0: 'CofiniteGoods.last_zero_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2999/3020] Built Weighted (2.1s)
+info: Weighted.lean:85:0: 'CofiniteGoods.variableBlowup_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weighted.lean:86:0: 'CofiniteGoods.fixedBlowup_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weighted.lean:87:0: 'CofiniteGoods.last_zero_nontrivial_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3000/3020] Built Girth (2.4s)
+info: Girth.lean:132:0: 'CofiniteGoods.simple_cycle_of_min_degree_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Girth.lean:133:0: 'CofiniteGoods.induced_card_ge_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3001/3020] Built Guard (2.7s)
+info: Guard.lean:89:0: 'CofiniteGoods.guard_data_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Guard.lean:90:0: 'CofiniteGoods.guard_representative_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Guard.lean:91:0: 'CofiniteGoods.guard_guard_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3002/3020] Built GuardTransport (2.3s)
+info: GuardTransport.lean:144:0: 'CofiniteGoods.guard_bank_reduction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GuardTransport.lean:145:0: 'CofiniteGoods.smallest_cofinite_T0_false_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3003/3020] Built Switch (2.2s)
+info: Switch.lean:126:0: 'CofiniteGoods.switch_forced_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Switch.lean:127:0: 'CofiniteGoods.switch_weighted_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Switch.lean:128:0: 'CofiniteGoods.switch_weighted_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3004/3020] Built Gadgets (7.6s)
+info: Gadgets.lean:58:0: 'CofiniteGoods.amo_table' depends on axioms: [propext]
+info: Gadgets.lean:59:0: 'CofiniteGoods.or_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Gadgets.lean:60:0: 'CofiniteGoods.pin_table' depends on axioms: [propext]
+info: Gadgets.lean:61:0: 'CofiniteGoods.clause_exactly_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3005/3020] Built Copies (2.5s)
+warning: Copies.lean:56:0: automatically included section variable(s) unused in theorem `CofiniteGoods.girth_copies`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Copies.lean:121:0: 'CofiniteGoods.girth_copies' depends on axioms: [propext, Quot.sound]
+info: Copies.lean:122:0: 'CofiniteGoods.shared_switch_reduction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3006/3020] Built Equality (2.3s)
+info: Equality.lean:56:0: 'CofiniteGoods.equality_connected_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3007/3020] Built PinCycle (2.6s)
+warning: PinCycle.lean:33:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PinCycle.lean:83:0: automatically included section variable(s) unused in theorem `CofiniteGoods.pinLeaf_exact_adj`:
+  [Fintype U]
+  [Fintype P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype U] [Fintype P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: PinCycle.lean:191:0: 'CofiniteGoods.pin_internal_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3008/3020] Built LastZero (2.4s)
+info: LastZero.lean:46:0: 'CofiniteGoods.shifted_last_zero_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LastZero.lean:47:0: 'CofiniteGoods.last_zero_shared_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LastZero.lean:48:0: 'CofiniteGoods.last_zero_guard_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3009/3020] Built CycleOps (1.8s)
+info: CycleOps.lean:94:0: 'CofiniteGoods.no_cross_if_single_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CycleOps.lean:95:0: 'CofiniteGoods.cycle_cannot_contain_leaf' depends on axioms: [propext, Quot.sound]
+ℹ [3010/3020] Built PinTransport (2.5s)
+info: PinTransport.lean:101:0: 'CofiniteGoods.pinAttached_core_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PinTransport.lean:102:0: 'CofiniteGoods.pinAttached_all_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3011/3020] Built PinGirth (2.3s)
+warning: PinGirth.lean:12:0: automatically included section variable(s) unused in theorem `CofiniteGoods.pin_cut`:
+  [Fintype U]
+  [Fintype P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype U] [Fintype P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: PinGirth.lean:133:0: 'CofiniteGoods.pin_ring_cycle_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PinGirth.lean:134:0: 'CofiniteGoods.pinAttached_preserves_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3012/3020] Built Wiring (3.6s)
+warning: Wiring.lean:109:0: automatically included section variable(s) unused in theorem `CofiniteGoods.count_inside_sum`:
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Wiring.lean:163:0: 'CofiniteGoods.count_core_wire' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wiring.lean:164:0: 'CofiniteGoods.count_core_clause' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3013/3020] Built CoreEq (2.2s)
+warning: CoreEq.lean:7:0: automatically included section variable(s) unused in theorem `CofiniteGoods.coreOwner_inj`:
+  [Fintype C]
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype C] [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CoreEq.lean:110:0: 'CofiniteGoods.core_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3014/3020] Built Tracks (2.3s)
+info: Tracks.lean:159:0: 'CofiniteGoods.track_fiber_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tracks.lean:160:0: 'CofiniteGoods.track_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3015/3020] Built BaseEquiv (2.2s)
+warning: BaseEquiv.lean:18:0: automatically included section variable(s) unused in theorem `CofiniteGoods.center_bonus_pin`:
+  [Fintype C]
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype C] [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: BaseEquiv.lean:127:0: 'CofiniteGoods.supplied_connector_realizes_SAT' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3016/3020] Built TrackGirth (2.7s)
+warning: TrackGirth.lean:34:0: automatically included section variable(s) unused in theorem `CofiniteGoods.touches_unique`:
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: TrackGirth.lean:188:0: 'CofiniteGoods.core_tracks_high_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3017/3020] Built BaseTransfer (2.1s)
+warning: BaseTransfer.lean:33:81: 'decide' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BaseTransfer.lean:33:81: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+info: BaseTransfer.lean:82:0: 'CofiniteGoods.reduction_graph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BaseTransfer.lean:83:0: 'CofiniteGoods.reduction_graph_max_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BaseTransfer.lean:84:0: 'CofiniteGoods.reduction_graph_nontrivial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3018/3020] Built BaseGirth (1.8s)
+info: BaseGirth.lean:27:0: 'CofiniteGoods.reduction_graph_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BaseGirth.lean:28:0: 'CofiniteGoods.high_girth_exact_one_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3019/3020] Built CofiniteCompose (1.9s)
+info: CofiniteCompose.lean:84:0: 'CofiniteGoods.eventually_one_nonmonotone_realizes_SAT' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3020 jobs).
+replaying Graph
+replaying Gadgets
+replaying Equality
+replaying Weighted
+replaying Guard
+replaying GuardTransport
+replaying Girth
+replaying Switch
+replaying Copies
+replaying LastZero
+replaying PinCycle
+replaying PinTransport
+replaying CycleOps
+replaying PinGirth
+replaying Wiring
+replaying CoreEq
+replaying BaseEquiv
+replaying Tracks
+replaying Runs
+replaying TrackGirth
+replaying BaseTransfer
+replaying BaseGirth
+replaying CofiniteCompose

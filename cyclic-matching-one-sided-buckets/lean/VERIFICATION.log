@@ -1,0 +1,89 @@
+Barrier.lean: OK
+Elimination.lean: OK
+Matching.lean: OK
+Plan.lean: OK
+Stage.lean: OK
+TopCycle.lean: OK
+Unique.lean: OK
+README.md: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+replay.sh: OK
+ℹ [2997/3004] Built Elimination (2.9s)
+info: Elimination.lean:146:0: 'CyclicBuckets.chain_time_gap' depends on axioms: [propext, Quot.sound]
+info: Elimination.lean:147:0: 'CyclicBuckets.bucket_later_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Elimination.lean:148:0: 'CyclicBuckets.bucket_two_plus_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Elimination.lean:149:0: 'CyclicBuckets.certificate_weakly_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2998/3004] Built TopCycle (2.4s)
+info: TopCycle.lean:98:0: 'CyclicBuckets.bestSuccessor_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TopCycle.lean:99:0: 'CyclicBuckets.periodic_side_multiple' depends on axioms: [propext, Quot.sound]
+info: TopCycle.lean:100:0: 'CyclicBuckets.residual_top_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2999/3004] Built Barrier (3.1s)
+info: Barrier.lean:83:0: 'CyclicBuckets.WidthFour.strict_complete_preferences' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Barrier.lean:84:0: 'CyclicBuckets.WidthFour.exact_top_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Barrier.lean:85:0: 'CyclicBuckets.WidthFour.all_contiguous_completions_blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Barrier.lean:86:0: 'CyclicBuckets.WidthFour.width_four_profile_is_matchable' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3000/3004] Built Stage (2.7s)
+warning: Stage.lean:170:0: automatically included section variable(s) unused in theorem `CyclicBuckets.Stage.removed_subset`:
+  [Fintype Agent]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Agent] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Stage.lean:177:0: automatically included section variable(s) unused in theorem `CyclicBuckets.Stage.removed_card`:
+  [Fintype Agent]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Agent] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Stage.lean:189:0: automatically included section variable(s) unused in theorem `CyclicBuckets.Stage.earliest_bucket`:
+  [Fintype Agent]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Agent] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Stage.lean:202:0: 'CyclicBuckets.cycle_starting_on_first_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Stage.lean:203:0: 'CyclicBuckets.exists_residual_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Stage.lean:205:0: 'CyclicBuckets.Stage.residual_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Stage.lean:206:0: 'CyclicBuckets.Stage.earliest_bucket' depends on axioms: [propext, Quot.sound]
+⚠ [3001/3004] Built Plan (2.8s)
+warning: Plan.lean:39:0: automatically included section variable(s) unused in theorem `CyclicBuckets.Stage.blockAt_person`:
+  [Fintype Agent]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Agent] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Plan.lean:66:0: automatically included section variable(s) unused in theorem `CyclicBuckets.PeelPlan.partner_same_time`:
+  [Fintype Agent]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Agent] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Plan.lean:82:0: automatically included section variable(s) unused in theorem `CyclicBuckets.PeelPlan.occupied_steps`:
+  [Fintype Agent]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Agent] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Plan.lean:198:0: 'CyclicBuckets.exists_peel_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Plan.lean:199:0: 'CyclicBuckets.PeelPlan.partner_same_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Plan.lean:200:0: 'CyclicBuckets.PeelPlan.occupied_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Plan.lean:201:0: 'CyclicBuckets.PeelPlan.bucket_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Plan.lean:202:0: 'CyclicBuckets.PeelPlan.nonclosing_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3002/3004] Built Matching (2.2s)
+info: Matching.lean:71:0: 'CyclicBuckets.PeelPlan.closing_top_or_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Matching.lean:72:0: 'CyclicBuckets.PeelPlan.exists_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Matching.lean:73:0: 'CyclicBuckets.PeelPlan.toMarket_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Matching.lean:74:0: 'CyclicBuckets.exists_weakly_stable_cyclic_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3003/3004] Built Unique (2.1s)
+info: Unique.lean:56:0: 'CyclicBuckets.assigned_tuple_unique' depends on axioms: [propext, Quot.sound]
+info: Unique.lean:57:0: 'CyclicBuckets.exists_stable_cyclic_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3004 jobs).
+replaying Elimination
+replaying TopCycle
+replaying Stage
+replaying Plan
+replaying Matching
+replaying Unique
+replaying Barrier
