@@ -1,5 +1,34 @@
 # Verification record
 
+## Preprint 1 (13 December 2026)
+
+This section records the changes made for the Preprint 1 release and the checks replayed for it. Everything after it is the record of 26 November 2026, left as it was. Hashes quoted there are those of the 26 November files. Current hashes are in `SHA256SUMS`.
+
+### Changes
+
+Manuscript, `paper/dyadic_signs.tex`. The mathematics is unchanged. No definition, statement, proof, table or reference was edited.
+
+1. Abstract. Reordered so that the classification comes first and the single-prime theorem it rests on comes second. One closing sentence was added. It says which statements are checked in Lean, and that the rate with the explicit exponent σ_p is proved in writing only.
+2. §1.1. Two sentences were added after "We ask whether these are the only such signs." They say that the results concern this classification only and give no information on the binary Goldbach problem.
+3. Acknowledgements. The revised acknowledgement identifies the AI review and the absence of human refereeing. It removes the earlier blanket claim of independent replication. The checks and their limits are described below.
+4. The date line now reads "13 December 2026 (Preprint 1)". The PDF carries title and author metadata.
+
+A diff of the two sources shows five changed lines: these four places and the added `\hypersetup` line.
+
+Other files: `README.md` (date line, links, main result, scope, a paragraph on what is formal and what is written, build instructions, disclosure), `paper/build.sh` (new), this section, and `SHA256SUMS` (refreshed, one entry added). Nothing under `lean/` or `checks/` was changed, so `lean/SHA256SUMS` is the 26 November file.
+
+### Checks replayed
+
+Tools: Lean 4.32.1 and Mathlib v4.32.1 at the manifest revision, fetched with `lake exe cache get`; pdfTeX from TeX Live 2026; Python 3.10.14 with mpmath 1.3.0; macOS on arm64. The work was done by Claude Code (Anthropic).
+
+- Both checksum files verified before the edits.
+- Lean. `lake build --no-build Mathlib` reported all 8654 targets up to date. `lake build` completed 8725 jobs with exit status 0, no errors, and linter warnings only. `lake env lean Audit.lean` exited 0. Its output is identical to the block under "Full audit output" below: 86 `#print axioms` lines, of which 83 report `[propext, Classical.choice, Quot.sound]`, two report `[propext]` and one reports no axioms.
+- Checkers. All nine commands in the table below exited 0. Their outputs equal the files in `checks/outputs/` apart from timing lines. `verify_c5_cert.py` took 12 min 51 s.
+- Paper. `sh paper/build.sh` gives 14 pages with no LaTeX warnings, no overfull boxes and no undefined references. Four underfull lines in the bibliography and the hyperref bookmark warnings remain, as before. The 26 November source was also rebuilt, and its text matched the 26 November PDF.
+- Written proofs. Sections 2 to 6 were checked step by step by an AI system: transport, the base relations, the induction over primes, the two-split identity, the order and the element of norm four, condition (T_p), parity and trace, the positivity window, seeds, irrationality of ρ, the density of seeds, the sieve, and the proofs of Theorems 1.2 and 1.3 and Corollaries 1.4 and 1.5. No gap was found. Sections 7 and 8 were read and not rederived.
+
+Not done for this release: human review, a new literature search, and a rerun of `c5_rows.py` (see below).
+
 Replayed on 26 November 2026 while this folder was assembled. Nothing was pushed or published. Every check below was run on the files in this folder.
 
 Tools: Lean 4.32.1 (commit `f054605aea4b840552cca2e725580bffd1e1b704`), Mathlib v4.32.1 (manifest rev `520045ab14e26149ee970e2e617ca04b09bde5d6`), pdfTeX 1.40.29 (TeX Live 2026), Python 3.10.14 with mpmath 1.3.0.

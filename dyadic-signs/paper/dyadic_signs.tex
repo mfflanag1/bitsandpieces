@@ -4,6 +4,7 @@
 \usepackage{booktabs}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Completely multiplicative signs with reflection symmetry at powers of two},pdfauthor={Maxwell Flanagan}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -28,12 +29,12 @@
 
 \title{Completely multiplicative signs with reflection symmetry at powers of two}
 \author{Maxwell Flanagan}
-\date{November 2026}
+\date{13 December 2026 (Preprint 1)}
 
 \begin{document}
 
 \begin{abstract}
-Let $h$ be a completely multiplicative function on the positive odd integers with values $\pm1$. Call $h$ admissible at $2^k$ if $h(v)=h(2^k-v)$ for every odd $0<v<2^k$. The trivial character and the character $\chi_8$ are admissible at every $2^k$ with $k\ge3$. We show that for each fixed prime $p\ge11$ the relation $h(p)=h(p-8)$ holds for every admissible $h$ at $2^k$, except for at most $K(\log K)^{-\sigma_p+o(1)}$ exponents $k\le K$, where $\sigma_p>0$ is an explicit constant. Consequently, for every fixed $P$ there is a set of exponents of natural density one at which every admissible function agrees with $1$ or $\chi_8$ at all odd primes up to $P$. A fixed function other than $1$ and $\chi_8$ is admissible only on a set of exponents of density zero, with an explicit logarithmic rate. Equivalently, the only completely multiplicative signs $g$ on the odd integers for which every odd split $2^k=v+w$ has $g(v)g(w)=-1$ on a set of $k$ of positive upper density are $\chi_{-4}$ and $\chi_{-8}$. The proof uses an explicit element of norm $4$ in the order $\Z[(1+\sqrt{p(p-8)})/2]$, Pell units, Vinogradov's equidistribution theorem for primes, a transport identity for odd splits, and an elementary sieve. We also report exact computations: every admissible function agrees with $1$ or $\chi_8$ at all odd primes $p\le83$ at every $2^k$ with $8\le k\le2050$.
+Let $h$ be a completely multiplicative function on the positive odd integers with values $\pm1$. Call $h$ admissible at $2^k$ if $h(v)=h(2^k-v)$ for every odd $0<v<2^k$. The trivial character and the character $\chi_8$ are admissible at every $2^k$ with $k\ge3$. We show that they are the only such functions that are admissible on a set of exponents $k$ of positive upper density. Equivalently, the only completely multiplicative signs $g$ on the odd integers for which every odd split $2^k=v+w$ has $g(v)g(w)=-1$ on a set of $k$ of positive upper density are $\chi_{-4}$ and $\chi_{-8}$. The classification rests on a statement about single primes: for each fixed prime $p\ge11$ the relation $h(p)=h(p-8)$ holds for every admissible $h$ at $2^k$, except for at most $K(\log K)^{-\sigma_p+o(1)}$ exponents $k\le K$, where $\sigma_p>0$ is an explicit constant. Consequently, for every fixed $P$ there is a set of exponents of natural density one at which every admissible function agrees with $1$ or $\chi_8$ at all odd primes up to $P$, and a fixed function other than $1$ and $\chi_8$ is admissible only on a set of exponents of density zero, with an explicit logarithmic rate. The proof uses an explicit element of norm $4$ in the order $\Z[(1+\sqrt{p(p-8)})/2]$, Pell units, Vinogradov's equidistribution theorem for primes, a transport identity for odd splits, and an elementary sieve. We also report exact computations: every admissible function agrees with $1$ or $\chi_8$ at all odd primes $p\le83$ at every $2^k$ with $8\le k\le2050$. The classification, the density-zero forms of the statements for a single prime and for a fixed cutoff, and the computation are checked in Lean~4. The rate with the explicit exponent $\sigma_p$ is proved here in writing only; for the single-prime statement the Lean development proves a bound $CK(\log K)^{-c}$ with an unspecified $c>0$ (Section~\ref{sec:formal}).
 \end{abstract}
 
 \maketitle
@@ -47,7 +48,7 @@ C_g(N)=\sum_{0<v<N} g(v)g(N-v).
 \]
 For the Liouville function $\lambda$, a representation $N=p+q$ by two primes contributes $\lambda(p)\lambda(q)=+1$, so $C_\lambda(N)$ is a parity model of the binary Goldbach problem. Corr\'adi and K\'atai conjectured that $C_\lambda(N)=o(N)$ (see \cite{CK69} and the discussion in \cite{Mangerel24}). This is open; Mangerel proved that $|C_\lambda(N)|<N-1$ for all large $N$ \cite{Mangerel24}. Krishnamoorthy \cite{Krish26} quotes a version of this for every $N\notin\{2,3,5,10\}$.
 
-This paper studies the most extreme form of such a binary relation at the sparse centres $N=2^k$. For $N=2^k$ the odd summands $v$ and $N-v$ are both odd, and for $g(2)=\pm1$ the odd part of $C_g(2^k)$ equals $C_g(2^k)-C_g(2^{k-1})$. The two real characters $\chi_{-4}$ and $\chi_{-8}$ satisfy $\chi(v)\chi(2^k-v)=-1$ for every odd $v$ once $k\ge3$. So at every power of two, every odd split has sign product $-1$. We ask whether these are the only such signs.
+This paper studies the most extreme form of such a binary relation at the sparse centres $N=2^k$. For $N=2^k$ the odd summands $v$ and $N-v$ are both odd, and for $g(2)=\pm1$ the odd part of $C_g(2^k)$ equals $C_g(2^k)-C_g(2^{k-1})$. The two real characters $\chi_{-4}$ and $\chi_{-8}$ satisfy $\chi(v)\chi(2^k-v)=-1$ for every odd $v$ once $k\ge3$. So at every power of two, every odd split has sign product $-1$. We ask whether these are the only such signs. The results concern this classification only. They give no information on the binary Goldbach problem, and none on the size of $C_\lambda(N)$ beyond the fact that $\lambda$ is hostile at no $2^k$ with $k\ge3$ (Section~\ref{sec:transport}).
 
 \begin{definition}
 Let $k\ge3$ and $N=2^k$. A function $h$ on the positive odd integers is a \emph{sign} if it is completely multiplicative and takes values in $\{\pm1\}$. A sign $h$ is \emph{admissible at $2^k$} if
@@ -503,7 +504,7 @@ What happens at other sparse families of centres, for example $N=q^k$ for an odd
 \end{question}
 
 \section*{Acknowledgements}
-AI systems were used in developing the proofs and computations in this paper. The two constructions of Sections~\ref{sec:order}--\ref{sec:sieve} and~\ref{sec:second} were first found and checked in sessions with Codex (OpenAI) and Claude (Anthropic), respectively, and the merged manuscript was drafted with Claude. All arguments were re-derived, and all computations were rerun with independent code, before inclusion. The author is responsible for any errors.
+AI systems were used in developing the proofs and computations in this paper. The two constructions of Sections~\ref{sec:order}--\ref{sec:sieve} and~\ref{sec:second} were first found and checked in sessions with Codex (OpenAI) and Claude (Anthropic), respectively, and the merged manuscript was drafted with Claude. All review to date is by AI systems, and no human specialist has refereed the paper. The author is responsible for any errors.
 
 \begin{thebibliography}{99}
 

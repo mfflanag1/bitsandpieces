@@ -1,8 +1,14 @@
 # Completely multiplicative signs with reflection symmetry at powers of two
 
-Author: Maxwell Flanagan
+**Maxwell Flanagan · 13 December 2026 · Preprint 1**
+
+[Read the paper (PDF)](paper/dyadic_signs.pdf) · [LaTeX source](paper/dyadic_signs.tex) · [Lean files](lean/) · [Verification record](VERIFICATION.md)
 
 A *sign* is a completely multiplicative function h on the positive odd integers with values ±1. It is *admissible at 2^k* if h(v) = h(2^k − v) for every odd 0 < v < 2^k. It is *hostile at 2^k* if g(v)g(2^k − v) = −1 for every odd 0 < v < 2^k; g is hostile exactly when h = gχ₋₄ is admissible. The signs 1 and χ₈ are admissible at every 2^k with k ≥ 3.
+
+**Main result.** These two are the only signs that are admissible on a set of exponents of positive upper density. Equivalently, χ₋₄ and χ₋₈ are the only signs that are hostile on such a set.
+
+**Scope.** This is a classification of signs. It makes no claim about the Goldbach conjecture. The Lean libraries are called `GoldbachFormal` and `GoldbachReview`; these are library names only, and no declaration in them states or proves anything about that conjecture. The manuscript mentions the binary Goldbach problem as background for the sums it studies and in one conditional remark after Theorem 1.6.
 
 ## Results
 
@@ -12,6 +18,8 @@ Numbers are those of the manuscript `paper/dyadic_signs.pdf`.
 - **One prime (Theorem 1.2).** For each prime p ≥ 11, the exponents k ≤ K at which some admissible h has h(p) ≠ h(p − 8) number at most K(log K)^(−σ_p + o(1)), where σ_p > 0 is an explicit constant. In particular they have natural density zero.
 - **Fixed cutoff (Theorem 1.3).** For each fixed P, at a set of k of natural density one, every admissible sign agrees with 1 or χ₈ at every odd prime q ≤ P. The exceptional set does not depend on h.
 - **Finite forcing (Theorem 1.6).** If k − 2 has a divisor in [6, 2048], for instance if 8 ≤ k ≤ 2050, then every admissible sign at 2^k agrees with 1 or χ₈ at every odd prime p ≤ 83. These k have natural density 1 − (137/60)∏_{ℓ≤2048}(1 − 1/ℓ) = 0.8322…
+
+**Formal and written.** Lean certifies the classification, the density-zero forms of Theorems 1.2 and 1.3, and Theorem 1.6. The quantitative rate K(log K)^(−σ_p + o(1)) with the explicit exponent σ_p is proved in the manuscript only. For Theorem 1.2 Lean proves a bound C·K·(log K)^(−c) with a positive c that is not computed and is not shown to equal σ_p. The table below gives the details.
 
 ## Status
 
@@ -49,7 +57,7 @@ The search was bounded, and representations of powers of two by binary quadratic
 
 ## Contents
 
-- `paper/`: `dyadic_signs.tex` and the compiled `dyadic_signs.pdf` (14 pages).
+- `paper/`: `dyadic_signs.tex`, the compiled `dyadic_signs.pdf` (14 pages) and `build.sh`.
 - `lean/`: Lake project with the libraries `GoldbachFormal` and `GoldbachReview`, and `Audit.lean`. See `lean/README.md`.
 - `checks/`: Python checkers for the manuscript's computations, the certificate for Theorem 1.6 (`data/c5_certificate.txt`), and their outputs (`outputs/`). `c5_rows.py` built the certificate from an order table that is not included, so it cannot be rerun from this folder; `verify_c5_cert.py` re-checks the certificate with no other input, and imports helper functions from `c5_rows.py`.
 - `VERIFICATION.md`: what was replayed for this folder, with commands, outputs and hashes.
@@ -80,11 +88,17 @@ python3 -I -B coverage.py
 python3 -I -B verify_c5_cert.py data/c5_certificate.txt   # about 13 minutes
 ```
 
+Paper (pdfLaTeX from TeX Live 2026, three passes; the build fixes the PDF timestamp, so the same TeX Live release reproduces the PDF byte for byte):
+
+```sh
+sh paper/build.sh
+```
+
 File integrity: `shasum -a 256 -c SHA256SUMS`.
 
 ## AI disclosure
 
-Produced with substantial assistance from AI systems (Anthropic Claude, OpenAI Codex), which drafted proofs, Lean code and checkers. All review to date is by AI systems; no human specialist has refereed this work. The Lean statements are kernel-checked; the written proofs are not.
+Produced with substantial assistance from AI systems (Anthropic Claude, OpenAI Codex), which drafted proofs, Lean code and checkers. All review to date is by AI systems; no human specialist has refereed this work. The Lean statements are kernel-checked; the written proofs are not. For the Preprint 1 release of 13 December 2026, Claude Code (Anthropic) revised the abstract and three sentences of the manuscript as listed in `VERIFICATION.md`, checked the proofs of Sections 2 to 6 by hand, and replayed the checks recorded there. No priority is claimed. The literature search described under Prior work was bounded.
 
 ## Licence
 
