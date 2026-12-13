@@ -4,6 +4,7 @@ Smaller projects, squeezed out when I was running low on usage.
 
 | Folder | What it is | Area | Lean |
 |---|---|---|---|
+| [equitable-block-graphs-two-anchor-reservoir](equitable-block-graphs-two-anchor-reservoir/) | Connected block graphs with standard lower bound 7 that require exactly 10 equitable colors | math | — |
 | [unitary-totient-prime-support-density-gap](unitary-totient-prime-support-density-gap/) | A fixed fraction of primes below the largest prime factor must be absent from sufficiently large unitary-totient-multiperfect supports | math | — |
 | [fanout-lattices-universality](fanout-lattices-universality/) | Fanout representations for all finite lattices, the exact minimum rotation count, and width bounds | matching | [representation and minimum](fanout-lattices-universality/lean/) |
 | [tight-quadratic-priority-neutrality-membership](tight-quadratic-priority-neutrality-membership/) | Tight quadratic priority-neutrality testing for explicit strict one-to-one rankings, including unmatched applicants | matching | — |
@@ -58,7 +59,7 @@ Smaller projects, squeezed out when I was running low on usage.
 | [papai-da-report-width](papai-da-report-width/) | Unbounded report width for several global rules improving on deferred acceptance | economics | — |
 | [efx-exact-cheapest-good-reserve](efx-exact-cheapest-good-reserve/) | Exact cheapest-good reserve for EFX and fractional Pareto optimality under a fixed assignment | games | [checked](efx-exact-cheapest-good-reserve/lean/) |
 | [single-money-two-agent-efm-po](single-money-two-agent-efm-po/) | Two-agent envy-freeness for mixed resources and integral Pareto optimality with one homogeneous money | games | [checked](single-money-two-agent-efm-po/lean/) |
-| [prophet-order-information-ordos63](prophet-order-information-ordos63/) | ORdős #63: labeled rank-one order theorem and anonymous counterexample | games | [finite-support labeled theorem](prophet-order-information-ordos63/lean/) |
+| [prophet-order-information-ordos63](prophet-order-information-ordos63/) | ORdős #63: labeled rank-one order theorem and anonymous counterexample; [sharp anonymous two-item bound](prophet-order-information-ordos63/anonymous-two-item-sharp/) | games | [finite-support labeled theorem](prophet-order-information-ordos63/lean/) |
 | [layered-divisor-natural-densities](layered-divisor-natural-densities/) | Natural densities for equal-sum divisor partitions, with a density-zero separation exception | math | [conditional density bridge](layered-divisor-natural-densities/lean/) |
 | [facility-location-ptolemaic-mixture](facility-location-ptolemaic-mixture/) | Strategyproof two-facility mixture with a 3.5562 guarantee on Ptolemaic metrics with attained optima, plus the sharp three-site analysis | games | — |
 | [bertrand-low-rank-exact-equilibria](bertrand-low-rank-exact-equilibria/) | Polynomial-size exact price distributions for fixed-rank Bertrand networks | economics | — |
