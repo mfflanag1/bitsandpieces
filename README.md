@@ -52,6 +52,7 @@ Smaller projects, squeezed out when I was running low on usage.
 | [papai-da-report-width](papai-da-report-width/) | Unbounded report width for several global rules improving on deferred acceptance | economics | — |
 | [efx-exact-cheapest-good-reserve](efx-exact-cheapest-good-reserve/) | Exact cheapest-good reserve for EFX and fractional Pareto optimality under a fixed assignment | games | — |
 | [bertrand-low-rank-exact-equilibria](bertrand-low-rank-exact-equilibria/) | Polynomial-size exact price distributions for fixed-rank Bertrand networks | economics | — |
+| [zelinsky-small-component-omega6](zelinsky-small-component-omega6/) | Zelinsky’s small-component conjecture through six distinct prime factors | math | — |
 
 Lean: *yes* means the main result is kernel-checked; *partial* means some statements or finite cores are; each folder's README says exactly which.
 

@@ -30,6 +30,7 @@ cd ../part_B_subsidy && python3 -B -O verification/verify.py --output fresh-chec
 
 ## Not included / not done
 - No third-party papers. Atay–Núñez (2019) and the others are cited only.
+- **[Protected path entry in Lean](lean-path-entry/).** Standalone Lean 4.32.2 replay of the full path-entry theorem, with arbitrary entrant sector and prescribed old core payoffs. This does not replace the original Lean 4.32.1 project or formalize the separate subsidy theorem.
 - **Lean formalization** (`lean/`). Lean 4.32.1 + Mathlib. Kernel-checked, with axioms `propext`, `Classical.choice` and `Quot.sound` only, and no sorry or native_decide. Build with `lake exe cache get && lake build`.
   - **Certified, for all q, ℓ ≥ 0 and over ℝ:**
     - lem:triangle;

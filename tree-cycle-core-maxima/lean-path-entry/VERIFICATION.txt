@@ -1,0 +1,211 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+AuditPath.lean: OK
+LICENSE: OK
+NEW_MODULES.txt: OK
+README.md: OK
+TreeCycle.lean: OK
+TreeCycle/Gaps/AssignmentDual.lean: OK
+TreeCycle/Gaps/DefsGraph.lean: OK
+TreeCycle/Gaps/DefsReal.lean: OK
+TreeCycle/Gaps/L01_coreOf_isCompact.lean: OK
+TreeCycle/Gaps/L02_coreOf_convex.lean: OK
+TreeCycle/Gaps/L03_exists_coreMax.lean: OK
+TreeCycle/Gaps/L05_upR_le_iff.lean: OK
+TreeCycle/Gaps/L06_upR_lipschitz.lean: OK
+TreeCycle/Gaps/L07_continuous_sortedUpR.lean: OK
+TreeCycle/Gaps/L08_sortedUpR_indep.lean: OK
+TreeCycle/Gaps/L09_exists_lexMax_prefix.lean: OK
+TreeCycle/Gaps/L10_exists_lexMax.lean: OK
+TreeCycle/Gaps/L11_lexLtR_trichotomy.lean: OK
+TreeCycle/Gaps/L12_lexLtR_up_of_threshold.lean: OK
+TreeCycle/Gaps/L13_lexLtR_sortedUp_of_threshold.lean: OK
+TreeCycle/Gaps/L14_lexLtR_midpoint.lean: OK
+TreeCycle/Gaps/L15_exists_isLeximinR.lean: OK
+TreeCycle/Gaps/L45_gm_sum_biUnion.lean: OK
+TreeCycle/Gaps/L46_gm_worth_le_v.lean: OK
+TreeCycle/Gaps/L47_gm_mem_core_iff.lean: OK
+TreeCycle/Gaps/PathEntryAll.lean: OK
+TreeCycle/Gaps/PathEntryCompletion.lean: OK
+TreeCycle/Gaps/PathEntryEndpoint.lean: OK
+TreeCycle/Gaps/PathEntryEndpointResidual.lean: OK
+TreeCycle/Gaps/PathEntryFlow.lean: OK
+TreeCycle/Gaps/PathEntryGlue.lean: OK
+TreeCycle/Gaps/PathEntryGraph.lean: OK
+TreeCycle/Gaps/PathEntryLayered.lean: OK
+TreeCycle/Gaps/PathEntryMatching.lean: OK
+TreeCycle/Gaps/PathEntryPayoff.lean: OK
+TreeCycle/Gaps/PathEntryPivot.lean: OK
+TreeCycle/Gaps/PathEntryPrelim.lean: OK
+TreeCycle/Gaps/PathEntryReindex.lean: OK
+TreeCycle/Gaps/PathEntrySegments.lean: OK
+TreeCycle/Gaps/PathEntrySignedCover.lean: OK
+TreeCycle/Gaps/RootedDescendants.lean: OK
+TreeCycle/Gaps/RootedTreeCut.lean: OK
+TreeCycle/Gaps/TreeAlignment.lean: OK
+TreeCycle/Gaps/TreeLeximinTransport.lean: OK
+TreeCycle/Gaps/TreeLowerBound.lean: OK
+TreeCycle/Gaps/TreeOrientation.lean: OK
+TreeCycle/Gaps/TreeRerootCharts.lean: OK
+TreeCycle/Leximin.lean: OK
+TreeCycle/Pilot/DefsCommon.lean: OK
+TreeCycle/Pilot/DefsNetwork.lean: OK
+TreeCycle/Pilot/DefsSubsidy.lean: OK
+TreeCycle/Pilot/DefsTriangle.lean: OK
+TreeCycle/TriMarket.lean: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+replay.sh: OK
+✔ [3035/3084] Built TreeCycle.Pilot.DefsNetwork (2.7s)
+ℹ [3036/3084] Built TreeCycle.Gaps.PathEntryCompletion (2.7s)
+info: TreeCycle/Gaps/PathEntryCompletion.lean:144:0: 'TriMarket.Gaps.PathEntry.completion_pays_prefix_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3037/3084] Built TreeCycle.Leximin (3.4s)
+✔ [3038/3084] Built TreeCycle.TriMarket (2.7s)
+✔ [3039/3084] Built TreeCycle.Pilot.DefsCommon (1.7s)
+✔ [3040/3084] Built TreeCycle.Pilot.DefsSubsidy (1.8s)
+✔ [3041/3084] Built TreeCycle.Pilot.DefsTriangle (1.9s)
+✔ [3042/3084] Built TreeCycle.Gaps.DefsReal (1.6s)
+✔ [3043/3084] Built TreeCycle.Gaps.DefsGraph (2.3s)
+✔ [3044/3084] Built TreeCycle.Gaps.L11_lexLtR_trichotomy (2.5s)
+✔ [3045/3084] Built TreeCycle.Gaps.L03_exists_coreMax (2.9s)
+⚠ [3046/3084] Built TreeCycle.Gaps.L01_coreOf_isCompact (3.0s)
+warning: TreeCycle/Gaps/L01_coreOf_isCompact.lean:33:12: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+warning: TreeCycle/Gaps/L01_coreOf_isCompact.lean:34:12: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+✔ [3047/3084] Built TreeCycle.Gaps.L02_coreOf_convex (2.0s)
+✔ [3048/3084] Built TreeCycle.Gaps.L08_sortedUpR_indep (3.0s)
+✔ [3049/3084] Built TreeCycle.Gaps.L09_exists_lexMax_prefix (3.2s)
+ℹ [3050/3084] Built TreeCycle.Gaps.PathEntryMatching (3.2s)
+info: TreeCycle/Gaps/PathEntryMatching.lean:185:0: 'TriMarket.Gaps.PathEntry.exists_saturated_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TreeCycle/Gaps/PathEntryMatching.lean:187:0: 'TriMarket.Gaps.PathEntry.extend_matching_to_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TreeCycle/Gaps/PathEntryMatching.lean:188:0: 'TriMarket.Gaps.PathEntry.lift_completion_to_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3051/3084] Built TreeCycle.Gaps.L05_upR_le_iff (3.4s)
+warning: TreeCycle/Gaps/L05_upR_le_iff.lean:30:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: TreeCycle/Gaps/L05_upR_le_iff.lean:36:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+✔ [3052/3084] Built TreeCycle.Gaps.L12_lexLtR_up_of_threshold (4.0s)
+✔ [3053/3084] Built TreeCycle.Gaps.L46_gm_worth_le_v (2.3s)
+✔ [3054/3084] Built TreeCycle.Gaps.L45_gm_sum_biUnion (2.0s)
+✔ [3055/3084] Built TreeCycle.Gaps.L10_exists_lexMax (2.0s)
+✔ [3056/3084] Built TreeCycle.Gaps.L06_upR_lipschitz (2.2s)
+✔ [3057/3084] Built TreeCycle.Gaps.L13_lexLtR_sortedUp_of_threshold (2.2s)
+✔ [3058/3084] Built TreeCycle.Gaps.L47_gm_mem_core_iff (2.4s)
+✔ [3059/3084] Built TreeCycle.Gaps.L07_continuous_sortedUpR (2.3s)
+✔ [3060/3084] Built TreeCycle.Gaps.L14_lexLtR_midpoint (3.8s)
+ℹ [3061/3084] Built TreeCycle.Gaps.RootedTreeCut (3.6s)
+info: TreeCycle/Gaps/RootedTreeCut.lean:632:0: 'TriMarket.Gaps.TreeCut.core_iff_canonical_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TreeCycle/Gaps/RootedTreeCut.lean:633:0: 'TriMarket.Gaps.TreeCut.clipping_two_allocations' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TreeCycle/Gaps/RootedTreeCut.lean:634:0: 'TriMarket.Gaps.TreeCut.leximin_root_protected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TreeCycle/Gaps/RootedTreeCut.lean:635:0: 'TriMarket.Gaps.TreeCut.sector_optimal_from_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TreeCycle/Gaps/RootedTreeCut.lean:636:0: 'TriMarket.Gaps.TreeCut.from_edge_duals' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TreeCycle/Gaps/RootedTreeCut.lean:637:0: 'TriMarket.Gaps.TreeCut.chart_of_orientation_and_duals' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TreeCycle/Gaps/RootedTreeCut.lean:638:0: 'TriMarket.Gaps.TreeCut.leximin_protected_of_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3062/3084] Built TreeCycle.Gaps.L15_exists_isLeximinR (2.4s)
+ℹ [3063/3084] Built TreeCycle.Gaps.RootedDescendants (2.3s)
+info: TreeCycle/Gaps/RootedDescendants.lean:175:0: 'TriMarket.Gaps.TreeCut.RankedParent.toChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3064/3084] Built TreeCycle.Gaps.TreeOrientation (1.8s)
+info: TreeCycle/Gaps/TreeOrientation.lean:82:0: 'TriMarket.Gaps.TreeCut.exists_tree_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3065/3084] Built TreeCycle.Gaps.TreeAlignment (2.0s)
+info: TreeCycle/Gaps/TreeAlignment.lean:83:0: 'TriMarket.Gaps.TreeCut.tree_exists_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3066/3084] Built TreeCycle.Gaps.AssignmentDual (2.2s)
+info: TreeCycle/Gaps/AssignmentDual.lean:142:0: 'TriMarket.Gaps.TreeCut.AssignDual.exists_nonnegative_edge_dual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3067/3084] Built TreeCycle.Gaps.TreeRerootCharts (1.8s)
+info: TreeCycle/Gaps/TreeRerootCharts.lean:80:0: 'TriMarket.Gaps.TreeCut.aligned_tree_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3068/3084] Built TreeCycle.Gaps.PathEntrySignedCover (2.1s)
+info: TreeCycle/Gaps/PathEntrySignedCover.lean:122:0: 'TriMarket.Gaps.PathEntry.exists_optimal_valid_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TreeCycle/Gaps/PathEntrySignedCover.lean:124:0: 'TriMarket.Gaps.PathEntry.cycle_cover_dual_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3069/3084] Built TreeCycle.Gaps.TreeLeximinTransport (2.0s)
+info: TreeCycle/Gaps/TreeLeximinTransport.lean:146:0: 'TriMarket.Gaps.TreeCut.tree_core_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TreeCycle/Gaps/TreeLeximinTransport.lean:147:0: 'TriMarket.Gaps.TreeCut.tree_leximin_protected' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3070/3084] Built TreeCycle.Gaps.PathEntrySegments (2.1s)
+ℹ [3071/3084] Built TreeCycle.Gaps.TreeLowerBound (2.1s)
+info: TreeCycle/Gaps/TreeLowerBound.lean:46:0: 'TriMarket.Gaps.TreeCut.tree_leximin_exists_and_protects' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TreeCycle/Gaps/TreeLowerBound.lean:47:0: 'TriMarket.Gaps.TreeCut.tree_sector_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3072/3084] Built TreeCycle.Gaps.PathEntryLayered (2.3s)
+info: TreeCycle/Gaps/PathEntryLayered.lean:209:0: 'TriMarket.Gaps.PathEntry.signed_layered_payoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3073/3084] Built TreeCycle.Gaps.PathEntryFlow (2.6s)
+info: TreeCycle/Gaps/PathEntryFlow.lean:203:0: 'TriMarket.Gaps.PathEntry.exists_signed_path_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3074/3084] Built TreeCycle.Gaps.PathEntryPayoff (2.5s)
+info: TreeCycle/Gaps/PathEntryPayoff.lean:107:0: 'TriMarket.Gaps.PathEntry.protected_entry_from_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3075/3084] Built TreeCycle.Gaps.PathEntryPrelim (1.0s)
+ℹ [3076/3084] Built TreeCycle.Gaps.PathEntryEndpointResidual (3.5s)
+info: TreeCycle/Gaps/PathEntryEndpointResidual.lean:289:0: 'TriMarket.Gaps.PathEntry.endpoint_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3077/3084] Built TreeCycle.Gaps.PathEntryEndpoint (1.9s)
+info: TreeCycle/Gaps/PathEntryEndpoint.lean:88:0: 'TriMarket.Gaps.PathEntry.endpoint_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3078/3084] Built TreeCycle.Gaps.PathEntryGlue (2.4s)
+ℹ [3079/3084] Built TreeCycle.Gaps.PathEntryPivot (2.7s)
+info: TreeCycle/Gaps/PathEntryPivot.lean:266:0: 'TriMarket.Gaps.PathEntry.pivot_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3080/3084] Built TreeCycle.Gaps.PathEntryAll (2.5s)
+info: TreeCycle/Gaps/PathEntryAll.lean:182:0: 'TriMarket.Gaps.PathEntry.path_entry_any_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3081/3084] Built TreeCycle.Gaps.PathEntryGraph (1.8s)
+info: TreeCycle/Gaps/PathEntryGraph.lean:91:0: 'TriMarket.Gaps.PathEntry.protected_entry_on_path_coalitional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3082/3084] Built TreeCycle.Gaps.PathEntryReindex (2.6s)
+info: TreeCycle/Gaps/PathEntryReindex.lean:205:0: 'TriMarket.Gaps.PathEntry.protected_entry_numbered_path_coalitional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: TreeCycle/Gaps/PathEntryReindex.lean:206:0: 'TriMarket.Gaps.PathEntry.protected_entry_on_numbered_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3083/3084] Built TreeCycle (1.6s)
+Build completed successfully (3084 jobs).
+'TriMarket.Gaps.PathEntry.complete_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriMarket.Gaps.PathEntry.lift_completion_to_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriMarket.Gaps.PathEntry.exists_signed_assignment_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriMarket.Gaps.PathEntry.moved_segments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriMarket.Gaps.PathEntry.exists_idle_dummy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriMarket.Gaps.PathEntry.cycle_cover_to_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriMarket.Gaps.PathEntry.exists_signed_path_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriMarket.Gaps.PathEntry.protected_entry_from_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriMarket.Gaps.PathEntry.endpoint_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriMarket.Gaps.PathEntry.endpoint_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriMarket.Gaps.PathEntry.pivot_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriMarket.Gaps.PathEntry.pivot_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriMarket.Gaps.PathEntry.path_entry_any_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriMarket.Gaps.PathEntry.protected_entry_on_path_coalitional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TriMarket.Gaps.PathEntry.protected_entry_numbered_path_coalitional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking TreeCycle.Gaps.PathEntryAll
+replaying TreeCycle.Gaps.PathEntryAll
+Checking TreeCycle.Gaps.PathEntryCompletion
+replaying TreeCycle.Gaps.PathEntryCompletion
+Checking TreeCycle.Gaps.PathEntryEndpoint
+replaying TreeCycle.Gaps.PathEntryEndpoint
+Checking TreeCycle.Gaps.PathEntryEndpointResidual
+replaying TreeCycle.Gaps.PathEntryEndpointResidual
+Checking TreeCycle.Gaps.PathEntryFlow
+replaying TreeCycle.Gaps.PathEntryFlow
+Checking TreeCycle.Gaps.PathEntryGlue
+replaying TreeCycle.Gaps.PathEntryGlue
+Checking TreeCycle.Gaps.PathEntryGraph
+replaying TreeCycle.Gaps.PathEntryGraph
+Checking TreeCycle.Gaps.PathEntryLayered
+replaying TreeCycle.Gaps.PathEntryLayered
+Checking TreeCycle.Gaps.PathEntryMatching
+replaying TreeCycle.Gaps.PathEntryMatching
+Checking TreeCycle.Gaps.PathEntryPayoff
+replaying TreeCycle.Gaps.PathEntryPayoff
+Checking TreeCycle.Gaps.PathEntryPivot
+replaying TreeCycle.Gaps.PathEntryPivot
+Checking TreeCycle.Gaps.PathEntryPrelim
+replaying TreeCycle.Gaps.PathEntryPrelim
+Checking TreeCycle.Gaps.PathEntryReindex
+replaying TreeCycle.Gaps.PathEntryReindex
+Checking TreeCycle.Gaps.PathEntrySegments
+replaying TreeCycle.Gaps.PathEntrySegments
+Checking TreeCycle.Gaps.PathEntrySignedCover
+replaying TreeCycle.Gaps.PathEntrySignedCover
