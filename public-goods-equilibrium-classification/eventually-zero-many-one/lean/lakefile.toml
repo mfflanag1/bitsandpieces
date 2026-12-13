@@ -1,0 +1,12 @@
+name = "finite_one_public_goods"
+version = "0.1.0"
+defaultTargets = ["FiniteOnePublicGoods"]
+
+[[lean_lib]]
+name = "FiniteOnePublicGoods"
+roots = ["Graph", "Weighted", "Guard", "Gadgets", "Neutral", "FiniteLocal", "FiniteGraph", "FiniteCNF", "FiniteArithmetic", "FiniteNorGraph", "FiniteNor"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "905b95818eb32af7874a58b427f50c1711a5e96c"

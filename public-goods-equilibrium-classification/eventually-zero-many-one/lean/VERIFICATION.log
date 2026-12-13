@@ -1,0 +1,134 @@
+FiniteArithmetic.lean: OK
+FiniteCNF.lean: OK
+FiniteGraph.lean: OK
+FiniteLocal.lean: OK
+FiniteNor.lean: OK
+FiniteNorGraph.lean: OK
+Gadgets.lean: OK
+Graph.lean: OK
+Guard.lean: OK
+Neutral.lean: OK
+Weighted.lean: OK
+README.md: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+replay.sh: OK
+ℹ [2997/3008] Built Graph (2.5s)
+info: Graph.lean:49:0: 'CofiniteGoods.identical_neighbor_actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Graph.lean:50:0: 'CofiniteGoods.last_zero_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2998/3008] Built Weighted (2.2s)
+info: Weighted.lean:85:0: 'CofiniteGoods.variableBlowup_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weighted.lean:86:0: 'CofiniteGoods.fixedBlowup_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weighted.lean:87:0: 'CofiniteGoods.last_zero_nontrivial_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2999/3008] Built Guard (2.7s)
+info: Guard.lean:89:0: 'CofiniteGoods.guard_data_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Guard.lean:90:0: 'CofiniteGoods.guard_representative_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Guard.lean:91:0: 'CofiniteGoods.guard_guard_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3000/3008] Built Gadgets (9.2s)
+info: Gadgets.lean:58:0: 'CofiniteGoods.amo_table' depends on axioms: [propext]
+info: Gadgets.lean:59:0: 'CofiniteGoods.or_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Gadgets.lean:60:0: 'CofiniteGoods.pin_table' depends on axioms: [propext]
+info: Gadgets.lean:61:0: 'CofiniteGoods.clause_exactly_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3001/3008] Built Neutral (4.0s)
+info: Neutral.lean:203:0: 'CofiniteGoods.neutral_internals_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Neutral.lean:204:0: 'CofiniteGoods.neutral_weighted_profile_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Neutral.lean:205:0: 'CofiniteGoods.neutral_connector_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3002/3008] Built FiniteLocal (2.7s)
+info: FiniteLocal.lean:61:0: 'FiniteZeroGoods.realize_or' depends on axioms: [propext, Quot.sound]
+info: FiniteLocal.lean:62:0: 'FiniteZeroGoods.complementary_rails' depends on axioms: [propext]
+info: FiniteLocal.lean:63:0: 'FiniteZeroGoods.leading_one_neutral_module' depends on axioms: [propext]
+info: FiniteLocal.lean:64:0: 'FiniteZeroGoods.spaced_neutral_module' depends on axioms: [propext, Quot.sound]
+⚠ [3003/3008] Built FiniteGraph (3.3s)
+warning: FiniteGraph.lean:62:0: automatically included section variable(s) unused in theorem `FiniteZeroGoods.coreWeight_pos`:
+  [Fintype V]
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FiniteGraph.lean:111:25: This simp argument is unused:
+  sRole
+
+Hint: Omit it from the simp argument list.
+  simp [localClauseAdj,s̵R̵o̵l̵e̵,̵ ̲tRole, ̲roleWeight, ̲bonus]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FiniteGraph.lean:112:31: This simp argument is unused:
+  tRole
+
+Hint: Omit it from the simp argument list.
+  simp [localClauseAdj, ̲sRole,t̵R̵o̵l̵e̵,̵ ̲roleWeight, ̲bonus]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FiniteGraph.lean:147:25: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  simp [̵F̵i̵n̵t̵y̵p̵e̵.̵s̵u̵m̵_̵b̵o̵o̵l̵,̵r̵a̵i̵l̵W̵e̵i̵g̵h̵t̵,̵b̵o̵n̵u̵s̵]̵[̲r̲a̲i̲l̲W̲e̲i̲g̲h̲t̲,̲ ̲b̲o̲n̲u̲s̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: FiniteGraph.lean:157:0: 'FiniteZeroGoods.clause_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteGraph.lean:158:0: 'FiniteZeroGoods.rail_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3004/3008] Built FiniteCNF (2.9s)
+warning: FiniteCNF.lean:75:0: automatically included section variable(s) unused in theorem `FiniteZeroGoods.no_feedback`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FiniteCNF.lean:104:0: automatically included section variable(s) unused in theorem `FiniteZeroGoods.positive_read_iff`:
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: FiniteCNF.lean:226:0: 'FiniteZeroGoods.clauses_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteCNF.lean:227:0: 'FiniteZeroGoods.profile_rails' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteCNF.lean:228:0: 'FiniteZeroGoods.actual_cnf_reduction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3005/3008] Built FiniteArithmetic (2.8s)
+info: FiniteArithmetic.lean:100:0: 'FiniteZeroGoods.closed_top_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteArithmetic.lean:101:0: 'FiniteZeroGoods.leading_one_not_closed_realizes_CNF' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3006/3008] Built FiniteNorGraph (3.8s)
+warning: FiniteNorGraph.lean:48:0: automatically included section variable(s) unused in theorem `FiniteZeroGoods.nor_contribution_s`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FiniteNorGraph.lean:57:0: automatically included section variable(s) unused in theorem `FiniteZeroGoods.nor_contribution_t`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FiniteNorGraph.lean:66:0: automatically included section variable(s) unused in theorem `FiniteZeroGoods.nor_contribution_leaf`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FiniteNorGraph.lean:101:0: automatically included section variable(s) unused in theorem `FiniteZeroGoods.no_nor_feedback`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: FiniteNorGraph.lean:130:0: 'FiniteZeroGoods.nor_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteNorGraph.lean:131:0: 'FiniteZeroGoods.nor_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteNorGraph.lean:132:0: 'FiniteZeroGoods.nor_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3007/3008] Built FiniteNor (2.3s)
+info: FiniteNor.lean:94:0: 'FiniteZeroGoods.spaced_actual_cnf_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteNor.lean:95:0: 'FiniteZeroGoods.closed_spacing_at_least_three_realizes_CNF' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3008 jobs).
+replaying Graph
+replaying Weighted
+replaying Guard
+replaying Gadgets
+replaying Neutral
+replaying FiniteLocal
+replaying FiniteGraph
+replaying FiniteCNF
+replaying FiniteArithmetic
+replaying FiniteNorGraph
+replaying FiniteNor

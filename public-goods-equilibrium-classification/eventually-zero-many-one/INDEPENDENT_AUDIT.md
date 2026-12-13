@@ -1,0 +1,5 @@
+# Independent review summary
+
+A separate reviewer independently derived equivalent neutral centers in both new subclasses. For non-difference-closed support, the two equal-neighborhood blocks force the auxiliary block on and its all-or-none anti-readers off; the off center therefore receives exactly the prescribed nonzero bias plus its input count. For the progression with step d≥3, the single NOR reader and d−1 private anti-leaves force the same result at bias one. Both reviewers checked that an off center gives no feedback to its positive wires or the fresh negative anti-readers, and that the threshold N=max O tests a nonempty clause sum without restricting its weights. There is one output graph per formula and nontriviality is automatic on a nonempty leading-one graph.
+
+Primary source audit distinguishes Gilboa–Nisan's explicitly many-one Appendix A.4 from the multiple oracle calls in its +1 gadgets, and the direct 0-or-2 base in ICALP24 Theorem 3.2. The replay tests the claimed arithmetic and small graph equations, not the exact full prior 0-or-2 proof.
