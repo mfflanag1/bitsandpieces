@@ -1,0 +1,24 @@
+Potential.lean: OK
+State.lean: OK
+Trace.lean: OK
+README.md: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+replay.sh: OK
+ℹ [2999/3002] Built Potential (2.6s)
+info: Potential.lean:115:0: 'OnlinePropOne.average_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Potential.lean:116:0: 'OnlinePropOne.choose_potential_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Potential.lean:117:0: 'OnlinePropOne.slack_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3000/3002] Built State (2.6s)
+info: State.lean:136:0: 'OnlinePropOne.step_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: State.lean:137:0: 'OnlinePropOne.advance_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3001/3002] Built Trace (2.1s)
+info: Trace.lean:115:0: 'OnlinePropOne.exact_max_two_agent_guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Trace.lean:116:0: 'OnlinePropOne.two_agent_coefficient_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Trace.lean:118:0: 'OnlinePropOne.online_marks_first_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Trace.lean:119:0: 'OnlinePropOne.factor_strictly_above_19_over_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3002 jobs).
+replaying Potential
+replaying State
+replaying Trace

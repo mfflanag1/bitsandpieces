@@ -1,0 +1,5 @@
+# Independent verification
+
+A reviewer separate from the main proof independently checked the full initialization, player-specific removal of the first predicted maximum, positive normalization, convexity and both endpoints in the potential averaging, and that each term is bounded by the total. The reviewer also checked the candidate transitions and raw-versus-normalized ratio loss, and separately implemented the optimized upper frontier with the two clipped integers near the intersection of affine child constraints. For the main threshold it returned 309, 310, 311 and 312 at h=792 with respectively 100, 101, 102 and 103 rounds left; the last row has 22,248 positions.
+
+Both exact supplied Node replays use the proved slack-state recurrence; the primary enumerates every grid item, and the faster replay separately checks integer intersection optimization with 6,048 small tests. The proof is not a floating-point simulation. Optimization of the pure exponential bound is an analytic calculation, not asserted on the basis of empirical allocations. No independent formal proof checker is claimed.

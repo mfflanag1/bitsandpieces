@@ -1,0 +1,48 @@
+Aperiodic.lean: OK
+AperiodicTests.lean: OK
+Gadgets.lean: OK
+Graph.lean: OK
+Guard.lean: OK
+Neutral.lean: OK
+Weighted.lean: OK
+README.md: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+replay.sh: OK
+ℹ [2997/3004] Built Graph (2.7s)
+info: Graph.lean:49:0: 'CofiniteGoods.identical_neighbor_actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Graph.lean:50:0: 'CofiniteGoods.last_zero_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2998/3004] Built Weighted (3.6s)
+info: Weighted.lean:85:0: 'CofiniteGoods.variableBlowup_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weighted.lean:86:0: 'CofiniteGoods.fixedBlowup_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weighted.lean:87:0: 'CofiniteGoods.last_zero_nontrivial_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2999/3004] Built Aperiodic (6.7s)
+info: Aperiodic.lean:145:0: 'CofiniteGoods.aperiodic_neutral_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Aperiodic.lean:146:0: 'CofiniteGoods.arbitrarily_large_opposite_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Aperiodic.lean:147:0: 'CofiniteGoods.shifted_exact_one_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3000/3004] Built Guard (2.8s)
+info: Guard.lean:89:0: 'CofiniteGoods.guard_data_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Guard.lean:90:0: 'CofiniteGoods.guard_representative_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Guard.lean:91:0: 'CofiniteGoods.guard_guard_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3001/3004] Built Gadgets (8.8s)
+info: Gadgets.lean:58:0: 'CofiniteGoods.amo_table' depends on axioms: [propext]
+info: Gadgets.lean:59:0: 'CofiniteGoods.or_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Gadgets.lean:60:0: 'CofiniteGoods.pin_table' depends on axioms: [propext]
+info: Gadgets.lean:61:0: 'CofiniteGoods.clause_exactly_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3002/3004] Built Neutral (2.0s)
+info: Neutral.lean:203:0: 'CofiniteGoods.neutral_internals_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Neutral.lean:204:0: 'CofiniteGoods.neutral_weighted_profile_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Neutral.lean:205:0: 'CofiniteGoods.neutral_connector_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3003/3004] Built AperiodicTests (1.0s)
+info: AperiodicTests.lean:38:0: 'CofiniteGoods.simultaneous_three_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AperiodicTests.lean:39:0: 'CofiniteGoods.aperiodic_neutral_and_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AperiodicTests.lean:40:0: 'CofiniteGoods.leading_zero_implication_check' depends on axioms: [propext]
+Build completed successfully (3004 jobs).
+replaying Graph
+replaying Weighted
+replaying Guard
+replaying Gadgets
+replaying Neutral
+replaying Aperiodic
+replaying AperiodicTests
