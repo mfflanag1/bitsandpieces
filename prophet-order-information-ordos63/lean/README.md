@@ -1,6 +1,6 @@
 # Prophet ordering information: labeled rank one and an oblivious rank-two separation
 
-Private Lean companion to the Bits and Pieces research note *Prophet ordering
+Lean companion to the Bits and Pieces research note *Prophet ordering
 information: exact labeled and anonymous distinctions*. Relevant source:
 [ORdős #63, Random Order vs Worst-Case Known Order](https://ordos-problems.github.io/problems/random-order-vs-worst-case-known-order.html).
 That registry question is single choice, uniformly random unknown order versus
@@ -62,3 +62,7 @@ compiled dependencies with `lake exe cache get`. The recorded clean replay
 reused only pinned third-party dependencies, built all local modules, and
 then kernel-replayed each independently of the build. The exact finite
 checks use `decide +kernel`, not `native_decide`.
+
+`VERIFICATION.log` is the recorded replay. Its `README.md: OK` line refers to
+the earlier wording of this file, whose first line was edited for the
+preprint release. No Lean source changed.

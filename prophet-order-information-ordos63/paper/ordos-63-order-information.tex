@@ -1,0 +1,323 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.06in,top=1.02in,bottom=1.05in,headheight=15pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,newtxmath,microtype}
+\usepackage{booktabs,array,enumitem,xcolor,fancyhdr}
+\usepackage{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\definecolor{ink}{HTML}{123252}
+\definecolor{accent}{HTML}{00645C}
+\hypersetup{pdftitle={Unknown random order against the worst announced order: two readings of ORdos Problem 63},
+pdfauthor={Maxwell Flanagan},colorlinks=true,citecolor=accent,linkcolor=accent,urlcolor=accent,bookmarksnumbered}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Maxwell Flanagan}
+\fancyhead[R]{\small\color{ink}Two readings of ORd\H{o}s Problem 63}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyfoot[C]{\small\thepage}
+\setlist{leftmargin=1.65em,itemsep=3pt,topsep=5pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{20}{24}\selectfont\bfseries\color{ink} Unknown random order against\\[3pt] the worst announced order:\\[3pt] two readings of ORd\H{o}s Problem 63\par}
+\vspace{11pt}
+{\large Maxwell Flanagan\par}
+\vspace{3pt}
+{\small Preprint 1, 13 December 2026}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+\noindent
+Problem 63 of the ORd\H{o}s catalogue, attributed to course notes of Will Ma, asks whether a decision maker who may keep one of several independent nonnegative values with known laws can do worse under an unknown uniformly random arrival order than under the worst order announced in advance. The catalogue's statement does not say whether the decision maker sees which variable is arriving. We answer both readings. If the identity is shown, random order is never worse: one threshold rule guarantees the worst announced-order value against every order, including orders chosen adaptively. If only the value is shown, random order can be strictly worse: two two-point variables give $15/8$ against $2$. For two variables with positive worst announced-order value, the hidden-identity value exceeds $7/8$ of that benchmark. The constant $7/8$ is sharp. We could not consult the original notes, so which reading was intended is unresolved. Separately, with two acceptances and identities shown, an unknown order drawn by an oblivious adversary can be strictly worse than the worst announced order, $189/16$ against $95/8$. That example concerns an adversarial order. Under the uniform order the same instance gives $293/24$, which is larger. A Lean~4 development checks the identity-shown theorem for finitely supported laws and the two-acceptance example. It does not cover the hidden-identity results. This note is AI-assisted and has not been refereed.
+\end{abstract}
+
+\section{The problem and two readings of it}
+
+\paragraph{Setting.}
+Let $X_1,\dots,X_n$ be independent nonnegative integrable random variables with known laws. They arrive one at a time. At each arrival the decision maker sees the value, and accepts or rejects it irrevocably. At most one value may be accepted, and the payoff is the accepted value, or zero if none is accepted.
+
+\paragraph{Announced order.}
+Suppose an order $\sigma=(\sigma_1,\dots,\sigma_n)$ of the indices is announced before the first arrival. By backward induction the optimal expected payoff is
+\[
+ V(\sigma)=v_1,\qquad v_{n+1}=0,\qquad v_k=\E\max\bigl(X_{\sigma_k},\,v_{k+1}\bigr)\quad(1\le k\le n),
+\]
+and no policy, randomized or dependent on the past, does better. Let $W=\min_\sigma V(\sigma)$ be the value under the worst announced order.
+
+\paragraph{Unknown uniform order.}
+Now let $\sigma$ be uniform over the $n!$ orders, independent of the values and not announced. Two information models are possible.
+\begin{itemize}
+ \item[\textbf{(L)}] \emph{Labels shown.} At the $k$th arrival the decision maker sees the index $\sigma_k$ and the value $X_{\sigma_k}$.
+ \item[\textbf{(H)}] \emph{Labels hidden.} At the $k$th arrival the decision maker sees only the value $X_{\sigma_k}$.
+\end{itemize}
+In both models the decision maker knows the $n$ laws and remembers everything already seen. Write $U_{\mathrm L}$ and $U_{\mathrm H}$ for the optimal expected payoffs. Clearly $U_{\mathrm H}\le U_{\mathrm L}$. When the order is announced the index of every arrival is known in either model, so $W$ is the benchmark for both.
+
+\paragraph{The problem.}
+The catalogue \cite{ordos63} states the open problem as follows: ``Decide whether unknown uniformly random order is always at least as good as the worst deterministic order revealed in advance, in the single-choice product-distribution prophet model.'' In the notation above the question is whether $U\ge W$ for every instance.
+
+\paragraph{Results.}
+\begin{enumerate}
+ \item \emph{Labels shown} (\cref{thm:labelled}). $U_{\mathrm L}\ge W$ for every instance. One threshold rule earns at least $W$ against every order, even an order chosen step by step by an adversary who sees the past, and no rule guarantees more.
+ \item \emph{Labels hidden} (\cref{prop:hidden,thm:twohidden}). For $X$ uniform on $\{1,3\}$ and $Y$ uniform on $\{0,1\}$, $W=2$ and $U_{\mathrm H}=15/8$. For every instance with two variables and $W>0$, $U_{\mathrm H}>\tfrac78W$, and the constant $7/8$ cannot be improved. This two-variable guarantee need not extend to three variables. The accompanying multi-item supplement gives a counterexample.
+ \item \emph{Two acceptances, a different order model} (\cref{prop:two}). With labels shown and two acceptances allowed, an unknown order drawn from two fixed orders can be strictly worse than the worst announced order. The same instance is not a counterexample for the uniform order.
+\end{enumerate}
+
+\paragraph{Which reading is intended is unresolved.}
+The catalogue writes the random-order value as $\E_\sigma\E_{V\sim F}[\mathrm{ALG}^\pi(\sigma(V))]$, ``optimized over order-unaware policies $\pi$''. The formula applies $\pi$ to the permuted values and does not say whether $\pi$ also sees the index $\sigma_k$ at step $k$. Reading (H) takes the formula literally. Reading (L) takes ``order-unaware'' to mean only that the order is not announced.
+
+Both models occur in the literature. Giambartolomei, Mallmann-Trenn and Saona \cite[\S1.4]{gms} call them \emph{undisclosed} (or anonymous) and \emph{disclosed} (or personalised) random order, and remark that the distinction is usually left implicit. They describe the undisclosed model as the original one of \cite{ehlm}, and the disclosed model as the one most recent work refers to. Their benchmark is the expected maximum, not $W$, so their bounds do not bear on Problem 63.
+
+The catalogue attributes the problem to ``Will Ma's Online Resource Allocation course notes, Appendix C, Open Problems about Prophet Inequalities, Problem 6, Equation (C.1)''. As accessed on 13 December 2026 the entry gives no link to the notes and no quotation, and carries the tag ``check-source''. The ten lecture files on the author's public teaching page \cite{ma} contain no Appendix C and no equation (C.1). This note therefore works from the catalogue's wording alone. If the original statement fixes the information model, only the corresponding result here applies to it. If it differs from the catalogue's paraphrase in some other way, neither result may apply.
+
+\paragraph{Related work and credit.}
+The catalogue identifies the unknown uniform order with the prophet secretary model of Esfandiari, Hajiaghayi, Liaghat and Monemizadeh \cite{ehlm}. Ezra, Feldman, Gravin and Tang \cite{efgt} compare an order-unaware policy with the announced-order optimum for the same order. Here the comparison is with the minimum of that optimum over orders, so their bounds do not decide the question. Bubna and Chiplunkar \cite{bc} compare the competitive ratios available under the best order and under a random order, which is again a different quantity. We did not search the literature beyond the references of the catalogue entry and these papers. The argument for \cref{thm:labelled} is short and may be known. No priority is claimed.
+
+\section{Labels shown: random order is never worse}
+
+For a set $S$ of indices let $W(S)$ be the minimum of $V$ over the orders of $S$, for the problem with the variables $X_i$, $i\in S$, only. Thus $W=W(\{1,\dots,n\})$.
+
+\begin{lemma}\label[lemma]{lem:bellman}
+$W(\varnothing)=0$, and for nonempty $S$,
+\[
+ W(S)=\min_{i\in S}\,\E\max\bigl(X_i,\,W(S\setminus\{i\})\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+For an order that begins with $i$ and continues with an order $\tau$ of $S\setminus\{i\}$, the value is $\E\max(X_i,V(\tau))$. The function $t\mapsto\E\max(X_i,t)$ is nondecreasing, so the minimum over $\tau$ is $\E\max(X_i,W(S\setminus\{i\}))$. Now minimize over $i$.
+\end{proof}
+
+A \emph{causal order chooser} picks the index of the first arrival, and after each arrival picks the next index among those not yet exposed. Its choice may depend on the indices and values exposed so far and on its own randomness. It has no information about the values not yet exposed. A fixed order is a causal order chooser. So is the uniformly random order.
+
+The \emph{threshold rule} is the following policy for model (L). When index $i$ arrives, let $S$ be the set of indices not exposed before this arrival, so that $i\in S$. Accept if and only if $X_i\ge W(S\setminus\{i\})$.
+
+\begin{theorem}\label{thm:labelled}
+In model (L):
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item against every causal order chooser, the threshold rule has expected payoff at least $W$;
+ \item there is a fixed order against which no policy has expected payoff more than $W$, even a randomized policy that is told the order.
+\end{enumerate}
+Consequently $U_{\mathrm L}\ge W$, and the value of the problem against an adversarially chosen unannounced order is exactly $W$.
+\end{theorem}
+
+\begin{proof}
+(a) We show by induction on $|S|$ that, from any moment at which the unexposed set is $S$ and nothing has been accepted, the conditional expected payoff of the threshold rule is at least $W(S)$, whatever the chooser does. For $S=\varnothing$ there is nothing to prove. Let $S$ be nonempty and suppose the chooser exposes $i\in S$. The chooser has used only exposed values, so given the past the variable $X_i$ has its original law and the other unexposed variables remain independent with their original laws. If $X_i\ge W(S\setminus\{i\})$ the rule collects $X_i$. Otherwise it continues from the unexposed set $S\setminus\{i\}$ and, by the induction hypothesis, collects at least $W(S\setminus\{i\})$ in conditional expectation. The conditional expected payoff is therefore at least $\E\max(X_i,W(S\setminus\{i\}))$, which is at least $W(S)$ by \cref{lem:bellman}. If the chooser randomizes over $i$, average.
+
+(b) Let $\sigma^*$ minimize $V$. A policy facing $\sigma^*$, told the order or not, is a policy for the announced-order problem with order $\sigma^*$, so its expected payoff is at most $V(\sigma^*)=W$.
+
+The uniform order is a causal order chooser, so (a) gives $U_{\mathrm L}\ge W$. Parts (a) and (b) together give the value against an adversarial order.
+\end{proof}
+
+\begin{remark}\label[remark]{rem:uses}
+The threshold rule uses the set of indices still to come and not their order. In the announced-order problem the optimal threshold at step $k$ is the continuation value $v_{k+1}$ of the actual suffix. The rule replaces it by the continuation value of the worst suffix. This is possible because the continuation value is a single number and $\E\max(X_i,t)$ is monotone in it. \Cref{prop:two} shows that the argument fails once the continuation value has two components.
+\end{remark}
+
+\begin{remark}[Two variants]\label[remark]{rem:variants}
+The same proof covers two other constraints. Neither is formalized.
+
+\emph{Disjoint blocks.} Suppose the indices are partitioned into blocks and one value may be accepted from each block. The payoff is a sum over blocks, and the variables of other blocks are independent of a given block. For an announced order the optimal value is therefore the sum of the single-choice values of the restrictions of the order to the blocks, and it is minimized by concatenating minimizing orders of the blocks. Running the threshold rule separately in each block guarantees the sum of the block minima against every causal order chooser.
+
+\emph{All but one.} Suppose $n-1$ of the $n$ values may be accepted. Once one value has been rejected the rest are accepted, and their expected total $M(S)=\sum_{i\in S}\E X_i$ does not depend on the order. Before any rejection, an order beginning with $i$ and continuing with $\tau$ has value $\E\max(X_i+V(\tau),\,M(S\setminus\{i\}))$, which is monotone in the single number $V(\tau)$. The lemma and the theorem go through with the rule ``accept $i$ if and only if $X_i+W(S\setminus\{i\})\ge M(S\setminus\{i\})$''.
+\end{remark}
+
+\section{Labels hidden: random order can be strictly worse}
+
+\begin{proposition}\label[proposition]{prop:hidden}
+Let $X$ be uniform on $\{1,3\}$ and $Y$ uniform on $\{0,1\}$, independent. Then $V(X,Y)=V(Y,X)=2$, so $W=2$, while $U_{\mathrm H}=15/8$.
+\end{proposition}
+
+\begin{proof}
+If $X$ is announced first, $V=\E\max(X,\E Y)=\E\max(X,\tfrac12)=2$. If $Y$ is announced first, $V=\E\max(Y,\E X)=\E\max(Y,2)=2$.
+
+In model (H) with uniform order the second arrival is always accepted when the first was rejected, because values are nonnegative. The only decision is whether to accept the first value $v$. Its distribution and the conditional expected value of continuing are as follows.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+first value $v$ & probability & what it reveals & value of continuing\\
+\midrule
+$0$ & $1/4$ & $Y$ came first & $\E X=2$\\
+$3$ & $1/4$ & $X$ came first & $\E Y=1/2$\\
+$1$ & $1/2$ & $X$ or $Y$, equally likely & $\tfrac12\cdot\tfrac12+\tfrac12\cdot 2=5/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The best decisions are to continue after $0$, stop at $3$ and continue after $1$. The expected payoff is $\tfrac14\cdot2+\tfrac14\cdot3+\tfrac12\cdot\tfrac54=15/8$. The payoff is linear in the acceptance probabilities, so randomizing does not help.
+\end{proof}
+
+\begin{remark}
+With labels shown the same instance has $U_{\mathrm L}=2$: accept $X$ whenever it arrives. The loss of $1/8$ comes from the value $1$, which does not reveal its source. Announcing the order would reveal it. The example does not contradict \cref{thm:labelled}, and it is not a statement about the prophet secretary model with identities shown.
+\end{remark}
+
+For two variables the loss from hiding the labels can be computed exactly. The statement allows a biased order, which costs nothing in the proof.
+
+\begin{theorem}\label{thm:twohidden}
+Let $n=2$, write $X=X_1$ and $Y=X_2$, and let $0<p<1$. Suppose $X$ arrives first with probability $p$ and $Y$ first with probability $1-p$, independently of the values, and that labels are hidden. Let $R_p$ be the optimal expected payoff, so that $R_{1/2}=U_{\mathrm H}$, and put
+\[
+ \delta_p=\frac{p(1-p)}{\bigl(\sqrt p+\sqrt{1-p}\bigr)^2}.
+\]
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item If $W>0$ then $R_p>(1-\delta_p)\,W$.
+ \item For every $\varepsilon\in(0,1)$ there are laws with $W>0$ and $R_p=\bigl(1-(1-\varepsilon)\delta_p\bigr)W$.
+\end{enumerate}
+In particular $\delta_{1/2}=1/8$: for two variables under the uniform order $U_{\mathrm H}>\tfrac78W$ whenever $W>0$, and $7/8$ cannot be replaced by a larger constant.
+\end{theorem}
+
+\begin{proof}
+\emph{Normalization.} Exchanging $(X,p)$ with $(Y,1-p)$ changes neither the problem nor $\delta_p$, so we may assume $\E X\le\E Y$. If $\E Y=0$ then $W=0$. Otherwise multiply both variables by $1/\E Y$, which multiplies $R_p$ and $W$ by the same factor. So let $\E Y=1$ and $t=\E X\in[0,1]$. The announced-order values are $U=\E\max(X,1)$ when $X$ is first and $V=\E\max(Y,t)$ when $Y$ is first. Both are at least $1$, so $W=\min(U,V)\ge1$.
+
+\emph{The loss as a measure.} Values are nonnegative, so the second arrival is accepted whenever the first was rejected. A policy is therefore a measurable function $a\colon[0,\infty)\to[0,1]$, where $a(x)$ is the probability of accepting a first value $x$. Rejecting the first value always pays $p\,\E Y+(1-p)\,\E X=p+(1-p)t$. Accepting a first value $x$ instead of rejecting it changes the expected payoff by $x-1$ if that value is $X$, because $Y$ is independent of $X$ with mean $1$, and by $x-t$ if it is $Y$. Let $P$ and $Q$ be the laws of $X$ and $Y$, let $\nu=P+Q$, and let $f=dP/d\nu$ and $g=dQ/d\nu$. The payoff of $a$ is
+\[
+ p+(1-p)t+\int a\,(\alpha+\beta)\,d\nu,\qquad \alpha(x)=p\,(x-1)\,f(x),\quad \beta(x)=(1-p)\,(x-t)\,g(x),
+\]
+so $R_p=p+(1-p)t+\int(\alpha+\beta)^+\,d\nu$. If the label of the first arrival were shown, the two terms could be optimized separately, with value
+\[
+ L=p+(1-p)t+\int\bigl(\alpha^++\beta^+\bigr)\,d\nu=pU+(1-p)V\ \ge\ W .
+\]
+For real numbers $c,d$ the difference $c^++d^+-(c+d)^+$ equals $\min(|c|,|d|)$ when $c$ and $d$ have opposite strict signs and is zero otherwise. Since $t\le1$, the numbers $\alpha(x)$ and $\beta(x)$ have opposite strict signs only if $t<x<1$, where $\alpha\le0\le\beta$. Hence
+\[
+ M:=L-R_p=\int_{(t,1)}\min\bigl(p\,(1-x)\,f(x),\ (1-p)\,(x-t)\,g(x)\bigr)\,d\nu(x).
+\]
+Let $m$ be the measure on $(t,1)$ with this density, so that $M$ is its total mass. If $M=0$ then $R_p=L\ge W>(1-\delta_p)W$ and (a) holds. Assume $M>0$ from now on.
+
+\emph{Two moment bounds.} On $(t,1)$ we have $dm\le p\,(1-x)\,dP$ and $dm\le(1-p)\,(x-t)\,dQ$. Therefore
+\[
+ \int\frac{x}{1-x}\,dm\le p\int_{(t,1)}x\,dP\le p\,t,\qquad \int\frac{1}{x-t}\,dm\le(1-p)\,Q\bigl((t,1)\bigr)\le1-p .
+\]
+
+\emph{Jensen and Cauchy--Schwarz.} Let $w=M^{-1}\int x\,dm$, a point of $(t,1)$. The functions $x/(1-x)$ and $1/(x-t)$ are strictly convex on $(t,1)$, so Jensen's inequality for the probability measure $m/M$ gives
+\[
+ M\le A(t):=\frac{p\,t\,(1-w)}{w}\qquad\text{and}\qquad M\le B(t):=(1-p)\,(w-t).
+\]
+For fixed $w$ the first bound increases strictly in $t$ and the second decreases strictly. They agree at $t^*=(1-p)w^2/\bigl(p(1-w)+(1-p)w\bigr)$, so $\min(A(t),B(t))\le A(t^*)=B(t^*)$ for every $t$, and
+\[
+ M\le A(t^*)=\frac{p(1-p)\,w(1-w)}{p(1-w)+(1-p)w}=\frac{p(1-p)}{\dfrac{p}{w}+\dfrac{1-p}{1-w}}\le\delta_p .
+\]
+The last step is the Cauchy--Schwarz inequality $\bigl(\tfrac pw+\tfrac{1-p}{1-w}\bigr)\bigl(w+(1-w)\bigr)\ge\bigl(\sqrt p+\sqrt{1-p}\bigr)^2$.
+
+\emph{Strictness.} Suppose $M=\delta_p$. Then $\min(A(t),B(t))=A(t^*)$, which forces $t=t^*$ and $M=B(t)$, that is $M/(w-t)=1-p$. So equality holds throughout
+\[
+ \frac{M}{w-t}\le\int\frac{1}{x-t}\,dm\le(1-p)\,Q\bigl((t,1)\bigr)\le1-p .
+\]
+Equality in Jensen's inequality for a strictly convex function means that $m$ is concentrated at the single point $w$. Equality in the other two steps means that $Q((t,1))=1$ and $dm=(1-p)(x-t)\,dQ$ on $(t,1)$. Since $x-t>0$ there, $Q$ is concentrated at $w$ as well, so $\E Y=w<1$. This contradicts $\E Y=1$. Hence $M<\delta_p$, and
+\[
+ R_p=L-M\ge W-M>W-\delta_p\ge(1-\delta_p)\,W ,
+\]
+because $W\ge1$. This proves (a).
+
+\emph{Sharp examples.} Put $u=\sqrt p$, $v=\sqrt{1-p}$, $w=u/(u+v)$ and $t=uv/(u+v)^2$, so that $w-t=u^2/(u+v)^2>0$. Let $X$ equal $w$ with probability $v/(u+v)$ and $0$ otherwise. Independently let $Y$ equal $w$ with probability $1-\varepsilon$ and $w+(1-w)/\varepsilon$ with probability $\varepsilon$. Then $\E X=t$ and $\E Y=1$. Since $X\le w<1$ we get $U=1$, and since $Y\ge w>t$ we get $V=\E Y=1$. So $W=L=1$. The larger atom of $Y$ exceeds $1$, so the only point of $(t,1)$ charged by both laws is $w$, where
+\[
+ p\,(1-w)\,P\{w\}=\frac{u^2v^2}{(u+v)^2}=\delta_p\qquad\text{and}\qquad(1-p)\,(w-t)\,Q\{w\}=(1-\varepsilon)\,\delta_p .
+\]
+Hence $M=(1-\varepsilon)\delta_p$ and $R_p=1-(1-\varepsilon)\delta_p$, which is (b).
+\end{proof}
+
+\begin{remark}\label[remark]{rem:twohidden}
+For $p=1/2$ the sharp examples are rational: $X$ is uniform on $\{0,\tfrac12\}$, $Y$ equals $\tfrac12$ with probability $1-\varepsilon$ and $\tfrac12+\tfrac1{2\varepsilon}$ otherwise, and $U_{\mathrm H}=\tfrac78+\tfrac\varepsilon8$ against $W=1$. In the instance of \cref{prop:hidden}, after exchanging the two variables and halving the values, $m$ is one atom of mass $1/16$ at the value $\tfrac12$, which gives the ratio $15/16$ found there. The argument is specific to two variables, where the only decision is whether to accept the first value. We make no claim for three or more variables with hidden labels.
+\end{remark}
+
+\section{Two acceptances: a different order model}
+
+This section is separate from Problem 63. It allows two acceptances, shows labels, and takes the unknown order from an oblivious adversary instead of the uniform distribution.
+
+Let $A$, $B$ and $C$ be independent and uniform on $\{4,6\}$, $\{5,7\}$ and $\{4,7\}$, and let $X=11/2$ be constant. At most two values may be accepted and the payoff is their sum. For an announced order the optimal values $V_1,V_2$ with one or two acceptances remaining are computed backwards from $V_1=V_2=0$: when the variable $Z$ is prepended,
+\[
+ V_2\leftarrow\E\max(V_2,\;Z+V_1),\qquad V_1\leftarrow\E\max(V_1,\;Z).
+\]
+
+\begin{proposition}\label[proposition]{prop:two}
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item Over the $24$ announced orders the least optimal value is $95/8$. It is attained by the orders $XABC$ and $XBAC$ and by no other.
+ \item Let the order be $XABC$ or $XBAC$ with probability $1/2$ each, not announced. Every policy has expected payoff at most $189/16<95/8$, even a randomized policy that is told the remaining order immediately after its decision on $X$. Hence for every such policy at least one of the two fixed orders yields at most $189/16$.
+ \item Under the unannounced uniform order with labels shown, the optimal expected payoff is $293/24>95/8$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) The table lists the optimal values multiplied by $32$. Each row fixes the first variable, and the columns list the six orders of the other three in lexicographic order. For example the first row reads $ABCX$, $ABXC$, $ACBX$, $ACXB$, $AXBC$, $AXCB$. The minimum is $380/32=95/8$, at $XABC$ and $XBAC$.
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+first & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+$A$ & 398 & 384 & 400 & 396 & 384 & 392\\
+$B$ & 398 & 384 & 400 & 396 & 384 & 392\\
+$C$ & 402 & 396 & 402 & 396 & 392 & 392\\
+$X$ & 380 & 384 & 380 & 384 & 384 & 384\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(b) For the suffix $ABC$ the recursion gives $(V_1,V_2)=(50/8,\,95/8)$. For $BAC$ it gives $(51/8,\,94/8)$. In both orders the first arrival is $X$ with value $11/2$, so the decision on $X$ cannot depend on the order. If $X$ is accepted, one acceptance remains and the best conditional values are $11/2+50/8=94/8$ and $11/2+51/8=95/8$. If $X$ is rejected they are $95/8$ and $94/8$. Either way the average over the two orders is $189/16$, and so is any mixture of the two decisions.
+
+(c) With labels shown and a uniform order the state is the set $S$ of unexposed variables and the number $k$ of acceptances left, and
+\[
+ U(S,k)=\frac1{|S|}\sum_{i\in S}\E\max\bigl(U(S\setminus\{i\},k),\;X_i+U(S\setminus\{i\},k-1)\bigr),
+\]
+with $U(\varnothing,k)=U(S,0)=0$. Evaluating gives $U(\{A,B,C,X\},2)=293/24$.
+\end{proof}
+
+\begin{remark}[What this does and does not show]
+Part (b) shows that \cref{thm:labelled}(a) fails for two acceptances: no policy guarantees the worst announced-order value against every unannounced order. The reason is visible in the proof. The continuation value has two components and no suffix minimizes both: $ABC$ is worse with one acceptance left and $BAC$ is worse with two.
+
+Part (c) shows that this instance is \emph{not} a counterexample to the two-acceptance analogue of Problem 63, which concerns the uniform order. We make no claim about that analogue. The number $189/16$ is an upper bound for one particular mixture of orders. It is not claimed to be the value of the game against an adversarial unannounced order.
+\end{remark}
+
+\section{What the Lean development checks}
+
+The folder \code{lean/} contains six Lean~4 files (Lean 4.32.2 with a pinned Mathlib). They use only the standard axioms \code{propext}, \code{Classical.choice} and \code{Quot.sound}. All declarations are in the namespace \code{ProphetOrder}.
+
+\paragraph{The formal model.}
+A law is a finite list of atoms, each a weight and a value, with nonnegative weights that sum to one and nonnegative values. Expectation is the finite weighted sum. The scalars are any linearly ordered commutative semiring that is a strict ordered ring, and the real numbers where policies randomize. An order chooser (\code{CausalOrder}) is a tree: it names an unexposed index, and its continuation depends on the value drawn. A policy for model (L) maps the list of indices and values seen so far, the unexposed set, the arriving index and its value to an acceptance probability (\code{RealHistoryPolicy}).
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.45\textwidth}>{\raggedright\arraybackslash}p{0.50\textwidth}@{}}
+\toprule
+Declaration & Statement\\
+\midrule
+\code{known\_rule\_le}, \code{known\_rule\_optimal\_value} & for an announced order the recursion for $V$ bounds every rule and is attained by a threshold rule\\
+\code{knownWorst\_step\_le}, \code{knownWorst\_step\_attained} & \cref{lem:bellman}\\
+\code{causal\_threshold\_guarantees} & \cref{thm:labelled}(a) for deterministic order choosers\\
+\code{labeled\_random\_history\_minimax} & \cref{thm:labelled}(a) and (b) against policies that randomize and use the whole past\\
+\code{labeled\_schedule\_lottery} & the guarantee of (a) for any finite mixture of order choosers\\
+\code{Four.real\_worst\_known\_value} & \cref{prop:two}(a): every order has value at least $95/8$, and $XABC$ attains it\\
+\code{Four.real\_suffix\_exact} & the four suffix values in the proof of \cref{prop:two}(b)\\
+\code{Four.hidden\_first\_policy\_obstruction}, \code{Four.real\_some\_oblivious\_suffix\_loses} & \cref{prop:two}(b)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Not formalized.}
+\begin{itemize}
+ \item Laws that are not finitely supported. The written proof of \cref{thm:labelled} covers integrable laws. The Lean statement covers finite lists of atoms.
+ \item The inequality $U_{\mathrm L}\ge W$ as a separate statement. The uniform order is the equal mixture of the $n!$ fixed orders, to which \code{labeled\_schedule\_lottery} applies. That instance is not written out in Lean.
+ \item \Cref{prop:hidden} and \cref{thm:twohidden}. No Lean file models hidden labels. The value $15/8$ and instances of \cref{thm:twohidden} are checked by exact enumeration in \code{check\_examples.py}. The theorem itself has a written proof only.
+ \item \Cref{prop:two}(c), the claim in (a) that only two orders attain the minimum, and \cref{rem:variants}.
+ \item In \cref{prop:two}(b) the Lean policy is given a separate continuation rule for each of the two suffixes and each first decision. That is more information than an order-unaware policy has, so the bound applies to such policies. The passage from an arbitrary policy to this form is by reading and is not a Lean statement.
+\end{itemize}
+
+\section{Computations}
+
+\code{replay.cjs} (Node.js) recomputes the $24$ announced-order values, the two suffix vectors and the uniform value $293/24$ in integer arithmetic. \code{check\_examples.py} (Python~3, rational arithmetic) was written for this release, independently of \code{replay.cjs}. It recomputes the same numbers and the table above, computes $U_{\mathrm H}=15/8$ by backward induction over the tree of observed values, and tests \cref{lem:bellman} and \cref{thm:labelled}(a) on $400$ random instances with at most five variables, taking the minimum over all adaptive order choosers. For \cref{thm:twohidden} it checks the sharp examples exactly at $p=1/2$ and at three biased values of $p$ whose square roots are rational, and tests the strict bound and the formula for the loss on random instances with small supports, computing $R_p$ by enumerating every acceptance rule. The folder \code{anonymous-two-item-sharp/} has its own \code{replay.cjs}, which checks the same theorem on a grid of laws at five biases. These are checks of examples and tests. The proofs do not depend on them.
+
+\section*{Authorship, AI use and review}
+
+Maxwell Flanagan directed the work. It was produced with AI assistance. The README of the collection that hosts this folder names the tools used across the collection (Anthropic Claude, OpenAI Codex, Google Gemini); the split for this folder is not recorded here. For this release Claude Code (Anthropic) typeset this note from \code{PROOF.md}, rechecked each proof and each number, wrote \code{check\_examples.py} and the Lean-scope section against the Lean files, and replayed the Lean build. OpenAI Codex clarified the positive benchmark condition and checked the separate multi-item supplement. No human specialist has refereed the argument. \Cref{thm:twohidden} and its proof follow \code{anonymous-two-item-sharp/PROOF.md}, which was added to the folder on 13 December 2026; the proof was rechecked and rewritten here. \code{PROOF.md} also contains a paragraph on the neighbouring Problem 64 of the catalogue. It is not part of this note.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{ordos63} ORd\H{o}s Problems, Problem 63, \emph{Is unknown uniformly random order ever worse than worst-case known order?} \url{https://ordos-problems.github.io/problems/random-order-vs-worst-case-known-order.html}, accessed 13 December 2026.
+\bibitem{ma} W.~Ma, \emph{10 Lectures on Online and Data-driven Algorithms}, lecture notes linked from \url{https://willma353.github.io/teaching.html}, accessed 13 December 2026.
+\bibitem{ehlm} H.~Esfandiari, M.~Hajiaghayi, V.~Liaghat and M.~Monemizadeh, \emph{Prophet Secretary}, arXiv:1507.01155.
+\bibitem{efgt} T.~Ezra, M.~Feldman, N.~Gravin and Z.~G.~Tang, \emph{``Who Is Next in Line?'' On the Significance of Knowing the Arrival Order in Bayesian Online Settings}, arXiv:2202.09215.
+\bibitem{bc} A.~Bubna and A.~Chiplunkar, \emph{Prophet Inequality: Order selection beats random order}, arXiv:2211.04145.
+\bibitem{gms} G.~Giambartolomei, F.~Mallmann-Trenn and R.~Saona, \emph{Prophet Inequalities: Separating Random Order from Order Selection}, arXiv:2304.04024.
+\end{thebibliography}
+\end{document}
