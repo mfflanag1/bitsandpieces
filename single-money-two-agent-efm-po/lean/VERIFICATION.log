@@ -1,0 +1,50 @@
+Above.lean: OK
+Below.lean: OK
+Closure.lean: OK
+Fairness.lean: OK
+Model.lean: OK
+Rates.lean: OK
+README.md: OK
+lean-toolchain: OK
+lakefile.toml: OK
+lake-manifest.json: OK
+replay.sh: OK
+ℹ [2997/3003] Built Model (2.5s)
+info: Model.lean:149:0: 'OneMoney.fixed_partition_ef_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Model.lean:150:0: 'OneMoney.surplus_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Model.lean:151:0: 'OneMoney.ef_exists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2998/3003] Built Above (1.9s)
+info: Above.lean:71:0: 'OneMoney.ef_implies_efm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Above.lean:72:0: 'OneMoney.dominating_integral_po' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Above.lean:73:0: 'OneMoney.above_threshold_ef_po' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2999/3003] Built Below (2.6s)
+info: Below.lean:131:0: 'OneMoney.oriented_tiebreak' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Below.lean:132:0: 'OneMoney.positive_item_ge_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Below.lean:133:0: 'OneMoney.endpoint_integral_po' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Below.lean:134:0: 'OneMoney.below_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3000/3003] Built Closure (2.4s)
+info: Closure.lean:101:0: 'OneMoney.swap_efm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Closure.lean:102:0: 'OneMoney.swap_po_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Closure.lean:103:0: 'OneMoney.below_threshold_fixed_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Closure.lean:104:0: 'OneMoney.exists_efm_integral_po' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3001/3003] Built Rates (1.9s)
+info: Rates.lean:103:0: 'OneMoney.raw_ef_iff_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rates.lean:104:0: 'OneMoney.raw_efm_iff_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rates.lean:105:0: 'OneMoney.raw_po_iff_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rates.lean:106:0: 'OneMoney.raw_ef_exists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rates.lean:107:0: 'OneMoney.raw_above_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rates.lean:108:0: 'OneMoney.raw_below_threshold_fixed_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rates.lean:109:0: 'OneMoney.raw_exists_efm_integral_po' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3002/3003] Built Fairness (2.4s)
+info: Fairness.lean:140:0: 'OneMoney.efm_iff_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fairness.lean:141:0: 'OneMoney.endpoint_efxm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fairness.lean:142:0: 'OneMoney.exists_efxm_integral_po' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fairness.lean:143:0: 'OneMoney.raw_efxm_iff_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fairness.lean:144:0: 'OneMoney.raw_exists_efxm_integral_po' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3003 jobs).
+replaying Model
+replaying Above
+replaying Below
+replaying Closure
+replaying Rates
+replaying Fairness

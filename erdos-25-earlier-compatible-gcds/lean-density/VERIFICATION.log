@@ -1,0 +1,87 @@
+Anchor.lean: OK
+Assembly.lean: OK
+Contraction.lean: OK
+Footprint.lean: OK
+Limit.lean: OK
+Logarithmic.lean: OK
+Moment.lean: OK
+Period.lean: OK
+Tail.lean: OK
+Transport.lean: OK
+README.md: OK
+lean-toolchain: OK
+lakefile.toml: OK
+lake-manifest.json: OK
+replay.sh: OK
+ℹ [2997/3007] Built Contraction (2.3s)
+info: Contraction.lean:121:0: 'EarlierGCD.earlierGCD_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Contraction.lean:122:0: 'EarlierGCD.compatible_iff_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Contraction.lean:123:0: 'EarlierGCD.eligible_affine' depends on axioms: [propext, Quot.sound]
+info: Contraction.lean:124:0: 'EarlierGCD.normalized_quotient' depends on axioms: [propext, Quot.sound]
+ℹ [2998/3007] Built Moment (2.7s)
+info: Moment.lean:288:0: 'EarlierGCD.card_activated' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Moment.lean:289:0: 'EarlierGCD.earlier_fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Moment.lean:290:0: 'EarlierGCD.earlier_row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Moment.lean:291:0: 'EarlierGCD.mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Moment.lean:292:0: 'EarlierGCD.energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Moment.lean:293:0: 'EarlierGCD.mass_eq_deleted' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Moment.lean:294:0: 'EarlierGCD.finite_bounds_from_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Moment.lean:295:0: 'EarlierGCD.finite_support_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2999/3007] Built Period (2.0s)
+info: Period.lean:231:0: 'EarlierGCD.residueSet_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Period.lean:232:0: 'EarlierGCD.pair_mul_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Period.lean:233:0: 'EarlierGCD.cycle_sum_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Period.lean:234:0: 'EarlierGCD.cycle_sum_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Period.lean:235:0: 'EarlierGCD.finite_periodic_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Period.lean:236:0: 'EarlierGCD.finite_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3000/3007] Built Footprint (2.4s)
+info: Footprint.lean:205:0: 'EarlierGCD.footprint_card_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Footprint.lean:206:0: 'EarlierGCD.footprint_period_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Footprint.lean:207:0: 'EarlierGCD.deleted_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Footprint.lean:208:0: 'EarlierGCD.finite_prefix_natural_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3001/3007] Built Tail (2.4s)
+info: Tail.lean:315:0: 'EarlierGCD.coprime_slice_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tail.lean:316:0: 'EarlierGCD.coprime_fraction_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tail.lean:317:0: 'EarlierGCD.rowsFraction_rough_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tail.lean:318:0: 'EarlierGCD.finite_rough_footprints_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tail.lean:319:0: 'EarlierGCD.rough_sup_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tail.lean:320:0: 'EarlierGCD.deletedBy_finite_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3002/3007] Built Transport (1.9s)
+info: Transport.lean:121:0: 'EarlierGCD.finite_rows_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transport.lean:122:0: 'EarlierGCD.uniform_cutoff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transport.lean:123:0: 'EarlierGCD.uniform_rough_cutoff_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3003/3007] Built Anchor (2.0s)
+info: Anchor.lean:247:0: 'EarlierGCD.rowsFraction_union_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Anchor.lean:248:0: 'EarlierGCD.incompatible_footSup' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Anchor.lean:249:0: 'EarlierGCD.prefix_anchor_excludes_little' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Anchor.lean:250:0: 'EarlierGCD.linked_budget_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Anchor.lean:251:0: 'EarlierGCD.linked_eligible_affine' depends on axioms: [propext, Quot.sound]
+info: Anchor.lean:252:0: 'EarlierGCD.linked_point_coordinates' depends on axioms: [propext, Quot.sound]
+info: Anchor.lean:253:0: 'EarlierGCD.linked_missed_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Anchor.lean:254:0: 'EarlierGCD.linked_uniform_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3004/3007] Built Assembly (2.3s)
+info: Assembly.lean:207:0: 'EarlierGCD.finite_cover_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Assembly.lean:208:0: 'EarlierGCD.subgroup_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Assembly.lean:209:0: 'EarlierGCD.one_small_group_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3005/3007] Built Limit (2.2s)
+info: Limit.lean:212:0: 'EarlierGCD.finite_rows_natural_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Limit.lean:213:0: 'EarlierGCD.approximation_of_sup_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Limit.lean:214:0: 'EarlierGCD.uniform_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Limit.lean:215:0: 'EarlierGCD.ordered_gcd_natural_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Limit.lean:216:0: 'EarlierGCD.ordered_gcd_complement_natural_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3006/3007] Built Logarithmic (2.5s)
+info: Logarithmic.lean:265:0: 'EarlierGCD.weighted_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Logarithmic.lean:266:0: 'EarlierGCD.tendsto_log_weighted_of_cesaro' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Logarithmic.lean:267:0: 'EarlierGCD.natural_density_implies_log_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Logarithmic.lean:268:0: 'EarlierGCD.ordered_gcd_complement_log_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3007 jobs).
+replaying Contraction
+replaying Moment
+replaying Period
+replaying Footprint
+replaying Tail
+replaying Transport
+replaying Anchor
+replaying Assembly
+replaying Limit
+replaying Logarithmic

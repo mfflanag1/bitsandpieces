@@ -20,7 +20,7 @@ Smaller projects, squeezed out when I was running low on usage.
 | [woodall-conflict-graphs](woodall-conflict-graphs/) | Minimum-dicut conflict graphs at τ = 3 (Woodall's conjecture) | math | — |
 | [missing-primitive-lemma-O1](missing-primitive-lemma-O1/) | Lemma O1 for every n ≥ 3: parity uniquely maximizes DTsize / BDD\* | math | yes |
 | [erdos-23-weighted-mycielski-lifts](erdos-23-weighted-mycielski-lifts/) | Erdős #23 partial: two weighted Mycielski lifts preserve the sharp bipartization bound | math | partial |
-| [erdos-25-earlier-compatible-gcds](erdos-25-earlier-compatible-gcds/) | Erdős #25 partial: natural density under bounded earlier compatible gcd diversity | math | — |
+| [erdos-25-earlier-compatible-gcds](erdos-25-earlier-compatible-gcds/) | Erdős #25 partial: natural and logarithmic density under bounded earlier compatible gcd diversity | math | [checked](erdos-25-earlier-compatible-gcds/lean-density/) |
 | [erdos-151-cut-certificates](erdos-151-cut-certificates/) | Erdős #151: partial cut certificates for disjoint biclique interfaces | math | — |
 | [erdos-273-outer-prime-fibres](erdos-273-outer-prime-fibres/) | Erdős #273 partial: two infinite shifted-prime covering subclasses excluded | math | — |
 | [convergence-common-increment](convergence-common-increment/) | When convergence is arithmetic: a common-increment benchmark for productivity | econ | — |
@@ -51,6 +51,7 @@ Smaller projects, squeezed out when I was running low on usage.
 | [informational-robustness-note](informational-robustness-note/) | Finite successor-graph certificates for informationally robust mechanisms | games | — |
 | [papai-da-report-width](papai-da-report-width/) | Unbounded report width for several global rules improving on deferred acceptance | economics | — |
 | [efx-exact-cheapest-good-reserve](efx-exact-cheapest-good-reserve/) | Exact cheapest-good reserve for EFX and fractional Pareto optimality under a fixed assignment | games | [checked](efx-exact-cheapest-good-reserve/lean/) |
+| [single-money-two-agent-efm-po](single-money-two-agent-efm-po/) | Two-agent envy-freeness for mixed resources and integral Pareto optimality with one homogeneous money | games | [checked](single-money-two-agent-efm-po/lean/) |
 | [facility-location-ptolemaic-mixture](facility-location-ptolemaic-mixture/) | Strategyproof two-facility mixture with a 3.5562 guarantee on Ptolemaic metrics with attained optima, plus the sharp three-site analysis | games | — |
 | [bertrand-low-rank-exact-equilibria](bertrand-low-rank-exact-equilibria/) | Polynomial-size exact price distributions for fixed-rank Bertrand networks | economics | — |
 | [zelinsky-small-component-omega6](zelinsky-small-component-omega6/) | Zelinsky’s small-component conjecture through six distinct prime factors | math | — |
