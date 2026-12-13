@@ -1,0 +1,48 @@
+History.lean: OK
+Law.lean: OK
+RandomHistory.lean: OK
+Randomized.lean: OK
+RankOne.lean: OK
+RankTwo.lean: OK
+README.md: OK
+lean-toolchain: OK
+lakefile.toml: OK
+lake-manifest.json: OK
+replay.sh: OK
+ℹ [2997/3003] Built Law (2.9s)
+info: Law.lean:80:0: 'ProphetOrder.known_rule_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Law.lean:81:0: 'ProphetOrder.known_rule_optimal_value' depends on axioms: [propext, Quot.sound]
+ℹ [2998/3003] Built RankOne (2.4s)
+info: RankOne.lean:146:0: 'ProphetOrder.known_min_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RankOne.lean:147:0: 'ProphetOrder.knownWorst_step_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RankOne.lean:148:0: 'ProphetOrder.causal_threshold_guarantees' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RankOne.lean:149:0: 'ProphetOrder.labeled_causal_minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2999/3003] Built History (2.1s)
+info: History.lean:55:0: 'ProphetOrder.fixed_history_rule_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: History.lean:56:0: 'ProphetOrder.labeled_history_minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3000/3003] Built RankTwo (3.2s)
+info: RankTwo.lean:155:0: 'ProphetOrder.cap_rule_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RankTwo.lean:156:0: 'ProphetOrder.cap_rule_optimal_value' depends on axioms: [propext, Quot.sound]
+info: RankTwo.lean:157:0: 'ProphetOrder.Four.suffix_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RankTwo.lean:158:0: 'ProphetOrder.Four.all_24_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RankTwo.lean:159:0: 'ProphetOrder.Four.worst_known_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RankTwo.lean:160:0: 'ProphetOrder.Four.oblivious_hidden_order_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RankTwo.lean:161:0: 'ProphetOrder.Four.some_oblivious_suffix_loses' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3001/3003] Built Randomized (2.9s)
+info: Randomized.lean:184:0: 'ProphetOrder.knownCap_rat_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Randomized.lean:185:0: 'ProphetOrder.real_rule_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Randomized.lean:186:0: 'ProphetOrder.Four.real_worst_known_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Randomized.lean:187:0: 'ProphetOrder.Four.real_oblivious_hidden_order_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Randomized.lean:188:0: 'ProphetOrder.Four.real_some_oblivious_suffix_loses' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Randomized.lean:190:0: 'ProphetOrder.Four.hidden_first_policy_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3002/3003] Built RandomHistory (2.2s)
+info: RandomHistory.lean:84:0: 'ProphetOrder.fixed_random_history_rule_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RandomHistory.lean:85:0: 'ProphetOrder.labeled_random_history_minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RandomHistory.lean:87:0: 'ProphetOrder.labeled_schedule_lottery' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3003 jobs).
+replaying Law
+replaying RankOne
+replaying RankTwo
+replaying History
+replaying Randomized
+replaying RandomHistory

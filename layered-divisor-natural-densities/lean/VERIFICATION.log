@@ -1,0 +1,53 @@
+AbstractLayer.lean: OK
+DensitySandwich.lean: OK
+ExactDivisors.lean: OK
+LayerWindow.lean: OK
+PeriodicDensity.lean: OK
+PrimeCylinders.lean: OK
+README.md: OK
+lean-toolchain: OK
+lakefile.toml: OK
+lake-manifest.json: OK
+replay.sh: OK
+ℹ [2997/3003] Built AbstractLayer (2.7s)
+info: AbstractLayer.lean:110:0: 'DivisorLayer.layer_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AbstractLayer.lean:111:0: 'DivisorLayer.weighted_top_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AbstractLayer.lean:112:0: 'DivisorLayer.top_layer_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AbstractLayer.lean:113:0: 'DivisorLayer.separate_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2998/3003] Built ExactDivisors (2.5s)
+info: ExactDivisors.lean:180:0: 'DivisorLayer.divisorProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactDivisors.lean:181:0: 'DivisorLayer.product_color_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactDivisors.lean:182:0: 'DivisorLayer.layered_descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactDivisors.lean:183:0: 'DivisorLayer.layered_extend_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactDivisors.lean:184:0: 'DivisorLayer.exact_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactDivisors.lean:186:0: 'DivisorLayer.separator_small_iff_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactDivisors.lean:187:0: 'DivisorLayer.exact_separator_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactDivisors.lean:189:0: 'DivisorLayer.all_colors_used' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2999/3003] Built PeriodicDensity (2.6s)
+info: PeriodicDensity.lean:247:0: 'DivisorLayer.slice_card_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PeriodicDensity.lean:248:0: 'DivisorLayer.cut_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PeriodicDensity.lean:249:0: 'DivisorLayer.periodic_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3000/3003] Built DensitySandwich (2.6s)
+info: DensitySandwich.lean:119:0: 'DivisorLayer.common_density_of_sandwich_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DensitySandwich.lean:120:0: 'DivisorLayer.sandwich_inter_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3001/3003] Built PrimeCylinders (2.1s)
+info: PrimeCylinders.lean:133:0: 'DivisorLayer.prime_part_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PrimeCylinders.lean:134:0: 'DivisorLayer.primeFiber_iff_primePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PrimeCylinders.lean:135:0: 'DivisorLayer.primeFiber_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PrimeCylinders.lean:136:0: 'DivisorLayer.primeGap_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3002/3003] Built LayerWindow (2.4s)
+info: LayerWindow.lean:192:0: 'DivisorLayer.Window.approx_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LayerWindow.lean:193:0: 'DivisorLayer.Window.approx_implies_separated_or_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LayerWindow.lean:194:0: 'DivisorLayer.Window.layered_implies_approx_or_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LayerWindow.lean:195:0: 'DivisorLayer.layered_density_if_analytic_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LayerWindow.lean:196:0: 'DivisorLayer.layered_density_on_periodic_if_analytic_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LayerWindow.lean:198:0: 'DivisorLayer.Window.exception_cutoff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3003 jobs).
+replaying AbstractLayer
+replaying ExactDivisors
+replaying PeriodicDensity
+replaying DensitySandwich
+replaying PrimeCylinders
+replaying LayerWindow

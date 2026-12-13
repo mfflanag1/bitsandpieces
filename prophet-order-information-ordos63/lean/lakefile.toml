@@ -1,0 +1,12 @@
+name = "prophet_order_information"
+version = "0.1.0"
+defaultTargets = ["ProphetOrderInformation"]
+
+[[lean_lib]]
+name = "ProphetOrderInformation"
+roots = ["Law", "RankOne", "RankTwo", "History", "Randomized", "RandomHistory"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "905b95818eb32af7874a58b427f50c1711a5e96c"

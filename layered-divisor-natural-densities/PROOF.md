@@ -1,0 +1,44 @@
+# Natural densities for layered divisor partitions and signed-perfect numbers
+
+Private proof pass. [Ross, S-perfect numbers, JIS 24.7.5](https://cs.uwaterloo.ca/journals/JIS/VOL27/Ross/ross3.pdf), Conj. 16 compares the density of {−1,1}-perfect numbers to the density of nondeficient numbers. [Campbell arXiv:2607.11043v1, Theorem 2.4](https://arxiv.org/html/2607.11043v1) disproves equality by giving a strict upper density bound, but does not assert that the natural density of the signed-perfect set exists. We establish existence, and equality with the density of Zumkeller (equal-two-layer) integers, not with the nondeficient density. Generalizes in a different direction to all fixed k-layered sets. [Peng–Bhaskara Rao, On Zumkeller numbers](https://www.sciencedirect.com/science/article/pii/S0022314X12003137) should be credited for coprime inheritance. [Li, arXiv:2610.19574](https://arxiv.org/abs/2610.19574) studies an unrelated prime-plus-Zumkeller exceptional set; [Fatehizadeh, arXiv:2605.21524](https://arxiv.org/abs/2605.21524) concerns density of solutions to σ(n+1)=kσ(n), not density of k-layered integers. Search found no identical theorem; no priority claim pending fuller older literature review.
+
+## Theorem
+For fixed integer k≥2, the set L_k of n whose divisors can be partitioned into k classes of equal sum has a natural density. The subset L_k^sep where 1 and n are in different classes also has that density; L_k minus L_k^sep has density 0. The same statements of existence/equality hold after restriction to any fixed residue class, with densities measured either among all integers or conditionally in that class. For k=2, L_2 is the Zumkeller set and L_2^sep is the Ross signed-perfect set S: give class of 1 sign +1 and class of n sign −1. Total signed sum zero becomes the sum of signed proper divisors equal to n as required. Campbell's strict upper bound thus now compares two existing natural densities. No decimal value is established.
+
+## 1. Exact separator
+Suppose n=mq, gcd(m,q)=1, q>1, and σ(m)(σ(q)/q−1)<1. Then
+    m in L_k  iff  n in L_k  iff  n in L_k^sep.
+First suppose n in L_k. The difference between any two class sums is zero. Group divisor contributions by q-part d|q, each group d times a difference of sums of divisors of m. The coefficient for d=q is an integer. The sum of absolute contributions over d<q is bounded by σ(m) times [σ(q)−q], strictly below q. The coefficient for d=q must vanish; this holds for all class pairs, so classes restricted to the q-layer balance over divisors of m. Conversely, if m in L_k, use the same balanced partition independently in each d-layer; each layer then contributes equal sum to every global class. The layers d=1 and d=q are distinct, so independently permute their labels to put 1 and n into different classes. This converse needs only gcd(m,q)=1 and q>1, not the inequality.
+
+## 2. Separators on a density-one set, in the finite-approximation sense
+Use a sequence of positive real scales R_j≥e^j large enough that Y_j=R_j^(j+2) and R_(j+1)>Y_j. Put L=j+2. Decompose any n at R=R_j into its exact R-smooth part m=∏_{p≤R}p^v_p(n) and remaining part q. Let G_j be the event no prime p in (R,Y] divides n. These events for finitely many distinct j are independent in natural density by CRT on disjoint prime blocks. Prime Mertens product estimates give density G_j comparable to log R/log Y=1/L, with absolute constants independent of j (choose large R_1).
+
+The expected value of log m for uniform integers 1≤n≤X is ≤Σ_{p≤R}(log p)/(p−1)≤C log R, by P(p^a|n)≤p^(−a) and the standard Mertens prime estimate (a Chebyshev bound also suffices). The event m>Y^(1/4) has upper density ≤4C/L by Markov. For each fixed j this event is actually periodic: its complement consists of finitely many possible bounded m, with exact finite-prime valuation conditions. Its density is therefore independent of G_j, by CRT and disjoint prime supports. So density of G_j and m>Y^(1/4) together is O(1/L²), summable.
+
+On G_j, every prime dividing q exceeds Y. Since σ(q)/q−1 equals the sum of 1/d over divisors d>1 of q, its uniform mean over integers ≤X restricted to G_j is ≤Σ_{d>Y}1/d²≤1/(Y−1), because d|q implies d|n. Markov shows the upper density of G_j and σ(q)/q−1>(1/2)Y^(−1/2) is O(Y^(−1/2)), summable. On a gap with m≤Y^(1/4) and with this tail bound, σ(m)≤m²≤Y^(1/2), so the separator product is at most 1/2. Finally q=1 with m≤Y^(1/4) has finitely many integers per fixed j.
+
+Given ε>0, take K large so both summable error tails over j≥K are arbitrarily small. For the finite window K≤j≤N, density of no gaps equals product of 1−d(G_j), tending to zero as N grows because Σ d(G_j)=∞. Take N large enough that the bad-event union and no-gap event have combined upper density <ε. In particular outside a set of upper density <ε, at least one index in the finite window supplies a true separator as above with q>1.
+
+## 3. Periodic lower approximants
+In that finite window let P be the union over j of the event G_j, m≤Y_j^(1/4), and m in L_k. This is periodic: first two restrictions use finitely many prime-power divisibility or nondivisibility tests, and only finitely many approved m can appear. If a member n has q>1 for a corresponding j, its loose signed partition extends to a separated partition, so P⊂L_k^sep apart from a finite set. Conversely, any member of L_k outside the exceptional upper-density-ε set has a true separator, and hence lies in P. It follows that d(P)≤lower d(L_k^sep)≤lower d(L_k)≤upper d(L_k)≤d(P)+ε and upper d(L_k minus L_k^sep)≤ε. Arbitrary ε proves both density claims. Intersect all inequalities and P with a fixed residue class to get conditional existence and equality as well.
+
+No growing integer scan was used. Distinguish fixed q-layer integrality, finite CRT independence, and uniform-in-X tail bound; no invocation of a distributional approximation for all primes is needed.
+
+## Equivalent density formula and explicit finite error bracket
+
+Let C_y={n: the exact y-smooth part of n lies in L_k}. Coprime inheritance gives C_y⊆L_k, increasing in y, and union_y C_y=L_k pointwise. Its natural density exists and is
+
+    d(C_y) = (∏_{p≤y}(1−1/p)) · Σ_{m y-smooth, m∈L_k} 1/m.
+
+Indeed each exact smooth-part fiber m has the indicated density by CRT, and the upper-density contribution from m>B is at most [Σ_{p≤y} log p/(p−1)]/log B. Thus the series converges and finite truncations have controlled error. The preceding approximation by P, with P⊆C_{R_N}, proves d(L_k)=d(L_k^sep)=lim_{y→∞}d(C_y), even though a general increasing union of sets with densities need not preserve this equality.
+
+For an explicitly computable finite bracket choose any disjoint integer gap blocks (R_j,Y_j] (no special growth needed for validity of this bracket), and integer B_j≥1 below the respective Y_j. Let G_j probability g_j=∏_{R_j<p≤Y_j}(1−1/p), and h_j=1−(∏_{p≤R_j}(1−1/p))Σ_{m≤B_j,R_j-smooth}1/m, the exact density m>B_j. Let P be union of finite good-cylinder loose tests G_j, m≤B_j, m∈L_k, as above; its density is a rational computable by CRT. Then
+
+    d(P) ≤ d(L_k^sep)=d(L_k)
+         ≤ d(P)+∏_j(1−g_j)+Σ_j(g_j h_j+2B_j²/Y_j).
+
+For the last term use tail cutoff 1/(2B_j²) and uniform mean ≤1/Y_j by the integral test. CRT gives g_j h_j exactly and independence of different G_j. For B_j=floor(Y_j^(1/4)) and the earlier scales, window error can be made arbitrarily small. The bracket uses a finite set of bounded smooth partitions, not a scan of all n; no practical complexity or computed decimal is claimed. For fixed residue class, intersect P with it and use the same absolute error before converting conditional densities.
+
+Positive density even in the odd separated two-layer set: n=945=3³·5·7 has σ(n)=1920, and the divisors 945 and 15 form one half of sum 960, disjoint from 1. Every 945q with q odd and coprime to 945 is in the separated class by coprime extension (q=1 is already a witness), of natural density (1/945)(1/2)(2/3)(4/5)(6/7)=8/33075 among all integers.
+
+Additional scope checks: [Peng–Bhaskara Rao preprint](https://arxiv.org/abs/0912.0052) treats Zumkeller and (different) half-Zumkeller numbers (partition of proper divisors), not endpoint-separated partitions as used here. Neither “asymptotic density” nor “natural density” appeared in the searchable PDF. [Somu–Kukla–Tran, arXiv:2310.14149](https://arxiv.org/abs/2310.14149) study additive representation by Zumkeller numbers and related constructions, not existence of density of the set itself. [Jokar, arXiv:1902.02168](https://arxiv.org/abs/1902.02168) is related on the combinatorial side (full text not accessible in this check). [Mahanta–Saikia–Yaqubi, arXiv:2008.11096](https://arxiv.org/abs/2008.11096) defines general k-layered numbers and characterizes some supports; full text search found no occurrence of “density.”
