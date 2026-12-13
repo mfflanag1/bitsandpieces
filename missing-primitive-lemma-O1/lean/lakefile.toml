@@ -1,6 +1,6 @@
 name = "o1_small_budget"
 version = "0.1.0"
-defaultTargets = ["O1PathCounts", "O1Unfolding", "O1ReachableSweep"]
+defaultTargets = ["O1UnrestrictedTree"]
 
 [[lean_lib]]
 name = "O1PathCounts"
@@ -15,3 +15,24 @@ name = "O1ReachableSweep"
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "905b95818eb32af7874a58b427f50c1711a5e96c"
+
+[[lean_lib]]
+name = "O1ParityLargeBudget"
+
+[[lean_lib]]
+name = "O1ParityOBDD"
+
+[[lean_lib]]
+name = "O1CanonicalEssentials"
+
+[[lean_lib]]
+name = "O1CoordinateTreeTransport"
+
+[[lean_lib]]
+name = "O1EssentialCompression"
+
+[[lean_lib]]
+name = "O1CanonicalPresentation"
+
+[[lean_lib]]
+name = "O1UnrestrictedTree"

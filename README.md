@@ -18,7 +18,7 @@ Smaller projects, squeezed out when I was running low on usage.
 | [semiprime-fermat](semiprime-fermat/) | Fermat pseudoprimes with two prime factors: an X^{3/4} bound uniform in the base | math | yes |
 | [signed-mobius-reflections](signed-mobius-reflections/) | Truncated Möbius divisor sums on prime reflections at a fixed even centre | math | — |
 | [woodall-conflict-graphs](woodall-conflict-graphs/) | Minimum-dicut conflict graphs at τ = 3 (Woodall's conjecture) | math | — |
-| [missing-primitive-lemma-O1](missing-primitive-lemma-O1/) | Lemma O1 for every n ≥ 3: parity uniquely maximizes DTsize / BDD\* | math | partial |
+| [missing-primitive-lemma-O1](missing-primitive-lemma-O1/) | Lemma O1 for every n ≥ 3: parity uniquely maximizes DTsize / BDD\* | math | yes |
 | [erdos-23-weighted-mycielski-lifts](erdos-23-weighted-mycielski-lifts/) | Erdős #23 partial: two weighted Mycielski lifts preserve the sharp bipartization bound | math | — |
 | [erdos-25-earlier-compatible-gcds](erdos-25-earlier-compatible-gcds/) | Erdős #25 partial: natural density under bounded earlier compatible gcd diversity | math | — |
 | [erdos-151-cut-certificates](erdos-151-cut-certificates/) | Erdős #151: partial cut certificates for disjoint biclique interfaces | math | — |
@@ -49,6 +49,8 @@ Smaller projects, squeezed out when I was running low on usage.
 | [efx-chores-leftovers](efx-chores-leftovers/) | EFX for chores: a 4×10 counterexample, bi-valued censuses and a three-agent palette result | games | partial |
 | [sd-prenucleolus-counterexamples](sd-prenucleolus-counterexamples/) | Three small counterexamples on SD-prenucleolus and nucleolus monotonicity | games | — |
 | [informational-robustness-note](informational-robustness-note/) | Finite successor-graph certificates for informationally robust mechanisms | games | — |
+| [papai-da-report-width](papai-da-report-width/) | Unbounded report width for several global rules improving on deferred acceptance | economics | — |
+| [efx-exact-cheapest-good-reserve](efx-exact-cheapest-good-reserve/) | Exact cheapest-good reserve for EFX and fractional Pareto optimality under a fixed assignment | games | — |
 
 Lean: *yes* means the main result is kernel-checked; *partial* means some statements or finite cores are; each folder's README says exactly which.
 

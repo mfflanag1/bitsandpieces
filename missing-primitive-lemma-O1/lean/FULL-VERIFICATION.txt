@@ -1,0 +1,125 @@
+Clean extracted add-on, on the exact published Lean base at dc201a466998b4fb00bc8cf49ac89bf5f95b5fdf.
+Published source and configuration hashes matched before adding new Lake targets.
+Pinned Mathlib cache reused; no local O1 build products at start.
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+
+Base source checksums:
+24b6568095d9468c187ed328a00ba1f5686de20259ac8aba25e69cdb8eb03cfd  O1PathCounts.lean
+f24b51b7e462a5a31828302ffffe8637004ca12435486c86f508c2f1bea185fc  O1Unfolding.lean
+c11a55901b99dfdb69f45c4ed7062d7fbc3a56d68b0f7e04070cf7f97aebc3c8  O1ReachableSweep.lean
+ℹ [2997/3007] Built O1PathCounts (7.4s)
+info: O1PathCounts.lean:171:0: 'O1PathCounts.TwoBound.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1PathCounts.lean:172:0: 'O1PathCounts.rootCount_le_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1PathCounts.lean:173:0: 'O1PathCounts.rootCount_le_fib_of_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1PathCounts.lean:274:0: 'O1PathCounts.rootCount_le_paper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1PathCounts.lean:303:0: 'O1PathCounts.ReadyLayers.deficit_le_singletons' depends on axioms: [propext, Quot.sound]
+info: O1PathCounts.lean:353:0: 'O1PathCounts.small_budget_ratio_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1PathCounts.lean:418:0: 'O1PathCounts.small_budget_strict_of_unfolding' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2998/3007] Built O1Unfolding (2.4s)
+info: O1Unfolding.lean:259:0: 'O1Unfolding.RankedBDD.unfold_eval' depends on axioms: [Quot.sound]
+info: O1Unfolding.lean:260:0: 'O1Unfolding.RankedBDD.unfold_leaves' depends on axioms: [Quot.sound]
+info: O1Unfolding.lean:261:0: 'O1Unfolding.RankedBDD.unfold_represents' depends on axioms: [propext, Quot.sound]
+info: O1Unfolding.lean:262:0: 'O1Unfolding.RankedBDD.decisionTreeMinimum_add_one_le_leafCount' depends on axioms: [propext, Quot.sound]
+info: O1Unfolding.lean:264:0: 'O1Unfolding.RankedBDD.small_budget_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2999/3007] Built O1ReachableSweep (3.3s)
+info: O1ReachableSweep.lean:342:0: 'O1Unfolding.RankedBDD.eval_eq_of_missing' depends on axioms: [Quot.sound]
+info: O1ReachableSweep.lean:343:0: 'O1Unfolding.RankedBDD.descendingLayers_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1ReachableSweep.lean:344:0: 'O1Unfolding.RankedBDD.branchFinset_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1ReachableSweep.lean:345:0: 'O1Unfolding.RankedBDD.certifiedSweepOfEssential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1ReachableSweep.lean:346:0: 'O1Unfolding.RankedBDD.small_budget_strict_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3000/3007] Built O1ParityLargeBudget (4.8s)
+info: O1ParityLargeBudget.lean:393:0: 'O1Unfolding.DecisionTree.exists_represents_lt_pow_of_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1ParityLargeBudget.lean:394:0: 'O1Unfolding.DecisionTree.full_min_iff_parity_or_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1ParityLargeBudget.lean:395:0: 'O1Unfolding.DecisionTree.large_budget_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1ParityLargeBudget.lean:396:0: 'O1Unfolding.DecisionTree.large_budget_equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3001/3007] Built O1ParityOBDD (3.4s)
+info: O1ParityOBDD.lean:483:0: 'O1Unfolding.RankedBDD.branches_ge_of_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1ParityOBDD.lean:484:0: 'O1Unfolding.RankedBDD.ParityWitness.ordered' depends on axioms: [propext, Quot.sound]
+info: O1ParityOBDD.lean:485:0: 'O1Unfolding.RankedBDD.ParityWitness.label_injective' depends on axioms: [propext]
+info: O1ParityOBDD.lean:486:0: 'O1Unfolding.RankedBDD.ParityWitness.reduced' depends on axioms: [propext, Quot.sound]
+info: O1ParityOBDD.lean:487:0: 'O1Unfolding.RankedBDD.ParityWitness.root_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1ParityOBDD.lean:488:0: 'O1Unfolding.RankedBDD.ParityWitness.root_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1ParityOBDD.lean:489:0: 'O1Unfolding.RankedBDD.ParityWitness.exact_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1ParityOBDD.lean:490:0: 'O1Unfolding.RankedBDD.small_budget_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1ParityOBDD.lean:491:0: 'O1Unfolding.RankedBDD.ratio_bound_and_equality_all_essential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3002/3007] Built O1CanonicalEssentials (2.2s)
+info: O1CanonicalEssentials.lean:208:0: 'O1Unfolding.RankedBDD.reachable_eval_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1CanonicalEssentials.lean:209:0: 'O1Unfolding.RankedBDD.reachable_prefix' depends on axioms: [propext, Quot.sound]
+info: O1CanonicalEssentials.lean:210:0: 'O1Unfolding.RankedBDD.essential_iff_reachable_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3003/3007] Built O1CoordinateTreeTransport (1.9s)
+info: O1CoordinateTreeTransport.lean:142:0: 'O1Unfolding.DecisionTree.minSize_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1CoordinateTreeTransport.lean:178:0: 'O1Unfolding.RankedBDD.eval_factors_through_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3004/3007] Built O1EssentialCompression (2.9s)
+info: O1EssentialCompression.lean:239:0: 'O1Unfolding.RankedBDD.essentialDiagram_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1EssentialCompression.lean:240:0: 'O1Unfolding.RankedBDD.essentialDiagram_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1EssentialCompression.lean:241:0: 'O1Unfolding.RankedBDD.essentialDiagram_all_essential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1EssentialCompression.lean:242:0: 'O1Unfolding.RankedBDD.essentialDiagram_minSize_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1EssentialCompression.lean:381:0: 'O1Unfolding.RankedBDD.ratio_bound_and_equality_fixed_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1EssentialCompression.lean:562:0: 'O1Unfolding.RankedBDD.ratio_bound_and_equality_orderedBy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1EssentialCompression.lean:563:0: 'O1Unfolding.OrderedPresentation.exists_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1EssentialCompression.lean:564:0: 'O1Unfolding.OrderedPresentation.parity_complement_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1EssentialCompression.lean:565:0: 'O1Unfolding.OrderedPresentation.minimum_ratio_equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3005/3007] Built O1CanonicalPresentation (2.0s)
+info: O1CanonicalPresentation.lean:231:0: 'O1Unfolding.CanonicalPresentation.presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1CanonicalPresentation.lean:232:0: 'O1Unfolding.CanonicalPresentation.exists_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: O1CanonicalPresentation.lean:268:0: 'O1Unfolding.CanonicalPresentation.positive_size_of_not_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: O1CanonicalPresentation.lean:269:0: 'O1Unfolding.CanonicalPresentation.lemma_O1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3006/3007] Built O1UnrestrictedTree (5.0s)
+info: O1UnrestrictedTree.lean:115:0: 'O1Unfolding.DecisionTree.minSize_iff_unrestricted' depends on axioms: [propext, Quot.sound]
+info: O1UnrestrictedTree.lean:116:0: 'O1Unfolding.CanonicalPresentation.lemma_O1_unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3007 jobs).
+'O1Unfolding.DecisionTree.exists_represents_lt_pow_of_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.DecisionTree.full_min_iff_parity_or_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.DecisionTree.large_budget_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.DecisionTree.large_budget_equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying O1ParityLargeBudget
+Replayed O1ParityLargeBudget: exit 0
+'O1Unfolding.RankedBDD.branches_ge_of_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.RankedBDD.ParityWitness.ordered' depends on axioms: [propext, Quot.sound]
+'O1Unfolding.RankedBDD.ParityWitness.label_injective' depends on axioms: [propext]
+'O1Unfolding.RankedBDD.ParityWitness.reduced' depends on axioms: [propext, Quot.sound]
+'O1Unfolding.RankedBDD.ParityWitness.root_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.RankedBDD.ParityWitness.root_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.RankedBDD.ParityWitness.exact_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.RankedBDD.small_budget_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.RankedBDD.ratio_bound_and_equality_all_essential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying O1ParityOBDD
+Replayed O1ParityOBDD: exit 0
+'O1Unfolding.RankedBDD.reachable_eval_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.RankedBDD.reachable_prefix' depends on axioms: [propext, Quot.sound]
+'O1Unfolding.RankedBDD.essential_iff_reachable_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying O1CanonicalEssentials
+Replayed O1CanonicalEssentials: exit 0
+'O1Unfolding.DecisionTree.minSize_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.RankedBDD.eval_factors_through_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying O1CoordinateTreeTransport
+Replayed O1CoordinateTreeTransport: exit 0
+'O1Unfolding.RankedBDD.essentialDiagram_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.RankedBDD.essentialDiagram_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.RankedBDD.essentialDiagram_all_essential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.RankedBDD.essentialDiagram_minSize_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.RankedBDD.ratio_bound_and_equality_fixed_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.RankedBDD.ratio_bound_and_equality_orderedBy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.OrderedPresentation.exists_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.OrderedPresentation.parity_complement_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.OrderedPresentation.minimum_ratio_equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying O1EssentialCompression
+Replayed O1EssentialCompression: exit 0
+'O1Unfolding.CanonicalPresentation.presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.CanonicalPresentation.exists_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O1Unfolding.CanonicalPresentation.positive_size_of_not_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'O1Unfolding.CanonicalPresentation.lemma_O1' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying O1CanonicalPresentation
+Replayed O1CanonicalPresentation: exit 0
+'O1Unfolding.DecisionTree.minSize_iff_unrestricted' depends on axioms: [propext, Quot.sound]
+'O1Unfolding.CanonicalPresentation.lemma_O1_unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying O1UnrestrictedTree
+Replayed O1UnrestrictedTree: exit 0

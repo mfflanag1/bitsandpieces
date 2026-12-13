@@ -1,0 +1,1 @@
+{"checked":8496,"completions":18164,"attain":28,"forced":6,"rankCases":2,"rankAlternatives":10}

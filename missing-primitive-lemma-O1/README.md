@@ -1,6 +1,6 @@
 # Lemma O1: parity uniquely maximizes DTsize / BDD\*
 
-**Status: PROVED for every n ≥ 3.** The [all-dimensions proof](O1-all-dimensions.md) is analytic and uses ordinary reduced OBDDs without complemented edges. It was independently reviewed by a second AI worker, but has not been human-refereed or fully formalized. The [Lean checkpoint](lean/) verifies the strict small-budget case for n ≥ 4 essential variables. The original computer-assisted result for 3 ≤ n ≤ 6 and its checks are preserved below.
+**Status: PROVED for every n ≥ 3.** The [all-dimensions proof](O1-all-dimensions.md) covers ordinary reduced OBDDs without complemented edges. The [Lean formalization](lean/) checks the full bound and equality case for n ≥ 3, using the unrestricted decision-tree minimum and the OBDD minimum over all variable orders. The analytic proof was independently reviewed by a second AI worker; it has not been human-refereed. The original computer-assisted result for 3 ≤ n ≤ 6 and its checks are preserved below.
 
 Maxwell Flanagan. Prepared with AI assistance (Anthropic Claude: Claude Fable 5, Claude Opus 5.5; OpenAI Codex: gpt-5.6-sol) under the author's direction; not independently refereed.
 
@@ -61,7 +61,6 @@ python3 -I -B checks/independent_check.py         # about 40 s; standard library
 
 ## Not included, and why
 
-- **Full Lean formalization.** The [Lean checkpoint](lean/) covers the strict bound for ordinary ordered diagrams with B ≤ 2n − 2 reachable branch nodes and n ≥ 4 essential variables. The n = 3, large-budget, equality, and remaining global cases are not part of this checkpoint.
 - **The rest of the "missing-primitive" program.** This covers the barrier taxonomy, the glue primitive's other properties, the largeness-pincer metatheorem schema (a formulation, not a theorem), and the "ignition" computation. None of it is part of O1, so it is not included.
 - **Full hand proofs of Lemma A, Proposition B and Theorems C–E.** These are in the source program's `SURVIVING_PRIMITIVE.md` §7.1, which is not copied; `note.md` restates what the theorem uses. A short LaTeX write-up with complete proofs would be the next step if this is to be posted.
 - **Prior art.** A human check has not been done of Knuth TAOCP §7.1.4, Wegener's 2000 monograph (chapters 2 and 4) and the full text of Wegener 1984. Automated searches found no statement of the exact maximum.

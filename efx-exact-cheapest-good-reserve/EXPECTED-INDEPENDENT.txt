@@ -1,0 +1,1 @@
+{"small":554,"large":140,"serialSteps":69099,"vectorClosureNegativeControl":"(1,0) EFX, (2,0) not EFX"}

@@ -1,0 +1,1 @@
+{"rankProfiles":5,"variants":115,"rankAlt":2737,"resetProfiles":400,"nontrivialExtension":11}
