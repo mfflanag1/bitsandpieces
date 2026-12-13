@@ -1,23 +1,89 @@
-# Lemma O1: parity uniquely maximizes DTsize / BDD\*
+# Parity uniquely maximizes decision-tree size over OBDD size (Lemma O1)
 
-**Status: PROVED for every n ≥ 3.** The [all-dimensions proof](O1-all-dimensions.md) covers ordinary reduced OBDDs without complemented edges. The [Lean formalization](lean/) checks the full bound and equality case for n ≥ 3, using the unrestricted decision-tree minimum and the OBDD minimum over all variable orders. The analytic proof was independently reviewed by a second AI worker; it has not been human-refereed. The original computer-assisted result for 3 ≤ n ≤ 6 and its checks are preserved below.
+**Maxwell Flanagan · 13 December 2026 · Preprint 1**
 
-Maxwell Flanagan. Prepared with AI assistance (Anthropic Claude: Claude Fable 5, Claude Opus 5.5; OpenAI Codex: gpt-5.6-sol) under the author's direction; not independently refereed.
-
-## The result
+[Read the note (PDF)](paper/parity-obdd-ratio.pdf) · [LaTeX source](paper/parity-obdd-ratio.tex) · [Proof as first written](O1-all-dimensions.md) · [Lean files](lean/) · [Earlier finite proof](note.md)
 
 For f : {0,1}^n → {0,1}:
 
-- DTsize(f) is the size of a smallest decision tree, counting internal nodes;
-- BDD\*(f) is the smallest reduced-OBDD size over all variable orders, counting non-terminal nodes.
+- D(f) is the size of a smallest decision tree, counting internal nodes;
+- B(f) is the smallest size of an ordered binary decision diagram for f over all variable orders, counting non-terminal nodes. Edges are ordinary. There are no complemented edges.
 
-For every n ≥ 3, the ratio DTsize/BDD\* is maximized exactly by ⊕_n and ¬⊕_n, where it equals (2^n − 1)/(2n − 1).
+**Theorem.** For every n ≥ 3, D(f)/B(f) ≤ (2^n − 1)/(2n − 1), with equality exactly for parity ⊕_n and its complement.
 
-**Correction to the original statement.** The source program stated O1 "for every n", but at n = 2 uniqueness fails: all 14 non-constant functions tie at ratio 1. The right range is n = 1 and n ≥ 3.
+**The cases n ≤ 2.** The bound also holds for n = 1 and n = 2. At n = 1 the only nonconstant functions are parity and its complement. **At n = 2 uniqueness fails:** all 14 nonconstant functions have ratio 1. The original statement of Lemma O1 said "for every n". The correct range for uniqueness is n = 1 and n ≥ 3.
 
-`O1-all-dimensions.md` gives the current proof. `note.md` is the historical November note, including the then-open status and the finite proof. Run `python3 -I -B checks/check_o1_all_dimensions.py` to replay the sanity checks for the new proof.
+**Status.** AI-assisted and not refereed by a human. The proof for all n ≥ 3 is elementary and uses no enumeration. A Lean 4 development checks the theorem for all n ≥ 3. Whether the result is new has not been established: automated searches found no statement of the exact maximum, and Knuth TAOCP §7.1.4 and Wegener's 2000 monograph have not been checked by a person. No priority is claimed.
 
-## What was checked, and how (26 Nov 2026)
+## What Lean checks
+
+`O1Unfolding.CanonicalPresentation.lemma_O1_unrestricted` (Lean 4.32.2, pinned Mathlib, standard axioms only, no `sorry`, no `native_decide`) states, for every n ≥ 3 and every Boolean function f on n coordinates, that minimum D and B exist and
+
+    D/B ≤ (2^n − 1)/(2n − 1), with equality iff f is parity or its complement.
+
+The formal model:
+
+- **D** is the least number of branches of a binary decision tree that evaluates to f. Different branches may use different orders and repeated queries are allowed. The read-once minimum is proved equal.
+- **B** is the least number of reachable branch keys over all finite ordered presentations of f and all variable permutations. A presentation has canonical terminals, two distinct children at every reachable branch, no two reachable keys with the same label, and query indices that increase along edges in the chosen order. Levels may be skipped. Complemented edges are not modeled.
+- Constants have D = B = 0 and ratio 0. Inessential variables are included.
+
+That this model matches the usual definitions is argued in Section 3 of the note by reading the definitions. The cases n ≤ 2 are not part of the Lean statement. They are proved in the note and confirmed by `checks/check_o1_all_dimensions.py`.
+
+## Reproduce
+
+```sh
+python3 -I -B checks/check_o1_all_dimensions.py   # a few seconds; standard library only
+```
+
+This exhausts all functions of at most three variables, including the tie at n = 2, and checks the arithmetic inequality of the proof for 4 ≤ n ≤ 200. It is a sanity check. The proof does not depend on it.
+
+```sh
+cd lean
+shasum -a 256 -c SHA256SUMS
+lake exe cache get Mathlib.Tactic Mathlib.Data.Nat.Fib.Basic   # about 7 GB on disk
+lake build O1UnrestrictedTree
+for mod in O1PathCounts O1Unfolding O1ReachableSweep O1ParityLargeBudget O1ParityOBDD O1CanonicalEssentials O1CoordinateTreeTransport O1EssentialCompression O1CanonicalPresentation O1UnrestrictedTree; do
+  lake env lean "$mod.lean"
+  LEAN_NUM_THREADS=1 lake env leanchecker --verbose "$mod"
+done
+```
+
+This needs [elan](https://github.com/leanprover/elan), which installs Lean 4.32.2 from `lean-toolchain`. [lean/README.md](lean/README.md) describes the modules and [lean/FULL-VERIFICATION.txt](lean/FULL-VERIFICATION.txt) is the recorded output.
+
+```sh
+sh paper/build.sh      # pdfLaTeX from TeX Live 2026, three passes
+```
+
+The build fixes the PDF timestamp, so the same TeX Live release reproduces the PDF byte for byte.
+
+```sh
+PY=python3 ./verify_o1.sh                         # the earlier finite proof; a few minutes; needs numpy
+python3 -I -B checks/independent_check.py         # about 40 s; standard library only
+```
+
+## Files
+
+| File | Role |
+|---|---|
+| [paper/](paper/) | the typeset note with complete proofs, its source and build script |
+| [O1-all-dimensions.md](O1-all-dimensions.md) | the general proof as first written on 12 December, before the Lean formalization |
+| [lean/](lean/) | Lean 4 project and recorded verification |
+| [checks/check_o1_all_dimensions.py](checks/check_o1_all_dimensions.py) | sanity check for the general proof |
+| [note.md](note.md), [code/](code/), [results/](results/), [verify_o1.sh](verify_o1.sh), [checks/](checks/) | the earlier computer-assisted proof for 3 ≤ n ≤ 6 and its checks |
+
+## Authorship, AI use and review
+
+Maxwell Flanagan. Prepared with AI assistance (Anthropic Claude: Claude Fable 5, Claude Opus 5.5; OpenAI Codex: gpt-5.6-sol) under the author's direction. For this release Claude Code (Anthropic) typeset the note from `O1-all-dimensions.md`, wrote out the proofs in full, rechecked each step, compared the formal model with the Lean files, and replayed the Lean build and every script above. The folder's earlier README records that a second AI reviewer also read the general proof when it was written. None of this is a referee report. No human specialist has refereed the argument. Corrections and specific objections are welcome via [GitHub issues](https://github.com/mfflanag1/bitsandpieces/issues).
+
+## Licence
+
+Code is under the MIT License ([LICENSE](LICENSE)). Text is under CC BY 4.0 ([LICENSE-TEXT](LICENSE-TEXT)).
+
+## Historical record: the finite proof for 3 ≤ n ≤ 6
+
+The sections below describe the computer-assisted proof for n ≤ 6 that preceded the general argument. They are kept as written, apart from heading levels and two sentences that pointed to the note. The general theorem does not depend on them.
+
+### What was checked, and how (26 Nov 2026)
 
 1. **Original verifiers, replayed on a copy.** `verify_o1.sh` runs:
    - the DT/OBDD verification implementations;
@@ -39,16 +105,9 @@ For every n ≥ 3, the ratio DTsize/BDD\* is maximized exactly by ⊕_n and ¬�
    - **The n = 2 exception** above.
    - **The B\* = 10 case of Theorem E relies on the edge-isoperimetric inequality of the 5-cube.** That inequality is a standard theorem (Harper, Bernstein, Hart) but is not computed here.
 
-## Reproduce
+### Contents of the finite proof
 
-```
-PY=python3 ./verify_o1.sh                         # about 6 min; needs numpy
-python3 -I -B checks/independent_check.py         # about 40 s; standard library only
-```
-
-## Contents
-
-- `note.md`: the short note.
+- `note.md`: the November note for n ≤ 6.
 - `code/`: the O1-relevant scripts from the source program, unchanged.
   - `worldB.py`, `verify_worldB.py`: DT and OBDD implementations.
   - `kernel5_base.py`: facts F1–F4.
@@ -59,8 +118,8 @@ python3 -I -B checks/independent_check.py         # about 40 s; standard library
 - `results/`: the stored outputs from August 2026, with `SHA256SUMS`.
 - `checks/`: the independent check and the re-run logs.
 
-## Not included, and why
+### Not included, and why
 
 - **The rest of the "missing-primitive" program.** This covers the barrier taxonomy, the glue primitive's other properties, the largeness-pincer metatheorem schema (a formulation, not a theorem), and the "ignition" computation. None of it is part of O1, so it is not included.
-- **Full hand proofs of Lemma A, Proposition B and Theorems C–E.** These are in the source program's `SURVIVING_PRIMITIVE.md` §7.1, which is not copied; `note.md` restates what the theorem uses. A short LaTeX write-up with complete proofs would be the next step if this is to be posted.
+- **Full hand proofs of Lemma A, Proposition B and Theorems C–E.** These are in the source program's `SURVIVING_PRIMITIVE.md` §7.1, which is not copied; `note.md` restates what the theorem uses. The typeset note in `paper/` gives complete proofs of the general theorem and does not use them.
 - **Prior art.** A human check has not been done of Knuth TAOCP §7.1.4, Wegener's 2000 monograph (chapters 2 and 4) and the full text of Wegener 1984. Automated searches found no statement of the exact maximum.

@@ -1,5 +1,7 @@
 # Parity maximizes decision-tree size divided by OBDD size
 
+> **13 December 2026.** The typeset note [paper/parity-obdd-ratio.pdf](paper/parity-obdd-ratio.pdf) now gives this proof in full, and the [Lean development](lean/) checks the theorem for all $n\ge3$. The text below is the proof as first written on 12 December. Its status line predates the Lean formalization.
+
 **Status:** A proof for every $n$, independently read by a second AI reviewer. No computer enumeration is used in the proof. Not human-refereed or Lean-checked. The repository's previous result for $3\le n\le6$ is computer-assisted.
 
 ## Statement

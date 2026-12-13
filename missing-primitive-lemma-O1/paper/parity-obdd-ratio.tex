@@ -1,0 +1,247 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.06in,top=1.02in,bottom=1.05in,headheight=15pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,newtxmath,microtype}
+\usepackage{booktabs,array,enumitem,xcolor,fancyhdr}
+\usepackage{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\definecolor{ink}{HTML}{123252}
+\definecolor{accent}{HTML}{00645C}
+\hypersetup{pdftitle={Parity uniquely maximizes decision-tree size over OBDD size},
+pdfauthor={Maxwell Flanagan},colorlinks=true,citecolor=accent,linkcolor=accent,urlcolor=accent,bookmarksnumbered}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Maxwell Flanagan}
+\fancyhead[R]{\small\color{ink}Parity, decision trees and OBDDs}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyfoot[C]{\small\thepage}
+\setlist{leftmargin=1.65em,itemsep=3pt,topsep=5pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Par}{\oplus_n}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{20}{24}\selectfont\bfseries\color{ink} Parity uniquely maximizes\\[3pt] decision-tree size over OBDD size\par}
+\vspace{11pt}
+{\large Maxwell Flanagan\par}
+\vspace{3pt}
+{\small Preprint 1, 13 December 2026}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+\noindent
+For a Boolean function $f$ of $n$ variables let $D(f)$ be the least number of internal nodes of a decision tree for $f$, and let $B(f)$ be the least number of nonterminal nodes of an ordered binary decision diagram for $f$, over all variable orders. The diagrams have ordinary edges, with no complemented edges. We prove that for every $n\ge3$,
+\[
+ \frac{D(f)}{B(f)}\le\frac{2^n-1}{2n-1},
+\]
+with equality exactly for parity and its complement. The bound also holds for $n=1$ and $n=2$, but for $n=2$ all fourteen nonconstant functions attain it, so uniqueness fails there. The proof is elementary and uses no enumeration. A Lean~4 development checks the theorem for all $n\ge3$ in a formal model that this note states precisely. The cases $n\le2$ are not part of the Lean statement. This note is AI-assisted and has not been refereed by a human. We have not established whether the result is new.
+\end{abstract}
+
+\section{Statement}
+
+\paragraph{Decision trees.}
+Let $f:\{0,1\}^n\to\{0,1\}$. A \emph{decision tree} is a rooted binary tree. Each internal node queries one variable and has a $0$-child and a $1$-child, and each leaf carries an output. Different branches may query the variables in different orders. $D(f)$ is the least number of internal nodes of a decision tree that computes $f$. A tree that queries a variable twice on one path can be shortened, so repeated queries do not change $D$.
+
+\paragraph{Ordered binary decision diagrams.}
+Fix an order of the variables. An \emph{OBDD} for this order is a finite directed acyclic graph with a root and two terminals labelled $0$ and $1$. Every other node is labelled by a variable and has a $0$-child and a $1$-child. Along every edge between two labelled nodes the label moves strictly later in the order. Variables may be skipped. The diagram computes $f$ by following the edges selected by the input from the root to a terminal. Its \emph{size} is the number of nonterminal nodes. There are no complemented edges and no output negations. $B(f)$ is the least size of an OBDD for $f$ over all $n!$ orders. A diagram of least size is reduced: all its nodes are reachable from the root, no node has two equal children, and no two nodes have the same label and the same children. So $B(f)$ is also the least size of a reduced OBDD in the sense of Bryant \cite{bryant}.
+
+Constant functions have $D=B=0$. We set $D/B=0$ for them.
+
+\paragraph{Parity.}
+$\Par(x)=x_1+\dots+x_n \bmod 2$, and $\lnot\Par$ is its complement. Let
+\[
+ R_n=\frac{2^n-1}{2n-1}.
+\]
+A variable is \emph{essential} for $f$ if changing it changes the value of $f$ at some input.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge3$. Every $f:\{0,1\}^n\to\{0,1\}$ satisfies $D(f)/B(f)\le R_n$, and equality holds if and only if $f=\Par$ or $f=\lnot\Par$.
+\end{theorem}
+
+\begin{proposition}[The cases $n\le2$]\label[proposition]{prop:small}
+For $n=1$ the nonconstant functions are $\oplus_1$ and $\lnot\oplus_1$, and both have $D/B=1=R_1$. For $n=2$ every function satisfies $D/B\le1=R_2$, and all fourteen nonconstant functions have $D/B=1$. Uniqueness therefore fails exactly at $n=2$.
+\end{proposition}
+
+\paragraph{Scope.}
+The theorem is about the two size measures just defined. It does not cover diagrams with complemented edges, free or nondeterministic branching programs, or size conventions that count terminals or leaves. With complemented edges parity needs only $n$ nodes, so the extremal ratio changes.
+
+\paragraph{Background and credit.}
+OBDDs and their reduced form are due to Bryant \cite{bryant}. The standard references are Wegener's monograph \cite{wegener} and Knuth \cite{knuth}. The facts about parity in \cref{lem:parity,lem:nonparity} are folklore. We have not found \cref{thm:main} in the literature, but the search was limited. Automated searches found no statement of the exact maximum, and the relevant parts of \cite{wegener} and \cite{knuth} have not been checked by a person. No priority is claimed.
+
+\section{Proof}
+
+\begin{lemma}\label[lemma]{lem:parity}
+$D(\Par)=D(\lnot\Par)=2^n-1$, and every OBDD for $\Par$ or $\lnot\Par$, in any order, has at least $2n-1$ nonterminal nodes. Some OBDD has exactly $2n-1$, so $B(\Par)=B(\lnot\Par)=2n-1$.
+\end{lemma}
+
+\begin{proof}
+The inputs that reach a given leaf of a decision tree form a subcube, and the function is constant on it. A subcube of positive dimension contains two adjacent inputs, which have different parity. So each leaf of a tree for parity is reached by at most one input, the tree has at least $2^n$ leaves, and it has at least $2^n-1$ internal nodes. The complete tree attains this.
+
+Take an OBDD for parity with order $x_1,\dots,x_n$ and let $1\le k\le n$. Follow the edges selected by an assignment $a$ of $x_1,\dots,x_{k-1}$ from the root. The node reached computes the restriction of parity by $a$ as a function of $x_k,\dots,x_n$. This restriction depends on $x_k$, so the node is labelled $x_k$. For $k\ge2$ assignments of even and odd weight give different restrictions and hence different nodes. So level $1$ has at least one node and every later level at least two. Conversely, the diagram with one node at level $1$ and two at each later level, one for each parity of the assignment read so far, computes parity. The complement is the same with the terminals exchanged.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:nonparity}
+If $f$ is neither $\Par$ nor $\lnot\Par$, then $D(f)\le2^n-2$.
+\end{lemma}
+
+\begin{proof}
+If $f(x)\ne f(y)$ for every pair of adjacent inputs, then $f(x)$ is determined by $f(0)$ and the parity of the weight of $x$, so $f$ is parity or its complement. Hence there are adjacent inputs $x,y$, differing in coordinate $i$ only, with $f(x)=f(y)$. Query the other $n-1$ variables in a complete tree, which has $2^{n-1}-1$ internal nodes and $2^{n-1}$ leaves. Replace each leaf by a query of $x_i$, except the leaf reached by $x$ and $y$, which outputs $f(x)$. The tree computes $f$ and has $2^{n-1}-1+2^{n-1}-1=2^n-2$ internal nodes.
+\end{proof}
+
+\paragraph{Unfolding.}
+Let $G$ be an OBDD. For a node $v$ define the \emph{leaf count} $\ell(v)$ by $\ell(v)=1$ for a terminal and $\ell(v)=\ell(v_0)+\ell(v_1)$ for a node with children $v_0,v_1$. Unfolding $G$ from the root into a tree gives a decision tree for the same function with $\ell(\mathrm{root})$ leaves. Hence
+\begin{equation}\label{eq:unfold}
+ D(f)\le\ell(\mathrm{root})-1 .
+\end{equation}
+The $k$th \emph{level} of $G$ is the set of nodes labelled by the $k$th variable of the order.
+
+\begin{lemma}[Sweep bound]\label[lemma]{lem:sweep}
+Let $G$ be an OBDD on $n$ variables in which every node is reachable from the root, every nonterminal node has two distinct children, and every level is nonempty. Let $s$ be the number of levels among levels $2,\dots,n$ that contain exactly one node. If $s\ge1$ then
+\[
+ \ell(\mathrm{root})\le 2^n\cdot\frac34\cdot\Bigl(\frac56\Bigr)^{s-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Every node is reachable and no edge enters level $1$, so level $1$ consists of the root. Process the levels $n,n-1,\dots,2$ in this order. The \emph{pool} consists of the two terminals and all nodes of the levels already processed. We maintain numbers $a\ge b$ such that every node of the pool has leaf count at most $a$ and at most one node of the pool has leaf count more than $b$. Then any two distinct nodes of the pool have leaf counts summing to at most $a+b$. Initially the pool is the two terminals and $a=b=1$.
+
+Consider the next level. Each of its nodes has two distinct children, and both lie in the pool, because edges lead to later levels or to terminals. So each node of the level has leaf count at most $a+b$.
+\begin{itemize}
+ \item If the level has exactly one node, the new pair $(a+b,\,a)$ is valid: the new node is the only one that can exceed $a$.
+ \item If the level has two or more nodes, the new pair $(a+b,\,a+b)$ is valid.
+\end{itemize}
+The root has two distinct children in the final pool, so $\ell(\mathrm{root})\le a+b$ for the final pair.
+
+It remains to bound $\sigma=a+b$. The pair always satisfies $b\le a\le2b$. A level with two or more nodes replaces $\sigma$ by $2\sigma$. A level with one node replaces $\sigma$ by $2a+b=\sigma\,(1+a/(a+b))$. The factor is at most $5/3$ because $a\le2b$, and it equals $3/2$ when $a=b$. Before the first level with one node is processed the pair is $(1,1)$ or was produced by a level with two or more nodes, so $a=b$ there. Starting from $\sigma=2$, the $n-1$ levels give
+\[
+ \sigma\le 2\cdot2^{\,n-1-s}\cdot\frac32\cdot\Bigl(\frac53\Bigr)^{s-1}=2^n\cdot\frac34\cdot\Bigl(\frac56\Bigr)^{s-1}.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:arith}
+Let $n\ge4$ and $1\le d\le n-1$. Then
+\[
+ \frac34\Bigl(\frac56\Bigr)^{d-1}<1-\frac{d}{2n-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $g(d)$ for the left side and $h(d)$ for the right side. At $d=1$ the claim is $3/4<1-1/(2n-1)$, which holds for $n\ge3$. At $d=n-1$ the claim is $\frac34(\frac56)^{n-2}<\frac{n}{2n-1}$. For $n=4$ this is $25/48<4/7$. When $n$ increases by one the left side is multiplied by $5/6$ and the right side by
+\[
+ \frac{(n+1)(2n-1)}{n(2n+1)}=1-\frac{1}{n(2n+1)}>\frac56 ,
+\]
+so the inequality persists. For $1<d<n-1$, the function $g$ is convex, so it lies on or below the chord through its values at $1$ and $n-1$. That chord is strictly below the affine function $h$ at both ends and therefore throughout.
+\end{proof}
+
+\begin{proposition}\label[proposition]{prop:essential}
+Let $n\ge3$ and let all $n$ variables be essential for $f$. Then $D(f)/B(f)\le R_n$, with equality if and only if $f$ is $\Par$ or $\lnot\Par$.
+\end{proposition}
+
+\begin{proof}
+Write $D=D(f)$ and $B=B(f)$. Let $G$ be an OBDD for $f$ of size $B$. By minimality every node of $G$ is reachable and has two distinct children. Every variable is essential, so every level is nonempty and $B\ge n$.
+
+\emph{Case $B\ge2n-1$.} If $f$ is parity or its complement, \cref{lem:parity} gives $D/B=R_n$. Otherwise \cref{lem:nonparity} gives $D/B\le(2^n-2)/(2n-1)<R_n$.
+
+\emph{Case $n\le B\le2n-2$.} By \cref{lem:parity} $f$ is not parity or its complement, so we must show $D/B<R_n$. Let $d=2n-1-B$, so $1\le d\le n-1$. Let $s$ be as in \cref{lem:sweep}. Counting nodes by level,
+\[
+ B\ge1+s+2(n-1-s)=2n-1-s,
+\]
+so $s\ge d\ge1$. By \eqref{eq:unfold} and \cref{lem:sweep}, $D+1\le2^n\cdot\frac34(\frac56)^{d-1}$.
+
+If $n\ge4$, \cref{lem:arith} gives $D+1<2^nB/(2n-1)$. Since $B/(2n-1)<1$,
+\[
+ D<\frac{2^nB}{2n-1}-1<\frac{2^nB}{2n-1}-\frac{B}{2n-1}=B\,R_n .
+\]
+
+If $n=3$ then $B$ is $3$ or $4$. For $B=3$ we have $d=2$ and $D+1\le8\cdot\frac34\cdot\frac56=5$, so $D/B\le4/3$. For $B=4$ we have $d=1$ and $D+1\le6$, so $D/B\le5/4$. Both are less than $R_3=7/5$.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:inessential}
+Let $f'$ be the function of the essential variables of $f$ that agrees with $f$. Then $D(f)=D(f')$ and $B(f)=B(f')$.
+\end{lemma}
+
+\begin{proof}
+A decision tree or OBDD for $f'$ also computes $f$. For an OBDD, use any order of all variables that extends the given one. Conversely, take a decision tree or OBDD for $f$. Replace every node that queries an inessential variable by its $0$-child, redirecting incoming edges. The result has no more nodes, respects the induced order in the OBDD case, and computes $f$ with the inessential variables set to $0$, which is $f'$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+The sequence $R_m$ is strictly increasing for $m\ge2$, because
+\[
+ (2^{m+1}-1)(2m-1)-(2^m-1)(2m+1)=2^m(2m-3)+2>0 ,
+\]
+and $R_1=R_2=1$.
+
+Let $f$ have $m$ essential variables and let $f'$ be as in \cref{lem:inessential}. If $m=n$, \cref{prop:essential} is the claim. If $3\le m<n$, \cref{prop:essential} for $f'$ gives $D/B\le R_m<R_n$. If $m\le2$, \cref{prop:small} for $f'$, or the convention for constants, gives $D/B\le1<R_n$. In the last two cases $f$ is not parity or its complement, since those have $n$ essential variables.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:small}]
+For $n=1$ the nonconstant functions are $x_1$ and $\lnot x_1$, with $D=B=1$. Let $n=2$. The four functions with one essential variable have $D=B=1$ by \cref{lem:inessential}. The functions $\oplus_2$ and $\lnot\oplus_2$ have $D=B=3$ by \cref{lem:parity}. Each of the remaining eight functions takes one of its two values at exactly one input $(a_1,a_2)$. Both variables are essential, so $D\ge2$ and $B\ge2$. The diagram that tests $x_1$, answers at once if $x_1\ne a_1$, and otherwise tests $x_2$ has two nodes and is also a decision tree. So $D=B=2$.
+\end{proof}
+
+\section{The formal statement}
+
+The folder \code{lean/} contains ten Lean~4 files (Lean 4.32.2 with a pinned Mathlib). The final theorem is
+\begin{center}
+\code{O1Unfolding.CanonicalPresentation.lemma\_O1\_unrestricted}.
+\end{center}
+It uses only the standard axioms \code{propext}, \code{Classical.choice} and \code{Quot.sound}. There is no \code{sorry}, no added axiom and no \code{native\_decide}.
+
+\paragraph{The model.}
+A Boolean function is a map $f:(\code{Fin}\ n\to\code{Bool})\to\code{Bool}$.
+\begin{itemize}
+ \item \emph{Decision trees} (\code{DecisionTree n}). A tree is a leaf with a Boolean value or a branch with an index in $\code{Fin}\ n$ and two subtrees. \code{IsUnrestrictedMin f D} says that some tree that evaluates to $f$ on every input has $D$ branches and that no such tree has fewer. Repeated queries on a path are allowed. \code{minSize\_iff\_unrestricted} proves that the minimum over read-once trees is the same number.
+ \item \emph{Diagrams} (\code{RankedBDD n K}). The keys $K$ form a finite type. Each key is labelled as a terminal with a Boolean value or as a branch with an index and two child keys. A rank function decreases strictly from a branch to each child, which makes the graph acyclic.
+ \item \emph{Presentations} (\code{OrderedPresentation f}). A presentation consists of a diagram, a root key, two terminal keys, and a permutation $p$ of the indices, such that: (i) whenever a branch on index $i$ has a child that is a branch on index $j$, $p^{-1}(i)<p^{-1}(j)$; (ii) the two terminal keys are labelled false and true, and every reachable terminal key is one of them; (iii) every reachable branch has two distinct children; (iv) two reachable keys with the same label are equal; (v) evaluation from the root equals $f$ on every input. Its \emph{size} is the number of reachable branch keys.
+ \item \code{IsMinimum B} says that some presentation of $f$ has size $B$ and none has smaller size. The permutation ranges over all orders.
+\end{itemize}
+Conditions (i) to (iv) say that the reachable part of a presentation is a reduced OBDD for the order $p$, with skipped levels allowed and no complemented edges. Conversely the reduced OBDD for any order is a presentation. So the $B$ of \code{IsMinimum} is the $B(f)$ of Section~1, and the $D$ of \code{IsUnrestrictedMin} is $D(f)$. These two identifications are made by reading the definitions. They are not Lean statements.
+
+\paragraph{The theorem.}
+For every $n\ge3$ and every $f$ there are natural numbers $D$ and $B$ with \code{IsUnrestrictedMin f D} and \code{IsMinimum B} such that, as rational numbers,
+\[
+ D/B\le\frac{2^n-1}{2n-1},\qquad\text{and}\qquad D/B=\frac{2^n-1}{2n-1}\iff f=\Par\ \text{or}\ f=\lnot\Par .
+\]
+Minima are unique, so the statement concerns the minima. Parity is defined as the oddness of the number of true coordinates. For constant $f$ both minima are $0$ and Lean's division gives $0/0=0$, which matches the convention of Section~1. \code{positive\_size\_of\_not\_constant} shows $B>0$ for nonconstant $f$. Inessential variables are included: nothing in the statement assumes that $f$ depends on all coordinates.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}@{}}
+\toprule
+Declaration & Corresponds to\\
+\midrule
+\code{DecisionTree.\allowbreak full\_\allowbreak min\_\allowbreak iff\_\allowbreak parity\_\allowbreak or\_\allowbreak complement} & $D=2^n-1$ exactly for parity and its complement (\cref{lem:parity,lem:nonparity})\\
+\code{RankedBDD.\allowbreak branches\_\allowbreak ge\_\allowbreak of\_\allowbreak parity}, \code{OrderedPresentation.\allowbreak parity\_\allowbreak complement\_\allowbreak minimum} & $B=2n-1$ for parity and its complement (\cref{lem:parity})\\
+\code{O1PathCounts.\allowbreak rootCount\_\allowbreak le\_\allowbreak paper\_\allowbreak bound} & \cref{lem:sweep}\\
+\code{O1PathCounts.\allowbreak small\_\allowbreak budget\_\allowbreak ratio\_\allowbreak lt} & \cref{lem:arith}\\
+\code{RankedBDD.\allowbreak small\_\allowbreak budget\_\allowbreak strict\_\allowbreak reachable}, \code{RankedBDD.\allowbreak small\_\allowbreak budget\_\allowbreak three} & the case $B\le2n-2$ of \cref{prop:essential}, for $n\ge4$ and $n=3$\\
+\code{DecisionTree.\allowbreak minSize\_\allowbreak preserved}, \code{RankedBDD.\allowbreak essentialDiagram\_\allowbreak minSize\_\allowbreak preserved} & \cref{lem:inessential}\\
+\code{CanonicalPresentation.\allowbreak exists\_\allowbreak optimal} & a minimum $B$ exists for every $f$\\
+\code{CanonicalPresentation.\allowbreak lemma\_\allowbreak O1\_\allowbreak unrestricted} & \cref{thm:main}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Not formalized.}
+\Cref{prop:small}, the cases $n=1$ and $n=2$. The Lean theorem assumes $n\ge3$. The script \code{checks/check\_o1\_all\_dimensions.py} confirms both cases by exhausting all functions of at most three variables. Complemented edges and other diagram models are outside the formal model, as they are outside the theorem.
+
+\section{Computations and the earlier finite proof}
+
+No computation is used in the proof above. The folder also keeps an earlier computer-assisted proof of \cref{thm:main} for $3\le n\le6$, written before the general argument was found, with its scripts and stored outputs (\code{note.md}, \code{code/}, \code{results/}, \code{verify\_o1.sh}). It is retained as an independent confirmation for small $n$ and is not needed for the theorem. \code{checks/independent\_check.py} re-derives its computational inputs with separate code, including the exhaustive statement for $n\le4$. \code{checks/check\_o1\_all\_dimensions.py} exhausts all functions for $n\le3$ and checks the inequality of \cref{lem:arith} in exact arithmetic for $4\le n\le200$.
+
+\section*{Authorship, AI use and review}
+
+Maxwell Flanagan directed the work. It was prepared with AI assistance (Anthropic Claude: Claude Fable 5 and Claude Opus 5.5; OpenAI Codex: gpt-5.6-sol), as recorded in the folder's README. For this release Claude Code (Anthropic) typeset this note from \code{O1-all-dimensions.md}, wrote out the proofs in full, rechecked each step, compared the formal model with the Lean files, and replayed the Lean build and every script. No human specialist has refereed the argument.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{bryant} R.~E.~Bryant, \emph{Graph-based algorithms for Boolean function manipulation}, IEEE Transactions on Computers C-35 (1986), no.~8, 677--691.
+\bibitem{knuth} D.~E.~Knuth, \emph{The Art of Computer Programming, Volume 4A: Combinatorial Algorithms, Part 1}, Addison-Wesley, 2011, Section 7.1.4.
+\bibitem{wegener} I.~Wegener, \emph{Branching Programs and Binary Decision Diagrams: Theory and Applications}, SIAM, 2000.
+\end{thebibliography}
+\end{document}
