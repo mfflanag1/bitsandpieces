@@ -10,3 +10,5 @@ node verify.cjs
 node independent.cjs
 ```
 No priority claim.
+
+[Lean formalization and replay](lean/): exact stock, least awards, fractional Pareto optimality, and compressed surplus for the fixed assignment. Machine bit-runtime and tie optimization are outside scope.

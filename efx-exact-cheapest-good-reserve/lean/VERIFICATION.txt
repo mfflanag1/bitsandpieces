@@ -1,0 +1,71 @@
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Audit.lean: OK
+EFXReserve.lean: OK
+EFXReserve/Batch.lean: OK
+EFXReserve/Binary.lean: OK
+EFXReserve/Compressed.lean: OK
+EFXReserve/Constraints.lean: OK
+EFXReserve/Fixture.lean: OK
+EFXReserve/Threshold.lean: OK
+EFXReserve/Walk.lean: OK
+EFXReserve/Welfare.lean: OK
+LICENSE: OK
+NEW_MODULES.txt: OK
+README.md: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+replay.sh: OK
+ℹ [2997/3006] Built EFXReserve.Threshold (2.5s)
+info: EFXReserve/Threshold.lean:179:0: 'BitsAndPieces.EFXReserve.exact_stock_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2998/3006] Built EFXReserve.Binary (2.5s)
+info: EFXReserve/Binary.lean:67:0: 'BitsAndPieces.EFXReserve.binaryCut_correct' depends on axioms: [propext, Quot.sound]
+info: EFXReserve/Binary.lean:68:0: 'BitsAndPieces.EFXReserve.binaryCut_evaluations' depends on axioms: [propext, Quot.sound]
+ℹ [2999/3006] Built EFXReserve.Walk (2.6s)
+info: EFXReserve/Walk.lean:206:0: 'BitsAndPieces.EFXReserve.close_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3000/3006] Built EFXReserve.Constraints (2.1s)
+info: EFXReserve/Constraints.lean:94:0: 'BitsAndPieces.EFXReserve.efx_pressure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3001/3006] Built EFXReserve.Welfare (2.3s)
+info: EFXReserve/Welfare.lean:176:0: 'BitsAndPieces.EFXReserve.exact_raw_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EFXReserve/Welfare.lean:177:0: 'BitsAndPieces.EFXReserve.unique_raw_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3002/3006] Built EFXReserve.Fixture (3.1s)
+info: EFXReserve/Fixture.lean:55:0: 'BitsAndPieces.EFXReserve.Control.control_exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3003/3006] Built EFXReserve.Batch (2.0s)
+info: EFXReserve/Batch.lean:156:0: 'BitsAndPieces.EFXReserve.batch_raw_stock_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3004/3006] Built EFXReserve.Compressed (2.4s)
+info: EFXReserve/Compressed.lean:225:0: 'BitsAndPieces.EFXReserve.compressed_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3005/3006] Built EFXReserve (1.6s)
+Build completed successfully (3006 jobs).
+'BitsAndPieces.EFXReserve.exact_stock_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitsAndPieces.EFXReserve.raw_fractionally_pareto_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitsAndPieces.EFXReserve.unique_raw_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitsAndPieces.EFXReserve.exact_raw_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitsAndPieces.EFXReserve.efx_pressure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitsAndPieces.EFXReserve.edge_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitsAndPieces.EFXReserve.erase_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitsAndPieces.EFXReserve.close_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitsAndPieces.EFXReserve.batch_is_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitsAndPieces.EFXReserve.batch_raw_stock_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitsAndPieces.EFXReserve.binaryCut_correct' depends on axioms: [propext, Quot.sound]
+'BitsAndPieces.EFXReserve.binaryCut_evaluations' depends on axioms: [propext, Quot.sound]
+'BitsAndPieces.EFXReserve.compressed_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitsAndPieces.EFXReserve.Control.control_exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EFXReserve.Batch
+replaying EFXReserve.Batch
+Checking EFXReserve.Binary
+replaying EFXReserve.Binary
+Checking EFXReserve.Compressed
+replaying EFXReserve.Compressed
+Checking EFXReserve.Constraints
+replaying EFXReserve.Constraints
+Checking EFXReserve.Fixture
+replaying EFXReserve.Fixture
+Checking EFXReserve.Threshold
+replaying EFXReserve.Threshold
+Checking EFXReserve.Walk
+replaying EFXReserve.Walk
+Checking EFXReserve.Welfare
+replaying EFXReserve.Welfare
+
+Dependency source pin verification:
+905b95818eb32af7874a58b427f50c1711a5e96c

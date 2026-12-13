@@ -50,7 +50,8 @@ Smaller projects, squeezed out when I was running low on usage.
 | [sd-prenucleolus-counterexamples](sd-prenucleolus-counterexamples/) | Three small counterexamples on SD-prenucleolus and nucleolus monotonicity | games | — |
 | [informational-robustness-note](informational-robustness-note/) | Finite successor-graph certificates for informationally robust mechanisms | games | — |
 | [papai-da-report-width](papai-da-report-width/) | Unbounded report width for several global rules improving on deferred acceptance | economics | — |
-| [efx-exact-cheapest-good-reserve](efx-exact-cheapest-good-reserve/) | Exact cheapest-good reserve for EFX and fractional Pareto optimality under a fixed assignment | games | — |
+| [efx-exact-cheapest-good-reserve](efx-exact-cheapest-good-reserve/) | Exact cheapest-good reserve for EFX and fractional Pareto optimality under a fixed assignment | games | [checked](efx-exact-cheapest-good-reserve/lean/) |
+| [facility-location-ptolemaic-mixture](facility-location-ptolemaic-mixture/) | Strategyproof two-facility mixture with a 3.5562 guarantee on Ptolemaic metrics with attained optima, plus the sharp three-site analysis | games | — |
 | [bertrand-low-rank-exact-equilibria](bertrand-low-rank-exact-equilibria/) | Polynomial-size exact price distributions for fixed-rank Bertrand networks | economics | — |
 | [zelinsky-small-component-omega6](zelinsky-small-component-omega6/) | Zelinsky’s small-component conjecture through six distinct prime factors | math | — |
 
