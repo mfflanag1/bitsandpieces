@@ -4,6 +4,8 @@ Smaller projects, squeezed out when I was running low on usage.
 
 | Folder | What it is | Area | Lean |
 |---|---|---|---|
+| [fanout-lattices-universality](fanout-lattices-universality/) | Fanout representations for all finite lattices, the exact minimum rotation count, and width bounds | matching | [representation and minimum](fanout-lattices-universality/lean/) |
+| [tight-quadratic-priority-neutrality-membership](tight-quadratic-priority-neutrality-membership/) | Tight quadratic priority-neutrality testing for explicit strict one-to-one rankings, including unmatched applicants | matching | — |
 | [online-prop1-exact-miv-two-agent-bounds](online-prop1-exact-miv-two-agent-bounds/) | Deterministic two-agent online PROP1 with announced exact item maxima: improved lower and upper bounds | games | [lower bound](online-prop1-exact-miv-two-agent-bounds/lean/) |
 | [public-goods-equilibrium-classification](public-goods-equilibrium-classification/) | Complexity classification for fixed strict homogeneous undirected binary public-goods rules; Lean checks the eventually-one SAT reduction | games | [eventually-one reduction](public-goods-equilibrium-classification/lean-cofinite/), [aperiodic gadgets](public-goods-equilibrium-classification/lean-aperiodic/) |
 | [cyclic-matching-one-sided-buckets](cyclic-matching-one-sided-buckets/) | Weakly stable cyclic matching when one side shares a bucket order and bucket width is at most the number of sides | games | [checked](cyclic-matching-one-sided-buckets/lean/) |

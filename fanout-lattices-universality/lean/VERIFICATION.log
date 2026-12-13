@@ -1,0 +1,127 @@
+Chain.lean: OK
+LatticeCore.lean: OK
+Normalization.lean: OK
+Rules.lean: OK
+Structural.lean: OK
+README.md: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+replay.sh: OK
+⚠ [2997/3002] Built LatticeCore (7.7s)
+warning: LatticeCore.lean:114:0: automatically included section variable(s) unused in theorem `FanoutLattice.JoinRepresentation.absent_finite_sup`:
+  [Fintype L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: LatticeCore.lean:155:0: 'FanoutLattice.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LatticeCore.lean:156:0: 'FanoutLattice.canonicalRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LatticeCore.lean:157:0: 'FanoutLattice.JoinRepresentation.minimal_coordinate_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2998/3002] Built Rules (1.8s)
+warning: Rules.lean:19:0: automatically included section variable(s) unused in theorem `FanoutLattice.allows_empty`:
+  [Fintype R]
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype R] [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Rules.lean:23:0: automatically included section variable(s) unused in theorem `FanoutLattice.allows_univ`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Rules.lean:28:0: automatically included section variable(s) unused in theorem `FanoutLattice.allows_union`:
+  [Fintype R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Rules.lean:84:0: automatically included section variable(s) unused in theorem `FanoutLattice.representation_range_union`:
+  [Fintype L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Rules.lean:98:0: 'FanoutLattice.of_union_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rules.lean:99:0: 'FanoutLattice.canonical_is_fanout' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2999/3002] Built Chain (2.4s)
+warning: Chain.lean:11:0: automatically included section variable(s) unused in theorem `FanoutLattice.mem_prefix`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Chain.lean:47:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Chain.lean:63:0: automatically included section variable(s) unused in theorem `FanoutLattice.code_subset_strict`:
+  [Fintype L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Chain.lean:78:0: automatically included section variable(s) unused in theorem `FanoutLattice.goodOrder_chain`:
+  [Fintype L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Chain.lean:174:0: 'FanoutLattice.goodOrder_iff_full_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Chain.lean:175:0: 'FanoutLattice.good_fanout_forces_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Chain.lean:176:0: 'FanoutLattice.canonical_good_iff_max_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3000/3002] Built Structural (1.9s)
+warning: Structural.lean:10:0: automatically included section variable(s) unused in theorem `FanoutLattice.rule_injective`:
+  [Fintype R]
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype R] [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Structural.lean:51:0: automatically included section variable(s) unused in theorem `FanoutLattice.chain_steps_le_card`:
+  [BoundedOrder L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BoundedOrder L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Structural.lean:88:0: 'FanoutLattice.arbitrary_fanout_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Structural.lean:89:0: 'FanoutLattice.canonical_good_iff_height_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Structural.lean:90:0: 'FanoutLattice.any_good_fanout_implies_height_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3001/3002] Built Normalization (2.3s)
+warning: Normalization.lean:26:0: automatically included section variable(s) unused in theorem `FanoutLattice.normalized_allows`:
+  [Fintype R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Normalization.lean:37:0: automatically included section variable(s) unused in theorem `FanoutLattice.normalized_good`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Normalization.lean:65:0: automatically included section variable(s) unused in theorem `FanoutLattice.raw_image_allows`:
+  [Fintype R]
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype R] [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Normalization.lean:74:0: automatically included section variable(s) unused in theorem `FanoutLattice.raw_image_good`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Normalization.lean:119:0: 'FanoutLattice.raw_good_any_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Normalization.lean:120:0: 'FanoutLattice.exists_coordinate_relabeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Normalization.lean:122:0: 'FanoutLattice.canonical_raw_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Normalization.lean:123:0: 'FanoutLattice.canonical_raw_good_iff_height_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Normalization.lean:125:0: 'FanoutLattice.canonical_raw_order_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3002 jobs).
+replaying LatticeCore
+replaying Rules
+replaying Chain
+replaying Structural
+replaying Normalization
