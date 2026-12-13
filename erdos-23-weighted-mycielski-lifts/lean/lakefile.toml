@@ -1,0 +1,17 @@
+name = "weighted_mycielski"
+version = "0.1.0"
+defaultTargets = ["WeightedMycielskiGraph"]
+
+[[lean_lib]]
+name = "WeightedMycielskiSlack"
+
+[[lean_lib]]
+name = "WeightedMycielskiCuts"
+
+[[lean_lib]]
+name = "WeightedMycielskiGraph"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "905b95818eb32af7874a58b427f50c1711a5e96c"
