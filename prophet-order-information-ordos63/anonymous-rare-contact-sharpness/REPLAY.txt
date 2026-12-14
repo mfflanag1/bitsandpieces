@@ -1,0 +1,1 @@
+PASS: 27 bin cases, 48 heterogeneous position fixtures, 5400 product-sum comparisons, four exact tail constants.
