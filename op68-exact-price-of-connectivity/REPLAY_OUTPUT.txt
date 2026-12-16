@@ -1,0 +1,3 @@
+all real valuations covered; 91 connected cuts; 36 disconnected cuts; {'nodes': 24484, 'leaves': 12260, 'depth': 26, 'tight': 550}
+original witness: MMS = 15; connected MMS = 13; (2,3)-linked, not (2,4)-linked
+Independent BigInt replay: 91 connected cuts, 36 disconnected cuts, 24484 nodes, 12260 leaves; exact 15/13.

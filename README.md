@@ -64,6 +64,7 @@ Smaller projects, squeezed out when I was running low on usage.
 | [facility-location-ptolemaic-mixture](facility-location-ptolemaic-mixture/) | Strategyproof two-facility mixture with a 3.5562 guarantee on Ptolemaic metrics with attained optima, plus the sharp three-site analysis | games | — |
 | [bertrand-low-rank-exact-equilibria](bertrand-low-rank-exact-equilibria/) | Polynomial-size exact price distributions for fixed-rank Bertrand networks | economics | — |
 | [zelinsky-small-component-omega6](zelinsky-small-component-omega6/) | Zelinsky’s small-component conjecture through six distinct prime factors | math | — |
+| [op68-exact-price-of-connectivity](op68-exact-price-of-connectivity/) | Exact two-agent price of connectivity 15/13 on the OP-68 graph, with two rational certificate replays | games | — |
 
 Lean: *yes* means the main result is kernel-checked; *partial* means some statements or finite cores are; each folder's README says exactly which.
 
