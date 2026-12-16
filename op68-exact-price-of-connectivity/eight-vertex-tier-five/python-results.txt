@@ -1,0 +1,7 @@
+C8 (16, 18620, 9318, 8139)
+C6-P2 (13, 13037, 6525, 5688)
+C5-C3 (14, 11750, 5882, 5152)
+C3-C3-P2 (9, 6629, 3319, 2894)
+C7-P1 (14, 16196, 8105, 7141)
+8032 labeled maximal complements, all represented
+Total roots, nodes, leaves, tight leaves: [66, 66232, 33149, 29014]

@@ -1,0 +1,25 @@
+C8 { rootsFound: 16, nodes: 18620, leaves: 9318, tight: 8139 }
+C6 P2 { rootsFound: 13, nodes: 13037, leaves: 6525, tight: 5688 }
+C5 C3 { rootsFound: 14, nodes: 11750, leaves: 5882, tight: 5152 }
+C3 C3 P2 { rootsFound: 9, nodes: 6629, leaves: 3319, tight: 2894 }
+C7 P1 { rootsFound: 14, nodes: 16196, leaves: 8105, tight: 7141 }
+{ rootsFound: 66, nodes: 66232, leaves: 33149, tight: 29014 } {
+  counts: [
+      0,   0,  0, 0,
+    519, 453, 51, 1
+  ],
+  rows: [
+    [ 1, 0, 0, 0 ],
+    [ 10, 0, 0, 0 ],
+    [ 45, 0, 0, 0 ],
+    [ 118, 2, 0, 0 ],
+    [ 169, 41, 0, 0 ],
+    [ 125, 127, 0, 0 ],
+    [ 45, 165, 0, 0 ],
+    [ 6, 99, 15, 0 ],
+    [ 0, 19, 26, 0 ],
+    [ 0, 0, 10, 0 ],
+    [ 0, 0, 0, 1 ]
+  ],
+  witnessCount: 1022
+}
