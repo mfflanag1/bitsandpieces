@@ -1,0 +1,24 @@
+{
+  "vertices": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "graphCases": 836,
+  "rootCases": 142940,
+  "sharp": 836,
+  "connectedComplements": 12,
+  "branchCounts": {
+    "pair0": 562,
+    "pair1Both": 1380,
+    "pair1One": 1874,
+    "pair2": 2919,
+    "tripleEdge": 3856,
+    "tripleIndependent": 460
+  },
+  "hardOneException": 1874,
+  "offsetTwoException": 74760
+}
