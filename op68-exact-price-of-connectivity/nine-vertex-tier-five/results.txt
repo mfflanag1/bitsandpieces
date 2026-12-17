@@ -1,0 +1,67 @@
+{
+  "per": [
+    {
+      "roots": 2,
+      "fullRoots": 12,
+      "maps": 1296,
+      "nodes": 5466,
+      "leaves": 2734,
+      "tight": 2539
+    },
+    {
+      "roots": 4,
+      "fullRoots": 16,
+      "maps": 72,
+      "nodes": 12390,
+      "leaves": 6197,
+      "tight": 5603
+    },
+    {
+      "roots": 2,
+      "fullRoots": 18,
+      "maps": 18,
+      "nodes": 5012,
+      "leaves": 2507,
+      "tight": 2337
+    },
+    {
+      "roots": 4,
+      "fullRoots": 14,
+      "maps": 60,
+      "nodes": 12528,
+      "leaves": 6266,
+      "tight": 5675
+    },
+    {
+      "roots": 2,
+      "fullRoots": 16,
+      "maps": 16,
+      "nodes": 5102,
+      "leaves": 2552,
+      "tight": 2377
+    },
+    {
+      "roots": 3,
+      "fullRoots": 15,
+      "maps": 28,
+      "nodes": 6599,
+      "leaves": 3301,
+      "tight": 3022
+    },
+    {
+      "roots": 5,
+      "fullRoots": 15,
+      "maps": 20,
+      "nodes": 11321,
+      "leaves": 5663,
+      "tight": 5220
+    }
+  ],
+  "sums": {
+    "roots": 22,
+    "fullRoots": 106,
+    "nodes": 58418,
+    "leaves": 29220,
+    "tight": 26773
+  }
+}
