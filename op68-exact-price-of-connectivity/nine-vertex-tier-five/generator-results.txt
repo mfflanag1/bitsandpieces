@@ -1,0 +1,7 @@
+{"cycles":[3,3,3],"path":0,"proof":{"roots":2,"cuts":243,"nodes":5466,"leaves":2734,"maxdepth":33,"largeDenom":61},"replay":{"rootsFound":2,"nodes":5466,"leaves":2734,"tight":2539}}
+{"cycles":[3,6],"path":0,"proof":{"roots":4,"cuts":239,"nodes":12390,"leaves":6197,"maxdepth":35,"largeDenom":98},"replay":{"rootsFound":4,"nodes":12390,"leaves":6197,"tight":5603}}
+{"cycles":[9],"path":0,"proof":{"roots":2,"cuts":237,"nodes":5012,"leaves":2507,"maxdepth":34,"largeDenom":96},"replay":{"rootsFound":2,"nodes":5012,"leaves":2507,"tight":2337}}
+{"cycles":[3,5],"path":1,"proof":{"roots":4,"cuts":241,"nodes":12528,"leaves":6266,"maxdepth":35,"largeDenom":98},"replay":{"rootsFound":4,"nodes":12528,"leaves":6266,"tight":5675}}
+{"cycles":[8],"path":1,"proof":{"roots":2,"cuts":239,"nodes":5102,"leaves":2552,"maxdepth":34,"largeDenom":96},"replay":{"rootsFound":2,"nodes":5102,"leaves":2552,"tight":2377}}
+{"cycles":[7],"path":2,"proof":{"roots":3,"cuts":240,"nodes":6599,"leaves":3301,"maxdepth":45,"largeDenom":109},"replay":{"rootsFound":3,"nodes":6599,"leaves":3301,"tight":3022}}
+{"cycles":[5],"path":4,"proof":{"roots":5,"cuts":240,"nodes":11321,"leaves":5663,"maxdepth":42,"largeDenom":97},"replay":{"rootsFound":5,"nodes":11321,"leaves":5663,"tight":5220}}
