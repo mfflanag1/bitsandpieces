@@ -1,0 +1,1 @@
+{"profiles":768,"partitions":349603,"options":163111,"degenerate":192,"exact":0,"sharp":870,"sharpComparisons":14355}

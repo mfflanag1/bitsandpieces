@@ -1,0 +1,1 @@
+{ valuationChecks: 652800, bounds: 13494392, witness: 1188 }
