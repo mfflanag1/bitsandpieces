@@ -1,0 +1,6 @@
+grid m=3 n=4 denominator=4: 50625 profiles
+grid m=4 n=3 denominator=3: 8000 profiles
+grid m=4 n=4 denominator=2: 10000 profiles
+grid m=5 n=3 denominator=2: 3375 profiles
+grid m=6 n=2 denominator=2: 441 profiles
+72441 profiles checked by exhaustive allocations; 1482 sharpness pairs; 15 sharpness pairs also brute-forced.
