@@ -1,0 +1,3 @@
+# Bounded-value RAT-degree
+
+Private approval candidate. Exact capped degree zero both greedy mechanisms for positive score normalization exponent with enough goods; exact zero-exponent dichotomy on stated n, ε ranges. See THEOREM.md for scope, source v1 and independent proof review. All mechanisms and unbounded-domain source results credited to Eliaz–Gonen. Run python3 replay.py, compare EXPECTED.txt and verify sha256sum -c SHA256SUMS. Replay corroborates actual executions and analytic fixture inequalities, not a proof by exhaustive scan. No assertion about small fixed item counts, restricted XOR list length or two bidders at l=0 and ε<1.

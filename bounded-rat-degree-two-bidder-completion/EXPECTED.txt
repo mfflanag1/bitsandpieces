@@ -1,0 +1,2 @@
+PASS 5697 abstract utility-price comparisons; 1195 full positive-exponent profiles, 1191 strict gains; 23668 full zero-exponent profiles, 925 strict gains; 60 merge-price tests
+PASS two-bidder zero-exponent rational-menu tests 45 irredundant types; 1039074 evaluations; 942 safe on grid (all zero gain), 2820 both gain and loss

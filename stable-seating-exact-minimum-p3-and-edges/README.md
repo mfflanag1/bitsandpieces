@@ -1,0 +1,3 @@
+# Exact minimum P3 count in pairwise-stable seating
+
+Private proof candidate: full strict complete conjecture in Glitzner arXiv:2607.27102v1 §5, source Algorithm1 globally optimal in P3 count, and exact optimal isolate set; global unconstrained occupied-edge count and defined sparse symmetric acceptability extension. Source, Tan's theorem and algorithm credited. Exact replay on seven fixed preference fixtures verifies token inequalities, actual graph/ bundle minima and strict penalty. Run python3 replay.py, compare EXPECTED.txt, verify sha256sum -c SHA256SUMS. Not a proof by enumeration, tied/asymmetric or constrained seating graph claim.

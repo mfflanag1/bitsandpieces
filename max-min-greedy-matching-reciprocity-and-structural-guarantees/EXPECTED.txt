@@ -1,0 +1,16 @@
+singleton 1 1 1
+parallel2 2 2 2
+directed3 3 2 2
+directed4 4 3 3
+directed5 5 4 4
+reciprocalP4 4 3 3
+reciprocalK23 5 4 4
+tree 5 5 3
+cycle3trees 5 4 3
+parallel2trees 5 5 4
+cycle4trees 6 5 4
+alternating-high-both 5 4 3
+nonalternating 3 3 2
+mixedSCC 7 6 4
+two-cross-cycles 6 5 3
+PASS: 8469 priority orders; 1229 direct buyer/order vs item-scan comparisons; charge matching exact

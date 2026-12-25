@@ -1,0 +1,21 @@
+prime 23 7 7 pool
+prime 23 11 2 overlap
+prime 29 9 9 pool
+prime 29 14 2 overlap
+prime 31 10 10 pool
+prime 31 15 2 overlap
+prime 37 12 12 pool
+prime 37 18 2 overlap
+composite 10 3 3
+composite 15 3 3
+composite 20 4 4
+composite 14 4 4
+composite 21 5 5
+composite 28 5 5
+composite 22 7 7
+composite 33 8 8
+composite 44 8 8
+composite 26 8 8
+composite 39 9 9
+composite 52 10 10
+PASS 130 explicit integral-grid allocations; 43751 cells; {'disjoint': 33, 'overlap': 16, 'pool': 81} ; independent arithmetic counts agree

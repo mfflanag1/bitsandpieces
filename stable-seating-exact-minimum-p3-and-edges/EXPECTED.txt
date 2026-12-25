@@ -1,0 +1,8 @@
+two-triangles-complete 6 15 8192 9 4 2 False
+five-cycle-complete 5 10 352 5 3 1 False
+odd-pair-fixed-complete 6 15 8192 9 3 1 False
+nonfixed-isolate-penalty 4 6 24 2 2 0 True
+two-nonfixed-isolates-sparse 8 12 576 4 4 0 True
+multiple-fixed-sparse 8 4 4 3 3 1 False
+even-cycle-sparse 4 4 7 2 2 0 False
+PASS 7 fixed strict profiles; 70752 occupied graphs; 17347 stable graphs; 34 stable bundles

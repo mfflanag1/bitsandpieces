@@ -1,0 +1,7 @@
+Rational endpoint bounds F0 <= 1209715603559/1220703125000 ; F2 <= 249289243832573614311327/250000000000000000000000
+Pure-first bound b(0.85)<384/1000
+Exact finite branch-weight bound: size 2 ; 87 eligible labeled pairs; 3 probabilities
+Exact finite branch-weight bound: size 3 ; 121639 eligible labeled pairs; 3 probabilities
+Conditional nonempty-row NA mgf: 15 exact instances
+Perturbation/coverage/connectivity: 6 rectangular fixtures, 33 simple vertices
+Finite fixtures corroborate; proof supplies general complexity and expectation bounds.

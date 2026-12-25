@@ -1,0 +1,3 @@
+# Exact two-type quadratic-grid equal-share MMS threshold
+
+Private candidate. The universal cap B upper, exact canonical n×n grid arithmetic threshold min(B,E,D_min), explicit lower and upper certificates. Prime and fixed-composite-factor linear two-type matching upper/lower, quadratic goods. This does not assert the same formula for every two-type valuation profile. Source Wong–Luan–Biswas v1's grid construction and sqrt(n) obstruction attributed; earlier independent n^n result distinct. Run python3 replay.py and compare EXPECTED.txt; verify sha256sum -c SHA256SUMS. Exact native replay corroborates constructions, while proof establishes lower bounds.

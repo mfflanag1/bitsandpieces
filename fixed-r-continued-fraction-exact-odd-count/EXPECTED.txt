@@ -1,0 +1,1 @@
+PASS: 34 fixed-r threshold, hull and obstruction fixtures; 2040 strict directed-rational bridge checks

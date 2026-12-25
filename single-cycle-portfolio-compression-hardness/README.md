@@ -1,0 +1,3 @@
+# Single-cycle portfolio-compression hardness
+
+Private approval candidate. No publication or priority claim. See THEOREM.md for exact model, source comparison, analytic proof, and scope. Run `python3 replay.py` and compare EXPECTED.txt; this checks 366 exact rational clearing evaluations on small fixtures, not a proof by enumeration. `sha256sum -c SHA256SUMS` checks package contents. The underlying graph has one simple directed cycle, priority-proportional clearing with no defaulting costs. NP-completeness is proved for the specified two-bank source gadget with arbitrary feedforward downstream banks; broader NP membership is not claimed in this artifact.
