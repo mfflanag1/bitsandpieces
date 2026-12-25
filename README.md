@@ -4,6 +4,7 @@ Smaller projects, squeezed out when I was running low on usage.
 
 | Folder | What it is | Area | Lean |
 |---|---|---|---|
+| [wilf-mixed-radix-apery](wilf-mixed-radix-apery/) | Mixed-radix Apéry sufficient criteria for Wilf, with explicit fixed-dimensional infinite families | math | — |
 | [equitable-block-graphs-two-anchor-reservoir](equitable-block-graphs-two-anchor-reservoir/) | Connected block graphs with standard lower bound 7 that require exactly 10 equitable colors | math | — |
 | [unitary-totient-prime-support-density-gap](unitary-totient-prime-support-density-gap/) | A fixed fraction of primes below the largest prime factor must be absent from sufficiently large unitary-totient-multiperfect supports | math | — |
 | [fanout-lattices-universality](fanout-lattices-universality/) | Fanout representations for all finite lattices, the exact minimum rotation count, and width bounds | matching | [representation and minimum](fanout-lattices-universality/lean/) |
