@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # Exact rational interval certificate: independent numerical corroboration, not universal proof.
 from fractions import Fraction as F
+
+if not __debug__:
+    raise SystemExit("Verification requires assertions. Disable Python optimization (-O, -OO or PYTHONOPTIMIZE).")
+
 def root(r,N):
     # N*x*(r+x)=r
     a,b=F(0),F(1)

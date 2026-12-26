@@ -44,7 +44,7 @@ The lower bound for odd-r is exact: for at most m−1 summands, their fractional
 
 ## 4. All parity combinations fail two-summand universality for r≥2
 Odd/odd already follows from Theorem A (m≥8). Mixed odd/even fractional contribution hull length ≤δ∞+G. Since δ∞=G²/r²=(1−G)/r, for r≥2 this is strictly less than 1. Thus mixed sums not universal.
-Even/even needs a different obstruction (hull width >1). Every fractional E_r value belongs to one branch I_k with lower 1/(k+1/r) and upper 1/(k+α). Use inclusive endpoints as safe bounds. The sum of two lies in (0,2G), so to realize a fraction x∈(0,1), possible fractional contributions are only x or x+1. We exclude both:
+Even/even needs a different obstruction (hull width >1). Every fractional E_r value belongs to one branch I_k with lower 1/(k+1/r) and upper 1/(k+α). Use inclusive endpoints as safe bounds. The sum of two lies in (0,2G], so to realize a fraction x∈(0,1), possible fractional contributions are only x or x+1. We exclude both:
 - r=2: x=33/50=0.66. Branch k=1 contributes ≥2/3>x. If both indices≥3, sum≤2/(3+α)<3/5<x because α>1/3 (G<1). Otherwise one is k=2. Other k≤3 gives sum≥2/5+2/7>x. Other k≥4 gives sum<3/7+3/13=60/91<x (α>1/3). Also x+1>2G, since G<3/4 (substitute in G²+2G−2).
 - r=3,4,5: x=71/100. Branch1 min≥3/4>x. Both indices≥3 max≤2/3<x. One2 plus other≥5 max≤1/2+1/5=0.7<x. One2 plus other4 max<6/13+6/25=228/325<x because α>1/6. One2 plus other≤3 min≥3/7+3/10=51/70>x. Also G≤G_5<171/200=0.855 (substitute into G²+5G−5), so x+1>2G.
 - r≥6: x=701/1000. Branch1 min≥6/7>x. Both≥3 max≤2/3<x; one2 plus other≥5 max≤0.7<x. One2 plus other≤4 min≥6/13+6/25=228/325>x. For x+1, if at least one index≥2, sum≤1+1/2=1.5<x+1; if both1, sum≥12/7>x+1.

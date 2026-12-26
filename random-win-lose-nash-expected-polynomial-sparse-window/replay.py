@@ -4,6 +4,9 @@ from math import factorial, comb
 from itertools import combinations, product
 from collections import Counter
 
+if not __debug__:
+    raise SystemExit("Verification requires assertions. Disable Python optimization (-O, -OO or PYTHONOPTIMIZE).")
+
 # Positive Taylor sums and rigorous ratio-tail upper bound for exp(x).
 def exp_bounds(x, N=24):
     assert x>=0 and x<N+2

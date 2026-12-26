@@ -2,6 +2,10 @@
 from itertools import permutations
 from functools import lru_cache
 from math import ceil
+
+if not __debug__:
+    raise SystemExit("Verification requires assertions. Disable Python optimization (-O, -OO or PYTHONOPTIMIZE).")
+
 def mat(n,arcs):return tuple(sum(1<<j for j in range(n) if i==j or (i,j) in arcs) for i in range(n))
 def transpose(M):
     n=len(M);return tuple(sum(1<<i for i in range(n) if M[i]>>j&1) for j in range(n))

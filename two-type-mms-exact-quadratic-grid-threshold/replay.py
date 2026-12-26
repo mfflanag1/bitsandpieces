@@ -1,5 +1,9 @@
 from math import gcd,lcm
 from collections import Counter
+
+if not __debug__:
+    raise SystemExit("Verification requires assertions. Disable Python optimization (-O, -OO or PYTHONOPTIMIZE).")
+
 def exact_choice(n,A,B):
   E=2*((A-B)//2+1)
   D=None

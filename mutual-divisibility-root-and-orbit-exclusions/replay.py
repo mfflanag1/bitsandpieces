@@ -1,6 +1,9 @@
 from collections import defaultdict
 from math import gcd, isqrt
 
+if not __debug__:
+    raise SystemExit("Verification requires assertions. Disable Python optimization (-O, -OO or PYTHONOPTIMIZE).")
+
 def U(t, j):
     a, b = 0, 1
     for _ in range(j):

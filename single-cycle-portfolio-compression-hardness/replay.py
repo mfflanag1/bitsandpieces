@@ -3,6 +3,9 @@ from fractions import Fraction as F
 from itertools import product
 from math import lcm
 
+if not __debug__:
+    raise SystemExit("Verification requires assertions. Disable Python optimization (-O, -OO or PYTHONOPTIMIZE).")
+
 def build(n,clauses,target=False):
     H=3*len(clauses)+1;eta=F(1,4**(n-1)*2*H*2**(n+1))
     G={};end={}

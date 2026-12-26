@@ -1,4 +1,8 @@
 from itertools import combinations
+
+if not __debug__:
+    raise SystemExit("Verification requires assertions. Disable Python optimization (-O, -OO or PYTHONOPTIMIZE).")
+
 def make(cycles,complete=True):
  n=sum(map(len,cycles));lists=[None]*n
  for C in cycles:

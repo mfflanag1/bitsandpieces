@@ -1,6 +1,10 @@
 from fractions import Fraction as F
 from itertools import product, permutations
 from random import Random
+
+if not __debug__:
+    raise SystemExit("Verification requires assertions. Disable Python optimization (-O, -OO or PYTHONOPTIMIZE).")
+
 def score(B,v,l): return v/F(B.bit_count()**l)
 def prune(bs):
     out=[]
