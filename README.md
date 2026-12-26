@@ -5,6 +5,16 @@ Smaller projects, squeezed out when I was running low on usage.
 | Folder | What it is | Area | Lean |
 |---|---|---|---|
 | [equitable-block-graphs-two-anchor-reservoir](equitable-block-graphs-two-anchor-reservoir/) | Connected block graphs with standard lower bound 7 that require exactly 10 equitable colors | math | — |
+| [single-cycle-portfolio-compression-hardness](single-cycle-portfolio-compression-hardness/) | NP-hard portfolio compression in a network with exactly one directed cycle and priority-proportional clearing | games | — |
+| [bounded-directed-cycle-portfolio-compression-np-completeness](bounded-directed-cycle-portfolio-compression-np-completeness/) | Exact NP-completeness for any fixed positive bound on the number of directed cycles (priority-proportional clearing) | games | — |
+| [bounded-value-rat-degree-exact-dichotomy](bounded-value-rat-degree-exact-dichotomy/) | Exact bounded-value RAT-degree dichotomy for greedy XOR and phantom mechanisms in the stated regimes | games | — |
+| [bounded-rat-degree-two-bidder-completion](bounded-rat-degree-two-bidder-completion/) | Two-bidder zero-score-exponent bounded RAT-degree boundary | games | — |
+| [stable-seating-exact-minimum-p3-and-edges](stable-seating-exact-minimum-p3-and-edges/) | Exact minimum P3 tables and occupied edges under strict pairwise seating stability | games | — |
+| [random-win-lose-nash-expected-polynomial-sparse-window](random-win-lose-nash-expected-polynomial-sparse-window/) | Expected polynomial bit-time Nash computation when Bernoulli np approaches c ≤ 21/20 | games | — |
+| [max-min-greedy-matching-reciprocity-and-structural-guarantees](max-min-greedy-matching-reciprocity-and-structural-guarantees/) | Reciprocity and structural guarantees for max-min greedy matching; general 2/3 question remains open | matching | — |
+| [fixed-r-continued-fraction-exact-odd-count](fixed-r-continued-fraction-exact-odd-count/) | Sharp odd-r continued-fraction summand count and scoped two-factor obstructions | math | — |
+| [two-type-mms-exact-quadratic-grid-threshold](two-type-mms-exact-quadratic-grid-threshold/) | Exact canonical two-type quadratic-grid equal-share MMS threshold and sharp multiplicity families | games | — |
+| [mutual-divisibility-root-and-orbit-exclusions](mutual-divisibility-root-and-orbit-exclusions/) | Partial mutual-divisibility orbit exclusions and exact root-count consequences | math | — |
 | [unitary-totient-prime-support-density-gap](unitary-totient-prime-support-density-gap/) | A fixed fraction of primes below the largest prime factor must be absent from sufficiently large unitary-totient-multiperfect supports | math | — |
 | [fanout-lattices-universality](fanout-lattices-universality/) | Fanout representations for all finite lattices, the exact minimum rotation count, and width bounds | matching | [representation and minimum](fanout-lattices-universality/lean/) |
 | [tight-quadratic-priority-neutrality-membership](tight-quadratic-priority-neutrality-membership/) | Tight quadratic priority-neutrality testing for explicit strict one-to-one rankings, including unmatched applicants | matching | — |

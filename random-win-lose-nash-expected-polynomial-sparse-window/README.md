@@ -1,0 +1,3 @@
+# Random Bernoulli win-lose Nash computation: larger sparse window
+
+Exact theorem: deterministic always-correct equilibrium algorithm of expected polynomial bit time for independent Bernoulli entries with np(n)→c∈[0,21/20]. This extends one of the explicit open windows in Collevecchio–Lugosi–Vetta–Zhang, arXiv:2510.12846v1; remainder of both gaps unresolved. THEOREM.md is the proof and primary source comparison. The replay is independent small exact arithmetic corroboration (bounds, conditional probabilities, degenerate vertex-perturbation coverage), not an end-to-end implementation or empirical runtime claim. Run python3 replay.py, compare EXPECTED.txt, check SHA256SUMS. No priority claim.

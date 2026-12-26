@@ -1,0 +1,1 @@
+PASS 5697 abstract utility-price comparisons; 1195 full positive-exponent profiles, 1191 strict gains; 22516 full zero-exponent profiles, 883 strict gains; 60 merge-price tests

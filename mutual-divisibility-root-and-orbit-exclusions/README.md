@@ -1,0 +1,3 @@
+# Mutual divisibility roots — partial theorem
+
+Research candidate, not an assertion that the full conjecture is settled. THEOREM.md contains exact results and primary citations. Replay is a small independent integer corroboration, not evidence for new finite ranges beyond the source's extensive checks. Run python3 replay.py and compare EXPECTED.txt; verify SHA256SUMS. The uniform collision exclusions invoke cited classical Lucas and Lehmer theorems. Remaining cases: even-base odd indices ≥5 against index 2; general collisions between indices ≥3. No priority claim.

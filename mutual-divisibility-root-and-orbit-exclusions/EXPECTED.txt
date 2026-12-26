@@ -1,0 +1,4 @@
+Direct A(n) and orbit counts through 1500 : 53 nontrivial representations
+Exact even/odd factorization, gcd and normalized Lehmer fixtures: 874
+Orbit-only calibration through 100000 : 393 representations, 393 distinct, 0 collisions
+Finite fixtures corroborate; imported theorems and symbolic proof give general scope.
