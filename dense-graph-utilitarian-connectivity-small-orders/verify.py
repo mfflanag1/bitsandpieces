@@ -5,6 +5,9 @@ from fractions import Fraction as F
 import json
 from pathlib import Path
 
+if not __debug__:
+    raise SystemExit("Verification requires assertions. Disable Python optimization (-O, -OO or PYTHONOPTIMIZE).")
+
 def generate(n):
     options = [(k,c) for k in range(1,n+1) for c in (0,1) if not c or k>=3]
     def walk(sizes, i, prefix):
