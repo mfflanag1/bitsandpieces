@@ -74,6 +74,7 @@ function orbitIndex(cycles,p,e){
  return reps;
 }
 let orb;
+class LowerWitness extends Error {}
 function gen(missing){
 const cuts=cutsFromMissing(missing), roots=Array.from({length:R>>1},(_,i)=>i+1).filter(s=>!cuts.includes(s)&&orb[s]===s);
 let nodes=0,leaves=0,maxdepth=0,largeDenom=0;
@@ -105,7 +106,7 @@ const trees=roots.map(root=>{
    const v=V.reduce((acc,i)=>acc+x[i]*bit(s,i),0), mz=Math.min(v,2*M-v);
    if(mz>y){y=mz;best=s}
   }
-  if(y<T-1e-7)throw Error('new lower witness '+JSON.stringify({root,x,missing,y,path}));
+  if(y<T-1e-7)throw new LowerWitness('new lower witness '+JSON.stringify({root,x,missing,y,path}));
   if(best<0)throw Error('no cuts');
   used.add(best);
   const branch=[best,search([...path,best],used),search([...path,R^best],used)];
@@ -182,5 +183,8 @@ for(const [name,cy,pa] of cases){
   const proof=gen(missing), details=exactReplay(missing,proof);
   console.log(JSON.stringify({name,cy,pa,missing,M,T,stats:proof.stats,replay:details}));
   if(process.env.FREEZE)require('node:fs').writeFileSync('n'+N0+'-'+name+'-'+M+'-'+T+'.json',JSON.stringify({name,cy,pa,missing,M,T,trees:proof.trees}));
- }catch(e){ console.log(name+" "+e.message); }
+ }catch(e){
+  if(!(e instanceof LowerWitness))throw e;
+  console.log(name+" "+e.message);
+ }
 }
