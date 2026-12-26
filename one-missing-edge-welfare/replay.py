@@ -3,6 +3,9 @@ from itertools import product
 from math import lcm
 from fractions import Fraction
 
+if not __debug__:
+    raise SystemExit("Verification requires assertions. Disable Python optimization (-O, -OO or PYTHONOPTIMIZE).")
+
 def compositions(total, m):
     if m == 1:
         yield (total,)
