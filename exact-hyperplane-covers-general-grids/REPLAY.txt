@@ -1,0 +1,1 @@
+PASS {"entropyChecks":24,"cubeEntropyChecks":9,"constantUpperThousandths":151778,"improvedConstantLessThan":49,"KM":5120,"canopyCases":200,"productCases":100,"shiftChecks":1844,"spanChecks":100}

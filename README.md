@@ -65,6 +65,11 @@ Smaller projects, squeezed out when I was running low on usage.
 | [bertrand-low-rank-exact-equilibria](bertrand-low-rank-exact-equilibria/) | Polynomial-size exact price distributions for fixed-rank Bertrand networks | economics | — |
 | [zelinsky-small-component-omega6](zelinsky-small-component-omega6/) | Zelinsky’s small-component conjecture through six distinct prime factors | math | — |
 | [op68-exact-price-of-connectivity](op68-exact-price-of-connectivity/) | Exact two-agent price of connectivity 15/13 on the OP-68 graph, with two rational certificate replays | games | — |
+| [three-source-trading-prophet-strict-history-gap](three-source-trading-prophet-strict-history-gap/) | Three-source trading prophets: strict full-history lower bound 513/1172, with the exact optimum open | games | — |
+| [counting-distance-two-range-tree-realizations](counting-distance-two-range-tree-realizations/) | Exact counting, sampling and extremal multiplicity of distance-two-range tree realizations; #P-completeness at width three | math | — |
+| [matching-school-weight-sensitivity](matching-school-weight-sensitivity/) | Matching with school-dependent externalities: sharp two-school approximate-stability factor, exact three-student gap and general cycle-mean bound | matching | — |
+| [planar-cubic-two-factor-polylog-cycles](planar-cubic-two-factor-polylog-cycles/) | Planar cubic two-factors: a polylogarithmic lower bound on the maximum number of cycles | math | — |
+| [exact-hyperplane-covers-general-grids](exact-hyperplane-covers-general-grids/) | Exact hyperplane covers of bounded-alphabet real grids and improved binary upper coefficient below 49 | math | — |
 
 Lean: *yes* means the main result is kernel-checked; *partial* means some statements or finite cores are; each folder's README says exactly which.
 

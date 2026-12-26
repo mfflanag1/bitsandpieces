@@ -1,0 +1,1 @@
+PASS {"cases":240,"assignments":29523,"edgeCycles":724,"extremal":7,"gap":400,"family":199,"limits":24}

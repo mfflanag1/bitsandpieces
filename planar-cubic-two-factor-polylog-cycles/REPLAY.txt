@@ -1,0 +1,1 @@
+PASS {"graphCases":4896,"cuts":85480,"reachPaths":3323,"sunflowers":80,"joins":432,"areaControls":100,"treeControls":100}

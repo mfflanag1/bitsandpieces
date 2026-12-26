@@ -1,0 +1,6 @@
+Exact three-source profiles: 997
+Zero prophet profiles: 3
+Posterior variance identities/bounds: 2991
+Uniform stability inequalities: 2991
+Combined lower theorem: 513/1172
+PASS
